@@ -1,0 +1,54 @@
+import type { LicenceEntry } from './licences';
+
+/** Hand-maintained entries for assets that are not generated content bundles. */
+const MANUAL_ENTRIES: readonly LicenceEntry[] = [
+  {
+    id: 'font.rubik',
+    kind: 'font',
+    title: 'Rubik (headings, letter reveal, buttons)',
+    source: 'Hubert & Fischer, Google Fonts',
+    licence: 'OFL-1.1',
+    url: 'https://github.com/googlefonts/rubik',
+    retrieved: '2026-12-01',
+    count: null,
+    status: 'planned',
+    obligations: 'Bundled unmodified; the OFL text ships with the font files.',
+  },
+  {
+    id: 'font.nunito-sans',
+    kind: 'font',
+    title: 'Nunito Sans (UI text)',
+    source: 'Vernon Adams, Jacques Le Bailly, Manvel Shmavonyan, Alexei Vanyashin; Google Fonts',
+    licence: 'OFL-1.1',
+    url: 'https://github.com/googlefonts/NunitoSans',
+    retrieved: '2026-12-01',
+    count: null,
+    status: 'planned',
+    obligations: 'Bundled unmodified; the OFL text ships with the font files.',
+  },
+  {
+    id: 'avatars.folkkonst',
+    kind: 'avatar',
+    title: 'Folkkonst avatar set',
+    source: 'Bokstavsjakt project (original SVG artwork)',
+    licence: 'LicenseRef-Original',
+    url: null,
+    retrieved: '2026-12-01',
+    count: null,
+    status: 'planned',
+  },
+  {
+    id: 'sounds.kenney',
+    kind: 'sound',
+    title: 'Sound effects (letter reveal, STOPP, podium)',
+    source: 'Kenney (kenney.nl) CC0 audio packs',
+    licence: 'CC0-1.0',
+    url: 'https://kenney.nl/assets',
+    retrieved: '2026-12-01',
+    count: null,
+    status: 'planned',
+  },
+];
+
+/** Every licence entry the app's licence screen and `docs/LICENSES.md` show. */
+export const LICENCE_ENTRIES: readonly LicenceEntry[] = [...MANUAL_ENTRIES];

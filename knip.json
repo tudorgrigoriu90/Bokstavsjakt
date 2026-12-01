@@ -5,6 +5,10 @@
     ".": {
       "entry": ["scripts/*.mjs"]
     },
+    "packages/content": {
+      "entry": ["src/index.ts", "scripts/*.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
+    },
     "packages/*": {
       "project": ["src/**/*.ts", "test/**/*.ts"]
     }
