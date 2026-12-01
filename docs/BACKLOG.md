@@ -96,7 +96,7 @@
 ### BJ-103 · ADRs: 0001 stack, 0002 client state (Zustand), 0003 payments (RevenueCat), 0004 environments (prod + flags), 0005 local notifications for reminders, 0006 SQL test harness on plain Postgres
 
 - **Type:** Task · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-101
 - **Requirements:** NFR-MAINT-4, D4, D6
 - **Labels:** docs, adr · **Track:** DOCS
