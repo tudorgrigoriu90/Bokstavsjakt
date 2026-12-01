@@ -1,0 +1,10 @@
+{
+  "code": "xx",
+  "locale": "en-GB",
+  "timeZone": "UTC",
+  "alphabet": ["A", "B", "C", "Ď"],
+  "defaultPool": ["A", "B", "Ď"],
+  "neverFold": ["ď"],
+  "folding": { "é": "e" },
+  "articles": ["le"]
+}

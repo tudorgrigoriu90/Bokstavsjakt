@@ -1,0 +1,123 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { scanText } from '../check-secrets.mjs';
+import { findHardcoded } from '../check-i18n.mjs';
+import { blockingAdvisories } from '../audit-gate.mjs';
+import { registeredPackages, unregistered } from '../check-deps.mjs';
+import { checkBacklog, requirementIds } from '../check-backlog.mjs';
+
+// Planted secrets are assembled at runtime so this file itself passes the scan.
+const jwt = (role) =>
+  [
+    'eyJhbGciOiJIUzI1NiJ9',
+    Buffer.from(JSON.stringify({ role })).toString('base64url'),
+    'c2lnbmF0dXJlMTIz',
+  ].join('.');
+
+test('secret scan flags private credentials', () => {
+  assert.equal(scanText('a', 'key = "' + 'sb_' + 'secret_abcdefghijkl"').length, 1);
+  assert.equal(scanText('a', '-----BEGIN ' + 'PRIVATE KEY-----').length, 1);
+  assert.equal(scanText('a', 'x ' + jwt('service_role')).length, 1);
+});
+
+test('secret scan allows public keys, opt-outs and binaries', () => {
+  assert.deepEqual(scanText('a', 'anon ' + jwt('anon')), []);
+  assert.deepEqual(scanText('a', 'sb_publishable_abcdefghijklmnop'), []);
+  assert.deepEqual(scanText('a', 'sb_' + 'secret_abcdefghijkl // secret-scan:allow fixture'), []);
+  assert.deepEqual(scanText('a', 'sb_' + 'secret_abcdefghijkl\0'), []);
+});
+
+test('i18n check flags JSX text and user-facing string props', () => {
+  const src = 'export const A = () => <Text title="Hej">Hej då</Text>;';
+  assert.equal(findHardcoded('a.tsx', src).length, 2);
+});
+
+test('i18n check accepts translated text, emoji and ignored lines', () => {
+  assert.deepEqual(
+    findHardcoded('a.tsx', 'const A = () => <Text title={t("x")}>{t("y")}</Text>;'),
+    [],
+  );
+  assert.deepEqual(findHardcoded('a.tsx', 'const A = () => <Text>🎉</Text>;'), []);
+  assert.deepEqual(findHardcoded('a.tsx', 'const A = () => <Text>Å</Text>; // i18n-ignore'), []);
+  assert.deepEqual(findHardcoded('a.tsx', 'const A = () => <View testID="Hej" />;'), []);
+});
+
+test('audit gate blocks unaccepted high/critical advisories only', () => {
+  const report = {
+    vulnerabilities: {
+      a: { severity: 'high' },
+      b: { severity: 'moderate' },
+      c: { severity: 'critical' },
+    },
+  };
+  assert.deepEqual(blockingAdvisories(report, [], '2026-12-01'), ['a (high)', 'c (critical)']);
+  const accepted = [
+    { package: 'a', reason: 'dev only', expires: '2027-01-01' },
+    { package: 'c', reason: 'old', expires: '2026-01-01' },
+  ];
+  assert.deepEqual(blockingAdvisories(report, accepted, '2026-12-01'), ['c (critical)']);
+  assert.deepEqual(blockingAdvisories({}, [], '2026-12-01'), []);
+});
+
+test('dependency register requires every production dependency', () => {
+  const reg = registeredPackages('| Package | x |\n| `zod` | MIT | 50 kB | schemas |\n');
+  const manifests = [
+    {
+      path: 'p/package.json',
+      json: { dependencies: { zod: '1', left: '1', '@bokstavsjakt/x': '1' } },
+    },
+    { path: 'q/package.json', json: {} },
+  ];
+  assert.deepEqual(unregistered(manifests, reg), ['left (p/package.json)']);
+});
+
+const prd = 'FR-001 x. NFR-ACC-1..2 y. LEG-1 z.';
+const story = (key, extra = '') =>
+  `### ${key} · T\n\n- **Type:** Story · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP\n- **Status:** TODO\n- **Depends on:** ${extra || 'none'}\n`;
+const matrix = (rows) =>
+  '## Traceability matrix\n\n| ID | R | P | Stories |\n| -- | - | - | ------- |\n' +
+  rows.map(([id, s]) => `| ${id} | r | MVP | ${s} |`).join('\n');
+
+test('requirementIds expands ranges', () => {
+  assert.deepEqual([...requirementIds(prd)].sort(), ['FR-001', 'LEG-1', 'NFR-ACC-1', 'NFR-ACC-2']);
+});
+
+test('backlog check passes a fully traced acyclic backlog', () => {
+  const backlog =
+    story('BJ-1') +
+    story('BJ-2', 'BJ-1') +
+    matrix([
+      ['FR-001', 'BJ-1'],
+      ['NFR-ACC-1', 'BJ-2'],
+      ['NFR-ACC-2', 'BJ-2'],
+      ['LEG-1', 'BJ-1, BJ-2'],
+    ]);
+  assert.deepEqual(checkBacklog(prd, backlog).errors, []);
+});
+
+test('backlog check reports gaps, unknown keys, cycles, estimates and statuses', () => {
+  const backlog =
+    story('BJ-1', 'BJ-2') +
+    story('BJ-2', 'BJ-1').replace('2 SP', '8 SP').replace('TODO', 'MAYBE') +
+    story('BJ-3', 'BJ-9') +
+    matrix([
+      ['FR-001', 'BJ-7'],
+      ['NFR-ACC-1', 'BJ-1'],
+    ]);
+  const { errors } = checkBacklog(prd, backlog);
+  for (const expected of [
+    'NFR-ACC-2 is not traced',
+    'LEG-1 is not traced',
+    'unknown story BJ-7',
+    'BJ-2: invalid status',
+    'BJ-2: estimate',
+    'BJ-3: unknown dependency BJ-9',
+    'dependency cycle',
+  ]) {
+    assert.ok(
+      errors.some((e) => e.includes(expected)),
+      `missing error: ${expected}\n${errors.join('\n')}`,
+    );
+  }
+  assert.deepEqual(checkBacklog(prd, '').errors.includes('no stories found'), true);
+});

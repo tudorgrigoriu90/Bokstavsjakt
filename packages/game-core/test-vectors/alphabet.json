@@ -1,0 +1,117 @@
+{
+  "description": "Alphabet, default letter pool and pool validation (PRD §6.1, BJ-104). validatePool returns null when valid, else the API error code.",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "sv alphabet in collation order, Å Ä Ö distinct",
+      "input": { "op": "alphabet" },
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z",
+        "Å",
+        "Ä",
+        "Ö"
+      ]
+    },
+    {
+      "name": "sv default pool excludes Q W X Z",
+      "input": { "op": "defaultPool" },
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "Y",
+        "Å",
+        "Ä",
+        "Ö"
+      ]
+    },
+    {
+      "name": "single letter pool is valid",
+      "input": { "op": "validatePool", "pool": ["A"] },
+      "expected": null
+    },
+    {
+      "name": "Å Ä Ö pool is valid",
+      "input": { "op": "validatePool", "pool": ["Å", "Ä", "Ö"] },
+      "expected": null
+    },
+    {
+      "name": "Q W X Z may be toggled on",
+      "input": { "op": "validatePool", "pool": ["Q", "W", "X", "Z"] },
+      "expected": null
+    },
+    {
+      "name": "empty pool is rejected",
+      "input": { "op": "validatePool", "pool": [] },
+      "expected": "invalid_settings"
+    },
+    {
+      "name": "lower-case letter is rejected",
+      "input": { "op": "validatePool", "pool": ["a"] },
+      "expected": "invalid_settings"
+    },
+    {
+      "name": "letter outside alphabet is rejected",
+      "input": { "op": "validatePool", "pool": ["A", "Ü"] },
+      "expected": "invalid_settings"
+    },
+    {
+      "name": "multi-character entry is rejected",
+      "input": { "op": "validatePool", "pool": ["AB"] },
+      "expected": "invalid_settings"
+    },
+    {
+      "name": "duplicate letter is rejected",
+      "input": { "op": "validatePool", "pool": ["A", "A"] },
+      "expected": "invalid_settings"
+    },
+    {
+      "name": "decomposed Å (A + ring) is rejected",
+      "input": { "op": "validatePool", "pool": ["Å"] },
+      "expected": "invalid_settings"
+    }
+  ]
+}

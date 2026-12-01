@@ -1,2 +1,8 @@
 /** Rules version shared by client and server; bump when a rule in PRD §6 changes. */
 export const RULES_VERSION = 1;
+
+export { ERROR_CODES, GameCoreError } from './errors';
+export type { ErrorCode } from './errors';
+export { LANGUAGE_CODES, getLanguage, parseLanguageDefinition, resolveLanguage } from './languages';
+export type { LanguageCode, LanguageDefinition, LanguageInput } from './languages';
+export { alphabet, defaultPool, validatePool } from './alphabet';
