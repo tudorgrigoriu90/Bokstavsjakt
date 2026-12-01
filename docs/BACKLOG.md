@@ -127,7 +127,7 @@
 ### BJ-105 · game-core: answer normalisation + JSON test vectors
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-104
 - **Requirements:** §6.5
 - **Labels:** core · **Track:** CORE

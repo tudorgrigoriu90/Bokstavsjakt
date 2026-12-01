@@ -6,3 +6,4 @@ export type { ErrorCode } from './errors';
 export { LANGUAGE_CODES, getLanguage, parseLanguageDefinition, resolveLanguage } from './languages';
 export type { LanguageCode, LanguageDefinition, LanguageInput } from './languages';
 export { alphabet, defaultPool, validatePool } from './alphabet';
+export { normalize } from './normalize';
