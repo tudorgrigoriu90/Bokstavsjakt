@@ -2,7 +2,7 @@
   "name": "bokstavsjakt",
   "private": true,
   "version": "0.0.0",
-  "description": "Bokstavsjakt \u2013 the Swedish Stad, land, flod game (monorepo)",
+  "description": "Bokstavsjakt – the Swedish Stad, land, flod game (monorepo)",
   "license": "UNLICENSED",
   "workspaces": [
     "packages/*",
@@ -23,10 +23,7 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:unused": "knip --no-progress",
     "audit:gate": "node scripts/audit-gate.mjs",
-    "verify": "bash scripts/verify.sh",
-    "test:scripts": "node --test 'scripts/__tests__/*.test.mjs'",
-    "check:backlog": "node scripts/check-backlog.mjs",
-    "check:deps": "node scripts/check-deps.mjs"
+    "verify": "bash scripts/verify.sh"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

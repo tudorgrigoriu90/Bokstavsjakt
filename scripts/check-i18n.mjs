@@ -3,10 +3,9 @@
 // i18n files. Parses app TSX with the TypeScript compiler and flags:
 //   * JSX text containing letters, e.g. <Text>Hej</Text>
 //   * string literals in user-facing props (title, label, placeholder, accessibilityLabel, …)
-// Escape hatch for non-copy (e.g. a brand glyph): `// i18n-ignore` on the line.
+// Escape hatch for non-copy (e.g. a single emoji or a brand glyph): `// i18n-ignore` on the line.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const ROOTS = ['app/app', 'app/src'];
@@ -35,9 +34,10 @@ function walk(dir, out = []) {
   return out;
 }
 
-/** Returns "file:line  what" problems for one TSX source. */
-export function findHardcoded(file, text) {
-  const problems = [];
+const problems = [];
+const files = ROOTS.flatMap((r) => walk(r));
+for (const file of files) {
+  const text = readFileSync(file, 'utf8');
   const lines = text.split('\n');
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const report = (node, what) => {
@@ -64,19 +64,12 @@ export function findHardcoded(file, text) {
     ts.forEachChild(node, visit);
   };
   visit(sf);
-  return problems;
 }
 
-function main() {
-  const files = ROOTS.flatMap((r) => walk(r));
-  const problems = files.flatMap((f) => findHardcoded(f, readFileSync(f, 'utf8')));
-  if (problems.length) {
-    console.error(
-      'Hard-coded UI strings found (FR-160), move them to i18n:\n' + problems.join('\n'),
-    );
-    process.exit(1);
-  }
-  console.log(`i18n check: ${files.length} TSX files clean`);
+if (problems.length) {
+  console.error(
+    'Hard-coded UI strings found (FR-160) — move them to i18n:\n' + problems.join('\n'),
+  );
+  process.exit(1);
 }
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+console.log(`i18n check: ${files.length} TSX files clean`);

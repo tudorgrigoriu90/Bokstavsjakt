@@ -4,7 +4,11 @@
 // A line can opt out with the marker `secret-scan:allow` plus a reason.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+
+const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'])
+  .toString()
+  .split('\0')
+  .filter(Boolean);
 
 const PATTERNS = [
   ['private key block', /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/],
@@ -25,10 +29,16 @@ function jwtRole(payload) {
   }
 }
 
-/** Returns "file:line  kind" findings for one file's text. */
-export function scanText(file, text) {
-  const findings = [];
-  if (text.includes('\0')) return findings; // binary
+const findings = [];
+for (const file of files) {
+  let text;
+  try {
+    if (statSync(file).size > 2_000_000) continue;
+    text = readFileSync(file, 'utf8');
+  } catch {
+    continue; // deleted in the working tree
+  }
+  if (text.includes('\0')) continue; // binary
   text.split('\n').forEach((line, i) => {
     if (line.includes('secret-scan:allow')) return;
     for (const [name, re] of PATTERNS) {
@@ -39,34 +49,10 @@ export function scanText(file, text) {
       if (role && role !== 'anon') findings.push(`${file}:${i + 1}  JWT with role "${role}"`);
     }
   });
-  return findings;
 }
 
-function main() {
-  const files = execFileSync('git', [
-    'ls-files',
-    '--cached',
-    '--others',
-    '--exclude-standard',
-    '-z',
-  ])
-    .toString()
-    .split('\0')
-    .filter(Boolean);
-  const findings = [];
-  for (const file of files) {
-    try {
-      if (statSync(file).size > 2_000_000) continue;
-      findings.push(...scanText(file, readFileSync(file, 'utf8')));
-    } catch {
-      // deleted in the working tree
-    }
-  }
-  if (findings.length) {
-    console.error('Possible secrets found (NFR-SEC-6):\n' + findings.join('\n'));
-    process.exit(1);
-  }
-  console.log(`secret scan: ${files.length} files clean`);
+if (findings.length) {
+  console.error('Possible secrets found (NFR-SEC-6):\n' + findings.join('\n'));
+  process.exit(1);
 }
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+console.log(`secret scan: ${files.length} files clean`);

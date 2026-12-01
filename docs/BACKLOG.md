@@ -78,7 +78,7 @@
 ### BJ-102 · Monorepo tooling: npm workspaces, TS strict, ESLint zero-warnings, Prettier, Jest, `npm run verify`, CI workflow, secret scan, audit gate, unused-exports check
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 5 SP
-- **Status:** DONE
+- **Status:** IN-PROGRESS
 - **Depends on:** BJ-101
 - **Requirements:** NFR-MAINT-1, NFR-MAINT-3, NFR-MAINT-5, NFR-MAINT-6, NFR-SEC-6, NFR-SEC-8
 - **Labels:** infra, ci · **Track:** ORCH
@@ -390,7 +390,7 @@
 ### BJ-121 · Licence tracking: `docs/LICENSES.md` generated from content metadata; fonts/avatars/sounds entries
 
 - **Type:** Story · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** DONE
+- **Status:** TODO
 - **Depends on:** BJ-102
 - **Requirements:** LEG-5, CNT-3
 - **Labels:** content, legal · **Track:** CONTENT
