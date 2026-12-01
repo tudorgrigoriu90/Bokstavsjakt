@@ -1,0 +1,12 @@
+{
+  "name": "@bokstavsjakt/game-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure, I/O-free game rules shared by app and server (PRD §6, §12.4).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "jest --coverage"
+  }
+}

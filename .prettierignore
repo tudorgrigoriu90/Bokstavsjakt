@@ -1,0 +1,12 @@
+node_modules
+coverage
+dist
+build
+.expo
+android
+ios
+package-lock.json
+docs/PRD.md
+*.min.js
+pipeline/out
+docs/.backlog-outline.md

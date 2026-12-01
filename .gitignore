@@ -1,0 +1,17 @@
+node_modules/
+coverage/
+dist/
+build/
+.expo/
+.expo-shared/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+/app/android/
+/app/ios/
+web-build/
+pipeline/out/
+pipeline/.cache/
+*.tsbuildinfo

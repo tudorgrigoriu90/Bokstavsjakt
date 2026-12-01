@@ -1,0 +1,41 @@
+{
+  "name": "bokstavsjakt",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Bokstavsjakt – the Swedish Stad, land, flod game (monorepo)",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/*",
+    "supabase",
+    "pipeline",
+    "app"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:unused": "knip --no-progress",
+    "audit:gate": "node scripts/audit-gate.mjs",
+    "verify": "bash scripts/verify.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "knip": "^6.50.0",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

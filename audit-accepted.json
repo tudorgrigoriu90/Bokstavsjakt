@@ -1,0 +1,4 @@
+{
+  "$comment": "Accepted dependency-audit risks (NFR-SEC-8). Each entry needs package, reason and expires (YYYY-MM-DD).",
+  "accepted": []
+}

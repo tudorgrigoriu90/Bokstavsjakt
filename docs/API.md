@@ -1,0 +1,217 @@
+# Bokstavsjakt client ↔ server contract (v1)
+
+This is the shared contract between `supabase/` (implements it), `packages/protocol` (zod schemas
+for it) and `app/` (calls it). Change it in the same push as the code, and bump
+`PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
+
+`PROTOCOL_VERSION = 1`
+
+## 1. Conventions
+
+- Every RPC is a Postgres function in schema `public`: `fn(p jsonb) returns jsonb`, called with
+  `supabase.rpc('fn', { p })`. It is `security definer`, `set search_path = ''`, reads the caller
+  from `auth.uid()`, and is granted to `authenticated` only.
+- Payload keys are camelCase. **Unknown keys are rejected** on both sides (`invalid_payload`):
+  the client validates with the zod schema before sending; the server checks keys and types
+  again (NFR-SEC-9).
+- Errors: `raise exception '<code>' using errcode = 'P0001', detail = '<json or text>'`. The client
+  reads `error.message` as the code. Codes are listed in §5.
+- Times are ISO-8601 UTC strings. Every snapshot carries `serverNow` so the client can compute
+  its clock offset; clients never send timer ticks (PRD §6.3).
+- Every state-changing call is idempotent and, where it targets a room, may carry
+  `expectedVersion`; a stale version returns the current snapshot instead of mutating
+  (NFR-REL-3).
+
+## 2. Shared shapes
+
+```ts
+type Lang = 'sv';
+type RoomState =
+  | 'LOBBY'
+  | 'LETTER_REVEAL'
+  | 'ANSWERING'
+  | 'COLLECTING'
+  | 'VALIDATING'
+  | 'ROUND_RESULTS'
+  | 'GAME_OVER'
+  | 'CLOSED';
+type TimePreset = 'snabb' | 'normal' | 'lugn' | 'mycket_lugn'; // 60 | 90 | 120 | 180 s
+type StopRule = 'all_filled' | 'half_filled' | 'time_only';
+type ReviewTimer = 10 | 20 | 30 | 0; // 0 = "Värden går vidare"
+type ChatMode = 'off' | 'phrases' | 'free';
+
+interface Category {
+  id: string | null; // library id ("klassiker.stad") or pack id; null for custom
+  name: string; // 2–30 chars, shown as-is
+  custom: boolean; // true = typed by the host (counts toward the free limit of 3)
+  dict: string | null; // dictionary type for "Känt ord" ("stad", "djur", …) or null
+}
+
+interface RoomSettings {
+  language: Lang; // 'sv'
+  maxPlayers: number; // 2–10 free, 2–50 Pro host
+  rounds: number; // 1–20, default 5
+  timePreset: TimePreset; // default 'normal'
+  stopRule: StopRule; // default 'all_filled'
+  letters: string[]; // subset of the alphabet, ≥ 1; default = all but Q W X Z
+  categories: Category[]; // 3–15, default 8 classics; names unique case-insensitively
+  reviewTimer: ReviewTimer; // default 20
+  hostOverride: boolean; // default false
+  chatMode: ChatMode; // default 'phrases'
+  soleSurvivorBonus: boolean; // "Ensam kvar" 15 p, default false
+  lateJoinScore: 'zero' | 'lowest'; // default 'zero'
+}
+
+interface PlayerView {
+  userId: string;
+  nickname: string;
+  avatar: string;
+  isHost: boolean;
+  showProBadge: boolean;
+  isConnected: boolean;
+  scoreTotal: number;
+  joinedAt: string;
+  lastRoundPoints: number | null;
+}
+
+interface RoundView {
+  id: string;
+  number: number;
+  letter: string;
+  categories: Category[];
+  startedAt: string | null;
+  deadlineAt: string | null; // answering deadline
+  stoppedBy: string | null;
+  graceUntil: string | null;
+  reviewCategoryIndex: number | null;
+  reviewDeadlineAt: string | null;
+  reviewDoneCount: number;
+  eligibleReviewers: number;
+}
+
+interface RoomSnapshot {
+  protocolVersion: number;
+  serverNow: string;
+  room: {
+    id: string;
+    code: string;
+    hostId: string;
+    state: RoomState;
+    stateVersion: number;
+    settings: RoomSettings;
+    hasPassword: boolean;
+    currentRound: number;
+    totalRounds: number;
+    deadlineAt: string | null;
+    hostIsPro: boolean;
+  };
+  players: PlayerView[];
+  round: RoundView | null;
+  me: { userId: string; submitted: boolean; reviewDoneForCurrent: boolean; isHost: boolean };
+  results: RoundResult[] | null; // filled in ROUND_RESULTS and GAME_OVER
+}
+
+interface RoundResult {
+  roundNumber: number;
+  letter: string;
+  players: {
+    userId: string;
+    points: number;
+    total: number;
+    rank: number;
+    prevRank: number | null;
+  }[];
+  categories: {
+    index: number;
+    name: string;
+    answers: {
+      userId: string;
+      text: string;
+      valid: boolean;
+      points: number;
+      reason: 'empty' | 'wrong_letter' | 'reported' | 'profanity' | 'host' | null;
+      reports: number;
+      hostOverride: boolean | null;
+    }[];
+  }[];
+}
+
+interface ReviewGroup {
+  // one card in the validation screen
+  key: string; // normalised form of the group
+  display: string; // the first author's original text (profanity masked)
+  userIds: string[]; // authors (×N badge = length)
+  knownWord: boolean; // "✓ Känt ord"
+  autoInvalid: 'wrong_letter' | 'profanity' | null; // struck through, not reportable
+}
+```
+
+## 3. RPCs
+
+| RPC                     | Payload `p`                                                          | Returns                                                                        | Notes / errors                                                                                                                                           |
+| ----------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ensure_profile`        | `{}`                                                                 | `Profile`                                                                      | Creates the profile row for the anonymous user.                                                                                                          |
+| `update_profile`        | `{ nickname?, avatar?, ageConfirmed?, showProBadge?, settings? }`    | `Profile`                                                                      | `invalid_nickname`, `profanity`, `invalid_avatar`                                                                                                        |
+| `get_app_config`        | `{ appVersion }`                                                     | `{ minVersion, recommendedVersion, flags, updateRequired, updateRecommended }` | NFR-REL-6                                                                                                                                                |
+| `get_entitlements`      | `{}`                                                                 | `{ pro: boolean, packs: string[], allPacks: boolean }`                         | FR-121                                                                                                                                                   |
+| `create_room`           | `{ settings, password? }`                                            | `RoomSnapshot`                                                                 | `pro_required`, `invalid_settings`, `custom_category_limit`, `profanity`, `pack_required`, `rate_limited`, `banned`                                      |
+| `join_room`             | `{ code, password? }`                                                | `RoomSnapshot`                                                                 | `room_not_found`, `room_closed`, `password_required`, `wrong_password`, `room_full`, `kicked`, `blocked`, `rate_limited`, `banned`                       |
+| `leave_room`            | `{ roomId }`                                                         | `{ ok: true }`                                                                 |                                                                                                                                                          |
+| `heartbeat`             | `{ roomId }`                                                         | `{ stateVersion, serverNow }`                                                  | Every 10 s while in a room; drives `isConnected` and host migration (> 30 s).                                                                            |
+| `get_room_snapshot`     | `{ roomId }`                                                         | `RoomSnapshot`                                                                 | `not_member`                                                                                                                                             |
+| `update_room_settings`  | `{ roomId, settings, password? }` (`password: null` removes it)      | `RoomSnapshot`                                                                 | `not_host`, `wrong_state`, plus create_room errors                                                                                                       |
+| `kick_player`           | `{ roomId, userId, ban }`                                            | `RoomSnapshot`                                                                 | `ban` = 10 min ban from the room. `not_host`, `cannot_kick_self`                                                                                         |
+| `transfer_host`         | `{ roomId, userId }`                                                 | `RoomSnapshot`                                                                 | `not_host`, `not_member`                                                                                                                                 |
+| `close_room`            | `{ roomId }`                                                         | `{ ok: true }`                                                                 | `not_host`                                                                                                                                               |
+| `start_game`            | `{ roomId }`                                                         | `RoomSnapshot`                                                                 | `not_host`, `not_enough_players` (< 2), `wrong_state`                                                                                                    |
+| `advance_room`          | `{ roomId, expectedVersion? }`                                       | `RoomSnapshot`                                                                 | Anyone may call; the server checks deadlines / all-done conditions.                                                                                      |
+| `press_stop`            | `{ roomId, roundId, filledCount }`                                   | `RoomSnapshot`                                                                 | `stop_not_allowed` (rule not met or `time_only`), `wrong_state`. Server re-checks `filledCount` against the submitted answers when they arrive.          |
+| `submit_answers`        | `{ roomId, roundId, answers: string[], idempotencyKey }`             | `{ accepted: boolean, receivedAt }`                                            | One per player per round; resubmits with the same key are no-ops. `too_late` after deadline + 3 s grace.                                                 |
+| `get_review`            | `{ roomId, roundId, categoryIndex }`                                 | `{ categoryIndex, groups: ReviewGroup[] }`                                     | Only from VALIDATING on; `answers_hidden` before.                                                                                                        |
+| `submit_reviews`        | `{ roomId, roundId, categoryIndex, reportedUserIds: string[] }`      | `{ doneCount, eligible }`                                                      | One per player per category ("Klar"); own answer ignored.                                                                                                |
+| `host_override`         | `{ roomId, roundId, categoryIndex, userId, valid: boolean \| null }` | `{ ok: true }`                                                                 | v1.1; `not_host`, `override_disabled`                                                                                                                    |
+| `rematch`               | `{ roomId }`                                                         | `RoomSnapshot`                                                                 | GAME_OVER → LOBBY, scores reset. `not_host`                                                                                                              |
+| `send_chat`             | `{ roomId, text? , phraseId? }` (exactly one)                        | `{ ok: true }`                                                                 | Ephemeral broadcast only. `chat_off`, `phrases_only`, `chat_muted`, `rate_limited` (1 / 2 s), `wrong_state` (answering), `profanity` → masked, not error |
+| `send_reaction`         | `{ roomId, emoji }`                                                  | `{ ok: true }`                                                                 | Fixed emoji set; `rate_limited`                                                                                                                          |
+| `report_player`         | `{ targetId, roomId?, reason, snapshot? }`                           | `{ ok: true }`                                                                 | reason: `nickname` `chat` `answers` `behaviour` `other`; 20 / day                                                                                        |
+| `set_block`             | `{ userId, kind: 'mute' \| 'block' \| null }`                        | `{ ok: true }`                                                                 | null removes                                                                                                                                             |
+| `list_blocks`           | `{}`                                                                 | `{ blocks: { userId, nickname, kind }[] }`                                     |                                                                                                                                                          |
+| `list_category_sets`    | `{}`                                                                 | `{ sets: CategorySet[] }`                                                      | Pro                                                                                                                                                      |
+| `save_category_set`     | `{ id?, name, categories }`                                          | `CategorySet`                                                                  | `pro_required`, `set_limit` (50), `invalid_settings`                                                                                                     |
+| `delete_category_set`   | `{ id }`                                                             | `{ ok: true }`                                                                 |                                                                                                                                                          |
+| `get_daily`             | `{}`                                                                 | `{ date, letter, categories, played, result? }`                                | Europe/Stockholm day                                                                                                                                     |
+| `submit_daily`          | `{ date, answers: string[], idempotencyKey }`                        | `DailyResult`                                                                  | `already_played`, `wrong_day`                                                                                                                            |
+| `get_daily_leaderboard` | `{ date }`                                                           | `{ top: Row[], me: Row \| null, friends: Row[] }`                              |                                                                                                                                                          |
+| `get_my_stats`          | `{}`                                                                 | `Stats` (+ `extended` when Pro)                                                |                                                                                                                                                          |
+| `export_my_data`        | `{}`                                                                 | JSON of everything stored about the caller                                     | FR-112                                                                                                                                                   |
+| `delete_my_data`        | `{}`                                                                 | `{ ok: true }`                                                                 | FR-111; also deletes `auth.users` row                                                                                                                    |
+
+## 4. Realtime (Supabase Broadcast)
+
+- One private channel per room: topic `room:<roomId>`. Authorised by an RLS policy on
+  `realtime.messages` that checks membership in `room_players`.
+- Server functions send with `realtime.send(payload, event, topic, true)`. Every payload is
+  `{ type, roomId, stateVersion, payload }` and is validated with the protocol schema on receipt.
+
+| `type`            | `payload`                                             | Sent when                                                       |
+| ----------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
+| `state_changed`   | `RoomSnapshot` minus `me`                             | Every state transition and every lobby change (settings, host). |
+| `player_joined`   | `PlayerView`                                          | join / rejoin                                                   |
+| `player_left`     | `{ userId, reason: 'left' \| 'kicked' \| 'timeout' }` | leave, kick                                                     |
+| `stop_pressed`    | `{ userId, nickname, graceUntil }`                    | STOPP or timeout (userId null on timeout)                       |
+| `review_progress` | `{ categoryIndex, doneCount, eligible }`              | a reviewer presses Klar (count only)                            |
+| `chat`            | `{ userId, text \| null, phraseId \| null, sentAt }`  | chat                                                            |
+| `reaction`        | `{ userId, emoji }`                                   | reaction                                                        |
+
+A client that receives `stateVersion > known + 1` (a gap) re-fetches `get_room_snapshot`. Messages
+with `stateVersion < known` are ignored.
+
+## 5. Error codes
+
+`invalid_payload`, `not_authenticated`, `banned`, `rate_limited`, `invalid_settings`,
+`invalid_nickname`, `invalid_avatar`, `profanity`, `pro_required`, `pack_required`,
+`custom_category_limit`, `set_limit`, `room_not_found`, `room_closed`, `room_full`,
+`password_required`, `wrong_password`, `kicked`, `blocked`, `not_member`, `not_host`,
+`cannot_kick_self`, `wrong_state`, `not_enough_players`, `stop_not_allowed`, `too_late`,
+`answers_hidden`, `override_disabled`, `chat_off`, `phrases_only`, `chat_muted`,
+`already_played`, `wrong_day`, `update_required`.

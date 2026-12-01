@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# The single local quality gate (PRD §14.4). CI runs exactly this.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { printf '\n\033[1;34m▶ %s\033[0m\n' "$1"; }
+
+step "Formatting (prettier)";      npx prettier --check . --log-level warn
+step "Lint (eslint, 0 warnings)";  npx eslint . --max-warnings 0
+step "Typecheck";                  npm run typecheck --silent
+step "Secret scan";                node scripts/check-secrets.mjs
+step "i18n hard-coded strings";    node scripts/check-i18n.mjs
+step "Unused exports (knip)";      npx knip --no-progress
+step "Tests + coverage";           npm run test --silent
+
+printf '\n\033[1;32m✔ verify passed\033[0m\n'
