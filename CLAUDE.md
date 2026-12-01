@@ -18,6 +18,10 @@ Read `docs/PRD.md` (intent) and `docs/BACKLOG.md` (what to build, in order) befo
 
 ## Pushing when several agents work in parallel
 
+Every agent works on its **own** local branch (`git checkout -B <track>-work origin/main`, e.g.
+`core-work`). Worktrees must never share a branch: a commit in one would move HEAD in the
+others. Before every push, `git log origin/main..HEAD` must list only your own commits.
+
 ```bash
 npm run format && npm run verify
 git add -A && git commit -m "BJ-xxx: …"
