@@ -1,0 +1,449 @@
+{
+  "description": "Generated from packages/content/profanity/*.json by `npm run profanity -w @bokstavsjakt/content`. Do not edit. `pattern` is a POSIX/JS regex over token skeletons; the algorithm is in packages/content/test-vectors/profanity.json.",
+  "terms": [
+    {
+      "lang": "sv",
+      "term": "fitta",
+      "mode": "word",
+      "pattern": "^f+i+t{2,}a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "fittan",
+      "mode": "word",
+      "pattern": "^f+i+t{2,}a+n+$"
+    },
+    {
+      "lang": "sv",
+      "term": "fittor",
+      "mode": "word",
+      "pattern": "^f+i+t{2,}o+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "fittorna",
+      "mode": "word",
+      "pattern": "^f+i+t{2,}o+r+n+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "kuk",
+      "mode": "prefix",
+      "pattern": "^k+u+k+"
+    },
+    {
+      "lang": "sv",
+      "term": "knull",
+      "mode": "substring",
+      "pattern": "k+n+u+l{2,}"
+    },
+    {
+      "lang": "sv",
+      "term": "runka",
+      "mode": "word",
+      "pattern": "^r+u+n+k+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "runkar",
+      "mode": "word",
+      "pattern": "^r+u+n+k+a+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "runkade",
+      "mode": "word",
+      "pattern": "^r+u+n+k+a+d+e+$"
+    },
+    {
+      "lang": "sv",
+      "term": "runkat",
+      "mode": "word",
+      "pattern": "^r+u+n+k+a+t+$"
+    },
+    {
+      "lang": "sv",
+      "term": "hora",
+      "mode": "word",
+      "pattern": "^h+o+r+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "horan",
+      "mode": "word",
+      "pattern": "^h+o+r+a+n+$"
+    },
+    {
+      "lang": "sv",
+      "term": "horor",
+      "mode": "word",
+      "pattern": "^h+o+r+o+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "hororna",
+      "mode": "word",
+      "pattern": "^h+o+r+o+r+n+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "horunge",
+      "mode": "prefix",
+      "pattern": "^h+o+r+u+n+g+e+"
+    },
+    {
+      "lang": "sv",
+      "term": "porr",
+      "mode": "prefix",
+      "pattern": "^p+o+r{2,}"
+    },
+    {
+      "lang": "sv",
+      "term": "neger",
+      "mode": "word",
+      "pattern": "^n+e+g+e+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "negern",
+      "mode": "word",
+      "pattern": "^n+e+g+e+r+n+$"
+    },
+    {
+      "lang": "sv",
+      "term": "negrer",
+      "mode": "word",
+      "pattern": "^n+e+g+r+e+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "negrerna",
+      "mode": "word",
+      "pattern": "^n+e+g+r+e+r+n+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "blatte",
+      "mode": "word",
+      "pattern": "^b+l+a+t{2,}e+$"
+    },
+    {
+      "lang": "sv",
+      "term": "blatten",
+      "mode": "word",
+      "pattern": "^b+l+a+t{2,}e+n+$"
+    },
+    {
+      "lang": "sv",
+      "term": "blattar",
+      "mode": "word",
+      "pattern": "^b+l+a+t{2,}a+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "blattarna",
+      "mode": "word",
+      "pattern": "^b+l+a+t{2,}a+r+n+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "svartskalle",
+      "mode": "prefix",
+      "pattern": "^s+v+a+r+t+s+k+a+l{2,}e+"
+    },
+    {
+      "lang": "sv",
+      "term": "svartskallar",
+      "mode": "prefix",
+      "pattern": "^s+v+a+r+t+s+k+a+l{2,}a+r+"
+    },
+    {
+      "lang": "sv",
+      "term": "mongo",
+      "mode": "word",
+      "pattern": "^m+o+n+g+o+$"
+    },
+    {
+      "lang": "sv",
+      "term": "mongot",
+      "mode": "word",
+      "pattern": "^m+o+n+g+o+t+$"
+    },
+    {
+      "lang": "sv",
+      "term": "mongon",
+      "mode": "word",
+      "pattern": "^m+o+n+g+o+n+$"
+    },
+    {
+      "lang": "sv",
+      "term": "cpskadad",
+      "mode": "prefix",
+      "pattern": "^c+p+s+k+a+d+a+d+"
+    },
+    {
+      "lang": "sv",
+      "term": "cpunge",
+      "mode": "prefix",
+      "pattern": "^c+p+u+n+g+e+"
+    },
+    {
+      "lang": "sv",
+      "term": "bögjävel",
+      "mode": "prefix",
+      "pattern": "^b+ö+g+j+ä+v+e+l+"
+    },
+    {
+      "lang": "sv",
+      "term": "fittjävel",
+      "mode": "prefix",
+      "pattern": "^f+i+t{2,}j+ä+v+e+l+"
+    },
+    {
+      "lang": "sv",
+      "term": "rövhål",
+      "mode": "prefix",
+      "pattern": "^r+ö+v+h+å+l+"
+    },
+    {
+      "lang": "sv",
+      "term": "slyna",
+      "mode": "word",
+      "pattern": "^s+l+y+n+a+$"
+    },
+    {
+      "lang": "sv",
+      "term": "slynor",
+      "mode": "word",
+      "pattern": "^s+l+y+n+o+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "pattar",
+      "mode": "word",
+      "pattern": "^p+a+t{2,}a+r+$"
+    },
+    {
+      "lang": "sv",
+      "term": "pattarna",
+      "mode": "word",
+      "pattern": "^p+a+t{2,}a+r+n+a+$"
+    },
+    {
+      "lang": "en",
+      "term": "fuck",
+      "mode": "substring",
+      "pattern": "f+u+c+k+"
+    },
+    {
+      "lang": "en",
+      "term": "cunt",
+      "mode": "substring",
+      "pattern": "c+u+n+t+"
+    },
+    {
+      "lang": "en",
+      "term": "nigger",
+      "mode": "substring",
+      "pattern": "n+i+g{2,}e+r+"
+    },
+    {
+      "lang": "en",
+      "term": "nigga",
+      "mode": "substring",
+      "pattern": "n+i+g{2,}a+"
+    },
+    {
+      "lang": "en",
+      "term": "fag",
+      "mode": "word",
+      "pattern": "^f+a+g+$"
+    },
+    {
+      "lang": "en",
+      "term": "fags",
+      "mode": "word",
+      "pattern": "^f+a+g+s+$"
+    },
+    {
+      "lang": "en",
+      "term": "faggot",
+      "mode": "word",
+      "pattern": "^f+a+g{2,}o+t+$"
+    },
+    {
+      "lang": "en",
+      "term": "faggots",
+      "mode": "word",
+      "pattern": "^f+a+g{2,}o+t+s+$"
+    },
+    {
+      "lang": "en",
+      "term": "retard",
+      "mode": "word",
+      "pattern": "^r+e+t+a+r+d+$"
+    },
+    {
+      "lang": "en",
+      "term": "retards",
+      "mode": "word",
+      "pattern": "^r+e+t+a+r+d+s+$"
+    },
+    {
+      "lang": "en",
+      "term": "retarded",
+      "mode": "word",
+      "pattern": "^r+e+t+a+r+d+e+d+$"
+    },
+    {
+      "lang": "en",
+      "term": "whore",
+      "mode": "prefix",
+      "pattern": "^w+h+o+r+e+"
+    },
+    {
+      "lang": "en",
+      "term": "bitch",
+      "mode": "prefix",
+      "pattern": "^b+i+t+c+h+"
+    },
+    {
+      "lang": "en",
+      "term": "dickhead",
+      "mode": "prefix",
+      "pattern": "^d+i+c+k+h+e+a+d+"
+    },
+    {
+      "lang": "en",
+      "term": "cock",
+      "mode": "word",
+      "pattern": "^c+o+c+k+$"
+    },
+    {
+      "lang": "en",
+      "term": "cocks",
+      "mode": "word",
+      "pattern": "^c+o+c+k+s+$"
+    },
+    {
+      "lang": "en",
+      "term": "cocksucker",
+      "mode": "prefix",
+      "pattern": "^c+o+c+k+s+u+c+k+e+r+"
+    },
+    {
+      "lang": "en",
+      "term": "pussy",
+      "mode": "word",
+      "pattern": "^p+u+s{2,}y+$"
+    },
+    {
+      "lang": "en",
+      "term": "twat",
+      "mode": "prefix",
+      "pattern": "^t+w+a+t+"
+    },
+    {
+      "lang": "en",
+      "term": "wank",
+      "mode": "word",
+      "pattern": "^w+a+n+k+$"
+    },
+    {
+      "lang": "en",
+      "term": "wanker",
+      "mode": "prefix",
+      "pattern": "^w+a+n+k+e+r+"
+    },
+    {
+      "lang": "en",
+      "term": "wanking",
+      "mode": "word",
+      "pattern": "^w+a+n+k+i+n+g+$"
+    },
+    {
+      "lang": "en",
+      "term": "spic",
+      "mode": "word",
+      "pattern": "^s+p+i+c+$"
+    },
+    {
+      "lang": "en",
+      "term": "spics",
+      "mode": "word",
+      "pattern": "^s+p+i+c+s+$"
+    },
+    {
+      "lang": "en",
+      "term": "chink",
+      "mode": "word",
+      "pattern": "^c+h+i+n+k+$"
+    },
+    {
+      "lang": "en",
+      "term": "kike",
+      "mode": "word",
+      "pattern": "^k+i+k+e+$"
+    },
+    {
+      "lang": "en",
+      "term": "tranny",
+      "mode": "word",
+      "pattern": "^t+r+a+n{2,}y+$"
+    },
+    {
+      "lang": "en",
+      "term": "porn",
+      "mode": "prefix",
+      "pattern": "^p+o+r+n+"
+    },
+    {
+      "lang": "en",
+      "term": "blowjob",
+      "mode": "prefix",
+      "pattern": "^b+l+o+w+j+o+b+"
+    }
+  ],
+  "allow": [
+    {
+      "lang": "sv",
+      "word": "fittja",
+      "skeleton": "fittja"
+    },
+    {
+      "lang": "sv",
+      "word": "fittjabor",
+      "skeleton": "fittjabor"
+    },
+    {
+      "lang": "sv",
+      "word": "kukkola",
+      "skeleton": "kukkola"
+    },
+    {
+      "lang": "sv",
+      "word": "kukkolaforsen",
+      "skeleton": "kukkolaforsen"
+    },
+    {
+      "lang": "en",
+      "word": "scunthorpe",
+      "skeleton": "scunthorpe"
+    },
+    {
+      "lang": "en",
+      "word": "snigger",
+      "skeleton": "snigger"
+    },
+    {
+      "lang": "en",
+      "word": "sniggered",
+      "skeleton": "sniggered"
+    },
+    {
+      "lang": "en",
+      "word": "sniggering",
+      "skeleton": "sniggering"
+    }
+  ]
+}

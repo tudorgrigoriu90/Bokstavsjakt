@@ -1,4 +1,5 @@
 import type { LicenceEntry } from './licences';
+import { PROFANITY_LISTS } from './profanity';
 import { SV_CATEGORIES } from './sv/categories';
 
 /** Hand-maintained entries for assets that are not generated content bundles. */
@@ -64,6 +65,13 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
     count: SV_CATEGORIES.length,
     status: 'shipped',
   },
+  ...Object.values(PROFANITY_LISTS).map((list): LicenceEntry => ({
+    id: `content.profanity.${list.lang}`,
+    kind: 'content',
+    title: `Profanity term list (${list.lang})`,
+    ...list.meta,
+    status: 'shipped',
+  })),
 ];
 
 /** Every licence entry the app's licence screen and `docs/LICENSES.md` show. */

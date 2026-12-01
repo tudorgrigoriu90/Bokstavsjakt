@@ -1,0 +1,43 @@
+{
+  "lang": "en",
+  "meta": {
+    "source": "Bokstavsjakt project (compact hand-curated list, OQ-8)",
+    "licence": "LicenseRef-Original",
+    "url": null,
+    "retrieved": "2026-12-01",
+    "count": 29
+  },
+  "policy": "Blocks slurs and sexual/genital obscenities only. Mild expletives (shit, damn, hell, crap) are NOT blocked, and 'slut' is not listed because it is the everyday Swedish word for 'end'; see OQ-8.",
+  "terms": [
+    { "term": "fuck", "mode": "substring" },
+    { "term": "cunt", "mode": "substring" },
+    { "term": "nigger", "mode": "substring" },
+    { "term": "nigga", "mode": "substring" },
+    { "term": "fag", "mode": "word" },
+    { "term": "fags", "mode": "word" },
+    { "term": "faggot", "mode": "word" },
+    { "term": "faggots", "mode": "word" },
+    { "term": "retard", "mode": "word" },
+    { "term": "retards", "mode": "word" },
+    { "term": "retarded", "mode": "word" },
+    { "term": "whore", "mode": "prefix" },
+    { "term": "bitch", "mode": "prefix" },
+    { "term": "dickhead", "mode": "prefix" },
+    { "term": "cock", "mode": "word" },
+    { "term": "cocks", "mode": "word" },
+    { "term": "cocksucker", "mode": "prefix" },
+    { "term": "pussy", "mode": "word" },
+    { "term": "twat", "mode": "prefix" },
+    { "term": "wank", "mode": "word" },
+    { "term": "wanker", "mode": "prefix" },
+    { "term": "wanking", "mode": "word" },
+    { "term": "spic", "mode": "word" },
+    { "term": "spics", "mode": "word" },
+    { "term": "chink", "mode": "word" },
+    { "term": "kike", "mode": "word" },
+    { "term": "tranny", "mode": "word" },
+    { "term": "porn", "mode": "prefix" },
+    { "term": "blowjob", "mode": "prefix" }
+  ],
+  "allow": ["scunthorpe", "snigger", "sniggered", "sniggering"]
+}

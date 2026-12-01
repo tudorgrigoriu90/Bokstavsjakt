@@ -1,0 +1,131 @@
+{
+  "description": "containsProfanity / maskProfanity for the Swedish market (BJ-230). Shared by the TS matcher (packages/content) and SQL bj.is_profane / bj.mask_profanity. Algorithm: split the text on whitespace into tokens. For each token build its skeleton: 1) map leetspeak 0→o 3→e 4→a 5→s 7→t @→a $→s, and 1→i (a second variant uses 1→l); 2) game-core normalize(token, 'sv'); 3) delete every character that is not a Unicode letter. A run of two or more consecutive tokens whose skeletons are exactly one letter is joined into one virtual token ('f u c k'). A token is clean if its skeleton is empty or equals an allow-list word. Otherwise it is profane if any variant matches a term pattern from data/profanity.json: every letter run of length n in the term becomes 'x+' (n = 1) or 'x{n,}' (n ≥ 2); mode 'word' anchors both ends, 'prefix' the start, 'substring' none. maskProfanity replaces each profane token (or the whole joined run, including its inner spaces) with '****' and keeps all other characters as they are.",
+  "lang": "sv",
+  "cases": [
+    { "name": "empty string", "input": "", "profane": false, "masked": "" },
+    { "name": "plain Swedish", "input": "Hej på dig!", "profane": false, "masked": "Hej på dig!" },
+    {
+      "name": "Fittja (Stockholm suburb) is allowed",
+      "input": "Fittja",
+      "profane": false,
+      "masked": "Fittja"
+    },
+    {
+      "name": "slutet = 'the end'",
+      "input": "Det var slutet",
+      "profane": false,
+      "masked": "Det var slutet"
+    },
+    { "name": "sluta = 'stop'", "input": "Sluta nu", "profane": false, "masked": "Sluta nu" },
+    {
+      "name": "slut = 'over'",
+      "input": "Nu är det slut!",
+      "profane": false,
+      "masked": "Nu är det slut!"
+    },
+    {
+      "name": "mild swearing 'fan' is allowed (OQ-8)",
+      "input": "Fan också",
+      "profane": false,
+      "masked": "Fan också"
+    },
+    {
+      "name": "mild swearing 'jävlar' is allowed",
+      "input": "Jävlar!",
+      "profane": false,
+      "masked": "Jävlar!"
+    },
+    {
+      "name": "Kukkola (place in Haparanda) is allowed",
+      "input": "Kukkola",
+      "profane": false,
+      "masked": "Kukkola"
+    },
+    {
+      "name": "Scunthorpe is allowed",
+      "input": "Scunthorpe",
+      "profane": false,
+      "masked": "Scunthorpe"
+    },
+    { "name": "Niger the country", "input": "Niger", "profane": false, "masked": "Niger" },
+    { "name": "Nigeria the country", "input": "Nigeria", "profane": false, "masked": "Nigeria" },
+    { "name": "niga = 'curtsy'", "input": "Hon nigade", "profane": false, "masked": "Hon nigade" },
+    { "name": "fagott = bassoon", "input": "Fagott", "profane": false, "masked": "Fagott" },
+    { "name": "Fanta", "input": "Fanta", "profane": false, "masked": "Fanta" },
+    { "name": "fitness", "input": "Fitness", "profane": false, "masked": "Fitness" },
+    { "name": "horisont is not hora", "input": "Horisont", "profane": false, "masked": "Horisont" },
+    { "name": "cocktail is not cock", "input": "Cocktail", "profane": false, "masked": "Cocktail" },
+    {
+      "name": "Hitchcock is not cock (word mode)",
+      "input": "Hitchcock",
+      "profane": false,
+      "masked": "Hitchcock"
+    },
+    {
+      "name": "Spicy is not spic (word mode)",
+      "input": "Spicy",
+      "profane": false,
+      "masked": "Spicy"
+    },
+    {
+      "name": "numbers stay clean",
+      "input": "Runda 3 av 10",
+      "profane": false,
+      "masked": "Runda 3 av 10"
+    },
+    { "name": "Swedish obscenity", "input": "fitta", "profane": true, "masked": "****" },
+    { "name": "upper case", "input": "FITTA", "profane": true, "masked": "****" },
+    { "name": "inflected form", "input": "din fittan", "profane": true, "masked": "din ****" },
+    { "name": "prefix term with suffix", "input": "kukar", "profane": true, "masked": "****" },
+    {
+      "name": "substring inside compound",
+      "input": "knullrufs",
+      "profane": true,
+      "masked": "****"
+    },
+    { "name": "Swedish slur", "input": "blatte", "profane": true, "masked": "****" },
+    { "name": "English obscenity", "input": "fuck", "profane": true, "masked": "****" },
+    {
+      "name": "English inside a sentence keeps the rest",
+      "input": "Vad i fuck, Kalle?",
+      "profane": true,
+      "masked": "Vad i **** Kalle?"
+    },
+    { "name": "substring inflection", "input": "motherfucking", "profane": true, "masked": "****" },
+    { "name": "repeated letters", "input": "fuuuuuck", "profane": true, "masked": "****" },
+    {
+      "name": "repeated double letters",
+      "input": "fiiittttaaa",
+      "profane": true,
+      "masked": "****"
+    },
+    { "name": "leetspeak 0 and 1", "input": "f1tt4", "profane": true, "masked": "****" },
+    { "name": "leetspeak 1 as l", "input": "b1atte", "profane": true, "masked": "****" },
+    { "name": "leetspeak @ and $", "input": "$p1c", "profane": true, "masked": "****" },
+    { "name": "leetspeak 3 and 5", "input": "n1gg3r5", "profane": true, "masked": "****" },
+    { "name": "dotted separators", "input": "f.u.c.k", "profane": true, "masked": "****" },
+    { "name": "mixed separators", "input": "c-u_n*t", "profane": true, "masked": "****" },
+    {
+      "name": "spaced letters",
+      "input": "du f u c k och",
+      "profane": true,
+      "masked": "du **** och"
+    },
+    { "name": "diacritics are folded", "input": "fück", "profane": true, "masked": "****" },
+    { "name": "edge punctuation", "input": "(cunt)", "profane": true, "masked": "****" },
+    { "name": "two hits", "input": "hora och bitch", "profane": true, "masked": "**** och ****" },
+    {
+      "name": "whitespace is kept",
+      "input": "  hej\tfuck  ",
+      "profane": true,
+      "masked": "  hej\t****  "
+    },
+    { "name": "English slur word mode", "input": "faggot", "profane": true, "masked": "****" },
+    {
+      "name": "Swedish compound slur",
+      "input": "svartskallarna",
+      "profane": true,
+      "masked": "****"
+    }
+  ]
+}

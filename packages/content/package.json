@@ -8,9 +8,13 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "jest --coverage",
-    "licenses": "tsx scripts/gen-licenses.ts"
+    "licenses": "tsx scripts/gen-licenses.ts",
+    "profanity": "tsx scripts/gen-profanity.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15"
+  },
+  "dependencies": {
+    "@bokstavsjakt/game-core": "0.1.0"
   }
 }

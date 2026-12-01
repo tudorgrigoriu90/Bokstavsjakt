@@ -55,6 +55,26 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 
 ## Game content
 
+### Profanity term list (en)
+
+- **Id:** `content.profanity.en`
+- **Licence:** Original work, owned by the Bokstavsjakt project (`LicenseRef-Original`)
+- **Source:** Bokstavsjakt project (compact hand-curated list, OQ-8)
+- **URL:** n/a
+- **Retrieved:** 2026-12-01
+- **Items:** 29
+- **Status:** shipped
+
+### Profanity term list (sv)
+
+- **Id:** `content.profanity.sv`
+- **Licence:** Original work, owned by the Bokstavsjakt project (`LicenseRef-Original`)
+- **Source:** Bokstavsjakt project (compact hand-curated list, OQ-8)
+- **URL:** n/a
+- **Retrieved:** 2026-12-01
+- **Items:** 38
+- **Status:** shipped
+
 ### Swedish category library
 
 - **Id:** `content.sv.categories`

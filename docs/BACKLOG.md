@@ -1456,7 +1456,7 @@
 ### BJ-230 · Profanity filter (sv + en term lists as data, core matcher incl. leetspeak, mask `****`) in TS and SQL
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (content done)
 - **Depends on:** BJ-105
 - **Requirements:** FR-090, CNT-5, LEG-3
 - **Labels:** core, moderation · **Track:** CORE+CONTENT+DB
