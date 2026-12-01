@@ -390,7 +390,7 @@
 ### BJ-121 · Licence tracking: `docs/LICENSES.md` generated from content metadata; fonts/avatars/sounds entries
 
 - **Type:** Story · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** LEG-5, CNT-3
 - **Labels:** content, legal · **Track:** CONTENT

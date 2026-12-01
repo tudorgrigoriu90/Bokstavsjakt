@@ -1,0 +1,16 @@
+{
+  "name": "@bokstavsjakt/content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Game content as data: categories, dictionaries, profanity lists, avatars, phrases, packs (PRD §10, FR-161).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "jest --coverage",
+    "licenses": "tsx scripts/gen-licenses.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
