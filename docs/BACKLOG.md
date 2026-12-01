@@ -275,7 +275,7 @@
 ### BJ-114 · Supabase SQL test harness: plain Postgres, auth/realtime/cron shims, migration runner, Jest helpers (asUser), CI Postgres service
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** §13 SQL, NFR-MAINT-2
 - **Labels:** backend, sql, ci · **Track:** DB

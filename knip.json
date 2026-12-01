@@ -16,6 +16,10 @@
       "ignoreDependencies": ["babel-preset-expo", "expo-updates"],
       "entry": ["app/**/*.tsx", "src/**/*.test.{ts,tsx}", "test/**/*.{ts,tsx}"],
       "project": ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}", "test/**/*.{ts,tsx}"]
+    },
+    "supabase": {
+      "entry": ["tests/**/*.test.ts"],
+      "project": ["tests/**/*.ts"]
     }
   }
 }

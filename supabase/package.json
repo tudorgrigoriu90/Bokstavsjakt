@@ -1,0 +1,14 @@
+{
+  "name": "@bokstavsjakt/supabase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Supabase backend: SQL migrations, RPCs, RLS and their tests (PRD §12, ADR-0006).",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "jest --coverage --maxWorkers=3"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1"
+  }
+}

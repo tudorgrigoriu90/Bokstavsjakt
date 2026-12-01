@@ -1,0 +1,180 @@
+import { randomBytes, randomUUID } from 'node:crypto';
+import { Pool } from 'pg';
+import type { PoolClient, QueryResultRow } from 'pg';
+import { pgConfig } from './config';
+import { createDatabase, dropDatabase } from './databases';
+
+export type Role = 'postgres' | 'authenticated' | 'anon' | 'service_role';
+
+/** Runs one SQL statement inside the current role/claims transaction. */
+export type Query = <R extends QueryResultRow = QueryResultRow>(
+  text: string,
+  params?: unknown[],
+) => Promise<R[]>;
+
+/** A captured `realtime.send` call (see tests/shims/02_realtime.sql). */
+export interface Broadcast {
+  id: number;
+  topic: string;
+  event: string;
+  private: boolean;
+  payload: { type: string; roomId: string; stateVersion: number; payload: unknown };
+}
+
+/** An RPC failure as the client sees it: `error.message` is the API.md §5 code. */
+export interface RpcError {
+  code: string;
+  detail: string | undefined;
+  sqlState: string | undefined;
+}
+
+/**
+ * The test clock. Unset, `bj.now()` is the real transaction time. Set, every query of this
+ * TestDb runs with `bj.test_now` so deadlines, grace periods and rate limits can be crossed
+ * deterministically.
+ */
+export class Clock {
+  private current: Date | null = null;
+
+  /** Freezes time at `at` (default: the real current time). */
+  set(at: Date | string = new Date()): Date {
+    this.current = new Date(at);
+    return this.current;
+  }
+
+  /** Moves the frozen time forward (freezing it at the real time first if needed). */
+  advance(seconds: number): Date {
+    const base = this.current ?? new Date();
+    this.current = new Date(base.getTime() + seconds * 1000);
+    return this.current;
+  }
+
+  reset(): void {
+    this.current = null;
+  }
+
+  now(): Date | null {
+    return this.current;
+  }
+}
+
+/** Template database built by tests/global-setup.ts for this run. */
+function templateName(env: NodeJS.ProcessEnv): string {
+  const name = env.BJ_TEMPLATE_DB;
+  if (!name)
+    throw new Error('BJ_TEMPLATE_DB is not set: run the suite through jest (global setup)');
+  return name;
+}
+
+export class TestDb {
+  readonly clock = new Clock();
+  private readonly pool: Pool;
+
+  constructor(readonly name: string) {
+    this.pool = new Pool({ ...pgConfig(name), max: 12 });
+  }
+
+  private async run<T>(
+    role: Role,
+    claims: Record<string, unknown> | null,
+    fn: (q: Query) => Promise<T>,
+  ): Promise<T> {
+    const client: PoolClient = await this.pool.connect();
+    try {
+      await client.query('begin');
+      const now = this.clock.now();
+      await client.query(
+        "select set_config('request.jwt.claims', $1, true), set_config('bj.test_now', $2, true)",
+        [claims ? JSON.stringify(claims) : '', now ? now.toISOString() : ''],
+      );
+      if (role !== 'postgres') await client.query(`set local role ${role}`);
+      const q: Query = async (text, params) => (await client.query(text, params)).rows;
+      const result = await fn(q);
+      await client.query('commit');
+      return result;
+    } catch (error) {
+      await client.query('rollback');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  /** Runs `fn` as the superuser (bypasses RLS; for arranging and inspecting state). */
+  admin<T>(fn: (q: Query) => Promise<T>): Promise<T> {
+    return this.run('postgres', null, fn);
+  }
+
+  /** One superuser statement. */
+  sql<R extends QueryResultRow = QueryResultRow>(text: string, params?: unknown[]): Promise<R[]> {
+    return this.admin((q) => q<R>(text, params));
+  }
+
+  /** Runs `fn` as Supabase's `authenticated` role with the JWT of user `uid`. */
+  asUser<T>(uid: string, fn: (q: Query) => Promise<T>): Promise<T> {
+    return this.run('authenticated', { sub: uid, role: 'authenticated', is_anonymous: true }, fn);
+  }
+
+  asAnon<T>(fn: (q: Query) => Promise<T>): Promise<T> {
+    return this.run('anon', { role: 'anon' }, fn);
+  }
+
+  asService<T>(fn: (q: Query) => Promise<T>): Promise<T> {
+    return this.run('service_role', { role: 'service_role' }, fn);
+  }
+
+  /** Calls `public.<name>(p jsonb)` the way `supabase.rpc(name, { p })` does, as `uid`. */
+  async rpc<T = Record<string, unknown>>(uid: string, name: string, p: unknown = {}): Promise<T> {
+    if (!/^[a-z_][a-z0-9_]*$/.test(name)) throw new Error(`bad rpc name: ${name}`);
+    const rows = await this.asUser(uid, (q) =>
+      q<{ r: T }>(`select public.${name}($1::jsonb) as r`, [JSON.stringify(p)]),
+    );
+    return (rows[0] as { r: T }).r;
+  }
+
+  /** Calls an RPC that must fail and returns its error code (rejects if it succeeds). */
+  async rpcError(uid: string, name: string, p: unknown): Promise<RpcError> {
+    let result: unknown;
+    try {
+      result = await this.rpc(uid, name, p);
+    } catch (error) {
+      const e = error as { message: string; detail?: string; code?: string };
+      return { code: e.message, detail: e.detail || undefined, sqlState: e.code };
+    }
+    throw new Error(`expected ${name} to fail, but it returned ${JSON.stringify(result)}`);
+  }
+
+  /** Creates an anonymous auth user and returns its id. */
+  async createUser(): Promise<string> {
+    const id = randomUUID();
+    await this.sql('insert into auth.users (id) values ($1)', [id]);
+    return id;
+  }
+
+  /** Captured broadcasts in send order, optionally only those of one topic. */
+  async broadcasts(topic?: string): Promise<Broadcast[]> {
+    return this.sql<Broadcast>(
+      `select id::int, topic, event, private, payload from realtime.messages
+        where $1::text is null or topic = $1 order by id`,
+      [topic ?? null],
+    );
+  }
+
+  async clearBroadcasts(): Promise<void> {
+    await this.sql('delete from realtime.messages');
+  }
+
+  /** Closes the pool and drops the database. */
+  async close(): Promise<void> {
+    await this.pool.end();
+    await dropDatabase(this.name);
+  }
+}
+
+/** Creates a fresh, uniquely named database copied from this run's migrated template. */
+export async function openTestDb(env: NodeJS.ProcessEnv = process.env): Promise<TestDb> {
+  const template = templateName(env);
+  const name = `${template.replace(/^bj_tpl_/, 'bj_t_')}_${randomBytes(4).toString('hex')}`;
+  await createDatabase(name, template);
+  return new TestDb(name);
+}
