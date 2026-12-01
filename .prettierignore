@@ -9,4 +9,3 @@ package-lock.json
 docs/PRD.md
 *.min.js
 pipeline/out
-docs/.backlog-outline.md

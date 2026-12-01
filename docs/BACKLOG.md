@@ -1,0 +1,2476 @@
+# Bokstavsjakt · Backlog
+
+> Source: `docs/PRD.md` v1.1 (§20 format). Project key **BJ**. 134 stories/tasks in 20 epics, 333 SP in total.
+> Generated from the orchestrator outline; from now on this file is edited by hand, one status change per push.
+
+## How to use this backlog
+
+1. Work **one story per push**, in dependency order (see the [Phase summary](#phase-summary), which lists keys in an order where every story comes after its dependencies). A story is _Ready_ when its dependencies are DONE, its criteria are testable, a wireframe exists for UI stories (BJ-122) and no licence/cost question is open (PRD §14.6).
+2. **Tests first** (PRD §14.1): turn each acceptance criterion into a failing test, then implement. The "Tests (write first)" line says where those tests live.
+3. The commit subject starts with the key (`BJ-150: …`). The same push sets the story's **Status** (`TODO → DONE`, or `BLOCKED (reason)`).
+4. New work gets the next free key (currently **BJ-336**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
+5. Error codes in criteria are the exact strings of `docs/API.md` §5 (e.g. `pro_required`, `room_full`, `wrong_password`, `rate_limited`, `invalid_settings`, `not_host`, `too_late`, `custom_category_limit`, `set_limit`, `pack_required`).
+6. **Definition of Done** for every story is PRD §14.7 (all criteria true and tested, coverage thresholds hold, docs updated, no warnings, no secrets, cost invariant, backlog updated, clean tree) plus the §14.13 invariants.
+
+**Status legend:** `TODO` not started · `IN-PROGRESS` being built · `BLOCKED (reason)` cannot proceed, reason stated · `DONE` merged on `main` with CI green.
+
+**Tracks** (who builds it; a story with `A+B` touches both):
+
+| Track    | Owner / path                              | Scope                                                              |
+| -------- | ----------------------------------------- | ------------------------------------------------------------------ |
+| ORCH     | Orchestrator                              | Repo tooling, CI, cross-cutting checks and reviews                 |
+| CORE     | `packages/game-core`, `packages/protocol` | Pure rules, JSON test vectors, zod schemas (100 % coverage)        |
+| DB       | `supabase/`                               | Migrations, RLS, RPCs, Edge Functions, pg_cron, SQL tests          |
+| APP      | `app/`                                    | Expo screens, client state, realtime client (≥ 95 % coverage)      |
+| CONTENT  | `packages/content`, `pipeline/`           | Categories, dictionaries, profanity lists, avatars, sounds         |
+| DOCS     | `docs/`, `web/`                           | ADRs, runbooks, privacy, capacity/costs, GitHub Pages, wireframes  |
+| DIRECTOR | Product owner (human)                     | Accounts, store, legal, prices, approvals (**Assignee: Director**) |
+
+**Types:** `Story` (user-visible or system behaviour, TDD) · `Task` (docs, process or Director work). **Priority:** Highest > High > Medium > Low. **Estimate:** story points 1/2/3/5 (nothing above 5).
+
+## Epics
+
+| Epic                                                           | Name                                          | Phases        | Stories | SP  | FRs covered                                                                                                                    |
+| -------------------------------------------------------------- | --------------------------------------------- | ------------- | ------- | --- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [BJ-E00](#bj-e00--foundations)                                 | Foundations                                   | 0             | 24      | 60  | FR-011, FR-020, FR-021, FR-028, FR-052, FR-061, FR-095, FR-140, FR-160, FR-161                                                 |
+| [BJ-E01](#bj-e01--onboarding-and-identity)                     | Onboarding and identity                       | MVP, v1.1     | 8       | 19  | FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-080, FR-090                                                                 |
+| [BJ-E02](#bj-e02--home-and-navigation)                         | Home and navigation                           | MVP, v1.1     | 4       | 8   | FR-010, FR-011, FR-012, FR-124                                                                                                 |
+| [BJ-E03](#bj-e03--rooms-and-lobby)                             | Rooms and lobby                               | MVP, v2       | 11      | 36  | FR-002, FR-005, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-029, FR-061, FR-092, FR-123, FR-124 |
+| [BJ-E04](#bj-e04--round-play)                                  | Round play                                    | MVP           | 7       | 18  | FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-090                                                                         |
+| [BJ-E05](#bj-e05--validation)                                  | Validation                                    | MVP, v1.1     | 5       | 14  | FR-040, FR-041, FR-042, FR-043, FR-052                                                                                         |
+| [BJ-E06](#bj-e06--results)                                     | Results                                       | MVP           | 3       | 5   | FR-050, FR-051                                                                                                                 |
+| [BJ-E07](#bj-e07--categories-and-packs-paid-custom-categories) | Categories and packs (paid custom categories) | MVP, v1.1     | 7       | 19  | FR-060, FR-061, FR-062, FR-063, FR-064, FR-090, FR-121, FR-123, FR-124                                                         |
+| [BJ-E08](#bj-e08--solo-modes-and-sharing)                      | Solo modes and sharing                        | MVP, v2       | 10      | 32  | FR-070, FR-071, FR-072, FR-073, FR-074, FR-075, FR-076, FR-077                                                                 |
+| [BJ-E09](#bj-e09--social)                                      | Social                                        | MVP, v2       | 4       | 13  | FR-080, FR-081, FR-082, FR-083, FR-084, FR-092                                                                                 |
+| [BJ-E10](#bj-e10--moderation-and-safety)                       | Moderation and safety                         | MVP           | 6       | 12  | FR-090, FR-091, FR-092, FR-093, FR-094, FR-095                                                                                 |
+| [BJ-E11](#bj-e11--notifications)                               | Notifications                                 | MVP, v2       | 2       | 5   | FR-100, FR-101                                                                                                                 |
+| [BJ-E12](#bj-e12--settings-privacy-and-account)                | Settings, privacy and account                 | MVP           | 5       | 11  | FR-095, FR-110, FR-111, FR-112, FR-113                                                                                         |
+| [BJ-E13](#bj-e13--purchases)                                   | Purchases                                     | MVP           | 4       | 9   | FR-028, FR-120, FR-121, FR-122, FR-123, FR-124                                                                                 |
+| [BJ-E14](#bj-e14--statistics)                                  | Statistics                                    | MVP, v1.1     | 3       | 7   | FR-130, FR-131                                                                                                                 |
+| [BJ-E15](#bj-e15--platforms)                                   | Platforms                                     | MVP, v1.1, v2 | 3       | 10  | FR-140, FR-141, FR-142                                                                                                         |
+| [BJ-E16](#bj-e16--school-mode-v2)                              | School mode (v2)                              | v2            | 3       | 11  | FR-150, FR-151, FR-152                                                                                                         |
+| [BJ-E17](#bj-e17--localisation)                                | Localisation                                  | v2            | 1       | 5   | FR-161, FR-162                                                                                                                 |
+| [BJ-E18](#bj-e18--release-and-store)                           | Release and store                             | MVP           | 9       | 11  | FR-095, FR-140, FR-160                                                                                                         |
+| [BJ-E19](#bj-e19--quality-and-nfr-verification)                | Quality and NFR verification                  | MVP           | 15      | 28  | FR-025, FR-029, FR-080                                                                                                         |
+
+---
+
+## BJ-E00 · Foundations
+
+> Goal: a green, verified monorepo with the pure game rules, protocol, SQL harness, schema, app shell, design system, i18n and public web pages. Covers FR-011, FR-020, FR-021, FR-028, FR-052, FR-061, FR-095, FR-140, FR-160, FR-161. Also NFR-SEC-1, NFR-SEC-6, NFR-SEC-8, NFR-SEC-9, NFR-PRIV-4, NFR-ACC-2, NFR-COMP-1, NFR-MAINT-1, NFR-MAINT-2, NFR-MAINT-3, NFR-MAINT-4, NFR-MAINT-5, NFR-MAINT-6, LEG-1, LEG-5, CNT-3.
+
+### BJ-101 · Import PRD, create backlog, open questions, ADR template
+
+- **Type:** Task · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** none
+- **Requirements:** §0, NFR-MAINT-4
+- **Labels:** docs · **Track:** ORCH
+- **Description:** Task: turn the PRD into the working backlog (`docs/BACKLOG.md`), seed `docs/OPEN-QUESTIONS.md` and add the ADR template, so every later push has a single source of truth (PRD §0).
+- **Acceptance criteria:**
+  1. `docs/BACKLOG.md` follows the §20 format: every story has Type/Priority/Phase/Estimate, Status, Depends on, Requirements, Labels + Track, Description, 3–7 acceptance criteria, "Tests (write first)" and DoD §14.7.
+  2. The traceability matrix maps every `FR-`, `NFR-`, `LEG-` and `CNT-` ID found in `docs/PRD.md` to ≥ 1 story; a coverage script reports 100 % and 0 unknown IDs.
+  3. No estimate is above 5 SP; dependencies form an acyclic graph and no story depends on a story of a later phase.
+  4. `docs/OPEN-QUESTIONS.md` lists each ambiguity with the safest reversible choice taken; `docs/adr/0000-template.md` has Status, Context, Decision, Consequences, Alternatives.
+- **Tests (write first):** Traceability/dependency check script (moved into `npm run verify` by BJ-102 as `scripts/check-backlog.mjs`).
+- **Definition of Done:** §14.7
+
+### BJ-102 · Monorepo tooling: npm workspaces, TS strict, ESLint zero-warnings, Prettier, Jest, `npm run verify`, CI workflow, secret scan, audit gate, unused-exports check
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 5 SP
+- **Status:** IN-PROGRESS
+- **Depends on:** BJ-101
+- **Requirements:** NFR-MAINT-1, NFR-MAINT-3, NFR-MAINT-5, NFR-MAINT-6, NFR-SEC-6, NFR-SEC-8
+- **Labels:** infra, ci · **Track:** ORCH
+- **Description:** As the builder, I want one `npm run verify` gate that runs identically locally and in CI, so a broken change never reaches `main` (PRD §14.4).
+- **Acceptance criteria:**
+  1. npm workspaces (`packages/*`, `app`, `supabase`, `pipeline`); `tsconfig.base.json` has `strict` + `noUncheckedIndexedAccess`; `npm run typecheck` covers every workspace.
+  2. `eslint . --max-warnings 0` and `prettier --check .` run in verify; a fixture with one lint warning makes verify exit non-zero.
+  3. Jest coverage thresholds: 100 % (statements, branches, functions, lines) for `game-core`, `protocol` and server code; ≥ 95 % for `app`; dropping below fails the run.
+  4. GitHub Actions runs verify on every push to `main`, plus `audit:gate` (`npm audit`; every accepted advisory in `audit-accepted.json` needs a written `reason`) and the secret scan; a planted `sb_secret_…` string fails CI.
+  5. `knip` fails on an unused export or unused dependency; `scripts/check-backlog.mjs` (traceability + DAG) runs in verify.
+  6. Each production dependency is listed in `docs/DEPENDENCIES.md` with licence, size and reason; a check fails on an unlisted dependency (NFR-MAINT-5).
+- **Tests (write first):** Script-level tests for `check-secrets`, `audit-gate`, `check-i18n` and `check-backlog` with passing and failing fixtures.
+- **Definition of Done:** §14.7
+
+### BJ-103 · ADRs: 0001 stack, 0002 client state (Zustand), 0003 payments (RevenueCat), 0004 environments (prod + flags), 0005 local notifications for reminders, 0006 SQL test harness on plain Postgres
+
+- **Type:** Task · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-101
+- **Requirements:** NFR-MAINT-4, D4, D6
+- **Labels:** docs, adr · **Track:** DOCS
+- **Description:** Task: record the architecture decisions already taken in the PRD as ADRs, so later agents do not re-litigate them (NFR-MAINT-4).
+- **Acceptance criteria:**
+  1. `docs/adr/0001-stack.md` (Expo + Supabase, RPC-first), `0002-client-state.md` (Zustand), `0003-payments.md` (RevenueCat, D4 default), `0004-environments.md` (single prod project + `app_config` flags unless a second free project exists, D6), `0005-local-reminders.md` (local scheduled notifications, OQ-2), `0006-sql-test-harness.md` (plain Postgres 16 + shims, OQ-3).
+  2. Each ADR uses the template headings, has Status `Accepted` and lists ≥ 1 rejected alternative with the reason.
+  3. `docs/OPEN-QUESTIONS.md` rows OQ-2, OQ-3, OQ-6 link to their ADR.
+- **Tests (write first):** Docs check: every `docs/adr/*.md` contains the five template headings (part of `check-backlog`).
+- **Definition of Done:** §14.7
+
+### BJ-104 · game-core: alphabets and default letter pools per language (sv first)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** §6.1, FR-161
+- **Labels:** core · **Track:** CORE
+- **Description:** As the game engine, I want alphabets and letter pools as per-language data, so Swedish is correct today and new languages are content additions (G5).
+- **Acceptance criteria:**
+  1. `alphabet('sv')` returns the 29 letters A–Z, Å, Ä, Ö in Swedish collation order; Å, Ä and Ö are distinct entries.
+  2. `defaultPool('sv')` has 25 letters: everything except Q, W, X, Z; Å, Ä and Ö are included.
+  3. A pool that is empty or contains a letter outside the alphabet is rejected by `validatePool` (`invalid_settings`).
+  4. The language definition (alphabet, default pool, never-fold letters å/ä/ö, articles "en", "ett", "the") lives in a JSON data file; a fixture language loads without code changes.
+- **Tests (write first):** Unit tests plus `test-vectors/alphabet.json` (shared with SQL in BJ-116).
+- **Definition of Done:** §14.7
+
+### BJ-105 · game-core: answer normalisation + JSON test vectors
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-104
+- **Requirements:** §6.5
+- **Labels:** core · **Track:** CORE
+- **Description:** As a player, I want answers compared the Swedish way, so "Göteborg" and "göteborg" match while å/ä/ö are never folded (§6.5).
+- **Acceptance criteria:**
+  1. `normalize` applies Unicode NFC, then sv-SE lower-casing ("ÅSA" → "åsa").
+  2. It trims, collapses internal whitespace and strips leading/trailing punctuation (" ¡Malmö!! " → "malmö").
+  3. Non-Swedish diacritics fold (é→e, è→e, ü→u, ø→ö, æ→ä); å, ä, ö never fold ("Ål" stays "ål").
+  4. A leading article "en", "ett" or "the" is removed for comparison only ("en älg" → "älg"; "Enköping" unchanged).
+  5. `test-vectors/normalize.json` holds ≥ 30 pinned cases; the original text is never altered for display.
+- **Tests (write first):** Vector-driven Jest tests at 100 % coverage; the same JSON is consumed by the SQL suite in BJ-116.
+- **Definition of Done:** §14.7
+
+### BJ-106 · game-core: duplicate matching (Damerau-Levenshtein OSA, ≥6 chars, ≤1) + vectors
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-105
+- **Requirements:** §6.5
+- **Labels:** core · **Track:** CORE
+- **Description:** As a player, I want obvious typos of longer words treated as the same answer, so shared answers score 5 fairly (§6.5 rule 5).
+- **Acceptance criteria:**
+  1. `isSameAnswer(a, b)` is true when the normalised forms are equal.
+  2. It is also true when both normalised forms have ≥ 6 characters (code points) and their Damerau-Levenshtein (optimal string alignment) distance is ≤ 1.
+  3. Pinned: "Göteborg"/"Goteborg" same; "Ål"/"Al" different; "Malmö"/"Malmo" different (5 chars); "Stockhlom"/"Stockholm" same (transposition); distance 2 different.
+  4. `groupDuplicates(answers)` returns deterministic groups (connected components of `isSameAnswer`, ordered by first occurrence, OQ-26) used for "×N" badges and scoring.
+- **Tests (write first):** `test-vectors/same-answer.json` and `grouping.json`, run in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-107 · game-core: answer sanitisation (trim, collapse, 40 chars) and first-letter rule + vectors for every letter incl. Å/Ä/Ö vs A/O
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-105
+- **Requirements:** §6.4
+- **Labels:** core · **Track:** CORE
+- **Description:** As a player, I want answers cleaned and the first-letter rule applied automatically, so "Åmål" never counts for A (§6.4).
+- **Acceptance criteria:**
+  1. `sanitizeAnswer` trims and collapses whitespace; answers longer than 40 characters are rejected by the schema (`invalid_payload`), inputs cap at 40.
+  2. `startsWithLetter(answer, letter)` is checked after normalisation: "Ål" valid for Å not A, "Örebro" valid for Ö not O, "Ett äpple" valid for Ä.
+  3. A wrong-letter answer gets `autoInvalidReason = 'wrong_letter'` (shown "fel bokstav", struck through, not reportable); an empty answer gets status `empty`, scores 0 and is hidden from validation.
+  4. Vectors cover every letter of the sv alphabet, including Å/Ä/Ö versus A/O.
+- **Tests (write first):** `test-vectors/first-letter.json` (≥ 60 cases) shared with SQL.
+- **Definition of Done:** §14.7
+
+### BJ-108 · game-core: letter draw without repetition until pool exhausted (injectable RNG)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-104
+- **Requirements:** §6.1
+- **Labels:** core · **Track:** CORE
+- **Description:** As a player, I want a fair letter draw that does not repeat, so games feel varied (§6.1).
+- **Acceptance criteria:**
+  1. `drawLetter(pool, used, rng)` draws uniformly from `pool − used`; with an injected seeded RNG the result is deterministic.
+  2. No letter repeats within a game until the pool is exhausted; then `used` resets and drawing continues.
+  3. Over 100 000 seeded draws from the default sv pool each letter's frequency is within ±5 % of uniform.
+  4. An empty pool throws `invalid_settings`; the production RNG adapter is cryptographic (server: `gen_random_bytes`).
+- **Tests (write first):** Unit tests with a seeded RNG and a distribution test.
+- **Definition of Done:** §14.7
+
+### BJ-109 · game-core: validity decision (>50 % eligible reviewers, ties valid, self-report ignored, host override) + vectors
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** §6.6
+- **Labels:** core · **Track:** CORE
+- **Description:** As a player, I want a clear majority rule for reported answers, so validation is fair in rooms of 2 to 50 (§6.6).
+- **Acceptance criteria:**
+  1. An answer is invalid iff reports > 50 % of eligible reviewers (active players other than the author); exactly 50 % stays valid.
+  2. 2 players: one report invalidates; 5 players: 3 of 4 reports invalidate (Gherkin §18), 2 of 4 do not; 50 players: 25 of 49 invalidate, 24 do not.
+  3. Self-reports and reports from non-eligible players (left, late joiners not in the round) are ignored.
+  4. Auto-invalid answers stay invalid and cannot be reported; a host override (valid/invalid) beats reports.
+- **Tests (write first):** `test-vectors/validity.json` covering 2, 3, 4 and 50 players, ties, self-report and override.
+- **Definition of Done:** §14.7
+
+### BJ-110 · game-core: category scoring (10/5/0, optional 15 sole survivor), round/game totals, shared placements + vectors
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-106, BJ-109
+- **Requirements:** §6.7, FR-052
+- **Labels:** core · **Track:** CORE
+- **Description:** As a player, I want scoring computed exactly per §6.7, so results are predictable and identical on client and server.
+- **Acceptance criteria:**
+  1. Valid and unique in the category → 10; valid and shared with ≥ 1 other player (per `isSameAnswer`) → 5; invalid, empty or wrong letter → 0.
+  2. With "Ensam kvar" on, a category where exactly one player has a valid answer scores 15 for that answer; off by default.
+  3. Round total = sum over categories; game total = sum over rounds.
+  4. Placements use shared ranks for ties (scores 50, 50, 40 → places 1, 1, 3).
+  5. Invalid answers never make a valid answer "shared".
+- **Tests (write first):** `test-vectors/scoring.json` (unique, shared, invalid, empty, 15-point rule, ties), run in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-111 · game-core: room state machine guard `nextState` + vectors
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** §6.9
+- **Labels:** core · **Track:** CORE
+- **Description:** As the server, I want one guard that knows every legal room transition, so no room can enter an impossible state (§6.9).
+- **Acceptance criteria:**
+  1. `nextState(state, event, ctx)` allows exactly the transitions of the §6.9 diagram; any other pair returns `wrong_state`.
+  2. LOBBY → LETTER_REVEAL requires a host request and ≥ 2 players (`not_enough_players`).
+  3. COLLECTING → VALIDATING only when `now ≥ deadline + 3 s`; ROUND_RESULTS goes to LETTER_REVEAL if rounds remain, else GAME_OVER.
+  4. LOBBY → CLOSED when empty or idle 30 min; GAME_OVER → CLOSED after 30 min idle; GAME_OVER → LOBBY on rematch.
+  5. Every accepted transition returns `stateVersion + 1`.
+- **Tests (write first):** `test-vectors/state-machine.json` enumerating all state × event pairs.
+- **Definition of Done:** §14.7
+
+### BJ-112 · game-core: room settings model, defaults, free/Pro limits, room code alphabet + generator, password rules
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-104
+- **Requirements:** FR-020, FR-021, FR-028, FR-061, §8.2
+- **Labels:** core · **Track:** CORE
+- **Description:** As a host, I want one settings model with defaults and free/Pro limits, so client and server agree on what a room may contain (FR-020).
+- **Acceptance criteria:**
+  1. Defaults: rounds 5 (1–20), time preset `normal` 90 s (60/90/120/180), STOPP rule `all_filled`, 8 categories (3–15), review timer 20 s (10/20/30/host), host override off, chat `phrases`, "Ensam kvar" off, late-join score `zero`, max players 10.
+  2. `validateSettings(s, { hostIsPro })`: max players 2–10 free, 2–50 Pro, above 10 without Pro → `pro_required`; other out-of-range values → `invalid_settings` with the field path.
+  3. Custom categories: > 3 without Pro → `custom_category_limit`; names 2–30 chars and unique case-insensitively (`invalid_settings`).
+  4. Password optional, 4–12 characters (`invalid_settings`).
+  5. `generateRoomCode(rng)` returns 6 characters from the 31-char alphabet A–Z + 2–9 without 0/O/1/I/L.
+- **Tests (write first):** Table-driven unit tests and `test-vectors/settings.json` reused by SQL validation in BJ-150.
+- **Definition of Done:** §14.7
+
+### BJ-113 · packages/protocol: zod schemas for every RPC payload and realtime event (`{type, roomId, stateVersion, payload}`), strict (unknown keys rejected), contract tests, protocol_version
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-112
+- **Requirements:** §12.3, NFR-SEC-9
+- **Labels:** protocol · **Track:** CORE
+- **Description:** As a developer, I want strict zod schemas for every RPC payload and realtime event, so client and server cannot drift (§12.3, `docs/API.md`).
+- **Acceptance criteria:**
+  1. Every RPC in `docs/API.md` §3 has request and response schemas; every event is `{ type, roomId, stateVersion, payload }`.
+  2. Schemas are `.strict()`: unknown keys fail with `invalid_payload`.
+  3. Event types: `state_changed`, `player_joined`, `player_left`, `stop_pressed`, `review_progress`, `chat`, `reaction`; each has a fixture in `packages/protocol/fixtures/`.
+  4. `PROTOCOL_VERSION` is exported; a JSON-schema snapshot test fails on any schema change unless the version is bumped.
+- **Tests (write first):** Contract tests over fixtures (valid and invalid), 100 % coverage.
+- **Definition of Done:** §14.7
+
+### BJ-114 · Supabase SQL test harness: plain Postgres, auth/realtime/cron shims, migration runner, Jest helpers (asUser), CI Postgres service
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** §13 SQL, NFR-MAINT-2
+- **Labels:** backend, sql, ci · **Track:** DB
+- **Description:** As a developer, I want SQL tests against a real Postgres without Docker, so RLS and RPCs are tested in CI (§13, OQ-3).
+- **Acceptance criteria:**
+  1. A migration runner applies `supabase/migrations/*.sql` in order to a fresh database per test file; a re-run on the same database is a no-op.
+  2. Shims provide `auth.uid()` (from `request.jwt.claims`), `auth.users`, roles `anon`/`authenticated`/`service_role`, `realtime.send` (captures messages into a table) and `cron.schedule` (records jobs).
+  3. Jest helpers `asUser(uid)`, `asAnon()`, `asService()` and a `now()` override for time-travel tests.
+  4. CI runs the SQL suite against a Postgres 16 service container; `npm run verify` runs it locally.
+  5. A check fails if a public SQL function has no test that calls it (NFR-MAINT-2 proxy for SQL coverage).
+- **Tests (write first):** Self-tests of the harness: shim behaviour, isolation between parallel files.
+- **Definition of Done:** §14.7
+
+### BJ-115 · DB schema for all §12.2 tables, RLS enabled deny-by-default on every table, grants
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-114
+- **Requirements:** §12.2, NFR-SEC-1
+- **Labels:** backend, sql, security · **Track:** DB
+- **Description:** As the server, I want the full data model with Row Level Security denying everything by default, so clients only see what they may (§12.2, NFR-SEC-1).
+- **Acceptance criteria:**
+  1. Migrations create every §12.2 table (`profiles` … `app_config`) with keys and indexes.
+  2. A test asserts `relrowsecurity = true` for every table in `public`; `anon`/`authenticated` have no INSERT/UPDATE/DELETE grants on any table.
+  3. All writes go through `security definer` functions with `set search_path = ''`.
+  4. A non-member cannot select a room, its players or rounds; a user reads only their own profile row plus co-members' nickname/avatar.
+  5. Answers of other players are not selectable before the round's COLLECTING state ends (`answers_hidden` via RPC).
+- **Tests (write first):** SQL tests for each table: one allowed and one denied read per role.
+- **Definition of Done:** §14.7
+
+### BJ-116 · SQL parity: `bj.normalize`, `bj.is_same_answer`, `bj.starts_with_letter`, `bj.decide_validity`, `bj.score_category` pass the shared JSON test vectors
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-110, BJ-115
+- **Requirements:** §12.4
+- **Labels:** backend, sql · **Track:** DB
+- **Description:** As the server, I want SQL implementations of the core rules that pass the same JSON vectors as `game-core`, so scoring cannot drift (§12.4).
+- **Acceptance criteria:**
+  1. `bj.normalize`, `bj.is_same_answer`, `bj.starts_with_letter`, `bj.decide_validity` and `bj.score_category` exist in SQL/plpgsql.
+  2. The SQL suite loads every file in `packages/game-core/test-vectors/` and all cases pass.
+  3. Damerau-Levenshtein (OSA) is implemented in plpgsql; diacritic folding uses the language data table (no `unaccent`), and no extension beyond `pgcrypto` is needed.
+  4. Adding a vector to the JSON automatically adds a SQL test case (no hand copying).
+- **Tests (write first):** Vector-driven SQL tests in Jest.
+- **Definition of Done:** §14.7
+
+### BJ-117 · Expo app shell: Expo SDK 58, Expo Router, TS strict, jest-expo + RNTL, coverage thresholds, Supabase client config from public env
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** FR-140, NFR-COMP-1, NFR-MAINT-3, NFR-MAINT-1
+- **Labels:** app · **Track:** APP
+- **Description:** As a developer, I want an Expo app shell with routing, tests and Supabase config, so UI stories start from a green baseline (FR-140).
+- **Acceptance criteria:**
+  1. Expo SDK 58 + Expo Router + TypeScript strict; `app/app/_layout.tsx` renders a placeholder home.
+  2. jest-expo + React Native Testing Library run in verify with the ≥ 95 % coverage threshold.
+  3. The Supabase client reads only `EXPO_PUBLIC_SUPABASE_URL` and the publishable key; a test fails if a service-role key pattern appears in app config.
+  4. `minSdkVersion` follows the Expo SDK default (NFR-COMP-1); recorded in ADR-0001.
+- **Tests (write first):** Render test of the root layout; config test for env handling.
+- **Definition of Done:** §14.7
+
+### BJ-118 · Design tokens (Folkkonst) light + dark theme, bundled Rubik + Nunito Sans, core components (Button with offset shadow, LetterTile, TopBar with wheat stripe, Card, TextField)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-117
+- **Requirements:** §9.2, NFR-ACC-2
+- **Labels:** app, design · **Track:** APP
+- **Description:** As a player, I want a warm, original "Folkkonst" look that is readable, so the game feels Swedish and accessible (§9.2).
+- **Acceptance criteria:**
+  1. Light tokens exactly as §9.2 (Dalaröd `#B3261E`, Allmogeblå `#234E8C`, Vete `#F2C14E`, Löv `#3F7D3A`, Linne `#F7F1E6`, Tjära `#2A1E17`, textMuted `#6A584C`, danger `#F6DCD9`/`#8E1D17`) plus dark tokens from BJ-123.
+  2. A contrast test computes every declared text/background pair: ≥ 4.5:1, ≥ 3:1 for large text, in both themes.
+  3. Rubik 700–800 and Nunito Sans 400–800 are bundled (no runtime font fetch); licences in `docs/LICENSES.md`.
+  4. Button has a 2–3 px Tjära outline, `4px 4px 0` hard shadow, 8–10 px radius and a ≥ 48 dp tap target; LetterTile is Dalaröd with a wheat ring; TopBar has the wheat stripe.
+  5. Every component exposes `accessibilityRole` and a label prop.
+- **Tests (write first):** Token contrast test, component render/snapshot tests, a11y queries.
+- **Definition of Done:** §14.7
+
+### BJ-119 · i18n framework (sv default, en) with typed keys + CI hard-coded-string check
+
+- **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-117
+- **Requirements:** FR-160, §9.4
+- **Labels:** app, i18n · **Track:** APP
+- **Description:** As a player, I want all text in Swedish (and English), never hard-coded, so copy is reviewable and new languages are possible (FR-160).
+- **Acceptance criteria:**
+  1. `app/src/i18n/sv.ts` is the default and typed source of keys; `en.ts` must have the identical key set (type error otherwise).
+  2. `npm run check:i18n` fails on JSX text or user-facing prop literals in `app/`; `// i18n-ignore` is the only escape hatch.
+  3. The language follows Settings (Svenska/English) and switches at runtime without restart.
+  4. Copy uses "du" form and Swedish words ("Rum", not "Lobby") per §9.4.
+- **Tests (write first):** Unit tests for the key parity and the checker with failing fixtures.
+- **Definition of Done:** §14.7
+
+### BJ-120 · GitHub Pages site: privacy policy sv/en, terms sv/en, join-link fallback `/r/<CODE>`, `assetlinks.json` placeholder
+
+- **Type:** Story · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-101
+- **Requirements:** NFR-PRIV-4, FR-011, LEG-1, FR-095
+- **Labels:** web · **Track:** DOCS
+- **Description:** As a visitor without the app, I want public pages for privacy, terms and room links, so links and the store listing always work (NFR-PRIV-4).
+- **Acceptance criteria:**
+  1. `web/` builds to GitHub Pages with `/integritet` and `/privacy` (sv/en privacy policy), `/villkor` and `/terms`.
+  2. `/r/<CODE>` shows the code, tries `bokstavsjakt://r/<CODE>` and links to Google Play; an invalid code shows a friendly message.
+  3. `/.well-known/assetlinks.json` exists with a placeholder fingerprint (Director fills it, BJ-334).
+  4. No third-party scripts, fonts or trackers; a CI link check passes.
+- **Tests (write first):** Static-site tests (HTML validation, link check, code-parsing unit test).
+- **Definition of Done:** §14.7
+
+### BJ-121 · Licence tracking: `docs/LICENSES.md` generated from content metadata; fonts/avatars/sounds entries
+
+- **Type:** Story · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** LEG-5, CNT-3
+- **Labels:** content, legal · **Track:** CONTENT
+- **Description:** As the owner, I want every third-party asset licence tracked automatically, so we can prove commercial-use rights (LEG-5, CNT-3).
+- **Acceptance criteria:**
+  1. `scripts/gen-licenses` builds `docs/LICENSES.md` from content metadata (source, licence, retrieval date, item count) plus manual entries for fonts (OFL), avatars and sounds.
+  2. CI fails if `docs/LICENSES.md` is stale or if a bundle lacks a licence field or uses a licence not on the allow-list (CC0, CC BY, CC BY-SA, OFL, Unicode, MIT, Apache-2.0).
+  3. Share-alike obligations (e.g. Folkets lexikon CC BY-SA) are stated next to the derived item.
+  4. The app's licence screen (BJ-253) reads the same generated JSON.
+- **Tests (write first):** Generator unit tests with fixture metadata; stale-file check.
+- **Definition of Done:** §14.7
+
+### BJ-122 · Wireframes for the 19 key screens in `docs/design/`
+
+- **Type:** Task · **Priority:** High · **Phase:** 0 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-101
+- **Requirements:** §9.3
+- **Labels:** design · **Track:** DOCS
+- **Description:** Task: wireframe the 19 key screens of §9.3 in `docs/design/`, so UI stories meet the Definition of Ready.
+- **Acceptance criteria:**
+  1. One file per screen (`docs/design/NN-name.md` with an SVG or ASCII wireframe) for all 19 screens, including error/empty states (offline, room full, room closed, wrong password, kicked, banned, version too old).
+  2. Primary actions sit in the lower half; tap targets ≥ 48 dp; 50-player lists shown compact.
+  3. Each wireframe names the i18n keys and states it needs; no upsell on letter reveal, answering, STOPP, validation or podium screens.
+  4. Nothing resembles a competitor layout (§1.1).
+- **Tests (write first):** Docs check: 19 wireframe files exist and are linked from `docs/design/README.md`.
+- **Definition of Done:** §14.7
+
+### BJ-123 · Dark theme design story (folk-blue background, wheat/red accents) with contrast table
+
+- **Type:** Task · **Priority:** Medium · **Phase:** 0 · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-122
+- **Requirements:** §9.2, NFR-ACC-2
+- **Labels:** design · **Track:** DOCS
+- **Description:** Task: design the dark theme from the Folkkonst family before implementing it (§9.2).
+- **Acceptance criteria:**
+  1. `docs/design/dark-theme.md` defines dark tokens (deep folk-blue background, wheat and red accents) for every light token.
+  2. A contrast table lists each text/background pair with its ratio; all ≥ 4.5:1 (≥ 3:1 large text).
+  3. Valid/invalid states use icon + text, not colour alone.
+- **Tests (write first):** The table is consumed by the BJ-118 contrast test.
+- **Definition of Done:** §14.7
+
+### BJ-124 · Director: create Supabase project, enable anonymous sign-in, set GitHub/Supabase secrets
+
+- **Type:** Task · **Priority:** Highest · **Phase:** 0 · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** BJ-115
+- **Requirements:** NFR-SEC-6
+- **Labels:** ops · **Track:** DIRECTOR
+- **Description:** Task (Director): create the production Supabase project and secrets, so server stories can deploy.
+- **Acceptance criteria:**
+  1. A free-plan Supabase project exists in an EU region (preferably Stockholm), anonymous sign-ins enabled.
+  2. GitHub Actions secrets set: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF`; nothing secret is pasted in chat or committed.
+  3. Only the project URL and publishable key are shared with Claude Code for client config.
+  4. The Director confirms whether a second free project is available for staging (D6, ADR-0004).
+- **Tests (write first):** CI smoke job connects with the secrets and lists migrations (no data written).
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E01 · Onboarding and identity
+
+> Goal: a new player is ready to play in seconds, anonymously, with age and consent respected. Covers FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-080, FR-090. Also NFR-PRIV-1, NFR-PRIV-2, NFR-ACC-4, NFR-OBS-1, LEG-2, LEG-3, LEG-5.
+
+### BJ-130 · Anonymous sign-in on first launch + `ensure_profile` RPC
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-115, BJ-117
+- **Requirements:** FR-003, NFR-PRIV-1
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a new player, I want to play without signing up, so I can join friends within 60 s (FR-003).
+- **Acceptance criteria:**
+  1. On first launch without a session the app calls `signInAnonymously`; the session persists across restarts.
+  2. `ensure_profile` creates exactly one `profiles` row; calling it twice returns the same row.
+  3. No e-mail, phone or other identifier is stored (NFR-PRIV-1).
+  4. Offline at first launch shows the offline state and retries with backoff.
+- **Tests (write first):** SQL tests for `ensure_profile` idempotency; app test with a mocked auth client.
+- **Definition of Done:** §14.7
+
+### BJ-131 · `update_profile` RPC (nickname 2–16, profanity filtered, avatar id validated, settings jsonb)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-130, BJ-230
+- **Requirements:** FR-002, FR-090, LEG-3
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want to set a nickname, avatar and settings that the server validates, so names stay clean (FR-002, FR-090).
+- **Acceptance criteria:**
+  1. `update_profile` sanitises the nickname; < 2 or > 16 characters → `invalid_nickname`.
+  2. A nickname caught by the profanity filter → `profanity`.
+  3. An avatar id outside the avatar set → `invalid_avatar`.
+  4. `settings` is schema-validated; unknown keys → `invalid_payload`; a user can only update their own row.
+- **Tests (write first):** SQL tests for each error code and the happy path.
+- **Definition of Done:** §14.7
+
+### BJ-132 · Original avatar set (≥ 24 original SVG folk-art avatars) + licence entry
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-121
+- **Requirements:** FR-002, LEG-5, §9.2
+- **Labels:** content, design · **Track:** CONTENT
+- **Description:** As a player, I want to pick from ≥ 24 original folk-art avatars, so I can express myself without copied art (FR-002, LEG-5).
+- **Acceptance criteria:**
+  1. ≥ 24 original SVG avatars with stable ids (`av01`…), drawn in the Folkkonst style; no copied kurbits or maker-specific Dala horses.
+  2. Each avatar has a Swedish accessibility label.
+  3. Total avatar asset size ≤ 300 KB; licence entry "original work" in `docs/LICENSES.md`.
+  4. The avatar id list is exported for server validation (BJ-131).
+- **Tests (write first):** Content tests: count, unique ids, size budget, labels present.
+- **Definition of Done:** §14.7
+
+### BJ-133 · Onboarding intro cards (≤ 3, skippable)
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-118, BJ-119
+- **Requirements:** FR-001, NFR-ACC-4
+- **Labels:** app · **Track:** APP
+- **Description:** As a first-time player, I want at most 3 short intro cards I can skip, so I learn the rules quickly (FR-001).
+- **Acceptance criteria:**
+  1. First launch shows ≤ 3 cards; "Hoppa över" is available on every card.
+  2. The cards never show again once finished or skipped (persisted flag).
+  3. Animations respect reduced motion; all text comes from i18n.
+- **Tests (write first):** Component tests for show-once, skip and reduced motion.
+- **Definition of Done:** §14.7
+
+### BJ-134 · Nickname and avatar picker screen
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-131, BJ-132
+- **Requirements:** FR-002
+- **Labels:** app · **Track:** APP
+- **Description:** As a new player, I want to choose a nickname and avatar on one screen, so I am ready to play in seconds (FR-002).
+- **Acceptance criteria:**
+  1. Nickname field enforces 2–16 characters with a live counter; "Fortsätt" is disabled until valid.
+  2. Server errors (`invalid_nickname`, `profanity`) are shown in friendly Swedish.
+  3. The avatar grid shows ≥ 24 avatars with selection state announced to screen readers.
+  4. From first launch to the home screen takes ≤ 4 taps after the intro (60-second promise).
+- **Tests (write first):** Component tests for validation, error mapping and a11y.
+- **Definition of Done:** §14.7
+
+### BJ-135 · Age confirmation (13+) and its effects on chat/public rooms
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-133
+- **Requirements:** FR-005, LEG-2, FR-080
+- **Labels:** app, backend · **Track:** APP+DB
+- **Description:** As a parent, I want an age confirmation that keeps under-13s out of free text, so the app is safe for families (FR-005, LEG-2).
+- **Acceptance criteria:**
+  1. First launch asks "Jag är 13 år eller äldre" (Ja/Nej); the answer is stored as `profiles.age_confirmed` via `update_profile`.
+  2. With "Nej": free-text chat and public rooms are hidden in the UI, and the server rejects free text from that user.
+  3. With "Nej": no analytics or crash reporting is initialised (no profiling of minors) and the consent dialog is skipped.
+  4. The choice can be revisited in Settings.
+- **Tests (write first):** Component tests for both paths; SQL test that `send_chat` with text from an unconfirmed profile fails.
+- **Definition of Done:** §14.7
+
+### BJ-136 · Consent dialog + consent-gated analytics wrapper (PostHog EU via HTTP, documented event list, no PII)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-133
+- **Requirements:** FR-006, NFR-OBS-1, NFR-PRIV-2, LEG-2
+- **Labels:** app, privacy · **Track:** APP
+- **Description:** As a player, I want to choose whether analytics and crash reports are sent, so my privacy is respected (FR-006).
+- **Acceptance criteria:**
+  1. A consent dialog (Godkänn / Avböj / Läs mer) appears before any analytics or crash SDK initialises; nothing is sent before a choice.
+  2. The analytics wrapper is a no-op without consent or without a PostHog key (OQ-5); EU host; person profiles and IP capture disabled.
+  3. Only the documented events are allowed: `app_open`, `room_created`, `room_joined` (source code/link/QR), `game_started`, `round_completed`, `game_completed`, `daily_started`, `daily_completed`, `store_viewed`, `purchase_completed`, `limit_hit`, `report_sent`.
+  4. An event payload containing answer text, nicknames or chat fails the schema.
+  5. Consent is changeable in Settings and takes effect immediately.
+- **Tests (write first):** Unit tests for the wrapper (gated, allow-list, payload schema); component test for the dialog.
+- **Definition of Done:** §14.7
+
+### BJ-137 · Optional Google account linking (keeps Pro and stats)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-130
+- **Requirements:** FR-004
+- **Labels:** app, backend · **Track:** APP+DB
+- **Description:** As a player, I want to link a Google account, so Pro and stats follow me to a new phone (FR-004).
+- **Acceptance criteria:**
+  1. Linking keeps the same user id; Pro, stats and saved sets are retained.
+  2. Signing in with the linked account on a new device restores the profile.
+  3. Pro restore still works through the store without an account.
+- **Tests (write first):** App tests with a mocked auth client; SQL test that linking does not change ownership.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E02 · Home and navigation
+
+> Goal: one-tap entry to every mode, deep links straight into rooms, and friendly error states. Covers FR-010, FR-011, FR-012, FR-124. Also NFR-REL-6.
+
+### BJ-140 · Home screen: Skapa rum, Gå med, Dagens utmaning, Öva själv, Profil/Inställningar
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-118, BJ-119
+- **Requirements:** FR-010
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want a clear home screen, so I can start or join a game in one tap (FR-010).
+- **Acceptance criteria:**
+  1. Buttons: Skapa rum, Gå med, Dagens utmaning, Öva själv, and Profil/Inställningar.
+  2. Primary actions are in the lower half; tap targets ≥ 48 dp; each has a Swedish screen-reader label.
+  3. An offline banner shows when there is no connection; offline-capable entries (Öva själv) stay enabled.
+  4. No purchase prompt on the home screen except the store entry point.
+- **Tests (write first):** Component tests for layout, a11y labels and offline state.
+- **Definition of Done:** §14.7
+
+### BJ-141 · Deep links `https://<domain>/r/<CODE>` and `bokstavsjakt://r/<CODE>` into the join flow
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-157, BJ-120
+- **Requirements:** FR-011
+- **Labels:** app · **Track:** APP
+- **Description:** As an invited friend, I want a link to open the app straight into the room, so joining takes seconds (FR-011).
+- **Acceptance criteria:**
+  1. `https://<domain>/r/<CODE>` (App Links) and `bokstavsjakt://r/<CODE>` open the join flow with the code filled in.
+  2. If onboarding is not done, onboarding runs first and then continues to the join flow.
+  3. An invalid or closed room code shows the matching error state.
+  4. `room_joined` is tracked with source `link` (if consented).
+- **Tests (write first):** Router tests for both URL forms and the deferred-onboarding path.
+- **Definition of Done:** §14.7
+
+### BJ-142 · Senaste rum (last 5 open rooms)
+
+- **Type:** Story · **Priority:** Low · **Phase:** v1.1 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-157
+- **Requirements:** FR-012
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want my last 5 rooms listed, so I can rejoin quickly (FR-012).
+- **Acceptance criteria:**
+  1. The 5 most recent rooms are stored locally (code, name of host, time).
+  2. Only rooms still open are shown (checked via RPC); closed ones are removed.
+  3. Tapping a row rejoins through `join_room`.
+- **Tests (write first):** Component and storage tests.
+- **Definition of Done:** §14.7
+
+### BJ-332 · Error and empty states (offline, room full, room closed, wrong password, kicked, banned, version too old)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-157, BJ-304
+- **Requirements:** §9.3, FR-124, NFR-REL-6
+- **Labels:** app, ux · **Track:** APP
+- **Description:** As a player, I want clear, friendly error and empty states, so I always know what to do next (§9.3 #19).
+- **Acceptance criteria:**
+  1. Screens/states for offline, room full, room closed, wrong password, kicked, banned and version too old, each with a next action.
+  2. Copy is friendly Swedish, never mocking; room full includes the gentle Pro note only outside play.
+  3. Every state is reachable in component tests from its error code.
+- **Tests (write first):** Component tests mapping each error code to its state.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E03 · Rooms and lobby
+
+> Goal: players can create, join and manage rooms of 2–10 (free) or up to 50 (Pro host) players, robust to drops. Covers FR-002, FR-005, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-029, FR-061, FR-092, FR-123, FR-124. Also NFR-PERF-1, NFR-PERF-3, NFR-SCALE-1, NFR-REL-2, NFR-REL-3, NFR-SEC-2, NFR-SEC-4, NFR-SEC-5, NFR-SEC-9.
+
+### BJ-150 · `create_room` RPC: settings validation, unique code, Pro-only >10 players (`pro_required`), password hashed (pgcrypto), rate limit 10/h
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-115, BJ-112
+- **Requirements:** FR-020, FR-021, FR-028, FR-123, NFR-SEC-4, NFR-SEC-5, FR-061, NFR-SEC-2
+- **Labels:** backend, security · **Track:** DB
+- **Description:** As a host, I want to create a room with validated settings, so my friends can join and the server enforces the rules (FR-020).
+- **Acceptance criteria:**
+  1. `create_room({ settings, password? })` returns a `RoomSnapshot` with a unique 6-char code from the unambiguous alphabet (retry on collision among open rooms); state LOBBY, `stateVersion` 1, caller is host and first player.
+  2. `maxPlayers` > 10 without the Pro entitlement → `pro_required`; 50 with Pro succeeds; > 50 → `invalid_settings`.
+  3. Out-of-range settings (rounds 0/21, 2 or 16 categories, a 3-char password, unknown preset) → `invalid_settings`; > 3 custom categories without Pro → `custom_category_limit`.
+  4. The password is stored as a bcrypt hash (`pgcrypto crypt(…, gen_salt('bf'))`) and never returned; the snapshot only has `hasPassword`.
+  5. The 11th room creation within one hour by the same user → `rate_limited`; a banned user → `banned`.
+- **Tests (write first):** SQL tests for 1–5 incl. the Gherkin "Free host cannot open a 50-player room"; settings vectors from BJ-112.
+- **Definition of Done:** §14.7
+
+### BJ-151 · `join_room` RPC: code, password (5 failures/10 min), capacity, nickname "#2" suffix, ban/kick/block checks, rejoin
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-150, BJ-232
+- **Requirements:** FR-022, FR-002, FR-027, FR-092, NFR-SEC-4, NFR-SEC-5
+- **Labels:** backend, security · **Track:** DB
+- **Description:** As a player, I want to join a room by code, link or QR, so I can play with my friends (FR-022).
+- **Acceptance criteria:**
+  1. `join_room({ code, password? })` matches the code case-insensitively; unknown → `room_not_found`, closed → `room_closed`.
+  2. Password room: missing → `password_required`, wrong → `wrong_password`; after 5 failures in 10 min for that user and room → `rate_limited`.
+  3. A full room → `room_full` (payload carries `maxPlayers` for the gentle Pro note); a 50-player Pro-host room is joinable by free players.
+  4. A duplicate nickname is shown with a suffix "#2", "#3"; kicked within 10 min → `kicked`; banned → `banned`; blocked by the host → `blocked`.
+  5. A member rejoining within 5 min gets the same seat, score and answers; joins are rate-limited to 30 per hour per user (OQ-10).
+- **Tests (write first):** SQL tests for every error code, the suffix rule, rejoin and the password rate limit.
+- **Definition of Done:** §14.7
+
+### BJ-152 · Host controls RPCs: update settings in lobby, kick (+10 min ban), transfer host, close room
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-151
+- **Requirements:** FR-024
+- **Labels:** backend · **Track:** DB
+- **Description:** As a host, I want to change settings, kick, transfer host and close the room, so I stay in control (FR-024).
+- **Acceptance criteria:**
+  1. `update_room_settings` works only in LOBBY (`wrong_state`) and only for the host (`not_host`), with the same validation as `create_room`.
+  2. `kick_player({ userId, ban })` removes the player; `ban: true` sets `kicked_until = now + 10 min`; kicking yourself → `cannot_kick_self`.
+  3. `transfer_host` moves the crown to a present member (`not_member` otherwise).
+  4. `close_room` sets CLOSED; every change broadcasts `state_changed` with `stateVersion + 1`.
+- **Tests (write first):** SQL tests for each RPC including the non-host denial.
+- **Definition of Done:** §14.7
+
+### BJ-153 · Connection heartbeat, host migration after 30 s, reconnect within 5 min
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-151
+- **Requirements:** FR-025, FR-027
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want the game to survive dropped connections and a leaving host, so a room never dies (FR-025, FR-027).
+- **Acceptance criteria:**
+  1. `heartbeat` (every 10 s while in a room) updates `last_seen_at`; it sends no realtime message (NFR-SCALE-1).
+  2. If the host has not been seen for > 30 s, the longest-present connected player becomes host and `state_changed` is broadcast; at 29 s nothing changes.
+  3. A player who returns within 5 min keeps score and answers; after 5 min they are marked left.
+  4. The checks run inside `advance_room`/`heartbeat` and the minute sweep (BJ-319), so no always-on process is needed.
+- **Tests (write first):** SQL time-travel tests at 29/31 s and 4:59/5:01 min.
+- **Definition of Done:** §14.7
+
+### BJ-154 · Late join (enter at next LETTER_REVEAL, 0 or lowest score)
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-170
+- **Requirements:** FR-026
+- **Labels:** backend · **Track:** DB
+- **Description:** As a latecomer, I want to join a game already running, so I don't have to wait for the next game (FR-026).
+- **Acceptance criteria:**
+  1. A player joining outside LOBBY is seated as waiting and enters at the next LETTER_REVEAL.
+  2. Their starting score is 0, or the current lowest score when the host chose `lateJoinScore: 'lowest'`.
+  3. They are not an eligible reviewer for the round in progress.
+  4. Room capacity still applies (`room_full`).
+- **Tests (write first):** SQL tests for both score options and reviewer eligibility.
+- **Definition of Done:** §14.7
+
+### BJ-155 · `get_room_snapshot` RPC + `bj.broadcast` helper (realtime.send) with state_version
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-150, BJ-113
+- **Requirements:** §12.3, NFR-REL-2, NFR-REL-3
+- **Labels:** backend, realtime · **Track:** DB
+- **Description:** As a client, I want a full snapshot RPC and versioned broadcasts, so I can always recover the true room state (§12.3, NFR-REL-2).
+- **Acceptance criteria:**
+  1. `get_room_snapshot` returns the `RoomSnapshot` of `docs/API.md` incl. `serverNow`; non-members → `not_member`; never the password hash.
+  2. `bj.broadcast(room, type, payload)` calls `realtime.send` on `room:<id>` with the envelope; captured messages validate against the protocol fixtures.
+  3. Every mutating RPC accepts `expectedVersion`; a stale version returns the current snapshot without mutating.
+  4. Repeating a request with the same idempotency key yields the same result and one broadcast.
+- **Tests (write first):** SQL tests with the realtime shim counting messages; contract test against `packages/protocol`.
+- **Definition of Done:** §14.7
+
+### BJ-156 · Create room screen (all settings, free/Pro limits reflected)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-140, BJ-112
+- **Requirements:** FR-020, FR-028, FR-124
+- **Labels:** app · **Track:** APP
+- **Description:** As a host, I want a create-room screen with every setting, so I can shape the game (FR-020).
+- **Acceptance criteria:**
+  1. Fields: max players, rounds, time preset, STOPP rule, letter pool toggles, categories (BJ-201), review timer, host override, chat mode, password; defaults from BJ-112.
+  2. Free hosts see max players capped at 10 with the gentle note "Med Pro: upp till 50" (no modal); Pro hosts can pick up to 50.
+  3. Client-side validation mirrors `validateSettings`; server error codes map to Swedish messages.
+  4. The create button is in the lower half; every control has a screen-reader label.
+- **Tests (write first):** Component tests for free and Pro states and every error mapping.
+- **Definition of Done:** §14.7
+
+### BJ-157 · Join screen: code, password, QR scan
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-140
+- **Requirements:** FR-022
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want to join with a code, a QR scan or a password prompt, so joining is easy (FR-022).
+- **Acceptance criteria:**
+  1. The code input upper-cases and drops ambiguous characters (0/O/1/I/L); join is enabled at 6 characters.
+  2. QR scan opens the camera; a denied permission falls back to manual entry.
+  3. `password_required`/`wrong_password` show the password prompt; `room_full`, `room_not_found`, `room_closed`, `kicked`, `banned`, `rate_limited` show their error states.
+  4. `room_joined` is tracked with source `code` or `qr`.
+- **Tests (write first):** Component tests for every state; mocked camera permission.
+- **Definition of Done:** §14.7
+
+### BJ-158 · Lobby screen: players (virtualised), host crown, Pro badge, QR, share, Starta, host controls
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-157, BJ-159
+- **Requirements:** FR-023, FR-024, FR-028, NFR-PERF-3
+- **Labels:** app · **Track:** APP
+- **Description:** As a player in the lobby, I want to see who is here and invite more, so we can start quickly (FR-023).
+- **Acceptance criteria:**
+  1. The player list is virtualised and stays smooth with 50 players; each row shows avatar, nickname, host crown and Pro badge (unless opted out).
+  2. The settings summary, the room QR code (https link) and a share button (system share sheet) are shown.
+  3. "Starta" is visible to the host only and enabled at ≥ 2 players.
+  4. Host menu: edit settings, kick (with 10-min ban toggle), transfer host, close room.
+- **Tests (write first):** Component tests with 2 and 50 players; host vs non-host.
+- **Definition of Done:** §14.7
+
+### BJ-159 · Realtime client: room channel, schema-validated events, version-gap snapshot, backoff reconnect, room store (Zustand)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-113, BJ-117
+- **Requirements:** NFR-REL-2, NFR-PERF-1, NFR-SCALE-1, NFR-SEC-9
+- **Labels:** app, realtime · **Track:** APP
+- **Description:** As a player, I want the app to stay in sync with the server even on shaky 4G, so I never see a wrong state (NFR-REL-2).
+- **Acceptance criteria:**
+  1. The client subscribes to `room:<id>`; each inbound event is parsed with the protocol schema and invalid ones are dropped.
+  2. Events with `stateVersion` ≤ the current one are ignored; a gap triggers `get_room_snapshot`.
+  3. Reconnect uses exponential backoff with jitter (1 s → max 30 s) and refetches the full snapshot.
+  4. Countdowns are computed from server timestamps and a clock offset from `serverNow`; no timer-driven outbound messages exist.
+  5. Room state lives in a Zustand store with pure reducers.
+- **Tests (write first):** Store reducer tests; fake-channel tests for gap, stale, invalid and reconnect.
+- **Definition of Done:** §14.7
+
+### BJ-160 · Public rooms list and Snabbspel (behind feature flag)
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-234
+- **Requirements:** FR-029, FR-005
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a player, I want to join a public room with strangers, so I can play when friends are busy (FR-029).
+- **Acceptance criteria:**
+  1. Behind the `public_rooms` flag (default off) until 60 days of healthy moderation data (D8).
+  2. Only age-confirmed players can see or join public rooms; chat in public rooms is phrases-only.
+  3. "Snabbspel" joins the fullest open public room with space, or creates one.
+- **Tests (write first):** SQL tests for flag, age gate and matchmaking; component tests.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E04 · Round play
+
+> Goal: a server-authoritative round: fair letter, fast inputs, STOPP with 3 s grace, no lost answers. Covers FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-090. Also NFR-PERF-1, NFR-PERF-3, NFR-SCALE-1, NFR-REL-1, NFR-REL-3, NFR-SEC-2, NFR-SEC-3, NFR-ACC-4, NFR-COMP-3.
+
+### BJ-170 · `start_game` / `advance_room`: letter draw (crypto random), LETTER_REVEAL → ANSWERING → COLLECTING → VALIDATING, state_version, idempotent
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-155, BJ-116
+- **Requirements:** §6.1, §6.3, §6.9, NFR-REL-3, NFR-SEC-2
+- **Labels:** backend · **Track:** DB
+- **Description:** As a host, I want the server to start the game and drive every phase, so no client can cheat or stall it (§6.9, NFR-SEC-2).
+- **Acceptance criteria:**
+  1. `start_game`: host only (`not_host`), LOBBY only (`wrong_state`), ≥ 2 players (`not_enough_players`).
+  2. The letter is drawn with `gen_random_bytes` uniformly from the unused pool, no repeat until exhausted.
+  3. ANSWERING sets `startedAt` and `deadlineAt = startedAt + preset (60/90/120/180 s)`; categories are snapshotted into the round.
+  4. `advance_room` (any member) only transitions when `now() ≥ deadline` or all-done holds; otherwise it returns the current snapshot.
+  5. COLLECTING → VALIDATING only after `deadline + 3 s`; concurrent calls produce exactly one transition (row lock) and one `stateVersion` increment.
+- **Tests (write first):** SQL tests with time travel and concurrent calls; parity with `nextState` vectors.
+- **Definition of Done:** §14.7
+
+### BJ-171 · `press_stop` RPC respecting STOPP rule; deadline = now; broadcast stop_pressed
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-170
+- **Requirements:** §6.3, FR-034
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want to press STOPP when the rule allows it, so everyone's time ends now (§6.3, FR-034).
+- **Acceptance criteria:**
+  1. `press_stop` only in ANSWERING (`wrong_state`).
+  2. `all_filled` requires every category filled; `half_filled` requires ≥ ceil(n/2); `time_only` always → `stop_not_allowed`.
+  3. On success the deadline becomes `now()`, state COLLECTING, `stoppedBy` set, and `stop_pressed { userId, nickname, graceUntil = now + 3 s }` is broadcast.
+  4. A second press is an idempotent no-op; the server re-checks `filledCount` against the submitted answers.
+- **Tests (write first):** SQL tests per rule and for double presses.
+- **Definition of Done:** §14.7
+
+### BJ-172 · `submit_answers` RPC: one request, idempotency key, deadline+3 s grace, normalisation, auto-invalid (wrong letter, profanity masked), answers hidden until COLLECTING ends
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-170, BJ-230
+- **Requirements:** FR-033, FR-035, §6.4, NFR-REL-1, NFR-SEC-3, FR-090, NFR-SEC-2, NFR-SCALE-1
+- **Labels:** backend, security · **Track:** DB
+- **Description:** As a player, I want my answers accepted once, fairly and privately, so nobody can copy or lose them (FR-033).
+- **Acceptance criteria:**
+  1. `submit_answers({ answers, idempotencyKey })` is accepted until `deadline + 3 s`; later → `too_late`; a resubmit with the same key is a no-op.
+  2. Each answer is sanitised (≤ 40 chars) and normalised; wrong letter → `auto_invalid_reason = 'wrong_letter'`; profanity → `'profanity'`, masked `****` for others.
+  3. Other players' answers are unreadable until COLLECTING ends (`answers_hidden`, RLS).
+  4. Players who never submit score 0 for the round and stay in the game.
+  5. Non-members → `not_member`.
+- **Tests (write first):** SQL tests: grace boundary at 2.9/3.1 s, idempotency, masking, hiding, non-submitters.
+- **Definition of Done:** §14.7
+
+### BJ-173 · Letter reveal screen (≤ 2 s, skippable, reduced motion)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-159
+- **Requirements:** FR-030, NFR-ACC-4, §6.1
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want a short, exciting letter reveal, so each round starts with a moment (FR-030).
+- **Acceptance criteria:**
+  1. The animation lasts ≤ 2 s and a tap skips it.
+  2. With reduced motion there is no spin; a ≤ 300 ms fade is used.
+  3. The letter is announced to screen readers ("Bokstaven är Ö").
+- **Tests (write first):** Component tests for timing, skip and reduced motion.
+- **Definition of Done:** §14.7
+
+### BJ-174 · Answering screen: inputs, Nästa auto-advance, soft first-letter warning, countdown from server time, STOPP button per rule
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-173
+- **Requirements:** FR-030, FR-031, NFR-COMP-3, NFR-PERF-3
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want fast inputs with a fair countdown, so I can type answers under pressure (FR-030, FR-031).
+- **Acceptance criteria:**
+  1. One input per category; "Nästa" on the keyboard moves to the next field.
+  2. A soft inline warning shows when an answer does not start with the letter (uses `startsWithLetter`); it never blocks.
+  3. The countdown bar is derived from the server start time, duration and clock offset.
+  4. STOPP is enabled per the room's rule and hidden for `time_only`.
+  5. Inputs cap at 40 characters and keep å/ä/ö during IME composition (no lost characters).
+- **Tests (write first):** Component tests incl. composition events and each STOPP rule.
+- **Definition of Done:** §14.7
+
+### BJ-175 · Local answer persistence + submission retry with idempotency key
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-174
+- **Requirements:** FR-032, NFR-REL-1
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want my typed answers saved and delivered even if the app crashes, so nothing is lost (FR-032, NFR-REL-1).
+- **Acceptance criteria:**
+  1. Every change is persisted locally, keyed by room and round.
+  2. Gherkin §18: 5 answers typed, app killed and reopened before the deadline → the 5 answers are restored and submitted at round end.
+  3. Submission retries with backoff and the same idempotency key until acknowledged, `too_late` or the round is closed.
+  4. Local data for a round is cleared after acknowledgement.
+- **Tests (write first):** Store tests with a fake storage and fake RPC (failures, retries, kill/restore).
+- **Definition of Done:** §14.7
+
+### BJ-176 · STOPP / grace overlay ("Alex tryckte STOPP!")
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-174
+- **Requirements:** FR-034, NFR-PERF-1
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want to see who pressed STOPP and the grace countdown, so the moment is clear (FR-034).
+- **Acceptance criteria:**
+  1. On `stop_pressed` an overlay shows "{namn} tryckte STOPP!" (or "Tiden är ute!" on timeout) with a 3 s countdown to `graceUntil`.
+  2. Inputs stay editable until `graceUntil`, then answers are submitted.
+  3. The overlay is announced to screen readers and has no upsell.
+- **Tests (write first):** Component tests with fake timers.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E05 · Validation
+
+> Goal: fast, fair peer review: grouped answers, Känt ord, majority reports, host override. Covers FR-040, FR-041, FR-042, FR-043, FR-052. Also NFR-PERF-3, NFR-SCALE-1, NFR-REL-3, NFR-ACC-2.
+
+### BJ-180 · `get_review` RPC: grouped answers per category, ×N, known-word badge from dictionary table
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-172, BJ-211
+- **Requirements:** FR-040, §6.6
+- **Labels:** backend · **Track:** DB
+- **Description:** As a reviewer, I want each category's answers grouped with helpful hints, so review is fast (FR-040).
+- **Acceptance criteria:**
+  1. `get_review({ categoryIndex })` works only from VALIDATING (`answers_hidden` before).
+  2. It returns non-empty answers grouped by `isSameAnswer` with "×N" counts and author avatars.
+  3. Answers found in the category's dictionary carry `known: true` ("✓ Känt ord"); they stay reportable.
+  4. Auto-invalid answers are returned struck through with their reason and `reportable: false`; profanity stays masked.
+- **Tests (write first):** SQL tests for grouping, known flag, hiding and masking.
+- **Definition of Done:** §14.7
+
+### BJ-181 · `submit_reviews` RPC (one request per category screen, self-report rejected) + review_progress counts + auto-advance when all done / timer
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-180
+- **Requirements:** FR-041, §6.6, NFR-SCALE-1, NFR-REL-3
+- **Labels:** backend · **Track:** DB
+- **Description:** As a reviewer, I want to send my reports for a category in one tap, so the game keeps moving (FR-041).
+- **Acceptance criteria:**
+  1. `submit_reviews({ categoryIndex, reportedUserIds })`: one request per player per category; repeats are idempotent; own answer is ignored.
+  2. Reporting a non-reportable (auto-invalid) answer is ignored; after the category closed → `too_late`.
+  3. Each "Klar" broadcasts `review_progress { doneCount, eligible }` (counts only).
+  4. The category closes when all eligible reviewers are done or the review timer (10/20/30 s) expires; with "Värden går vidare" only the host advances (`not_host`).
+- **Tests (write first):** SQL tests incl. message counting with the realtime shim.
+- **Definition of Done:** §14.7
+
+### BJ-182 · Finalise category/round: validity + scoring server-side, totals, ROUND_RESULTS/GAME_OVER
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-181
+- **Requirements:** FR-052, §6.7, §6.8
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want validity and points decided by the server, so results are trustworthy (FR-052).
+- **Acceptance criteria:**
+  1. When a category closes, `bj.decide_validity` sets `is_valid` per answer and stores the report count for the outcome flash.
+  2. After the last category, `bj.score_category` assigns 10/5/0 (15 with "Ensam kvar") and updates `score_total`.
+  3. ROUND_RESULTS is broadcast once with the results; after the last round GAME_OVER with shared placements.
+  4. Results match the `scoring.json` vectors for the same inputs.
+- **Tests (write first):** SQL tests incl. the Gherkin "Majority report invalidates an answer".
+- **Definition of Done:** §14.7
+
+### BJ-183 · Validation screen: per category, grouped answers, Känt ord, Rapportera toggles, Klar, timer, done counter, outcome flash
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-176
+- **Requirements:** FR-040, FR-041, FR-042, NFR-ACC-2, NFR-PERF-3
+- **Labels:** app · **Track:** APP
+- **Description:** As a reviewer, I want a clear review screen per category, so I can judge answers in 20 s (FR-040).
+- **Acceptance criteria:**
+  1. Header "Stad 1/8"; grouped answers with "×N", avatars and the "✓ Känt ord" badge.
+  2. A "Rapportera" toggle per answer, absent on own and auto-invalid answers.
+  3. "Klar" button, review timer and "3/7 klara" counter.
+  4. After each category the outcome flashes (giltig / ogiltig with report count) using icon + text, not colour alone.
+  5. The list is virtualised for 50 players; reports are sent in one request.
+- **Tests (write first):** Component tests for every state; a11y queries.
+- **Definition of Done:** §14.7
+
+### BJ-184 · Host override per answer (setting, shown as "Värden godkände")
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** FR-043
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a host, I want to override a disputed answer, so house rules win (FR-043).
+- **Acceptance criteria:**
+  1. Setting `hostOverride` (default off); `host_override` without it → `override_disabled`; non-host → `not_host`; only in VALIDATING.
+  2. The override beats reports in `decide_validity`.
+  3. Results show "Värden godkände" / "Värden underkände".
+- **Tests (write first):** SQL tests and component tests.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E06 · Results
+
+> Goal: clear round and game results, a podium and instant rematch. Covers FR-050, FR-051.
+
+### BJ-190 · Round results screen: round points, totals, ▲▼ rank change, per-category detail
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-183
+- **Requirements:** FR-050
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want round results with movement, so I see how I'm doing (FR-050).
+- **Acceptance criteria:**
+  1. Each player's round points, total and rank change (▲/▼/–) versus the previous round.
+  2. Tapping a player shows per-category answers, validity and points.
+  3. Virtualised list for 50 players; emoji reactions available; no upsell.
+- **Tests (write first):** Component tests with fixtures.
+- **Definition of Done:** §14.7
+
+### BJ-191 · Game-over screen: podium, leaderboard, Spela igen, Lämna, share
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-190
+- **Requirements:** FR-051, §6.8
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want a satisfying game-over screen, so the game ends on a high (FR-051).
+- **Acceptance criteria:**
+  1. Podium for the top 3 (ties share a step), full leaderboard and round-by-round detail.
+  2. "Spela igen" (host triggers rematch; others see "Väntar på värden") and "Lämna".
+  3. A share button opens the share card (BJ-217).
+  4. No purchase prompt or store navigation from this screen (test asserts it).
+- **Tests (write first):** Component tests incl. tie podium and the no-upsell guard.
+- **Definition of Done:** §14.7
+
+### BJ-192 · `rematch` RPC: reset scores, keep players and settings
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** §6.8
+- **Labels:** backend · **Track:** DB
+- **Description:** As a host, I want "Spela igen" to keep everyone together, so a new game starts instantly (§6.8).
+- **Acceptance criteria:**
+  1. `rematch` from GAME_OVER only (`wrong_state`) and host only (`not_host`).
+  2. Room, players and settings are kept; scores reset to 0 and the used-letter list resets.
+  3. State becomes LOBBY with `stateVersion + 1` and one broadcast.
+- **Tests (write first):** SQL tests.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E07 · Categories and packs (paid custom categories)
+
+> Goal: the built-in library plus the paid headline features: custom categories, saved sets and packs, all enforced server-side. Covers FR-060, FR-061, FR-062, FR-063, FR-064, FR-090, FR-121, FR-123, FR-124. Also LEG-3.
+
+### BJ-200 · Built-in Swedish category library ≥ 120 in themes (data, sv + en names, dictionary type)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** FR-060, §10.2
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a host, I want a rich built-in Swedish category library, so I can start a game without typing (FR-060).
+- **Acceptance criteria:**
+  1. ≥ 120 categories across the §10.2 themes (Klassiker, Sverige, Mat & dryck, Kultur, Sport, Vardag, Natur, Kul & kluriga); Skola marked v2.
+  2. Each entry has id, sv name, en name, theme and dictionary type (or null).
+  3. Names are 2–30 characters, unique case-insensitively and pass the profanity filter.
+  4. The data is schema-validated and exported for app and server.
+- **Tests (write first):** Content tests: count, uniqueness, lengths, filter, schema.
+- **Definition of Done:** §14.7
+
+### BJ-201 · Category picker: themes, search, Slumpa, selected list 3–15
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-156, BJ-200
+- **Requirements:** FR-060
+- **Labels:** app · **Track:** APP
+- **Description:** As a host, I want to pick categories by theme, search or "Slumpa", so setup is fast (FR-060).
+- **Acceptance criteria:**
+  1. Theme tabs, a search that uses `normalize` (å/ä/ö kept distinct), and "Slumpa" that picks a random set of the current size (default 8).
+  2. The selected list allows 3–15 categories; confirm is disabled outside that range.
+  3. Entry points for custom categories (BJ-202) and saved sets (BJ-204).
+  4. Virtualised list; every item has a screen-reader label with its selection state.
+- **Tests (write first):** Component tests for search, Slumpa, limits.
+- **Definition of Done:** §14.7
+
+### BJ-202 · Custom categories: free ≤ 3 per room, Pro unlimited, 2–30 chars, unique, profanity filtered; enforced server-side
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-150, BJ-230
+- **Requirements:** FR-061, §6.2, FR-123, FR-090, FR-124, LEG-3
+- **Labels:** backend, app, pro · **Track:** DB+APP
+- **Description:** As a host, I want to add my own categories ("Saker man säger till en katt"), so the game fits my group; free hosts get 3 custom categories per room, Pro hosts unlimited (headline Pro feature).
+- **Acceptance criteria:**
+  1. A custom category name is sanitised and must be 2–30 characters, pass the sv+en profanity filter (`profanity`) and be unique in the room case-insensitively, including against library names (`invalid_settings`).
+  2. Free host: `create_room`/`update_room_settings` with ≤ 3 custom categories succeeds; a 4th → `custom_category_limit` (detail `{ limit: 3 }`).
+  3. Pro host (`has_pro(host)` true in `entitlements`): any number of custom categories is accepted, still within the 3–15 total per room (16 → `invalid_settings`).
+  4. The limit uses the server-side entitlement at call time; a forged client claim has no effect; after a host transfer to a free player, existing categories stay for this game but further edits obey the free limit (OQ-19).
+  5. The picker shows "2/3 egna" for free hosts and, on the 4th, the gentle note "Med Pro: obegränsat antal egna kategorier" (no modal, never during play); `limit_hit` is tracked.
+  6. Custom categories have no dictionary (no "Känt ord") and live only in room settings (deleted with the room after 24 h).
+- **Tests (write first):** SQL tests for free 3/4, Pro 15/16, forged flag, profanity, duplicates; component tests for the counter and note.
+- **Definition of Done:** §14.7
+
+### BJ-203 · Saved category sets (Pro): CRUD RPCs, ≤ 50 per user, RLS owner-only
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-260
+- **Requirements:** FR-062, FR-121, FR-123
+- **Labels:** backend, pro · **Track:** DB
+- **Description:** As a Pro host, I want to save my favourite category sets on the server, so I can reuse them in any room on any device (FR-062).
+- **Acceptance criteria:**
+  1. `category_sets (id, owner_id, name, categories, created_at, updated_at)`; RLS: owner-only select; writes only through RPCs.
+  2. `save_category_set({ id?, name, categories })` creates or updates; without Pro → `pro_required`; `list_category_sets` and `delete_category_set` always work for the owner (sets kept read-only if Pro is refunded, OQ-18).
+  3. Name 2–30 chars, profanity-filtered, unique per owner case-insensitively; 3–15 categories, each a library id or a custom name valid per BJ-202 (`invalid_settings`).
+  4. The 51st set → `set_limit` (detail `{ limit: 50 }`); updating an existing set never counts toward the limit.
+  5. Another user's set id behaves like a missing id (no data leak); sets are included in export and deletion (FR-111/112).
+- **Tests (write first):** SQL tests for Pro/non-Pro, 50/51, RLS denial, validation, export/delete inclusion.
+- **Definition of Done:** §14.7
+
+### BJ-204 · Saved sets UI: save current, name, edit, reuse
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-201, BJ-203
+- **Requirements:** FR-062, FR-121, FR-124
+- **Labels:** app, pro · **Track:** APP
+- **Description:** As a Pro host, I want to save, name, edit, duplicate and reuse category sets from the picker, so my group's favourites are one tap away (FR-062).
+- **Acceptance criteria:**
+  1. "Spara som set" saves the current selection after a name prompt; free hosts see a locked entry with the gentle Pro note (no modal).
+  2. "Mina set" lists name, category count and last edited, with a counter "12/50"; virtualised.
+  3. Tap loads a set into the room (confirm if the current selection has unsaved changes); edit renames or changes categories; "Duplicera" saves "Kopia av …"; delete asks for confirmation.
+  4. `set_limit` shows "Du har 50 set. Ta bort ett för att spara ett nytt."; `pro_required` and `profanity` map to friendly copy.
+  5. Every action has a screen-reader label; offline shows a retry state.
+- **Tests (write first):** Component tests with a mocked RPC layer for every action and error.
+- **Definition of Done:** §14.7
+
+### BJ-205 · Category packs: pack catalogue data, entitlement gating (server and client)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-260
+- **Requirements:** FR-063, FR-123, §8.3
+- **Labels:** content, pro · **Track:** CONTENT+DB+APP
+- **Description:** As a player, I want themed Swedish category packs I can buy, so I get fresh content like Melodifestivalen (FR-063).
+- **Acceptance criteria:**
+  1. Pack catalogue data: id, sv/en name, store product id, ≥ 8 categories each with a dictionary type; packs Melodifestivalen, Sport i Sverige, Svensk mat & fika, Landskap & kommuner, Film & TV, Jul & midsommar.
+  2. Server: `has_pack(uid, packId)` is true for that pack's entitlement or for `all_packs` ("Alla paket", which also covers packs added later).
+  3. `create_room`/`update_room_settings` using a pack's categories without the host owning it → `pack_required`; other players need no pack.
+  4. Pro alone does not unlock paid packs (§8.2); the store shows each locked pack with its store price.
+  5. Pack dictionaries ship in the app bundle within the 6 MB dictionary budget.
+- **Tests (write first):** SQL tests for single pack, Alla paket and missing entitlement; content schema tests; component tests for locked/unlocked.
+- **Definition of Done:** §14.7
+
+### BJ-206 · Seasonal event sets free in season (Europe/Stockholm dates), permanent for Pro
+
+- **Type:** Story · **Priority:** Low · **Phase:** v1.1 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-205
+- **Requirements:** FR-064, FR-121
+- **Labels:** content · **Track:** CONTENT+APP
+- **Description:** As a player, I want seasonal sets free during the season, so the app feels alive (FR-064).
+- **Acceptance criteria:**
+  1. Windows in Europe/Stockholm: Melodifestivalen 1 Feb–31 Mar, Midsommar 1–30 Jun, Jul 1–31 Dec (OQ-24).
+  2. `seasonal_available(set, now, uid)` is true inside the window or for Pro (permanently, FR-121).
+  3. Boundary tests at 23:59/00:00 Stockholm time incl. DST changes.
+  4. Seasonal skins reuse the tokens with extra ornaments; Melodifestivalen has no folk ornaments.
+- **Tests (write first):** SQL/TS boundary tests; component snapshot of skins.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E08 · Solo modes and sharing
+
+> Goal: daily challenge, streaks, solo practice and spoiler-free sharing, backed by licensed dictionaries. Covers FR-070, FR-071, FR-072, FR-073, FR-074, FR-075, FR-076, FR-077. Also NFR-PERF-5, NFR-REL-7, NFR-SEC-2, LEG-5, CNT-1, CNT-2, CNT-3, CNT-4, CNT-5.
+
+### BJ-210 · Dictionary content pipeline (`pipeline/`): reproducible build, versioned compressed bundles, source/licence/date/count metadata, profanity filter, ≤ 6 MB
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-121, BJ-230
+- **Requirements:** CNT-1, CNT-3, CNT-4, CNT-5, NFR-PERF-5, LEG-5
+- **Labels:** content, pipeline · **Track:** CONTENT
+- **Description:** As the content owner, I want a reproducible dictionary pipeline, so "Känt ord" and the daily challenge rest on licensed data (CNT-1).
+- **Acceptance criteria:**
+  1. `pipeline/` builds per-language, per-type bundles (cities, countries, animals, plants, first names, professions, objects, artists, films, teams) as versioned, compressed JSON; same input → byte-identical output.
+  2. MVP inputs are curated CC0 seed lists in the repo (OQ-4); the Wikidata step runs only via a manual GitHub Actions workflow.
+  3. Every bundle records source, licence, retrieval date and item count (feeds BJ-121).
+  4. The profanity/sensitive-term filter removes blocked entries before output (CNT-5).
+  5. The build fails if all dictionaries exceed 6 MB compressed.
+- **Tests (write first):** Pipeline unit tests (determinism, filter, metadata, size budget) on fixture inputs.
+- **Definition of Done:** §14.7
+
+### BJ-211 · Dictionary lookup in app + loaded into Postgres (`dictionary_entries`)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-210
+- **Requirements:** CNT-2
+- **Labels:** content, backend · **Track:** CONTENT+DB
+- **Description:** As a reviewer, I want "Känt ord" to work the same in the app and on the server, so badges and daily scores agree (CNT-2).
+- **Acceptance criteria:**
+  1. The app loads bundled dictionaries lazily (no runtime download) and exposes `isKnownWord(type, answer)` using `normalize`.
+  2. A seed script loads the same bundles into `dictionary_entries (lang, type, normalized)` with an index.
+  3. A parity test checks 1 000 sampled answers give the same result in TS and SQL.
+- **Tests (write first):** Unit tests, SQL tests, parity test.
+- **Definition of Done:** §14.7
+
+### BJ-212 · Daily challenge server: daily generation (pg_cron), one attempt, rarity scoring 10/7/4, final at day end
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-211
+- **Requirements:** FR-070, FR-071, NFR-REL-7, NFR-SEC-2
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want one shared daily challenge for all of Sweden, so I can compare myself with everyone (FR-070, FR-071).
+- **Acceptance criteria:**
+  1. A pg_cron job creates the challenge for each Europe/Stockholm day (letter + 8 dictionary-backed categories); re-running is a no-op; the job also keeps the free project active (NFR-REL-7, restore runbook in `docs/RUNBOOK.md`).
+  2. `submit_daily` allows one attempt per user and day (`already_played`); a stale date → `wrong_day`.
+  3. An answer is valid iff it is in the category dictionary.
+  4. Rarity: 10 if < 5 % of players gave it, 7 if 5–20 %, 4 if > 20 % (exactly 5 % and 20 % → 7); results recalc as more people play and are frozen at day end.
+  5. Day boundaries are tested at 23:59/00:00 Stockholm incl. DST.
+- **Tests (write first):** SQL tests with time travel and fixture dictionaries.
+- **Definition of Done:** §14.7
+
+### BJ-213 · Daily challenge UI: play, submit, results
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-212
+- **Requirements:** FR-070, FR-071
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want to play today's challenge and see my result, so I have a daily habit (FR-070).
+- **Acceptance criteria:**
+  1. Shows today's letter and 8 categories with a 90 s timer (OQ-11); answers are persisted locally like rounds.
+  2. After submit the result shows per-answer validity and rarity points, marked "Preliminärt – slutligt vid midnatt".
+  3. Opening it again the same day shows the result, not a new attempt.
+  4. `daily_started`/`daily_completed` tracked (if consented); share card available.
+- **Tests (write first):** Component tests for play, result and already-played states.
+- **Definition of Done:** §14.7
+
+### BJ-214 · Daily leaderboard: top 100, own rank, friends (opt-in)
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-212
+- **Requirements:** FR-072
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a player, I want a daily leaderboard, so I see how I rank nationally and among friends (FR-072).
+- **Acceptance criteria:**
+  1. `get_daily_leaderboard` returns the top 100 for the date and my own rank even outside it.
+  2. Friends = players I shared a room with in the last 30 days, only when both have opted in; pairs are kept 30 days (OQ-27).
+  3. Rows show nickname and avatar only.
+- **Tests (write first):** SQL tests for ranking ties, own rank and friends opt-in; component tests.
+- **Definition of Done:** §14.7
+
+### BJ-215 · Streak counter
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-212
+- **Requirements:** FR-073
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a player, I want a streak counter, so I'm motivated to come back (FR-073).
+- **Acceptance criteria:**
+  1. The streak counts consecutive Europe/Stockholm days with a daily submission; a missed day resets it to 0.
+  2. Computed server-side and shown on home, daily results and profile.
+  3. The streak is part of the share text and is removed by "Radera mina data".
+- **Tests (write first):** SQL tests across day boundaries and DST.
+- **Definition of Done:** §14.7
+
+### BJ-216 · Öva själv: offline solo practice scored by dictionary
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-211, BJ-174
+- **Requirements:** FR-074
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want to practise alone offline, so I can play anywhere (FR-074).
+- **Acceptance criteria:**
+  1. Pick 3–15 dictionary-backed categories and a time preset; a random letter from the default pool.
+  2. Works fully offline (no network call during play).
+  3. Scoring by dictionary only: 10 per known answer, 0 otherwise (OQ-12).
+- **Tests (write first):** Component tests with network disabled; scoring unit tests.
+- **Definition of Done:** §14.7
+
+### BJ-217 · Share card: emoji text + image via share sheet, no answers revealed
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-191
+- **Requirements:** FR-075
+- **Labels:** app · **Track:** CORE+APP
+- **Description:** As a player, I want to share my result without spoilers, so friends get curious (FR-075).
+- **Acceptance criteria:**
+  1. `buildShareText` in game-core yields e.g. "Bokstavsjakt 1 dec · Ö · 62 p 🟩🟩🟨⬜…" (🟩 = 10/15 p, 🟨 = 4–7 p or shared, ⬜ = 0).
+  2. Text and image never contain answers or nicknames (test asserts it).
+  3. An image card is rendered and shared through the system share sheet; text fallback when image sharing fails.
+  4. Dates are formatted sv-SE in Europe/Stockholm.
+- **Tests (write first):** Unit tests for the text builder; component test for share flow.
+- **Definition of Done:** §14.7
+
+### BJ-218 · Bots with difficulty levels
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-216
+- **Requirements:** FR-076
+- **Labels:** app · **Track:** APP
+- **Description:** As a solo player, I want computer opponents at several difficulty levels, so I can play a full game alone (FR-076).
+- **Acceptance criteria:**
+  1. Bots answer from the dictionaries; easy/medium/hard change hit rate and rarity.
+  2. Bots run locally and never use runtime AI/LLM calls (NFR-COST-3).
+  3. A solo game against 1–5 bots uses the normal validation and scoring rules (bots never report).
+- **Tests (write first):** Unit tests with seeded RNG.
+- **Definition of Done:** §14.7
+
+### BJ-219 · Pass-and-play
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-216
+- **Requirements:** FR-077
+- **Labels:** app · **Track:** APP
+- **Description:** As a family, I want pass-and-play on one device, so we can play without several phones (FR-077).
+- **Acceptance criteria:**
+  1. 2–8 players take turns on one device with a hand-over screen hiding previous answers.
+  2. Validation and scoring use the same game-core rules.
+  3. Works fully offline; no answers are sent to the server.
+- **Tests (write first):** Component tests for turn hand-over and scoring.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E09 · Social
+
+> Goal: safe social play: chat modes, quick phrases, reactions. Covers FR-080, FR-081, FR-082, FR-083, FR-084, FR-092. Also NFR-SEC-5, LEG-3.
+
+### BJ-220 · Chat modes (Av / Snabbfraser / Fritext) + ≥ 20 quick phrases data
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-152
+- **Requirements:** FR-080, FR-081
+- **Labels:** backend, content · **Track:** CONTENT+DB
+- **Description:** As a host, I want to choose how players can chat, so the room fits my group (FR-080, FR-081).
+- **Acceptance criteria:**
+  1. Room setting `chatMode`: `off` (Av), `phrases` (Snabbfraser, default), `free` (Fritext).
+  2. `free` is accepted only when every player has `age_confirmed`; when an unconfirmed player joins, the room drops to `phrases` and broadcasts the change (OQ-15).
+  3. ≥ 20 Swedish quick phrases (with English) are data with stable ids, e.g. "Snyggt!", "Det där räknas inte 😅", "En runda till?".
+  4. Free text is also off when the `free_text_chat` flag is off (BJ-331).
+- **Tests (write first):** SQL tests for the mode rules; content test for ≥ 20 phrases.
+- **Definition of Done:** §14.7
+
+### BJ-221 · `send_chat` RPC: ephemeral broadcast, 120 chars, filter, 1 msg / 2 s, not during answering, age gate, global mute
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-220, BJ-233
+- **Requirements:** FR-080, FR-082, FR-083, NFR-SEC-5, LEG-3
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want to chat safely between rounds, so the room feels social without risk (FR-082, FR-083).
+- **Acceptance criteria:**
+  1. `send_chat` with mode `off` → `chat_off`; text in `phrases` mode → `phrases_only`; during ANSWERING → `wrong_state`.
+  2. Free text ≤ 120 characters (`invalid_payload`), profanity masked `****`.
+  3. More than 1 message per 2 s → `rate_limited`; globally muted user → `chat_muted`; free text from a profile without `age_confirmed` → `phrases_only`.
+  4. Messages are broadcast only: a test asserts no table row is written.
+- **Tests (write first):** SQL tests for each code and the no-storage guarantee.
+- **Definition of Done:** §14.7
+
+### BJ-222 · Chat panel + emoji reactions UI, mute hides
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-221, BJ-158
+- **Requirements:** FR-081, FR-082, FR-092
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want a chat panel and emoji reactions, so I can cheer and tease (FR-081, FR-082).
+- **Acceptance criteria:**
+  1. Chat panel in the lobby and between rounds, hidden during answering; quick-phrase picker; 120-char counter for free text.
+  2. Emoji reactions on the results screen (`send_reaction`).
+  3. Messages from muted or blocked users are hidden for me.
+  4. Long-press a message → report dialog with that message as snapshot.
+- **Tests (write first):** Component tests for modes, mute filtering and report entry.
+- **Definition of Done:** §14.7
+
+### BJ-223 · Friends list with invite notifications
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-214, BJ-232
+- **Requirements:** FR-084
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a player, I want a friends list with invites, so I can gather my group fast (FR-084).
+- **Acceptance criteria:**
+  1. Add friends from recent co-players; accept/decline requests; remove.
+  2. Invite a friend to my room; respects blocks.
+  3. Friend data is removed by "Radera mina data" and included in the export.
+- **Tests (write first):** SQL and component tests.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E10 · Moderation and safety
+
+> Goal: store-compliant UGC safety: filter, report, block/mute, auto-mute, admin review, contact. Covers FR-090, FR-091, FR-092, FR-093, FR-094, FR-095. Also NFR-SEC-5, LEG-3, CNT-5.
+
+### BJ-230 · Profanity filter (sv + en term lists as data, core matcher incl. leetspeak, mask `****`) in TS and SQL
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-105
+- **Requirements:** FR-090, CNT-5, LEG-3
+- **Labels:** core, moderation · **Track:** CORE+CONTENT+DB
+- **Description:** As the safety system, I want one sv+en profanity filter in TS and SQL, so nicknames, categories, chat and answers are filtered consistently (FR-090).
+- **Acceptance criteria:**
+  1. Term lists `packages/content/profanity/{sv,en}.json` are data (compact, OQ-8) with an allow-list.
+  2. The matcher normalises case, diacritics (except å/ä/ö), repeated letters and leetspeak (0→o, 1→i, 3→e, 4→a, 5→s, @→a).
+  3. Allow-list vectors prevent false positives on Swedish words and places, e.g. "Fittja" (a Stockholm suburb) and "slutet" (Swedish "the end").
+  4. `mask` replaces a blocked term with `****`; SQL `bj.is_profane`/`bj.mask_profanity` pass the same vectors.
+  5. Applied to all four inputs: nicknames, custom categories, chat, answers.
+- **Tests (write first):** `test-vectors/profanity.json` run in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-231 · Report player RPC (reason, snapshot, room, time) + rate limit 20/day + report dialog
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-151
+- **Requirements:** FR-091, NFR-SEC-5, LEG-3
+- **Labels:** backend, app, moderation · **Track:** DB+APP
+- **Description:** As a player, I want to report someone with a reason, so abuse can be acted on (FR-091).
+- **Acceptance criteria:**
+  1. `report_player({ targetId, roomId?, reason, snapshot? })` with reason `nickname`, `chat`, `answers`, `behaviour` or `other`; stores snapshot (≤ 2 KB), room id, time, reporter and target.
+  2. Reporting yourself → `invalid_payload`; the 21st report within 24 h → `rate_limited`.
+  3. A report dialog is reachable from lobby rows, chat messages and results; `report_sent` tracked.
+  4. Snapshots are kept 90 days (BJ-310).
+- **Tests (write first):** SQL tests; component tests for the dialog.
+- **Definition of Done:** §14.7
+
+### BJ-232 · Block / mute: blocks table + RPCs, blocked cannot join my rooms, chat hidden
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-115
+- **Requirements:** FR-092, LEG-3
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a player, I want to mute or block someone, so I don't have to see them (FR-092).
+- **Acceptance criteria:**
+  1. `set_block({ userId, kind: 'mute' | 'block' | null })`; `list_blocks` returns my rows only (RLS).
+  2. A blocked user joining a room I host → `blocked`.
+  3. Muted and blocked users' chat is hidden for me.
+  4. The blocked list is visible in Settings with unblock.
+- **Tests (write first):** SQL tests incl. join denial; component tests.
+- **Definition of Done:** §14.7
+
+### BJ-233 · Auto chat-mute 24 h at ≥ 3 distinct reporters in 24 h
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-231
+- **Requirements:** FR-093
+- **Labels:** backend · **Track:** DB
+- **Description:** As the safety system, I want to mute a reported user automatically, so abuse stops before a human reviews it (FR-093).
+- **Acceptance criteria:**
+  1. ≥ 3 distinct reporters within 24 h → `chat_muted_until = now + 24 h` and the reports flagged pending review.
+  2. 3 reports from the same reporter, or 2 distinct reporters, do not trigger it.
+  3. An admin can lift the mute (BJ-234).
+- **Tests (write first):** SQL time-travel tests.
+- **Definition of Done:** §14.7
+
+### BJ-234 · Admin review: SQL views + `admin_ban_user` + runbook
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-231
+- **Requirements:** FR-094, LEG-3
+- **Labels:** backend, docs · **Track:** DB+DOCS
+- **Description:** As the Director, I want a simple way to review reports and ban users, so the app meets store UGC rules (FR-094).
+- **Acceptance criteria:**
+  1. SQL views `admin_open_reports` and `admin_user_history` readable by `service_role` only (denied to `anon`/`authenticated`).
+  2. `admin_ban_user(uid, until, reason)` sets `banned_until` and logs; banned users get `banned` on create/join.
+  3. `admin_resolve_report(id, status)` closes a report and can lift an auto-mute.
+  4. `docs/RUNBOOK-moderation.md` explains the steps in the Supabase SQL editor.
+- **Tests (write first):** SQL tests for role denial and ban effects.
+- **Definition of Done:** §14.7
+
+### BJ-235 · Contact and support e-mail in app and listing
+
+- **Type:** Task · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Claude Code (build) + Director (approval/console steps)
+- **Depends on:** BJ-253
+- **Requirements:** FR-095, LEG-3
+- **Labels:** app · **Track:** APP+DIRECTOR
+- **Description:** Task: publish a contact and support e-mail in the app and store listing, as store UGC policies require (FR-095).
+- **Acceptance criteria:**
+  1. The Director provides the support address; it lives in one config value.
+  2. Shown in "Om appen", Settings and the GitHub Pages site, with a `mailto:` link.
+  3. The same address is entered in the Play Console listing (Director).
+- **Tests (write first):** Component test that the address renders from config.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E11 · Notifications
+
+> Goal: opt-in daily reminders at $0. Covers FR-100, FR-101.
+
+### BJ-240 · Daily reminder (user time, default 18:00) + streak-ends-tonight, opt-in local notifications
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-215
+- **Requirements:** FR-100
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want an optional daily reminder, so I keep my streak (FR-100).
+- **Acceptance criteria:**
+  1. Opt-in only; the OS notification permission is requested only when the player turns it on.
+  2. A local notification at the chosen time (default 18:00) daily; skipped when today's challenge is done.
+  3. "Din svit tar slut i kväll" at 21:00 only if the streak is ≥ 1 and today is not played.
+  4. No push token is stored (OQ-2, ADR-0005); turning it off cancels all scheduled notifications.
+- **Tests (write first):** Unit tests with a mocked notifications module.
+- **Definition of Done:** §14.7
+
+### BJ-241 · Room invite push from a friend
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-223
+- **Requirements:** FR-101
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As a player, I want a push when a friend invites me, so I can join quickly (FR-101).
+- **Acceptance criteria:**
+  1. Opt-in; push token stored only after opt-in and deleted with the account.
+  2. Respects blocks; at most 1 invite push per friend per 10 min.
+  3. No push token is stored for players who never opt in (NFR-PRIV-1).
+- **Tests (write first):** SQL and app tests with a mocked push sender.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E12 · Settings, privacy and account
+
+> Goal: players control their settings and data (GDPR export and delete). Covers FR-095, FR-110, FR-111, FR-112, FR-113. Also NFR-PRIV-3, NFR-PRIV-5, LEG-1, LEG-5.
+
+### BJ-250 · Settings screen (nickname/avatar, language, sound, music, haptics, notifications, consent, chat default, blocked users)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-134
+- **Requirements:** FR-110
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want one settings screen for everything personal, so I'm in control (FR-110).
+- **Acceptance criteria:**
+  1. Sections: nickname/avatar, language (Svenska/English), sound, music, haptics, notifications, analytics consent, chat default, blocked users.
+  2. "Radera mina data" and "Exportera mina data" are visible without scrolling on a 5" phone.
+  3. Every control has a Swedish screen-reader label; settings persist server-side in `profiles.settings`.
+- **Tests (write first):** Component tests per section.
+- **Definition of Done:** §14.7
+
+### BJ-251 · Delete my data (≤ 2 taps): `delete_my_data` RPC + auth revoke + integration tests
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-250
+- **Requirements:** FR-111, NFR-PRIV-5, LEG-1, NFR-PRIV-3
+- **Labels:** backend, privacy · **Track:** DB+APP
+- **Description:** As a player, I want to delete all my data in two taps, so I can leave completely (FR-111).
+- **Acceptance criteria:**
+  1. Settings → "Radera mina data" → confirm: ≤ 2 taps.
+  2. `delete_my_data` removes profile, stats, saved sets, reports authored, blocks, entitlement rows and daily answers, then deletes the `auth.users` row.
+  3. An integration test scans every table for the user id afterwards and finds 0 rows.
+  4. Local storage is cleared and the app returns to first launch; anything not removable immediately is purged within 30 days.
+- **Tests (write first):** SQL integration test across all tables; component test for the 2-tap flow.
+- **Definition of Done:** §14.7
+
+### BJ-252 · Export my data as JSON via share sheet
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-250
+- **Requirements:** FR-112, NFR-PRIV-5, LEG-1
+- **Labels:** backend, privacy · **Track:** DB+APP
+- **Description:** As a player, I want to export my data as JSON, so I can see what is stored (FR-112).
+- **Acceptance criteria:**
+  1. `export_my_data` returns profile, settings, stats, saved sets, entitlements, blocks, reports authored and daily answers (≤ 7 d).
+  2. The app shares it as a `.json` file through the share sheet.
+  3. An integration test seeds every table and checks the export contains each item.
+- **Tests (write first):** SQL integration test; component test.
+- **Definition of Done:** §14.7
+
+### BJ-253 · Om appen: version, privacy, terms, licences, contact
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-121
+- **Requirements:** FR-113, LEG-5, FR-095
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want an "Om appen" screen, so I can see version, policies, licences and contact (FR-113).
+- **Acceptance criteria:**
+  1. Shows app version and build, links to privacy policy and terms (GitHub Pages), and contact e-mail.
+  2. Lists licences/attributions from the generated licence JSON (LEG-5).
+  3. Reachable from Settings in one tap; every link has a screen-reader label.
+- **Tests (write first):** Component test with fixture licence data.
+- **Definition of Done:** §14.7
+
+### BJ-333 · Sounds (CC0) and haptics with Settings toggles
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-250, BJ-121
+- **Requirements:** §9.2, FR-110, LEG-5
+- **Labels:** app, content · **Track:** APP+CONTENT
+- **Description:** As a player, I want satisfying sounds and haptics that I can turn off, so key moments feel good (§9.2).
+- **Acceptance criteria:**
+  1. CC0 sound effects (e.g. Kenney) for letter reveal, STOPP and podium, licences in `docs/LICENSES.md`.
+  2. Sound, music and haptics toggles in Settings take effect immediately; sound off by system silent mode.
+  3. Total audio size ≤ 1 MB.
+- **Tests (write first):** Unit tests for the sound service toggles; licence check.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E13 · Purchases
+
+> Goal: fair one-time purchases with server-verified entitlements and no upsell during play. Covers FR-028, FR-120, FR-121, FR-122, FR-123, FR-124. Also NFR-SEC-7, LEG-4.
+
+### BJ-260 · Entitlements: table, `has_pro()`, RevenueCat webhook Edge Function (shared secret, logged changes)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-115
+- **Requirements:** FR-123, NFR-SEC-7, LEG-4, §8.4
+- **Labels:** backend, pro · **Track:** DB
+- **Description:** As the server, I want entitlements from verified store purchases only, so Pro limits cannot be forged (FR-123).
+- **Acceptance criteria:**
+  1. `entitlements (user_id, product_id, active, source, updated_at)` plus an `entitlement_log`; clients cannot write them (RLS).
+  2. `has_pro(uid)`, `has_pack(uid, pack)` (true for `all_packs`) and `get_entitlements` return `{ pro, packs, allPacks }`.
+  3. Edge Function `revenuecat-webhook` rejects a missing or wrong shared secret with 401 (constant-time compare).
+  4. Purchase, refund/cancellation and transfer events activate/deactivate rows; events are idempotent by event id; every change is logged.
+- **Tests (write first):** Deno tests for signature and event mapping; SQL tests for the helpers and RLS.
+- **Definition of Done:** §14.7
+
+### BJ-261 · Store screen (Pro, packs, Alla paket) with prices from store, Återställ köp; purchases service abstraction
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-260
+- **Requirements:** FR-120, FR-122, LEG-4, §8.3
+- **Labels:** app, pro · **Track:** APP
+- **Description:** As a player, I want a store screen with fair prices, so I can buy Pro or packs and restore them (FR-120, FR-122).
+- **Acceptance criteria:**
+  1. A `PurchasesService` interface with a RevenueCat implementation and a fake for tests.
+  2. Lists Pro (49 kr), each pack (19 kr) and Alla paket (79 kr) with localised, VAT-inclusive prices from the store, never hard-coded.
+  3. "Återställ köp" restores and refreshes `get_entitlements`.
+  4. Handles cancelled, pending and billing-unavailable states; `store_viewed` and `purchase_completed` tracked.
+- **Tests (write first):** Component tests with the fake service.
+- **Definition of Done:** §14.7
+
+### BJ-262 · Pro effects in client: limits reflect server, Pro badge with opt-out
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-261
+- **Requirements:** FR-121, FR-028, FR-123
+- **Labels:** app, pro · **Track:** APP+DB
+- **Description:** As a Pro player, I want the app to reflect my unlocks, so I can use them right away (FR-121).
+- **Acceptance criteria:**
+  1. The client reads `get_entitlements`; UI unlocks 50-player rooms, unlimited custom categories, saved sets, extended stats and permanent seasonal sets.
+  2. After a purchase the app polls until the webhook has granted Pro (≤ 30 s, then a "pending" note).
+  3. The Pro badge shows in lobbies unless the player opts out (`showProBadge`).
+  4. The server stays authoritative: a forged client flag still gets `pro_required`.
+- **Tests (write first):** Component tests; SQL test for the forged flag.
+- **Definition of Done:** §14.7
+
+### BJ-263 · Gentle limit-hit upsell + guard: no upsell during play/validation/podium
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-262
+- **Requirements:** FR-124
+- **Labels:** app, pro · **Track:** APP
+- **Description:** As a player, I want no sales pitch while playing, so the game feels clean (FR-124).
+- **Acceptance criteria:**
+  1. `canShowUpsell(state)` returns false in every in-game state from LETTER_REVEAL to GAME_OVER (incl. the podium); only home, settings, store, create-room and join error screens allow it (OQ-25).
+  2. On `room_full` the note reads "Rummet är fullt (10). Med Pro: upp till 50."; on custom-category and set limits the matching gentle note shows.
+  3. Notes are inline text with an optional link, never a modal; `limit_hit` is tracked.
+- **Tests (write first):** Unit tests for the guard over all states; component tests for the notes.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E14 · Statistics
+
+> Goal: personal stats, extended for Pro. Covers FR-130, FR-131.
+
+### BJ-270 · Stats aggregation at game end (games, wins, avg/round, best round, letters, streak)
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** FR-130
+- **Labels:** backend · **Track:** DB
+- **Description:** As a player, I want my stats kept after games are deleted, so my profile shows my history (FR-130).
+- **Acceptance criteria:**
+  1. At GAME_OVER `player_stats` is updated: games played, wins (shared first counts), rounds, total points, best round, letter counts.
+  2. The update is idempotent per game.
+  3. Stats survive the 24 h deletion of game content.
+- **Tests (write first):** SQL tests incl. retention interaction.
+- **Definition of Done:** §14.7
+
+### BJ-271 · Profile stats screen
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-270
+- **Requirements:** FR-130
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want a profile with my stats, so I can track my progress (FR-130).
+- **Acceptance criteria:**
+  1. Shows games played, wins, average points per round, best round, most-used letter and daily streak.
+  2. Empty state for new players.
+  3. Data comes from `get_my_stats` (server), never computed from local history.
+- **Tests (write first):** Component tests.
+- **Definition of Done:** §14.7
+
+### BJ-272 · Pro extended stats (per-category success, rarest answers, head-to-head)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-271
+- **Requirements:** FR-131
+- **Labels:** backend, app, pro · **Track:** DB+APP
+- **Description:** As a Pro player, I want deeper stats, so I can brag with detail (FR-131).
+- **Acceptance criteria:**
+  1. Per-category success rate, rarest valid answers (own only) and head-to-head against frequent co-players.
+  2. Aggregates are captured at game end (game content is deleted after 24 h).
+  3. Non-Pro requests → `pro_required`.
+- **Tests (write first):** SQL and component tests.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E15 · Platforms
+
+> Goal: shippable Android build, iOS-ready, web join later. Covers FR-140, FR-141, FR-142. Also NFR-PERF-5, NFR-COMP-1, NFR-COMP-2.
+
+### BJ-280 · Android build config: app.json, package id, App Links intent filters, Gradle release build workflow (manual/nightly), size budget check
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-141
+- **Requirements:** FR-140, NFR-PERF-5, NFR-COMP-1, NFR-COMP-2
+- **Labels:** build · **Track:** APP
+- **Description:** As the owner, I want a reproducible Android release build, so we can ship to Google Play (FR-140).
+- **Acceptance criteria:**
+  1. `app.json`: package id `se.bokstavsjakt.app` (placeholder until D1, OQ-21), versionCode/versionName, portrait phones and tablets.
+  2. Intent filters with `autoVerify` for `https://<domain>/r/*` and the `bokstavsjakt://` scheme.
+  3. A GitHub Actions workflow builds a release AAB on manual dispatch and nightly only (OQ-1), signing from secrets.
+  4. A size check fails if the per-device download exceeds 40 MB; target API level meets Google Play's current requirement.
+- **Tests (write first):** Config unit tests; workflow dry-run.
+- **Definition of Done:** §14.7
+
+### BJ-281 · iOS readiness (bundle id, universal links, no Android-only APIs)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-280
+- **Requirements:** FR-141
+- **Labels:** build · **Track:** APP
+- **Description:** As the owner, I want the app ready for iOS, so we can ship there when the Director decides (FR-141).
+- **Acceptance criteria:**
+  1. Bundle id and universal links configured; no Android-only API without a fallback.
+  2. The iOS simulator build compiles in CI on manual dispatch.
+  3. Purchases and Sign in with Apple are prepared behind the D2 decision; no Apple fee is incurred before it.
+- **Tests (write first):** Config tests; manual build.
+- **Definition of Done:** §14.7
+
+### BJ-282 · Web join (Expo web) from browser link
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-280
+- **Requirements:** FR-142
+- **Labels:** app, web · **Track:** APP
+- **Description:** As a guest without the app, I want to join from a browser, so I can play instantly (FR-142).
+- **Acceptance criteria:**
+  1. The Expo web build opens `/r/<CODE>` and supports join, lobby, play, validation and results.
+  2. Hosted on GitHub Pages at $0.
+  3. Purchases are not offered on web; the guest sees "Ladda ner appen" instead of upsell.
+- **Tests (write first):** Web smoke tests with Maestro/Playwright.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E16 · School mode (v2)
+
+> Goal: a classroom mode for teachers (v2). Covers FR-150, FR-151, FR-152.
+
+### BJ-285 · Class room (≤ 35) with projector view, nickname-only pupils
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** FR-150
+- **Labels:** school · **Track:** DB+APP
+- **Description:** As a teacher, I want a class room for up to 35 pupils with a projector view, so I can run a warm-up (FR-150).
+- **Acceptance criteria:**
+  1. Class rooms hold ≤ 35 players; pupils join by code with nickname only.
+  2. A large projector view shows letter, timer and progress.
+  3. Pupils need no account beyond the silent anonymous one; no age dialog blocks class play.
+- **Tests (write first):** SQL and component tests.
+- **Definition of Done:** §14.7
+
+### BJ-286 · School-safe packs, chat forced off, teacher removes nicknames
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-285
+- **Requirements:** FR-151
+- **Labels:** school · **Track:** CONTENT+APP
+- **Description:** As a teacher, I want school-safe content and control, so class play stays safe (FR-151).
+- **Acceptance criteria:**
+  1. Chat forced off; school packs (geografi, NO, SO, engelska ord).
+  2. The teacher can remove nicknames.
+  3. School packs pass the profanity filter and have dictionaries.
+- **Tests (write first):** SQL and content tests.
+- **Definition of Done:** §14.7
+
+### BJ-287 · School licence purchase (invoice / web checkout)
+
+- **Type:** Task · **Priority:** Low · **Phase:** v2 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** BJ-285
+- **Requirements:** FR-152
+- **Labels:** school · **Track:** DIRECTOR
+- **Description:** Task (Director): set up the school licence sale by invoice or web checkout (FR-152).
+- **Acceptance criteria:**
+  1. Price validated (~495 kr per school per year) and checkout/invoice route chosen.
+  2. Licence grants are recorded as entitlements.
+  3. The licence terms and invoicing route are documented in `docs/SCHOOL.md`.
+- **Tests (write first):** Manual checklist.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E17 · Localisation
+
+> Goal: new languages as data (v2: Romanian). Covers FR-161, FR-162.
+
+### BJ-290 · Romanian language pack (ț/ș/ă/â/î, library)
+
+- **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-104
+- **Requirements:** FR-162, FR-161
+- **Labels:** i18n · **Track:** CORE+CONTENT
+- **Description:** As a Romanian player, I want the game in Romanian, so the codebase proves new markets are data (FR-162).
+- **Acceptance criteria:**
+  1. Romanian alphabet and pool with ă, â, î, ș, ț as data; folding rules per language.
+  2. Romanian category library and vectors; no game-core code changes needed.
+  3. Romanian UI strings are a new i18n file; the CI key-parity check covers it.
+- **Tests (write first):** Vector tests for Romanian normalisation.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E18 · Release and store
+
+> Goal: name, prices, listing, testers and rollout ready for the store. Covers FR-095, FR-140, FR-160. Also NFR-REL-5, NFR-REL-6, NFR-PRIV-1, LEG-2, LEG-4, LEG-7.
+
+### BJ-300 · Director: trademark search SE + EUIPO
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** none
+- **Requirements:** LEG-7, D1
+- **Labels:** legal · **Track:** DIRECTOR
+- **Description:** Task (Director): check the final name in the Swedish (PRV) and EUIPO trademark registers before submission (LEG-7, D1).
+- **Acceptance criteria:**
+  1. Searches done for the final name and close variants in classes 9, 28 and 41.
+  2. Result recorded in `docs/OPEN-QUESTIONS.md` and the name decision (D1) closed.
+  3. If the name is taken, a new name is chosen before any store upload (package id, OQ-21).
+- **Tests (write first):** n/a (Director checklist).
+- **Definition of Done:** §14.7
+
+### BJ-301 · Director: confirm prices and RevenueCat products
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** none
+- **Requirements:** D3, D4, §8.3
+- **Labels:** business · **Track:** DIRECTOR
+- **Description:** Task (Director): confirm prices and create the store and RevenueCat products (D3, D4).
+- **Acceptance criteria:**
+  1. Prices confirmed (Pro 49 kr, pack 19 kr, Alla paket 79 kr) or changed in the PRD.
+  2. Play Console products and RevenueCat entitlements `pro`, `pack_<id>`, `all_packs` created.
+  3. Webhook shared secret stored only in Supabase function secrets.
+- **Tests (write first):** n/a (Director checklist); webhook smoke test once configured.
+- **Definition of Done:** §14.7
+
+### BJ-302 · Store listing (sv) with ASO keywords, screenshots, no competitor names; Director approves
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Assignee:** Claude Code (build) + Director (approval/console steps)
+- **Depends on:** BJ-191
+- **Requirements:** §4 ASO, §1.1, FR-095
+- **Labels:** store · **Track:** DOCS+DIRECTOR
+- **Description:** Task: write the Swedish store listing and screenshots; the Director approves and submits it.
+- **Acceptance criteria:**
+  1. Title, short and full description in Swedish using the §4 ASO keywords; no competitor names.
+  2. Screenshots from the real app (Folkkonst look); support e-mail and privacy policy link included.
+  3. Mentions "inga reklamavbrott" truthfully (no ad SDK).
+- **Tests (write first):** Listing text check: no competitor names, length limits.
+- **Definition of Done:** §14.7
+
+### BJ-303 · Director: recruit ≥ 12 closed testers for 14 days
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** none
+- **Requirements:** §14.12
+- **Labels:** release · **Track:** DIRECTOR
+- **Description:** Task (Director): recruit ≥ 12 closed testers for 14 days, as Google Play requires for new personal accounts (§14.12).
+- **Acceptance criteria:**
+  1. ≥ 12 testers opted in and active for 14 consecutive days.
+  2. Feedback collected in issues.
+  3. Tester sign-up instructions (opt-in link) are shared with the testers.
+- **Tests (write first):** n/a (Director checklist).
+- **Definition of Done:** §14.7
+
+### BJ-304 · Minimum supported version check (app_config, soft prompt / hard block)
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-155
+- **Requirements:** NFR-REL-6
+- **Labels:** backend, app · **Track:** DB+APP
+- **Description:** As the owner, I want to stop old app versions that break the protocol, so players never see a broken game (NFR-REL-6).
+- **Acceptance criteria:**
+  1. `app_config` holds `min_version`, `recommended_version` and flags; `get_app_config({ appVersion })` returns `updateRequired`/`updateRecommended`.
+  2. Below recommended: a dismissible prompt; below minimum: a blocking "Uppdatera appen" screen with a store link.
+  3. RPCs from a client below the minimum protocol return `update_required`.
+- **Tests (write first):** SQL tests; component tests for both prompts.
+- **Definition of Done:** §14.7
+
+### BJ-305 · Release process doc + Swedish changelog template
+
+- **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** none
+- **Requirements:** §14.12
+- **Labels:** docs · **Track:** DOCS
+- **Description:** Task: document the release process and a Swedish changelog template (§14.12).
+- **Acceptance criteria:**
+  1. `docs/RELEASE.md`: internal → closed (≥ 12 testers, 14 days) → production staged rollout 20 % → 100 %; semantic versioning.
+  2. A Swedish store changelog template.
+  3. The doc lists the pre-release checks: verify green, QA checklist, load test, a11y, security and privacy reviews.
+- **Tests (write first):** Docs check that the file exists and is linked from README.
+- **Definition of Done:** §14.7
+
+### BJ-330 · Director: Swedish copy review before release
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** BJ-191
+- **Requirements:** §9.4, FR-160
+- **Labels:** copy, release · **Track:** DIRECTOR
+- **Description:** Task (Director): review all Swedish copy before release (§9.4).
+- **Acceptance criteria:**
+  1. The Director reviews `app/src/i18n/sv.ts`, the store listing and the web pages.
+  2. Changes are applied in a follow-up commit with the story key.
+  3. Tone follows §9.4: "du" form, short sentences, never mocking.
+- **Tests (write first):** n/a (Director checklist).
+- **Definition of Done:** §14.7
+
+### BJ-334 · Director: Play Console setup (15 % fee tier, app signing, Data safety, content rating 13+, internal track)
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** BJ-280
+- **Requirements:** FR-140, LEG-2, LEG-4, NFR-PRIV-1, §8.4
+- **Labels:** store, release · **Track:** DIRECTOR
+- **Description:** Task (Director): set up the Play Console app so builds can be uploaded (FR-140, §8.4).
+- **Acceptance criteria:**
+  1. App created; enrolled in the 15 % service-fee tier; Play App Signing on; upload key stored as GitHub secrets.
+  2. Data safety form matches NFR-PRIV-1; content rating questionnaire targets 13+.
+  3. App Links fingerprint added to `assetlinks.json`; internal testing track ready.
+- **Tests (write first):** n/a (Director checklist).
+- **Definition of Done:** §14.7
+
+### BJ-335 · Director: production staged rollout 20 % → 100 %
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Assignee:** Director
+- **Depends on:** BJ-302, BJ-303, BJ-334
+- **Requirements:** FR-140, NFR-REL-5, §14.12
+- **Labels:** release · **Track:** DIRECTOR
+- **Description:** Task (Director): run the production staged rollout after the closed test (§14.12).
+- **Acceptance criteria:**
+  1. Closed test passed (≥ 12 testers, 14 days) and the MVP exit criteria of §15 met.
+  2. Production rollout 20 % → 100 % with crash-free sessions ≥ 99.5 % watched between steps.
+  3. A Swedish store changelog is published with the release (BJ-305 template).
+- **Tests (write first):** n/a (Director checklist).
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E19 · Quality and NFR verification
+
+> Goal: every NFR verified: retention, capacity, cost, load, accessibility, security, privacy, E2E, observability. Covers FR-025, FR-029, FR-080. Also NFR-PERF-1, NFR-PERF-2, NFR-PERF-3, NFR-PERF-4, NFR-SCALE-2, NFR-SCALE-3, NFR-SCALE-4, NFR-REL-4, NFR-REL-5, NFR-SEC-1, NFR-SEC-2, NFR-SEC-3, NFR-SEC-4, NFR-SEC-5, NFR-SEC-6, NFR-SEC-7, NFR-SEC-8, NFR-SEC-9, NFR-PRIV-1, NFR-PRIV-2, NFR-PRIV-3, NFR-PRIV-4, NFR-PRIV-5, NFR-ACC-1, NFR-ACC-2, NFR-ACC-3, NFR-ACC-4, NFR-ACC-5, NFR-OBS-2, NFR-OBS-3, NFR-COST-1, NFR-COST-2, NFR-COST-3, LEG-1, LEG-2, LEG-6.
+
+### BJ-310 · Retention jobs: game content 24 h, daily answers 7 d, moderation 90 d, deleted accounts 30 d
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-212
+- **Requirements:** NFR-SCALE-4, NFR-PRIV-3
+- **Labels:** backend, privacy · **Track:** DB
+- **Description:** As the privacy owner, I want automatic deletion of old data, so we keep only what we need (NFR-PRIV-3).
+- **Acceptance criteria:**
+  1. Rooms, rounds, answers and reports of answers are deleted 24 h after game end.
+  2. Daily answers are aggregated into `daily_stats` after the day and individual rows deleted after 7 days.
+  3. Moderation snapshots are deleted after 90 days; deleted accounts are purged within 30 days.
+  4. Jobs are scheduled with pg_cron and idempotent.
+- **Tests (write first):** SQL time-travel tests per rule.
+- **Definition of Done:** §14.7
+
+### BJ-311 · Usage dashboard view + daily usage row + GitHub Actions 70 % alert
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-310
+- **Requirements:** NFR-SCALE-3
+- **Labels:** backend, ops · **Track:** DB+ORCH
+- **Description:** As the owner, I want to see free-tier usage and get warned, so we never get a bill (NFR-SCALE-3).
+- **Acceptance criteria:**
+  1. A daily pg_cron job writes a `usage_daily` row (DB size, broadcast count, MAU, rooms, games).
+  2. View `usage_vs_limits` shows % of each free-tier limit (limits stored in `app_config`).
+  3. A scheduled GitHub Actions check fails (e-mails the owner) at ≥ 70 % of any limit.
+- **Tests (write first):** SQL tests for the job and view; workflow script unit test.
+- **Definition of Done:** §14.7
+
+### BJ-312 · CAPACITY.md with computed message budget and games/month
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** NFR-SCALE-2, NFR-PERF-4
+- **Labels:** docs · **Track:** DOCS
+- **Description:** Task: compute the capacity of the free plan, so we know how many games fit (NFR-SCALE-2).
+- **Acceptance criteria:**
+  1. `docs/CAPACITY.md` computes messages per round and per game for 2, 10 and 50 players from the protocol.
+  2. It states games per month within ~2M messages and concurrent rooms within ~200 connections, with limits verified on the build date (OQ-9).
+  3. The 50-player round count is ≤ 300 messages per client.
+- **Tests (write first):** A unit test recomputes the table from the protocol constants.
+- **Definition of Done:** §14.7
+
+### BJ-313 · COSTS.md for every service; cost invariant
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** none
+- **Requirements:** NFR-COST-1, NFR-COST-2, NFR-COST-3
+- **Labels:** docs · **Track:** DOCS
+- **Description:** Task: document every service's cost and enforce the $0 invariant (NFR-COST-1).
+- **Acceptance criteria:**
+  1. `docs/COSTS.md` lists each service, free-tier limits, expected cost $0 and upgrade trigger (§16).
+  2. A CI check fails if an ad SDK or a paid/LLM API client appears in dependencies.
+  3. The DoD reminds to flag any bill-creating change to the Director before merging.
+- **Tests (write first):** Unit test for the dependency deny-list check.
+- **Definition of Done:** §14.7
+
+### BJ-314 · Load simulation: 50 simulated players through a full round counting realtime messages
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** NFR-PERF-1, NFR-PERF-4
+- **Labels:** backend, perf · **Track:** DB
+- **Description:** As the owner, I want a 50-player load simulation, so big rooms are proven before release (NFR-PERF-4).
+- **Acceptance criteria:**
+  1. A Node script runs 50 headless clients through a full round (answers, 8 review screens, results).
+  2. It counts realtime messages per client: ≤ 300.
+  3. Against a real Supabase project it measures STOPP → overlay latency; p95 ≤ 500 ms is reported.
+  4. Results are written to `docs/CAPACITY.md`.
+- **Tests (write first):** The script runs in CI against the SQL harness for the message count; the latency run is manual before release.
+- **Definition of Done:** §14.7
+
+### BJ-315 · Accessibility audit: labels, contrast test, 200 % font scale, reduced motion
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-191
+- **Requirements:** NFR-ACC-1, NFR-ACC-2, NFR-ACC-3, NFR-ACC-4, NFR-ACC-5, LEG-6
+- **Labels:** a11y · **Track:** APP
+- **Description:** As a player with a disability, I want the app to be fully accessible, so I can play too (NFR-ACC-1).
+- **Acceptance criteria:**
+  1. An automated test renders every screen and asserts every interactive element has a Swedish accessibility label.
+  2. Token contrast tests pass in light and dark; valid/invalid states have icon + text.
+  3. Snapshot tests at 200 % font scale show no clipped critical UI.
+  4. Reduced motion disables the letter spin; the host can choose 30 s or manual review timers.
+- **Tests (write first):** The audit suite runs in CI; a short TalkBack manual pass is added to the QA checklist.
+- **Definition of Done:** §14.7
+
+### BJ-316 · Security review checklist (RLS denied cases, rate limits, secrets, audit)
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-260
+- **Requirements:** NFR-SEC-1, NFR-SEC-2, NFR-SEC-3, NFR-SEC-4, NFR-SEC-5, NFR-SEC-6, NFR-SEC-7, NFR-SEC-8, NFR-SEC-9
+- **Labels:** security · **Track:** ORCH
+- **Description:** Task: run a security review against NFR-SEC-1..9 before release.
+- **Acceptance criteria:**
+  1. `docs/SECURITY.md` maps each NFR-SEC item to the tests that prove it.
+  2. RLS denied cases exist for every table; rate limits verified: rooms 10/h, joins, password 5 failures/10 min, chat 1/2 s, reports 20/day.
+  3. Secret scan and audit gate pass; the webhook secret is checked; every payload schema is strict.
+  4. Findings become new stories (BJ-336+).
+- **Tests (write first):** The checklist links to existing tests; no new code unless gaps.
+- **Definition of Done:** §14.7
+
+### BJ-317 · Privacy review + PRIVACY.md records of processing
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-251
+- **Requirements:** LEG-1, LEG-2, NFR-PRIV-1, NFR-PRIV-2, NFR-PRIV-3, NFR-PRIV-4, NFR-PRIV-5
+- **Labels:** privacy · **Track:** DOCS
+- **Description:** Task: privacy review and records of processing (LEG-1).
+- **Acceptance criteria:**
+  1. `docs/PRIVACY.md` lists each purpose, lawful basis, data, retention and processor (Supabase, PostHog, Sentry, RevenueCat, Google).
+  2. A schema test asserts no e-mail, phone, location or advertising-id column exists.
+  3. Consent-before-analytics, retention jobs and export/delete tests are referenced.
+- **Tests (write first):** Schema test plus links to existing tests.
+- **Definition of Done:** §14.7
+
+### BJ-318 · Maestro E2E flows (create → join → round → validate → results; delete data) + nightly workflow
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-191
+- **Requirements:** §13 E2E
+- **Labels:** e2e · **Track:** APP
+- **Description:** As the owner, I want end-to-end tests of the critical flows, so releases don't break them (§13).
+- **Acceptance criteria:**
+  1. Maestro flows: create → join via link → play a round → validate → results; delete data.
+  2. A nightly GitHub Actions workflow runs them on an Android emulator.
+  3. A purchase flow on the test track is listed in the QA checklist.
+- **Tests (write first):** The Maestro flows themselves.
+- **Definition of Done:** §14.7
+
+### BJ-319 · pg_cron every minute: advance or close stale rooms; close idle 30 min
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-182
+- **Requirements:** NFR-REL-4, §6.9, FR-025
+- **Labels:** backend · **Track:** DB
+- **Description:** As the server, I want a minute-by-minute sweep, so no room is ever stuck (NFR-REL-4).
+- **Acceptance criteria:**
+  1. pg_cron runs `bj.sweep_rooms()` every minute.
+  2. Rooms past their deadline with no connected clients are advanced.
+  3. Empty LOBBY rooms and rooms idle 30 min in LOBBY or GAME_OVER become CLOSED.
+  4. The sweep is idempotent and also applies host migration (BJ-153).
+- **Tests (write first):** SQL time-travel tests.
+- **Definition of Done:** §14.7
+
+### BJ-320 · Weekly health summary job
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-311
+- **Requirements:** NFR-OBS-3
+- **Labels:** ops · **Track:** DB+ORCH
+- **Description:** As the owner, I want a weekly health summary, so I notice problems early (NFR-OBS-3).
+- **Acceptance criteria:**
+  1. A weekly job summarises open rooms, function error counts and usage vs limits.
+  2. The summary is posted as a GitHub Actions job summary (no paid service).
+  3. It contains no user content or nicknames, only counts.
+- **Tests (write first):** Unit test for the summary script.
+- **Definition of Done:** §14.7
+
+### BJ-321 · Consent-gated crash reporting with PII scrubbing
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-136
+- **Requirements:** NFR-OBS-2, NFR-REL-5
+- **Labels:** app · **Track:** APP
+- **Description:** As the owner, I want crash reports only with consent and without PII, so we fix crashes legally (NFR-OBS-2).
+- **Acceptance criteria:**
+  1. Sentry initialises only with consent and a Director-provided DSN (OQ-5); otherwise a no-op.
+  2. `beforeSend` scrubs nicknames, answers, chat and room codes.
+  3. EU data region; crash-free sessions tracked toward ≥ 99.5 %.
+- **Tests (write first):** Unit tests for gating and scrubbing.
+- **Definition of Done:** §14.7
+
+### BJ-322 · Performance checks: cold start budget, virtualised lists, 60 fps notes
+
+- **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-191
+- **Requirements:** NFR-PERF-2, NFR-PERF-3
+- **Labels:** perf · **Track:** APP
+- **Description:** Task: check performance budgets on a mid-range Android device.
+- **Acceptance criteria:**
+  1. Cold start to interactive home ≤ 3 s measured and recorded.
+  2. All player lists are virtualised; answering and review hold 60 fps with 50 players (profiled).
+  3. Results recorded in `docs/QA-CHECKLIST.md`.
+- **Tests (write first):** Manual profiling plus a test asserting lists use the virtualised component.
+- **Definition of Done:** §14.7
+
+### BJ-323 · QA-CHECKLIST.md for Director device tests
+
+- **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** none
+- **Requirements:** §13 Manual
+- **Labels:** docs · **Track:** DOCS
+- **Description:** Task: write the Director's device test checklist (§13 Manual).
+- **Acceptance criteria:**
+  1. `docs/QA-CHECKLIST.md` covers real devices, store purchase and restore, notifications, deep links, delete data and TalkBack.
+  2. Each item has pass/fail and date columns.
+  3. It includes the Gherkin scenarios of PRD §18 as manual checks.
+- **Tests (write first):** Docs check that the file exists.
+- **Definition of Done:** §14.7
+
+### BJ-331 · Feature flags in `app_config` (public rooms, free-text chat, seasonal override) read by server and client
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-221, BJ-304
+- **Requirements:** §14.11, FR-029, FR-080
+- **Labels:** backend, app, flags · **Track:** DB+APP
+- **Description:** As the owner, I want feature flags for risky features, so I can switch them off without a release (§14.11).
+- **Acceptance criteria:**
+  1. `app_config.flags` holds `public_rooms` (default off), `free_text_chat` (default on) and `seasonal_override`.
+  2. Server functions read the flags: free text with `free_text_chat` off → `chat_off`/`phrases_only`; public rooms hidden when off.
+  3. The client reads flags from `get_app_config` and hides disabled features.
+- **Tests (write first):** SQL tests per flag; component tests.
+- **Definition of Done:** §14.7
+
+---
+
+## Phase summary
+
+Keys are listed in a valid build order (each story after all its dependencies; ties by key).
+
+| Phase                       | Stories (build order)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Count   | SP      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- |
+| Phase 0 · Foundations       | BJ-101, BJ-102, BJ-103, BJ-104, BJ-105, BJ-106, BJ-107, BJ-108, BJ-109, BJ-110, BJ-111, BJ-112, BJ-113, BJ-114, BJ-115, BJ-116, BJ-117, BJ-118, BJ-119, BJ-120, BJ-121, BJ-122, BJ-123, BJ-124                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 24      | 60      |
+| Phase 1 · MVP (Android, SE) | BJ-130, BJ-132, BJ-133, BJ-135, BJ-136, BJ-140, BJ-150, BJ-155, BJ-156, BJ-157, BJ-141, BJ-159, BJ-158, BJ-170, BJ-154, BJ-171, BJ-173, BJ-174, BJ-175, BJ-176, BJ-183, BJ-190, BJ-191, BJ-200, BJ-201, BJ-217, BJ-230, BJ-131, BJ-134, BJ-172, BJ-202, BJ-210, BJ-211, BJ-180, BJ-181, BJ-182, BJ-192, BJ-212, BJ-213, BJ-214, BJ-215, BJ-216, BJ-232, BJ-151, BJ-152, BJ-153, BJ-220, BJ-231, BJ-233, BJ-221, BJ-222, BJ-234, BJ-240, BJ-250, BJ-251, BJ-252, BJ-253, BJ-235, BJ-260, BJ-203, BJ-204, BJ-261, BJ-262, BJ-263, BJ-270, BJ-271, BJ-280, BJ-300, BJ-301, BJ-302, BJ-303, BJ-304, BJ-305, BJ-310, BJ-311, BJ-312, BJ-313, BJ-314, BJ-315, BJ-316, BJ-317, BJ-318, BJ-319, BJ-320, BJ-321, BJ-322, BJ-323, BJ-330, BJ-331, BJ-332, BJ-333, BJ-334, BJ-335 | 93      | 212     |
+| Phase 1.1                   | BJ-137, BJ-142, BJ-184, BJ-205, BJ-206, BJ-272, BJ-281                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 7       | 17      |
+| Phase 2                     | BJ-160, BJ-218, BJ-219, BJ-223, BJ-241, BJ-282, BJ-285, BJ-286, BJ-287, BJ-290                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 10      | 44      |
+| **Total**                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | **134** | **333** |
+
+## Traceability matrix
+
+Every requirement ID in `docs/PRD.md` mapped to the stories that implement or verify it: 78 FR, 50 NFR, 7 LEG and 5 CNT IDs, **140 in total, 100 % covered**. Ranges such as NFR-ACC-1..5 are expanded to individual IDs.
+
+### Functional requirements
+
+| ID     | Requirement (short)                                                      | Phase     | Stories                                        |
+| ------ | ------------------------------------------------------------------------ | --------- | ---------------------------------------------- |
+| FR-001 | The first launch shows max 3 short intro cards (how to play), skippable. | MVP       | BJ-133                                         |
+| FR-002 | The player chooses a nickname (2–16 chars, profanity-filtered, unique w… | MVP       | BJ-131, BJ-132, BJ-134, BJ-151                 |
+| FR-003 | No sign-up needed: an anonymous account is created silently (Supabase a… | MVP       | BJ-130                                         |
+| FR-004 | Optional account linking (Google; Apple when iOS ships) to keep Pro and… | v1.1      | BJ-137                                         |
+| FR-005 | Age confirmation on first launch ("Jag är 13 år eller äldre"). If the p… | MVP, v2   | BJ-135, BJ-160                                 |
+| FR-006 | An analytics/crash-reporting consent dialog (accept / decline / read mo… | MVP       | BJ-136                                         |
+| FR-010 | The home screen has: Skapa rum (create room) · Gå med (join with code)…  | MVP       | BJ-140                                         |
+| FR-011 | Deep links https://<domain>/r/<CODE> and bokstavsjakt://r/<CODE> open t… | 0, MVP    | BJ-120, BJ-141                                 |
+| FR-012 | "Senaste rum" (recent rooms) lists the last 5 rooms for quick rejoin wh… | v1.1      | BJ-142                                         |
+| FR-020 | Create room with settings: max players (2–10 free; up to 50 with Pro),…  | 0, MVP    | BJ-112, BJ-150, BJ-156                         |
+| FR-021 | A room gets a 6-character join code from an unambiguous alphabet (no 0/… | 0, MVP    | BJ-112, BJ-150                                 |
+| FR-022 | Join by code, link or QR code (the app shows the QR code in the lobby).… | MVP       | BJ-151, BJ-157                                 |
+| FR-023 | The lobby shows players (avatar, nickname, host crown, Pro badge if any… | MVP       | BJ-158                                         |
+| FR-024 | Host controls: change settings in the lobby, kick a player (with an opt… | MVP       | BJ-152, BJ-158                                 |
+| FR-025 | Host migration: if the host disconnects for > 30 s, the longest-present… | MVP       | BJ-153, BJ-319                                 |
+| FR-026 | Late join: a player may join mid-game. They enter at the next LETTER_RE… | MVP       | BJ-154                                         |
+| FR-027 | Reconnect: a player who drops (network, app in background) can rejoin w… | MVP       | BJ-151, BJ-153                                 |
+| FR-028 | A room with a Pro host can hold up to 50 players. Other players in the…  | 0, MVP    | BJ-112, BJ-150, BJ-156, BJ-158, BJ-262         |
+| FR-029 | Public rooms / quick play with strangers: a list of open public rooms a… | MVP, v2   | BJ-160, BJ-331                                 |
+| FR-030 | A letter-reveal animation, then an answer screen with one input per cat… | MVP       | BJ-173, BJ-174                                 |
+| FR-031 | Inputs auto-advance to the next category on "Nästa" (keyboard return).…  | MVP       | BJ-174                                         |
+| FR-032 | Answers are saved locally on every change, so an app crash or restart w… | MVP       | BJ-175                                         |
+| FR-033 | Answers are sent to the server once, when the round ends (STOPP or time… | MVP       | BJ-172                                         |
+| FR-034 | When someone presses STOPP, all players see who stopped ("Alex tryckte…  | MVP       | BJ-171, BJ-176                                 |
+| FR-035 | Players who did not submit (disconnected) score 0 for that round but st… | MVP       | BJ-172                                         |
+| FR-040 | A review screen per category, as §6.6: grouped duplicates, a "✓ Känt or… | MVP       | BJ-180, BJ-183                                 |
+| FR-041 | A player's reports for one category screen are sent in one request when… | MVP       | BJ-181, BJ-183                                 |
+| FR-042 | After each category, the outcome shows briefly (valid / invalid with re… | MVP       | BJ-183                                         |
+| FR-043 | Host override per answer when enabled (§6.6).                            | v1.1      | BJ-184                                         |
+| FR-050 | The round results screen shows each player's round points, total points… | MVP       | BJ-190                                         |
+| FR-051 | The game-over screen shows a podium, a full leaderboard, "Spela igen" (… | MVP       | BJ-191                                         |
+| FR-052 | Scoring follows §6.7 exactly and is computed server-side. Clients only…  | 0, MVP    | BJ-110, BJ-182                                 |
+| FR-060 | A built-in Swedish category library (≥ 120) grouped in themes, with sea… | MVP       | BJ-200, BJ-201                                 |
+| FR-061 | Custom categories: free hosts ≤ 3 per room; Pro unlimited. Profanity-fi… | 0, MVP    | BJ-112, BJ-150, BJ-202                         |
+| FR-062 | Saved category sets (Pro): save, name, edit and reuse sets; up to 50 se… | MVP       | BJ-203, BJ-204                                 |
+| FR-063 | Category packs (paid content, §8): themed sets with dictionary support,… | v1.1      | BJ-205                                         |
+| FR-064 | Seasonal event sets, free for a limited time (Melodifestivalen in Feb–M… | v1.1      | BJ-206                                         |
+| FR-070 | Dagens utmaning (daily challenge): the same letter and 8 categories for… | MVP       | BJ-212, BJ-213                                 |
+| FR-071 | Daily challenge scoring: an answer is valid if it is in the category di… | MVP       | BJ-212, BJ-213                                 |
+| FR-072 | Daily leaderboard: national top 100, your own rank, and a friends list…  | MVP       | BJ-214                                         |
+| FR-073 | Streak counter (consecutive days played) with a gentle reminder notific… | MVP       | BJ-215                                         |
+| FR-074 | Öva själv (solo practice): pick categories and time, play offline again… | MVP       | BJ-216                                         |
+| FR-075 | Share card: after a game or a daily challenge, generate an image or emo… | MVP       | BJ-217                                         |
+| FR-076 | Bots (computer opponents) for solo play using dictionary answers, with…  | v2        | BJ-218                                         |
+| FR-077 | Pass-and-play on one device.                                             | v2        | BJ-219                                         |
+| FR-080 | Chat modes (host setting): _Av_ (off) · _Snabbfraser_ (quick phrases on… | MVP       | BJ-135, BJ-220, BJ-221, BJ-331                 |
+| FR-081 | Quick phrases (≥ 20, Swedish, e.g. "Snyggt!", "Det där räknas inte 😅",… | MVP       | BJ-220, BJ-222                                 |
+| FR-082 | Free-text chat: max 120 chars per message, profanity filter, rate limit… | MVP       | BJ-221, BJ-222                                 |
+| FR-083 | Chat messages are ephemeral: broadcast only, never stored, except a sna… | MVP       | BJ-221                                         |
+| FR-084 | A friends list with invite notifications.                                | v2        | BJ-223                                         |
+| FR-090 | A Swedish and English profanity filter applied to nicknames, custom cat… | MVP       | BJ-131, BJ-172, BJ-202, BJ-230                 |
+| FR-091 | Report player (nickname, chat, behaviour) with a reason. The report sto… | MVP       | BJ-231                                         |
+| FR-092 | Block / mute: a muted player's chat is hidden for you. A blocked player… | MVP       | BJ-151, BJ-222, BJ-232                         |
+| FR-093 | Auto-actions: a user with ≥ 3 distinct-reporter reports in 24 h is chat… | MVP       | BJ-233                                         |
+| FR-094 | An admin review path: a minimal protected admin screen or SQL views plu… | MVP       | BJ-234                                         |
+| FR-095 | Contact and support e-mail published in the app and the store listing.   | 0, MVP    | BJ-120, BJ-235, BJ-253, BJ-302                 |
+| FR-100 | Opt-in push notifications: a daily challenge reminder (once per day, at… | MVP       | BJ-240                                         |
+| FR-101 | A room invite push from a friend.                                        | v2        | BJ-241                                         |
+| FR-110 | Settings: nickname/avatar, language (Svenska / English), sound, music,…  | MVP       | BJ-250, BJ-333                                 |
+| FR-111 | Delete my data: removes the profile, stats, saved sets and reports auth… | MVP       | BJ-251                                         |
+| FR-112 | Export my data as JSON via the share sheet.                              | MVP       | BJ-252                                         |
+| FR-113 | "Om appen": version, privacy policy, terms, licences/attributions (LEG-… | MVP       | BJ-253                                         |
+| FR-120 | A store screen with Pro (one-time) and category packs; prices loaded fr… | MVP       | BJ-261                                         |
+| FR-121 | The Pro entitlement unlocks: rooms up to 50 players, unlimited custom c… | MVP, v1.1 | BJ-203, BJ-204, BJ-206, BJ-262                 |
+| FR-122 | "Återställ köp" (restore purchases).                                     | MVP       | BJ-261                                         |
+| FR-123 | Entitlements are verified server-side (store receipt → webhook → entitl… | MVP, v1.1 | BJ-150, BJ-202, BJ-203, BJ-205, BJ-260, BJ-262 |
+| FR-124 | No purchase prompts during a round, during validation, or on the podium… | MVP       | BJ-156, BJ-202, BJ-204, BJ-263, BJ-332         |
+| FR-130 | Profile stats: games played, wins, average points per round, best round… | MVP       | BJ-270, BJ-271                                 |
+| FR-131 | Pro extended stats: per-category success rate, rarest valid answers, he… | v1.1      | BJ-272                                         |
+| FR-140 | Android (Google Play, Sweden first; EU availability allowed).            | 0, MVP    | BJ-117, BJ-280, BJ-334, BJ-335                 |
+| FR-141 | iOS (App Store), the same codebase.                                      | v1.1      | BJ-281                                         |
+| FR-142 | Web version (Expo web) so guests can join a room from a browser link wi… | v2        | BJ-282                                         |
+| FR-150 | A teacher creates a class room (up to 35) with a large "projector view"… | v2        | BJ-285                                         |
+| FR-151 | Chat is forced off. School-safe category packs (geografi, NO, SO, engel… | v2        | BJ-286                                         |
+| FR-152 | School licence purchase (per school per year) via an invoice or web che… | v2        | BJ-287                                         |
+| FR-160 | All UI strings are in i18n files (sv default, en second). No hard-coded… | 0, MVP    | BJ-119, BJ-330                                 |
+| FR-161 | Alphabets, letter pools, normalisation folding rules, dictionaries and…  | 0, v2     | BJ-104, BJ-290                                 |
+| FR-162 | Romanian (ț/ș/ă/â/î handling, a Romanian library) as the second market.  | v2        | BJ-290                                         |
+
+### Non-functional requirements
+
+| ID          | Requirement (short)                                                      | Phase  | Stories                                |
+| ----------- | ------------------------------------------------------------------------ | ------ | -------------------------------------- |
+| NFR-PERF-1  | State transitions (STOPP → all clients see grace overlay) reach clients… | MVP    | BJ-159, BJ-176, BJ-314                 |
+| NFR-PERF-2  | Cold start to an interactive home screen in ≤ 3 s on a mid-range Androi… | MVP    | BJ-322                                 |
+| NFR-PERF-3  | 60 fps during answering and review on mid-range devices. No jank when 5… | MVP    | BJ-158, BJ-174, BJ-183, BJ-322         |
+| NFR-PERF-4  | A room of 50 players completes a full round (answers, 8 review screens,… | MVP    | BJ-312, BJ-314                         |
+| NFR-PERF-5  | App download size ≤ 40 MB (Android App Bundle per-device download). Dic… | MVP    | BJ-210, BJ-280                         |
+| NFR-SCALE-1 | Message budget design: no per-keystroke or per-second messages. Timers…  | MVP    | BJ-159, BJ-172, BJ-181                 |
+| NFR-SCALE-2 | The design stays within the Supabase free plan (verify current limits a… | MVP    | BJ-312                                 |
+| NFR-SCALE-3 | A usage dashboard (SQL view, with a scheduled job writing a daily usage… | MVP    | BJ-311                                 |
+| NFR-SCALE-4 | Rooms, rounds and answers are deleted 24 h after a game ends. Only aggr… | MVP    | BJ-310                                 |
+| NFR-REL-1   | No lost answers: local persistence (FR-032), plus a submission retried…  | MVP    | BJ-172, BJ-175                         |
+| NFR-REL-2   | Automatic reconnect with exponential backoff. The room state is re-fetc… | MVP    | BJ-155, BJ-159                         |
+| NFR-REL-3   | The server tolerates duplicate or out-of-order requests: all mutations…  | MVP    | BJ-155, BJ-170, BJ-181                 |
+| NFR-REL-4   | A room never gets stuck: any client can call advance_room, and a schedu… | MVP    | BJ-319                                 |
+| NFR-REL-5   | Crash-free sessions ≥ 99.5 % (measured with consented crash reporting).  | MVP    | BJ-321, BJ-335                         |
+| NFR-REL-6   | A minimum supported version check: the server can tell old clients to u… | MVP    | BJ-304, BJ-332                         |
+| NFR-REL-7   | Free-plan pause risk: Supabase free projects pause after a period of in… | MVP    | BJ-212                                 |
+| NFR-SEC-1   | Row Level Security on every table, deny by default. Clients read only w… | 0, MVP | BJ-115, BJ-316                         |
+| NFR-SEC-2   | Server-authoritative game: the letter draw, deadlines, answer acceptanc… | MVP    | BJ-150, BJ-170, BJ-172, BJ-212, BJ-316 |
+| NFR-SEC-3   | Answers of other players are not readable before the round's COLLECTING… | MVP    | BJ-172, BJ-316                         |
+| NFR-SEC-4   | Room passwords are stored hashed (bcrypt/argon2 via pgcrypto). Join att… | MVP    | BJ-150, BJ-151, BJ-316                 |
+| NFR-SEC-5   | Rate limits on room creation (10/hour/user), chat (FR-082), reports (20… | MVP    | BJ-150, BJ-151, BJ-221, BJ-231, BJ-316 |
+| NFR-SEC-6   | Secrets (service role key, webhook secret, store keys) live only in Git… | 0, MVP | BJ-102, BJ-124, BJ-316                 |
+| NFR-SEC-7   | The purchase webhook verifies its shared secret. Entitlement changes ar… | MVP    | BJ-260, BJ-316                         |
+| NFR-SEC-8   | A dependency audit runs in CI (npm audit plus a gate script; any accept… | 0, MVP | BJ-102, BJ-316                         |
+| NFR-SEC-9   | Input validation with schemas (e.g. zod) on every client→server payload… | 0, MVP | BJ-113, BJ-159, BJ-316                 |
+| NFR-PRIV-1  | Collect only: anonymous user ID, nickname, avatar, age-confirmation fla… | MVP    | BJ-130, BJ-317, BJ-334                 |
+| NFR-PRIV-2  | Analytics and crash reporting only after consent (FR-006). IP addresses… | MVP    | BJ-136, BJ-317                         |
+| NFR-PRIV-3  | Retention: game content 24 h after game end; chat never stored (FR-083)… | MVP    | BJ-251, BJ-310, BJ-317                 |
+| NFR-PRIV-4  | The privacy policy (sv/en) is hosted on GitHub Pages and linked from th… | 0, MVP | BJ-120, BJ-317                         |
+| NFR-PRIV-5  | Data export and deletion (FR-111/112) are covered by integration tests.  | MVP    | BJ-251, BJ-252, BJ-317                 |
+| NFR-ACC-1   | Every interactive element has a screen-reader label (TalkBack/VoiceOver… | MVP    | BJ-315                                 |
+| NFR-ACC-2   | Text contrast ≥ 4.5:1 (≥ 3:1 for large text). Never rely on colour alon… | 0, MVP | BJ-118, BJ-123, BJ-183, BJ-315         |
+| NFR-ACC-3   | Supports system font scaling up to 200 % without clipping critical UI.   | MVP    | BJ-315                                 |
+| NFR-ACC-4   | A reduced-motion setting is respected (no letter-reveal spin, shorter a… | MVP    | BJ-133, BJ-173, BJ-315                 |
+| NFR-ACC-5   | Timers: an accessibility option for longer review timers is available t… | MVP    | BJ-315                                 |
+| NFR-COMP-1  | Android: the minimum API level supported by the chosen Expo SDK. Target… | 0, MVP | BJ-117, BJ-280                         |
+| NFR-COMP-2  | Phones 5"–7" portrait. Tablets supported in portrait (landscape: v2).    | MVP    | BJ-280                                 |
+| NFR-COMP-3  | Swedish keyboard input including å/ä/ö, auto-correct allowed, and no lo… | MVP    | BJ-174                                 |
+| NFR-MAINT-1 | TypeScript strict everywhere. ESLint with zero warnings. Prettier forma… | 0      | BJ-102, BJ-117                         |
+| NFR-MAINT-2 | Test coverage 100 % (statements, branches, functions, lines) for game-c… | 0      | BJ-114                                 |
+| NFR-MAINT-3 | Clear module boundaries: packages/game-core (pure rules, no I/O) · app/… | 0      | BJ-102, BJ-117                         |
+| NFR-MAINT-4 | Architectural decisions recorded as ADRs in docs/adr/NNNN-title.md.      | 0      | BJ-101, BJ-103                         |
+| NFR-MAINT-5 | No new dependency without a recorded reason (licence, size, maintenance… | 0      | BJ-102                                 |
+| NFR-MAINT-6 | An unused-exports and dead-code check in CI.                             | 0      | BJ-102                                 |
+| NFR-OBS-1   | Consented product analytics (e.g. PostHog free tier, EU host) with a do… | MVP    | BJ-136                                 |
+| NFR-OBS-2   | Crash reporting (e.g. Sentry free tier) with PII scrubbing; consented.   | MVP    | BJ-321                                 |
+| NFR-OBS-3   | Server logs for function errors; a weekly health summary job (open room… | MVP    | BJ-320                                 |
+| NFR-COST-1  | Monthly infrastructure cost $0 at MVP scale. Every service used must ha… | MVP    | BJ-313                                 |
+| NFR-COST-2  | Any change that could create a bill (a new service, a paid tier, a usag… | MVP    | BJ-313                                 |
+| NFR-COST-3  | No runtime AI/LLM calls. No paid APIs.                                   | MVP    | BJ-313                                 |
+
+### Legal and compliance
+
+| ID    | Requirement (short)                                                      | Phase  | Stories                                                        |
+| ----- | ------------------------------------------------------------------------ | ------ | -------------------------------------------------------------- |
+| LEG-1 | GDPR: data minimisation, a lawful basis per purpose, a privacy policy i… | 0, MVP | BJ-120, BJ-251, BJ-252, BJ-317                                 |
+| LEG-2 | Age: age rating 13+. No profiling of minors. Analytics only after conse… | MVP    | BJ-135, BJ-136, BJ-317, BJ-334                                 |
+| LEG-3 | User-generated content (nicknames, answers, custom categories, chat): t… | MVP    | BJ-131, BJ-202, BJ-221, BJ-230, BJ-231, BJ-232, BJ-234, BJ-235 |
+| LEG-4 | Purchases: via the store billing systems only. Prices shown include Swe… | MVP    | BJ-260, BJ-261, BJ-334                                         |
+| LEG-5 | IP: original name, art, sounds and copy (§1.1). All third-party content… | 0, MVP | BJ-121, BJ-132, BJ-210, BJ-253, BJ-333                         |
+| LEG-6 | Accessibility: target WCAG 2.1 AA for in-app UI (see NFR-ACC). Microent… | MVP    | BJ-315                                                         |
+| LEG-7 | Name check: before the store submission, check the final name in the Sw… | MVP    | BJ-300                                                         |
+
+### Content
+
+| ID    | Requirement (short)                                                      | Phase  | Stories        |
+| ----- | ------------------------------------------------------------------------ | ------ | -------------- |
+| CNT-1 | dictionaries are built by a reproducible content pipeline (Python or No… | MVP    | BJ-210         |
+| CNT-2 | bundles ship inside the app (no runtime download in MVP) and are also l… | MVP    | BJ-211         |
+| CNT-3 | every bundle records source, licence, retrieval date and item count. do… | 0, MVP | BJ-121, BJ-210 |
+| CNT-4 | a size budget of ≤ 6 MB total compressed dictionaries in the app bundle… | MVP    | BJ-210         |
+| CNT-5 | a profanity and sensitive-term filter is applied to dictionary content…  | MVP    | BJ-210, BJ-230 |
