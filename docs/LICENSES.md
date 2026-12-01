@@ -52,3 +52,15 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Retrieved:** 2026-12-01
 - **Items:** n/a
 - **Status:** planned (not shipped yet)
+
+## Game content
+
+### Swedish category library
+
+- **Id:** `content.sv.categories`
+- **Licence:** Original work, owned by the Bokstavsjakt project (`LicenseRef-Original`)
+- **Source:** Bokstavsjakt project (authored in packages/content/src/sv/categories.ts)
+- **URL:** n/a
+- **Retrieved:** 2026-12-01
+- **Items:** 170
+- **Status:** shipped

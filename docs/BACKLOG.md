@@ -1102,7 +1102,7 @@
 ### BJ-200 · Built-in Swedish category library ≥ 120 in themes (data, sv + en names, dictionary type)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** FR-060, §10.2
 - **Labels:** content · **Track:** CONTENT

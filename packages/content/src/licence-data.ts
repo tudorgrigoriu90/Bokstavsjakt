@@ -1,4 +1,5 @@
 import type { LicenceEntry } from './licences';
+import { SV_CATEGORIES } from './sv/categories';
 
 /** Hand-maintained entries for assets that are not generated content bundles. */
 const MANUAL_ENTRIES: readonly LicenceEntry[] = [
@@ -50,5 +51,20 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
   },
 ];
 
+/** Project-authored game content bundles. */
+const CONTENT_ENTRIES: readonly LicenceEntry[] = [
+  {
+    id: 'content.sv.categories',
+    kind: 'content',
+    title: 'Swedish category library',
+    source: 'Bokstavsjakt project (authored in packages/content/src/sv/categories.ts)',
+    licence: 'LicenseRef-Original',
+    url: null,
+    retrieved: '2026-12-01',
+    count: SV_CATEGORIES.length,
+    status: 'shipped',
+  },
+];
+
 /** Every licence entry the app's licence screen and `docs/LICENSES.md` show. */
-export const LICENCE_ENTRIES: readonly LicenceEntry[] = [...MANUAL_ENTRIES];
+export const LICENCE_ENTRIES: readonly LicenceEntry[] = [...MANUAL_ENTRIES, ...CONTENT_ENTRIES];
