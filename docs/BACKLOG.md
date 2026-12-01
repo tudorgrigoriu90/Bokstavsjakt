@@ -192,7 +192,7 @@
 ### BJ-109 · game-core: validity decision (>50 % eligible reviewers, ties valid, self-report ignored, host override) + vectors
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** §6.6
 - **Labels:** core · **Track:** CORE

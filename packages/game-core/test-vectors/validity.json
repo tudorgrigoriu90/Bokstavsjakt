@@ -1,0 +1,701 @@
+{
+  "description": "decideValidity(input) (PRD §6.6, BJ-109). Eligible reviewers = active players in the round other than the author. Reports count once per distinct eligible reporter; self-reports and reports from non-eligible players are ignored. Invalid by reports iff 2 × reports > eligible (exactly 50 % stays valid). Precedence: autoInvalid ('empty' | 'wrong_letter' | 'profanity') > hostOverride (true = valid, false = invalid with reason 'host') > reports. Auto-invalid answers report 0 reports and hostOverride null. Output reason matches docs/API.md RoundResult.reason.",
+  "cases": [
+    {
+      "name": "2 players, no report: valid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": [],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 0,
+        "eligible": 1,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "2 players, one report invalidates",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": ["p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 1,
+        "eligible": 1,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "3 players, 1 of 2 is a tie: valid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 1,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "3 players, 2 of 2 invalidates",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p2", "p3"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 2,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "4 players, 1 of 3 valid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3", "p4"],
+        "reporterIds": ["p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 1,
+        "eligible": 3,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "4 players, 2 of 3 invalidates",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3", "p4"],
+        "reporterIds": ["p2", "p3"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 2,
+        "eligible": 3,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "5 players, 2 of 4 is a tie: valid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3", "p4", "p5"],
+        "reporterIds": ["p2", "p3"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 2,
+        "eligible": 4,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "5 players, 3 of 4 invalidates (PRD §18)",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3", "p4", "p5"],
+        "reporterIds": ["p2", "p3", "p4"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 3,
+        "eligible": 4,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "50 players, 24 of 49 valid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25",
+          "p26",
+          "p27",
+          "p28",
+          "p29",
+          "p30",
+          "p31",
+          "p32",
+          "p33",
+          "p34",
+          "p35",
+          "p36",
+          "p37",
+          "p38",
+          "p39",
+          "p40",
+          "p41",
+          "p42",
+          "p43",
+          "p44",
+          "p45",
+          "p46",
+          "p47",
+          "p48",
+          "p49",
+          "p50"
+        ],
+        "reporterIds": [
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25"
+        ],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 24,
+        "eligible": 49,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "50 players, 25 of 49 invalidates",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25",
+          "p26",
+          "p27",
+          "p28",
+          "p29",
+          "p30",
+          "p31",
+          "p32",
+          "p33",
+          "p34",
+          "p35",
+          "p36",
+          "p37",
+          "p38",
+          "p39",
+          "p40",
+          "p41",
+          "p42",
+          "p43",
+          "p44",
+          "p45",
+          "p46",
+          "p47",
+          "p48",
+          "p49",
+          "p50"
+        ],
+        "reporterIds": [
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25",
+          "p26"
+        ],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 25,
+        "eligible": 49,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "50 players, all 49 report",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25",
+          "p26",
+          "p27",
+          "p28",
+          "p29",
+          "p30",
+          "p31",
+          "p32",
+          "p33",
+          "p34",
+          "p35",
+          "p36",
+          "p37",
+          "p38",
+          "p39",
+          "p40",
+          "p41",
+          "p42",
+          "p43",
+          "p44",
+          "p45",
+          "p46",
+          "p47",
+          "p48",
+          "p49",
+          "p50"
+        ],
+        "reporterIds": [
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25",
+          "p26",
+          "p27",
+          "p28",
+          "p29",
+          "p30",
+          "p31",
+          "p32",
+          "p33",
+          "p34",
+          "p35",
+          "p36",
+          "p37",
+          "p38",
+          "p39",
+          "p40",
+          "p41",
+          "p42",
+          "p43",
+          "p44",
+          "p45",
+          "p46",
+          "p47",
+          "p48",
+          "p49",
+          "p50"
+        ],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 49,
+        "eligible": 49,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "self-report is ignored (2 players)",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": ["p1"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 0,
+        "eligible": 1,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "self-report does not tip a tie (3 players)",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p1", "p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 1,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "duplicate reports from one player count once",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p2", "p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 1,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "report from a player who left is ignored",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p2", "gone"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 1,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "report from a late joiner not in the round is ignored",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": ["late"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 0,
+        "eligible": 1,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "author not among active players: everyone active is eligible",
+      "input": {
+        "authorId": "left",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": ["p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 1,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "solo author: no eligible reviewers, stays valid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1"],
+        "reporterIds": [],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 0,
+        "eligible": 0,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "wrong letter stays invalid, reports ignored",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p2"],
+        "autoInvalid": "wrong_letter",
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "wrong_letter",
+        "reports": 0,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "empty stays invalid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": [],
+        "autoInvalid": "empty",
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "empty",
+        "reports": 0,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "profanity stays invalid",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": [],
+        "autoInvalid": "profanity",
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "profanity",
+        "reports": 0,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "host override cannot rescue an auto-invalid answer",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": [],
+        "autoInvalid": "wrong_letter",
+        "hostOverride": true
+      },
+      "expected": {
+        "valid": false,
+        "reason": "wrong_letter",
+        "reports": 0,
+        "eligible": 2,
+        "hostOverride": null
+      }
+    },
+    {
+      "name": "host override valid beats a majority of reports",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": ["p2", "p3"],
+        "autoInvalid": null,
+        "hostOverride": true
+      },
+      "expected": {
+        "valid": true,
+        "reason": null,
+        "reports": 2,
+        "eligible": 2,
+        "hostOverride": true
+      }
+    },
+    {
+      "name": "host override invalid beats no reports",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2", "p3"],
+        "reporterIds": [],
+        "autoInvalid": null,
+        "hostOverride": false
+      },
+      "expected": {
+        "valid": false,
+        "reason": "host",
+        "reports": 0,
+        "eligible": 2,
+        "hostOverride": false
+      }
+    },
+    {
+      "name": "host override invalid on a reported answer",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": ["p2"],
+        "autoInvalid": null,
+        "hostOverride": false
+      },
+      "expected": {
+        "valid": false,
+        "reason": "host",
+        "reports": 1,
+        "eligible": 1,
+        "hostOverride": false
+      }
+    },
+    {
+      "name": "null override leaves the report decision",
+      "input": {
+        "authorId": "p1",
+        "activePlayerIds": ["p1", "p2"],
+        "reporterIds": ["p2"],
+        "autoInvalid": null,
+        "hostOverride": null
+      },
+      "expected": {
+        "valid": false,
+        "reason": "reported",
+        "reports": 1,
+        "eligible": 1,
+        "hostOverride": null
+      }
+    }
+  ]
+}

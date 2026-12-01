@@ -25,3 +25,5 @@ export {
 export type { AutoInvalidReason } from './answer';
 export { createCryptoRng, createSeededRng, drawLetter } from './letterDraw';
 export type { LetterDraw, RandomInt } from './letterDraw';
+export { decideValidity, reportsNeededToInvalidate } from './validity';
+export type { AutoInvalid, InvalidReason, ValidityDecision, ValidityInput } from './validity';
