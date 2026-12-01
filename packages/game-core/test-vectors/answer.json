@@ -1,0 +1,87 @@
+{
+  "description": "Answer sanitisation and automatic invalidity (PRD §6.4, BJ-107). sanitizeAnswer: NFC, collapse every whitespace run to one space, trim, then keep at most 40 code points (and trim again). autoInvalidReason: 'empty' when the normalised answer is empty (blank or punctuation only; hidden from validation, 0 points), 'wrong_letter' when it does not start with the round letter (struck through, not reportable), else null.",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "sanitize trims",
+      "input": { "op": "sanitize", "text": "  Lund  " },
+      "expected": "Lund"
+    },
+    {
+      "name": "sanitize collapses whitespace",
+      "input": { "op": "sanitize", "text": "Los \t  Angeles" },
+      "expected": "Los Angeles"
+    },
+    {
+      "name": "sanitize keeps case and punctuation",
+      "input": { "op": "sanitize", "text": "¡Malmö!" },
+      "expected": "¡Malmö!"
+    },
+    {
+      "name": "sanitize composes to NFC",
+      "input": { "op": "sanitize", "text": "Åmål" },
+      "expected": "Åmål"
+    },
+    { "name": "sanitize empty", "input": { "op": "sanitize", "text": "   " }, "expected": "" },
+    {
+      "name": "sanitize keeps exactly 40 characters",
+      "input": { "op": "sanitize", "text": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" },
+      "expected": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "sanitize caps at 40 characters",
+      "input": { "op": "sanitize", "text": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaxyz" },
+      "expected": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "sanitize cap does not leave a trailing space",
+      "input": { "op": "sanitize", "text": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bcd" },
+      "expected": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "sanitize counts å as one character",
+      "input": { "op": "sanitize", "text": "ååååååååååååååååååååååååååååååååååååååååå" },
+      "expected": "åååååååååååååååååååååååååååååååååååååååå"
+    },
+    {
+      "name": "valid answer",
+      "input": { "op": "autoInvalidReason", "answer": "Örebro", "letter": "Ö" },
+      "expected": null
+    },
+    {
+      "name": "Åmål for A is wrong letter (PRD §18)",
+      "input": { "op": "autoInvalidReason", "answer": "Åmål", "letter": "A" },
+      "expected": "wrong_letter"
+    },
+    {
+      "name": "Ål for A is wrong letter",
+      "input": { "op": "autoInvalidReason", "answer": "Ål", "letter": "A" },
+      "expected": "wrong_letter"
+    },
+    {
+      "name": "Ett äpple for Ä is valid",
+      "input": { "op": "autoInvalidReason", "answer": "Ett äpple", "letter": "Ä" },
+      "expected": null
+    },
+    {
+      "name": "empty string is empty",
+      "input": { "op": "autoInvalidReason", "answer": "", "letter": "A" },
+      "expected": "empty"
+    },
+    {
+      "name": "blank is empty",
+      "input": { "op": "autoInvalidReason", "answer": "   ", "letter": "A" },
+      "expected": "empty"
+    },
+    {
+      "name": "punctuation only is empty",
+      "input": { "op": "autoInvalidReason", "answer": "?!", "letter": "A" },
+      "expected": "empty"
+    },
+    {
+      "name": "digit first is wrong letter",
+      "input": { "op": "autoInvalidReason", "answer": "7-Eleven", "letter": "S" },
+      "expected": "wrong_letter"
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "description": "startsWithLetter(answer, letter, language) (PRD §6.4, BJ-107). The answer is normalised (§6.5, including article removal) and its first code point is compared with the lower-cased round letter. Å, Ä and Ö are never A or O; folded foreign letters (ø→ö, æ→ä, ü→u, é→e) count as their folded letter. Empty answers start with no letter.",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "Arvika starts with A",
+      "input": {
+        "answer": "Arvika",
+        "letter": "A"
+      },
+      "expected": true
+    },
+    {
+      "name": "Arvika does not start with B",
+      "input": {
+        "answer": "Arvika",
+        "letter": "B"
+      },
+      "expected": false
+    },
+    {
+      "name": "Borås starts with B",
+      "input": {
+        "answer": "Borås",
+        "letter": "B"
+      },
+      "expected": true
+    },
+    {
+      "name": "Borås does not start with C",
+      "input": {
+        "answer": "Borås",
+        "letter": "C"
+      },
+      "expected": false
+    },
+    {
+      "name": "Celsius starts with C",
+      "input": {
+        "answer": "Celsius",
+        "letter": "C"
+      },
+      "expected": true
+    },
+    {
+      "name": "Celsius does not start with D",
+      "input": {
+        "answer": "Celsius",
+        "letter": "D"
+      },
+      "expected": false
+    },
+    {
+      "name": "Danmark starts with D",
+      "input": {
+        "answer": "Danmark",
+        "letter": "D"
+      },
+      "expected": true
+    },
+    {
+      "name": "Danmark does not start with E",
+      "input": {
+        "answer": "Danmark",
+        "letter": "E"
+      },
+      "expected": false
+    },
+    {
+      "name": "Eskilstuna starts with E",
+      "input": {
+        "answer": "Eskilstuna",
+        "letter": "E"
+      },
+      "expected": true
+    },
+    {
+      "name": "Eskilstuna does not start with F",
+      "input": {
+        "answer": "Eskilstuna",
+        "letter": "F"
+      },
+      "expected": false
+    },
+    {
+      "name": "Falun starts with F",
+      "input": {
+        "answer": "Falun",
+        "letter": "F"
+      },
+      "expected": true
+    },
+    {
+      "name": "Falun does not start with G",
+      "input": {
+        "answer": "Falun",
+        "letter": "G"
+      },
+      "expected": false
+    },
+    {
+      "name": "Gävle starts with G",
+      "input": {
+        "answer": "Gävle",
+        "letter": "G"
+      },
+      "expected": true
+    },
+    {
+      "name": "Gävle does not start with H",
+      "input": {
+        "answer": "Gävle",
+        "letter": "H"
+      },
+      "expected": false
+    },
+    {
+      "name": "Halmstad starts with H",
+      "input": {
+        "answer": "Halmstad",
+        "letter": "H"
+      },
+      "expected": true
+    },
+    {
+      "name": "Halmstad does not start with I",
+      "input": {
+        "answer": "Halmstad",
+        "letter": "I"
+      },
+      "expected": false
+    },
+    {
+      "name": "Idre starts with I",
+      "input": {
+        "answer": "Idre",
+        "letter": "I"
+      },
+      "expected": true
+    },
+    {
+      "name": "Idre does not start with J",
+      "input": {
+        "answer": "Idre",
+        "letter": "J"
+      },
+      "expected": false
+    },
+    {
+      "name": "Jönköping starts with J",
+      "input": {
+        "answer": "Jönköping",
+        "letter": "J"
+      },
+      "expected": true
+    },
+    {
+      "name": "Jönköping does not start with K",
+      "input": {
+        "answer": "Jönköping",
+        "letter": "K"
+      },
+      "expected": false
+    },
+    {
+      "name": "Kiruna starts with K",
+      "input": {
+        "answer": "Kiruna",
+        "letter": "K"
+      },
+      "expected": true
+    },
+    {
+      "name": "Kiruna does not start with L",
+      "input": {
+        "answer": "Kiruna",
+        "letter": "L"
+      },
+      "expected": false
+    },
+    {
+      "name": "Lund starts with L",
+      "input": {
+        "answer": "Lund",
+        "letter": "L"
+      },
+      "expected": true
+    },
+    {
+      "name": "Lund does not start with M",
+      "input": {
+        "answer": "Lund",
+        "letter": "M"
+      },
+      "expected": false
+    },
+    {
+      "name": "Malmö starts with M",
+      "input": {
+        "answer": "Malmö",
+        "letter": "M"
+      },
+      "expected": true
+    },
+    {
+      "name": "Malmö does not start with N",
+      "input": {
+        "answer": "Malmö",
+        "letter": "N"
+      },
+      "expected": false
+    },
+    {
+      "name": "Norrköping starts with N",
+      "input": {
+        "answer": "Norrköping",
+        "letter": "N"
+      },
+      "expected": true
+    },
+    {
+      "name": "Norrköping does not start with O",
+      "input": {
+        "answer": "Norrköping",
+        "letter": "O"
+      },
+      "expected": false
+    },
+    {
+      "name": "Oslo starts with O",
+      "input": {
+        "answer": "Oslo",
+        "letter": "O"
+      },
+      "expected": true
+    },
+    {
+      "name": "Oslo does not start with P",
+      "input": {
+        "answer": "Oslo",
+        "letter": "P"
+      },
+      "expected": false
+    },
+    {
+      "name": "Piteå starts with P",
+      "input": {
+        "answer": "Piteå",
+        "letter": "P"
+      },
+      "expected": true
+    },
+    {
+      "name": "Piteå does not start with Q",
+      "input": {
+        "answer": "Piteå",
+        "letter": "Q"
+      },
+      "expected": false
+    },
+    {
+      "name": "Quebec starts with Q",
+      "input": {
+        "answer": "Quebec",
+        "letter": "Q"
+      },
+      "expected": true
+    },
+    {
+      "name": "Quebec does not start with R",
+      "input": {
+        "answer": "Quebec",
+        "letter": "R"
+      },
+      "expected": false
+    },
+    {
+      "name": "Ronneby starts with R",
+      "input": {
+        "answer": "Ronneby",
+        "letter": "R"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ronneby does not start with S",
+      "input": {
+        "answer": "Ronneby",
+        "letter": "S"
+      },
+      "expected": false
+    },
+    {
+      "name": "Sala starts with S",
+      "input": {
+        "answer": "Sala",
+        "letter": "S"
+      },
+      "expected": true
+    },
+    {
+      "name": "Sala does not start with T",
+      "input": {
+        "answer": "Sala",
+        "letter": "T"
+      },
+      "expected": false
+    },
+    {
+      "name": "Trosa starts with T",
+      "input": {
+        "answer": "Trosa",
+        "letter": "T"
+      },
+      "expected": true
+    },
+    {
+      "name": "Trosa does not start with U",
+      "input": {
+        "answer": "Trosa",
+        "letter": "U"
+      },
+      "expected": false
+    },
+    {
+      "name": "Umeå starts with U",
+      "input": {
+        "answer": "Umeå",
+        "letter": "U"
+      },
+      "expected": true
+    },
+    {
+      "name": "Umeå does not start with V",
+      "input": {
+        "answer": "Umeå",
+        "letter": "V"
+      },
+      "expected": false
+    },
+    {
+      "name": "Visby starts with V",
+      "input": {
+        "answer": "Visby",
+        "letter": "V"
+      },
+      "expected": true
+    },
+    {
+      "name": "Visby does not start with W",
+      "input": {
+        "answer": "Visby",
+        "letter": "W"
+      },
+      "expected": false
+    },
+    {
+      "name": "Wien starts with W",
+      "input": {
+        "answer": "Wien",
+        "letter": "W"
+      },
+      "expected": true
+    },
+    {
+      "name": "Wien does not start with X",
+      "input": {
+        "answer": "Wien",
+        "letter": "X"
+      },
+      "expected": false
+    },
+    {
+      "name": "Xylofon starts with X",
+      "input": {
+        "answer": "Xylofon",
+        "letter": "X"
+      },
+      "expected": true
+    },
+    {
+      "name": "Xylofon does not start with Y",
+      "input": {
+        "answer": "Xylofon",
+        "letter": "Y"
+      },
+      "expected": false
+    },
+    {
+      "name": "Ystad starts with Y",
+      "input": {
+        "answer": "Ystad",
+        "letter": "Y"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ystad does not start with Z",
+      "input": {
+        "answer": "Ystad",
+        "letter": "Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "Zürich starts with Z",
+      "input": {
+        "answer": "Zürich",
+        "letter": "Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "Zürich does not start with Å",
+      "input": {
+        "answer": "Zürich",
+        "letter": "Å"
+      },
+      "expected": false
+    },
+    {
+      "name": "Åmål starts with Å",
+      "input": {
+        "answer": "Åmål",
+        "letter": "Å"
+      },
+      "expected": true
+    },
+    {
+      "name": "Åmål does not start with Ä",
+      "input": {
+        "answer": "Åmål",
+        "letter": "Ä"
+      },
+      "expected": false
+    },
+    {
+      "name": "Älmhult starts with Ä",
+      "input": {
+        "answer": "Älmhult",
+        "letter": "Ä"
+      },
+      "expected": true
+    },
+    {
+      "name": "Älmhult does not start with Ö",
+      "input": {
+        "answer": "Älmhult",
+        "letter": "Ö"
+      },
+      "expected": false
+    },
+    {
+      "name": "Örebro starts with Ö",
+      "input": {
+        "answer": "Örebro",
+        "letter": "Ö"
+      },
+      "expected": true
+    },
+    {
+      "name": "Örebro does not start with A",
+      "input": {
+        "answer": "Örebro",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "Ål is valid for Å",
+      "input": {
+        "answer": "Ål",
+        "letter": "Å"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ål is not valid for A",
+      "input": {
+        "answer": "Ål",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "Åmål is not valid for A (PRD §18)",
+      "input": {
+        "answer": "Åmål",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "Örebro is valid for Ö",
+      "input": {
+        "answer": "Örebro",
+        "letter": "Ö"
+      },
+      "expected": true
+    },
+    {
+      "name": "Örebro is not valid for O",
+      "input": {
+        "answer": "Örebro",
+        "letter": "O"
+      },
+      "expected": false
+    },
+    {
+      "name": "Oslo is not valid for Ö",
+      "input": {
+        "answer": "Oslo",
+        "letter": "Ö"
+      },
+      "expected": false
+    },
+    {
+      "name": "Älg is not valid for A",
+      "input": {
+        "answer": "Älg",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "Arvika is not valid for Å",
+      "input": {
+        "answer": "Arvika",
+        "letter": "Å"
+      },
+      "expected": false
+    },
+    {
+      "name": "Arvika is not valid for Ä",
+      "input": {
+        "answer": "Arvika",
+        "letter": "Ä"
+      },
+      "expected": false
+    },
+    {
+      "name": "Ett äpple is valid for Ä (article removed)",
+      "input": {
+        "answer": "Ett äpple",
+        "letter": "Ä"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ett äpple is not valid for E",
+      "input": {
+        "answer": "Ett äpple",
+        "letter": "E"
+      },
+      "expected": false
+    },
+    {
+      "name": "en älg is valid for Ä",
+      "input": {
+        "answer": "en älg",
+        "letter": "Ä"
+      },
+      "expected": true
+    },
+    {
+      "name": "The Ark is valid for A",
+      "input": {
+        "answer": "The Ark",
+        "letter": "A"
+      },
+      "expected": true
+    },
+    {
+      "name": "Enköping is valid for E (not an article)",
+      "input": {
+        "answer": "Enköping",
+        "letter": "E"
+      },
+      "expected": true
+    },
+    {
+      "name": "En alone is valid for E",
+      "input": {
+        "answer": "En",
+        "letter": "E"
+      },
+      "expected": true
+    },
+    {
+      "name": "Øresund folds ø to ö: valid for Ö",
+      "input": {
+        "answer": "Øresund",
+        "letter": "Ö"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ærø folds æ to ä: valid for Ä",
+      "input": {
+        "answer": "Ærø",
+        "letter": "Ä"
+      },
+      "expected": true
+    },
+    {
+      "name": "Über folds ü to u: valid for U",
+      "input": {
+        "answer": "Über",
+        "letter": "U"
+      },
+      "expected": true
+    },
+    {
+      "name": "Émile folds é to e: valid for E",
+      "input": {
+        "answer": "Émile",
+        "letter": "E"
+      },
+      "expected": true
+    },
+    {
+      "name": "lower-case answer",
+      "input": {
+        "answer": "arvika",
+        "letter": "A"
+      },
+      "expected": true
+    },
+    {
+      "name": "lower-case letter argument",
+      "input": {
+        "answer": "Arvika",
+        "letter": "a"
+      },
+      "expected": true
+    },
+    {
+      "name": "lower-case å letter argument",
+      "input": {
+        "answer": "Åmål",
+        "letter": "å"
+      },
+      "expected": true
+    },
+    {
+      "name": "leading punctuation ignored",
+      "input": {
+        "answer": "¡¿Arvika",
+        "letter": "A"
+      },
+      "expected": true
+    },
+    {
+      "name": "leading spaces ignored",
+      "input": {
+        "answer": "   Borås",
+        "letter": "B"
+      },
+      "expected": true
+    },
+    {
+      "name": "decomposed Å (A + ring) is Å",
+      "input": {
+        "answer": "Åmål",
+        "letter": "Å"
+      },
+      "expected": true
+    },
+    {
+      "name": "decomposed Å (A + ring) is not A",
+      "input": {
+        "answer": "Åmål",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "digit first is never a letter",
+      "input": {
+        "answer": "7-Eleven",
+        "letter": "S"
+      },
+      "expected": false
+    },
+    {
+      "name": "empty answer has no letter",
+      "input": {
+        "answer": "",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "whitespace answer has no letter",
+      "input": {
+        "answer": "   ",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "punctuation-only answer has no letter",
+      "input": {
+        "answer": "!!",
+        "letter": "A"
+      },
+      "expected": false
+    }
+  ]
+}

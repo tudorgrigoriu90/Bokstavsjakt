@@ -15,3 +15,11 @@ export {
   TYPO_TOLERANCE_MIN_LENGTH,
 } from './match';
 export type { DuplicateGroup } from './match';
+export {
+  autoInvalidReason,
+  isAnswerLengthValid,
+  MAX_ANSWER_LENGTH,
+  sanitizeAnswer,
+  startsWithLetter,
+} from './answer';
+export type { AutoInvalidReason } from './answer';

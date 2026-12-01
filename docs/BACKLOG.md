@@ -160,7 +160,7 @@
 ### BJ-107 · game-core: answer sanitisation (trim, collapse, 40 chars) and first-letter rule + vectors for every letter incl. Å/Ä/Ö vs A/O
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-105
 - **Requirements:** §6.4
 - **Labels:** core · **Track:** CORE
