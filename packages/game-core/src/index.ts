@@ -23,3 +23,5 @@ export {
   startsWithLetter,
 } from './answer';
 export type { AutoInvalidReason } from './answer';
+export { createCryptoRng, createSeededRng, drawLetter } from './letterDraw';
+export type { LetterDraw, RandomInt } from './letterDraw';

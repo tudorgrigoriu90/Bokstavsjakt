@@ -176,7 +176,7 @@
 ### BJ-108 · game-core: letter draw without repetition until pool exhausted (injectable RNG)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-104
 - **Requirements:** §6.1
 - **Labels:** core · **Track:** CORE
