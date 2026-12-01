@@ -1,0 +1,121 @@
+{
+  "description": "isSameAnswer(a, b, language) (PRD §6.5 rule 5, BJ-106). True when the normalised forms are equal and non-empty, or when both normalised forms have at least 6 code points and their optimal-string-alignment (restricted Damerau-Levenshtein) distance is at most 1. Empty answers never match anything. The relation is symmetric.",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "PRD: Göteborg / Goteborg same (typo tolerance, 8 chars)",
+      "input": { "a": "Göteborg", "b": "Goteborg" },
+      "expected": true
+    },
+    {
+      "name": "PRD: Ål / Al different (short, different letter)",
+      "input": { "a": "Ål", "b": "Al" },
+      "expected": false
+    },
+    {
+      "name": "PRD: Malmö / Malmo different (5 chars)",
+      "input": { "a": "Malmö", "b": "Malmo" },
+      "expected": false
+    },
+    {
+      "name": "Stockhlom / Stockholm same (transposition)",
+      "input": { "a": "Stockhlom", "b": "Stockholm" },
+      "expected": true
+    },
+    {
+      "name": "distance 2 is different",
+      "input": { "a": "Stockholm", "b": "Stokholn" },
+      "expected": false
+    },
+    {
+      "name": "case and spaces only",
+      "input": { "a": " göteborg ", "b": "GÖTEBORG" },
+      "expected": true
+    },
+    { "name": "article ignored", "input": { "a": "en älg", "b": "Älg" }, "expected": true },
+    {
+      "name": "folded diacritic equal (short word)",
+      "input": { "a": "Café", "b": "cafe" },
+      "expected": true
+    },
+    { "name": "short exact match", "input": { "a": "Ö", "b": "ö" }, "expected": true },
+    {
+      "name": "short words differ by one",
+      "input": { "a": "Lund", "b": "Lunda" },
+      "expected": false
+    },
+    {
+      "name": "5 and 6 chars: no tolerance",
+      "input": { "a": "Sala", "b": "Salaa" },
+      "expected": false
+    },
+    {
+      "name": "both exactly 6 chars, one substitution",
+      "input": { "a": "Kalmar", "b": "Kalmer" },
+      "expected": true
+    },
+    {
+      "name": "6 and 7 chars, one insertion",
+      "input": { "a": "Kalmar", "b": "Kalmaar" },
+      "expected": true
+    },
+    {
+      "name": "5 vs 6 chars with one insertion is different",
+      "input": { "a": "Borås", "b": "Boråss" },
+      "expected": false
+    },
+    {
+      "name": "one deletion in long word",
+      "input": { "a": "Helsingborg", "b": "Helsinborg" },
+      "expected": true
+    },
+    {
+      "name": "two transpositions different",
+      "input": { "a": "Uppsala", "b": "pUpsaal" },
+      "expected": false
+    },
+    {
+      "name": "OSA: ca / abc style is distance 3, not 2",
+      "input": { "a": "abcdefca", "b": "abcdefabc" },
+      "expected": false
+    },
+    {
+      "name": "å vs a counts as one edit (long word)",
+      "input": { "a": "Västerås", "b": "Västeras" },
+      "expected": true
+    },
+    {
+      "name": "ä vs a counts as one edit, short word different",
+      "input": { "a": "Älg", "b": "Alg" },
+      "expected": false
+    },
+    {
+      "name": "Örebro / Orebro same (6 chars, 1 edit)",
+      "input": { "a": "Örebro", "b": "Orebro" },
+      "expected": true
+    },
+    { "name": "punctuation ignored", "input": { "a": "Malmö!", "b": "malmö" }, "expected": true },
+    {
+      "name": "empty vs empty is not the same answer",
+      "input": { "a": "", "b": "" },
+      "expected": false
+    },
+    { "name": "punctuation-only vs empty", "input": { "a": "?", "b": "" }, "expected": false },
+    { "name": "empty vs word", "input": { "a": "", "b": "Lund" }, "expected": false },
+    {
+      "name": "multi-word long answers one edit",
+      "input": { "a": "New York", "b": "New Yorkk" },
+      "expected": true
+    },
+    {
+      "name": "space counts as a character",
+      "input": { "a": "Newyork", "b": "New york" },
+      "expected": true
+    },
+    {
+      "name": "completely different",
+      "input": { "a": "Stockholm", "b": "Sundsvall" },
+      "expected": false
+    }
+  ]
+}

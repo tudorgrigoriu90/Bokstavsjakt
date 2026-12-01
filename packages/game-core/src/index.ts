@@ -7,3 +7,11 @@ export { LANGUAGE_CODES, getLanguage, parseLanguageDefinition, resolveLanguage }
 export type { LanguageCode, LanguageDefinition, LanguageInput } from './languages';
 export { alphabet, defaultPool, validatePool } from './alphabet';
 export { normalize } from './normalize';
+export {
+  groupDuplicates,
+  isSameAnswer,
+  osaDistance,
+  TYPO_TOLERANCE_MAX_DISTANCE,
+  TYPO_TOLERANCE_MIN_LENGTH,
+} from './match';
+export type { DuplicateGroup } from './match';

@@ -144,7 +144,7 @@
 ### BJ-106 · game-core: duplicate matching (Damerau-Levenshtein OSA, ≥6 chars, ≤1) + vectors
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-105
 - **Requirements:** §6.5
 - **Labels:** core · **Track:** CORE
