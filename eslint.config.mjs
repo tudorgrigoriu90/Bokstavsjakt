@@ -1,6 +1,7 @@
 // @ts-check
 import js from '@eslint/js';
 import globals from 'globals';
+import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -40,5 +41,18 @@ export default tseslint.config(
     // Node scripts and test files may print.
     files: ['scripts/**', 'pipeline/**', '**/*.test.ts', '**/*.test.tsx'],
     rules: { 'no-console': 'off' },
+  },
+  {
+    // App (Expo / React Native): React hooks rules and browser-like globals (fetch, atob, …).
+    files: ['app/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+    rules: { ...reactHooks.configs.recommended.rules },
+  },
+  {
+    // CommonJS config files that Expo, Metro, Babel and Jest require.
+    files: ['app/*.js'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
 );

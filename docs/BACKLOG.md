@@ -325,7 +325,7 @@
 ### BJ-117 · Expo app shell: Expo SDK 58, Expo Router, TS strict, jest-expo + RNTL, coverage thresholds, Supabase client config from public env
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** FR-140, NFR-COMP-1, NFR-MAINT-3, NFR-MAINT-1
 - **Labels:** app · **Track:** APP
