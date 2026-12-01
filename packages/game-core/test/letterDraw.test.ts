@@ -36,7 +36,7 @@ describe('drawLetter', () => {
     const rng = createSeededRng(42);
     let used: string[] = [];
     const firstCycle: string[] = [];
-    for (let i = 0; i < pool.length; i++) {
+    for (const _ of pool) {
       const r = drawLetter(pool, used, rng);
       firstCycle.push(r.letter);
       used = r.used;
