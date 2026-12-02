@@ -476,7 +476,7 @@
 ### BJ-131 · `update_profile` RPC (nickname 2–16, profanity filtered, avatar id validated, settings jsonb)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-130, BJ-230
 - **Requirements:** FR-002, FR-090, LEG-3
 - **Labels:** backend · **Track:** DB

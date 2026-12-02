@@ -317,3 +317,10 @@ with `stateVersion < known` are ignored.
   reason `timeout`) but keeps their score if they join again. `leave_room` is idempotent, a
   leaving host hands over at once, and the last player out closes the room. These checks run in
   `heartbeat`, `advance_room` and the minute sweep.
+- **Profile.** `ensure_profile` is idempotent. `update_profile` changes only the keys sent (all
+  checked before anything is written): `nickname` is NFC-normalised, whitespace runs collapse and
+  it is trimmed, then it must be 2–16 characters without control or zero-width characters
+  (`invalid_nickname`) and pass the profanity filter (`profanity`); `avatar` must be a content
+  avatar id (`invalid_avatar`); `settings` are merged into the stored ones (`null` removes a
+  key) and unknown keys or wrong types are `invalid_payload` with `"settings.<key>"`. Errors carry
+  `{"field": "nickname" | "avatar"}`. Room nicknames are copied at join and are not renamed.

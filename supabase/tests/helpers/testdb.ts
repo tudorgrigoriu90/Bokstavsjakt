@@ -65,12 +65,6 @@ export class Clock {
   }
 }
 
-/**
- * RPCs whose response does not match packages/protocol yet; each entry is a known contract bug for
- * its owner to fix (then remove it here). ensure_profile lacks `createdAt` (BJ-130, DB-B track).
- */
-const CONTRACT_PENDING = new Set(['ensure_profile']);
-
 /** Errors meaning the server closed our connection (SQLSTATE class 57P / 08, or a dead socket). */
 export function isConnectionLoss(error: unknown): boolean {
   const e = error as { code?: unknown; message?: unknown };
@@ -192,7 +186,7 @@ export class TestDb {
     }
     // Contract check (docs/API.md): every successful response of a documented RPC must parse with
     // the strict protocol schema the app uses.
-    if (Object.hasOwn(RPC, name) && !CONTRACT_PENDING.has(name)) {
+    if (Object.hasOwn(RPC, name)) {
       RPC[name as keyof typeof RPC].response.parse(r);
     }
     return r;
