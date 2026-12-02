@@ -63,11 +63,11 @@ export interface RoomSettings {
   lateJoinScore: LateJoinScore;
 }
 
-/** The eight "Klassiker" (PRD §10.2). Ids and dictionary types are finalised by BJ-200 (OQ-32). */
+/** The eight "Klassiker" (PRD §10.2); ids, names and dictionary types match packages/content (BJ-200). */
 export const DEFAULT_CATEGORIES: readonly Category[] = Object.freeze([
   { id: 'klassiker.stad', name: 'Stad', custom: false, dict: 'stad' },
   { id: 'klassiker.land', name: 'Land', custom: false, dict: 'land' },
-  { id: 'klassiker.flod_sjo', name: 'Flod/sjö', custom: false, dict: 'vatten' },
+  { id: 'klassiker.flod-sjo', name: 'Flod eller sjö', custom: false, dict: 'vatten' },
   { id: 'klassiker.djur', name: 'Djur', custom: false, dict: 'djur' },
   { id: 'klassiker.vaxt', name: 'Växt', custom: false, dict: 'vaxt' },
   { id: 'klassiker.fornamn', name: 'Förnamn', custom: false, dict: 'fornamn' },
