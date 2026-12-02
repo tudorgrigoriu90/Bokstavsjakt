@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'sha256-uRMcWrRkQc6Yi6YL5zAU9g0lccA3FUhG0X5jk7ErCwg='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Sidan finns inte – Bokstavsjakt</title>
+    <!-- GitHub Pages serves this file for every unknown path, so /r/<CODE> lands here first and is
+         forwarded to r/?code=<CODE>. It is served from arbitrary paths, so it uses no relative
+         links or files: styles are inline and the home link is computed. -->
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 16px;
+        background: #f7f1e6;
+        color: #2a1e17;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      a {
+        color: #234e8c;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #13233d;
+          color: #f7f1e6;
+        }
+        a {
+          color: #a9c8f5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="notfound">
+      <h1>Sidan finns inte</h1>
+      <p>Länken kan vara felskriven eller gammal.</p>
+      <p><a id="home" href="/">Till Bokstavsjakt</a></p>
+      <p lang="en">This page doesn't exist. <a id="home-en" href="/">Go to Bokstavsjakt</a></p>
+    </main>
+    <script>
+      (function () {
+        var onPages = /\.github\.io$/.test(location.hostname);
+        var base = onPages ? '/' + location.pathname.split('/')[1] + '/' : '/';
+        var m = /^(.*)\/r\/([^/?#]+)\/?$/.exec(location.pathname);
+        if (m) {
+          location.replace(m[1] + '/r/?code=' + encodeURIComponent(m[2]));
+          return;
+        }
+        document.getElementById('home').setAttribute('href', base);
+        document.getElementById('home-en').setAttribute('href', base);
+      })();
+    </script>
+  </body>
+</html>

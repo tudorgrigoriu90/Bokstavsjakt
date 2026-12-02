@@ -3,7 +3,7 @@
   "ignoreExportsUsedInFile": true,
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.mjs"]
+      "entry": ["scripts/*.mjs", "web/assets/*.js"]
     },
     "packages/content": {
       "entry": ["src/index.ts", "scripts/*.ts"],

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Gå med i rummet – Bokstavsjakt</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script type="module" src="../assets/join.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="inner">
+        <a href="../">Bokstavsjakt</a>
+      </div>
+    </header>
+    <main>
+      <section id="valid" hidden>
+        <h1>Du är inbjuden!</h1>
+        <p>Rumskod:</p>
+        <p><span class="tile" data-code aria-live="polite"></span></p>
+        <p>Har du appen öppnas den nu. Annars: hämta den och skriv in koden under "Gå med".</p>
+        <p>
+          <a class="button primary" data-app-link href="bokstavsjakt://r/">Öppna i appen</a>
+          <a
+            class="button secondary"
+            href="https://play.google.com/store/apps/details?id=se.bokstavsjakt.app"
+            >Hämta på Google Play</a
+          >
+        </p>
+        <p lang="en" class="muted">
+          You're invited! Room code <span data-code></span>. Open it in the app, or get Bokstavsjakt
+          on Google Play and enter the code under "Gå med".
+        </p>
+      </section>
+      <section id="invalid" hidden>
+        <h1>Den här länken fungerar inte</h1>
+        <p>
+          Vi hittar ingen giltig rumskod i länken. Be den som bjöd in dig om koden – den har 6
+          tecken – och skriv in den under "Gå med" i appen.
+        </p>
+        <p>
+          <a
+            class="button secondary"
+            href="https://play.google.com/store/apps/details?id=se.bokstavsjakt.app"
+            >Hämta på Google Play</a
+          >
+        </p>
+        <p lang="en" class="muted">
+          This link doesn't contain a valid room code. Ask your friend for the 6-character code and
+          enter it under "Gå med" in the app.
+        </p>
+      </section>
+      <noscript>
+        <p>
+          Öppna Bokstavsjakt och välj "Gå med" för att skriva in rumskoden.
+          <a href="https://play.google.com/store/apps/details?id=se.bokstavsjakt.app"
+            >Google Play</a
+          >
+        </p>
+      </noscript>
+    </main>
+  </body>
+</html>

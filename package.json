@@ -27,7 +27,8 @@
     "test:scripts": "node --test 'scripts/__tests__/*.test.mjs'",
     "check:backlog": "node scripts/check-backlog.mjs",
     "check:deps": "node scripts/check-deps.mjs",
-    "check:docs": "node scripts/check-docs.mjs"
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:web": "node scripts/check-web.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

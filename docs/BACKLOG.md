@@ -374,7 +374,7 @@
 ### BJ-120 · GitHub Pages site: privacy policy sv/en, terms sv/en, join-link fallback `/r/<CODE>`, `assetlinks.json` placeholder
 
 - **Type:** Story · **Priority:** High · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-101
 - **Requirements:** NFR-PRIV-4, FR-011, LEG-1, FR-095
 - **Labels:** web · **Track:** DOCS
