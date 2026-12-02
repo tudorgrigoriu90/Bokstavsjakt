@@ -9,6 +9,8 @@ import {
   contrastRatio,
   checkTokens,
   contrastTable,
+  markdownLinks,
+  checkRequiredDocs,
 } from '../check-docs.mjs';
 
 test('contrastRatio matches known WCAG values', () => {
@@ -159,4 +161,26 @@ test('checkDesignIndex needs 19 numbered screens, all linked from the README', (
   assert.deepEqual(checkDesignIndex(readme, files), []);
   assert.match(checkDesignIndex(readme, files.slice(1)).join('\n'), /19/);
   assert.match(checkDesignIndex(readme.replace('(05-s.md)', ''), files).join('\n'), /05-s\.md/);
+});
+
+test('markdownLinks returns repo-relative targets of relative links only', () => {
+  const md =
+    'See [a](RELEASE.md), [b](../README.md#x), [c](https://example.com), [d](#top), ' +
+    '[e](store/changelog-template.md) and `[not](code.md)`.';
+  assert.deepEqual(markdownLinks('docs/COSTS.md', md), [
+    'docs/RELEASE.md',
+    'README.md',
+    'docs/store/changelog-template.md',
+  ]);
+});
+
+test('checkRequiredDocs needs each required doc to exist and be linked from README.md', () => {
+  const exists = (p) => p === 'docs/RELEASE.md';
+  const readme = 'Read [the release process](docs/RELEASE.md).';
+  assert.deepEqual(checkRequiredDocs(readme, ['docs/RELEASE.md'], exists), []);
+  const problems = checkRequiredDocs('nothing', ['docs/RELEASE.md', 'docs/X.md'], exists).join(
+    '\n',
+  );
+  assert.match(problems, /README\.md does not link docs\/RELEASE\.md/);
+  assert.match(problems, /missing docs\/X\.md/);
 });

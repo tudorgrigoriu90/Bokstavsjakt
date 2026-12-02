@@ -3,7 +3,7 @@
 // scripts/check-docs.test.mjs; running the file checks the repository and exits 1 on problems.
 //   * ADRs (BJ-103, NFR-MAINT-4): template headings, Status Accepted, ≥ 1 rejected alternative.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ADR_HEADINGS = ['## Context', '## Decision', '## Consequences', '## Alternatives'];
@@ -157,6 +157,47 @@ export function contrastTable(tokens) {
   ].join('\n');
 }
 
+// ── Markdown links and required docs (BJ-305, BJ-323, BJ-312, BJ-317) ───────────────────
+/** Docs that must exist and be linked from the root README.md (grows as stories land). */
+export const REQUIRED_DOCS = [
+  'docs/API.md',
+  'docs/COSTS.md',
+  'docs/RELEASE.md',
+  'docs/OPEN-QUESTIONS.md',
+];
+
+/**
+ * Repo-relative targets of relative markdown links (`[x](path)`), skipping inline code,
+ * URLs with a scheme and pure anchors. @param {string} file e.g. "docs/COSTS.md"
+ */
+export function markdownLinks(file, text) {
+  const out = [];
+  const withoutCode = text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+  for (const m of withoutCode.matchAll(/\]\(([^)\s]+)\)/g)) {
+    const url = m[1] ?? '';
+    if (url.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(url)) continue;
+    out.push(
+      normalize(join(dirname(file), url.replace(/#.*$/, '')))
+        .split('\\')
+        .join('/'),
+    );
+  }
+  return out;
+}
+
+/**
+ * @param {string} readme root README.md @param {string[]} required repo-relative paths
+ * @param {(p: string) => boolean} exists
+ */
+export function checkRequiredDocs(readme, required, exists) {
+  const problems = [];
+  const linked = new Set(markdownLinks('README.md', readme));
+  for (const doc of required) {
+    if (!exists(doc)) problems.push(`missing ${doc}`);
+    if (!linked.has(doc)) problems.push(`README.md does not link ${doc}`);
+  }
+  return problems;
+}
 /** Runs every check against the repository rooted at `root`. */
 export function checkRepo(root) {
   const problems = [];
@@ -190,7 +231,26 @@ export function checkRepo(root) {
       );
     }
   }
+
+  // Every relative link in docs/ markdown and the root README resolves; required docs exist.
+  const exists = (p) => existsSync(join(root, p));
+  const mdFiles = ['README.md', ...walkMd(root, 'docs')];
+  for (const f of mdFiles) {
+    for (const target of markdownLinks(f, read(f))) {
+      if (!exists(target)) problems.push(`${f}: broken link to ${target}`);
+    }
+  }
+  problems.push(...checkRequiredDocs(read('README.md'), REQUIRED_DOCS, exists));
   return problems;
+}
+
+/** @param {string} root @param {string} dir repo-relative @returns {string[]} markdown files */
+function walkMd(root, dir) {
+  return readdirSync(join(root, dir), { withFileTypes: true }).flatMap((d) => {
+    const p = `${dir}/${d.name}`;
+    if (d.isDirectory()) return walkMd(root, p);
+    return d.name.endsWith('.md') ? [p] : [];
+  });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

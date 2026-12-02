@@ -13,6 +13,18 @@ families and classes. Expo (React Native) + Supabase, built to run at ≈ $0/mon
 | `pipeline/`       | Reproducible content pipeline (dictionaries, licences)           |
 | `web/`            | GitHub Pages: privacy policy, terms, join-link fallback          |
 
+## Documentation
+
+| Document                                            | What                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------ |
+| [docs/API.md](docs/API.md)                          | Client ↔ server contract (RPCs, realtime events, error codes)      |
+| [docs/adr/](docs/adr/0000-template.md)              | Architecture decisions (ADR 0001–…)                                |
+| [docs/design/README.md](docs/design/README.md)      | Wireframes, components, tokens, copy guide (build spec for `app/`) |
+| [docs/COSTS.md](docs/COSTS.md)                      | Every service, free-tier limits, the $0 cost invariant             |
+| [docs/RELEASE.md](docs/RELEASE.md)                  | Release process, versioning, pre-release checks, rollout           |
+| [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)    | Ambiguities and the defaults taken                                 |
+| [docs/runbooks/](docs/runbooks/supabase-restore.md) | Operational runbooks (Supabase pause/restore, …)                   |
+
 ## Development
 
 ```bash

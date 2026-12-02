@@ -2001,7 +2001,7 @@
 ### BJ-305 · Release process doc + Swedish changelog template
 
 - **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** none
 - **Requirements:** §14.12
 - **Labels:** docs · **Track:** DOCS
