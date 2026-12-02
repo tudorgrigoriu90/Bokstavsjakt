@@ -321,3 +321,9 @@ with `stateVersion < known` are ignored.
   sends `state_changed` and `player_left` with the same `stateVersion`. `transfer_host` to
   yourself is a no-op. `close_room` works from LOBBY and GAME_OVER only (`wrong_state`, OQ-31)
   and is idempotent. Every room-mutating RPC that returns a snapshot accepts `expectedVersion`.
+- **Presence.** `heartbeat` refreshes `isConnected` (seen within 30 s) and sends nothing itself.
+  A host unseen for more than 30 s hands the crown to the longest-present connected player
+  (`state_changed`); a player unseen for more than 5 min is marked left (`player_left`,
+  reason `timeout`) but keeps their score if they join again. `leave_room` is idempotent, a
+  leaving host hands over at once, and the last player out closes the room. These checks run in
+  `heartbeat`, `advance_room` and the minute sweep.

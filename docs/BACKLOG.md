@@ -711,7 +711,7 @@
 ### BJ-153 · Connection heartbeat, host migration after 30 s, reconnect within 5 min
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-151
 - **Requirements:** FR-025, FR-027
 - **Labels:** backend · **Track:** DB
