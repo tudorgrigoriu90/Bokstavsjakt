@@ -26,6 +26,7 @@ import {
   PASSWORD_MIN_LENGTH,
   PRO_MAX_PLAYERS,
   REVIEW_TIMERS,
+  ROOM_LANGUAGES,
   ROOM_CODE_ALPHABET,
   ROOM_CODE_LENGTH,
   CHAT_MODES,
@@ -89,6 +90,7 @@ describe('defaults and limits', () => {
     expect(TIME_PRESET_KEYS).toEqual(['snabb', 'normal', 'lugn', 'mycket_lugn']);
     expect(REVIEW_TIMERS).toEqual([10, 20, 30, 0]);
     expect(CHAT_MODES).toEqual(['off', 'phrases', 'free']);
+    expect(ROOM_LANGUAGES).toEqual(['sv']);
     expect(LATE_JOIN_SCORES).toEqual(['zero', 'lowest']);
     expect([MIN_PLAYERS, FREE_MAX_PLAYERS, PRO_MAX_PLAYERS]).toEqual([2, 10, 50]);
     expect([MIN_ROUNDS, MAX_ROUNDS, MIN_CATEGORIES, MAX_CATEGORIES]).toEqual([1, 20, 3, 15]);

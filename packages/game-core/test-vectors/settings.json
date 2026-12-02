@@ -1025,6 +1025,109 @@
       }
     },
     {
+      "name": "Romanian data exists but rooms are sv only",
+      "input": {
+        "settings": {
+          "language": "ro",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod-sjo",
+              "name": "Flod eller sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "language"
+      }
+    },
+    {
       "name": "1 round",
       "input": {
         "settings": {

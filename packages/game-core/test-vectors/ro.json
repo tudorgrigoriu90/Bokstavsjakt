@@ -1,0 +1,233 @@
+{
+  "description": "Romanian language data (FR-162, BJ-290): the same rules as the Swedish vectors, driven only by src/languages/ro.json. Ă, Â, Î, Ș and Ț are distinct letters and never fold; the legacy cedilla forms ş (U+015F) and ţ (U+0163) fold to the comma-below letters ș (U+0219) and ț (U+021B); foreign diacritics (including Swedish ö, ä, å) fold to their base letter. Each case has op 'normalize' (input text → normalised form), 'firstLetter' (answer, letter → boolean) or 'sameAnswer' (a, b → boolean).",
+  "language": "ro",
+  "alphabet": [
+    "A",
+    "Ă",
+    "Â",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "Î",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "Ș",
+    "T",
+    "Ț",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "defaultPool": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "Î",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "R",
+    "S",
+    "Ș",
+    "T",
+    "Ț",
+    "U",
+    "V",
+    "Z"
+  ],
+  "cases": [
+    {
+      "name": "comma-below ș is kept",
+      "input": { "op": "normalize", "text": "Brașov" },
+      "expected": "brașov"
+    },
+    {
+      "name": "upper-case Ș lower-cases to ș",
+      "input": { "op": "normalize", "text": "ȘTEFAN" },
+      "expected": "ștefan"
+    },
+    {
+      "name": "cedilla ş folds to comma ș",
+      "input": { "op": "normalize", "text": "Ştefan" },
+      "expected": "ștefan"
+    },
+    {
+      "name": "cedilla ţ folds to comma ț",
+      "input": { "op": "normalize", "text": "Ţară" },
+      "expected": "țară"
+    },
+    {
+      "name": "ă â î are kept",
+      "input": { "op": "normalize", "text": "Târgu Mureș" },
+      "expected": "târgu mureș"
+    },
+    { "name": "î is kept", "input": { "op": "normalize", "text": "Înot" }, "expected": "înot" },
+    {
+      "name": "punctuation and spaces",
+      "input": { "op": "normalize", "text": "  Constanța!! " },
+      "expected": "constanța"
+    },
+    {
+      "name": "article un removed",
+      "input": { "op": "normalize", "text": "un măr" },
+      "expected": "măr"
+    },
+    {
+      "name": "article o removed",
+      "input": { "op": "normalize", "text": "o casă" },
+      "expected": "casă"
+    },
+    {
+      "name": "word starting with o kept",
+      "input": { "op": "normalize", "text": "Oradea" },
+      "expected": "oradea"
+    },
+    {
+      "name": "word starting with un kept",
+      "input": { "op": "normalize", "text": "Unirea" },
+      "expected": "unirea"
+    },
+    {
+      "name": "Swedish ö folds in Romanian",
+      "input": { "op": "normalize", "text": "Malmö" },
+      "expected": "malmo"
+    },
+    {
+      "name": "Swedish å folds in Romanian",
+      "input": { "op": "normalize", "text": "Ålesund" },
+      "expected": "alesund"
+    },
+    {
+      "name": "ü folds to u",
+      "input": { "op": "normalize", "text": "Zürich" },
+      "expected": "zurich"
+    },
+    { "name": "é folds to e", "input": { "op": "normalize", "text": "Café" }, "expected": "cafe" },
+    {
+      "name": "Ștefan is valid for Ș",
+      "input": { "op": "firstLetter", "answer": "Ștefan", "letter": "Ș" },
+      "expected": true
+    },
+    {
+      "name": "Ștefan is not valid for S",
+      "input": { "op": "firstLetter", "answer": "Ștefan", "letter": "S" },
+      "expected": false
+    },
+    {
+      "name": "cedilla Ştefan is valid for Ș",
+      "input": { "op": "firstLetter", "answer": "Ştefan", "letter": "Ș" },
+      "expected": true
+    },
+    {
+      "name": "Sibiu is not valid for Ș",
+      "input": { "op": "firstLetter", "answer": "Sibiu", "letter": "Ș" },
+      "expected": false
+    },
+    {
+      "name": "Țară is valid for Ț",
+      "input": { "op": "firstLetter", "answer": "Țară", "letter": "Ț" },
+      "expected": true
+    },
+    {
+      "name": "Țară is not valid for T",
+      "input": { "op": "firstLetter", "answer": "Țară", "letter": "T" },
+      "expected": false
+    },
+    {
+      "name": "cedilla Ţară is valid for Ț",
+      "input": { "op": "firstLetter", "answer": "Ţară", "letter": "Ț" },
+      "expected": true
+    },
+    {
+      "name": "Înot is valid for Î",
+      "input": { "op": "firstLetter", "answer": "Înot", "letter": "Î" },
+      "expected": true
+    },
+    {
+      "name": "Înot is not valid for I",
+      "input": { "op": "firstLetter", "answer": "Înot", "letter": "I" },
+      "expected": false
+    },
+    {
+      "name": "Iași is valid for I",
+      "input": { "op": "firstLetter", "answer": "Iași", "letter": "I" },
+      "expected": true
+    },
+    {
+      "name": "Ăla is valid for Ă",
+      "input": { "op": "firstLetter", "answer": "Ăla", "letter": "Ă" },
+      "expected": true
+    },
+    {
+      "name": "Arad is not valid for Ă",
+      "input": { "op": "firstLetter", "answer": "Arad", "letter": "Ă" },
+      "expected": false
+    },
+    {
+      "name": "Arad is valid for A",
+      "input": { "op": "firstLetter", "answer": "Arad", "letter": "A" },
+      "expected": true
+    },
+    {
+      "name": "o casă is valid for C (article removed)",
+      "input": { "op": "firstLetter", "answer": "o casă", "letter": "C" },
+      "expected": true
+    },
+    {
+      "name": "Österreich folds to O in Romanian",
+      "input": { "op": "firstLetter", "answer": "Österreich", "letter": "O" },
+      "expected": true
+    },
+    {
+      "name": "Ştefan and Ștefan are the same",
+      "input": { "op": "sameAnswer", "a": "Ştefan", "b": "Ștefan" },
+      "expected": true
+    },
+    {
+      "name": "Brașov and Brasov: 6 chars, distance 1, same",
+      "input": { "op": "sameAnswer", "a": "Brașov", "b": "Brasov" },
+      "expected": true
+    },
+    {
+      "name": "Iași and Iasi: short, different",
+      "input": { "op": "sameAnswer", "a": "Iași", "b": "Iasi" },
+      "expected": false
+    },
+    {
+      "name": "Timișoara typo, same",
+      "input": { "op": "sameAnswer", "a": "Timișoara", "b": "Timișora" },
+      "expected": true
+    },
+    {
+      "name": "un măr and Măr are the same",
+      "input": { "op": "sameAnswer", "a": "un măr", "b": "Măr" },
+      "expected": true
+    }
+  ]
+}

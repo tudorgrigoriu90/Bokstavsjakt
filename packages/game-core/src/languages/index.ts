@@ -1,4 +1,5 @@
 import { GameCoreError } from '../errors';
+import roData from './ro.json';
 import svData from './sv.json';
 
 /**
@@ -27,7 +28,7 @@ export interface LanguageDefinition {
 }
 
 /** Built-in languages. Add a code here together with its JSON file. */
-export const LANGUAGE_CODES = ['sv'] as const;
+export const LANGUAGE_CODES = ['sv', 'ro'] as const;
 export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 
 /** A built-in language code or a definition loaded from data. */
@@ -127,6 +128,7 @@ export function parseLanguageDefinition(data: unknown): LanguageDefinition {
 
 const BUILT_IN: Readonly<Record<LanguageCode, LanguageDefinition>> = {
   sv: parseLanguageDefinition(svData),
+  ro: parseLanguageDefinition(roData),
 };
 
 /** Returns a built-in language definition. */

@@ -6,7 +6,7 @@ import {
   isValidCategoryName,
   isValidPassword,
   isValidRoomCode,
-  LANGUAGE_CODES,
+  ROOM_LANGUAGES,
   LATE_JOIN_SCORES,
   MAX_CATEGORIES,
   MAX_ROUNDS,
@@ -32,7 +32,7 @@ export const TimestampSchema = z.iso.datetime({ offset: true });
 export const DateSchema = z.iso.date();
 export const NonNegativeIntSchema = z.int().min(0);
 
-export const LangSchema = z.enum(LANGUAGE_CODES);
+export const LangSchema = z.enum(ROOM_LANGUAGES);
 export const RoomStateSchema = z.enum(ROOM_STATES);
 export const TimePresetSchema = z.enum(TIME_PRESET_KEYS as [TimePreset, ...TimePreset[]]);
 export const StopRuleSchema = z.enum(STOP_RULES);

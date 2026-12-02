@@ -1,6 +1,6 @@
 import { validatePool } from './alphabet';
 import type { LanguageCode } from './languages';
-import { getLanguage, LANGUAGE_CODES } from './languages';
+import { getLanguage } from './languages';
 import type { StopRule } from './stateMachine';
 import { STOP_RULES } from './stateMachine';
 
@@ -37,6 +37,13 @@ export type LateJoinScore = (typeof LATE_JOIN_SCORES)[number];
 
 // ---- Model (docs/API.md §2) ------------------------------------------------------------------
 
+/**
+ * Languages a room can be played in today (docs/API.md `Lang`). A language's data can exist
+ * (LANGUAGE_CODES) before it is playable; adding it here is a protocol change.
+ */
+export const ROOM_LANGUAGES = ['sv'] as const;
+export type RoomLanguage = (typeof ROOM_LANGUAGES)[number];
+
 export interface Category {
   /** Library id ("klassiker.stad") or pack category id; null for a custom category. */
   id: string | null;
@@ -49,7 +56,7 @@ export interface Category {
 }
 
 export interface RoomSettings {
-  language: LanguageCode;
+  language: RoomLanguage;
   maxPlayers: number;
   rounds: number;
   timePreset: TimePreset;
@@ -76,7 +83,7 @@ export const DEFAULT_CATEGORIES: readonly Category[] = Object.freeze([
 ]);
 
 /** A fresh copy of the default room settings (FR-020, OQ-13). */
-export function defaultSettings(language: LanguageCode = 'sv'): RoomSettings {
+export function defaultSettings(language: RoomLanguage = 'sv'): RoomSettings {
   return {
     language,
     maxPlayers: FREE_MAX_PLAYERS,
@@ -198,7 +205,7 @@ export function validateSettings(s: RoomSettings, ctx: SettingsContext): Setting
     code,
     path,
   });
-  if (!LANGUAGE_CODES.includes(s.language)) return fail('invalid_settings', 'language');
+  if (!ROOM_LANGUAGES.includes(s.language)) return fail('invalid_settings', 'language');
   if (!isIntIn(s.maxPlayers, MIN_PLAYERS, PRO_MAX_PLAYERS)) {
     return fail('invalid_settings', 'maxPlayers');
   }
