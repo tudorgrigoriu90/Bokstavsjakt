@@ -2116,7 +2116,7 @@
 ### BJ-313 · COSTS.md for every service; cost invariant
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** none
 - **Requirements:** NFR-COST-1, NFR-COST-2, NFR-COST-3
 - **Labels:** docs · **Track:** DOCS

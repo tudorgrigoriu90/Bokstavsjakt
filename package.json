@@ -28,7 +28,8 @@
     "check:backlog": "node scripts/check-backlog.mjs",
     "check:deps": "node scripts/check-deps.mjs",
     "check:docs": "node scripts/check-docs.mjs",
-    "check:web": "node scripts/check-web.mjs"
+    "check:web": "node scripts/check-web.mjs",
+    "check:cost": "node scripts/check-cost.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

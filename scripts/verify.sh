@@ -14,6 +14,7 @@ step "Backlog traceability";      node scripts/check-backlog.mjs
 step "Dependency register";       node scripts/check-deps.mjs
 step "Docs checks";               node scripts/check-docs.mjs
 step "Web pages (web/)";          node scripts/check-web.mjs
+step "Cost invariant (no ads/LLM)"; node scripts/check-cost.mjs
 step "Check-script tests";        node --test --test-reporter=dot 'scripts/__tests__/*.test.mjs'
 step "Unused exports (knip)";      npx knip --no-progress
 step "Tests + coverage";           npm run test --silent
