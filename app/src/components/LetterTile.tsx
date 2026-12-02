@@ -1,57 +1,84 @@
 import { View } from 'react-native';
 
+import { letterTileSize } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
 import { Text } from './Text';
 
+export type LetterTileSize = 'xl' | 'md' | 'sm';
+
 export interface LetterTileProps {
+  /** Upper-case Swedish letter (Å/Ä/Ö drawn from the font glyph, never A/O with marks). */
   letter: string;
-  /** Screen-reader label, e.g. t('round.letterLabel', { letter }). */
+  /** Screen-reader label: t('a11y.letterTile', { letter }). */
   accessibilityLabel: string;
-  size?: number;
+  size?: LetterTileSize;
   testID?: string;
 }
 
-/** The round letter: a Dalaröd disc with a wheat (Vete) ring and a Tjära outline (§9.2). */
-export function LetterTile({ letter, accessibilityLabel, size = 96, testID }: LetterTileProps) {
-  const { colors, fonts } = useTheme();
-  const ring = Math.max(4, Math.round(size / 14));
+/**
+ * The round letter (docs/design/components.md): a Dalaröd tile with a thick Tjära outline, a
+ * wheat (Vete) ring and the hard offset shadow.
+ */
+export function LetterTile({ letter, accessibilityLabel, size = 'md', testID }: LetterTileProps) {
+  const { colors, fonts, radius, border, shape } = useTheme();
+  const outer = letterTileSize[size];
+  const ring = size === 'sm' ? 3 : letterTileSize.ring;
+  const inner = outer - ring * 2;
+  const offset = size === 'sm' ? 2 : shape.shadowOffset;
   return (
     <View
       accessible
-      accessibilityRole="image"
+      accessibilityRole="text"
       accessibilityLabel={accessibilityLabel}
       testID={testID}
-      style={{
-        width: size,
-        height: size,
-        borderRadius: size / 2,
-        backgroundColor: colors.accent,
-        borderColor: colors.outline,
-        borderWidth: 2.5,
-        padding: ring,
-        alignSelf: 'center',
-      }}
+      style={{ width: outer + offset, height: outer + offset, alignSelf: 'center' }}
     >
       <View
         style={{
-          flex: 1,
-          borderRadius: size,
-          backgroundColor: colors.primary,
-          alignItems: 'center',
-          justifyContent: 'center',
+          position: 'absolute',
+          left: offset,
+          top: offset,
+          width: outer,
+          height: outer,
+          borderRadius: radius.lg + ring,
+          backgroundColor: colors.shadow,
+        }}
+      />
+      <View
+        testID={testID ? `${testID}-ring` : undefined}
+        style={{
+          width: outer,
+          height: outer,
+          borderRadius: radius.lg + ring,
+          backgroundColor: colors.accent,
+          padding: ring,
         }}
       >
-        <Text
-          allowFontScaling={false}
+        <View
+          testID={testID ? `${testID}-tile` : undefined}
           style={{
-            fontFamily: fonts.display,
-            fontSize: size * 0.5,
-            lineHeight: size * 0.62,
-            color: colors.onPrimary,
+            width: inner,
+            height: inner,
+            borderRadius: radius.lg,
+            borderWidth: border.thick,
+            borderColor: colors.outline,
+            backgroundColor: colors.primary,
+            alignItems: 'center',
+            justifyContent: 'center',
           }}
         >
-          {letter}
-        </Text>
+          <Text
+            allowFontScaling={false}
+            style={{
+              fontFamily: fonts.display,
+              fontSize: Math.round(inner * 0.6),
+              lineHeight: Math.round(inner * 0.75),
+              color: colors.onPrimary,
+            }}
+          >
+            {letter}
+          </Text>
+        </View>
       </View>
     </View>
   );

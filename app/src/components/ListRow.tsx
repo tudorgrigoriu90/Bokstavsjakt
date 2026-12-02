@@ -55,7 +55,7 @@ export function ListRow({
       ) : null}
       {right ??
         (trailing === 'none' ? null : (
-          <Text variant="heading" color="textMuted" importantForAccessibility="no">
+          <Text variant="h3" color="textMuted" importantForAccessibility="no">
             {GLYPHS[trailing]}
           </Text>
         ))}

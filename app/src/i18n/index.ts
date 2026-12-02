@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 
+import type { ApiErrorCode } from '../api/errors';
 import { useSettings, type Language } from '../stores/settings';
 import { en } from './en';
 import { sv } from './sv';
-import type { Dictionary, Params, Plural, PluralKey, TKey } from './types';
+import type { Dictionary, Params, PluralKey, TKey } from './types';
 
 export type { PluralKey, TKey } from './types';
 
@@ -32,21 +33,20 @@ export function interpolate(text: string, params?: Params): string {
 }
 
 /** Swedish and English both use one/other. */
-export function pluralForm(count: number): keyof Plural {
+export function pluralForm(count: number): 'one' | 'other' {
   return Math.abs(count) === 1 ? 'one' : 'other';
 }
 
-function isPlural(v: unknown): v is Plural {
-  return typeof v === 'object' && v !== null && 'one' in v && 'other' in v;
+function resolve(language: Language, key: string): unknown {
+  return lookup(dictionaries[language], key) ?? lookup(dictionaries.sv, key);
 }
 
 export function translate(language: Language, key: TKey | PluralKey, params?: Params): string {
-  const value = lookup(dictionaries[language], key) ?? lookup(dictionaries.sv, key);
-  if (typeof value === 'string') return interpolate(value, params);
-  if (isPlural(value)) {
-    const count = Number(params?.count ?? 0);
-    return interpolate(value[pluralForm(count)], params);
+  let value = resolve(language, key);
+  if (value === undefined && typeof params?.count === 'number') {
+    value = resolve(language, `${key}_${pluralForm(params.count)}`);
   }
+  if (typeof value === 'string') return interpolate(value, params);
   return key; // unreachable for typed keys; visible fallback for bad data
 }
 
@@ -66,6 +66,12 @@ export function t(key: TKey | PluralKey, params?: Params): string {
 export function useT(): Translate {
   const language = useSettings((s) => s.language);
   return useMemo(() => makeT(language), [language]);
+}
+
+/** Friendly copy for an API error code (`error.<code>`), never the raw code. */
+export function errorMessage(tr: Translate, code: ApiErrorCode, params?: Params): string {
+  const key: TKey = `error.${code}`;
+  return tr(key, params);
 }
 
 export function useLanguage(): Language {

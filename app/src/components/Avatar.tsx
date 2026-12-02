@@ -29,7 +29,7 @@ export function Avatar({ svg, name, accessibilityLabel, size = 40, testID }: Ava
         borderRadius: size / 2,
         borderWidth: 2,
         borderColor: colors.outline,
-        backgroundColor: colors.accent,
+        backgroundColor: colors.surfaceAlt,
         overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
@@ -38,7 +38,7 @@ export function Avatar({ svg, name, accessibilityLabel, size = 40, testID }: Ava
       {svg ? (
         <SvgXml xml={svg} width={size} height={size} />
       ) : (
-        <Text variant="heading" color="onAccent" allowFontScaling={false}>
+        <Text variant="h3" color="text" allowFontScaling={false}>
           {name.trim().charAt(0).toLocaleUpperCase('sv-SE')}
         </Text>
       )}

@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastHost } from '@/components/Toast';
+import { SessionGate } from '@/screens/session/SessionGate';
 import { fontAssets } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
 
@@ -17,12 +18,14 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
       <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: theme.colors.background },
-          }}
-        />
+        <SessionGate>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: theme.colors.background },
+            }}
+          />
+        </SessionGate>
         <ToastHost />
       </View>
     </SafeAreaProvider>

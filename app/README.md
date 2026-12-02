@@ -29,39 +29,50 @@ files (knip flags unused re-exports).
 
 ## Design system
 
-- Use `useTheme()` for colours/spacing; never hard-code hex values in screens. Text colours must
-  be one of the pairs in `TEXT_PAIRS` (contrast-tested in both themes). Dalaröd is never a text
-  colour.
+- Screens follow the wireframes in `docs/design/01–19` and `docs/design/components.md`.
+- Tokens come from `docs/design/tokens.json` (imported by `src/theme/tokens.ts`). Use
+  `useTheme()` for colours/spacing/sizes; never hard-code hex values. Text colours must be one
+  of the `contrastPairs` (tested in both themes). Links use `link`, the timer's last 10 s
+  `timerLow`; Dalaröd (`primary`) is never a text colour.
 - `Screen` is the root of every screen: `header={<TopBar …/>}`, primary actions go in
   `footer` (thumb-first, §9.1). Use `scroll={false}` when the body is a `FlatList` (lists that can
-  hold 50 players must be virtualised, NFR-PERF-3).
-- `Text` variants: `display`, `title`, `heading`, `body`, `bodyBold`, `label`, `caption`. Font
-  scaling is capped at 200 %; layouts must wrap, not clip.
-- Buttons: `primary` (Dalaröd, one per screen), `secondary` (Vete), `tertiary`, `danger`.
-- Respect `useReducedMotion()` for every animation (NFR-ACC-4).
-- Feedback: `showToast(t('…'), 'error' | 'success' | 'info')`.
+  hold 50 players must be virtualised, NFR-PERF-3). Full-screen errors/empty states use
+  `StateScreen`.
+- `Text` variants: `display`, `h1`, `h2`, `h3`, `body`, `bodyBold`, `label`, `caption`.
+  Font scaling is capped at 200 %; layouts must wrap, not clip.
+- `Button` variants: `primary` (one per screen), `secondary`, `tertiary`, `danger`, `link`.
+  `Badge` variants: `known`, `count`, `host`, `pro`, `invalid`, `reported`, `override`.
+  `LetterTile` sizes `xl`/`md`/`sm`; `TopBar compact` for in-game screens.
+- Respect `useReducedMotion()` for every animation (NFR-ACC-4); durations from `motion`.
+- Feedback: `showToast(t('…'), 'error' | 'success' | 'info')` (bottom snackbar).
 
 ## i18n
 
 - All visible text and every `accessibilityLabel`/`accessibilityHint` comes from
   `src/i18n/sv.ts` (`npm run check:i18n` fails on literals in JSX). `en.ts` must have the same
-  keys (type error otherwise).
+  keys (type error otherwise). Use the keys and copy from `docs/design/copy-sv.md` and the screen
+  files.
 - In components: `const t = useT(); t('home.createRoom')`; outside React: `t('…')` from
-  `@/i18n`. Interpolation `t('a11y.letter', { letter })`; plurals are `{ one, other }` entries read
-  with `t('common.players', { count })`.
-- Group keys by screen (`lobby.*`, `create.*`), shared words in `common.*`, error codes in
-  `errors.<code>` (one entry per API error code).
+  `@/i18n`. Interpolation `t('a11y.letterTile', { letter })`; plurals are `name_one` /
+  `name_other` keys read as `t('common.players', { count })`.
+- Keys `<screen>.<element>`; shared `common.*`, screen-reader-only `a11y.*`, full-screen states
+  `state.*`, upsell notes `upsell.*` (only on allowed screens, FR-124). API errors:
+  `errorMessage(t, err.code)` reads `error.<code>` (every code has copy; never show raw codes).
 - Swedish copy: "du"-form, short, warm; Swedish words ("Rum", not "Lobby").
 
 ## State and API
 
 - Stores are Zustand (`create`), persisted with `persist` + AsyncStorage only for device-local
-  data. Tests reset stores via `test/utils.tsx`.
-- Server calls go through `src/api/rpc.ts`: `supabase.rpc(name, { p })`, request and response
-  validated with `@bokstavsjakt/protocol` schemas, failures thrown as `ApiError` with a typed
-  `code` (docs/API.md §5). Map codes to copy with `t('errors.<code>')`.
-- Get the client with `getSupabase()`; tests inject a fake with `setSupabaseForTests(fake)` (see
-  `test/utils.tsx` → `fakeSupabase`).
+  data. `useSettings` (theme, language), `useSession` (anonymous sign-in, profile; BJ-130).
+  Tests reset stores with `resetStores()` from `test/utils.tsx` — add new stores there.
+- Server calls: one typed function per RPC (see `src/api/profile.ts`) built on
+  `callRpc(name, payload, { payload: schema, result: schema })` from `src/api/rpc.ts`. It sends
+  `supabase.rpc(name, { p })`, validates both directions with zod (strict objects; use the
+  `@bokstavsjakt/protocol` schemas once that package lands) and throws `ApiError` with a typed
+  `code` (docs/API.md §5 plus client codes `network`, `invalid_response`, `unknown`).
+- Tests: `fakeSupabase({ rpc_name: (p) => result })` installs a fake client (throw
+  `rpcFailure('room_full')` for server errors); `testProfile()` builds a profile.
+- Backoff for retries: `backoffDelay(attempt)` from `src/lib/backoff.ts`.
 
 ## Tests
 

@@ -1,7 +1,16 @@
 /**
- * Shared test helpers for app tests (import from 'test/utils' via a relative path).
- * - `setTheme` / `resetStores` put the zustand stores into a known state between tests.
+ * Shared test helpers for app tests (import with a relative path, e.g. '../../test/utils').
+ *
+ * - `fakeSupabase({ ensure_profile: () => profile })` installs a fake client: each RPC handler gets
+ *   the payload `p` and returns the data, or throws `rpcFailure('room_full')` to make the RPC fail
+ *   like Postgres `raise exception 'room_full'` does.
+ * - `resetStores()` puts every zustand store back to its initial state (call in afterEach).
  */
+import type { SupabaseClient } from '@supabase/supabase-js';
+
+import type { Profile } from '../src/api/profile';
+import { setSupabaseForTests } from '../src/api/supabase';
+import { resetSessionForTests } from '../src/stores/session';
 import { useSettings, type ThemePreference } from '../src/stores/settings';
 
 export function setTheme(theme: ThemePreference): void {
@@ -10,4 +19,67 @@ export function setTheme(theme: ThemePreference): void {
 
 export function resetStores(): void {
   useSettings.setState({ theme: 'system', language: 'sv' });
+  resetSessionForTests();
+}
+
+/** A failure the fake RPC returns as `{ error: { message: code } }`. */
+export class RpcFailure {
+  constructor(
+    readonly message: string,
+    readonly details: string | null = null,
+  ) {}
+}
+
+export function rpcFailure(code: string, details: string | null = null): RpcFailure {
+  return new RpcFailure(code, details);
+}
+
+type Handler = (p: unknown) => unknown;
+
+export interface FakeSupabase {
+  client: SupabaseClient;
+  rpc: jest.Mock;
+  auth: { getSession: jest.Mock; signInAnonymously: jest.Mock };
+}
+
+export const TEST_USER_ID = '00000000-0000-4000-8000-000000000001';
+
+export function testProfile(overrides: Partial<Profile> = {}): Profile {
+  return {
+    userId: TEST_USER_ID,
+    nickname: 'Spelare',
+    avatar: 'a01',
+    ageConfirmed: false,
+    showProBadge: true,
+    settings: {},
+    ...overrides,
+  };
+}
+
+/** Installs a fake Supabase client. Unhandled RPCs fail with `unknown`. */
+export function fakeSupabase(
+  handlers: Record<string, Handler> = {},
+  opts: { session?: boolean } = {},
+): FakeSupabase {
+  const rpc = jest.fn(async (name: string, args: { p: unknown }) => {
+    const handler = handlers[name];
+    if (!handler) return { data: null, error: { message: `no fake for ${name}` } };
+    try {
+      return { data: await handler(args.p), error: null };
+    } catch (e) {
+      if (e instanceof RpcFailure) return { data: null, error: e };
+      throw e;
+    }
+  });
+  const user = { id: TEST_USER_ID };
+  const auth = {
+    getSession: jest.fn(async () => ({
+      data: { session: opts.session ? { user } : null },
+      error: null,
+    })),
+    signInAnonymously: jest.fn(async () => ({ data: { user, session: { user } }, error: null })),
+  };
+  const client = { rpc, auth } as unknown as SupabaseClient;
+  setSupabaseForTests(client);
+  return { client, rpc, auth };
 }

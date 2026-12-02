@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { StyleSheet, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 
 import { resetStores, setTheme } from '../../test/utils';
-import { lightColors, darkColors } from '../theme/tokens';
+import { darkColors, lightColors } from '../theme/tokens';
 import { Avatar } from './Avatar';
 import { Badge } from './Badge';
 import { Button } from './Button';
@@ -17,12 +17,13 @@ import { TopBar } from './TopBar';
 const flat = (style: unknown): ViewStyle => StyleSheet.flatten(style as ViewStyle) ?? {};
 
 afterEach(() => {
+  jest.restoreAllMocks();
   resetStores();
   useToasts.setState({ current: null });
 });
 
 describe('Button', () => {
-  it('is an accessible button with a ≥ 48 dp face, Tjära outline and hard offset shadow', async () => {
+  it('is an accessible 56 dp button with a thick Tjära outline and a hard 4/4 shadow', async () => {
     const onPress = jest.fn();
     await render(<Button label="Skapa rum" onPress={onPress} testID="b" />);
     const button = screen.getByRole('button', { name: 'Skapa rum' });
@@ -32,20 +33,49 @@ describe('Button', () => {
     expect(shadow.backgroundColor).toBe(lightColors.shadow);
     expect(shadow.transform).toEqual([{ translateX: 4 }, { translateY: 4 }]);
     const face = flat(screen.getByTestId('b-face').props.style);
-    expect(face.minHeight).toBeGreaterThanOrEqual(48);
+    expect(face.minHeight).toBe(56);
     expect(face.borderColor).toBe(lightColors.outline);
-    expect(face.borderWidth).toBeGreaterThanOrEqual(2);
-    expect(face.borderWidth).toBeLessThanOrEqual(3);
-    expect(face.borderRadius).toBeGreaterThanOrEqual(8);
-    expect(face.borderRadius).toBeLessThanOrEqual(10);
+    expect(face.borderWidth).toBe(3);
+    expect(face.borderRadius).toBe(10);
+    expect(face.backgroundColor).toBe(lightColors.primary);
+  });
+
+  it('presses into the paper: the face moves 4/4 and the shadow disappears', async () => {
+    await render(<Button label="Tryck" onPress={jest.fn()} testID="t" />);
+    const button = screen.getByRole('button', { name: 'Tryck' });
+    await fireEvent(button, 'pressIn');
+    expect(flat(screen.getByTestId('t-face').props.style).transform).toEqual([
+      { translateX: 4 },
+      { translateY: 4 },
+    ]);
+    expect(screen.queryByTestId('t-shadow')).toBeNull();
+    await fireEvent(button, 'pressOut');
+    expect(screen.getByTestId('t-shadow')).toBeOnTheScreen();
+  });
+
+  it('darkens instead of moving with reduced motion', async () => {
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    await render(<Button label="Tryck" onPress={jest.fn()} testID="t" />);
+    await fireEvent(screen.getByRole('button', { name: 'Tryck' }), 'pressIn');
+    expect(screen.getByTestId('t-darken')).toBeOnTheScreen();
+    expect(flat(screen.getByTestId('t-face').props.style).transform).toEqual([
+      { translateX: 0 },
+      { translateY: 0 },
+    ]);
   });
 
   it('does not fire when disabled or loading, and reports state', async () => {
     const onPress = jest.fn();
-    const { rerender } = await render(<Button label="Starta" onPress={onPress} disabled />);
+    const { rerender } = await render(
+      <Button label="Starta" onPress={onPress} disabled testID="d" />,
+    );
     await fireEvent.press(screen.getByRole('button', { name: 'Starta' }));
     expect(onPress).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Starta' })).toBeDisabled();
+    expect(flat(screen.getByTestId('d-face').props.style).backgroundColor).toBe(
+      lightColors.disabledBg,
+    );
+    expect(screen.queryByTestId('d-shadow')).toBeNull();
     await rerender(<Button label="Starta" onPress={onPress} loading />);
     expect(screen.getByRole('button', { name: 'Starta' })).toBeBusy();
   });
@@ -66,28 +96,28 @@ describe('Button', () => {
     },
   );
 
-  it('pushes the face into the shadow while pressed', async () => {
-    await render(<Button label="Tryck" onPress={jest.fn()} testID="t" />);
-    const button = screen.getByRole('button', { name: 'Tryck' });
-    await fireEvent(button, 'pressIn');
-    const face = flat(screen.getByTestId('t-face').props.style);
-    expect(face.transform).toEqual([{ translateX: 3 }, { translateY: 3 }]);
-    await fireEvent(button, 'pressOut');
-    expect(flat(screen.getByTestId('t-face').props.style).transform).toEqual([
-      { translateX: 0 },
-      { translateY: 0 },
-    ]);
+  it('renders a link', async () => {
+    await render(<Button label="Läs mer" variant="link" onPress={jest.fn()} testID="l" />);
+    expect(screen.getByRole('link', { name: 'Läs mer' })).toBeOnTheScreen();
+    await fireEvent(screen.getByRole('link'), 'pressIn');
+    expect(screen.queryByTestId('l-darken')).toBeNull();
   });
 });
 
 describe('LetterTile', () => {
-  it('is a Dalaröd disc with a wheat ring and a label', async () => {
-    await render(<LetterTile letter="Ö" accessibilityLabel="Bokstaven Ö" testID="t" />);
-    const tile = screen.getByRole('image', { name: 'Bokstaven Ö' });
-    expect(flat(tile.props.style).backgroundColor).toBe(lightColors.accent);
+  it('is a Dalaröd tile with a wheat ring and a label', async () => {
+    await render(<LetterTile letter="Ö" accessibilityLabel="Bokstaven Ö" size="xl" testID="t" />);
+    expect(screen.getByLabelText('Bokstaven Ö')).toBeOnTheScreen();
     expect(screen.getByText('Ö')).toBeOnTheScreen();
-    const disc = flat(screen.getByText('Ö').parent?.props.style);
-    expect(disc.backgroundColor).toBe(lightColors.primary);
+    expect(flat(screen.getByTestId('t-ring').props.style).backgroundColor).toBe(lightColors.accent);
+    expect(flat(screen.getByTestId('t-tile').props.style).backgroundColor).toBe(
+      lightColors.primary,
+    );
+  });
+
+  it('has a small size', async () => {
+    await render(<LetterTile letter="Å" accessibilityLabel="Bokstaven Å" size="sm" testID="s" />);
+    expect(flat(screen.getByTestId('s-ring').props.style).width).toBe(40);
   });
 });
 
@@ -98,44 +128,50 @@ describe('TopBar', () => {
     expect(screen.getByRole('header', { name: 'Skapa rum' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     expect(onBack).toHaveBeenCalled();
-    expect(flat(screen.getByTestId('topbar-stripe').props.style).backgroundColor).toBe(
-      lightColors.accent,
-    );
+    const stripe = flat(screen.getByTestId('topbar-stripe').props.style);
+    expect(stripe.backgroundColor).toBe(lightColors.accent);
+    expect(stripe.height).toBe(4);
   });
 
-  it('has no back button without onBack', async () => {
+  it('has no back button without onBack or when compact', async () => {
     await render(<TopBar title="Hem" />);
+    expect(screen.queryByRole('button')).toBeNull();
+    await render(<TopBar title="Omgång" compact onBack={jest.fn()} backLabel="Tillbaka" />);
     expect(screen.queryByRole('button')).toBeNull();
   });
 });
 
 describe('TextField', () => {
-  it('is labelled, shows hints and errors and highlights focus', async () => {
+  it('is labelled, shows hints, counter and errors and highlights focus', async () => {
     const onFocus = jest.fn();
     const onBlur = jest.fn();
     const onChangeText = jest.fn();
     const { rerender } = await render(
       <TextField
         label="Smeknamn"
-        hint="2–16 tecken"
+        hint="Minst 2 tecken."
+        value="Åsa"
+        maxLength={16}
+        showCounter
         onFocus={onFocus}
         onBlur={onBlur}
         onChangeText={onChangeText}
       />,
     );
     const input = screen.getByLabelText('Smeknamn');
-    expect(screen.getByText('2–16 tecken')).toBeOnTheScreen();
+    expect(screen.getByText('Minst 2 tecken.')).toBeOnTheScreen();
+    expect(screen.getByText('3/16')).toBeOnTheScreen();
     await fireEvent(input, 'focus');
     expect(onFocus).toHaveBeenCalled();
     expect(flat(screen.getByLabelText('Smeknamn').props.style).borderColor).toBe(
       lightColors.primary,
     );
-    await fireEvent.changeText(input, 'Åsa');
-    expect(onChangeText).toHaveBeenCalledWith('Åsa');
+    await fireEvent.changeText(input, 'Åsa B');
+    expect(onChangeText).toHaveBeenCalledWith('Åsa B');
     await fireEvent(input, 'blur');
     expect(onBlur).toHaveBeenCalled();
-    await rerender(<TextField label="Smeknamn" error="För kort" />);
-    expect(screen.getByText('För kort')).toBeOnTheScreen();
+    await rerender(<TextField label="Smeknamn" error="För kort" showCounter />);
+    expect(screen.getByText(/För kort/)).toBeOnTheScreen();
     expect(flat(screen.getByLabelText('Smeknamn').props.style).borderColor).toBe(
       lightColors.dangerText,
     );
@@ -151,15 +187,18 @@ describe('TextField', () => {
 });
 
 describe('Card', () => {
-  it('is a button when pressable, with selected state', async () => {
+  it('is a button when pressable, with selected and pressed state', async () => {
     const onPress = jest.fn();
     await render(
-      <Card onPress={onPress} accessibilityLabel="Stad" selected>
+      <Card onPress={onPress} accessibilityLabel="Stad" selected raised testID="c">
         <Text>Stad</Text>
       </Card>,
     );
     const card = screen.getByRole('button', { name: 'Stad' });
     expect(card).toBeSelected();
+    await fireEvent(card, 'pressIn');
+    expect(flat(screen.getByTestId('c').props.style).backgroundColor).toBe(lightColors.surfaceAlt);
+    await fireEvent(card, 'pressOut');
     await fireEvent.press(card);
     expect(onPress).toHaveBeenCalled();
   });
@@ -173,11 +212,6 @@ describe('Card', () => {
     expect(screen.getByRole('summary', { name: 'Inställningar' })).toBeOnTheScreen();
     await render(
       <Card onPress={jest.fn()}>
-        <Text>Ingen etikett</Text>
-      </Card>,
-    );
-    await render(
-      <Card>
         <Text>Ren</Text>
       </Card>,
     );
@@ -186,15 +220,15 @@ describe('Card', () => {
 });
 
 describe('Badge', () => {
-  it.each(['success', 'danger', 'accent', 'neutral', 'info'] as const)(
+  it.each(['known', 'count', 'host', 'pro', 'invalid', 'reported', 'override'] as const)(
     'renders %s',
-    async (tone) => {
-      await render(<Badge label="Känt ord" icon="✓" tone={tone} />);
+    async (variant) => {
+      await render(<Badge label="Känt ord" variant={variant} />);
       expect(screen.getByLabelText('Känt ord')).toBeOnTheScreen();
     },
   );
 
-  it('uses a custom label and no icon', async () => {
+  it('uses a custom label', async () => {
     await render(<Badge label="×3" accessibilityLabel="Tre spelare" />);
     expect(screen.getByLabelText('Tre spelare')).toBeOnTheScreen();
   });
@@ -246,7 +280,7 @@ describe('Screen', () => {
 });
 
 describe('Text', () => {
-  it.each(['display', 'title', 'heading', 'body', 'bodyBold', 'label', 'caption'] as const)(
+  it.each(['display', 'h1', 'h2', 'h3', 'body', 'bodyBold', 'label', 'caption'] as const)(
     'renders %s and caps font scaling at 200 %%',
     async (variant) => {
       await render(
@@ -259,12 +293,12 @@ describe('Text', () => {
   );
 });
 
-describe('Toast', () => {
+describe('Toast (snackbar)', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
   it.each(['info', 'success', 'error'] as const)(
-    'shows a %s alert and auto-dismisses',
+    'shows a %s message and auto-dismisses',
     async (tone) => {
       await render(<ToastHost />);
       expect(screen.queryByRole('alert')).toBeNull();

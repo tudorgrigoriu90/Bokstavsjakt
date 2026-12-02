@@ -29,9 +29,7 @@ export function AboutScreen({
     <Screen
       header={<TopBar title={t('about.title')} onBack={onBack} backLabel={t('common.back')} />}
     >
-      <Text variant="heading">
-        {t('about.version', { version: info.version, build: info.build })}
-      </Text>
+      <Text variant="h3">{t('about.version', { version: info.version, build: info.build })}</Text>
       <ListRow
         label={privacy}
         role="link"

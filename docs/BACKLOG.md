@@ -460,7 +460,7 @@
 ### BJ-130 · Anonymous sign-in on first launch + `ensure_profile` RPC
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (app done)
 - **Depends on:** BJ-115, BJ-117
 - **Requirements:** FR-003, NFR-PRIV-1
 - **Labels:** backend, app · **Track:** DB+APP

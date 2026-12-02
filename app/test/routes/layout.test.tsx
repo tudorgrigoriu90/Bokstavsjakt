@@ -3,9 +3,13 @@ import { renderRouter, screen } from 'expo-router/testing-library';
 
 import RootLayout from '../../app/_layout';
 import Home from '../../app/index';
-import { resetStores, setTheme } from '../utils';
+import { fakeSupabase, resetStores, setTheme, testProfile } from '../utils';
 
 jest.mock('expo-font', () => ({ ...jest.requireActual('expo-font'), useFonts: jest.fn() }));
+
+beforeEach(() => {
+  fakeSupabase({ ensure_profile: () => testProfile() });
+});
 
 afterEach(() => {
   jest.mocked(useFonts).mockReset();

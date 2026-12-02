@@ -1,0 +1,94 @@
+import { create } from 'zustand';
+
+import { ApiError, toApiError, type ApiErrorCode } from '../api/errors';
+import { ensureProfile, type Profile } from '../api/profile';
+import { getSupabase } from '../api/supabase';
+import { backoffDelay } from '../lib/backoff';
+
+export type SessionStatus = 'idle' | 'loading' | 'offline' | 'ready' | 'error';
+
+export interface SessionState {
+  status: SessionStatus;
+  userId: string | null;
+  profile: Profile | null;
+  error: ApiErrorCode | null;
+  /** Consecutive failed attempts (drives the backoff). */
+  attempt: number;
+  /** Signs in anonymously if needed and ensures the profile row (BJ-130). Safe to call twice. */
+  bootstrap: () => Promise<void>;
+  /** Cancels a scheduled retry and tries again now ("Försök igen"). */
+  retryNow: () => Promise<void>;
+  setProfile: (profile: Profile) => void;
+}
+
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let inFlight: Promise<void> | null = null;
+
+function clearRetry() {
+  if (retryTimer) clearTimeout(retryTimer);
+  retryTimer = null;
+}
+
+async function signIn(): Promise<string> {
+  const auth = getSupabase().auth;
+  const { data: current, error: sessionError } = await auth.getSession();
+  if (sessionError) throw toApiError(sessionError);
+  if (current.session) return current.session.user.id;
+  // FR-003: silent anonymous account. No e-mail, phone or other identifier (NFR-PRIV-1).
+  const { data, error } = await auth.signInAnonymously();
+  if (error) throw toApiError(error);
+  const id = data.user?.id ?? data.session?.user.id;
+  if (!id) throw new ApiError('not_authenticated');
+  return id;
+}
+
+export const useSession = create<SessionState>()((set, get) => ({
+  status: 'idle',
+  userId: null,
+  profile: null,
+  error: null,
+  attempt: 0,
+
+  bootstrap: () => {
+    if (inFlight) return inFlight;
+    clearRetry();
+    set({ status: 'loading', error: null });
+    inFlight = (async () => {
+      try {
+        const userId = await signIn();
+        const profile = await ensureProfile();
+        set({ status: 'ready', userId, profile, attempt: 0, error: null });
+      } catch (err) {
+        const e = toApiError(err);
+        const attempt = get().attempt;
+        if (e.code === 'network') {
+          // Offline at first launch: show the offline state and retry with backoff.
+          set({ status: 'offline', error: e.code, attempt: attempt + 1 });
+          retryTimer = setTimeout(
+            () => void get().bootstrap(),
+            backoffDelay(attempt, { maxMs: 30_000 }),
+          );
+        } else {
+          set({ status: 'error', error: e.code, attempt: attempt + 1 });
+        }
+      } finally {
+        inFlight = null;
+      }
+    })();
+    return inFlight;
+  },
+
+  retryNow: () => {
+    clearRetry();
+    return get().bootstrap();
+  },
+
+  setProfile: (profile) => set({ profile }),
+}));
+
+/** Test hook. */
+export function resetSessionForTests(): void {
+  clearRetry();
+  inFlight = null;
+  useSession.setState({ status: 'idle', userId: null, profile: null, error: null, attempt: 0 });
+}

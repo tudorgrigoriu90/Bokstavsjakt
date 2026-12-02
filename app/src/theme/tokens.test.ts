@@ -1,8 +1,8 @@
 import { contrastRatio, luminance } from './contrast';
-import { lightColors, palette, TEXT_PAIRS, themes } from './tokens';
+import { CONTRAST_PAIRS, lightColors, themes } from './tokens';
 
-describe('Folkkonst tokens (PRD §9.2)', () => {
-  it('uses the exact light palette', () => {
+describe('Folkkonst tokens (docs/design/tokens.json, PRD §9.2)', () => {
+  it('uses the exact PRD light palette', () => {
     expect(lightColors).toMatchObject({
       primary: '#B3261E',
       secondary: '#234E8C',
@@ -15,8 +15,8 @@ describe('Folkkonst tokens (PRD §9.2)', () => {
       textMuted: '#6A584C',
       dangerBg: '#F6DCD9',
       dangerText: '#8E1D17',
-      outline: palette.tjara,
-      shadow: palette.tjara,
+      outline: '#2A1E17',
+      shadow: '#2A1E17',
     });
   });
 
@@ -24,12 +24,16 @@ describe('Folkkonst tokens (PRD §9.2)', () => {
     expect(Object.keys(themes.dark.colors).sort()).toEqual(Object.keys(themes.light.colors).sort());
   });
 
+  it('declares contrast pairs', () => {
+    expect(CONTRAST_PAIRS.length).toBeGreaterThan(10);
+  });
+
   describe.each(['light', 'dark'] as const)('%s theme contrast (NFR-ACC-2)', (name) => {
     const colors = themes[name].colors;
-    it.each(TEXT_PAIRS.map(([fg, bg, large]) => [fg, bg, large] as const))(
-      '%s on %s',
-      (fg, bg, large) => {
-        expect(contrastRatio(colors[fg], colors[bg])).toBeGreaterThanOrEqual(large ? 3 : 4.5);
+    it.each(CONTRAST_PAIRS.map((p) => [p.fg, p.bg, p.min] as const))(
+      '%s on %s ≥ %d',
+      (fg, bg, min) => {
+        expect(contrastRatio(colors[fg], colors[bg])).toBeGreaterThanOrEqual(min);
       },
     );
   });

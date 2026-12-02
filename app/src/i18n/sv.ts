@@ -1,29 +1,87 @@
 /**
  * Swedish copy: the default language and the typed source of all i18n keys (FR-160, §9.4).
- * "du"-form, short sentences, warm tone, Swedish words ("Rum", not "Lobby").
+ * Copy and keys follow docs/design/copy-sv.md and the screen files in docs/design/.
  *
+ * - Key shape `<screen>.<element>`; shared `common.*`, screen-reader-only `a11y.*`,
+ *   `error.<apiErrorCode>`, full-screen states `state.*`, upsell notes `upsell.*`.
  * - Interpolation: `{name}` placeholders, filled by `t(key, { name })`.
- * - Plurals: an object `{ one, other }`, read with `t(key, { count })` (`{count}` is available).
- * - Group keys per screen/feature: `home.*`, `lobby.*`, `common.*`, `errors.*`.
+ * - Plurals: `name_one` / `name_other`, read as `t('…name', { count })`.
  */
 export const sv = {
   common: {
+    cancel: 'Avbryt',
+    done: 'Klar',
     back: 'Tillbaka',
     close: 'Stäng',
-    cancel: 'Avbryt',
-    ok: 'OK',
-    save: 'Spara',
     retry: 'Försök igen',
-    loading: 'Laddar …',
+    save: 'Spara',
+    ok: 'Okej',
     next: 'Nästa',
-    done: 'Klar',
-    players: { one: '{count} spelare', other: '{count} spelare' },
-    points: { one: '{count} poäng', other: '{count} poäng' },
-    seconds: { one: '{count} sekund', other: '{count} sekunder' },
+    loading: 'Laddar…',
+    connecting: 'Ansluter…',
+    points: '{count} p',
+    seconds: '{count} s',
+    players_one: '{count} spelare',
+    players_other: '{count} spelare',
   },
   a11y: {
-    letter: 'Bokstaven {letter}',
+    back: 'Tillbaka',
+    letterTile: 'Bokstaven {letter}',
+    menu: 'Fler val',
     avatar: 'Avatar för {name}',
+  },
+  error: {
+    invalid_payload: 'Något gick fel. Försök igen.',
+    not_authenticated: 'Du behöver starta om appen.',
+    banned: 'Ditt konto är avstängt till {until}.',
+    rate_limited: 'Lugn i stormen! Vänta en stund och försök igen.',
+    invalid_settings: 'Någon inställning är ogiltig. Kontrollera och försök igen.',
+    invalid_nickname: 'Smeknamnet måste vara 2–16 tecken.',
+    invalid_avatar: 'Välj en av figurerna.',
+    profanity: 'Det ordet går inte att använda. Välj ett annat.',
+    pro_required: 'Det här kräver Pro.',
+    pack_required: 'Den här kategorin ingår i ett paket.',
+    custom_category_limit: 'Du kan ha 3 egna kategorier per rum.',
+    set_limit: 'Du har redan 50 sparade listor.',
+    room_not_found: 'Vi hittar inget rum med den koden.',
+    room_closed: 'Rummet är stängt.',
+    room_full: 'Rummet är fullt.',
+    password_required: 'Rummet har ett lösenord.',
+    wrong_password: 'Fel lösenord. Försök igen.',
+    kicked: 'Du har tagits bort från rummet en stund.',
+    blocked: 'Du kan inte gå med i det här rummet.',
+    not_member: 'Du är inte med i rummet längre.',
+    not_host: 'Bara värden kan göra det.',
+    cannot_kick_self: 'Du kan inte ta bort dig själv.',
+    wrong_state: 'Spelet har redan gått vidare.',
+    not_enough_players: 'Ni behöver vara minst 2.',
+    stop_not_allowed: 'Fyll i fler fält innan du trycker STOPP.',
+    too_late: 'Tiden tog slut innan svaren kom fram.',
+    answers_hidden: 'Svaren visas när omgången är slut.',
+    override_disabled: 'Värdens beslut är avstängt i det här rummet.',
+    chat_off: 'Chatten är avstängd.',
+    phrases_only: 'Bara snabbfraser i det här rummet.',
+    chat_muted: 'Din chatt är pausad just nu.',
+    already_played: 'Du har redan spelat dagens utmaning.',
+    wrong_day: 'En ny dag har börjat. Hämtar dagens utmaning…',
+    update_required: 'Uppdatera appen för att fortsätta spela.',
+    network: 'Ingen anslutning. Vi försöker igen…',
+    invalid_response: 'Något gick fel. Försök igen.',
+    unknown: 'Något gick fel. Försök igen.',
+  },
+  state: {
+    offline: {
+      title: 'Ingen anslutning',
+      body: 'Kontrollera wifi eller mobildata. Du kan öva själv under tiden.',
+      solo: 'Öva själv',
+    },
+    reconnecting: 'Ansluter… Dina svar är sparade.',
+    unknown: {
+      title: 'Något gick fel',
+      body: 'Det är inte ditt fel. Försök igen om en stund.',
+    },
+    home: 'Till startsidan',
+    retry: 'Försök igen',
   },
   home: {
     tagline: 'Stad, land, flod – med kompisarna',

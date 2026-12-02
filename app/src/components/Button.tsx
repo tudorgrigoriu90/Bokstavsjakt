@@ -1,14 +1,15 @@
 import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
-import type { Theme } from '../theme/tokens';
+import { useReducedMotion } from '../lib/useReducedMotion';
+import type { ColorName } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
 import { Text } from './Text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'danger' | 'link';
 
 export interface ButtonProps {
-  /** Visible text; also the screen-reader label unless `accessibilityLabel` is given. */
+  /** Visible text (sentence case); also the screen-reader label unless `accessibilityLabel` is set. */
   label: string;
   onPress: () => void;
   variant?: ButtonVariant;
@@ -21,23 +22,26 @@ export interface ButtonProps {
   style?: ViewStyle;
 }
 
-function colorsFor(theme: Theme, variant: ButtonVariant) {
-  const c = theme.colors;
-  switch (variant) {
-    case 'primary':
-      return { bg: c.primary, fg: 'onPrimary' as const, shadow: true };
-    case 'secondary':
-      return { bg: c.accent, fg: 'onAccent' as const, shadow: true };
-    case 'danger':
-      return { bg: c.dangerBg, fg: 'dangerText' as const, shadow: false };
-    case 'tertiary':
-      return { bg: c.surface, fg: 'text' as const, shadow: false };
-  }
+interface Look {
+  bg: ColorName | null;
+  fg: ColorName;
+  outline: ColorName | null;
+  shadow: boolean;
+  upper: boolean;
 }
 
+const LOOKS: Record<ButtonVariant, Look> = {
+  primary: { bg: 'primary', fg: 'onPrimary', outline: 'outline', shadow: true, upper: true },
+  secondary: { bg: 'accent', fg: 'onAccent', outline: 'outline', shadow: true, upper: true },
+  tertiary: { bg: 'surface', fg: 'text', outline: 'outline', shadow: false, upper: false },
+  danger: { bg: 'dangerBg', fg: 'dangerText', outline: 'dangerText', shadow: false, upper: false },
+  link: { bg: null, fg: 'link', outline: null, shadow: false, upper: false },
+};
+
 /**
- * "Hand-printed" button (§9.2): Tjära outline, hard `4px 4px 0` offset shadow on primary and
- * secondary, 10 px radius, ≥ 48 dp tall. Pressing pushes the face into the shadow.
+ * "Hand-printed" button (docs/design/components.md): thick Tjära outline, hard `4 4 0` shadow on
+ * primary/secondary, radius.md, 56 dp tall (link: 48 dp hit area). Pressed: the face moves into
+ * the shadow; with reduced motion it darkens instead.
  */
 export function Button({
   label,
@@ -52,18 +56,21 @@ export function Button({
   style,
 }: ButtonProps) {
   const theme = useTheme();
-  const { bg, fg, shadow } = colorsFor(theme, variant);
-  const { shape } = theme;
-  const inactive = disabled || loading;
+  const reduced = useReducedMotion();
+  const { colors, shape, size, border } = theme;
+  const look = LOOKS[variant];
   const [pressed, setPressed] = useState(false);
-  const offset = shadow && !inactive ? (pressed ? 1 : shape.shadowOffset) : 0;
+  const showShadow = look.shadow && !disabled;
+  const shift = showShadow && pressed && !reduced ? shape.shadowOffset : 0;
+  const bg = disabled ? colors.disabledBg : look.bg ? colors[look.bg] : 'transparent';
+  const fg: ColorName = disabled ? 'disabledText' : look.fg;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={variant === 'link' ? 'link' : 'button'}
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: inactive, busy: loading }}
-      disabled={inactive}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
+      disabled={disabled || loading}
       onPress={onPress}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
@@ -71,18 +78,18 @@ export function Button({
       hitSlop={4}
       style={[
         styles.root,
-        { marginRight: shape.shadowOffset, marginBottom: shape.shadowOffset },
+        look.shadow ? { marginRight: shape.shadowOffset, marginBottom: shape.shadowOffset } : null,
         style,
       ]}
     >
       <View>
-        {shadow ? (
+        {showShadow && !(pressed && !reduced) ? (
           <View
             testID={testID ? `${testID}-shadow` : undefined}
             style={[
               StyleSheet.absoluteFill,
               {
-                backgroundColor: theme.colors.shadow,
+                backgroundColor: colors.shadow,
                 borderRadius: shape.buttonRadius,
                 transform: [{ translateX: shape.shadowOffset }, { translateY: shape.shadowOffset }],
               },
@@ -94,21 +101,32 @@ export function Button({
           style={[
             styles.face,
             {
-              minHeight: shape.minTouch,
+              minHeight: variant === 'link' ? size.tap : size.button,
               backgroundColor: bg,
-              borderColor: theme.colors.outline,
-              borderWidth: shape.outlineWidth,
+              borderColor: look.outline ? colors[look.outline] : 'transparent',
+              borderWidth: look.outline ? border.thick : 0,
               borderRadius: shape.buttonRadius,
-              opacity: inactive ? 0.55 : 1,
-              transform: [
-                { translateX: shape.shadowOffset - offset },
-                { translateY: shape.shadowOffset - offset },
-              ],
+              transform: [{ translateX: shift }, { translateY: shift }],
             },
           ]}
         >
-          {loading ? <ActivityIndicator color={theme.colors[fg]} /> : icon}
-          <Text variant="heading" color={fg} center>
+          {pressed && reduced && look.bg ? (
+            <View
+              testID={testID ? `${testID}-darken` : undefined}
+              style={[StyleSheet.absoluteFill, { backgroundColor: colors.text, opacity: 0.08 }]}
+            />
+          ) : null}
+          {loading ? <ActivityIndicator color={colors[fg]} /> : icon}
+          <Text
+            variant="h3"
+            color={fg}
+            center
+            style={[
+              look.upper ? { textTransform: 'uppercase' } : null,
+              variant === 'link' ? { textDecorationLine: 'underline' } : null,
+              loading ? { opacity: 0 } : null,
+            ]}
+          >
             {label}
           </Text>
         </View>
@@ -125,6 +143,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingVertical: 8,
   },
 });

@@ -1,31 +1,32 @@
 import { View } from 'react-native';
 
-import type { ColorTokens } from '../theme/tokens';
+import type { ColorName } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
 import { Text } from './Text';
 
-export type BadgeTone = 'success' | 'danger' | 'accent' | 'neutral' | 'info';
+/** Variants from docs/design/components.md. Always icon + text (never colour alone, NFR-ACC-2). */
+export type BadgeVariant = 'known' | 'count' | 'host' | 'pro' | 'invalid' | 'reported' | 'override';
 
 export interface BadgeProps {
   label: string;
-  tone?: BadgeTone;
-  /** Optional leading glyph (✓, ×, ▲); never the only signal (NFR-ACC-2). */
-  icon?: string;
+  variant?: BadgeVariant;
   accessibilityLabel?: string;
   testID?: string;
 }
 
-const TONES: Record<BadgeTone, [keyof ColorTokens, keyof ColorTokens]> = {
-  success: ['successBg', 'successText'],
-  danger: ['dangerBg', 'dangerText'],
-  accent: ['accent', 'onAccent'],
-  neutral: ['background', 'text'],
-  info: ['secondary', 'onSecondary'],
+const LOOK: Record<BadgeVariant, { bg: ColorName; fg: ColorName; icon: string | null }> = {
+  known: { bg: 'successBg', fg: 'successText', icon: '✓' },
+  count: { bg: 'accent', fg: 'onAccent', icon: null },
+  host: { bg: 'accent', fg: 'onAccent', icon: '♛' },
+  pro: { bg: 'secondary', fg: 'onSecondary', icon: null },
+  invalid: { bg: 'dangerBg', fg: 'dangerText', icon: '✕' },
+  reported: { bg: 'dangerBg', fg: 'dangerText', icon: '⚑' },
+  override: { bg: 'surfaceAlt', fg: 'text', icon: '✎' },
 };
 
-export function Badge({ label, tone = 'neutral', icon, accessibilityLabel, testID }: BadgeProps) {
+export function Badge({ label, variant = 'count', accessibilityLabel, testID }: BadgeProps) {
   const theme = useTheme();
-  const [bg, fg] = TONES[tone];
+  const look = LOOK[variant];
   return (
     <View
       accessible
@@ -37,20 +38,20 @@ export function Badge({ label, tone = 'neutral', icon, accessibilityLabel, testI
         alignSelf: 'flex-start',
         alignItems: 'center',
         gap: 4,
-        backgroundColor: theme.colors[bg],
+        minHeight: 24,
+        backgroundColor: theme.colors[look.bg],
         borderColor: theme.colors.outline,
         borderWidth: 1.5,
         borderRadius: theme.radius.pill,
         paddingHorizontal: 8,
-        paddingVertical: 2,
       }}
     >
-      {icon ? (
-        <Text variant="caption" color={fg}>
-          {icon}
+      {look.icon ? (
+        <Text variant="caption" color={look.fg} importantForAccessibility="no">
+          {look.icon}
         </Text>
       ) : null}
-      <Text variant="caption" color={fg} style={{ fontFamily: theme.fonts.bodyBold }}>
+      <Text variant="caption" color={look.fg} style={{ fontFamily: theme.fonts.bodyHeavy }}>
         {label}
       </Text>
     </View>

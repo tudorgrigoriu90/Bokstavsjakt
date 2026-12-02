@@ -7,7 +7,7 @@ export default function Home() {
   const t = useT();
   return (
     <Screen>
-      <Text variant="display" accessibilityRole="header">
+      <Text variant="h1" accessibilityRole="header">
         {APP_NAME}
       </Text>
       <Text color="textMuted">{t('home.tagline')}</Text>
