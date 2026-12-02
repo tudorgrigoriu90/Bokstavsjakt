@@ -75,6 +75,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 38
 - **Status:** shipped
 
+### Quick chat phrases (sv, en)
+
+- **Id:** `content.quick-phrases`
+- **Licence:** Original work, owned by the Bokstavsjakt project (`LicenseRef-Original`)
+- **Source:** Bokstavsjakt project (authored in packages/content/src/phrases.ts)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 24
+- **Status:** shipped
+
 ### Swedish category library
 
 - **Id:** `content.sv.categories`

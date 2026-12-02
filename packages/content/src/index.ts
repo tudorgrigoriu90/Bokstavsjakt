@@ -50,3 +50,11 @@ export {
   getAvatar,
   type Avatar,
 } from './avatars';
+export {
+  QUICK_PHRASES,
+  REACTION_EMOJI,
+  getQuickPhrase,
+  isReactionEmoji,
+  type QuickPhrase,
+  type ReactionEmoji,
+} from './phrases';

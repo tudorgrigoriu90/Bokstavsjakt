@@ -1,5 +1,6 @@
 import { AVATARS } from './avatars';
 import type { LicenceEntry } from './licences';
+import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
 import { SV_CATEGORIES } from './sv/categories';
 
@@ -64,6 +65,17 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
     url: null,
     retrieved: '2026-12-01',
     count: SV_CATEGORIES.length,
+    status: 'shipped',
+  },
+  {
+    id: 'content.quick-phrases',
+    kind: 'content',
+    title: 'Quick chat phrases (sv, en)',
+    source: 'Bokstavsjakt project (authored in packages/content/src/phrases.ts)',
+    licence: 'LicenseRef-Original',
+    url: null,
+    retrieved: '2026-12-02',
+    count: QUICK_PHRASES.length,
     status: 'shipped',
   },
   ...Object.values(PROFANITY_LISTS).map((list): LicenceEntry => ({
