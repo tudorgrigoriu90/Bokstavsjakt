@@ -661,7 +661,7 @@
 ### BJ-150 · `create_room` RPC: settings validation, unique code, Pro-only >10 players (`pro_required`), password hashed (pgcrypto), rate limit 10/h
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-115, BJ-112
 - **Requirements:** FR-020, FR-021, FR-028, FR-123, NFR-SEC-4, NFR-SEC-5, FR-061, NFR-SEC-2
 - **Labels:** backend, security · **Track:** DB

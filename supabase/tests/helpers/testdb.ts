@@ -163,7 +163,7 @@ export class TestDb {
         [
           id,
           profile.nickname ?? `P${id.slice(0, 6)}`,
-          profile.avatar ?? 'a01',
+          profile.avatar ?? 'av01',
           profile.ageConfirmed ?? true,
         ],
       );

@@ -15,6 +15,7 @@ const TABLES = [
   'answers',
   'app_config',
   'blocks',
+  'category_library',
   'category_sets',
   'daily_answers',
   'daily_challenges',

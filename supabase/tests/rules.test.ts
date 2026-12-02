@@ -80,6 +80,13 @@ const RUNNERS: Record<string, Runner> = {
     if (i.op === 'rank') return one('bj.rank_players($1::jsonb)', [JSON.stringify(i.players)]);
     throw new Error(`unknown op ${String(i.op)}`);
   },
+  'settings.json': (input) => {
+    const i = input as Obj;
+    return one('bj.check_settings($1::jsonb, $2::jsonb)', [
+      JSON.stringify(i.settings),
+      JSON.stringify(i.context),
+    ]);
+  },
   'alphabet.json': async (input, lang) => {
     const i = input as Obj;
     if (i.op === 'alphabet') return one('(select alphabet from languages where code = $1)', [lang]);

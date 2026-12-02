@@ -215,3 +215,18 @@ with `stateVersion < known` are ignored.
 `cannot_kick_self`, `wrong_state`, `not_enough_players`, `stop_not_allowed`, `too_late`,
 `answers_hidden`, `override_disabled`, `chat_off`, `phrases_only`, `chat_muted`,
 `already_played`, `wrong_day`, `update_required`.
+
+## 6. Server behaviour notes (implemented in `supabase/`)
+
+- **Error details.** Settings errors (`invalid_settings`, `pro_required`, `custom_category_limit`,
+  `pack_required`, `profanity`) carry `detail = {"field": "<path>"}` with game-core's
+  `validateSettings` paths (`maxPlayers`, `categories`, `categories.3`, `categories.3.name`,
+  `password`, …); the first problem in field order wins. `invalid_payload` carries
+  `{"unknownKey" | "missingKey" | "badType": "<key>"}`.
+- **Settings are canonicalised.** Keys missing from `settings` take the defaults of §2. Library
+  categories (`custom: false`) must have a known `id`; the server replaces their `name` and `dict`
+  with the library's, so the snapshot always shows the canonical values. Custom categories are
+  stored with `id: null, dict: null`; their names must already be trimmed (no surrounding
+  whitespace), as in game-core.
+- **Pack categories** are library ids `<packId>.<slug>`; they need the `pack_<packId>` or
+  `all_packs` entitlement of the host (`pack_required`).

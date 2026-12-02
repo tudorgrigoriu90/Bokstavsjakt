@@ -8,6 +8,7 @@
     "test": "jest --coverage --maxWorkers=3"
   },
   "devDependencies": {
+    "@bokstavsjakt/content": "*",
     "@types/pg": "^8.23.1",
     "pg": "^8.23.1"
   }
