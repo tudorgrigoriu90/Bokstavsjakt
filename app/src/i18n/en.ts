@@ -80,6 +80,46 @@ export const en: Dictionary = {
   home: {
     tagline: 'The name-a-thing word game – with friends',
   },
+  onboarding: {
+    skip: 'Skip',
+    next: 'Next',
+    start: 'Get started',
+    page: 'Page {n} of {total}',
+    card1: {
+      title: 'One letter. Eight categories.',
+      body: 'Write one word per category starting with the letter – fast!',
+    },
+    card2: {
+      title: 'First one done presses STOP',
+      body: 'Then everyone has three seconds to finish.',
+    },
+    card3: {
+      title: 'You review each other',
+      body: 'Unique answer 10 pts, shared 5 pts. Doubtful? Report it.',
+    },
+    profile: {
+      title: 'Who are you?',
+      nickname: 'Nickname',
+      nicknameHelp: '2–16 characters. Visible to the people you play with.',
+      nicknameHint: '2 to 16 characters',
+      avatar: 'Pick an avatar',
+      avatarItem: 'Avatar {n}: {description}',
+      continue: 'Continue',
+    },
+    age: {
+      title: 'How old are you?',
+      body: 'Free chat is only for players aged 13 or older.',
+      yes: "I'm 13 or older",
+      no: "I'm under 13",
+    },
+    consent: {
+      title: 'May we learn from how the app is used?',
+      body: 'Anonymous statistics and crash reports help us improve the game. No answers, no nicknames. You can change this in Settings.',
+      readMore: 'Read more',
+      accept: 'Yes, please',
+      decline: 'No thanks',
+    },
+  },
   about: {
     title: 'About',
     version: 'Bokstavsjakt {version} ({build})',

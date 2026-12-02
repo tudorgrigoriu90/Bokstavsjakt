@@ -1,0 +1,52 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
+
+import { resetStores } from '../../../test/utils';
+import { IntroScreen } from './IntroScreen';
+
+afterEach(() => {
+  jest.restoreAllMocks();
+  resetStores();
+});
+
+describe('IntroScreen (BJ-133)', () => {
+  it('shows at most 3 cards with "Hoppa över" on every card', async () => {
+    const onDone = jest.fn();
+    await render(<IntroScreen onDone={onDone} />);
+    expect(screen.getByRole('header', { name: 'En bokstav. Åtta kategorier.' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Bokstaven Ö')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Sida 1 av 3')).toBeOnTheScreen();
+    expect(screen.getByRole('link', { name: 'Hoppa över' })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
+    expect(screen.getByRole('header', { name: 'Först klar trycker STOPP' })).toBeOnTheScreen();
+    expect(screen.getByRole('link', { name: 'Hoppa över' })).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
+    expect(screen.getByRole('header', { name: 'Ni granskar varandra' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Sida 3 av 3')).toBeOnTheScreen();
+    expect(onDone).not.toHaveBeenCalled();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Kom igång' }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it('can be skipped from the first card', async () => {
+    const onDone = jest.fn();
+    await render(<IntroScreen onDone={onDone} />);
+    await fireEvent.press(screen.getByRole('link', { name: 'Hoppa över' }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it('slides normally and only cross-fades with reduced motion', async () => {
+    await render(<IntroScreen onDone={jest.fn()} />);
+    const moving = StyleSheet.flatten(screen.getByTestId('intro-card').props.style as ViewStyle);
+    expect(JSON.stringify(moving?.transform)).toContain('translateX');
+    expect(JSON.stringify(moving?.transform)).not.toBe('[{"translateX":0}]');
+
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    await render(<IntroScreen onDone={jest.fn()} />);
+    const still = StyleSheet.flatten(screen.getByTestId('intro-card').props.style as ViewStyle);
+    expect(still?.transform).toEqual([{ translateX: 0 }]);
+  });
+});

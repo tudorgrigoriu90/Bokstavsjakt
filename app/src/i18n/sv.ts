@@ -86,6 +86,46 @@ export const sv = {
   home: {
     tagline: 'Stad, land, flod – med kompisarna',
   },
+  onboarding: {
+    skip: 'Hoppa över',
+    next: 'Nästa',
+    start: 'Kom igång',
+    page: 'Sida {n} av {total}',
+    card1: {
+      title: 'En bokstav. Åtta kategorier.',
+      body: 'Skriv ett ord per kategori som börjar på bokstaven – snabbt!',
+    },
+    card2: {
+      title: 'Först klar trycker STOPP',
+      body: 'Då har alla tre sekunder på sig att bli klara.',
+    },
+    card3: {
+      title: 'Ni granskar varandra',
+      body: 'Unikt svar ger 10 p, delat svar 5 p. Tveksamt? Rapportera det.',
+    },
+    profile: {
+      title: 'Vem är du?',
+      nickname: 'Smeknamn',
+      nicknameHelp: '2–16 tecken. Syns för de du spelar med.',
+      nicknameHint: '2 till 16 tecken',
+      avatar: 'Välj figur',
+      avatarItem: 'Figur {n}: {description}',
+      continue: 'Fortsätt',
+    },
+    age: {
+      title: 'Hur gammal är du?',
+      body: 'Fri chatt finns bara för dig som är 13 år eller äldre.',
+      yes: 'Jag är 13 år eller äldre',
+      no: 'Jag är yngre än 13',
+    },
+    consent: {
+      title: 'Får vi lära oss av hur appen används?',
+      body: 'Anonym statistik och kraschrapporter hjälper oss att göra spelet bättre. Inga svar, inga smeknamn. Du kan ändra dig i Inställningar.',
+      readMore: 'Läs mer',
+      accept: 'Ja, gärna',
+      decline: 'Nej tack',
+    },
+  },
   about: {
     title: 'Om appen',
     version: 'Bokstavsjakt {version} ({build})',

@@ -508,7 +508,7 @@
 ### BJ-133 · Onboarding intro cards (≤ 3, skippable)
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-118, BJ-119
 - **Requirements:** FR-001, NFR-ACC-4
 - **Labels:** app · **Track:** APP

@@ -5,6 +5,7 @@ import { StateScreen } from '../../components/StateScreen';
 import { Text } from '../../components/Text';
 import { APP_NAME } from '../../config/brand';
 import { useT } from '../../i18n';
+import { useStoresHydrated } from '../../stores/hydration';
 import { useSession } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
 
@@ -18,12 +19,13 @@ export function SessionGate({ children }: { children: ReactNode }) {
   const status = useSession((s) => s.status);
   const bootstrap = useSession((s) => s.bootstrap);
   const retryNow = useSession((s) => s.retryNow);
+  const hydrated = useStoresHydrated();
 
   useEffect(() => {
     if (useSession.getState().status === 'idle') void bootstrap();
   }, [bootstrap]);
 
-  if (status === 'ready') return <>{children}</>;
+  if (status === 'ready' && hydrated) return <>{children}</>;
   if (status === 'offline') {
     return (
       <StateScreen

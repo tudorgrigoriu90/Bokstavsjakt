@@ -35,7 +35,9 @@ export const radius = tokens.radius;
 export const border = tokens.border;
 export const size = tokens.size;
 export const letterTileSize = tokens.letterTile;
-// Later: tokens.motion (durations), tokens.avatar (sizes), tokens.opacity — export when used.
+/** Durations in ms; `motion.reduced.*` with reduced motion (NFR-ACC-4). */
+export const motion = tokens.motion;
+// Later: tokens.avatar (sizes), tokens.opacity — export when used.
 
 /** Component geometry (§9.2). */
 export const shape = {

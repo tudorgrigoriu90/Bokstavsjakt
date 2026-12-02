@@ -10,6 +10,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Profile } from '../src/api/profile';
 import { setSupabaseForTests } from '../src/api/supabase';
+import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
 import { resetSessionForTests } from '../src/stores/session';
 import { useSettings, type ThemePreference } from '../src/stores/settings';
 
@@ -19,7 +20,15 @@ export function setTheme(theme: ThemePreference): void {
 
 export function resetStores(): void {
   useSettings.setState({ theme: 'system', language: 'sv' });
+  useOnboarding.setState({ done: {} });
   resetSessionForTests();
+}
+
+/** Marks every first-launch step as done, so routes render the home screen. */
+export function completeOnboarding(): void {
+  useOnboarding.setState({
+    done: Object.fromEntries(ONBOARDING_STEPS.map((s) => [s, true])),
+  });
 }
 
 /** A failure the fake RPC returns as `{ error: { message: code } }`. */
