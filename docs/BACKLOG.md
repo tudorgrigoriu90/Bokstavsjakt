@@ -695,7 +695,7 @@
 ### BJ-152 · Host controls RPCs: update settings in lobby, kick (+10 min ban), transfer host, close room
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-151
 - **Requirements:** FR-024
 - **Labels:** backend · **Track:** DB

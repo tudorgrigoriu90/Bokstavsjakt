@@ -316,3 +316,8 @@ with `stateVersion < known` are ignored.
   calls `join_room` again keeps the seat (no broadcast, no version bump). A player who left and
   comes back keeps the score of the running game. Every join bumps `stateVersion` and sends
   `player_joined`.
+- **Host controls.** `update_room_settings.settings` is merged into the current settings (send
+  only what changed); `maxPlayers` below the players present is `invalid_settings`. `kick_player`
+  sends `state_changed` and `player_left` with the same `stateVersion`. `transfer_host` to
+  yourself is a no-op. `close_room` works from LOBBY and GAME_OVER only (`wrong_state`, OQ-31)
+  and is idempotent. Every room-mutating RPC that returns a snapshot accepts `expectedVersion`.
