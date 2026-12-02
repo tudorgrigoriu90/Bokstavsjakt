@@ -132,10 +132,25 @@ export class TestDb {
   /** Calls `public.<name>(p jsonb)` the way `supabase.rpc(name, { p })` does, as `uid`. */
   async rpc<T = Record<string, unknown>>(uid: string, name: string, p: unknown = {}): Promise<T> {
     if (!/^[a-z_][a-z0-9_]*$/.test(name)) throw new Error(`bad rpc name: ${name}`);
-    const rows = await this.asUser(uid, (q) =>
-      q<{ r: T }>(`select public.${name}($1::jsonb) as r`, [JSON.stringify(p)]),
-    );
-    return (rows[0] as { r: T }).r;
+    const { r, status } = await this.asUser(uid, async (q) => {
+      const [call] = await q<{ r: T }>(`select public.${name}($1::jsonb) as r`, [
+        JSON.stringify(p),
+      ]);
+      const [st] = await q<{ s: string | null }>(
+        `select current_setting('response.status', true) as s`,
+      );
+      return { r: (call as { r: T }).r, status: (st as { s: string | null }).s };
+    });
+    // Like PostgREST: a function that sets response.status >= 400 commits and the client gets an
+    // error whose body is the returned JSON (see bj.committed_error).
+    if (status && Number(status) >= 400) {
+      const body = r as { message: string; details: string | null; code: string };
+      throw Object.assign(new Error(body.message), {
+        detail: body.details ?? undefined,
+        code: body.code,
+      });
+    }
+    return r;
   }
 
   /** Calls an RPC that must fail and returns its error code (rejects if it succeeds). */

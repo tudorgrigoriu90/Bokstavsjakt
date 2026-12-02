@@ -308,3 +308,11 @@ with `stateVersion < known` are ignored.
   whitespace), as in game-core.
 - **Pack categories** are library ids `<packId>.<slug>`; they need the `pack_<packId>` or
   `all_packs` entitlement of the host (`pack_required`).
+- **Errors that must still count.** `join_room` returns its errors through PostgREST's
+  `response.status = 400` with the standard error body instead of raising, so the attempt and
+  wrong-password counters commit (a raised error would roll them back). For the client this is
+  identical: `error.message` is the code, `error.details` the detail.
+- **Joining.** Codes match case-insensitively and ignore surrounding spaces. A present member who
+  calls `join_room` again keeps the seat (no broadcast, no version bump). A player who left and
+  comes back keeps the score of the running game. Every join bumps `stateVersion` and sends
+  `player_joined`.

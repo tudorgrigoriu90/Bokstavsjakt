@@ -678,7 +678,7 @@
 ### BJ-151 · `join_room` RPC: code, password (5 failures/10 min), capacity, nickname "#2" suffix, ban/kick/block checks, rejoin
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-150, BJ-232
 - **Requirements:** FR-022, FR-002, FR-027, FR-092, NFR-SEC-4, NFR-SEC-5
 - **Labels:** backend, security · **Track:** DB
