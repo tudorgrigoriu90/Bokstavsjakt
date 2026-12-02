@@ -225,7 +225,7 @@
 ### BJ-111 · game-core: room state machine guard `nextState` + vectors
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** §6.9
 - **Labels:** core · **Track:** CORE

@@ -42,3 +42,20 @@ export type {
   RankInput,
   ScoringOptions,
 } from './scoring';
+export {
+  canPressStop,
+  GRACE_PERIOD_MS,
+  IDLE_CLOSE_MS,
+  nextState,
+  ROOM_EVENTS,
+  ROOM_STATES,
+  STOP_RULES,
+} from './stateMachine';
+export type {
+  RoomEvent,
+  RoomState,
+  StopRule,
+  TransitionContext,
+  TransitionError,
+  TransitionResult,
+} from './stateMachine';

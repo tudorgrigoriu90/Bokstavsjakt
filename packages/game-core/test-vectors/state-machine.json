@@ -1,0 +1,2585 @@
+{
+  "description": "nextState(state, event, ctx) (PRD §6.9, BJ-111). Every state × event pair is listed; pairs not in the diagram return { ok: false, error: 'wrong_state' }. Guards: start needs byHost (not_host) and playerCount ≥ 2 (not_enough_players); rematch needs byHost (not_host). Time guards return error 'not_due' (internal, not an API code: the server returns the snapshot unchanged): reveal_done and timeout need now ≥ deadlineAt; collect_done needs now ≥ deadlineAt + 3000 ms; review_advance needs allReviewersDone, or now ≥ deadlineAt, or (deadlineAt null and byHost); results_done needs byHost or now ≥ deadlineAt; close needs playerCount = 0, or now − lastActivityAt ≥ 30 min, or byHost. A null deadlineAt is never reached. Success returns stateVersion + 1, currentRound (1 on start, +1 on the next LETTER_REVEAL, 0 on rematch, else unchanged) and reviewCategoryIndex (0 on entering VALIDATING, +1 on the next category, null otherwise).",
+  "cases": [
+    {
+      "name": "LOBBY/start is allowed",
+      "input": {
+        "state": "LOBBY",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "LETTER_REVEAL",
+        "stateVersion": 8,
+        "currentRound": 1,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "LOBBY/reveal_done is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/stop is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/timeout is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/collect_done is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/review_advance is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/results_done is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/rematch is wrong_state",
+      "input": {
+        "state": "LOBBY",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LOBBY/close is allowed",
+      "input": {
+        "state": "LOBBY",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "CLOSED",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/start is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/reveal_done is allowed",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "ANSWERING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/stop is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/timeout is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/collect_done is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/review_advance is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/results_done is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/rematch is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "LETTER_REVEAL/close is wrong_state",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/start is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/reveal_done is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/stop is allowed",
+      "input": {
+        "state": "ANSWERING",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "COLLECTING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "ANSWERING/timeout is allowed",
+      "input": {
+        "state": "ANSWERING",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "COLLECTING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "ANSWERING/collect_done is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/review_advance is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/results_done is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/rematch is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ANSWERING/close is wrong_state",
+      "input": {
+        "state": "ANSWERING",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/start is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/reveal_done is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/stop is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/timeout is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/collect_done is allowed",
+      "input": {
+        "state": "COLLECTING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 0
+      }
+    },
+    {
+      "name": "COLLECTING/review_advance is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/results_done is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/rematch is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "COLLECTING/close is wrong_state",
+      "input": {
+        "state": "COLLECTING",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/start is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/reveal_done is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/stop is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/timeout is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/collect_done is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/review_advance is allowed",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 4
+      }
+    },
+    {
+      "name": "VALIDATING/results_done is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/rematch is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "VALIDATING/close is wrong_state",
+      "input": {
+        "state": "VALIDATING",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/start is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/reveal_done is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/stop is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/timeout is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/collect_done is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/review_advance is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/results_done is allowed",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "LETTER_REVEAL",
+        "stateVersion": 8,
+        "currentRound": 3,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/rematch is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "ROUND_RESULTS/close is wrong_state",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/start is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/reveal_done is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/stop is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/timeout is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/collect_done is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/review_advance is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/results_done is wrong_state",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "GAME_OVER/rematch is allowed",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "LOBBY",
+        "stateVersion": 8,
+        "currentRound": 0,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "GAME_OVER/close is allowed",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "CLOSED",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "CLOSED/start is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/reveal_done is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/stop is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/timeout is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/collect_done is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/review_advance is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/results_done is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/rematch is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "CLOSED/close is wrong_state",
+      "input": {
+        "state": "CLOSED",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "wrong_state"
+      }
+    },
+    {
+      "name": "start needs the host",
+      "input": {
+        "state": "LOBBY",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_host"
+      }
+    },
+    {
+      "name": "start needs 2 players",
+      "input": {
+        "state": "LOBBY",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 1,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_enough_players"
+      }
+    },
+    {
+      "name": "start with exactly 2 players",
+      "input": {
+        "state": "LOBBY",
+        "event": "start",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 2,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "LETTER_REVEAL",
+        "stateVersion": 8,
+        "currentRound": 1,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "reveal before its deadline is not due",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:01.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "reveal exactly at its deadline",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "ANSWERING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "reveal without a deadline is not due",
+      "input": {
+        "state": "LETTER_REVEAL",
+        "event": "reveal_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": null,
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "STOPP by any player",
+      "input": {
+        "state": "ANSWERING",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:01:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "COLLECTING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "timeout before the deadline is not due",
+      "input": {
+        "state": "ANSWERING",
+        "event": "timeout",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:30.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "collecting within the 3 s grace is not due",
+      "input": {
+        "state": "COLLECTING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:57.001Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "collecting exactly at deadline + 3 s",
+      "input": {
+        "state": "COLLECTING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:57.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 0
+      }
+    },
+    {
+      "name": "collecting without a deadline is not due",
+      "input": {
+        "state": "COLLECTING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": null,
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "review: all reviewers done before the timer",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:10.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 4
+      }
+    },
+    {
+      "name": "review: timer expired, not all done",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 4
+      }
+    },
+    {
+      "name": "review: timer running, not all done",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:10.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": false
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "review: host advances in \"Värden går vidare\" mode",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": null,
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": false
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 4
+      }
+    },
+    {
+      "name": "review: non-host cannot advance host mode",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": null,
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": false
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "review: last category goes to ROUND_RESULTS",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 7,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "ROUND_RESULTS",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "results: more rounds → next LETTER_REVEAL",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 4,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "LETTER_REVEAL",
+        "stateVersion": 8,
+        "currentRound": 5,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "results: last round → GAME_OVER",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 5,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "GAME_OVER",
+        "stateVersion": 8,
+        "currentRound": 5,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "results: one-round game ends",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 1,
+          "totalRounds": 1,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "GAME_OVER",
+        "stateVersion": 8,
+        "currentRound": 1,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "results: host may continue before the deadline",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:10.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "LETTER_REVEAL",
+        "stateVersion": 8,
+        "currentRound": 3,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "results: others wait for the deadline",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T18:00:10.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "results: no deadline, not host",
+      "input": {
+        "state": "ROUND_RESULTS",
+        "event": "results_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": null,
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "rematch needs the host",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "rematch",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_host"
+      }
+    },
+    {
+      "name": "lobby closes when empty",
+      "input": {
+        "state": "LOBBY",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 0,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T18:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "CLOSED",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "lobby closes after exactly 30 min idle",
+      "input": {
+        "state": "LOBBY",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:30:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "CLOSED",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "lobby idle 29:59 stays open",
+      "input": {
+        "state": "LOBBY",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:30:01.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "host closes the lobby (close_room)",
+      "input": {
+        "state": "LOBBY",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T18:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "CLOSED",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "game over closes after 30 min idle",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "CLOSED",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    },
+    {
+      "name": "game over recently active stays open",
+      "input": {
+        "state": "GAME_OVER",
+        "event": "close",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": false,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:45:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "review: a missing index counts as the first category",
+      "input": {
+        "state": "VALIDATING",
+        "event": "review_advance",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": null,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 1
+      }
+    },
+    {
+      "name": "stateVersion increments from 0",
+      "input": {
+        "state": "ANSWERING",
+        "event": "stop",
+        "ctx": {
+          "stateVersion": 0,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "COLLECTING",
+        "stateVersion": 1,
+        "currentRound": 2,
+        "reviewCategoryIndex": null
+      }
+    }
+  ]
+}
