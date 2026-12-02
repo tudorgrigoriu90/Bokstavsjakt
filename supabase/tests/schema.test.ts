@@ -24,6 +24,7 @@ const TABLES = [
   'entitlements',
   'idempotency_keys',
   'language_folds',
+  'languages',
   'moderation_reports',
   'packs',
   'profanity_terms',

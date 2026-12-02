@@ -309,7 +309,7 @@
 ### BJ-116 · SQL parity: `bj.normalize`, `bj.is_same_answer`, `bj.starts_with_letter`, `bj.decide_validity`, `bj.score_category` pass the shared JSON test vectors
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-110, BJ-115
 - **Requirements:** §12.4
 - **Labels:** backend, sql · **Track:** DB

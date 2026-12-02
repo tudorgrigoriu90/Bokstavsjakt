@@ -1,0 +1,158 @@
+/**
+ * BJ-116 · SQL parity with packages/game-core: every case of every shared JSON vector file runs
+ * against the bj.* SQL implementation. New cases in a known file become SQL tests automatically;
+ * a vector file without an SQL runner shows up as a todo (it never breaks the build).
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { openTestDb } from './helpers/testdb';
+import type { TestDb } from './helpers/testdb';
+import sv from '../../packages/game-core/src/languages/sv.json';
+
+const VECTORS_DIR = join(__dirname, '..', '..', 'packages', 'game-core', 'test-vectors');
+
+interface VectorCase {
+  name: string;
+  input: unknown;
+  expected: unknown;
+}
+interface VectorFile {
+  language?: string;
+  cases: VectorCase[];
+}
+
+let db: TestDb;
+beforeAll(async () => {
+  db = await openTestDb();
+});
+afterAll(async () => {
+  await db.close();
+});
+
+async function one(sql: string, params: unknown[]): Promise<unknown> {
+  const rows = await db.sql<{ v: unknown }>(`select ${sql} as v`, params);
+  return rows[0]?.v;
+}
+
+type Runner = (input: unknown, lang: string) => Promise<unknown>;
+type Obj = Record<string, unknown>;
+
+/** SQL counterpart per vector file. */
+const RUNNERS: Record<string, Runner> = {
+  'normalize.json': (input, lang) => one('bj.normalize($1, $2)', [input, lang]),
+  'same-answer.json': (input, lang) => {
+    const { a, b } = input as Obj;
+    return one('bj.is_same_answer($1, $2, $3)', [a, b, lang]);
+  },
+  'first-letter.json': (input, lang) => {
+    const { answer, letter } = input as Obj;
+    return one('bj.starts_with_letter($1, $2, $3)', [answer, letter, lang]);
+  },
+  'answer.json': (input, lang) => {
+    const i = input as Obj;
+    if (i.op === 'sanitize') return one('bj.sanitize_answer($1)', [i.text]);
+    if (i.op === 'autoInvalidReason') {
+      return one('bj.auto_invalid_reason($1, $2, $3)', [i.answer, i.letter, lang]);
+    }
+    throw new Error(`unknown op ${String(i.op)}`);
+  },
+  'grouping.json': (input, lang) => one('bj.group_duplicates($1::text[], $2)', [input, lang]),
+  'validity.json': (input) => {
+    const i = input as Obj;
+    return one('bj.decide_validity($1, $2::text[], $3::text[], $4, $5)', [
+      i.authorId,
+      i.activePlayerIds,
+      i.reporterIds,
+      i.autoInvalid,
+      i.hostOverride,
+    ]);
+  },
+  'scoring.json': (input, lang) => {
+    const i = input as Obj;
+    if (i.op === 'scoreCategory') {
+      return one('bj.score_category($1::jsonb, $2, $3)', [
+        JSON.stringify(i.answers),
+        i.soleSurvivorBonus,
+        lang,
+      ]);
+    }
+    if (i.op === 'totals') return one('bj.sum_rows($1::jsonb)', [JSON.stringify(i.rows)]);
+    if (i.op === 'rank') return one('bj.rank_players($1::jsonb)', [JSON.stringify(i.players)]);
+    throw new Error(`unknown op ${String(i.op)}`);
+  },
+  'alphabet.json': async (input, lang) => {
+    const i = input as Obj;
+    if (i.op === 'alphabet') return one('(select alphabet from languages where code = $1)', [lang]);
+    if (i.op === 'defaultPool') {
+      return one('(select default_pool from languages where code = $1)', [lang]);
+    }
+    if (i.op === 'validatePool') return one('bj.validate_pool($1::text[], $2)', [i.pool, lang]);
+    throw new Error(`unknown op ${String(i.op)}`);
+  },
+};
+
+const files = readdirSync(VECTORS_DIR)
+  .filter((f) => f.endsWith('.json'))
+  .sort();
+
+describe('shared JSON test vectors (SQL side)', () => {
+  it('finds the vector files', () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  for (const file of files) {
+    const runner = RUNNERS[file];
+    if (!runner) {
+      it.todo(`${file}: no SQL runner yet`);
+      continue;
+    }
+    const data = JSON.parse(readFileSync(join(VECTORS_DIR, file), 'utf8')) as VectorFile;
+    describe(file, () => {
+      it.each(data.cases.map((c) => [c.name, c] as const))('%s', async (_name, c) => {
+        expect(await runner(c.input, data.language ?? 'sv')).toEqual(c.expected);
+      });
+    });
+  }
+});
+
+describe('language data parity', () => {
+  it('languages/language_folds equal packages/game-core/src/languages/sv.json', async () => {
+    const [lang] = await db.sql(
+      `select locale, alphabet, default_pool, never_fold, articles from languages where code = 'sv'`,
+    );
+    expect(lang).toEqual({
+      locale: sv.locale,
+      alphabet: sv.alphabet,
+      default_pool: sv.defaultPool,
+      never_fold: sv.neverFold,
+      articles: sv.articles,
+    });
+    const folds = await db.sql<{ src: string; dst: string }>(
+      `select src, dst from language_folds where lang = 'sv'`,
+    );
+    expect(Object.fromEntries(folds.map((f) => [f.src, f.dst]))).toEqual(sv.folding);
+  });
+
+  it('never folds å, ä, ö', async () => {
+    expect(await one(`bj.normalize('ÅÄÖ åäö')`, [])).toBe('åäö åäö');
+  });
+});
+
+describe('osa distance and scoring', () => {
+  it('osa_distance handles empty strings and transpositions', async () => {
+    expect(await one(`bj.osa_distance('', 'abc')`, [])).toBe(3);
+    expect(await one(`bj.osa_distance('abc', '')`, [])).toBe(3);
+    expect(await one(`bj.osa_distance('göteborg', 'götebrog')`, [])).toBe(1);
+    expect(await one(`bj.osa_distance('ca', 'abc')`, [])).toBe(3);
+  });
+
+  it('scores 10 unique, 5 shared, 0 invalid in one pass (PRD §6.7)', async () => {
+    const answers = ['Örebro', 'Ölstad', 'örebro', '', 'Östersund'].map((text, i) => ({
+      text,
+      valid: i !== 4,
+    }));
+    expect(
+      await one('bj.score_category($1::jsonb, false)', [JSON.stringify(answers)]),
+    ).toMatchObject({ points: [5, 10, 5, 0, 0] });
+  });
+});
