@@ -38,15 +38,80 @@ export function checkAdr(name, text) {
   return problems;
 }
 
+// PRD §1.1: no competitor names in our design, copy or store texts.
+const COMPETITOR_NAMES = ['stopots', 'gartic', 'fanatee', 'onmobio', 'letter rush', 'modex'];
+
+/** @param {string} text @returns {string[]} the competitor names found (lower case) */
+export function findCompetitorNames(text) {
+  const lower = text.toLowerCase();
+  return COMPETITOR_NAMES.filter((n) => lower.includes(n));
+}
+
+const WIREFRAME_SECTIONS = [
+  '## Wireframe',
+  '## Copy (sv)',
+  '## States',
+  '## Accessibility',
+  '## Tokens and components',
+];
+// BJ-122 AC3 / FR-124 / OQ-25: no upsell from the letter reveal to the podium.
+const IN_GAME_SCREENS = new Set(['07', '08', '09', '10', '11', '12']);
+
+/** @param {string} name e.g. "08-answering.md" @param {string} text */
+export function checkWireframe(name, text) {
+  const problems = [];
+  const lines = text.split('\n');
+  for (const s of WIREFRAME_SECTIONS) {
+    if (!lines.includes(s)) problems.push(`${name}: missing section "${s}"`);
+  }
+  if (!/```text\n[\s\S]*?\+[-=]+\+[\s\S]*?```/.test(text)) {
+    problems.push(`${name}: needs a wireframe drawing in a \`\`\`text block`);
+  }
+  if (IN_GAME_SCREENS.has(name.slice(0, 2)) && /`upsell\./.test(text)) {
+    problems.push(`${name}: in-game screens must not use upsell.* keys (FR-124)`);
+  }
+  return problems;
+}
+
+/** @param {string} readme docs/design/README.md @param {string[]} files files in docs/design */
+export function checkDesignIndex(readme, files) {
+  const problems = [];
+  const screens = files.filter((f) => /^\d{2}-.+\.md$/.test(f));
+  if (screens.length !== 19) {
+    problems.push(`docs/design: expected 19 screen files (PRD §9.3), found ${screens.length}`);
+  }
+  for (const f of screens) {
+    if (!readme.includes(`(${f})`)) problems.push(`docs/design/README.md: does not link ${f}`);
+  }
+  return problems;
+}
+
+/** @param {string} dir @param {RegExp} pattern */
+function listFiles(dir, pattern) {
+  return existsSync(dir)
+    ? readdirSync(dir)
+        .filter((n) => pattern.test(n))
+        .sort()
+    : [];
+}
+
 /** Runs every check against the repository rooted at `root`. */
 export function checkRepo(root) {
   const problems = [];
-  const adrDir = join(root, 'docs/adr');
-  if (existsSync(adrDir)) {
-    for (const name of readdirSync(adrDir)
-      .filter((n) => /^\d{4}-.+\.md$/.test(n))
-      .sort()) {
-      problems.push(...checkAdr(name, readFileSync(join(adrDir, name), 'utf8')));
+  const read = (p) => readFileSync(join(root, p), 'utf8');
+
+  for (const name of listFiles(join(root, 'docs/adr'), /^\d{4}-.+\.md$/)) {
+    problems.push(...checkAdr(name, read(`docs/adr/${name}`)));
+  }
+
+  const designFiles = listFiles(join(root, 'docs/design'), /\.md$/);
+  if (designFiles.length > 0) {
+    const readme = designFiles.includes('README.md') ? read('docs/design/README.md') : '';
+    problems.push(...checkDesignIndex(readme, designFiles));
+    for (const f of designFiles) {
+      const text = read(`docs/design/${f}`);
+      if (/^\d{2}-/.test(f)) problems.push(...checkWireframe(f, text));
+      for (const n of findCompetitorNames(text)) problems.push(`docs/design/${f}: mentions "${n}"`);
     }
   }
   return problems;

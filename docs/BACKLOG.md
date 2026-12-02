@@ -406,7 +406,7 @@
 ### BJ-122 · Wireframes for the 19 key screens in `docs/design/`
 
 - **Type:** Task · **Priority:** High · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-101
 - **Requirements:** §9.3
 - **Labels:** design · **Track:** DOCS
