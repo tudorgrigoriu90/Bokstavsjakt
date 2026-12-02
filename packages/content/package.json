@@ -9,7 +9,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "jest --coverage",
     "licenses": "tsx scripts/gen-licenses.ts",
-    "profanity": "tsx scripts/gen-profanity.ts"
+    "profanity": "tsx scripts/gen-profanity.ts",
+    "vectors": "tsx scripts/gen-dictionary-vectors.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15"
