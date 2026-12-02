@@ -492,7 +492,7 @@
 ### BJ-132 · Original avatar set (≥ 24 original SVG folk-art avatars) + licence entry
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-121
 - **Requirements:** FR-002, LEG-5, §9.2
 - **Labels:** content, design · **Track:** CONTENT

@@ -42,3 +42,11 @@ export {
   type ProfanityMode,
   type ProfanityTerm,
 } from './profanity';
+export {
+  AVATARS,
+  AVATAR_IDS,
+  AVATAR_PALETTE,
+  DEFAULT_AVATAR_ID,
+  getAvatar,
+  type Avatar,
+} from './avatars';

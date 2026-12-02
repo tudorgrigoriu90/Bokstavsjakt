@@ -1,3 +1,4 @@
+import { AVATARS } from './avatars';
 import type { LicenceEntry } from './licences';
 import { PROFANITY_LISTS } from './profanity';
 import { SV_CATEGORIES } from './sv/categories';
@@ -32,12 +33,12 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
     id: 'avatars.folkkonst',
     kind: 'avatar',
     title: 'Folkkonst avatar set',
-    source: 'Bokstavsjakt project (original SVG artwork)',
+    source: 'Bokstavsjakt project (original SVG artwork in packages/content/src/avatars.ts)',
     licence: 'LicenseRef-Original',
     url: null,
-    retrieved: '2026-12-01',
-    count: null,
-    status: 'planned',
+    retrieved: '2026-12-02',
+    count: AVATARS.length,
+    status: 'shipped',
   },
   {
     id: 'sounds.kenney',

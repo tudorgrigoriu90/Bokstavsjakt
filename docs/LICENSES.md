@@ -35,11 +35,11 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 
 - **Id:** `avatars.folkkonst`
 - **Licence:** Original work, owned by the Bokstavsjakt project (`LicenseRef-Original`)
-- **Source:** Bokstavsjakt project (original SVG artwork)
+- **Source:** Bokstavsjakt project (original SVG artwork in packages/content/src/avatars.ts)
 - **URL:** n/a
-- **Retrieved:** 2026-12-01
-- **Items:** n/a
-- **Status:** planned (not shipped yet)
+- **Retrieved:** 2026-12-02
+- **Items:** 28
+- **Status:** shipped
 
 ## Sounds
 
