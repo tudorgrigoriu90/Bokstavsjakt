@@ -1,0 +1,195 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "date": "2026-12-01"
+      },
+      {
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "categories": [
+          {
+            "id": "klassiker.stad",
+            "name": "Stad",
+            "custom": false,
+            "dict": "stad"
+          },
+          {
+            "id": "klassiker.land",
+            "name": "Land",
+            "custom": false,
+            "dict": "land"
+          },
+          {
+            "id": "klassiker.djur",
+            "name": "Djur",
+            "custom": false,
+            "dict": "djur"
+          },
+          {
+            "id": null,
+            "name": "Glass",
+            "custom": true,
+            "dict": null
+          }
+        ],
+        "played": false
+      },
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "categories": [
+          {
+            "id": "klassiker.stad",
+            "name": "Stad",
+            "custom": false,
+            "dict": "stad"
+          },
+          {
+            "id": "klassiker.land",
+            "name": "Land",
+            "custom": false,
+            "dict": "land"
+          },
+          {
+            "id": "klassiker.djur",
+            "name": "Djur",
+            "custom": false,
+            "dict": "djur"
+          },
+          {
+            "id": null,
+            "name": "Glass",
+            "custom": true,
+            "dict": null
+          }
+        ],
+        "played": true,
+        "result": {
+          "date": "2026-12-01",
+          "letter": "Ö",
+          "answers": [
+            {
+              "text": "Örebro",
+              "valid": true,
+              "points": 7
+            },
+            {
+              "text": "",
+              "valid": false,
+              "points": 0
+            }
+          ],
+          "total": 7,
+          "rank": 120,
+          "players": 3400,
+          "streak": 4
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "date": "1 dec",
+        "letter": "Ö",
+        "categories": [
+          {
+            "id": "klassiker.stad",
+            "name": "Stad",
+            "custom": false,
+            "dict": "stad"
+          },
+          {
+            "id": "klassiker.land",
+            "name": "Land",
+            "custom": false,
+            "dict": "land"
+          },
+          {
+            "id": "klassiker.djur",
+            "name": "Djur",
+            "custom": false,
+            "dict": "djur"
+          },
+          {
+            "id": null,
+            "name": "Glass",
+            "custom": true,
+            "dict": null
+          }
+        ],
+        "played": false
+      },
+      {
+        "date": "2026-12-01",
+        "letter": "ö",
+        "categories": [
+          {
+            "id": "klassiker.stad",
+            "name": "Stad",
+            "custom": false,
+            "dict": "stad"
+          },
+          {
+            "id": "klassiker.land",
+            "name": "Land",
+            "custom": false,
+            "dict": "land"
+          },
+          {
+            "id": "klassiker.djur",
+            "name": "Djur",
+            "custom": false,
+            "dict": "djur"
+          },
+          {
+            "id": null,
+            "name": "Glass",
+            "custom": true,
+            "dict": null
+          }
+        ],
+        "played": false
+      },
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "categories": [
+          {
+            "id": "klassiker.stad",
+            "name": "Stad",
+            "custom": false,
+            "dict": "stad"
+          },
+          {
+            "id": "klassiker.land",
+            "name": "Land",
+            "custom": false,
+            "dict": "land"
+          },
+          {
+            "id": "klassiker.djur",
+            "name": "Djur",
+            "custom": false,
+            "dict": "djur"
+          },
+          {
+            "id": null,
+            "name": "Glass",
+            "custom": true,
+            "dict": null
+          }
+        ],
+        "played": false,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

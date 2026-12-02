@@ -1,0 +1,42 @@
+{
+  "request": {
+    "valid": [
+      {
+        "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+        "kind": "mute"
+      },
+      {
+        "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+        "kind": null
+      }
+    ],
+    "invalid": [
+      {
+        "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d"
+      },
+      {
+        "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+        "kind": "hide"
+      },
+      {
+        "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+        "kind": "mute",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "ok": true
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "ok": true,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

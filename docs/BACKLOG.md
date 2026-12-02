@@ -259,7 +259,7 @@
 ### BJ-113 · packages/protocol: zod schemas for every RPC payload and realtime event (`{type, roomId, stateVersion, payload}`), strict (unknown keys rejected), contract tests, protocol_version
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-112
 - **Requirements:** §12.3, NFR-SEC-9
 - **Labels:** protocol · **Track:** CORE

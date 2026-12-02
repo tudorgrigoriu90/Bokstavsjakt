@@ -1,0 +1,39 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "pro": true
+      },
+      {
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "pro": true,
+        "packs": ["melodifestivalen"],
+        "allPacks": false
+      }
+    ],
+    "invalid": [
+      {
+        "pro": true,
+        "packs": [""],
+        "allPacks": false
+      },
+      {
+        "pro": true,
+        "allPacks": false
+      },
+      {
+        "pro": true,
+        "packs": ["melodifestivalen"],
+        "allPacks": false,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

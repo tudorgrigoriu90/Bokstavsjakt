@@ -1,0 +1,234 @@
+import { MAX_CATEGORIES, PRO_MAX_PLAYERS } from '@bokstavsjakt/game-core';
+import { z } from 'zod';
+import {
+  AnswerTextSchema,
+  AvatarIdSchema,
+  CategoryListSchema,
+  CategorySetSchema,
+  DailyResultSchema,
+  DateSchema,
+  EmptySchema,
+  IdSchema,
+  LeaderboardRowSchema,
+  LetterSchema,
+  NicknameSchema,
+  NonNegativeIntSchema,
+  OkSchema,
+  PasswordSchema,
+  ProfileSchema,
+  ProfileSettingsSchema,
+  ReviewGroupSchema,
+  RoomCodeSchema,
+  RoomSettingsSchema,
+  RoomSnapshotSchema,
+  StatsSchema,
+  TimestampSchema,
+} from './shared';
+
+/** Free-text chat limit (FR-082). */
+export const MAX_CHAT_LENGTH = 120;
+/** Moderation report snapshot limit (FR-091). */
+export const MAX_REPORT_SNAPSHOT_LENGTH = 2000;
+export const REPORT_REASONS = ['nickname', 'chat', 'answers', 'behaviour', 'other'] as const;
+
+const RoomRef = { roomId: IdSchema };
+const RoundRef = { roomId: IdSchema, roundId: IdSchema };
+const SemverSchema = z.string().regex(/^\d+\.\d+\.\d+$/u);
+const CategoryIndexSchema = NonNegativeIntSchema.max(MAX_CATEGORIES - 1);
+
+const SendChatRequest = z
+  .strictObject({
+    ...RoomRef,
+    text: z.string().min(1).max(MAX_CHAT_LENGTH).optional(),
+    phraseId: z.string().min(1).max(64).optional(),
+  })
+  .refine((p) => (p.text === undefined) !== (p.phraseId === undefined), {
+    message: 'exactly one of text and phraseId',
+  });
+
+/**
+ * Every RPC of docs/API.md §3: `request` validates the payload `p`, `response` the returned JSON.
+ * All objects are strict, so unknown keys fail (`invalid_payload`).
+ */
+export const RPC = {
+  ensure_profile: { request: EmptySchema, response: ProfileSchema },
+  update_profile: {
+    request: z.strictObject({
+      nickname: NicknameSchema.optional(),
+      avatar: AvatarIdSchema.optional(),
+      ageConfirmed: z.boolean().optional(),
+      showProBadge: z.boolean().optional(),
+      settings: ProfileSettingsSchema.optional(),
+    }),
+    response: ProfileSchema,
+  },
+  get_app_config: {
+    request: z.strictObject({ appVersion: SemverSchema }),
+    response: z.strictObject({
+      minVersion: SemverSchema,
+      recommendedVersion: SemverSchema,
+      flags: z.record(z.string(), z.boolean()),
+      updateRequired: z.boolean(),
+      updateRecommended: z.boolean(),
+    }),
+  },
+  get_entitlements: {
+    request: EmptySchema,
+    response: z.strictObject({
+      pro: z.boolean(),
+      packs: z.array(z.string().min(1)),
+      allPacks: z.boolean(),
+    }),
+  },
+  create_room: {
+    request: z.strictObject({ settings: RoomSettingsSchema, password: PasswordSchema.optional() }),
+    response: RoomSnapshotSchema,
+  },
+  join_room: {
+    request: z.strictObject({ code: RoomCodeSchema, password: PasswordSchema.optional() }),
+    response: RoomSnapshotSchema,
+  },
+  leave_room: { request: z.strictObject(RoomRef), response: OkSchema },
+  heartbeat: {
+    request: z.strictObject(RoomRef),
+    response: z.strictObject({ stateVersion: NonNegativeIntSchema, serverNow: TimestampSchema }),
+  },
+  get_room_snapshot: { request: z.strictObject(RoomRef), response: RoomSnapshotSchema },
+  update_room_settings: {
+    request: z.strictObject({
+      ...RoomRef,
+      settings: RoomSettingsSchema,
+      password: PasswordSchema.nullable().optional(),
+    }),
+    response: RoomSnapshotSchema,
+  },
+  kick_player: {
+    request: z.strictObject({ ...RoomRef, userId: IdSchema, ban: z.boolean() }),
+    response: RoomSnapshotSchema,
+  },
+  transfer_host: {
+    request: z.strictObject({ ...RoomRef, userId: IdSchema }),
+    response: RoomSnapshotSchema,
+  },
+  close_room: { request: z.strictObject(RoomRef), response: OkSchema },
+  start_game: { request: z.strictObject(RoomRef), response: RoomSnapshotSchema },
+  advance_room: {
+    request: z.strictObject({ ...RoomRef, expectedVersion: NonNegativeIntSchema.optional() }),
+    response: RoomSnapshotSchema,
+  },
+  press_stop: {
+    request: z.strictObject({ ...RoundRef, filledCount: NonNegativeIntSchema.max(MAX_CATEGORIES) }),
+    response: RoomSnapshotSchema,
+  },
+  submit_answers: {
+    request: z.strictObject({
+      ...RoundRef,
+      answers: z.array(AnswerTextSchema).max(MAX_CATEGORIES),
+      idempotencyKey: IdSchema,
+    }),
+    response: z.strictObject({ accepted: z.boolean(), receivedAt: TimestampSchema }),
+  },
+  get_review: {
+    request: z.strictObject({ ...RoundRef, categoryIndex: CategoryIndexSchema }),
+    response: z.strictObject({
+      categoryIndex: CategoryIndexSchema,
+      groups: z.array(ReviewGroupSchema),
+    }),
+  },
+  submit_reviews: {
+    request: z.strictObject({
+      ...RoundRef,
+      categoryIndex: CategoryIndexSchema,
+      reportedUserIds: z.array(IdSchema).max(PRO_MAX_PLAYERS - 1),
+    }),
+    response: z.strictObject({ doneCount: NonNegativeIntSchema, eligible: NonNegativeIntSchema }),
+  },
+  host_override: {
+    request: z.strictObject({
+      ...RoundRef,
+      categoryIndex: CategoryIndexSchema,
+      userId: IdSchema,
+      valid: z.boolean().nullable(),
+    }),
+    response: OkSchema,
+  },
+  rematch: { request: z.strictObject(RoomRef), response: RoomSnapshotSchema },
+  send_chat: { request: SendChatRequest, response: OkSchema },
+  send_reaction: {
+    request: z.strictObject({ ...RoomRef, emoji: z.string().min(1).max(16) }),
+    response: OkSchema,
+  },
+  report_player: {
+    request: z.strictObject({
+      targetId: IdSchema,
+      roomId: IdSchema.optional(),
+      reason: z.enum(REPORT_REASONS),
+      snapshot: z.string().max(MAX_REPORT_SNAPSHOT_LENGTH).optional(),
+    }),
+    response: OkSchema,
+  },
+  set_block: {
+    request: z.strictObject({ userId: IdSchema, kind: z.enum(['mute', 'block']).nullable() }),
+    response: OkSchema,
+  },
+  list_blocks: {
+    request: EmptySchema,
+    response: z.strictObject({
+      blocks: z.array(
+        z.strictObject({
+          userId: IdSchema,
+          nickname: z.string(),
+          kind: z.enum(['mute', 'block']),
+        }),
+      ),
+    }),
+  },
+  list_category_sets: {
+    request: EmptySchema,
+    response: z.strictObject({ sets: z.array(CategorySetSchema) }),
+  },
+  save_category_set: {
+    request: z.strictObject({
+      id: IdSchema.optional(),
+      name: CategorySetSchema.shape.name,
+      categories: CategoryListSchema,
+    }),
+    response: CategorySetSchema,
+  },
+  delete_category_set: { request: z.strictObject({ id: IdSchema }), response: OkSchema },
+  get_daily: {
+    request: EmptySchema,
+    response: z.strictObject({
+      date: DateSchema,
+      letter: LetterSchema,
+      categories: CategoryListSchema,
+      played: z.boolean(),
+      result: DailyResultSchema.optional(),
+    }),
+  },
+  submit_daily: {
+    request: z.strictObject({
+      date: DateSchema,
+      answers: z.array(AnswerTextSchema).max(MAX_CATEGORIES),
+      idempotencyKey: IdSchema,
+    }),
+    response: DailyResultSchema,
+  },
+  get_daily_leaderboard: {
+    request: z.strictObject({ date: DateSchema }),
+    response: z.strictObject({
+      top: z.array(LeaderboardRowSchema).max(100),
+      me: LeaderboardRowSchema.nullable(),
+      friends: z.array(LeaderboardRowSchema),
+    }),
+  },
+  get_my_stats: { request: EmptySchema, response: StatsSchema },
+  /** Everything stored about the caller (FR-112); free-form JSON object by design. */
+  export_my_data: { request: EmptySchema, response: z.record(z.string(), z.unknown()) },
+  delete_my_data: { request: EmptySchema, response: OkSchema },
+} as const;
+
+export type RpcName = keyof typeof RPC;
+export const RPC_NAMES = Object.keys(RPC) as RpcName[];
+export type RpcRequest<N extends RpcName> = z.infer<(typeof RPC)[N]['request']>;
+export type RpcResponse<N extends RpcName> = z.infer<(typeof RPC)[N]['response']>;

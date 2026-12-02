@@ -1,0 +1,50 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "all": true
+      },
+      {
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "blocks": [
+          {
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "kind": "block"
+          }
+        ]
+      },
+      {
+        "blocks": []
+      }
+    ],
+    "invalid": [
+      {
+        "blocks": [
+          {
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "kind": null
+          }
+        ]
+      },
+      {
+        "blocks": [
+          {
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "kind": "block"
+          }
+        ],
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "valid": [
+    {
+      "type": "review_progress",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2,
+        "eligible": 3
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "type": "review_progress",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2
+      }
+    },
+    {
+      "type": "review_progress",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2,
+        "eligible": 3
+      },
+      "unexpectedKey": 1
+    },
+    {
+      "type": "review_progress",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2,
+        "eligible": 3,
+        "unexpectedKey": 1
+      }
+    },
+    {
+      "type": "review_progress",
+      "roomId": "room-1",
+      "stateVersion": 13,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2,
+        "eligible": 3
+      }
+    },
+    {
+      "type": "review_progress",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": -1,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2,
+        "eligible": 3
+      }
+    },
+    {
+      "type": "unknown_event",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "categoryIndex": 1,
+        "doneCount": 2,
+        "eligible": 3
+      }
+    }
+  ]
+}

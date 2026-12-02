@@ -1,0 +1,29 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "confirm": true
+      },
+      {
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "ok": true
+      }
+    ],
+    "invalid": [
+      {
+        "ok": false
+      },
+      {
+        "ok": true,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

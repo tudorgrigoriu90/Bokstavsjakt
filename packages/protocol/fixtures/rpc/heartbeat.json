@@ -1,0 +1,39 @@
+{
+  "request": {
+    "valid": [
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e"
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "stateVersion": 3,
+        "serverNow": "2026-12-01T18:00:00.000Z"
+      }
+    ],
+    "invalid": [
+      {
+        "stateVersion": -1,
+        "serverNow": "2026-12-01T18:00:00.000Z"
+      },
+      {
+        "stateVersion": 3,
+        "serverNow": "2026-12-01 18:00"
+      },
+      {
+        "stateVersion": 3,
+        "serverNow": "2026-12-01T18:00:00.000Z",
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

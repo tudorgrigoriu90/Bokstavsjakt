@@ -1,0 +1,91 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "extended": true
+      },
+      {
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "gamesPlayed": 12,
+        "wins": 3,
+        "averageRoundPoints": 41.5,
+        "bestRound": 95,
+        "mostUsedLetter": "S",
+        "dailyStreak": 4
+      },
+      {
+        "gamesPlayed": 0,
+        "wins": 0,
+        "averageRoundPoints": 0,
+        "bestRound": 0,
+        "mostUsedLetter": null,
+        "dailyStreak": 0,
+        "extended": {
+          "categorySuccess": [
+            {
+              "name": "Stad",
+              "rate": 0.8
+            }
+          ],
+          "rarestAnswers": [
+            {
+              "text": "Ödeshög",
+              "category": "Stad"
+            }
+          ],
+          "headToHead": [
+            {
+              "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+              "nickname": "Saga",
+              "wins": 2,
+              "losses": 1
+            }
+          ]
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "gamesPlayed": 12,
+        "wins": 3,
+        "averageRoundPoints": 41.5,
+        "bestRound": 95,
+        "mostUsedLetter": "S"
+      },
+      {
+        "gamesPlayed": 1,
+        "wins": 0,
+        "averageRoundPoints": 0,
+        "bestRound": 0,
+        "mostUsedLetter": null,
+        "dailyStreak": 0,
+        "extended": {
+          "categorySuccess": [
+            {
+              "name": "Stad",
+              "rate": 1.5
+            }
+          ],
+          "rarestAnswers": [],
+          "headToHead": []
+        }
+      },
+      {
+        "gamesPlayed": 12,
+        "wins": 3,
+        "averageRoundPoints": 41.5,
+        "bestRound": 95,
+        "mostUsedLetter": "S",
+        "dailyStreak": 4,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

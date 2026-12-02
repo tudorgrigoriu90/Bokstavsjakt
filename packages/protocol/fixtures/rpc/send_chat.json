@@ -1,0 +1,51 @@
+{
+  "request": {
+    "valid": [
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "text": "Snyggt!"
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "phraseId": "snyggt"
+      }
+    ],
+    "invalid": [
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e"
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "text": "Hej",
+        "phraseId": "snyggt"
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "text": ""
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "text": "Snyggt!",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "ok": true
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "ok": true,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

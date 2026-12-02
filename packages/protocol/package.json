@@ -1,0 +1,17 @@
+{
+  "name": "@bokstavsjakt/protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Strict zod schemas for every RPC and realtime event of the client ↔ server contract (docs/API.md).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "jest --coverage",
+    "schema:update": "UPDATE_PROTOCOL_SNAPSHOT=1 jest test/snapshot.test.ts"
+  },
+  "dependencies": {
+    "@bokstavsjakt/game-core": "0.1.0",
+    "zod": "^4.6.7"
+  }
+}

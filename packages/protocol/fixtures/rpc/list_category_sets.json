@@ -1,0 +1,103 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "limit": 5
+      },
+      {
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "sets": [
+          {
+            "id": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+            "name": "Fredagsmys",
+            "categories": [
+              {
+                "id": "klassiker.stad",
+                "name": "Stad",
+                "custom": false,
+                "dict": "stad"
+              },
+              {
+                "id": "klassiker.land",
+                "name": "Land",
+                "custom": false,
+                "dict": "land"
+              },
+              {
+                "id": "klassiker.djur",
+                "name": "Djur",
+                "custom": false,
+                "dict": "djur"
+              },
+              {
+                "id": null,
+                "name": "Glass",
+                "custom": true,
+                "dict": null
+              }
+            ],
+            "updatedAt": "2026-12-01T18:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "sets": []
+      }
+    ],
+    "invalid": [
+      {
+        "sets": [
+          {
+            "id": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+            "name": "Fredagsmys",
+            "categories": [],
+            "updatedAt": "2026-12-01T18:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "sets": [
+          {
+            "id": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+            "name": "Fredagsmys",
+            "categories": [
+              {
+                "id": "klassiker.stad",
+                "name": "Stad",
+                "custom": false,
+                "dict": "stad"
+              },
+              {
+                "id": "klassiker.land",
+                "name": "Land",
+                "custom": false,
+                "dict": "land"
+              },
+              {
+                "id": "klassiker.djur",
+                "name": "Djur",
+                "custom": false,
+                "dict": "djur"
+              },
+              {
+                "id": null,
+                "name": "Glass",
+                "custom": true,
+                "dict": null
+              }
+            ],
+            "updatedAt": "2026-12-01T18:00:00.000Z"
+          }
+        ],
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

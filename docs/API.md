@@ -154,7 +154,75 @@ interface ReviewGroup {
   knownWord: boolean; // "✓ Känt ord"
   autoInvalid: 'wrong_letter' | 'profanity' | null; // struck through, not reportable
 }
+
+// Added in BJ-113 (packages/protocol is the executable form of these shapes).
+interface ProfileSettings {
+  // every key optional; unknown keys rejected
+  uiLanguage?: 'sv' | 'en';
+  sound?: boolean;
+  music?: boolean;
+  haptics?: boolean;
+  analyticsConsent?: boolean;
+  chatDefault?: ChatMode;
+  reminderTime?: string | null; // "HH:MM", Europe/Stockholm
+}
+
+interface Profile {
+  userId: string;
+  nickname: string | null; // 2–16 chars; null until chosen
+  avatar: string | null; // avatar id (lower-case slug)
+  ageConfirmed: boolean;
+  showProBadge: boolean;
+  settings: ProfileSettings;
+  createdAt: string;
+}
+
+interface CategorySet {
+  id: string;
+  name: string; // 2–30 chars (OQ-14)
+  categories: Category[]; // 3–15
+  updatedAt: string;
+}
+
+interface DailyResult {
+  date: string; // YYYY-MM-DD, Europe/Stockholm
+  letter: string;
+  answers: { text: string; valid: boolean; points: number }[]; // own answers, 10/7/4/0
+  total: number;
+  rank: number | null;
+  players: number;
+  streak: number;
+}
+
+interface Row {
+  rank: number;
+  userId: string;
+  nickname: string;
+  avatar: string;
+  points: number;
+}
+
+interface Stats {
+  gamesPlayed: number;
+  wins: number;
+  averageRoundPoints: number;
+  bestRound: number;
+  mostUsedLetter: string | null;
+  dailyStreak: number;
+  extended?: {
+    // Pro only (FR-131)
+    categorySuccess: { name: string; rate: number }[]; // rate 0–1
+    rarestAnswers: { text: string; category: string }[];
+    headToHead: { userId: string; nickname: string; wins: number; losses: number }[];
+  };
+}
 ```
+
+Wire formats: ids (users, rooms, rounds, sets, idempotency keys) are UUIDs; timestamps are
+ISO-8601 with an offset (`Z` or `+00:00`); answers are at most 40 code points; chat text 1–120
+characters; a report `snapshot` at most 2000 characters; `send_reaction.emoji` is checked by the
+server against the content set (`REACTION_EMOJI`, BJ-220). `export_my_data` returns a free-form
+JSON object.
 
 ## 3. RPCs
 

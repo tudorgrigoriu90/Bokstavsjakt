@@ -1,0 +1,93 @@
+{
+  "request": {
+    "valid": [
+      {
+        "date": "2026-12-01"
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "date": "2026-12-01",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "top": [
+          {
+            "rank": 1,
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "avatar": "dalahast",
+            "points": 62
+          }
+        ],
+        "me": null,
+        "friends": []
+      },
+      {
+        "top": [],
+        "me": {
+          "rank": 1,
+          "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+          "nickname": "Saga",
+          "avatar": "dalahast",
+          "points": 62
+        },
+        "friends": [
+          {
+            "rank": 1,
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "avatar": "dalahast",
+            "points": 62
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "top": [
+          {
+            "rank": 1,
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "avatar": "dalahast",
+            "points": 62
+          }
+        ],
+        "friends": []
+      },
+      {
+        "top": [
+          {
+            "rank": 0,
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "avatar": "dalahast",
+            "points": 62
+          }
+        ],
+        "me": null,
+        "friends": []
+      },
+      {
+        "top": [
+          {
+            "rank": 1,
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "avatar": "dalahast",
+            "points": 62
+          }
+        ],
+        "me": null,
+        "friends": [],
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

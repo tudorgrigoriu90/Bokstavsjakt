@@ -1,0 +1,115 @@
+{
+  "request": {
+    "valid": [
+      {
+        "date": "2026-12-01",
+        "answers": ["Örebro", ""],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a"
+      }
+    ],
+    "invalid": [
+      {
+        "date": "2026-12-01",
+        "answers": ["Örebro"]
+      },
+      {
+        "date": "2026-13-01",
+        "answers": [],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a"
+      },
+      {
+        "date": "2026-12-01",
+        "answers": ["Örebro", ""],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "answers": [
+          {
+            "text": "Örebro",
+            "valid": true,
+            "points": 7
+          },
+          {
+            "text": "",
+            "valid": false,
+            "points": 0
+          }
+        ],
+        "total": 7,
+        "rank": 120,
+        "players": 3400,
+        "streak": 4
+      },
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "answers": [
+          {
+            "text": "Örebro",
+            "valid": true,
+            "points": 7
+          },
+          {
+            "text": "",
+            "valid": false,
+            "points": 0
+          }
+        ],
+        "total": 7,
+        "rank": null,
+        "players": 3400,
+        "streak": 4
+      }
+    ],
+    "invalid": [
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "answers": [
+          {
+            "text": "Örebro",
+            "valid": true,
+            "points": 7
+          },
+          {
+            "text": "",
+            "valid": false,
+            "points": 0
+          }
+        ],
+        "total": -1,
+        "rank": 120,
+        "players": 3400,
+        "streak": 4
+      },
+      {
+        "date": "2026-12-01",
+        "letter": "Ö",
+        "answers": [
+          {
+            "text": "Örebro",
+            "valid": true,
+            "points": 7
+          },
+          {
+            "text": "",
+            "valid": false,
+            "points": 0
+          }
+        ],
+        "total": 7,
+        "rank": 120,
+        "players": 3400,
+        "streak": 4,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

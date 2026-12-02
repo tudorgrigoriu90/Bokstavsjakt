@@ -1,0 +1,87 @@
+{
+  "valid": [
+    {
+      "type": "stop_pressed",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "nickname": "Saga",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      }
+    },
+    {
+      "type": "stop_pressed",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "userId": null,
+        "nickname": null,
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "type": "stop_pressed",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      }
+    },
+    {
+      "type": "stop_pressed",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "nickname": "Saga",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      },
+      "unexpectedKey": 1
+    },
+    {
+      "type": "stop_pressed",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "nickname": "Saga",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00",
+        "unexpectedKey": 1
+      }
+    },
+    {
+      "type": "stop_pressed",
+      "roomId": "room-1",
+      "stateVersion": 13,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "nickname": "Saga",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      }
+    },
+    {
+      "type": "stop_pressed",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": -1,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "nickname": "Saga",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      }
+    },
+    {
+      "type": "unknown_event",
+      "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+      "stateVersion": 13,
+      "payload": {
+        "userId": "3f1c2a4e-8b7d-4c6a-9e2f-1a2b3c4d5e6f",
+        "nickname": "Saga",
+        "graceUntil": "2026-12-01T18:01:30.000+00:00"
+      }
+    }
+  ]
+}

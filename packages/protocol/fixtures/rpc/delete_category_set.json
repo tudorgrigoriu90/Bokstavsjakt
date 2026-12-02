@@ -1,0 +1,30 @@
+{
+  "request": {
+    "valid": [
+      {
+        "id": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a"
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "id": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "ok": true
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "ok": true,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "request": {
+    "valid": [
+      {
+        "appVersion": "1.2.3"
+      }
+    ],
+    "invalid": [
+      {
+        "appVersion": "1.2"
+      },
+      {},
+      {
+        "appVersion": "1.2.3",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "minVersion": "1.0.0",
+        "recommendedVersion": "1.2.0",
+        "flags": {
+          "publicRooms": false
+        },
+        "updateRequired": false,
+        "updateRecommended": true
+      }
+    ],
+    "invalid": [
+      {
+        "minVersion": "1.0.0",
+        "recommendedVersion": "1.2.0",
+        "flags": {
+          "publicRooms": "no"
+        },
+        "updateRequired": false,
+        "updateRecommended": true
+      },
+      {
+        "minVersion": "1.0.0",
+        "recommendedVersion": "1.2.0",
+        "flags": {
+          "publicRooms": false
+        },
+        "updateRequired": false,
+        "updateRecommended": true,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}

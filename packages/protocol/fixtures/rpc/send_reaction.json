@@ -1,0 +1,37 @@
+{
+  "request": {
+    "valid": [
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "emoji": "🎉"
+      }
+    ],
+    "invalid": [
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "emoji": ""
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "emoji": "🎉",
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "ok": true
+      }
+    ],
+    "invalid": [
+      {
+        "ok": 1
+      },
+      {
+        "ok": true,
+        "unexpectedKey": 1
+      }
+    ]
+  }
+}
