@@ -11,6 +11,7 @@ import {
   contrastTable,
   markdownLinks,
   checkRequiredDocs,
+  checkQaChecklist,
 } from '../check-docs.mjs';
 
 test('contrastRatio matches known WCAG values', () => {
@@ -161,6 +162,19 @@ test('checkDesignIndex needs 19 numbered screens, all linked from the README', (
   assert.deepEqual(checkDesignIndex(readme, files), []);
   assert.match(checkDesignIndex(readme, files.slice(1)).join('\n'), /19/);
   assert.match(checkDesignIndex(readme.replace('(05-s.md)', ''), files).join('\n'), /05-s\.md/);
+});
+
+test('checkQaChecklist needs pass/fail + date columns, the key areas and the PRD §18 scenarios', () => {
+  const good = [
+    '| # | Check | Pass/Fail | Date | Notes |',
+    'TalkBack, Återställ köp, deep link, Radera mina data, notification, device',
+    'Majority report invalidates · Å is not A · Server-enforced Pro limit · No lost answers',
+  ].join('\n');
+  assert.deepEqual(checkQaChecklist(good), []);
+  const problems = checkQaChecklist('| # | Check |').join('\n');
+  assert.match(problems, /Pass\/Fail/);
+  assert.match(problems, /TalkBack/);
+  assert.match(problems, /Å is not A/);
 });
 
 test('markdownLinks returns repo-relative targets of relative links only', () => {

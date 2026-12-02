@@ -163,6 +163,7 @@ export const REQUIRED_DOCS = [
   'docs/API.md',
   'docs/COSTS.md',
   'docs/RELEASE.md',
+  'docs/QA-CHECKLIST.md',
   'docs/OPEN-QUESTIONS.md',
 ];
 
@@ -198,6 +199,35 @@ export function checkRequiredDocs(readme, required, exists) {
   }
   return problems;
 }
+// ── QA checklist (BJ-323, PRD §13 "Manual", §18) ──────────────────────────────────────────
+const QA_TOPICS = [
+  'TalkBack',
+  'Återställ köp',
+  'deep link',
+  'Radera mina data',
+  'notification',
+  'device',
+];
+const QA_SCENARIOS = [
+  'Majority report invalidates',
+  'Å is not A',
+  'Server-enforced Pro limit',
+  'No lost answers',
+];
+
+/** @param {string} text docs/QA-CHECKLIST.md */
+export function checkQaChecklist(text) {
+  const problems = [];
+  if (!/\|\s*Pass\/Fail\s*\|\s*Date\s*\|/.test(text)) {
+    problems.push('QA-CHECKLIST.md: tables need "Pass/Fail" and "Date" columns');
+  }
+  const lower = text.toLowerCase();
+  for (const t of [...QA_TOPICS, ...QA_SCENARIOS]) {
+    if (!lower.includes(t.toLowerCase())) problems.push(`QA-CHECKLIST.md: does not cover "${t}"`);
+  }
+  return problems;
+}
+
 /** Runs every check against the repository rooted at `root`. */
 export function checkRepo(root) {
   const problems = [];
@@ -241,6 +271,8 @@ export function checkRepo(root) {
     }
   }
   problems.push(...checkRequiredDocs(read('README.md'), REQUIRED_DOCS, exists));
+  if (exists('docs/QA-CHECKLIST.md'))
+    problems.push(...checkQaChecklist(read('docs/QA-CHECKLIST.md')));
   return problems;
 }
 

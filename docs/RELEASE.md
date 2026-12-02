@@ -44,7 +44,7 @@ main (verify green) ──► internal testing ──► closed testing ──�
 | 2   | Dependency audit gate passes (`npm run audit:gate`)                                             | CI                                                         |
 | 3   | Backlog: every story in the release is `DONE`; no open `BLOCKED` story in scope                 | `docs/BACKLOG.md`                                          |
 | 4   | Migrations applied to prod and the release smoke test passed (ADR-0006)                         | Manual workflow                                            |
-| 5   | **QA checklist** run on real devices, every row pass with a date                                | `docs/QA-CHECKLIST.md` (BJ-323)                            |
+| 5   | **QA checklist** run on real devices, every row pass with a date                                | [QA-CHECKLIST.md](QA-CHECKLIST.md)                         |
 | 6   | **Load test**: 50 simulated clients, a full round ≤ 300 messages per client, p95 ≤ 500 ms       | Load simulation (NFR-PERF-1/4), `docs/CAPACITY.md`         |
 | 7   | **Accessibility** review: TalkBack pass, 200 % font, contrast test, reduced motion              | NFR-ACC, `docs/design/dark-theme.md`                       |
 | 8   | **Security** review: RLS tests, secrets scan, webhook secret check, rate limits                 | NFR-SEC, BJ-E19 stories                                    |

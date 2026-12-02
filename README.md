@@ -22,6 +22,7 @@ families and classes. Expo (React Native) + Supabase, built to run at ≈ $0/mon
 | [docs/design/README.md](docs/design/README.md)      | Wireframes, components, tokens, copy guide (build spec for `app/`) |
 | [docs/COSTS.md](docs/COSTS.md)                      | Every service, free-tier limits, the $0 cost invariant             |
 | [docs/RELEASE.md](docs/RELEASE.md)                  | Release process, versioning, pre-release checks, rollout           |
+| [docs/QA-CHECKLIST.md](docs/QA-CHECKLIST.md)        | Director device test checklist (pass/fail per release)             |
 | [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)    | Ambiguities and the defaults taken                                 |
 | [docs/runbooks/](docs/runbooks/supabase-restore.md) | Operational runbooks (Supabase pause/restore, …)                   |
 

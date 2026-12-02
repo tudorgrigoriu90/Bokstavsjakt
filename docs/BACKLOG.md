@@ -2270,7 +2270,7 @@
 ### BJ-323 · QA-CHECKLIST.md for Director device tests
 
 - **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** none
 - **Requirements:** §13 Manual
 - **Labels:** docs · **Track:** DOCS
