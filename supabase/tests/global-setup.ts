@@ -7,7 +7,9 @@ import { buildTemplate } from './helpers/databases';
  * (`openTestDb`), which is much faster than applying the migrations per file.
  */
 export default async function globalSetup(): Promise<void> {
-  const name = `bj_tpl_${randomBytes(5).toString('hex')}`;
+  // Unique per run (pid + random): parallel runs on a shared server never touch each other's
+  // databases, and teardown only drops this run's prefix.
+  const name = `bj_tpl_${process.pid}_${randomBytes(4).toString('hex')}`;
   await buildTemplate(name, { shims: SHIMS_DIR, migrations: MIGRATIONS_DIR });
   process.env.BJ_TEMPLATE_DB = name;
 }

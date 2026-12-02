@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
+import { RPC, parseRealtimeEvent } from '@bokstavsjakt/protocol';
 import { Pool } from 'pg';
 import type { PoolClient, QueryResultRow } from 'pg';
 import { pgConfig } from './config';
@@ -64,6 +65,21 @@ export class Clock {
   }
 }
 
+/**
+ * RPCs whose response does not match packages/protocol yet; each entry is a known contract bug for
+ * its owner to fix (then remove it here). ensure_profile lacks `createdAt` (BJ-130, DB-B track).
+ */
+const CONTRACT_PENDING = new Set(['ensure_profile']);
+
+/** Errors meaning the server closed our connection (SQLSTATE class 57P / 08, or a dead socket). */
+export function isConnectionLoss(error: unknown): boolean {
+  const e = error as { code?: unknown; message?: unknown };
+  return (
+    (typeof e.code === 'string' && /^(57P0[123]|08\d{3})$/.test(e.code)) ||
+    (typeof e.message === 'string' && /Connection terminated/i.test(e.message))
+  );
+}
+
 /** Template database built by tests/global-setup.ts for this run. */
 function templateName(env: NodeJS.ProcessEnv): string {
   const name = env.BJ_TEMPLATE_DB;
@@ -78,6 +94,8 @@ export class TestDb {
 
   constructor(readonly name: string) {
     this.pool = new Pool({ ...pgConfig(name), max: 12 });
+    // An idle pooled connection that the server terminates must not crash the test process.
+    this.pool.on('error', () => undefined);
   }
 
   private async run<T>(
@@ -85,7 +103,24 @@ export class TestDb {
     claims: Record<string, unknown> | null,
     fn: (q: Query) => Promise<T>,
   ): Promise<T> {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await this.runOnce(role, claims, fn);
+      } catch (error) {
+        // Another process on a shared server may terminate our backend (e.g. a restart or an
+        // admin command): the transaction was rolled back, so running it again is safe.
+        if (!isConnectionLoss(error) || attempt >= 3) throw error;
+      }
+    }
+  }
+
+  private async runOnce<T>(
+    role: Role,
+    claims: Record<string, unknown> | null,
+    fn: (q: Query) => Promise<T>,
+  ): Promise<T> {
     const client: PoolClient = await this.pool.connect();
+    let broken: Error | undefined;
     try {
       await client.query('begin');
       const now = this.clock.now();
@@ -99,10 +134,15 @@ export class TestDb {
       await client.query('commit');
       return result;
     } catch (error) {
-      await client.query('rollback');
+      if (isConnectionLoss(error)) {
+        broken = error as Error;
+      } else {
+        await client.query('rollback');
+      }
       throw error;
     } finally {
-      client.release();
+      // A broken connection is destroyed instead of going back to the pool.
+      client.release(broken);
     }
   }
 
@@ -149,6 +189,11 @@ export class TestDb {
         detail: body.details ?? undefined,
         code: body.code,
       });
+    }
+    // Contract check (docs/API.md): every successful response of a documented RPC must parse with
+    // the strict protocol schema the app uses.
+    if (Object.hasOwn(RPC, name) && !CONTRACT_PENDING.has(name)) {
+      RPC[name as keyof typeof RPC].response.parse(r);
     }
     return r;
   }
@@ -200,11 +245,14 @@ export class TestDb {
 
   /** Captured broadcasts in send order, optionally only those of one topic. */
   async broadcasts(topic?: string): Promise<Broadcast[]> {
-    return this.sql<Broadcast>(
+    const rows = await this.sql<Broadcast>(
       `select id::int, topic, event, private, payload from realtime.messages
         where $1::text is null or topic = $1 order by id`,
       [topic ?? null],
     );
+    // Contract check: every broadcast is a valid protocol event ({ type, roomId, stateVersion, payload }).
+    for (const row of rows) parseRealtimeEvent(row.payload);
+    return rows;
   }
 
   async clearBroadcasts(): Promise<void> {

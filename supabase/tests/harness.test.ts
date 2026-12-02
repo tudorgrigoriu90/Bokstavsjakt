@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,7 +13,7 @@ import {
 } from './helpers/databases';
 import { applyMigrations, listMigrations } from './helpers/migrate';
 import { readTestSources, untestedFunctions } from './helpers/rpc-coverage';
-import { Clock, openTestDb } from './helpers/testdb';
+import { Clock, isConnectionLoss, openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
 
 let db: TestDb;
@@ -66,8 +67,18 @@ describe('shims', () => {
 
   it('realtime.send captures broadcasts and realtime.topic() reads the channel topic', async () => {
     await db.clearBroadcasts();
-    await db.sql(`select realtime.send('{"type":"x","roomId":"r","stateVersion":1,"payload":{}}', 'x', 'room:1', true),
-                         realtime.send('{"type":"y","roomId":"r","stateVersion":2,"payload":{}}', 'y', 'room:2', false)`);
+    const rid = randomUUID();
+    const event = (v: number) =>
+      JSON.stringify({
+        type: 'reaction',
+        roomId: rid,
+        stateVersion: v,
+        payload: { userId: rid, emoji: '🎉' },
+      });
+    await db.sql(
+      `select realtime.send($1, 'x', 'room:1', true), realtime.send($2, 'y', 'room:2', false)`,
+      [event(1), event(2)],
+    );
     const all = await db.broadcasts();
     expect(all.map((b) => [b.topic, b.event, b.private])).toEqual([
       ['room:1', 'x', true],
@@ -83,6 +94,9 @@ describe('shims', () => {
     await expect(
       db.asUser(uid, (q) => q(`select realtime.send('{}', 'x', 'room:1', true)`)),
     ).rejects.toThrow(/permission denied/);
+    // broadcasts() enforces the protocol: a malformed event fails the test that produced it.
+    await db.sql(`select realtime.send('{"type":"nope"}', 'nope', 'room:3', true)`);
+    await expect(db.broadcasts('room:3')).rejects.toThrow();
     await db.clearBroadcasts();
     expect(await db.broadcasts()).toEqual([]);
   });
@@ -212,6 +226,39 @@ describe('TestDb helpers', () => {
     const before = Date.now();
     expect(clock.advance(10).getTime()).toBeGreaterThanOrEqual(before + 10_000);
     expect(Math.abs(clock.set().getTime() - Date.now())).toBeLessThan(1000);
+  });
+
+  it('retries a transaction whose connection the server terminated (shared servers)', async () => {
+    let attempts = 0;
+    const rows = await db.admin(async (q) => {
+      attempts++;
+      if (attempts === 1) await q('select pg_terminate_backend(pg_backend_pid())');
+      return q('select 1 as one');
+    });
+    expect(rows).toEqual([{ one: 1 }]);
+    expect(attempts).toBe(2);
+    // It gives up after 3 attempts.
+    await expect(
+      db.admin((q) => q('select pg_terminate_backend(pg_backend_pid())')),
+    ).rejects.toMatchObject({ code: '57P01' });
+    expect(await db.sql('select 2 as two')).toEqual([{ two: 2 }]);
+    // An idle pooled connection killed from outside is dropped without crashing the run.
+    await Promise.all([db.sql('select pg_sleep(0.05)'), db.sql('select pg_sleep(0.05)')]);
+    await withClient('postgres', (c) =>
+      c.query('select pg_terminate_backend(pid) from pg_stat_activity where datname = $1', [
+        db.name,
+      ]),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(await db.sql('select 3 as three')).toEqual([{ three: 3 }]);
+  });
+
+  it('recognises connection-loss errors only', () => {
+    expect(isConnectionLoss({ code: '57P01' })).toBe(true);
+    expect(isConnectionLoss({ code: '08006' })).toBe(true);
+    expect(isConnectionLoss(new Error('Connection terminated unexpectedly'))).toBe(true);
+    expect(isConnectionLoss({ code: '23505', message: 'duplicate' })).toBe(false);
+    expect(isConnectionLoss({ code: 7 })).toBe(false);
   });
 
   it('rolls back a failing transaction', async () => {

@@ -104,14 +104,17 @@ describe('bj.broadcast / bj.publish_state', () => {
 
   it('other events carry the current version without bumping it', async () => {
     await db.clearBroadcasts();
-    await db.sql(`select bj.broadcast($1, 'reaction', '{"userId": "x", "emoji": "🎉"}')`, [roomId]);
+    await db.sql(
+      `select bj.broadcast($1, 'reaction', jsonb_build_object('userId', $2::text, 'emoji', '🎉'))`,
+      [roomId, member],
+    );
     const [m] = await db.broadcasts(`room:${roomId}`);
     assertEnvelope(m?.payload);
     expect(m?.payload).toEqual({
       type: 'reaction',
       roomId,
       stateVersion: 2,
-      payload: { userId: 'x', emoji: '🎉' },
+      payload: { userId: member, emoji: '🎉' },
     });
   });
 
