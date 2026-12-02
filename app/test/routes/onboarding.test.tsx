@@ -3,22 +3,32 @@ import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-librar
 
 import Home from '../../app/index';
 import OnboardingIntro from '../../app/onboarding/index';
+import OnboardingProfile from '../../app/onboarding/profile';
 import { useOnboarding } from '../../src/stores/onboarding';
-import { completeOnboarding, resetStores } from '../utils';
+import { completeOnboarding, fakeSupabase, resetStores, testProfile } from '../utils';
 
 afterEach(resetStores);
 
-const routes = { index: Home, 'onboarding/index': OnboardingIntro };
+const routes = {
+  index: Home,
+  'onboarding/index': OnboardingIntro,
+  'onboarding/profile': OnboardingProfile,
+};
 
-describe('first launch routing (BJ-133)', () => {
+describe('first launch routing (BJ-133, BJ-134)', () => {
   it('sends a first-time player to the intro, then home, and never again', async () => {
+    fakeSupabase({ update_profile: (p) => testProfile(p as object) });
     await renderRouter(routes, { initialUrl: '/' });
     expect(
       await screen.findByRole('header', { name: 'En bokstav. Åtta kategorier.' }),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('link', { name: 'Hoppa över' }));
+    expect(await screen.findByRole('header', { name: 'Vem är du?' })).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByLabelText('Smeknamn'), 'Åsa');
+    await fireEvent.press(screen.getByRole('button', { name: 'Fortsätt' }));
     expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
     expect(useOnboarding.getState().done.intro).toBe(true);
+    expect(useOnboarding.getState().done.profile).toBe(true);
   });
 
   it('goes straight home once onboarding is done', async () => {

@@ -1,5 +1,3 @@
-import { z } from 'zod';
-
 import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../../test/utils';
 import { ApiError, isNetworkMessage, toApiError } from './errors';
 import { ensureProfile, updateProfile } from './profile';
@@ -11,21 +9,21 @@ afterEach(() => {
   setSupabaseForTests(undefined);
 });
 
-const schemas = {
-  payload: z.strictObject({ a: z.number() }),
-  result: z.strictObject({ ok: z.literal(true) }),
-};
+const ROOM = '11111111-1111-4111-8111-111111111111';
 
 describe('callRpc', () => {
-  it('sends { p } and returns the validated result', async () => {
-    const fake = fakeSupabase({ do_it: () => ({ ok: true }) });
-    await expect(callRpc('do_it', { a: 1 }, schemas)).resolves.toEqual({ ok: true });
-    expect(fake.rpc).toHaveBeenCalledWith('do_it', { p: { a: 1 } });
+  it('sends { p } and returns the protocol-validated result', async () => {
+    const fake = fakeSupabase({ leave_room: () => ({ ok: true }) });
+    await expect(callRpc('leave_room', { roomId: ROOM })).resolves.toEqual({ ok: true });
+    expect(fake.rpc).toHaveBeenCalledWith('leave_room', { p: { roomId: ROOM } });
   });
 
   it('rejects an invalid payload before sending', async () => {
     const fake = fakeSupabase();
-    await expect(callRpc('do_it', { a: 1, extra: 2 } as never, schemas)).rejects.toMatchObject({
+    await expect(callRpc('leave_room', { roomId: ROOM, extra: 2 } as never)).rejects.toMatchObject({
+      code: 'invalid_payload',
+    });
+    await expect(callRpc('leave_room', { roomId: 'nope' })).rejects.toMatchObject({
       code: 'invalid_payload',
     });
     expect(fake.rpc).not.toHaveBeenCalled();
@@ -33,18 +31,18 @@ describe('callRpc', () => {
 
   it('maps server error codes', async () => {
     fakeSupabase({
-      do_it: () => {
+      leave_room: () => {
         throw rpcFailure('room_full', '{"max":10}');
       },
     });
-    const err = await callRpc('do_it', { a: 1 }, schemas).catch((e: unknown) => e);
+    const err = await callRpc('leave_room', { roomId: ROOM }).catch((e: unknown) => e);
     expect(err).toBeInstanceOf(ApiError);
     expect(err).toMatchObject({ code: 'room_full', detail: '{"max":10}' });
   });
 
   it('rejects a response that breaks the schema', async () => {
-    fakeSupabase({ do_it: () => ({ ok: true, secret: 1 }) });
-    await expect(callRpc('do_it', { a: 1 }, schemas)).rejects.toMatchObject({
+    fakeSupabase({ leave_room: () => ({ ok: true, secret: 1 }) });
+    await expect(callRpc('leave_room', { roomId: ROOM })).rejects.toMatchObject({
       code: 'invalid_response',
     });
   });
@@ -52,7 +50,16 @@ describe('callRpc', () => {
   it('maps thrown network failures', async () => {
     const fake = fakeSupabase();
     fake.rpc.mockRejectedValueOnce(new TypeError('Network request failed'));
-    await expect(callRpc('do_it', { a: 1 }, schemas)).rejects.toMatchObject({ code: 'network' });
+    await expect(callRpc('leave_room', { roomId: ROOM })).rejects.toMatchObject({
+      code: 'network',
+    });
+  });
+
+  it('reports an RPC the fake does not handle as unknown', async () => {
+    fakeSupabase();
+    await expect(callRpc('leave_room', { roomId: ROOM })).rejects.toMatchObject({
+      code: 'unknown',
+    });
   });
 });
 

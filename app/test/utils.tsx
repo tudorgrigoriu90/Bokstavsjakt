@@ -56,11 +56,12 @@ export const TEST_USER_ID = '00000000-0000-4000-8000-000000000001';
 export function testProfile(overrides: Partial<Profile> = {}): Profile {
   return {
     userId: TEST_USER_ID,
-    nickname: 'Spelare',
-    avatar: 'a01',
+    nickname: null,
+    avatar: null,
     ageConfirmed: false,
     showProBadge: true,
     settings: {},
+    createdAt: '2026-12-01T10:00:00.000Z',
     ...overrides,
   };
 }

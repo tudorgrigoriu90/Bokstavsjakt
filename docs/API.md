@@ -62,16 +62,6 @@ interface RoomSettings {
   lateJoinScore: 'zero' | 'lowest'; // default 'zero'
 }
 
-interface Profile {
-  // returned by ensure_profile / update_profile (the caller's own row only)
-  userId: string;
-  nickname: string; // 2–16 chars
-  avatar: string; // avatar id from @bokstavsjakt/content
-  ageConfirmed: boolean;
-  showProBadge: boolean;
-  settings: Record<string, unknown>; // synced client settings (json object)
-}
-
 interface PlayerView {
   userId: string;
   nickname: string;

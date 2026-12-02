@@ -6,6 +6,7 @@ import { useStoresHydrated } from './hydration';
 import {
   nextOnboardingRoute,
   nextOnboardingStep,
+  ONBOARDING_STEPS,
   ONBOARDING_STORAGE_KEY,
   useOnboarding,
 } from './onboarding';
@@ -18,6 +19,8 @@ describe('onboarding store', () => {
     expect(nextOnboardingStep(useOnboarding.getState())).toBe('intro');
     expect(nextOnboardingRoute(useOnboarding.getState())).toBe('/onboarding');
     useOnboarding.getState().complete('intro');
+    expect(nextOnboardingRoute(useOnboarding.getState())).toBe('/onboarding/profile');
+    for (const step of ONBOARDING_STEPS) useOnboarding.getState().complete(step);
     expect(nextOnboardingStep(useOnboarding.getState())).toBeNull();
     expect(nextOnboardingRoute(useOnboarding.getState())).toBeNull();
   });

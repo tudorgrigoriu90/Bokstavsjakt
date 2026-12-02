@@ -3,11 +3,12 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 /** First-launch steps in order (docs/design/01-onboarding.md). */
-export const ONBOARDING_STEPS = ['intro'] as const;
+export const ONBOARDING_STEPS = ['intro', 'profile'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 export const ONBOARDING_ROUTES: Record<OnboardingStep, string> = {
   intro: '/onboarding',
+  profile: '/onboarding/profile',
 };
 
 export interface OnboardingState {

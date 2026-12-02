@@ -523,7 +523,7 @@
 ### BJ-134 · Nickname and avatar picker screen
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-131, BJ-132
 - **Requirements:** FR-002
 - **Labels:** app · **Track:** APP
