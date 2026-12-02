@@ -1,0 +1,225 @@
+# Maträtter (svenska och internationella).
+Albóndigas
+Ärtsoppa
+Biff
+Biff Lindström
+Biff Rydberg
+Biffstroganoff
+Korv Stroganoff
+Blodpudding
+Blodplättar
+Bouillabaisse
+Burrito
+Bruna bönor
+Böllar
+Carbonara
+Pasta carbonara
+Ceviche
+Chili con carne
+Chop suey
+Couscous
+Curry
+Dal
+Dumplings
+Enchilada
+Falafel
+Fajitas
+Fiskbullar
+Fiskgratäng
+Fisksoppa
+Fish and chips
+Fläskkotlett
+Fläskfilé
+Fläsklägg
+Fläskpannkaka
+Flygande Jacob
+Fondue
+Frittata
+Gazpacho
+Gravlax
+Gravad lax
+Grillspett
+Gryta
+Gubbröra
+Gulasch
+Gyros
+Hamburgare
+Hasselbackspotatis
+Hummus
+Isterband
+Inlagd sill
+Jansons frestelse
+Julskinka
+Kalops
+Kåldolmar
+Kålpudding
+Kebab
+Kebabpizza
+Kroppkakor
+Kalvsylta
+Korv med bröd
+Korv med mos
+Köttbullar
+Köttfärslimpa
+Köttfärssås
+Lasagne
+Laxpudding
+Leverbiff
+Lövbiff
+Lutfisk
+Makaronilåda
+Makaroner och köttbullar
+Moussaka
+Nachos
+Nasi goreng
+Nässelsoppa
+Omelett
+Paella
+Pad thai
+Palt
+Pannbiff
+Pannkakor
+Pannkaka
+Pasta
+Pasta bolognese
+Spaghetti bolognese
+Pastasallad
+Pierogi
+Pitepalt
+Pizza
+Plankstek
+Pyttipanna
+Pytt i panna
+Quesadilla
+Quiche
+Ramen
+Raggmunk
+Ratatouille
+Renskav
+Rotmos
+Risgrynsgröt
+Risotto
+Räkmacka
+Räksallad
+Rårakor
+Sashimi
+Schnitzel
+Wienerschnitzel
+Sjömansbiff
+Skagenröra
+Smörgåstårta
+Sushi
+Surströmming
+Sill och potatis
+Stekt strömming
+Strömmingsflundror
+Stuvade makaroner
+Tacos
+Tapas
+Tikka masala
+Kycklinggryta
+Kyckling tikka masala
+Tortilla
+Toast skagen
+Tom yum
+Wallenbergare
+Wok
+Ärtsoppa med fläsk
+Älggryta
+Äggröra
+Ugnspannkaka
+Fiskpinnar
+Kycklingklubbor
+Kålpudding
+Pölsa
+Sotare
+Tunnbrödsrulle
+Rotfruktsgratäng
+Potatisgratäng
+Potatismos
+Lax med potatis
+Fläsk och löksås
+Stekt fläsk med löksås
+Kroppkaka
+Krabbsallad
+Nudlar
+Nudelsoppa
+Pho
+Bibimbap
+Kimchi
+Teriyaki
+Tempura
+Gyoza
+Dim sum
+Vårrullar
+Biryani
+Samosa
+Naan
+Shakshuka
+Tabbouleh
+Börek
+Lahmacun
+Kofta
+Souvlaki
+Pastitsio
+Tzatziki
+Bruschetta
+Calzone
+Gnocchi
+Ravioli
+Tortellini
+Polenta
+Minestrone
+Boeuf bourguignon
+Coq au vin
+Crêpes
+Croque monsieur
+Raclette
+Gulaschsoppa
+Borsjtj
+Pelmeni
+Blini
+Hotdog
+Club sandwich
+Caesarsallad
+Pulled pork
+Revbensspjäll
+Spareribs
+Mac and cheese
+Chicken nuggets
+Poke bowl
+Buddha bowl
+Tagine
+Jambalaya
+Gumbo
+Empanada
+Arepa
+Feijoada
+Clam chowder
+Kalvstek
+Oxfilé
+Älgstek
+Viltgryta
+Rådjursstek
+Renstek
+Kokt torsk
+Torskrygg
+Lax i ugn
+Sill
+Matjessill
+Löjrom
+Rimmad oxbringa
+Kalvfrikassé
+Kycklingsallad
+Soppa
+Grönsakssoppa
+Tomatsoppa
+Potatissoppa
+Svampsoppa
+Ostsoppa
+Fruktsoppa
+Nyponsoppa
+Blåbärssoppa
+Mannagrynsgröt
+Havregrynsgröt
+Gröt

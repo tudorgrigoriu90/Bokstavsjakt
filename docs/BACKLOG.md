@@ -1225,7 +1225,7 @@
 ### BJ-210 · Dictionary content pipeline (`pipeline/`): reproducible build, versioned compressed bundles, source/licence/date/count metadata, profanity filter, ≤ 6 MB
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-121, BJ-230
 - **Requirements:** CNT-1, CNT-3, CNT-4, CNT-5, NFR-PERF-5, LEG-5
 - **Labels:** content, pipeline · **Track:** CONTENT

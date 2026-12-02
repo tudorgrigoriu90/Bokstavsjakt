@@ -58,3 +58,11 @@ export {
   type QuickPhrase,
   type ReactionEmoji,
 } from './phrases';
+export {
+  DICTIONARY_FORMAT,
+  dictionaryLicenceEntries,
+  getDictionary,
+  isKnownWord,
+  parseDictionaryBundle,
+  type DictionaryBundle,
+} from './dictionaries';

@@ -142,7 +142,7 @@ describe('LicensesScreen', () => {
 
   it('renders the real generated licence data by default', async () => {
     await render(<LicensesScreen onBack={jest.fn()} />);
-    expect(screen.getByText('Folkkonst avatar set')).toBeOnTheScreen();
+    expect(screen.getByText('Nunito Sans (UI text)')).toBeOnTheScreen();
   });
 
   it('groupLicences orders groups and sorts titles', () => {

@@ -1,0 +1,181 @@
+# Huvudstäder på svenska.
+Abu Dhabi
+Abuja
+Accra
+Addis Abeba
+Alger
+Amman
+Amsterdam
+Andorra la Vella
+Ankara
+Antananarivo
+Asjchabad
+Asmara
+Astana
+Asunción
+Aten
+Bagdad
+Baku
+Bamako
+Bangkok
+Bangui
+Banjul
+Beirut
+Belgrad
+Berlin
+Bern
+Bisjkek
+Bissau
+Bogotá
+Brasília
+Bratislava
+Brazzaville
+Bridgetown
+Bryssel
+Budapest
+Buenos Aires
+Bukarest
+Caracas
+Chișinău
+Colombo
+Conakry
+Dakar
+Damaskus
+Dhaka
+Dili
+Djibouti
+Doha
+Dodoma
+Dublin
+Dusjanbe
+Freetown
+Gaborone
+Georgetown
+Guatemala City
+Hanoi
+Harare
+Havanna
+Helsingfors
+Honiara
+Islamabad
+Jakarta
+Jerevan
+Jerusalem
+Juba
+Kabul
+Kampala
+Katmandu
+Khartoum
+Kiev
+Kyiv
+Kigali
+Kingston
+Kinshasa
+Kuala Lumpur
+Kuwait City
+Köpenhamn
+La Paz
+Libreville
+Lilongwe
+Lima
+Lissabon
+Ljubljana
+Lomé
+London
+Luanda
+Lusaka
+Luxemburg
+Madrid
+Malabo
+Male
+Managua
+Manama
+Manila
+Maputo
+Maseru
+Mbabane
+Mexico City
+Minsk
+Mogadishu
+Monaco
+Monrovia
+Montevideo
+Moroni
+Moskva
+Muskat
+Nairobi
+Nassau
+Nay Pyi Taw
+New Delhi
+Niamey
+Nicosia
+Nouakchott
+Nuuk
+Oslo
+Ottawa
+Ouagadougou
+Panama City
+Paramaribo
+Paris
+Peking
+Phnom Penh
+Podgorica
+Port Louis
+Port Moresby
+Port of Spain
+Porto-Novo
+Prag
+Praia
+Pretoria
+Priština
+Pyongyang
+Quito
+Rabat
+Reykjavik
+Riga
+Riyadh
+Rom
+Roseau
+San José
+San Marino
+San Salvador
+Sanaa
+Santiago
+Santo Domingo
+Sarajevo
+Seoul
+Singapore
+Skopje
+Sofia
+Stockholm
+Suva
+Tallinn
+Tasjkent
+Tbilisi
+Tegucigalpa
+Teheran
+Thimphu
+Tirana
+Tokyo
+Tórshavn
+Tripoli
+Tunis
+Ulan Bator
+Vaduz
+Valletta
+Vatikanstaten
+Victoria
+Vientiane
+Vilnius
+Warszawa
+Washington
+Wellington
+Windhoek
+Yamoussoukro
+Yaoundé
+Zagreb
+Canberra
+Cardiff
+Edinburgh
+Belfast
+Mariehamn

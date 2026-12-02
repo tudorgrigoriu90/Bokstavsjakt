@@ -1,0 +1,43 @@
+# Sveriges 21 län, med och utan ordet "län".
+Stockholms län
+Stockholm
+Uppsala län
+Uppsala
+Södermanlands län
+Södermanland
+Östergötlands län
+Östergötland
+Jönköpings län
+Jönköping
+Kronobergs län
+Kronoberg
+Kalmar län
+Kalmar
+Gotlands län
+Gotland
+Blekinge län
+Blekinge
+Skåne län
+Skåne
+Hallands län
+Halland
+Västra Götalands län
+Västra Götaland
+Värmlands län
+Värmland
+Örebro län
+Örebro
+Västmanlands län
+Västmanland
+Dalarnas län
+Dalarna
+Gävleborgs län
+Gävleborg
+Västernorrlands län
+Västernorrland
+Jämtlands län
+Jämtland
+Västerbottens län
+Västerbotten
+Norrbottens län
+Norrbotten

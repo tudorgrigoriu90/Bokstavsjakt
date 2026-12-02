@@ -6,7 +6,7 @@
       "entry": ["scripts/*.mjs", "web/assets/*.js"]
     },
     "packages/content": {
-      "entry": ["src/index.ts", "scripts/*.ts"],
+      "entry": ["scripts/*.ts"],
       "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
     },
     "packages/*": {
@@ -20,6 +20,10 @@
     "supabase": {
       "entry": ["tests/**/*.test.ts"],
       "project": ["tests/**/*.ts"]
+    },
+    "pipeline": {
+      "entry": ["test/**/*.test.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts"]
     }
   }
 }

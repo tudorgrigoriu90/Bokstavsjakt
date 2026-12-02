@@ -1,4 +1,5 @@
 import { AVATARS } from './avatars';
+import { dictionaryLicenceEntries } from './dictionaries';
 import type { LicenceEntry } from './licences';
 import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
@@ -15,7 +16,7 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
     url: 'https://github.com/googlefonts/rubik',
     retrieved: '2026-12-01',
     count: null,
-    status: 'planned',
+    status: 'shipped',
     obligations: 'Bundled unmodified; the OFL text ships with the font files.',
   },
   {
@@ -27,7 +28,7 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
     url: 'https://github.com/googlefonts/NunitoSans',
     retrieved: '2026-12-01',
     count: null,
-    status: 'planned',
+    status: 'shipped',
     obligations: 'Bundled unmodified; the OFL text ships with the font files.',
   },
   {
@@ -88,4 +89,8 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
 ];
 
 /** Every licence entry the app's licence screen and `docs/LICENSES.md` show. */
-export const LICENCE_ENTRIES: readonly LicenceEntry[] = [...MANUAL_ENTRIES, ...CONTENT_ENTRIES];
+export const LICENCE_ENTRIES: readonly LicenceEntry[] = [
+  ...MANUAL_ENTRIES,
+  ...CONTENT_ENTRIES,
+  ...dictionaryLicenceEntries('sv'),
+];

@@ -1,0 +1,66 @@
+# Svampar (svenska namn).
+Kantarell
+Trattkantarell
+Svart trumpetsvamp
+Karljohan
+Stensopp
+Björksopp
+Aspsopp
+Tegelsopp
+Sandsopp
+Smörsopp
+Örsopp
+Champinjon
+Ängschampinjon
+Snöbollschampinjon
+Flugsvamp
+Röd flugsvamp
+Vit flugsvamp
+Lömsk flugsvamp
+Panterflugsvamp
+Kremla
+Mandelkremla
+Matkremla
+Riska
+Blodriska
+Pepparriska
+Fårticka
+Fjällig taggsvamp
+Blek taggsvamp
+Taggsvamp
+Murkla
+Stenmurkla
+Toppmurkla
+Tryffel
+Shiitake
+Ostronskivling
+Fjällskivling
+Stolt fjällskivling
+Puffbolle
+Jätteröksvamp
+Röksvamp
+Kragskivling
+Honungsskivling
+Sotriska
+Rödgul trumpetsvamp
+Gul taggsvamp
+Ticka
+Fnöskticka
+Björkticka
+Svavelticka
+Ostronmussling
+Toppig giftspindling
+Spindling
+Trådskivling
+Hätta
+Bläcksvamp
+Fjällig bläcksvamp
+Slemskivling
+Vaxskivling
+Musseron
+Rödskivling
+Sommarmusseron
+Gulkremla
+Smörkremla
+Mjölskivling
+Grönkremla

@@ -1,0 +1,99 @@
+# Drycker.
+Vatten
+Kranvatten
+Mineralvatten
+Kolsyrat vatten
+Mjölk
+Filmjölk
+Kärnmjölk
+Havremjölk
+Sojamjölk
+Mandelmjölk
+Kaffe
+Bryggkaffe
+Espresso
+Cappuccino
+Latte
+Caffè latte
+Macchiato
+Americano
+Mocka
+Kokkaffe
+Iskaffe
+Te
+Grönt te
+Svart te
+Rooibos
+Kamomillte
+Örtte
+Chai
+Iste
+Varm choklad
+Chokladmjölk
+O'boy
+Juice
+Apelsinjuice
+Äppeljuice
+Smoothie
+Saft
+Saftblandning
+Lemonad
+Läsk
+Cola
+Sockerdricka
+Julmust
+Påskmust
+Must
+Trocadero
+Pommac
+Ingefärsdricka
+Energidryck
+Sportdryck
+Proteinshake
+Milkshake
+Fläderblomsaft
+Lingondricka
+Svagdricka
+Kvass
+Kombucha
+Kefir
+Yoghurtdryck
+Buljong
+Kakao
+Tonic
+Sodavatten
+Fruktsoda
+Rabarberdricka
+Hallonsoda
+Ayran
+Lassi
+Bubbelte
+Matcha
+Yerba mate
+Glögg
+Alkoholfri glögg
+Öl
+Lättöl
+Folköl
+Cider
+Vin
+Rödvin
+Vitt vin
+Rosévin
+Champagne
+Mousserande vin
+Sake
+Mjöd
+Punsch
+Akvavit
+Brännvin
+Vodka
+Whisky
+Gin
+Rom
+Konjak
+Tequila
+Likör
+Snaps
+Glühwein
+Sangria

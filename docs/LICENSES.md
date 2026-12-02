@@ -15,7 +15,7 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **URL:** https://github.com/googlefonts/NunitoSans
 - **Retrieved:** 2026-12-01
 - **Items:** n/a
-- **Status:** planned (not shipped yet)
+- **Status:** shipped
 - **Obligations:** Bundled unmodified; the OFL text ships with the font files.
 
 ### Rubik (headings, letter reveal, buttons)
@@ -26,7 +26,7 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **URL:** https://github.com/googlefonts/rubik
 - **Retrieved:** 2026-12-01
 - **Items:** n/a
-- **Status:** planned (not shipped yet)
+- **Status:** shipped
 - **Obligations:** Bundled unmodified; the OFL text ships with the font files.
 
 ## Avatars
@@ -93,4 +93,346 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **URL:** n/a
 - **Retrieved:** 2026-12-01
 - **Items:** 170
+- **Status:** shipped
+
+## Dictionaries
+
+### Dictionary sv/bakverk (vd19564bd6c24)
+
+- **Id:** `dict.sv.bakverk`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 105
+- **Status:** shipped
+
+### Dictionary sv/bar (vc3dbc0a85f11)
+
+- **Id:** `dict.sv.bar`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 39
+- **Status:** shipped
+
+### Dictionary sv/blomma (v78dbcbd7a2c5)
+
+- **Id:** `dict.sv.blomma`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 106
+- **Status:** shipped
+
+### Dictionary sv/djur (v97977e237cb2)
+
+- **Id:** `dict.sv.djur`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 593
+- **Status:** shipped
+
+### Dictionary sv/dryck (v7f804fd331c0)
+
+- **Id:** `dict.sv.dryck`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 98
+- **Status:** shipped
+
+### Dictionary sv/fagel (v76e16cb0d975)
+
+- **Id:** `dict.sv.fagel`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 150
+- **Status:** shipped
+
+### Dictionary sv/farg (v3cc9162f1ca6)
+
+- **Id:** `dict.sv.farg`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 100
+- **Status:** shipped
+
+### Dictionary sv/fisk (vd526ce81b20b)
+
+- **Id:** `dict.sv.fisk`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 86
+- **Status:** shipped
+
+### Dictionary sv/fordon (vb19815fdcce4)
+
+- **Id:** `dict.sv.fordon`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 114
+- **Status:** shipped
+
+### Dictionary sv/fornamn (vb3a2c1479b44)
+
+- **Id:** `dict.sv.fornamn`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 476
+- **Status:** shipped
+
+### Dictionary sv/frukt (vc8c8f8dec9de)
+
+- **Id:** `dict.sv.frukt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 76
+- **Status:** shipped
+
+### Dictionary sv/gronsak (vd31030e5abf8)
+
+- **Id:** `dict.sv.gronsak`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 86
+- **Status:** shipped
+
+### Dictionary sv/grundamne (v571f4ed5af99)
+
+- **Id:** `dict.sv.grundamne`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 118
+- **Status:** shipped
+
+### Dictionary sv/hundras (v82e65a7bba17)
+
+- **Id:** `dict.sv.hundras`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 102
+- **Status:** shipped
+
+### Dictionary sv/huvudstad (v3f50cd305c85)
+
+- **Id:** `dict.sv.huvudstad`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 180
+- **Status:** shipped
+
+### Dictionary sv/insekt (v7d4fdb112a72)
+
+- **Id:** `dict.sv.insekt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 87
+- **Status:** shipped
+
+### Dictionary sv/instrument (v06abc538d597)
+
+- **Id:** `dict.sv.instrument`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 101
+- **Status:** shipped
+
+### Dictionary sv/klader (v47e0cd5c1c8a)
+
+- **Id:** `dict.sv.klader`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 128
+- **Status:** shipped
+
+### Dictionary sv/kommun (v58a056865896)
+
+- **Id:** `dict.sv.kommun`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 290
+- **Status:** shipped
+
+### Dictionary sv/kroppsdel (vcb5a65293536)
+
+- **Id:** `dict.sv.kroppsdel`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 121
+- **Status:** shipped
+
+### Dictionary sv/krydda (vc969e609c598)
+
+- **Id:** `dict.sv.krydda`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 75
+- **Status:** shipped
+
+### Dictionary sv/lan (va15641d4b076)
+
+- **Id:** `dict.sv.lan`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 42
+- **Status:** shipped
+
+### Dictionary sv/land (vffc27dceb0ee)
+
+- **Id:** `dict.sv.land`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 210
+- **Status:** shipped
+
+### Dictionary sv/landskap (ve6f718f80a12)
+
+- **Id:** `dict.sv.landskap`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 25
+- **Status:** shipped
+
+### Dictionary sv/matratt (v0f59f69bb227)
+
+- **Id:** `dict.sv.matratt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 223
+- **Status:** shipped
+
+### Dictionary sv/sport (va40593f246d0)
+
+- **Id:** `dict.sv.sport`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 156
+- **Status:** shipped
+
+### Dictionary sv/sprak (v7751d8c24b1d)
+
+- **Id:** `dict.sv.sprak`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 125
+- **Status:** shipped
+
+### Dictionary sv/stad (v10bc71941228)
+
+- **Id:** `dict.sv.stad`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 922
+- **Status:** shipped
+
+### Dictionary sv/svamp (v7b51f4bf29ce)
+
+- **Id:** `dict.sv.svamp`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 65
+- **Status:** shipped
+
+### Dictionary sv/svensk-ort (vc17f784d80a4)
+
+- **Id:** `dict.sv.svensk-ort`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 502
+- **Status:** shipped
+
+### Dictionary sv/trad (v5731e6b947f7)
+
+- **Id:** `dict.sv.trad`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 83
+- **Status:** shipped
+
+### Dictionary sv/vatten (v11f0876a0cec)
+
+- **Id:** `dict.sv.vatten`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 160
+- **Status:** shipped
+
+### Dictionary sv/vaxt (veb4281a52bff)
+
+- **Id:** `dict.sv.vaxt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 508
+- **Status:** shipped
+
+### Dictionary sv/yrke (v8bd627bac3c4)
+
+- **Id:** `dict.sv.yrke`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 273
 - **Status:** shipped

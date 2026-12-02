@@ -1,0 +1,161 @@
+# Floder, åar och sjöar (Sverige och världen) med svenska namn.
+Vänern
+Vättern
+Mälaren
+Hjälmaren
+Storsjön
+Siljan
+Torneträsk
+Hornavan
+Uddjaur
+Bolmen
+Åsnen
+Sommen
+Glan
+Roxen
+Runn
+Orsasjön
+Ströms Vattudal
+Ringsjön
+Vombsjön
+Immeln
+Stora Le
+Mien
+Möckeln
+Unden
+Tåkern
+Övre Fryken
+Fryken
+Kallsjön
+Ånnsjön
+Malgomaj
+Akkajaure
+Satisjaure
+Stora Lulevatten
+Virihaure
+Vojmsjön
+Dellen
+Ljusnan
+Ljungan
+Indalsälven
+Ångermanälven
+Umeälven
+Vindelälven
+Skellefteälven
+Piteälven
+Luleälven
+Kalixälven
+Torneälven
+Muonioälven
+Dalälven
+Österdalälven
+Västerdalälven
+Klarälven
+Göta älv
+Nissan
+Ätran
+Lagan
+Viskan
+Helge å
+Emån
+Motala ström
+Fyrisån
+Norrström
+Svartån
+Kävlingeån
+Rönne å
+Byälven
+Testeboån
+Gideälven
+Öreälven
+Moälven
+Lögdeälven
+Rickleån
+Byskeälven
+Ammerån
+Faxälven
+Juktån
+Ume älv
+Donau
+Rhen
+Rhône
+Seine
+Loire
+Themsen
+Elbe
+Oder
+Wisła
+Weichsel
+Volga
+Don
+Dnepr
+Ural
+Ob
+Jenisej
+Lena
+Amur
+Jangtze
+Gula floden
+Mekong
+Ganges
+Indus
+Brahmaputra
+Eufrat
+Tigris
+Nilen
+Kongofloden
+Niger
+Zambezi
+Limpopo
+Orange
+Amazonfloden
+Paraná
+Orinoco
+Mississippi
+Missouri
+Colorado
+Rio Grande
+Hudson
+Yukon
+Sankt Lawrencefloden
+Mackenzie
+Tejo
+Douro
+Ebro
+Po
+Tibern
+Arno
+Main
+Mosel
+Inn
+Glomma
+Tana
+Kemi älv
+Ladoga
+Onega
+Saimen
+Päijänne
+Peipus
+Bajkalsjön
+Kaspiska havet
+Aralsjön
+Victoriasjön
+Tanganyikasjön
+Malawisjön
+Tchadsjön
+Titicacasjön
+Övre sjön
+Michigansjön
+Huronsjön
+Eriesjön
+Ontariosjön
+Genèvesjön
+Bodensjön
+Gardasjön
+Comosjön
+Lago Maggiore
+Balaton
+Loch Ness
+Döda havet
+Galileiska sjön
+Tonle Sap

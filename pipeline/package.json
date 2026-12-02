@@ -1,0 +1,19 @@
+{
+  "name": "@bokstavsjakt/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible dictionary content pipeline (PRD §10.1, CNT-1…CNT-5): seed lists → versioned bundles + SQL seed.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "jest --coverage",
+    "build": "tsx src/cli.ts build",
+    "fetch:wikidata": "tsx src/cli.ts fetch-wikidata"
+  },
+  "dependencies": {
+    "@bokstavsjakt/content": "0.1.0",
+    "@bokstavsjakt/game-core": "0.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
