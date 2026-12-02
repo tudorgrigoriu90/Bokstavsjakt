@@ -208,7 +208,7 @@
 ### BJ-110 · game-core: category scoring (10/5/0, optional 15 sole survivor), round/game totals, shared placements + vectors
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-106, BJ-109
 - **Requirements:** §6.7, FR-052
 - **Labels:** core · **Track:** CORE

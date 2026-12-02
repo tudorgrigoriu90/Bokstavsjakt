@@ -27,3 +27,18 @@ export { createCryptoRng, createSeededRng, drawLetter } from './letterDraw';
 export type { LetterDraw, RandomInt } from './letterDraw';
 export { decideValidity, reportsNeededToInvalidate } from './validity';
 export type { AutoInvalid, InvalidReason, ValidityDecision, ValidityInput } from './validity';
+export {
+  POINTS_SHARED,
+  POINTS_SOLE_SURVIVOR,
+  POINTS_UNIQUE,
+  rankPlayers,
+  scoreCategory,
+  sumRows,
+} from './scoring';
+export type {
+  CategoryAnswer,
+  CategoryScore,
+  RankedPlayer,
+  RankInput,
+  ScoringOptions,
+} from './scoring';

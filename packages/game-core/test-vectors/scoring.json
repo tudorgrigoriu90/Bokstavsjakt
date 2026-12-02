@@ -1,0 +1,274 @@
+{
+  "description": "Scoring (PRD §6.7, BJ-110). scoreCategory: answers of one category in a fixed player order, each { text, valid } where valid is the decideValidity result. Only valid answers are grouped (groupDuplicates over valid answers; invalid ones are left out, so they never make a valid answer shared). A valid answer alone in its group scores 10, in a group of 2+ scores 5; invalid or empty scores 0. With soleSurvivorBonus, when exactly one answer in the category is valid it scores 15. groups lists the valid groups (members are input indices). totals: element-wise sum of equal-length rows (round total = sum over categories, game total = sum over rounds). rank: sort by total descending, ties keep input order and share the place (50, 50, 40 → 1, 1, 3).",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "all unique valid answers score 10",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Örebro", "valid": true },
+          { "text": "Östersund", "valid": true }
+        ]
+      },
+      "expected": {
+        "points": [10, 10],
+        "groups": [
+          { "key": "örebro", "members": [0] },
+          { "key": "östersund", "members": [1] }
+        ]
+      }
+    },
+    {
+      "name": "shared answers score 5, unique scores 10",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Malmö", "valid": true },
+          { "text": "Mora", "valid": true },
+          { "text": "malmö", "valid": true }
+        ]
+      },
+      "expected": {
+        "points": [5, 10, 5],
+        "groups": [
+          { "key": "malmö", "members": [0, 2] },
+          { "key": "mora", "members": [1] }
+        ]
+      }
+    },
+    {
+      "name": "typo-tolerant duplicate is shared (Göteborg / Goteborg)",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Göteborg", "valid": true },
+          { "text": "Goteborg", "valid": true }
+        ]
+      },
+      "expected": { "points": [5, 5], "groups": [{ "key": "göteborg", "members": [0, 1] }] }
+    },
+    {
+      "name": "Malmö and Malmo are both unique",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Malmö", "valid": true },
+          { "text": "Malmo", "valid": false },
+          { "text": "Mjölby", "valid": true }
+        ]
+      },
+      "expected": {
+        "points": [10, 0, 10],
+        "groups": [
+          { "key": "malmö", "members": [0] },
+          { "key": "mjölby", "members": [2] }
+        ]
+      }
+    },
+    {
+      "name": "an invalid duplicate does not make a valid answer shared",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Ölstad", "valid": true },
+          { "text": "Ölstad", "valid": false },
+          { "text": "Örebro", "valid": true }
+        ]
+      },
+      "expected": {
+        "points": [10, 0, 10],
+        "groups": [
+          { "key": "ölstad", "members": [0] },
+          { "key": "örebro", "members": [2] }
+        ]
+      }
+    },
+    {
+      "name": "PRD §18: reported answer scores 0, the other stays 10",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Örebro", "valid": true },
+          { "text": "Ölstad", "valid": false },
+          { "text": "Östhammar", "valid": true },
+          { "text": "Ödeshög", "valid": true },
+          { "text": "Ösmo", "valid": true }
+        ]
+      },
+      "expected": {
+        "points": [10, 0, 10, 10, 10],
+        "groups": [
+          { "key": "örebro", "members": [0] },
+          { "key": "östhammar", "members": [2] },
+          { "key": "ödeshög", "members": [3] },
+          { "key": "ösmo", "members": [4] }
+        ]
+      }
+    },
+    {
+      "name": "empty answers score 0",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "", "valid": false },
+          { "text": "Lund", "valid": true },
+          { "text": "", "valid": false }
+        ]
+      },
+      "expected": { "points": [0, 10, 0], "groups": [{ "key": "lund", "members": [1] }] }
+    },
+    {
+      "name": "sole survivor scores 15 when the bonus is on",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": true,
+        "answers": [
+          { "text": "", "valid": false },
+          { "text": "Lund", "valid": true },
+          { "text": "Kalmar", "valid": false }
+        ]
+      },
+      "expected": { "points": [0, 15, 0], "groups": [{ "key": "lund", "members": [1] }] }
+    },
+    {
+      "name": "sole survivor scores 10 when the bonus is off",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "", "valid": false },
+          { "text": "Lund", "valid": true }
+        ]
+      },
+      "expected": { "points": [0, 10], "groups": [{ "key": "lund", "members": [1] }] }
+    },
+    {
+      "name": "bonus on but two valid answers: no 15",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": true,
+        "answers": [
+          { "text": "Lund", "valid": true },
+          { "text": "Luleå", "valid": true }
+        ]
+      },
+      "expected": {
+        "points": [10, 10],
+        "groups": [
+          { "key": "lund", "members": [0] },
+          { "key": "luleå", "members": [1] }
+        ]
+      }
+    },
+    {
+      "name": "bonus on, two players share the only valid answer: 5 each",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": true,
+        "answers": [
+          { "text": "Lund", "valid": true },
+          { "text": "lund", "valid": true },
+          { "text": "Lima", "valid": false }
+        ]
+      },
+      "expected": { "points": [5, 5, 0], "groups": [{ "key": "lund", "members": [0, 1] }] }
+    },
+    {
+      "name": "chain A~B~C is one shared group (OQ-26)",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": [
+          { "text": "Stockholm", "valid": true },
+          { "text": "Stockholmm", "valid": true },
+          { "text": "Stockholmmm", "valid": true }
+        ]
+      },
+      "expected": { "points": [5, 5, 5], "groups": [{ "key": "stockholm", "members": [0, 1, 2] }] }
+    },
+    {
+      "name": "valid flag on a blank answer still scores 0",
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": true,
+        "answers": [{ "text": "  ", "valid": true }]
+      },
+      "expected": { "points": [0], "groups": [] }
+    },
+    {
+      "name": "no answers",
+      "input": { "op": "scoreCategory", "soleSurvivorBonus": false, "answers": [] },
+      "expected": { "points": [], "groups": [] }
+    },
+    {
+      "name": "round total sums categories per player",
+      "input": {
+        "op": "totals",
+        "rows": [
+          [10, 5, 0],
+          [5, 5, 15],
+          [0, 10, 10]
+        ]
+      },
+      "expected": [15, 20, 25]
+    },
+    { "name": "totals of no rows", "input": { "op": "totals", "rows": [] }, "expected": [] },
+    {
+      "name": "ties share a place (50, 50, 40 → 1, 1, 3)",
+      "input": {
+        "op": "rank",
+        "players": [
+          { "userId": "a", "total": 50 },
+          { "userId": "b", "total": 40 },
+          { "userId": "c", "total": 50 }
+        ]
+      },
+      "expected": [
+        { "userId": "a", "total": 50, "rank": 1 },
+        { "userId": "c", "total": 50, "rank": 1 },
+        { "userId": "b", "total": 40, "rank": 3 }
+      ]
+    },
+    {
+      "name": "all tied",
+      "input": {
+        "op": "rank",
+        "players": [
+          { "userId": "a", "total": 0 },
+          { "userId": "b", "total": 0 }
+        ]
+      },
+      "expected": [
+        { "userId": "a", "total": 0, "rank": 1 },
+        { "userId": "b", "total": 0, "rank": 1 }
+      ]
+    },
+    {
+      "name": "tie in the middle (90, 70, 70, 60 → 1, 2, 2, 4)",
+      "input": {
+        "op": "rank",
+        "players": [
+          { "userId": "d", "total": 60 },
+          { "userId": "c", "total": 70 },
+          { "userId": "a", "total": 90 },
+          { "userId": "b", "total": 70 }
+        ]
+      },
+      "expected": [
+        { "userId": "a", "total": 90, "rank": 1 },
+        { "userId": "c", "total": 70, "rank": 2 },
+        { "userId": "b", "total": 70, "rank": 2 },
+        { "userId": "d", "total": 60, "rank": 4 }
+      ]
+    },
+    { "name": "no players", "input": { "op": "rank", "players": [] }, "expected": [] }
+  ]
+}
