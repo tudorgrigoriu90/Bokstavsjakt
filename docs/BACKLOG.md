@@ -341,7 +341,7 @@
 ### BJ-118 · Design tokens (Folkkonst) light + dark theme, bundled Rubik + Nunito Sans, core components (Button with offset shadow, LetterTile, TopBar with wheat stripe, Card, TextField)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-117
 - **Requirements:** §9.2, NFR-ACC-2
 - **Labels:** app, design · **Track:** APP
