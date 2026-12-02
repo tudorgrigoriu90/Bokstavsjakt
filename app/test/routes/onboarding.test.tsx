@@ -3,6 +3,7 @@ import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-librar
 
 import Home from '../../app/index';
 import OnboardingIntro from '../../app/onboarding/index';
+import OnboardingAge from '../../app/onboarding/age';
 import OnboardingProfile from '../../app/onboarding/profile';
 import { useOnboarding } from '../../src/stores/onboarding';
 import { completeOnboarding, fakeSupabase, resetStores, testProfile } from '../utils';
@@ -13,6 +14,7 @@ const routes = {
   index: Home,
   'onboarding/index': OnboardingIntro,
   'onboarding/profile': OnboardingProfile,
+  'onboarding/age': OnboardingAge,
 };
 
 describe('first launch routing (BJ-133, BJ-134)', () => {
@@ -26,9 +28,12 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
     expect(await screen.findByRole('header', { name: 'Vem är du?' })).toBeOnTheScreen();
     await fireEvent.changeText(screen.getByLabelText('Smeknamn'), 'Åsa');
     await fireEvent.press(screen.getByRole('button', { name: 'Fortsätt' }));
+    expect(await screen.findByRole('header', { name: 'Hur gammal är du?' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Jag är yngre än 13' }));
     expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
     expect(useOnboarding.getState().done.intro).toBe(true);
     expect(useOnboarding.getState().done.profile).toBe(true);
+    expect(useOnboarding.getState().done.age).toBe(true);
   });
 
   it('goes straight home once onboarding is done', async () => {

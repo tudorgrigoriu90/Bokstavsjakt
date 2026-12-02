@@ -86,6 +86,19 @@ export const useSession = create<SessionState>()((set, get) => ({
   setProfile: (profile) => set({ profile }),
 }));
 
+/**
+ * FR-005 / LEG-2: only players who confirmed they are 13 or older get free-text chat, public rooms,
+ * analytics and crash reporting. Unknown (no profile yet) counts as not confirmed.
+ */
+export function isAgeConfirmed(state: Pick<SessionState, 'profile'>): boolean {
+  return state.profile?.ageConfirmed === true;
+}
+
+/** Hook form of `isAgeConfirmed` for screens (chat mode picker, public rooms, consent). */
+export function useAgeConfirmed(): boolean {
+  return useSession(isAgeConfirmed);
+}
+
 /** Test hook. */
 export function resetSessionForTests(): void {
   clearRetry();

@@ -539,7 +539,7 @@
 ### BJ-135 · Age confirmation (13+) and its effects on chat/public rooms
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (app done)
 - **Depends on:** BJ-133
 - **Requirements:** FR-005, LEG-2, FR-080
 - **Labels:** app, backend · **Track:** APP+DB
