@@ -743,7 +743,7 @@
 ### BJ-155 · `get_room_snapshot` RPC + `bj.broadcast` helper (realtime.send) with state_version
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-150, BJ-113
 - **Requirements:** §12.3, NFR-REL-2, NFR-REL-3
 - **Labels:** backend, realtime · **Track:** DB
