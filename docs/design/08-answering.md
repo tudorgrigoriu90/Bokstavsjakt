@@ -65,7 +65,7 @@
   field with ⚠ icon, field border `color.dangerText`; still allowed (soft warning).
 - **STOPP rule:** `all_filled` / `half_filled` → button disabled until met, with the matching hint
   text above it; `time_only` → no button, `answering.timeOnly` caption in its place.
-- **Last 10 s:** timer bar turns `color.primary`, seconds shown in bold; one gentle haptic at 10 s
+- **Last 10 s:** timer bar turns `color.timerLow`, seconds shown in bold; one gentle haptic at 10 s
   (if haptics on). No sound spam.
 - **Offline:** banner `answering.offline`; typing continues; submission retries with the same
   idempotency key when back (NFR-REL-1).

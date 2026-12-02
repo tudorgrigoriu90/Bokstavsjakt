@@ -7,7 +7,10 @@ and sets `accessibilityRole`. Every interactive component has a hit area ≥ 48 
 ## Tokens
 
 The token names used across `docs/design/`. Values for light and dark live in
-`docs/design/tokens.json` (BJ-123); the light values below are the PRD §9.2 values.
+[tokens.json](tokens.json) (the app imports it); the light values below are the PRD §9.2 values,
+dark values are in [dark-theme.md](dark-theme.md). Besides the rows below, `color.link`
+(links; `#234E8C` light) and `color.timerLow` (timer fill in the last 10 s; `#B3261E` light) exist
+because their dark values differ from `secondary` / `primary`.
 
 | Token                                                      | Light                               | Use                                                         |
 | ---------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------- |
@@ -59,7 +62,7 @@ The token names used across `docs/design/`. Values for light and dark live in
 | `secondary` | `color.accent`   | `color.onAccent`   | `color.outline`, hard    | Alternative main action         |
 | `tertiary`  | `color.surface`  | `color.text`       | `color.outline`, none    | Cancel, less important actions  |
 | `danger`    | `color.dangerBg` | `color.dangerText` | `color.dangerText`, none | Leave room, delete data         |
-| `link`      | transparent      | `color.secondary`  | none (underlined)        | "Läs mer", inline links         |
+| `link`      | transparent      | `color.link`       | none (underlined)        | "Läs mer", inline links         |
 
 - Label: `font.heading` 700, `fontSize.h3`, sentence case in copy, rendered **uppercase** only for
   `primary` and `secondary` (style, not copy — screen readers read the copy).
@@ -158,7 +161,7 @@ Small pill, `radius.pill`, height 24 dp (hit area not required unless tappable),
 - **Toggle row**: 56 dp row, label left, native `Switch` right (track `color.secondary` when on).
 - **Stepper**: `−` / value / `+`, 48 dp buttons, for rounds and max players.
 - **ProgressBar / Timer**: 12 dp, track `color.surfaceAlt`, fill `color.accent`, outline
-  `border.thin`; the last 10 s fill `color.primary` and the remaining seconds are shown as text.
+  `border.thin`; the last 10 s fill `color.timerLow` and the remaining seconds are shown as text.
 - **Sheet / Dialog**: `color.surface`, `radius.lg` top corners, scrim `color.scrim` at 72 %. Actions
   stacked at the bottom (primary last, nearest the thumb).
 - **Snackbar**: bottom, above the primary button, `color.text` background / `color.background` text,

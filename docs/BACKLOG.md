@@ -422,7 +422,7 @@
 ### BJ-123 · Dark theme design story (folk-blue background, wheat/red accents) with contrast table
 
 - **Type:** Task · **Priority:** Medium · **Phase:** 0 · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-122
 - **Requirements:** §9.2, NFR-ACC-2
 - **Labels:** design · **Track:** DOCS

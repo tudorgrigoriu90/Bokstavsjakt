@@ -1,7 +1,59 @@
 // Tests for scripts/check-docs.mjs (run by `node --test` from scripts/verify.sh).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkAdr, checkWireframe, checkDesignIndex, findCompetitorNames } from '../check-docs.mjs';
+import {
+  checkAdr,
+  checkWireframe,
+  checkDesignIndex,
+  findCompetitorNames,
+  contrastRatio,
+  checkTokens,
+  contrastTable,
+} from '../check-docs.mjs';
+
+test('contrastRatio matches known WCAG values', () => {
+  assert.equal(contrastRatio('#000000', '#FFFFFF'), 21);
+  assert.equal(contrastRatio('#FFFFFF', '#FFFFFF'), 1);
+  // PRD §9.2 quotes white on Dalaröd as "≈ 6.6:1"; the exact WCAG value is 6.54.
+  assert.equal(contrastRatio('#FFFFFF', '#B3261E').toFixed(2), '6.54');
+  assert.equal(contrastRatio('#777777', '#FFFFFF'), contrastRatio('#FFFFFF', '#777777'));
+});
+
+const TOKENS = {
+  color: {
+    light: { text: '#2A1E17', background: '#F7F1E6', muted: '#BBBBBB' },
+    dark: { text: '#F7F1E6', background: '#13233D', muted: '#555555' },
+  },
+  contrastPairs: [{ fg: 'text', bg: 'background', min: 4.5, use: 'Body text' }],
+};
+
+test('checkTokens passes when every declared pair meets its minimum in both themes', () => {
+  assert.deepEqual(checkTokens(TOKENS), []);
+});
+
+test('checkTokens reports failing pairs, unknown tokens and bad hex values', () => {
+  const failing = structuredClone(TOKENS);
+  failing.contrastPairs.push({ fg: 'muted', bg: 'background', min: 4.5, use: 'x' });
+  failing.contrastPairs.push({ fg: 'nope', bg: 'background', min: 3, use: 'x' });
+  failing.color.dark.text = 'white';
+  const problems = checkTokens(failing).join('\n');
+  assert.match(problems, /light: muted on background/);
+  assert.match(problems, /dark: muted on background/);
+  assert.match(problems, /nope/);
+  assert.match(problems, /dark\.text/);
+});
+
+test('checkTokens requires both themes to define the same token names', () => {
+  const t = structuredClone(TOKENS);
+  delete t.color.dark.muted;
+  assert.match(checkTokens(t).join('\n'), /dark.*muted/);
+});
+
+test('contrastTable renders one markdown row per pair and theme', () => {
+  const table = contrastTable(TOKENS);
+  assert.match(table, /\| Body text \| `text` on `background` \| 4\.5 \| /);
+  assert.equal(table.split('\n').length, 3);
+});
 
 const GOOD_ADR = `# ADR 0001: Something
 

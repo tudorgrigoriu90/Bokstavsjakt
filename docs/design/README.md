@@ -6,6 +6,8 @@ its file in the same push.
 
 | File                           | What                                                                   |
 | ------------------------------ | ---------------------------------------------------------------------- |
+| [tokens.json](tokens.json)     | Design tokens, light + dark — **the app imports this file** (BJ-118)   |
+| [dark-theme.md](dark-theme.md) | Dark theme rationale, token values and the computed contrast table     |
 | [components.md](components.md) | Core components: Button, LetterTile, TopBar, TextField, Card, Badge, … |
 | [copy-sv.md](copy-sv.md)       | Tone of voice, Swedish copy rules, i18n key conventions                |
 
