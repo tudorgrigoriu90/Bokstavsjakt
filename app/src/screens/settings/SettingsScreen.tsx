@@ -7,6 +7,7 @@ import { Text } from '@/components/Text';
 import { ToggleRow } from '@/components/ToggleRow';
 import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
+import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import {
   useSettings,
@@ -105,7 +106,11 @@ export function SettingsScreen({
       <ToggleRow
         label={t('settings.haptics')}
         value={s.haptics}
-        onChange={(haptics) => s.update({ haptics })}
+        onChange={(haptics) => {
+          s.update({ haptics });
+          // A short pulse confirms that vibration is on (BJ-333).
+          if (haptics) void haptic('tap');
+        }}
       />
       <ToggleRow
         label={t('settings.reduceMotion')}

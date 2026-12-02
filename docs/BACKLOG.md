@@ -1656,7 +1656,7 @@
 ### BJ-333 · Sounds (CC0) and haptics with Settings toggles
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (app done; CC0 sound files pending from CONTENT, OQ-39)
 - **Depends on:** BJ-250, BJ-121
 - **Requirements:** §9.2, FR-110, LEG-5
 - **Labels:** app, content · **Track:** APP+CONTENT

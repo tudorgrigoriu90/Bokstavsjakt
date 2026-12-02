@@ -64,6 +64,8 @@ describe('SettingsScreen', () => {
     });
     expect(screen.queryByText('Följer telefonens inställning tills du ändrar här.')).toBeNull();
     expect(screen.getByRole('switch', { name: 'Minska rörelser' })).toBeChecked();
+    await fireEvent(screen.getByRole('switch', { name: 'Vibration' }), 'valueChange', true);
+    expect(useSettings.getState().haptics).toBe(true);
   });
 
   it('chooses the theme', async () => {
