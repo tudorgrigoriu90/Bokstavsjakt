@@ -358,7 +358,7 @@
 ### BJ-119 · i18n framework (sv default, en) with typed keys + CI hard-coded-string check
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-117
 - **Requirements:** FR-160, §9.4
 - **Labels:** app, i18n · **Track:** APP
