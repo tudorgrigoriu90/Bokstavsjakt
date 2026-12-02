@@ -12,6 +12,7 @@ import {
   markdownLinks,
   checkRequiredDocs,
   checkQaChecklist,
+  checkListing,
 } from '../check-docs.mjs';
 
 test('contrastRatio matches known WCAG values', () => {
@@ -197,4 +198,27 @@ test('checkRequiredDocs needs each required doc to exist and be linked from READ
   );
   assert.match(problems, /README\.md does not link docs\/RELEASE\.md/);
   assert.match(problems, /missing docs\/X\.md/);
+});
+const listing = (title, short, full) =>
+  `# L\n\n## Titel\n\n\`\`\`text\n${title}\n\`\`\`\n\n## Kort beskrivning\n\n\`\`\`text\n${short}\n\`\`\`\n\n## Fullständig beskrivning\n\n\`\`\`text\n${full}\n\`\`\`\n`;
+const FULL = 'Inga reklamavbrott. https://x/integritet support@bokstavsjakt.se';
+
+test('checkListing accepts a listing within the Play limits with the required phrases', () => {
+  assert.deepEqual(checkListing(listing('Bokstavsjakt', 'Ordspel', FULL)), []);
+});
+
+test('checkListing enforces the Play length limits in characters (å counts as one)', () => {
+  const problems = checkListing(listing('Å'.repeat(31), 'x'.repeat(81), FULL)).join('\n');
+  assert.match(problems, /Titel" is 31 characters \(max 30\)/);
+  assert.match(problems, /Kort beskrivning" is 81/);
+  assert.deepEqual(checkListing(listing('Å'.repeat(30), 'x'.repeat(80), FULL)), []);
+});
+
+test('checkListing requires the no-ads claim, support e-mail and policy link, and no competitors', () => {
+  const problems = checkListing(listing('T', 'S', 'Bättre än Stopots!')).join('\n');
+  assert.match(problems, /inga reklamavbrott/);
+  assert.match(problems, /support@/);
+  assert.match(problems, /integritet/);
+  assert.match(problems, /stopots/);
+  assert.match(checkListing('# nothing').join('\n'), /missing "## Titel"/);
 });

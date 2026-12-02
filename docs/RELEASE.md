@@ -52,7 +52,7 @@ main (verify green) ──► internal testing ──► closed testing ──�
 | 10  | **Cost** review: `docs/COSTS.md` up to date, usage < 70 % of every limit                        | [COSTS.md](COSTS.md), usage dashboard                      |
 | 11  | Licences: `docs/LICENSES.md` regenerated and shown in "Om appen / Licenser"                     | LEG-5                                                      |
 | 12  | Invariants: no ad SDK, no upsell in game screens, server-authoritative scoring, original IP     | PRD §14.13                                                 |
-| 13  | Store listing, screenshots, data-safety form and content rating up to date (Director)           | `docs/store/`                                              |
+| 13  | Store listing, screenshots, data-safety form and content rating up to date (Director)           | [store/listing-sv.md](store/listing-sv.md)                 |
 | 14  | Swedish changelog written from the template                                                     | [store/changelog-template.md](store/changelog-template.md) |
 | 15  | `app_config.min_version` / `recommended_version` planned (raise only after 100 % rollout)       | NFR-REL-6                                                  |
 

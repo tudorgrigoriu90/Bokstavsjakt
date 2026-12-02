@@ -228,6 +228,36 @@ export function checkQaChecklist(text) {
   return problems;
 }
 
+// ── Store listing (BJ-302, PRD §4, §1.1, FR-095) ─────────────────────────────────────────
+const LISTING_LIMITS = { Titel: 30, 'Kort beskrivning': 80, 'Fullständig beskrivning': 4000 };
+
+/** Text of the ```text block under each "## <heading>" of the listing file. */
+export function listingSections(text) {
+  const out = {};
+  for (const m of text.matchAll(/^## (.+)\n+```text\n([\s\S]*?)\n```/gm)) {
+    out[m[1].trim()] = m[2] ?? '';
+  }
+  return out;
+}
+
+/** @param {string} text docs/store/listing-sv.md */
+export function checkListing(text) {
+  const problems = [];
+  const sections = listingSections(text);
+  for (const [name, max] of Object.entries(LISTING_LIMITS)) {
+    const body = sections[name];
+    if (body === undefined) problems.push(`listing: missing "## ${name}" with a text block`);
+    else if ([...body].length > max) {
+      problems.push(`listing: "${name}" is ${[...body].length} characters (max ${max})`);
+    }
+  }
+  const full = sections['Fullständig beskrivning'] ?? '';
+  for (const phrase of ['inga reklamavbrott', 'support@bokstavsjakt.se', '/integritet']) {
+    if (!full.toLowerCase().includes(phrase)) problems.push(`listing: full text lacks "${phrase}"`);
+  }
+  for (const n of findCompetitorNames(text)) problems.push(`listing: mentions "${n}"`);
+  return problems;
+}
 /** Runs every check against the repository rooted at `root`. */
 export function checkRepo(root) {
   const problems = [];
@@ -273,6 +303,12 @@ export function checkRepo(root) {
   problems.push(...checkRequiredDocs(read('README.md'), REQUIRED_DOCS, exists));
   if (exists('docs/QA-CHECKLIST.md'))
     problems.push(...checkQaChecklist(read('docs/QA-CHECKLIST.md')));
+  if (exists('docs/store/listing-sv.md')) {
+    problems.push(...checkListing(read('docs/store/listing-sv.md')));
+  }
+  for (const f of mdFiles.filter((p) => p.startsWith('docs/store/'))) {
+    for (const n of findCompetitorNames(read(f))) problems.push(`${f}: mentions "${n}"`);
+  }
   return problems;
 }
 

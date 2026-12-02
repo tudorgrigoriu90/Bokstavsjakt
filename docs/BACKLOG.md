@@ -1954,7 +1954,7 @@
 ### BJ-302 · Store listing (sv) with ASO keywords, screenshots, no competitor names; Director approves
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (draft ready, Director approval pending)
 - **Assignee:** Claude Code (build) + Director (approval/console steps)
 - **Depends on:** BJ-191
 - **Requirements:** §4 ASO, §1.1, FR-095
