@@ -1641,7 +1641,7 @@
 ### BJ-253 · Om appen: version, privacy, terms, licences, contact
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-121
 - **Requirements:** FR-113, LEG-5, FR-095
 - **Labels:** app · **Track:** APP

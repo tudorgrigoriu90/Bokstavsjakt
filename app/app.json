@@ -19,7 +19,9 @@
     },
     "plugins": ["expo-router", "expo-font"],
     "extra": {
-      "pagesDomain": "tudorgrigoriu90.github.io"
+      "pagesDomain": "tudorgrigoriu90.github.io",
+      "pagesBaseUrl": "https://tudorgrigoriu90.github.io/Bokstavsjakt",
+      "contactEmail": "support@bokstavsjakt.se"
     }
   }
 }

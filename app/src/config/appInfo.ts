@@ -1,0 +1,57 @@
+import Constants from 'expo-constants';
+
+import type { Language } from '../stores/settings';
+
+/**
+ * App facts shown in "Om appen" (FR-113, BJ-253): version/build, the GitHub Pages policy links
+ * (BJ-120: `/integritet`, `/privacy`, `/villkor`, `/terms`) and the contact address (FR-095).
+ * Values come from `app.json` (`version`, `android.versionCode`, `extra.pagesBaseUrl`,
+ * `extra.contactEmail`).
+ */
+export interface AppInfo {
+  version: string;
+  build: string;
+  contactEmail: string;
+  privacyUrl: (language: Language) => string;
+  termsUrl: (language: Language) => string;
+}
+
+/** Placeholder until the Director confirms the real address (OQ in docs/OPEN-QUESTIONS.md). */
+export const CONTACT_EMAIL_PLACEHOLDER = 'support@bokstavsjakt.se';
+const DEFAULT_PAGES_BASE_URL = 'https://tudorgrigoriu90.github.io/Bokstavsjakt';
+
+interface ExpoConfigLike {
+  version?: string;
+  android?: { versionCode?: number };
+  ios?: { buildNumber?: string };
+  extra?: Record<string, unknown>;
+}
+
+function str(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim() !== '' ? value.trim() : undefined;
+}
+
+export function readAppInfo(config: ExpoConfigLike | null | undefined): AppInfo {
+  const extra = config?.extra ?? {};
+  const base = str(extra.pagesBaseUrl);
+  const pagesBase = (base?.startsWith('https://') ? base : DEFAULT_PAGES_BASE_URL).replace(
+    /\/+$/,
+    '',
+  );
+  const email = str(extra.contactEmail);
+  const versionCode = config?.android?.versionCode;
+  const build =
+    versionCode !== undefined ? String(versionCode) : (str(config?.ios?.buildNumber) ?? 'dev');
+  return {
+    version: str(config?.version) ?? '0.0.0',
+    build,
+    contactEmail: email?.includes('@') ? email : CONTACT_EMAIL_PLACEHOLDER,
+    privacyUrl: (language) => `${pagesBase}/${language === 'sv' ? 'integritet' : 'privacy'}`,
+    termsUrl: (language) => `${pagesBase}/${language === 'sv' ? 'villkor' : 'terms'}`,
+  };
+}
+
+/** The running app's info (reads the bundled Expo config). */
+export function getAppInfo(): AppInfo {
+  return readAppInfo(Constants.expoConfig as ExpoConfigLike | null);
+}
