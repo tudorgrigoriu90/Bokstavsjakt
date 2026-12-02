@@ -104,3 +104,5 @@ export {
   ROOM_CODE_ALPHABET,
   ROOM_CODE_LENGTH,
 } from './roomCode';
+export { buildShareText, formatShareDate, SHARE_TITLE, shareSquare } from './share';
+export type { ShareInput, ShareSquare } from './share';

@@ -85,6 +85,7 @@ describe('parseLanguageDefinition rejects bad data', () => {
     neverFold: [],
     folding: {},
     articles: [],
+    monthsShort: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
   };
 
   it('accepts the minimal definition', () => {
@@ -117,6 +118,8 @@ describe('parseLanguageDefinition rejects bad data', () => {
     ['article with space', { ...base, articles: ['de la'] }],
     ['article upper-case', { ...base, articles: ['The'] }],
     ['empty article', { ...base, articles: [''] }],
+    ['11 month names', { ...base, monthsShort: base.monthsShort.slice(1) }],
+    ['empty month name', { ...base, monthsShort: ['', ...base.monthsShort.slice(1)] }],
   ])('%s', (_name, data) => {
     expect(() => parseLanguageDefinition(data)).toThrow(/Invalid language definition/);
   });

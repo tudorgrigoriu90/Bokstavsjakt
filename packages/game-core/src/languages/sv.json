@@ -153,5 +153,19 @@
     "ż": "z",
     "ž": "z"
   },
-  "articles": ["en", "ett", "the"]
+  "articles": ["en", "ett", "the"],
+  "monthsShort": [
+    "jan",
+    "feb",
+    "mars",
+    "apr",
+    "maj",
+    "juni",
+    "juli",
+    "aug",
+    "sep",
+    "okt",
+    "nov",
+    "dec"
+  ]
 }

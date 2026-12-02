@@ -1,0 +1,46 @@
+{
+  "description": "buildShareText(input, language) (FR-075, BJ-217). '<title> <day> <month> · <letter> · <total> p <squares>'. Squares per category: 🟩 for ≥ 10 p, 🟨 for 1–9 p, ⬜ for 0 p. total defaults to the sum of points. A YYYY-MM-DD date is used as-is; a timestamp is shown in the language time zone (sv: Europe/Stockholm) with the language's short month names.",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "FR-075 example",
+      "input": { "date": "2026-12-01", "letter": "Ö", "points": [10, 10, 7, 0, 15, 10, 5, 5] },
+      "expected": "Bokstavsjakt 1 dec · Ö · 62 p 🟩🟩🟨⬜🟩🟩🟨🟨"
+    },
+    {
+      "name": "all empty",
+      "input": { "date": "2026-03-09", "letter": "A", "points": [0, 0, 0] },
+      "expected": "Bokstavsjakt 9 mars · A · 0 p ⬜⬜⬜"
+    },
+    {
+      "name": "daily rarity points 4 and 7 are yellow",
+      "input": { "date": "2026-05-17", "letter": "M", "points": [4, 7, 10] },
+      "expected": "Bokstavsjakt 17 maj · M · 21 p 🟨🟨🟩"
+    },
+    {
+      "name": "explicit game total",
+      "input": { "date": "2026-06-06", "letter": "S", "points": [10, 5], "total": 230 },
+      "expected": "Bokstavsjakt 6 juni · S · 230 p 🟩🟨"
+    },
+    {
+      "name": "no categories",
+      "input": { "date": "2026-07-04", "letter": "B", "points": [] },
+      "expected": "Bokstavsjakt 4 juli · B · 0 p"
+    },
+    {
+      "name": "late evening UTC is the next day in Stockholm (winter, UTC+1)",
+      "input": { "date": "2026-12-01T23:30:00Z", "letter": "Å", "points": [10] },
+      "expected": "Bokstavsjakt 2 dec · Å · 10 p 🟩"
+    },
+    {
+      "name": "summer time (UTC+2) crosses the month",
+      "input": { "date": "2026-06-30T22:30:00Z", "letter": "Ä", "points": [5] },
+      "expected": "Bokstavsjakt 1 juli · Ä · 5 p 🟨"
+    },
+    {
+      "name": "timestamp with offset",
+      "input": { "date": "2026-01-15T08:00:00+01:00", "letter": "K", "points": [0, 10] },
+      "expected": "Bokstavsjakt 15 jan · K · 10 p ⬜🟩"
+    }
+  ]
+}

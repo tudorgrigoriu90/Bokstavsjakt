@@ -22,6 +22,8 @@ export interface LanguageDefinition {
   readonly folding: Readonly<Record<string, string>>;
   /** Lower-case leading articles removed for comparison only (PRD §6.5 step 4). */
   readonly articles: readonly string[];
+  /** Short month names January…December for dates such as the share card ("1 dec"). */
+  readonly monthsShort: readonly string[];
 }
 
 /** Built-in languages. Add a code here together with its JSON file. */
@@ -105,6 +107,11 @@ export function parseLanguageDefinition(data: unknown): LanguageDefinition {
     }
   }
 
+  const monthsShort = requireStringArray(data, 'monthsShort');
+  if (monthsShort.length !== 12 || monthsShort.some((m) => m.length === 0)) {
+    fail('monthsShort must list 12 non-empty names');
+  }
+
   return Object.freeze({
     code,
     locale,
@@ -114,6 +121,7 @@ export function parseLanguageDefinition(data: unknown): LanguageDefinition {
     neverFold: Object.freeze(neverFold),
     folding: Object.freeze(folding),
     articles: Object.freeze(articles),
+    monthsShort: Object.freeze(monthsShort),
   });
 }
 
