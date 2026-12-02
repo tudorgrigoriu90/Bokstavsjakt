@@ -47,6 +47,10 @@ The shims are applied **before** the migrations, only in tests:
   `extensions` (Supabase's layout), e.g. `extensions.gen_random_bytes(…)`, `extensions.crypt(…)`.
 - `pg_cron` exists on Supabase but not in plain Postgres: migrations only create the extension
   when `pg_available_extensions` lists it and then call `cron.schedule` (the shim in tests).
+- End every migration with `call bj.lockdown();`: it re-enables RLS on every public table,
+  strips write grants from `anon`/`authenticated`, revokes `bj.*` functions from PUBLIC/anon and
+  grants every `public` function (all of them are RPCs) to `authenticated` only (Postgres and
+  Supabase grant new functions to PUBLIC/anon by default, which per-schema defaults cannot undo).
 - Every table in `public` has RLS enabled and no write grants for `anon`/`authenticated`; reads
   are granted per table and column only where a policy needs them. All writes go through RPCs.
 - Public RPCs are `public.<name>(p jsonb) returns jsonb`, `security definer`, `set search_path = ''`,
@@ -59,7 +63,8 @@ The shims are applied **before** the migrations, only in tests:
 const db = await openTestDb();            // fresh database copied from the run's template
 afterAll(() => db.close());               // drops it
 
-const uid = await db.createUser();        // auth.users row (+ profile once BJ-115 is in)
+const uid = await db.createUser({ nickname: 'Alva' }); // auth.users + profiles row
+await db.grant(uid, 'pro', 'pack_jul');   // active entitlements (default: 'pro')
 await db.rpc(uid, 'create_room', { settings });          // public.create_room(p) as uid
 const err = await db.rpcError(uid, 'join_room', { code }); // { code, detail, sqlState }
 await db.asUser(uid, (q) => q('select * from rooms'));   // role authenticated + JWT claims
@@ -77,3 +82,21 @@ await db.clearBroadcasts();
 
 Every public SQL function must be called by some test (`tests/harness.test.ts` fails otherwise),
 and every documented error code of an RPC has a test.
+
+## Shared internal helpers (`bj.*`, reuse them in new RPCs)
+
+| Helper                                                                | Purpose                                                     |
+| --------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `bj.now()`                                                            | Server time (test clock aware). Never use `now()` in logic. |
+| `bj.raise(code, detail jsonb?)`                                       | Raise an API.md §5 error code.                              |
+| `bj.require_uid()`                                                    | `auth.uid()` or `not_authenticated`.                        |
+| `bj.check_payload(p, allowed[], required[])`                          | Strict keys (`invalid_payload`).                            |
+| `bj.p_text / p_uuid / p_int / p_bool / p_text_array(p, key)`          | Typed payload getters (`invalid_payload` on wrong type).    |
+| `bj.config_int(key, field, default)`                                  | Read `app_config` (e.g. `limits`).                          |
+| `bj.rate_limit_check(uid, action, scope, max, window)` / `_record`    | Sliding-window rate limits (`rate_limited`).                |
+| `bj.idempotent_get(uid, rpc, key)` / `bj.idempotent_put(…, response)` | Stored responses for idempotency keys.                      |
+| `bj.ensure_profile_row(uid)`, `bj.check_not_banned(uid)`              | Profile with defaults; `banned`.                            |
+| `bj.has_pro(uid)`, `bj.owned_packs(uid)`                              | Entitlements (`pro`, `pack_<id>`, `all_packs`).             |
+| `bj.contains_profanity(text)`, `bj.mask_profanity(text)`              | Profanity (stubs over `profanity_terms` until BJ-230).      |
+| `bj.is_room_member(room)`, `bj.round_answers_visible(round)`          | RLS policy helpers (executable by `authenticated`).         |
+| `call bj.lockdown()`                                                  | Privilege baseline; last statement of every migration.      |

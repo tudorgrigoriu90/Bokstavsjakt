@@ -292,7 +292,7 @@
 ### BJ-115 · DB schema for all §12.2 tables, RLS enabled deny-by-default on every table, grants
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-114
 - **Requirements:** §12.2, NFR-SEC-1
 - **Labels:** backend, sql, security · **Track:** DB

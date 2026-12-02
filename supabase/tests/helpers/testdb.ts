@@ -12,6 +12,12 @@ export type Query = <R extends QueryResultRow = QueryResultRow>(
   params?: unknown[],
 ) => Promise<R[]>;
 
+export interface NewProfile {
+  nickname?: string;
+  avatar?: string;
+  ageConfirmed?: boolean;
+}
+
 /** A captured `realtime.send` call (see tests/shims/02_realtime.sql). */
 export interface Broadcast {
   id: number;
@@ -144,11 +150,37 @@ export class TestDb {
     throw new Error(`expected ${name} to fail, but it returned ${JSON.stringify(result)}`);
   }
 
-  /** Creates an anonymous auth user and returns its id. */
-  async createUser(): Promise<string> {
+  /**
+   * Creates an anonymous auth user plus its profile row and returns the user id. The nickname
+   * defaults to a unique "P<6 hex>".
+   */
+  async createUser(profile: NewProfile = {}): Promise<string> {
     const id = randomUUID();
-    await this.sql('insert into auth.users (id) values ($1)', [id]);
+    await this.admin(async (q) => {
+      await q('insert into auth.users (id) values ($1)', [id]);
+      await q(
+        'insert into public.profiles (id, nickname, avatar, age_confirmed) values ($1, $2, $3, $4)',
+        [
+          id,
+          profile.nickname ?? `P${id.slice(0, 6)}`,
+          profile.avatar ?? 'a01',
+          profile.ageConfirmed ?? true,
+        ],
+      );
+    });
     return id;
+  }
+
+  /** Grants the Pro entitlement (and optionally packs) the way the purchase webhook will. */
+  async grant(uid: string, ...productIds: string[]): Promise<void> {
+    for (const productId of productIds.length ? productIds : ['pro']) {
+      await this.sql(
+        `insert into public.entitlements (user_id, product_id, active, source)
+         values ($1, $2, true, 'test')
+         on conflict (user_id, product_id) do update set active = true`,
+        [uid, productId],
+      );
+    }
   }
 
   /** Captured broadcasts in send order, optionally only those of one topic. */
