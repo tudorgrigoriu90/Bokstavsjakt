@@ -1,0 +1,5806 @@
+{
+  "description": "validateSettings(settings, context) (FR-020, FR-028, FR-061, §8.2, BJ-112). context = { isPro, ownedPacks, allPacks?, categoryPacks? (category id → pack id) }. Returns { ok: true } or the first problem in field order (language, maxPlayers, rounds, timePreset, stopRule, letters, categories (count; per category: name, duplicate name, custom, id, dict; then custom limit; then packs), reviewTimer, hostOverride, chatMode, soleSurvivorBonus, lateJoinScore) as { ok: false, code, path }. Category names: 2–30 code points, no surrounding whitespace, unique by NFC + collapsed whitespace + locale lower-case (Å ≠ A). The first case's settings are DEFAULT_SETTINGS.",
+  "language": "sv",
+  "cases": [
+    {
+      "name": "defaults are valid for a free host",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "defaults are valid for a Pro host",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": true,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "2 players is the minimum",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 2,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "1 player is invalid",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 1,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "maxPlayers"
+      }
+    },
+    {
+      "name": "11 players without Pro",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 11,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "pro_required",
+        "path": "maxPlayers"
+      }
+    },
+    {
+      "name": "50 players without Pro (PRD §18)",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 50,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "pro_required",
+        "path": "maxPlayers"
+      }
+    },
+    {
+      "name": "50 players with Pro",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 50,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": true,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "51 players even with Pro",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 51,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": true,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "maxPlayers"
+      }
+    },
+    {
+      "name": "fractional players",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 4.5,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "maxPlayers"
+      }
+    },
+    {
+      "name": "unknown language",
+      "input": {
+        "settings": {
+          "language": "xx",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "language"
+      }
+    },
+    {
+      "name": "1 round",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 1,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "20 rounds",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 20,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "0 rounds",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 0,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "rounds"
+      }
+    },
+    {
+      "name": "21 rounds",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 21,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "rounds"
+      }
+    },
+    {
+      "name": "time preset snabb",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "snabb",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "time preset lugn",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "lugn",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "time preset mycket_lugn",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "mycket_lugn",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "unknown time preset",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "turbo",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "timePreset"
+      }
+    },
+    {
+      "name": "stop rule half_filled",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "half_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "stop rule time_only",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "time_only",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "unknown stop rule",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "never",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "stopRule"
+      }
+    },
+    {
+      "name": "single letter pool",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": ["Ö"],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "empty letter pool",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "letters"
+      }
+    },
+    {
+      "name": "letter outside the alphabet",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": ["A", "Ü"],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "letters"
+      }
+    },
+    {
+      "name": "3 categories",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "2 categories",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories"
+      }
+    },
+    {
+      "name": "15 categories",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.0",
+              "name": "Frukt",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.1",
+              "name": "Fisk",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.2",
+              "name": "Fågel",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.3",
+              "name": "Film",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.4",
+              "name": "Bok",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.5",
+              "name": "Sport",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.6",
+              "name": "Märke",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "16 categories",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.0",
+              "name": "Frukt",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.1",
+              "name": "Fisk",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.2",
+              "name": "Fågel",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.3",
+              "name": "Film",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.4",
+              "name": "Bok",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.5",
+              "name": "Sport",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.6",
+              "name": "Märke",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "lib.x",
+              "name": "Godis",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories"
+      }
+    },
+    {
+      "name": "3 custom categories for a free host",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Glass",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Bil",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Spel",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "4 custom categories for a free host",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Glass",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Bil",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Spel",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Hund",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "custom_category_limit",
+        "path": "categories"
+      }
+    },
+    {
+      "name": "4 custom categories for a Pro host",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Glass",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Bil",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Spel",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Hund",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": true,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "category name of 1 character",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "X",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.name"
+      }
+    },
+    {
+      "name": "category name of 2 characters",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Öl",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "category name of 30 characters",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "ÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅÅ",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "category name of 31 characters",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.name"
+      }
+    },
+    {
+      "name": "category name with surrounding spaces",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": " Glass ",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.name"
+      }
+    },
+    {
+      "name": "duplicate name differing only in case",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "STAD",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.name"
+      }
+    },
+    {
+      "name": "duplicate name Å vs å",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Åsna",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "åsna",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.4.name"
+      }
+    },
+    {
+      "name": "Å and A names are different",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Ål",
+              "custom": true,
+              "dict": null
+            },
+            {
+              "id": null,
+              "name": "Al",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "custom flag not a boolean",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "lib.g",
+              "name": "Glass",
+              "custom": "no",
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.custom"
+      }
+    },
+    {
+      "name": "custom category with an id",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "x",
+              "name": "Glass",
+              "custom": true,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.id"
+      }
+    },
+    {
+      "name": "library category without an id",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": null,
+              "name": "Glass",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.id"
+      }
+    },
+    {
+      "name": "empty dictionary type",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "lib.g",
+              "name": "Glass",
+              "custom": false,
+              "dict": ""
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "categories.3.dict"
+      }
+    },
+    {
+      "name": "pack category not owned",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "melodifestivalen.artist",
+              "name": "Mello-artist",
+              "custom": false,
+              "dict": "artist"
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": true,
+          "ownedPacks": [],
+          "categoryPacks": {
+            "melodifestivalen.artist": "melodifestivalen"
+          }
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "pack_required",
+        "path": "categories.3"
+      }
+    },
+    {
+      "name": "pack category owned",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "melodifestivalen.artist",
+              "name": "Mello-artist",
+              "custom": false,
+              "dict": "artist"
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": ["melodifestivalen"],
+          "categoryPacks": {
+            "melodifestivalen.artist": "melodifestivalen"
+          }
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "pack category with \"Alla paket\"",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "melodifestivalen.artist",
+              "name": "Mello-artist",
+              "custom": false,
+              "dict": "artist"
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": [],
+          "allPacks": true,
+          "categoryPacks": {
+            "melodifestivalen.artist": "melodifestivalen"
+          }
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "review timer 10",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 10,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "review timer 30",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 30,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "review timer 0",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 0,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "review timer 15",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 15,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "reviewTimer"
+      }
+    },
+    {
+      "name": "host override on",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": true,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "host override not a boolean",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": "yes",
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "hostOverride"
+      }
+    },
+    {
+      "name": "chat mode off",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "off",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "chat mode free",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "free",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "unknown chat mode",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "voice",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "chatMode"
+      }
+    },
+    {
+      "name": "sole survivor on",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": true,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "sole survivor not a boolean",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": 1,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "soleSurvivorBonus"
+      }
+    },
+    {
+      "name": "late join lowest",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "lowest"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "unknown late join score",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "average"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "invalid_settings",
+        "path": "lateJoinScore"
+      }
+    },
+    {
+      "name": "first problem in field order wins",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 20,
+          "rounds": 0,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod_sjo",
+              "name": "Flod/sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "pro_required",
+        "path": "maxPlayers"
+      }
+    }
+  ],
+  "passwords": [
+    {
+      "name": "no password",
+      "input": null,
+      "expected": true
+    },
+    {
+      "name": "3 characters",
+      "input": "abc",
+      "expected": false
+    },
+    {
+      "name": "4 characters",
+      "input": "abcd",
+      "expected": true
+    },
+    {
+      "name": "12 characters",
+      "input": "abcdefghijkl",
+      "expected": true
+    },
+    {
+      "name": "13 characters",
+      "input": "abcdefghijklm",
+      "expected": false
+    },
+    {
+      "name": "å counts as one",
+      "input": "åäöå",
+      "expected": true
+    },
+    {
+      "name": "empty string",
+      "input": "",
+      "expected": false
+    }
+  ],
+  "roomCodes": [
+    {
+      "name": "valid code",
+      "input": "ABC234",
+      "expected": true
+    },
+    {
+      "name": "all digits 2-9",
+      "input": "234567",
+      "expected": true
+    },
+    {
+      "name": "contains O",
+      "input": "ABCDEO",
+      "expected": false
+    },
+    {
+      "name": "contains 0",
+      "input": "ABCDE0",
+      "expected": false
+    },
+    {
+      "name": "contains I",
+      "input": "ABCDEI",
+      "expected": false
+    },
+    {
+      "name": "contains 1",
+      "input": "ABCDE1",
+      "expected": false
+    },
+    {
+      "name": "contains L",
+      "input": "ABCDEL",
+      "expected": false
+    },
+    {
+      "name": "lower-case",
+      "input": "abc234",
+      "expected": false
+    },
+    {
+      "name": "5 characters",
+      "input": "ABC23",
+      "expected": false
+    },
+    {
+      "name": "7 characters",
+      "input": "ABC2345",
+      "expected": false
+    },
+    {
+      "name": "Å is not in the alphabet",
+      "input": "ÅBC234",
+      "expected": false
+    }
+  ]
+}

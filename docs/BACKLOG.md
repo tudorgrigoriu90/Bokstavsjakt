@@ -242,7 +242,7 @@
 ### BJ-112 · game-core: room settings model, defaults, free/Pro limits, room code alphabet + generator, password rules
 
 - **Type:** Story · **Priority:** Highest · **Phase:** 0 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-104
 - **Requirements:** FR-020, FR-021, FR-028, FR-061, §8.2
 - **Labels:** core · **Track:** CORE
