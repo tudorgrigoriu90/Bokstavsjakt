@@ -1,0 +1,106 @@
+import { ProfileSettingsSchema, type RpcRequest } from '@bokstavsjakt/protocol';
+
+import { updateProfile } from '../api/profile';
+import { useSession } from './session';
+import { useSettings, type SettingsData } from './settings';
+
+/** The server copy of the settings (`profiles.settings`, protocol `ProfileSettings`). */
+export type ServerSettings = NonNullable<RpcRequest<'update_profile'>['settings']>;
+
+/**
+ * Keeps `profiles.settings` (server) in step with the device settings (FR-110, BJ-250).
+ *
+ * - Synced: UI language, sound, music, haptics, analytics consent, chat default and the reminder
+ *   time (`null` while the reminder is off). Theme and reduce motion stay device-local; so does
+ *   turning the reminder on, because the OS permission is per device (FR-100).
+ * - When the session becomes ready: a stored server copy (e.g. after a reinstall) is applied
+ *   locally; otherwise the local settings are uploaded.
+ * - Every later change is uploaded via `update_profile`, debounced. Failures are silent and
+ *   retried with the next change or the next app start: settings always work locally.
+ * - Stored server JSON is validated field by field; malformed fields are ignored.
+ */
+export function toServerSettings(s: SettingsData): ServerSettings {
+  const out: ServerSettings = {
+    uiLanguage: s.language,
+    sound: s.sound,
+    music: s.music,
+    haptics: s.haptics,
+    chatDefault: s.chatDefault,
+    reminderTime: s.reminderEnabled ? s.reminderTime : null,
+  };
+  if (s.analyticsConsent !== null) out.analyticsConsent = s.analyticsConsent;
+  return out;
+}
+
+/** The valid subset of a stored `profiles.settings` object, as local settings. */
+export function settingsFromServer(raw: Record<string, unknown>): Partial<SettingsData> {
+  const shape = ProfileSettingsSchema.shape;
+  const valid: Record<string, unknown> = {};
+  for (const key of Object.keys(shape) as (keyof typeof shape)[]) {
+    if (raw[key] === undefined) continue;
+    const parsed = shape[key].safeParse(raw[key]);
+    if (parsed.success) valid[key] = parsed.data;
+  }
+  const v = valid as ServerSettings;
+  const out: Partial<SettingsData> = {};
+  if (v.uiLanguage) out.language = v.uiLanguage;
+  if (v.sound !== undefined) out.sound = v.sound;
+  if (v.music !== undefined) out.music = v.music;
+  if (v.haptics !== undefined) out.haptics = v.haptics;
+  if (v.analyticsConsent !== undefined) out.analyticsConsent = v.analyticsConsent;
+  if (v.chatDefault) out.chatDefault = v.chatDefault;
+  if (v.reminderTime) out.reminderTime = v.reminderTime;
+  return out;
+}
+
+export interface SettingsSyncOptions {
+  push?: (settings: ServerSettings) => Promise<unknown>;
+  debounceMs?: number;
+}
+
+/** Starts syncing; returns a stop function. Call once from the root layout. */
+export function startSettingsSync({
+  push = (settings) => updateProfile({ settings }),
+  debounceMs = 800,
+}: SettingsSyncOptions = {}): () => void {
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let applyingServer = false;
+
+  const upload = () => {
+    if (useSession.getState().status !== 'ready') return;
+    push(toServerSettings(useSettings.getState())).catch(() => undefined);
+  };
+  const schedule = () => {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null;
+      upload();
+    }, debounceMs);
+  };
+
+  const onReady = () => {
+    const server = useSession.getState().profile?.settings ?? {};
+    const fromServer = settingsFromServer(server);
+    if (Object.keys(fromServer).length > 0) {
+      applyingServer = true;
+      useSettings.getState().update(fromServer);
+      applyingServer = false;
+    } else {
+      upload();
+    }
+  };
+
+  if (useSession.getState().status === 'ready') onReady();
+  const unsubSession = useSession.subscribe((state, prev) => {
+    if (state.status === 'ready' && prev.status !== 'ready') onReady();
+  });
+  const unsubSettings = useSettings.subscribe(() => {
+    if (!applyingServer) schedule();
+  });
+
+  return () => {
+    if (timer) clearTimeout(timer);
+    unsubSession();
+    unsubSettings();
+  };
+}

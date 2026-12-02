@@ -1,11 +1,15 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 
+import { useSettings } from '../stores/settings';
 import { useReducedMotion } from './useReducedMotion';
 
 type Listener = (v: boolean) => void;
 
-afterEach(() => jest.restoreAllMocks());
+afterEach(() => {
+  jest.restoreAllMocks();
+  useSettings.setState({ reduceMotion: null });
+});
 
 function mockA11y(initial: Promise<boolean>) {
   let listener: Listener = () => undefined;
@@ -40,5 +44,14 @@ describe('useReducedMotion', () => {
     await late.unmount();
     resolve(true);
     expect(late.result.current).toBe(false);
+  });
+
+  it('lets the Settings override win over the OS setting', async () => {
+    mockA11y(Promise.resolve(false));
+    useSettings.setState({ reduceMotion: true });
+    const { result } = await renderHook(() => useReducedMotion());
+    expect(result.current).toBe(true);
+    await act(() => useSettings.setState({ reduceMotion: false }));
+    expect(result.current).toBe(false);
   });
 });

@@ -1,0 +1,251 @@
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
+
+import { useToasts } from '@/components/Toast';
+import { useSettings } from '@/stores/settings';
+
+import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
+import { BlockedScreen } from './BlockedScreen';
+import { SettingsScreen, type SettingsScreenProps } from './SettingsScreen';
+
+beforeEach(() => {
+  jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
+});
+afterEach(() => {
+  jest.restoreAllMocks();
+  resetStores();
+  useToasts.setState({ current: null });
+});
+
+function renderSettings(overrides: Partial<SettingsScreenProps> = {}) {
+  const props: SettingsScreenProps = {
+    onBack: jest.fn(),
+    onOpenBlocked: jest.fn(),
+    onOpenAbout: jest.fn(),
+    under13: false,
+    ...overrides,
+  };
+  return { props, done: render(<SettingsScreen {...props} />) };
+}
+
+describe('SettingsScreen', () => {
+  it('shows every section with a Swedish title', async () => {
+    await renderSettings().done;
+    expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
+    for (const name of ['Profil', 'Din data', 'Spelet', 'Påminnelser', 'Integritet']) {
+      expect(screen.getByRole('header', { name })).toBeOnTheScreen();
+    }
+  });
+
+  it('switches language live (sv → en) and back', async () => {
+    await renderSettings().done;
+    await fireEvent.press(screen.getByRole('radio', { name: 'English' }));
+    expect(useSettings.getState().language).toBe('en');
+    expect(screen.getByRole('header', { name: 'Settings' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'English' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Svenska' }));
+    expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
+  });
+
+  it('toggles sound, music, haptics and reduce motion immediately', async () => {
+    await renderSettings().done;
+    await fireEvent(screen.getByRole('switch', { name: 'Ljud' }), 'valueChange', false);
+    await fireEvent(screen.getByRole('switch', { name: 'Musik' }), 'valueChange', true);
+    await fireEvent(screen.getByRole('switch', { name: 'Vibration' }), 'valueChange', false);
+    expect(
+      screen.getByText('Följer telefonens inställning tills du ändrar här.'),
+    ).toBeOnTheScreen();
+    await fireEvent(screen.getByRole('switch', { name: 'Minska rörelser' }), 'valueChange', true);
+    expect(useSettings.getState()).toMatchObject({
+      sound: false,
+      music: true,
+      haptics: false,
+      reduceMotion: true,
+    });
+    expect(screen.queryByText('Följer telefonens inställning tills du ändrar här.')).toBeNull();
+    expect(screen.getByRole('switch', { name: 'Minska rörelser' })).toBeChecked();
+  });
+
+  it('chooses the theme', async () => {
+    await renderSettings().done;
+    await fireEvent.press(screen.getByRole('radio', { name: 'Mörkt' }));
+    expect(useSettings.getState().theme).toBe('dark');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Auto' }));
+    expect(useSettings.getState().theme).toBe('system');
+  });
+
+  it('offers free chat as chat default only from 13 years', async () => {
+    const { done } = renderSettings();
+    await done;
+    await fireEvent.press(screen.getByRole('radio', { name: 'Fri chatt' }));
+    expect(useSettings.getState().chatDefault).toBe('free');
+    await screen.rerender(
+      <SettingsScreen
+        onBack={jest.fn()}
+        onOpenBlocked={jest.fn()}
+        onOpenAbout={jest.fn()}
+        under13
+      />,
+    );
+    expect(screen.queryByRole('radio', { name: 'Fri chatt' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Snabbfraser' })).toBeChecked();
+    expect(screen.getByText('Fri chatt är avstängd för din profil.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Av' }));
+    expect(useSettings.getState().chatDefault).toBe('off');
+  });
+
+  it('turns the daily reminder on and picks a time', async () => {
+    await renderSettings().done;
+    const timeRow = screen.getByRole('button', { name: 'Tid för påminnelsen, 18:00' });
+    expect(timeRow).toBeDisabled();
+    await fireEvent(screen.getByRole('switch', { name: 'Dagens utmaning' }), 'valueChange', true);
+    expect(useSettings.getState().reminderEnabled).toBe(true);
+    await fireEvent.press(screen.getByRole('button', { name: 'Tid för påminnelsen, 18:00' }));
+    expect(screen.getByRole('header', { name: 'När vill du bli påmind?' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'En timme senare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'En kvart senare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'En kvart tidigare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'En kvart tidigare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'En timme tidigare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'En timme tidigare' }));
+    expect(screen.getByLabelText('Tid för påminnelsen, 16:45')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Spara' }));
+    expect(useSettings.getState().reminderTime).toBe('16:45');
+  });
+
+  it('cancelling the time dialog keeps the old time', async () => {
+    useSettings.setState({ reminderEnabled: true });
+    await renderSettings().done;
+    await fireEvent.press(screen.getByRole('button', { name: 'Tid för påminnelsen, 18:00' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'En timme senare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Avbryt' }));
+    expect(useSettings.getState().reminderTime).toBe('18:00');
+    await fireEvent.press(screen.getByRole('button', { name: 'Tid för påminnelsen, 18:00' }));
+    await fireEvent.press(screen.getByTestId('dialog-scrim', { includeHiddenElements: true }));
+    expect(useSettings.getState().reminderTime).toBe('18:00');
+  });
+
+  it('gives and withdraws analytics consent', async () => {
+    await renderSettings().done;
+    const consent = screen.getByRole('switch', { name: 'Anonym statistik' });
+    expect(consent).not.toBeChecked();
+    await fireEvent(consent, 'valueChange', true);
+    expect(useSettings.getState().analyticsConsent).toBe(true);
+    await fireEvent(consent, 'valueChange', false);
+    expect(useSettings.getState().analyticsConsent).toBe(false);
+  });
+
+  it('navigates to blocked players, about, profile, export and delete', async () => {
+    const onEditProfile = jest.fn();
+    const onExport = jest.fn();
+    const onDelete = jest.fn();
+    const { props, done } = renderSettings({ onEditProfile, onExport, onDelete });
+    await done;
+    await fireEvent.press(screen.getByRole('button', { name: 'Blockerade spelare' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Om appen' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Namn och figur' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Exportera mina data' }));
+    const del = screen.getByRole('button', { name: 'Radera mina data' });
+    expect(screen.getByHintText('Öppnar en bekräftelse')).toBe(del);
+    await fireEvent.press(del);
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(props.onOpenBlocked).toHaveBeenCalled();
+    expect(props.onOpenAbout).toHaveBeenCalled();
+    expect(props.onBack).toHaveBeenCalled();
+    expect(onEditProfile).toHaveBeenCalled();
+    expect(onExport).toHaveBeenCalled();
+    expect(onDelete).toHaveBeenCalled();
+  });
+
+  it('keeps data rows visible but disabled until their handlers exist', async () => {
+    await renderSettings().done;
+    expect(screen.getByRole('button', { name: 'Exportera mina data' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Radera mina data' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Namn och figur' })).toBeDisabled();
+  });
+});
+
+const U1 = '00000000-0000-4000-8000-0000000000a1';
+const U2 = '00000000-0000-4000-8000-0000000000a2';
+const blocks = [
+  { userId: U1, nickname: 'Alex', kind: 'block' as const },
+  { userId: U2, nickname: 'Kim', kind: 'mute' as const },
+];
+
+describe('BlockedScreen', () => {
+  it('lists blocked and muted players and unblocks one', async () => {
+    const fake = fakeSupabase({ list_blocks: () => ({ blocks }), set_block: () => ({ ok: true }) });
+    const onBack = jest.fn();
+    await render(<BlockedScreen onBack={onBack} />);
+    expect(await screen.findByText('Alex')).toBeOnTheScreen();
+    expect(screen.getByText('Blockerad')).toBeOnTheScreen();
+    expect(screen.getByText('Tystad')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ta bort blockering av Alex' }));
+    expect(fake.rpc).toHaveBeenCalledWith('set_block', { p: { userId: U1, kind: null } });
+    expect(screen.queryByText('Alex')).toBeNull();
+    expect(useToasts.getState().current?.text).toBe('Alex är inte blockerad längre.');
+    expect(screen.getByRole('button', { name: 'Sluta tysta Kim' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(onBack).toHaveBeenCalled();
+  });
+
+  it('shows the empty state', async () => {
+    fakeSupabase({ list_blocks: () => ({ blocks: [] }) });
+    await render(<BlockedScreen onBack={jest.fn()} />);
+    expect(await screen.findByText('Du har inte blockerat någon.')).toBeOnTheScreen();
+  });
+
+  it('shows loading while the list is on its way', async () => {
+    fakeSupabase({ list_blocks: () => new Promise(() => undefined) });
+    await render(<BlockedScreen onBack={jest.fn()} />);
+    expect(screen.getByLabelText('Laddar…')).toBeOnTheScreen();
+  });
+
+  it('shows an error with retry', async () => {
+    let fail = true;
+    fakeSupabase({
+      list_blocks: () => {
+        if (fail) throw rpcFailure('rate_limited');
+        return { blocks };
+      },
+    });
+    await render(<BlockedScreen onBack={jest.fn()} />);
+    expect(
+      await screen.findByText('Lugn i stormen! Vänta en stund och försök igen.'),
+    ).toBeOnTheScreen();
+    fail = false;
+    await fireEvent.press(screen.getByRole('button', { name: 'Försök igen' }));
+    expect(await screen.findByText('Kim')).toBeOnTheScreen();
+  });
+
+  it('keeps the row and shows a toast when unblocking fails', async () => {
+    fakeSupabase({
+      list_blocks: () => ({ blocks }),
+      set_block: () => {
+        throw rpcFailure('rate_limited');
+      },
+    });
+    await render(<BlockedScreen onBack={jest.fn()} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Sluta tysta Kim' }));
+    expect(screen.getByText('Kim')).toBeOnTheScreen();
+    expect(useToasts.getState().current?.tone).toBe('error');
+  });
+
+  it('ignores a late unblock result after the list reloaded into an error', async () => {
+    let resolveSet: (v: unknown) => void = () => undefined;
+    let fail = false;
+    fakeSupabase({
+      list_blocks: () => {
+        if (fail) throw rpcFailure('rate_limited');
+        return { blocks };
+      },
+      set_block: () => new Promise((r) => (resolveSet = r)),
+    });
+    await render(<BlockedScreen onBack={jest.fn()} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Sluta tysta Kim' }));
+    expect(screen.getByText('Kim')).toBeOnTheScreen();
+    fail = true;
+    await act(async () => resolveSet({ ok: true }));
+    expect(useToasts.getState().current?.tone).toBe('success');
+  });
+});

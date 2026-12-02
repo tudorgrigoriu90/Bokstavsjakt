@@ -12,14 +12,14 @@ import type { Profile } from '../src/api/profile';
 import { setSupabaseForTests } from '../src/api/supabase';
 import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
 import { resetSessionForTests } from '../src/stores/session';
-import { useSettings, type ThemePreference } from '../src/stores/settings';
+import { DEFAULT_SETTINGS, useSettings, type ThemePreference } from '../src/stores/settings';
 
 export function setTheme(theme: ThemePreference): void {
   useSettings.setState({ theme });
 }
 
 export function resetStores(): void {
-  useSettings.setState({ theme: 'system', language: 'sv' });
+  useSettings.setState(DEFAULT_SETTINGS);
   useOnboarding.setState({ done: {} });
   resetSessionForTests();
 }

@@ -1,0 +1,175 @@
+import { useState } from 'react';
+
+import { ListRow, SectionHeader } from '@/components/ListRow';
+import { Screen } from '@/components/Screen';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { Text } from '@/components/Text';
+import { ToggleRow } from '@/components/ToggleRow';
+import { TopBar } from '@/components/TopBar';
+import { useT } from '@/i18n';
+import { useReducedMotion } from '@/lib/useReducedMotion';
+import {
+  useSettings,
+  type ChatDefault,
+  type Language,
+  type ThemePreference,
+} from '@/stores/settings';
+
+import { ReminderTimeDialog } from './ReminderTimeDialog';
+
+export interface SettingsScreenProps {
+  onBack: () => void;
+  onOpenBlocked: () => void;
+  onOpenAbout: () => void;
+  /** Profile editing (nickname + avatar); the row is disabled until a handler is given. */
+  onEditProfile?: () => void;
+  /** "Exportera mina data" (FR-112). */
+  onExport?: () => void;
+  /** "Radera mina data" tap 1 (FR-111). */
+  onDelete?: () => void;
+  /** Players under 13 never get free chat (FR-006). */
+  under13: boolean;
+}
+
+/**
+ * Settings (FR-110, docs/design/17-settings.md). Every change applies immediately and is synced to
+ * `profiles.settings` by `settingsSync`. "Din data" (export, delete) sits right under the profile
+ * so it is visible without scrolling on a 5" phone (BJ-250 AC2).
+ */
+export function SettingsScreen({
+  onBack,
+  onOpenBlocked,
+  onOpenAbout,
+  onEditProfile,
+  onExport,
+  onDelete,
+  under13,
+}: SettingsScreenProps) {
+  const t = useT();
+  const s = useSettings();
+  const reducedMotion = useReducedMotion();
+  const [timeOpen, setTimeOpen] = useState(false);
+
+  const chatOptions: { value: ChatDefault; label: string }[] = [
+    { value: 'off', label: t('settings.chatOff') },
+    { value: 'phrases', label: t('settings.chatPhrases') },
+  ];
+  if (!under13) chatOptions.push({ value: 'free', label: t('settings.chatFree') });
+  const chatValue: ChatDefault = under13 && s.chatDefault === 'free' ? 'phrases' : s.chatDefault;
+
+  return (
+    <Screen
+      header={<TopBar title={t('settings.title')} onBack={onBack} backLabel={t('a11y.back')} />}
+    >
+      <SectionHeader title={t('settings.sectionProfile')} />
+      <ListRow
+        label={t('settings.profile')}
+        onPress={onEditProfile ?? (() => undefined)}
+        disabled={!onEditProfile}
+      />
+      <SegmentedControl<Language>
+        label={t('settings.language')}
+        value={s.language}
+        onChange={s.setLanguage}
+        options={[
+          { value: 'sv', label: t('settings.languageSv') },
+          { value: 'en', label: t('settings.languageEn') },
+        ]}
+      />
+
+      <SectionHeader title={t('settings.sectionData')} />
+      <ListRow
+        label={t('settings.export')}
+        onPress={onExport ?? (() => undefined)}
+        disabled={!onExport}
+      />
+      <ListRow
+        label={t('settings.delete')}
+        tone="danger"
+        accessibilityHint={t('settings.deleteHint')}
+        onPress={onDelete ?? (() => undefined)}
+        disabled={!onDelete}
+      />
+
+      <SectionHeader title={t('settings.sectionGame')} />
+      <ToggleRow
+        label={t('settings.sound')}
+        value={s.sound}
+        onChange={(sound) => s.update({ sound })}
+      />
+      <ToggleRow
+        label={t('settings.music')}
+        value={s.music}
+        onChange={(music) => s.update({ music })}
+      />
+      <ToggleRow
+        label={t('settings.haptics')}
+        value={s.haptics}
+        onChange={(haptics) => s.update({ haptics })}
+      />
+      <ToggleRow
+        label={t('settings.reduceMotion')}
+        help={s.reduceMotion === null ? t('settings.reduceMotionHelp') : undefined}
+        value={reducedMotion}
+        onChange={(reduceMotion) => s.update({ reduceMotion })}
+      />
+      <SegmentedControl<ThemePreference>
+        label={t('settings.theme')}
+        value={s.theme}
+        onChange={s.setTheme}
+        options={[
+          { value: 'system', label: t('settings.themeAuto') },
+          { value: 'light', label: t('settings.themeLight') },
+          { value: 'dark', label: t('settings.themeDark') },
+        ]}
+      />
+      <SegmentedControl<ChatDefault>
+        label={t('settings.chatDefault')}
+        value={chatValue}
+        onChange={(chatDefault) => s.update({ chatDefault })}
+        options={chatOptions}
+      />
+      {under13 ? (
+        <Text variant="caption" color="textMuted">
+          {t('settings.under13')}
+        </Text>
+      ) : null}
+
+      <SectionHeader title={t('settings.sectionReminders')} />
+      <ToggleRow
+        label={t('settings.dailyReminder')}
+        value={s.reminderEnabled}
+        onChange={(reminderEnabled) => s.update({ reminderEnabled })}
+      />
+      <ListRow
+        label={t('settings.reminderTime')}
+        value={s.reminderTime}
+        accessibilityLabel={t('settings.reminderTimeA11y', { time: s.reminderTime })}
+        onPress={() => setTimeOpen(true)}
+        disabled={!s.reminderEnabled}
+      />
+
+      <SectionHeader title={t('settings.sectionPrivacy')} />
+      <ToggleRow
+        label={t('settings.analytics')}
+        help={t('settings.analyticsHelp')}
+        value={s.analyticsConsent === true}
+        onChange={(analyticsConsent) => s.update({ analyticsConsent })}
+      />
+      <ListRow label={t('settings.blockedPlayers')} onPress={onOpenBlocked} />
+      <ListRow label={t('settings.about')} onPress={onOpenAbout} />
+
+      {timeOpen ? (
+        <ReminderTimeDialog
+          visible
+          value={s.reminderTime}
+          onClose={() => setTimeOpen(false)}
+          onSave={(reminderTime) => {
+            s.update({ reminderTime });
+            setTimeOpen(false);
+          }}
+        />
+      ) : null}
+    </Screen>
+  );
+}

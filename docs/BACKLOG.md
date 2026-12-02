@@ -1595,7 +1595,7 @@
 ### BJ-250 · Settings screen (nickname/avatar, language, sound, music, haptics, notifications, consent, chat default, blocked users)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-134
 - **Requirements:** FR-110
 - **Labels:** app · **Track:** APP

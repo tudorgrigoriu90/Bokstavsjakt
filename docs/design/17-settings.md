@@ -67,6 +67,12 @@ Om appen:
 +----------------------------------------+
 ```
 
+**Built order (BJ-250):** Profil (Namn och figur, Språk) → **Din data** (Exportera, Radera) →
+Spelet → Påminnelser → Integritet (Anonym statistik, Blockerade spelare, Om appen). Export and
+delete moved up so they are visible without scrolling on a 5" phone (BJ-250 AC2). Keys that
+would be both a leaf and a group (`settings.theme` + `settings.theme.auto`) use camelCase
+siblings in code (`settings.themeAuto`, `settings.sectionGame`, …).
+
 ## Copy (sv)
 
 | Key                          | sv                                                                                                                 | en                                                                                                              |
