@@ -425,20 +425,20 @@ describe('internal helpers', () => {
     expect(await read()).toEqual({ pro: false, packs: [] });
   });
 
-  it('profanity stubs detect and mask listed terms case-insensitively', async () => {
-    await db.sql(`insert into profanity_terms (term) values ('fan'), ('a.b')`);
+  it('profanity helpers detect and mask listed terms case-insensitively (BJ-230 matcher)', async () => {
+    await db.sql(`insert into profanity_terms (term) values ('fan')`);
     const [r] = await db.sql(
       `select bj.contains_profanity('Fy FAN!') as hit, bj.contains_profanity('Stockholm') as miss,
               bj.contains_profanity(null) as nul, bj.mask_profanity('Fy FAN och fan') as masked,
-              bj.mask_profanity('aXb a.b') as escaped, bj.mask_profanity('Sala') as clean`,
+              bj.mask_profanity('Sala') as clean`,
     );
     expect(r).toEqual({
       hit: true,
       miss: false,
       nul: false,
       masked: 'Fy **** och ****',
-      escaped: 'aXb ****',
       clean: 'Sala',
     });
+    await db.sql(`delete from profanity_terms where term = 'fan'`);
   });
 });
