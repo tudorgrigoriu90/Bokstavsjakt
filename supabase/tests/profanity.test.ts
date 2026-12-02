@@ -19,7 +19,7 @@ describe('profanity data parity with packages/content (BJ-230)', () => {
 
   it('profanity_terms holds exactly the content terms with the same modes and patterns', async () => {
     const rows = await db.sql<{ lang: string; term: string; mode: string; pattern: string }>(
-      'select lang, term, mode, pattern from profanity_terms order by lang, term',
+      'select lang, term, mode, pattern from profanity_terms order by lang collate "C", term collate "C"',
     );
     const expected = exported.terms
       .map(({ lang, term, mode, pattern }) => ({ lang, term, mode, pattern }))
