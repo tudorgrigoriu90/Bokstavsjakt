@@ -1,0 +1,185 @@
+import { useMemo, useState } from 'react';
+import { FlatList, Pressable, View } from 'react-native';
+
+import { Button } from '@/components/Button';
+import { Dialog } from '@/components/Dialog';
+import { ListRow, SectionHeader } from '@/components/ListRow';
+import { Screen } from '@/components/Screen';
+import { SegmentedControl } from '@/components/SegmentedControl';
+import { Text } from '@/components/Text';
+import { TopBar } from '@/components/TopBar';
+import { useLanguage, useT } from '@/i18n';
+import {
+  randomSoloLetter,
+  resolveSoloCategories,
+  SOLO_MAX_CATEGORIES,
+  SOLO_MIN_CATEGORIES,
+  SOLO_TIMES,
+  soloCategories,
+  soloLetterPool,
+} from '@/solo/solo';
+import { useSolo } from '@/stores/solo';
+import { useTheme } from '@/theme/useTheme';
+
+export interface SoloSetupScreenProps {
+  onBack: () => void;
+  onStart: (letter: string) => void;
+}
+
+type LetterMode = 'random' | 'pick';
+
+function CategoryPicker({ onClose }: { onClose: () => void }) {
+  const t = useT();
+  const language = useLanguage();
+  const { colors, spacing } = useTheme();
+  const { categoryIds, setCategoryIds } = useSolo();
+  const [draft, setDraft] = useState(() => resolveSoloCategories(categoryIds).map((c) => c.id));
+  const all = useMemo(() => soloCategories(), []);
+  const toggle = (id: string) =>
+    setDraft((d) =>
+      d.includes(id) ? d.filter((x) => x !== id) : d.length < SOLO_MAX_CATEGORIES ? [...d, id] : d,
+    );
+  const valid = draft.length >= SOLO_MIN_CATEGORIES;
+  return (
+    <Dialog
+      visible
+      title={t('solo.pickCategoriesTitle')}
+      body={t('solo.onlyDictionary')}
+      onDismiss={onClose}
+      dismissLabel={t('common.close')}
+      actions={
+        <>
+          <Button variant="tertiary" label={t('common.cancel')} onPress={onClose} />
+          <Button
+            label={t('common.save')}
+            disabled={!valid}
+            onPress={() => {
+              setCategoryIds(draft);
+              onClose();
+            }}
+          />
+        </>
+      }
+    >
+      <Text variant="label" color="textMuted" accessibilityLiveRegion="polite">
+        {t('solo.selectedCount', { count: draft.length })}
+      </Text>
+      <FlatList
+        style={{ maxHeight: 320 }}
+        data={all}
+        keyExtractor={(c) => c.id}
+        renderItem={({ item }) => {
+          const checked = draft.includes(item.id);
+          return (
+            <Pressable
+              accessibilityRole="checkbox"
+              accessibilityLabel={item.name[language]}
+              accessibilityState={{ checked }}
+              onPress={() => toggle(item.id)}
+              style={{
+                minHeight: 48,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: spacing.sm,
+                borderBottomWidth: 1,
+                borderBottomColor: colors.outline,
+              }}
+            >
+              <Text variant="bodyBold" importantForAccessibility="no">
+                {checked ? '☑' : '☐' /* i18n-ignore: checkbox glyph */}
+              </Text>
+              <Text style={{ flex: 1 }}>{item.name[language]}</Text>
+            </Pressable>
+          );
+        }}
+      />
+    </Dialog>
+  );
+}
+
+/** Öva själv setup (docs/design/14-solo-practice.md): categories, time, letter, best score. */
+export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
+  const t = useT();
+  const language = useLanguage();
+  const { colors, spacing, radius } = useTheme();
+  const { categoryIds, seconds, best, setSeconds } = useSolo();
+  const categories = resolveSoloCategories(categoryIds);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [mode, setMode] = useState<LetterMode>('random');
+  const [picked, setPicked] = useState<string | null>(null);
+  const canStart = mode === 'random' || picked !== null;
+
+  return (
+    <Screen
+      header={<TopBar title={t('solo.title')} onBack={onBack} backLabel={t('a11y.back')} />}
+      footer={
+        <Button
+          label={t('solo.start')}
+          disabled={!canStart}
+          onPress={() => onStart(mode === 'pick' && picked ? picked : randomSoloLetter())}
+        />
+      }
+    >
+      <ListRow
+        label={t('solo.categories', { count: categories.length })}
+        value={t('solo.change')}
+        accessibilityLabel={t('solo.changeA11y', { count: categories.length })}
+        onPress={() => setPickerOpen(true)}
+      />
+      <Text color="textMuted">{categories.map((c) => c.name[language]).join(' · ')}</Text>
+      <SegmentedControl<string>
+        label={t('solo.time')}
+        value={String(seconds)}
+        onChange={(v) => setSeconds(Number(v))}
+        options={SOLO_TIMES.map((s) => ({
+          value: String(s),
+          label: t('solo.seconds', { count: s }),
+        }))}
+      />
+      <SegmentedControl<LetterMode>
+        label={t('solo.letter')}
+        value={mode}
+        onChange={setMode}
+        options={[
+          { value: 'random', label: t('solo.letterRandom') },
+          { value: 'pick', label: t('solo.letterPick') },
+        ]}
+      />
+      {mode === 'pick' ? (
+        <View accessibilityRole="radiogroup" accessibilityLabel={t('solo.pickLetterTitle')}>
+          <SectionHeader title={t('solo.pickLetterTitle')} />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+            {soloLetterPool().map((letter) => {
+              const selected = picked === letter;
+              return (
+                <Pressable
+                  key={letter}
+                  accessibilityRole="radio"
+                  accessibilityLabel={t('a11y.letterTile', { letter })}
+                  accessibilityState={{ checked: selected }}
+                  onPress={() => setPicked(letter)}
+                  style={{
+                    width: 48,
+                    height: 48,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    borderRadius: radius.md,
+                    borderWidth: 2,
+                    borderColor: colors.outline,
+                    backgroundColor: selected ? colors.secondary : colors.surface,
+                  }}
+                >
+                  <Text variant="h3" color={selected ? 'onSecondary' : 'text'}>
+                    {letter}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ) : null}
+      <Text variant="bodyBold">{t('solo.best', { points: best })}</Text>
+      {pickerOpen ? <CategoryPicker onClose={() => setPickerOpen(false)} /> : null}
+    </Screen>
+  );
+}

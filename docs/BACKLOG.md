@@ -1320,7 +1320,7 @@
 ### BJ-216 · Öva själv: offline solo practice scored by dictionary
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-211, BJ-174
 - **Requirements:** FR-074
 - **Labels:** app · **Track:** APP
