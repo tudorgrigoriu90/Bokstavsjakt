@@ -421,3 +421,14 @@ with `stateVersion < known` are ignored.
   (idempotent); `kind` must be present. Blocking yourself or an unknown user is `invalid_payload`
   with `{"field": "userId"}`. `list_blocks` returns only the caller's rows, newest first. A user
   the host has blocked gets `blocked` from `join_room`; a mute only hides chat (in the app).
+- **Results.** When a review screen closes, every answer of that category gets `is_valid` and its
+  counted reports (game-core `decideValidity`; eligible = the round's participants still present).
+  After the last screen each category is scored (game-core `scoreCategory` over all submitted
+  answers, 10 / 5 / 0, 15 for the only valid answer with `soleSurvivorBonus`) and the round points
+  are added to `scoreTotal`. `results` in ROUND_RESULTS and GAME_OVER holds one RoundResult, the
+  round just played, so the `state_changed` payload stays bounded in 50-player rooms: `players` are
+  the present players, best total first (ties in join order) with a shared `rank` (1, 1, 3) and
+  `prevRank` (rank before this round, null in round 1) — in GAME_OVER these are the final
+  placements; `answers` list submitters in join order with the masked text and `reason` (`empty`,
+  `wrong_letter`, `profanity`, `host`, `reported` or null). Non-submitters have no answers and 0
+  points.

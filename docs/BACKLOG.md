@@ -996,7 +996,7 @@
 ### BJ-182 · Finalise category/round: validity + scoring server-side, totals, ROUND_RESULTS/GAME_OVER
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-181
 - **Requirements:** FR-052, §6.7, §6.8
 - **Labels:** backend · **Track:** DB
