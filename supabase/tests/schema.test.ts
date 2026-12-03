@@ -21,6 +21,7 @@ const TABLES = [
   'daily_challenges',
   'daily_stats',
   'dictionary_entries',
+  'entitlement_events',
   'entitlement_log',
   'entitlements',
   'idempotency_keys',

@@ -341,3 +341,13 @@ with `stateVersion < known` are ignored.
   (`deadlineAt`; the host may continue earlier), then the next LETTER_REVEAL or GAME_OVER. Every
   category is reviewed, also one without answers. `room.deadlineAt` is always the deadline of the
   current phase; in COLLECTING it stays the answering deadline (grace = `round.graceUntil`).
+- **Entitlements (BJ-260).** Only the RevenueCat webhook writes them: Edge Function
+  `revenuecat-webhook` (deployed with `--no-verify-jwt`; secret `REVENUECAT_WEBHOOK_SECRET`, sent
+  by RevenueCat as the Authorization header, with or without `Bearer `) → `apply_entitlement_event`
+  (service_role only; `not_authenticated` for app users). RevenueCat entitlement identifiers are
+  our product ids (`pro`, `all_packs`, `pack_<id>`) and `app_user_id` is the Supabase uid
+  (`Purchases.logIn`). Purchases/renewals grant; EXPIRATION, refunds (CANCELLATION with
+  `CUSTOMER_SUPPORT`, or of a one-time purchase) revoke; TRANSFER moves the entitlements. Events are
+  idempotent by id, an older event never overrides a newer one, and every change is logged
+  (`entitlement_log`). `get_entitlements.packs` lists every usable pack (all of them with
+  `allPacks`); Pro alone grants no pack.

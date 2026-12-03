@@ -1,4 +1,8 @@
 {
   "extends": "../tsconfig.base.json",
-  "include": ["tests"]
+  "compilerOptions": {
+    // Edge Functions run on Deno, which imports local modules with their .ts extension.
+    "allowImportingTsExtensions": true
+  },
+  "include": ["tests", "functions"]
 }

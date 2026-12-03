@@ -1677,7 +1677,7 @@
 ### BJ-260 · Entitlements: table, `has_pro()`, RevenueCat webhook Edge Function (shared secret, logged changes)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-115
 - **Requirements:** FR-123, NFR-SEC-7, LEG-4, §8.4
 - **Labels:** backend, pro · **Track:** DB

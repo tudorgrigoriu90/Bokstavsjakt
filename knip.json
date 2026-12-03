@@ -18,8 +18,8 @@
       "project": ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}", "test/**/*.{ts,tsx}"]
     },
     "supabase": {
-      "entry": ["tests/**/*.test.ts"],
-      "project": ["tests/**/*.ts"]
+      "entry": ["tests/**/*.test.ts", "functions/*/index.ts"],
+      "project": ["tests/**/*.ts", "functions/**/*.ts"]
     },
     "pipeline": {
       "entry": ["test/**/*.test.ts"],
