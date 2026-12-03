@@ -407,7 +407,7 @@ describe('create_room', () => {
 describe('category library parity', () => {
   it('category_library equals packages/content', async () => {
     const rows = await db.sql<{ id: string; name: string; dict: string | null }>(
-      `select id, name, dict from category_library where lang = 'sv' and pack_id is null order by id collate "C"`,
+      `select id, name, dict from category_library where lang = 'sv' and pack_id is null and season_id is null order by id collate "C"`,
     );
     const expected = getCategoryLibrary('sv')
       .map((c) => ({ id: c.id, name: c.name.sv, dict: c.dict }))

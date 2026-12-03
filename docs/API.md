@@ -403,3 +403,8 @@ with `stateVersion < known` are ignored.
   `create_room` / `update_room_settings` with a pack category need the host's `pack_<id>` or
   `all_packs` (`pack_required` with `{"field": "categories.<i>"}`); Pro alone unlocks no pack;
   joining players need nothing.
+- **Seasonal sets (BJ-206, OQ-24).** Seasonal categories (`category_library.season_id`) are free
+  for every host while the set's window contains today's Europe/Stockholm date (inclusive), and
+  always for Pro hosts; otherwise `pro_required` with `{"field": "categories.<i>"}`. The
+  `flags.seasonalOverride` flag opens every season. A room keeps seasonal categories it already
+  has when the season ends (updates that leave `categories` unchanged are accepted).

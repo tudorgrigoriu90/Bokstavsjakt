@@ -37,6 +37,7 @@ const TABLES = [
   'rooms',
   'round_submissions',
   'rounds',
+  'seasonal_sets',
   'usage_daily',
 ];
 
