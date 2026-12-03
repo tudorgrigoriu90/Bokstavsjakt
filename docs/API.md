@@ -432,3 +432,8 @@ with `stateVersion < known` are ignored.
   placements; `answers` list submitters in join order with the masked text and `reason` (`empty`,
   `wrong_letter`, `profanity`, `host`, `reported` or null). Non-submitters have no answers and 0
   points.
+- **Reports (BJ-231).** `report_player` stores reporter, target, optional `roomId`, `reason`,
+  the `snapshot` text (≤ 2000 characters, else `invalid_payload` `{"field": "snapshot"}`) and
+  the server time; clients cannot read reports. Reporting yourself or an unknown user is
+  `invalid_payload` `{"field": "targetId"}`; an unknown reason `{"field": "reason"}`. The 21st
+  report within a sliding 24 h is `rate_limited` `{"action": "report"}`.

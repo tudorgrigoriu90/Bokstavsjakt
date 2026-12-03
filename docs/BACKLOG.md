@@ -1473,7 +1473,7 @@
 ### BJ-231 · Report player RPC (reason, snapshot, room, time) + rate limit 20/day + report dialog
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (server done)
 - **Depends on:** BJ-151
 - **Requirements:** FR-091, NFR-SEC-5, LEG-3
 - **Labels:** backend, app, moderation · **Track:** DB+APP
