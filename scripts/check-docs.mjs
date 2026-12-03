@@ -5,6 +5,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { capacityTables } from './capacity.mjs';
 
 const ADR_HEADINGS = ['## Context', '## Decision', '## Consequences', '## Alternatives'];
 
@@ -162,6 +163,7 @@ export function contrastTable(tokens) {
 export const REQUIRED_DOCS = [
   'docs/API.md',
   'docs/COSTS.md',
+  'docs/CAPACITY.md',
   'docs/RELEASE.md',
   'docs/QA-CHECKLIST.md',
   'docs/OPEN-QUESTIONS.md',
@@ -258,10 +260,22 @@ export function checkListing(text) {
   for (const n of findCompetitorNames(text)) problems.push(`listing: mentions "${n}"`);
   return problems;
 }
+// ── Generated blocks embedded in docs (BJ-123 contrast table, BJ-312 capacity) ──────────
+/**
+ * A doc that embeds generated output must contain it verbatim.
+ * @param {string} file @param {string} doc @param {string} block @param {string} command
+ */
+export function checkEmbedded(file, doc, block, command) {
+  return doc.includes(block)
+    ? []
+    : [`${file}: generated block is stale; paste the output of \`${command}\``];
+}
+
 /** Runs every check against the repository rooted at `root`. */
 export function checkRepo(root) {
   const problems = [];
   const read = (p) => readFileSync(join(root, p), 'utf8');
+  const exists = (p) => existsSync(join(root, p));
 
   for (const name of listFiles(join(root, 'docs/adr'), /^\d{4}-.+\.md$/)) {
     problems.push(...checkAdr(name, read(`docs/adr/${name}`)));
@@ -284,16 +298,21 @@ export function checkRepo(root) {
     const doc = existsSync(join(root, 'docs/design/dark-theme.md'))
       ? read('docs/design/dark-theme.md')
       : '';
-    if (!doc.includes(contrastTable(tokens))) {
-      problems.push(
-        'docs/design/dark-theme.md: contrast table is stale; paste the output of ' +
-          '`node scripts/check-docs.mjs --contrast-table`',
-      );
-    }
+    problems.push(
+      ...checkEmbedded(
+        'docs/design/dark-theme.md',
+        doc,
+        contrastTable(tokens),
+        'node scripts/check-docs.mjs --contrast-table',
+      ),
+    );
   }
+  const capacity = exists('docs/CAPACITY.md') ? read('docs/CAPACITY.md') : '';
+  problems.push(
+    ...checkEmbedded('docs/CAPACITY.md', capacity, capacityTables(), 'node scripts/capacity.mjs'),
+  );
 
   // Every relative link in docs/ markdown and the root README resolves; required docs exist.
-  const exists = (p) => existsSync(join(root, p));
   const mdFiles = ['README.md', ...walkMd(root, 'docs')];
   for (const f of mdFiles) {
     for (const target of markdownLinks(f, read(f))) {

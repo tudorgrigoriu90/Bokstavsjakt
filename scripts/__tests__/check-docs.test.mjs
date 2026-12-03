@@ -13,7 +13,16 @@ import {
   checkRequiredDocs,
   checkQaChecklist,
   checkListing,
+  checkEmbedded,
 } from '../check-docs.mjs';
+
+test('checkEmbedded reports a stale generated block and names the command to regenerate it', () => {
+  const block = '| a | b |\n| - | - |\n| 1 | 2 |';
+  assert.deepEqual(checkEmbedded('docs/X.md', `intro\n\n${block}\n\nend`, block, 'node x'), []);
+  assert.deepEqual(checkEmbedded('docs/X.md', 'intro\n\n| a | b |\n| 1 | 3 |', block, 'node x'), [
+    'docs/X.md: generated block is stale; paste the output of `node x`',
+  ]);
+});
 
 test('contrastRatio matches known WCAG values', () => {
   assert.equal(contrastRatio('#000000', '#FFFFFF'), 21);

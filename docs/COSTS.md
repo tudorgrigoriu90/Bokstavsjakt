@@ -16,7 +16,7 @@ time and before each release** (OQ-9, OQ-28); record the check date in the last 
    `package.json` lists an ad SDK, an advertising-id/tracking SDK, an LLM client or a paid API
    client from its deny-list.
 4. Usage is watched by the `usage_daily` dashboard and a 70 % alert (NFR-SCALE-3, BJ-311); the
-   capacity maths is in `docs/CAPACITY.md` (BJ-312).
+   capacity maths is in [docs/CAPACITY.md](CAPACITY.md) (BJ-312).
 
 **Definition of Done reminder (PRD §14.7):** a story is not done if it adds a service, dependency
 or setting that can bill us without the Director's written OK and a row in this file.

@@ -2101,7 +2101,7 @@
 ### BJ-312 · CAPACITY.md with computed message budget and games/month
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-182
 - **Requirements:** NFR-SCALE-2, NFR-PERF-4
 - **Labels:** docs · **Track:** DOCS

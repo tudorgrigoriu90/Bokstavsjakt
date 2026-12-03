@@ -267,9 +267,17 @@ JSON object.
 | `player_joined`   | `PlayerView`                                          | join / rejoin                                                   |
 | `player_left`     | `{ userId, reason: 'left' \| 'kicked' \| 'timeout' }` | leave, kick                                                     |
 | `stop_pressed`    | `{ userId, nickname, graceUntil }`                    | STOPP or timeout (userId null on timeout)                       |
-| `review_progress` | `{ categoryIndex, doneCount, eligible }`              | a reviewer presses Klar (count only)                            |
+| `review_progress` | `{ categoryIndex, doneCount, eligible }`              | `doneCount` reaches a new 10 % milestone of `eligible` (≤ 10)   |
 | `chat`            | `{ userId, text \| null, phraseId \| null, sentAt }`  | chat                                                            |
 | `reaction`        | `{ userId, emoji }`                                   | reaction                                                        |
+
+Message budget (NFR-PERF-4, BJ-312, [CAPACITY.md](CAPACITY.md)):
+
+- `review_progress` is coalesced: it is sent only when `doneCount` reaches
+  `ceil(k × eligible / 10)` for a new k = 1…10, so at most 10 per category whatever the room size.
+  The final count (`doneCount = eligible`) is always sent; clients show the last value received.
+- `chat` and `reaction` together are capped at 1 event per second per room, in addition to the
+  per-user limits; `send_chat` / `send_reaction` beyond the room cap fail with `rate_limited`.
 
 A client that receives `stateVersion > known + 1` (a gap) re-fetches `get_room_snapshot`. Messages
 with `stateVersion < known` are ignored.
