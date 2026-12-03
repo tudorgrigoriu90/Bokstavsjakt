@@ -70,6 +70,20 @@ files (knip flags unused re-exports).
   validates both directions with the `@bokstavsjakt/protocol` `RPC` registry and throws
   `ApiError` with a typed `code` (docs/API.md §5 plus client codes `network`,
   `invalid_response`, `unknown`).
+- Rooms / realtime (BJ-159):
+  - Room screens call `useRoomConnection(roomId)` once (route level). They read
+    `useRoom((s) => s.data?.snapshot)` and `s.status` (`connecting | live | reconnecting |
+gone`). Show the reconnecting `<Banner>` while `reconnecting`, and `<ErrorState>` with
+    `s.error` when `gone` or when `data.kicked`.
+  - Every room RPC returns a `RoomSnapshot`. Pass it to `useRoom.getState().receiveSnapshot`.
+  - All state changes go through the pure reducers in `src/realtime/roomReducer.ts`. Never
+    mutate the snapshot elsewhere.
+  - Countdowns use `remainingMs(deadline, data.clockOffsetMs, Date.now())` from
+    `src/realtime/clock.ts`. Never send anything on a timer.
+  - `round.reviewDoneCount` arrives coalesced (at most 10 updates per category), so the
+    validation counter must tolerate jumps.
+  - Tests: build snapshots and events from `test/room.ts`, which uses the protocol JSON
+    fixtures.
 - Error states: when an action fails with an `ApiError`, render
   `<ErrorState code={err.code} params={…} onRetry={…} />` from `src/screens/errors/ErrorState`
   (docs/design/19). Pass `inPlay: true` during a game so no Pro note appears. Use a toast only

@@ -807,7 +807,7 @@
 ### BJ-159 · Realtime client: room channel, schema-validated events, version-gap snapshot, backoff reconnect, room store (Zustand)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-113, BJ-117
 - **Requirements:** NFR-REL-2, NFR-PERF-1, NFR-SCALE-1, NFR-SEC-9
 - **Labels:** app, realtime · **Track:** APP
