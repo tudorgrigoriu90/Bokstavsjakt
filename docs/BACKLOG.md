@@ -1203,7 +1203,7 @@
 ### BJ-206 · Seasonal event sets free in season (Europe/Stockholm dates), permanent for Pro
 
 - **Type:** Story · **Priority:** Low · **Phase:** v1.1 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (content done)
 - **Depends on:** BJ-205
 - **Requirements:** FR-064, FR-121
 - **Labels:** content · **Track:** CONTENT+APP
