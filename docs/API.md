@@ -390,3 +390,11 @@ with `stateVersion < known` are ignored.
   `profanity` with `{"field": "name"}`); categories follow the room rules and come back
   canonical. A new set beyond 50 is `set_limit` `{"limit": 50}`. An `id` that is not the caller's
   set creates a new set with a fresh id (no data leak).
+- **Review.** `get_review` works for any round of the room once it is in VALIDATING or done
+  (`answers_hidden` before; `wrong_state` for an unknown round; `categoryIndex` outside the round's
+  categories is `invalid_payload`). Empty answers and non-submitters are left out. Authors are in
+  submission order; groups use game-core grouping (same form, or edit distance 1 from 6 letters),
+  built separately for reportable, `profanity` and `wrong_letter` answers, and are ordered by
+  their first author. `display` is the first author's masked text; `knownWord` is true when any
+  member's form is in `dictionary_entries` for the category's `dict` (never for custom
+  categories); profane groups get the opaque key `****#<n>` so the key does not reveal the word.

@@ -964,7 +964,7 @@
 ### BJ-180 · `get_review` RPC: grouped answers per category, ×N, known-word badge from dictionary table
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-172, BJ-211
 - **Requirements:** FR-040, §6.6
 - **Labels:** backend · **Track:** DB
