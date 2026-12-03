@@ -398,3 +398,8 @@ with `stateVersion < known` are ignored.
   their first author. `display` is the first author's masked text; `knownWord` is true when any
   member's form is in `dictionary_entries` for the category's `dict` (never for custom
   categories); profane groups get the opaque key `****#<n>` so the key does not reveal the word.
+- **Category packs (BJ-205).** The catalogue (`packs`) and pack categories
+  (`category_library.pack_id`, ids `<packId>.<slug>`) are seeded from `packages/content`.
+  `create_room` / `update_room_settings` with a pack category need the host's `pack_<id>` or
+  `all_packs` (`pack_required` with `{"field": "categories.<i>"}`); Pro alone unlocks no pack;
+  joining players need nothing.

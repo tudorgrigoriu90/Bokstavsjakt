@@ -83,14 +83,15 @@ describe('get_entitlements (BJ-260)', () => {
     await db.grant(uid, 'pro', 'pack_jul');
     expect(await ents(uid)).toEqual({ pro: true, packs: ['jul'], allPacks: false });
     await db.grant(uid, 'all_packs');
-    expect(await ents(uid)).toEqual({
-      pro: true,
-      packs: ['jul', 'melodifestivalen'],
-      allPacks: true,
-    });
-    await db.sql(`insert into packs (id, name) values ('sport', 'Sport i Sverige')`);
-    expect(await ents(uid)).toMatchObject({ packs: ['jul', 'melodifestivalen', 'sport'] });
-    await db.sql(`delete from packs where id = 'sport'`);
+    const allIds = async () =>
+      (await db.sql<{ ids: string[] }>('select array_agg(id order by id) as ids from packs'))[0]
+        ?.ids;
+    expect(await ents(uid)).toEqual({ pro: true, packs: await allIds(), allPacks: true });
+    await db.sql(`insert into packs (id, name) values ('zz_nytt', 'Nytt paket')`);
+    const withNew = (await ents(uid)) as { packs: string[] };
+    expect(withNew.packs).toContain('zz_nytt');
+    expect(withNew.packs).toEqual(await allIds());
+    await db.sql(`delete from packs where id = 'zz_nytt'`);
   });
 
   it('Pro alone grants no pack; bj.has_pack follows the pack and all_packs entitlements', async () => {

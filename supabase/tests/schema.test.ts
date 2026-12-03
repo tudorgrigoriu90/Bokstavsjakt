@@ -410,7 +410,11 @@ describe('internal helpers', () => {
   it('bj.has_pro and bj.owned_packs read active, unexpired entitlements', async () => {
     const uid = await db.createUser();
     await db.sql(
-      `insert into packs (id, name) values ('melodifestivalen', 'Mello'), ('jul', 'Jul')`,
+      `insert into packs (id, name) values ('melodifestivalen', 'Mello'), ('jul', 'Jul')
+       on conflict (id) do nothing`,
+    );
+    const [all] = await db.sql<{ ids: string[] }>(
+      'select array_agg(id order by id) as ids from packs',
     );
     const read = async () =>
       (await db.sql(`select bj.has_pro($1) as pro, bj.owned_packs($1) as packs`, [uid]))[0];
@@ -421,7 +425,7 @@ describe('internal helpers', () => {
       `update entitlements set expires_at = now() - interval '1 s' where product_id = 'pro'`,
     );
     await db.grant(uid, 'all_packs');
-    expect(await read()).toEqual({ pro: false, packs: ['jul', 'melodifestivalen'] });
+    expect(await read()).toEqual({ pro: false, packs: all?.ids });
     await db.sql(`update entitlements set active = false where user_id = $1`, [uid]);
     expect(await read()).toEqual({ pro: false, packs: [] });
   });
