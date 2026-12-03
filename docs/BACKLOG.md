@@ -1693,7 +1693,7 @@
 ### BJ-261 · Store screen (Pro, packs, Alla paket) with prices from store, Återställ köp; purchases service abstraction
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-260
 - **Requirements:** FR-120, FR-122, LEG-4, §8.3
 - **Labels:** app, pro · **Track:** APP

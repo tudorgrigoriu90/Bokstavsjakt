@@ -1,0 +1,236 @@
+import { ALL_PACKS_PRODUCT_ID, getPacks, ownsPack, PRO_PRODUCT_ID } from '@bokstavsjakt/content';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Pressable, View } from 'react-native';
+
+import { track } from '@/analytics';
+import { Button } from '@/components/Button';
+import { Card } from '@/components/Card';
+import { ListRow, SectionHeader } from '@/components/ListRow';
+import { Screen } from '@/components/Screen';
+import { Text } from '@/components/Text';
+import { showToast } from '@/components/Toast';
+import { TopBar } from '@/components/TopBar';
+import { useLanguage, useT, type TKey } from '@/i18n';
+import { getPurchases } from '@/purchases';
+import type { PurchaseResult, StoreProduct } from '@/purchases/types';
+import { useEntitlements } from '@/stores/entitlements';
+import { useTheme } from '@/theme/useTheme';
+
+export type StoreSource = 'home' | 'settings' | 'limit';
+
+export interface StoreScreenProps {
+  onBack: () => void;
+  /** Where the store was opened from (analytics `store_viewed`). */
+  source: StoreSource;
+}
+
+const PRO_BENEFITS: readonly TKey[] = [
+  'store.proRooms',
+  'store.proCustom',
+  'store.proSets',
+  'store.proStats',
+  'store.proSeasonal',
+  'store.proBadge',
+];
+
+type Load =
+  | { status: 'loading' }
+  | { status: 'unavailable' }
+  | { status: 'ready'; prices: Map<string, string> };
+
+const OUTCOME_TOAST: Record<
+  Exclude<PurchaseResult['status'], 'success'>,
+  [TKey, 'info' | 'error']
+> = {
+  cancelled: ['store.cancelled', 'info'],
+  pending: ['store.pending', 'info'],
+  failed: ['store.failed', 'error'],
+  unavailable: ['store.unavailable', 'error'],
+};
+
+/**
+ * Butik (FR-120, FR-122, docs/design/15-store.md). Prices always come from the store (localised,
+ * VAT included); ownership always comes from `get_entitlements`. Never reachable during a game.
+ */
+export function StoreScreen({ onBack, source }: StoreScreenProps) {
+  const t = useT();
+  const language = useLanguage();
+  const { spacing } = useTheme();
+  const entitlements = useEntitlements();
+  const packs = useMemo(() => getPacks('sv'), []);
+  const productIds = useMemo(
+    () => [PRO_PRODUCT_ID, ALL_PACKS_PRODUCT_ID, ...packs.map((p) => p.productId)],
+    [packs],
+  );
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [busy, setBusy] = useState<string | null>(null);
+  const [restoring, setRestoring] = useState(false);
+
+  const loadProducts = useCallback(() => {
+    getPurchases()
+      .getProducts(productIds)
+      .then(
+        (products: StoreProduct[]) =>
+          setLoad({ status: 'ready', prices: new Map(products.map((p) => [p.id, p.priceString])) }),
+        () => setLoad({ status: 'unavailable' }),
+      );
+  }, [productIds]);
+
+  useEffect(() => {
+    track('store_viewed', { source });
+    loadProducts();
+    void useEntitlements.getState().refresh();
+  }, [loadProducts, source]);
+
+  const retry = () => {
+    setLoad({ status: 'loading' });
+    loadProducts();
+  };
+
+  const buy = async (productId: string) => {
+    setBusy(productId);
+    try {
+      const result = await getPurchases().purchase(productId);
+      if (result.status !== 'success') {
+        const [key, tone] = OUTCOME_TOAST[result.status];
+        showToast(t(key), tone);
+        return;
+      }
+      track('purchase_completed', { product: productId === PRO_PRODUCT_ID ? 'pro' : 'pack' });
+      const after = await useEntitlements.getState().refresh();
+      const owned =
+        after !== null &&
+        (productId === PRO_PRODUCT_ID
+          ? after.pro
+          : productId === ALL_PACKS_PRODUCT_ID
+            ? after.allPacks
+            : ownsPack(productId.replace(/^pack_/, ''), after));
+      showToast(t(owned ? 'store.thanks' : 'store.processing'), owned ? 'success' : 'info');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const restore = async () => {
+    setRestoring(true);
+    try {
+      const found = await getPurchases().restore();
+      await useEntitlements.getState().refresh();
+      showToast(t(found ? 'store.restored' : 'store.nothingToRestore'), found ? 'success' : 'info');
+    } catch {
+      showToast(t('store.unavailable'), 'error');
+    } finally {
+      setRestoring(false);
+    }
+  };
+
+  const prices = load.status === 'ready' ? load.prices : null;
+  const proPrice = prices?.get(PRO_PRODUCT_ID);
+  const packRows = [
+    ...packs.map((p) => ({
+      productId: p.productId,
+      name: p.name[language],
+      owned: ownsPack(p.id, entitlements),
+    })),
+    {
+      productId: ALL_PACKS_PRODUCT_ID,
+      name: t('store.allPacks'),
+      owned: entitlements.allPacks,
+    },
+  ].filter((row) => prices?.has(row.productId));
+
+  return (
+    <Screen header={<TopBar title={t('store.title')} onBack={onBack} backLabel={t('a11y.back')} />}>
+      <Card>
+        <View accessibilityRole="summary" style={{ gap: spacing.sm }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <Text variant="h2" style={{ flex: 1 }}>
+              {t('store.proTitle')}
+            </Text>
+            {proPrice && !entitlements.pro ? <Text variant="bodyBold">{proPrice}</Text> : null}
+          </View>
+          {entitlements.pro ? (
+            <Text variant="bodyBold">
+              {'✓ ' /* i18n-ignore: check glyph */}
+              {t('store.proOwned')}
+            </Text>
+          ) : (
+            <>
+              <View accessibilityRole="list" style={{ gap: spacing.xs }}>
+                {PRO_BENEFITS.map((key) => (
+                  <View key={key} style={{ flexDirection: 'row', gap: spacing.sm }}>
+                    <Text color="success" importantForAccessibility="no">
+                      {'✓' /* i18n-ignore: check glyph */}
+                    </Text>
+                    <Text style={{ flex: 1 }}>{t(key)}</Text>
+                  </View>
+                ))}
+              </View>
+              <Text variant="caption" color="textMuted">
+                {t('store.proOneTime')}
+              </Text>
+              <Button
+                label={t('store.proBuy')}
+                accessibilityLabel={
+                  proPrice ? t('store.proBuyA11y', { price: proPrice }) : t('store.proBuy')
+                }
+                disabled={!proPrice || busy !== null}
+                loading={busy === PRO_PRODUCT_ID}
+                onPress={() => void buy(PRO_PRODUCT_ID)}
+              />
+            </>
+          )}
+        </View>
+      </Card>
+
+      {load.status === 'loading' ? (
+        <ActivityIndicator accessibilityLabel={t('store.priceLoading')} />
+      ) : null}
+      {load.status === 'unavailable' ? (
+        <View style={{ gap: spacing.sm }}>
+          <Text accessibilityLiveRegion="polite">{t('store.unavailable')}</Text>
+          <Button variant="secondary" label={t('common.retry')} onPress={retry} />
+        </View>
+      ) : null}
+
+      {packRows.length > 0 ? <SectionHeader title={t('store.packsTitle')} /> : null}
+      {packRows.map((row) => {
+        const price = prices?.get(row.productId) ?? '';
+        return row.owned ? (
+          <ListRow
+            key={row.productId}
+            label={row.name}
+            value={t('store.packOwned')}
+            accessibilityLabel={t('store.packOwnedA11y', { name: row.name })}
+          />
+        ) : (
+          <ListRow
+            key={row.productId}
+            label={row.name}
+            value={`${price} · ${t('store.packBuy')}`}
+            accessibilityLabel={t('store.packBuyA11y', { name: row.name, price })}
+            disabled={busy !== null}
+            onPress={() => void buy(row.productId)}
+          />
+        );
+      })}
+
+      <Text variant="caption" color="textMuted">
+        {t('store.pricesInclVat')}
+      </Text>
+      <Text variant="bodyBold">{t('store.noAds')}</Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t('store.restore')}
+        accessibilityState={{ busy: restoring, disabled: restoring }}
+        disabled={restoring}
+        onPress={() => void restore()}
+        style={{ minHeight: 48, justifyContent: 'center' }}
+      >
+        <Text color="link" style={{ textDecorationLine: 'underline' }}>
+          {t('store.restore')}
+        </Text>
+      </Pressable>
+    </Screen>
+  );
+}
