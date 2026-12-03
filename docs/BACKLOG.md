@@ -759,7 +759,7 @@
 ### BJ-156 · Create room screen (all settings, free/Pro limits reflected)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-140, BJ-112
 - **Requirements:** FR-020, FR-028, FR-124
 - **Labels:** app · **Track:** APP

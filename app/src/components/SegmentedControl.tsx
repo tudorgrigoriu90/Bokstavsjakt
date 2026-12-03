@@ -6,6 +6,8 @@ import { Text } from './Text';
 export interface SegmentOption<T extends string> {
   value: T;
   label: string;
+  /** Shown but not selectable (e.g. Fritext for under-13 hosts). */
+  disabled?: boolean;
 }
 
 export interface SegmentedControlProps<T extends string> {
@@ -56,7 +58,12 @@ export function SegmentedControl<T extends string>({
               key={option.value}
               accessibilityRole="radio"
               accessibilityLabel={option.label}
-              accessibilityState={{ checked: selected, selected }}
+              accessibilityState={{
+                checked: selected,
+                selected,
+                disabled: option.disabled === true,
+              }}
+              disabled={option.disabled}
               onPress={() => onChange(option.value)}
               style={{
                 flexGrow: 1,
@@ -71,7 +78,12 @@ export function SegmentedControl<T extends string>({
                 borderColor: colors.outline,
               }}
             >
-              <Text variant={selected ? 'bodyBold' : 'body'}>{option.label}</Text>
+              <Text
+                variant={selected ? 'bodyBold' : 'body'}
+                color={option.disabled ? 'disabledText' : 'text'}
+              >
+                {option.label}
+              </Text>
             </Pressable>
           );
         })}
