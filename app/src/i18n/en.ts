@@ -270,6 +270,8 @@ export const en: Dictionary = {
     restored: 'Purchases restored.',
     nothingToRestore: 'We found no purchases to restore.',
     processing: 'Processing purchase…',
+    processingSlow:
+      'The purchase is taking longer than usual. It unlocks by itself – otherwise tap Restore purchases.',
     thanks: 'Thanks! Your purchase is unlocked.',
     cancelled: 'Purchase cancelled.',
     pending: "The payment is waiting for approval. We'll unlock it when it's done.",
@@ -289,6 +291,8 @@ export const en: Dictionary = {
     sectionReminders: 'Reminders',
     sectionPrivacy: 'Privacy',
     profile: 'Name and avatar',
+    showProBadge: 'Show Pro badge',
+    showProBadgeHelp: 'Others see the badge in the lobby.',
     sound: 'Sound',
     music: 'Music',
     haptics: 'Vibration',

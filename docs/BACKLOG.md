@@ -1709,7 +1709,7 @@
 ### BJ-262 · Pro effects in client: limits reflect server, Pro badge with opt-out
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-261
 - **Requirements:** FR-121, FR-028, FR-123
 - **Labels:** app, pro · **Track:** APP+DB

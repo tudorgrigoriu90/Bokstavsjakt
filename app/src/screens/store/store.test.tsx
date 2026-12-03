@@ -1,11 +1,15 @@
 import { getPacks } from '@bokstavsjakt/content';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { analytics } from '@/analytics';
 import { useToasts } from '@/components/Toast';
 import { setPurchasesForTests } from '@/purchases';
 import { createFakePurchases, type FakePurchases } from '@/purchases/fake';
-import { resetEntitlementsForTests, useEntitlements } from '@/stores/entitlements';
+import {
+  ENTITLEMENT_POLL,
+  resetEntitlementsForTests,
+  useEntitlements,
+} from '@/stores/entitlements';
 
 import { fakeSupabase, resetStores } from '../../../test/utils';
 import { StoreScreen } from './StoreScreen';
@@ -16,6 +20,7 @@ if (!pack) throw new Error('content has no packs');
 let fake: FakePurchases;
 let owned = { pro: false, packs: [] as string[], allPacks: false };
 let trackSpy: jest.SpyInstance;
+const POLL = { ...ENTITLEMENT_POLL };
 
 beforeEach(() => {
   owned = { pro: false, packs: [], allPacks: false };
@@ -25,6 +30,7 @@ beforeEach(() => {
   setPurchasesForTests(fake);
   fakeSupabase({ get_entitlements: () => owned });
   trackSpy = jest.spyOn(analytics, 'track');
+  Object.assign(ENTITLEMENT_POLL, { intervalMs: 1, timeoutMs: 20 });
 });
 afterEach(() => {
   trackSpy.mockRestore();
@@ -32,6 +38,7 @@ afterEach(() => {
   resetEntitlementsForTests();
   resetStores();
   useToasts.setState({ current: null });
+  Object.assign(ENTITLEMENT_POLL, POLL);
 });
 
 const toast = () => useToasts.getState().current;
@@ -73,13 +80,32 @@ describe('StoreScreen', () => {
     expect(useEntitlements.getState().pro).toBe(true);
   });
 
-  it('says "processing" while the webhook has not granted the purchase yet', async () => {
+  it('polls until the webhook grants the purchase', async () => {
+    ENTITLEMENT_POLL.timeoutMs = 10_000; // granted on the 4th read, whatever the machine load
+    let calls = 0;
+    fakeSupabase({
+      get_entitlements: () => ({ ...owned, allPacks: ++calls >= 4 }),
+    });
     await render(<StoreScreen source="home" onBack={jest.fn()} />);
     await fireEvent.press(
       await screen.findByRole('button', { name: 'Köp Alla paket för 79,00 kr' }),
     );
     expect(trackSpy).toHaveBeenCalledWith('purchase_completed', { product: 'pack' });
-    expect(toast()?.text).toBe('Köpet behandlas…');
+    await waitFor(() => expect(toast()?.text).toBe('Tack! Köpet är upplåst.'));
+    expect(calls).toBe(4);
+    expect(screen.getByLabelText('Alla paket, ägs')).toBeOnTheScreen();
+    expect(screen.queryByText('Köpet behandlas…')).toBeNull();
+  });
+
+  it('shows a pending note when the webhook is slower than 30 s', async () => {
+    await render(<StoreScreen source="home" onBack={jest.fn()} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Köp Pro för 49,00 kr' }));
+    expect(
+      await screen.findByText(
+        'Köpet tar längre tid än vanligt. Det låses upp av sig självt – annars kan du trycka på Återställ köp.',
+      ),
+    ).toBeOnTheScreen();
+    await waitFor(() => expect(toast()?.text).toBe('Köpet behandlas…'));
   });
 
   it('marks a bought pack as owned', async () => {

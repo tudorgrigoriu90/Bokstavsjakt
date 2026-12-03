@@ -10,6 +10,7 @@ import { ToastHost } from '@/components/Toast';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startReminderSync } from '@/notifications/reminders';
 import { startConnectivityWatch } from '@/stores/connectivity';
+import { startEntitlementsSync } from '@/stores/entitlements';
 import { startPurchasesIdentity } from '@/purchases';
 import { useSession } from '@/stores/session';
 import { startSettingsSync } from '@/stores/settingsSync';
@@ -27,6 +28,8 @@ export default function RootLayout() {
   useEffect(() => startConnectivityWatch(), []);
   // Store purchases are tied to the Supabase uid for the webhook (ADR-0003).
   useEffect(() => startPurchasesIdentity(), []);
+  // Pro and packs as the server sees them, re-read on every sign-in (FR-121).
+  useEffect(() => startEntitlementsSync(), []);
   // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).
   useAnalyticsLifecycle(useSession((s) => s.status === 'ready'));
   // Keep the native splash until the bundled fonts are ready; fall back to system fonts on error.

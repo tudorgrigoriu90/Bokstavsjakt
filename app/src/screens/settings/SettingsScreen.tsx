@@ -18,6 +18,7 @@ import {
   type ThemePreference,
 } from '@/stores/settings';
 
+import { ProBadgeToggle } from './ProBadgeToggle';
 import { ReminderTimeDialog } from './ReminderTimeDialog';
 
 export interface SettingsScreenProps {
@@ -91,6 +92,7 @@ export function SettingsScreen({
           { value: 'en', label: t('settings.languageEn') },
         ]}
       />
+      <ProBadgeToggle />
 
       <SectionHeader title={t('settings.sectionData')} />
       <ListRow

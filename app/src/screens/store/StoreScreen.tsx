@@ -13,7 +13,7 @@ import { TopBar } from '@/components/TopBar';
 import { useLanguage, useT, type TKey } from '@/i18n';
 import { getPurchases } from '@/purchases';
 import type { PurchaseResult, StoreProduct } from '@/purchases/types';
-import { useEntitlements } from '@/stores/entitlements';
+import { useEntitlements, waitForEntitlement } from '@/stores/entitlements';
 import { useTheme } from '@/theme/useTheme';
 
 export type StoreSource = 'home' | 'settings' | 'limit';
@@ -65,6 +65,7 @@ export function StoreScreen({ onBack, source }: StoreScreenProps) {
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [busy, setBusy] = useState<string | null>(null);
   const [restoring, setRestoring] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   const loadProducts = useCallback(() => {
     getPurchases()
@@ -97,15 +98,10 @@ export function StoreScreen({ onBack, source }: StoreScreenProps) {
         return;
       }
       track('purchase_completed', { product: productId === PRO_PRODUCT_ID ? 'pro' : 'pack' });
-      const after = await useEntitlements.getState().refresh();
-      const owned =
-        after !== null &&
-        (productId === PRO_PRODUCT_ID
-          ? after.pro
-          : productId === ALL_PACKS_PRODUCT_ID
-            ? after.allPacks
-            : ownsPack(productId.replace(/^pack_/, ''), after));
-      showToast(t(owned ? 'store.thanks' : 'store.processing'), owned ? 'success' : 'info');
+      // The webhook grants the purchase on the server (BJ-260); poll for at most 30 s.
+      const granted = await waitForEntitlement(productId);
+      setSlow(!granted);
+      showToast(t(granted ? 'store.thanks' : 'store.processing'), granted ? 'success' : 'info');
     } finally {
       setBusy(null);
     }
@@ -116,6 +112,7 @@ export function StoreScreen({ onBack, source }: StoreScreenProps) {
     try {
       const found = await getPurchases().restore();
       await useEntitlements.getState().refresh();
+      setSlow(false);
       showToast(t(found ? 'store.restored' : 'store.nothingToRestore'), found ? 'success' : 'info');
     } catch {
       showToast(t('store.unavailable'), 'error');
@@ -183,6 +180,11 @@ export function StoreScreen({ onBack, source }: StoreScreenProps) {
         </View>
       </Card>
 
+      {slow ? (
+        <Text accessibilityLiveRegion="polite" color="textMuted">
+          {t('store.processingSlow')}
+        </Text>
+      ) : null}
       {load.status === 'loading' ? (
         <ActivityIndicator accessibilityLabel={t('store.priceLoading')} />
       ) : null}

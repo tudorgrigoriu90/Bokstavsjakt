@@ -276,6 +276,8 @@ export const sv = {
     restored: 'Köpen är återställda.',
     nothingToRestore: 'Vi hittade inga köp att återställa.',
     processing: 'Köpet behandlas…',
+    processingSlow:
+      'Köpet tar längre tid än vanligt. Det låses upp av sig självt – annars kan du trycka på Återställ köp.',
     thanks: 'Tack! Köpet är upplåst.',
     cancelled: 'Köpet avbröts.',
     pending: 'Betalningen väntar på godkännande. Vi låser upp när den är klar.',
@@ -295,6 +297,8 @@ export const sv = {
     sectionReminders: 'Påminnelser',
     sectionPrivacy: 'Integritet',
     profile: 'Namn och figur',
+    showProBadge: 'Visa Pro-märke',
+    showProBadgeHelp: 'Märket syns för andra i lobbyn.',
     sound: 'Ljud',
     music: 'Musik',
     haptics: 'Vibration',
