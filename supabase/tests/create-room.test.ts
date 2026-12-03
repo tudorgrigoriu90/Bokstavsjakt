@@ -384,7 +384,7 @@ describe('create_room', () => {
 
   it('random codes use the whole unambiguous alphabet', async () => {
     const [r] = await db.sql<{ chars: string }>(
-      `select string_agg(distinct c, '' order by c) as chars
+      `select string_agg(distinct c collate "C", '' order by c collate "C") as chars
          from (select bj.generate_room_code() as code from generate_series(1, 400)) s,
               regexp_split_to_table(code, '') c`,
     );
@@ -407,7 +407,7 @@ describe('create_room', () => {
 describe('category library parity', () => {
   it('category_library equals packages/content', async () => {
     const rows = await db.sql<{ id: string; name: string; dict: string | null }>(
-      `select id, name, dict from category_library where lang = 'sv' and pack_id is null order by id`,
+      `select id, name, dict from category_library where lang = 'sv' and pack_id is null order by id collate "C"`,
     );
     const expected = getCategoryLibrary('sv')
       .map((c) => ({ id: c.id, name: c.name.sv, dict: c.dict }))

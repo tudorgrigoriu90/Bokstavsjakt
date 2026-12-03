@@ -845,7 +845,7 @@
 ### BJ-170 · `start_game` / `advance_room`: letter draw (crypto random), LETTER_REVEAL → ANSWERING → COLLECTING → VALIDATING, state_version, idempotent
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-155, BJ-116
 - **Requirements:** §6.1, §6.3, §6.9, NFR-REL-3, NFR-SEC-2
 - **Labels:** backend · **Track:** DB

@@ -329,3 +329,15 @@ with `stateVersion < known` are ignored.
   `{"field": "chatMode"}`. A free-text room drops to `phrases` (one `state_changed`, before
   `player_joined`) when an unconfirmed player joins or a member withdraws the confirmation; the
   host may switch back once that player has left.
+- **Game loop.** `start_game` → LETTER_REVEAL (`deadlineAt` = now + 3 s, letter drawn with
+  `gen_random_bytes`, no repeat until the pool is used up). `advance_room` applies every transition
+  that is due (game-core `nextState`; too early = snapshot unchanged, no broadcast):
+  LETTER_REVEAL → ANSWERING at its deadline (`round.deadlineAt` = start + preset); ANSWERING →
+  COLLECTING at the deadline (`stop_pressed` with `userId: null`, `graceUntil` = deadline + 3 s);
+  COLLECTING → VALIDATING at deadline + 3 s (`reviewCategoryIndex` 0, `reviewDeadlineAt` = now +
+  review timer, null for "Värden går vidare"); each category screen ends when every eligible
+  reviewer pressed Klar, at its deadline, or — without a timer — when the host calls
+  `advance_room` (one screen per call); after the last category ROUND_RESULTS for 15 s
+  (`deadlineAt`; the host may continue earlier), then the next LETTER_REVEAL or GAME_OVER. Every
+  category is reviewed, also one without answers. `room.deadlineAt` is always the deadline of the
+  current phase; in COLLECTING it stays the answering deadline (grace = `round.graceUntil`).

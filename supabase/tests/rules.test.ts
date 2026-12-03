@@ -87,6 +87,14 @@ const RUNNERS: Record<string, Runner> = {
       JSON.stringify(i.context),
     ]);
   },
+  'state-machine.json': (input) => {
+    const i = input as Obj;
+    return one('bj.next_state($1, $2, $3::jsonb)', [i.state, i.event, JSON.stringify(i.ctx)]);
+  },
+  'stop-rule.json': (input) => {
+    const i = input as Obj;
+    return one('bj.can_press_stop($1, $2, $3)', [i.rule, i.filled, i.total]);
+  },
   'alphabet.json': async (input, lang) => {
     const i = input as Obj;
     if (i.op === 'alphabet') return one('(select alphabet from languages where code = $1)', [lang]);
