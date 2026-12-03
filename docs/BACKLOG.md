@@ -1520,7 +1520,7 @@
 ### BJ-234 · Admin review: SQL views + `admin_ban_user` + runbook
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (runbook done)
 - **Depends on:** BJ-231
 - **Requirements:** FR-094, LEG-3
 - **Labels:** backend, docs · **Track:** DB+DOCS
