@@ -366,3 +366,9 @@ with `stateVersion < known` are ignored.
   count is `invalid_payload`; the room's `stopRule` decides (`stop_not_allowed`). Success sets the
   round deadline to now, `graceUntil` = now + 3 s, and sends `state_changed` then `stop_pressed`.
   The claimed `filledCount` is stored for the check in `submit_answers` (OQ-42).
+- **Custom categories (BJ-202).** Free hosts may use 3 custom categories per room; the 4th is
+  `custom_category_limit` with `{"field": "categories", "limit": 3}`. Pro (server-side entitlement
+  at call time) is unlimited within 3–15 categories. A custom name may not equal any library
+  category name of the room language (case-insensitive, `invalid_settings`, OQ-43). After the host
+  role moves to a player without Pro or the pack (OQ-19), the room keeps its categories: updates that
+  leave `categories` unchanged are accepted, changes to them follow the new host's limits.

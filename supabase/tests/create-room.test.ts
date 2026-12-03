@@ -277,10 +277,10 @@ describe('create_room', () => {
 
   it('custom categories: > 3 without Pro → custom_category_limit; Pro unlimited', async () => {
     const free = await db.createUser();
-    const four = [custom('Band'), custom('Bil'), custom('Glass'), custom('Godis')];
+    const four = [custom('Band'), custom('Bil'), custom('Glass'), custom('Gottepåse')];
     expect(await createError(free, { categories: four })).toMatchObject({
       code: 'custom_category_limit',
-      detail: '{"field": "categories"}',
+      detail: '{"field": "categories", "limit": 3}',
     });
     expect(
       (await create(free, { categories: four.slice(0, 3) })).room.settings.categories,
