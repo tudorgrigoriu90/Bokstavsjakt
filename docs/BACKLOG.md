@@ -878,7 +878,7 @@
 ### BJ-172 · `submit_answers` RPC: one request, idempotency key, deadline+3 s grace, normalisation, auto-invalid (wrong letter, profanity masked), answers hidden until COLLECTING ends
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-170, BJ-230
 - **Requirements:** FR-033, FR-035, §6.4, NFR-REL-1, NFR-SEC-3, FR-090, NFR-SEC-2, NFR-SCALE-1
 - **Labels:** backend, security · **Track:** DB
