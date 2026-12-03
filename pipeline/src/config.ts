@@ -39,4 +39,6 @@ export const DICT_INPUTS: Readonly<Record<DictionaryType, readonly string[]>> = 
   kroppsdel: ['kroppsdel'],
   sprak: ['sprak'],
   grundamne: ['grundamne'],
+  'svensk-artist': ['svensk-artist'],
+  'svenskt-lag': ['svenskt-lag'],
 };

@@ -387,6 +387,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 65
 - **Status:** shipped
 
+### Dictionary sv/svensk-artist (ve1c096803c2e)
+
+- **Id:** `dict.sv.svensk-artist`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 141
+- **Status:** shipped
+
 ### Dictionary sv/svensk-ort (vc17f784d80a4)
 
 - **Id:** `dict.sv.svensk-ort`
@@ -395,6 +405,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
 - **Items:** 502
+- **Status:** shipped
+
+### Dictionary sv/svenskt-lag (vbd70a74549e5)
+
+- **Id:** `dict.sv.svenskt-lag`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 123
 - **Status:** shipped
 
 ### Dictionary sv/trad (v5731e6b947f7)

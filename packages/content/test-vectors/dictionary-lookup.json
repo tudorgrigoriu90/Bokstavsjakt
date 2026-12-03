@@ -3,28 +3,28 @@
   "lang": "sv",
   "cases": [
     {
-      "dict": "instrument",
-      "answer": "bergand",
+      "dict": "kroppsdel",
+      "answer": "benloja",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "ronnbar",
+      "answer": "pepparmynta",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "en chokladmjölk",
+      "dict": "fornamn",
+      "answer": "en carl",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "Quechua",
+      "dict": "klader",
+      "answer": "Miriam bryant",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "kardemummabullex",
+      "dict": "farg",
+      "answer": "hansx",
       "known": false
     },
     {
@@ -33,32 +33,32 @@
       "known": true
     },
     {
-      "dict": "fornamn",
-      "answer": "Edvin",
+      "dict": "sport",
+      "answer": "Discgolf",
       "known": true
     },
     {
-      "dict": "bakverk",
+      "dict": "dryck",
       "answer": "ÅMÅL",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "orniska",
+      "dict": "fordon",
+      "answer": "rom",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "rödekx",
+      "dict": "fornamn",
+      "answer": "rosmarinx",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "Kiwi",
+      "dict": "gronsak",
+      "answer": "Majs",
       "known": true
     },
     {
-      "dict": "svamp",
+      "dict": "frukt",
       "answer": "malgomajx",
       "known": false
     },
@@ -78,13 +78,13 @@
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "grön!",
+      "dict": "trad",
+      "answer": "fagott!",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "  kroppkaka  ",
+      "answer": "  kokostoppar  ",
       "known": false
     },
     {
@@ -94,12 +94,12 @@
     },
     {
       "dict": "land",
-      "answer": "Skagenröra",
+      "answer": "Smulpaj",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "SCILLA",
+      "dict": "svamp",
+      "answer": "STOLT FJÄLLSKIVLING",
       "known": true
     },
     {
@@ -108,8 +108,8 @@
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "vårtbjörk",
+      "dict": "blomma",
+      "answer": "vitsippa",
       "known": true
     },
     {
@@ -118,13 +118,13 @@
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "kalimba",
+      "dict": "kroppsdel",
+      "answer": "lever",
       "known": true
     },
     {
-      "dict": "fornamn",
-      "answer": "Karl",
+      "dict": "sport",
+      "answer": "Kubb",
       "known": true
     },
     {
@@ -133,33 +133,33 @@
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "aktinium",
+      "dict": "svenskt-lag",
+      "answer": "aik",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "granatäpplex",
+      "dict": "gronsak",
+      "answer": "kassavax",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "  druva  ",
+      "dict": "gronsak",
+      "answer": "  gul lök  ",
       "known": true
     },
     {
-      "dict": "landskap",
-      "answer": "västergötland!",
+      "dict": "lan",
+      "answer": "västmanland!",
       "known": true
     },
     {
       "dict": "stad",
-      "answer": "Blini",
+      "answer": "Blåbärspaj",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "upcake",
+      "dict": "fordon",
+      "answer": "spresso",
       "known": false
     },
     {
@@ -173,78 +173,78 @@
       "known": true
     },
     {
-      "dict": "hundras",
-      "answer": "West highland white terrier",
-      "known": true
-    },
-    {
-      "dict": "lan",
-      "answer": "västerbotten",
-      "known": true
-    },
-    {
       "dict": "fagel",
-      "answer": "PAPEGOJA",
+      "answer": "Vipa",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "krokus",
+      "dict": "kommun",
+      "answer": "svedala",
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "fisk",
+      "answer": "PIRAYA",
+      "known": true
+    },
+    {
+      "dict": "svamp",
+      "answer": "mjölskivling",
+      "known": true
+    },
+    {
+      "dict": "svenskt-lag",
       "answer": "ästra götaland",
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "en ville",
+      "dict": "blomma",
+      "answer": "en ultimate",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "dietist",
+      "dict": "klader",
+      "answer": "folkdräkt",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "rättika",
+      "dict": "sprak",
+      "answer": "slånbär",
       "known": false
     },
     {
-      "dict": "insekt",
-      "answer": "GRÅ",
+      "dict": "vaxt",
+      "answer": "GONDOL",
       "known": false
-    },
-    {
-      "dict": "hundras",
-      "answer": "sparrisx",
-      "known": false
-    },
-    {
-      "dict": "gronsak",
-      "answer": "otatis",
-      "known": false
-    },
-    {
-      "dict": "svamp",
-      "answer": "algx",
-      "known": false
-    },
-    {
-      "dict": "lan",
-      "answer": "fondue",
-      "known": false
-    },
-    {
-      "dict": "trad",
-      "answer": "en bok",
-      "known": true
     },
     {
       "dict": "fagel",
-      "answer": "lövsångare",
+      "answer": "tibastx",
+      "known": false
+    },
+    {
+      "dict": "bar",
+      "answer": "ypon",
+      "known": false
+    },
+    {
+      "dict": "frukt",
+      "answer": "akaciax",
+      "known": false
+    },
+    {
+      "dict": "kommun",
+      "answer": "fikabröd",
+      "known": false
+    },
+    {
+      "dict": "blomma",
+      "answer": "en fuchsia",
+      "known": true
+    },
+    {
+      "dict": "fisk",
+      "answer": "neontetra",
       "known": true
     },
     {
@@ -253,83 +253,83 @@
       "known": true
     },
     {
-      "dict": "bar",
+      "dict": "matratt",
       "answer": "LOIRE",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "en safir",
+      "dict": "instrument",
+      "answer": "en steeltrumma",
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "  pupill  ",
+      "dict": "sprak",
+      "answer": "  polska  ",
       "known": true
     },
     {
       "dict": "stad",
-      "answer": "kindx",
+      "answer": "kalciumx",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "en tonle sap",
+      "dict": "matratt",
+      "answer": "en västergötland",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "alsternacka",
+      "dict": "svenskt-lag",
+      "answer": "alört",
       "known": false
     },
     {
-      "dict": "yrke",
+      "dict": "sport",
       "answer": "HÄST",
       "known": false
     },
     {
       "dict": "insekt",
-      "answer": "chokladboll",
+      "answer": "champagne",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "Hornsimpa",
+      "dict": "insekt",
+      "answer": "Fjärilslarv",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "Mellerud",
+      "dict": "svenskt-lag",
+      "answer": "Mönsterås",
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "bongroddar",
+      "dict": "bar",
+      "answer": "blahallon",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "dataingenjör",
+      "dict": "sport",
+      "answer": "diskuskastning",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "spårvagn",
+      "dict": "kroppsdel",
+      "answer": "tjocktarm",
       "known": true
     },
     {
-      "dict": "yrke",
+      "dict": "sport",
       "answer": "västmanlands   län",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "trafikledare!",
+      "answer": "träskor!",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "lok",
+      "dict": "sprak",
+      "answer": "kurmanji",
       "known": true
     },
     {
@@ -338,23 +338,23 @@
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "lömsk flugsvamp!",
+      "dict": "frukt",
+      "answer": "hallon!",
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "odka",
-      "known": false
-    },
-    {
       "dict": "grundamne",
-      "answer": "kandium",
+      "answer": "ågvärd",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "artender",
+      "dict": "svenskt-lag",
+      "answer": "ingsryds aif",
+      "known": false
+    },
+    {
+      "dict": "krydda",
+      "answer": "ody",
       "known": false
     },
     {
@@ -363,8 +363,8 @@
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "bläcksvamp",
+      "dict": "sport",
+      "answer": "avokado",
       "known": false
     },
     {
@@ -373,52 +373,52 @@
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "TYSKA",
+      "dict": "svensk-artist",
+      "answer": "TOMAS LEDIN",
       "known": true
     },
     {
-      "dict": "insekt",
+      "dict": "vaxt",
       "answer": "östhammar",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "Kornblomma",
+      "dict": "krydda",
+      "answer": "Matkremla",
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "frittata",
+      "dict": "bar",
+      "answer": "fikabröd",
       "known": false
+    },
+    {
+      "dict": "sport",
+      "answer": "klättring",
+      "known": true
     },
     {
       "dict": "fornamn",
-      "answer": "julian",
+      "answer": "erika!",
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "hallonsoda!",
-      "known": true
-    },
-    {
-      "dict": "svamp",
-      "answer": "iska",
+      "dict": "frukt",
+      "answer": "vitten",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "  grönt  ",
+      "dict": "instrument",
+      "answer": "  fagott  ",
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "Bernhardiner",
+      "dict": "grundamne",
+      "answer": "Buskskvätta",
       "known": false
     },
     {
-      "dict": "insekt",
+      "dict": "vaxt",
       "answer": "vällingby",
       "known": false
     },
@@ -428,23 +428,23 @@
       "known": true
     },
     {
-      "dict": "bar",
+      "dict": "krydda",
       "answer": "RYDEBÄCK",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "ither",
+      "dict": "kroppsdel",
+      "answer": "verarm",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "historiker!",
+      "dict": "sprak",
+      "answer": "keps!",
       "known": false
     },
     {
-      "dict": "landskap",
-      "answer": "sparvugglax",
+      "dict": "lan",
+      "answer": "sjöhästx",
       "known": false
     },
     {
@@ -453,13 +453,13 @@
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "Kalla",
+      "dict": "svamp",
+      "answer": "Kragskivling",
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "  spinett  ",
+      "dict": "kroppsdel",
+      "answer": "  struphuvud  ",
       "known": true
     },
     {
@@ -468,8 +468,8 @@
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "toppig giftspindlingx",
+      "dict": "grundamne",
+      "answer": "satsumax",
       "known": false
     },
     {
@@ -478,73 +478,73 @@
       "known": true
     },
     {
-      "dict": "bakverk",
-      "answer": "en scones",
+      "dict": "dryck",
+      "answer": "en snaps",
       "known": true
     },
     {
-      "dict": "kroppsdel",
+      "dict": "sprak",
       "answer": "andrill",
       "known": false
     },
     {
-      "dict": "dryck",
+      "dict": "fornamn",
       "answer": "golden retrieverx",
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "vårrullar!",
+      "dict": "bakverk",
+      "answer": "våfflor!",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "en ljung",
+      "dict": "svamp",
+      "answer": "en pepparriska",
       "known": true
     },
     {
       "dict": "fagel",
-      "answer": "ÅKERBÄR",
+      "answer": "ZA'ATAR",
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "  kinesisk femkrydda  ",
+      "dict": "matratt",
+      "answer": "  jansons frestelse  ",
       "known": true
     },
     {
       "dict": "svensk-ort",
-      "answer": "NORRBOTTEN",
-      "known": false
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "Luftstrupe",
-      "known": true
-    },
-    {
-      "dict": "klader",
-      "answer": "Knä",
+      "answer": "SKÅNE",
       "known": false
     },
     {
       "dict": "grundamne",
-      "answer": "en hafnium",
+      "answer": "Krypton",
       "known": true
     },
     {
-      "dict": "klader",
-      "answer": "persika",
+      "dict": "instrument",
+      "answer": "Kalium",
+      "known": false
+    },
+    {
+      "dict": "svenskt-lag",
+      "answer": "en hammarby",
+      "known": true
+    },
+    {
+      "dict": "instrument",
+      "answer": "segelflygplan",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "  jonas  ",
+      "answer": "  kommunikatör  ",
       "known": false
     },
     {
-      "dict": "djur",
-      "answer": "en kålpudding",
+      "dict": "hundras",
+      "answer": "en lassi",
       "known": false
     },
     {
@@ -553,18 +553,18 @@
       "known": true
     },
     {
-      "dict": "landskap",
-      "answer": "cykling",
+      "dict": "lan",
+      "answer": "dunjacka",
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "STENMURKLA",
+      "dict": "dryck",
+      "answer": "PERSIKA",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "senapsgul",
+      "dict": "insekt",
+      "answer": "spårvagn",
       "known": false
     },
     {
@@ -573,38 +573,38 @@
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "attenskoter",
+      "dict": "sprak",
+      "answer": "ietnamesiska",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "havtornx",
+      "dict": "krydda",
+      "answer": "kinesisk femkryddax",
       "known": false
     },
     {
-      "dict": "vaxt",
+      "dict": "trad",
       "answer": "aneby",
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "vaniljbullex",
+      "dict": "dryck",
+      "answer": "vitt vinx",
       "known": false
     },
     {
-      "dict": "sprak",
+      "dict": "svensk-artist",
       "answer": "en gästrikland",
       "known": false
     },
     {
-      "dict": "hundras",
-      "answer": "Irländsk setter",
+      "dict": "fagel",
+      "answer": "Ladusvala",
       "known": true
     },
     {
-      "dict": "gronsak",
-      "answer": "  kanelsnäcka  ",
+      "dict": "bar",
+      "answer": "  kakao  ",
       "known": false
     },
     {
@@ -613,24 +613,24 @@
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "kryddpeppar",
+      "dict": "matratt",
+      "answer": "kebabpizza",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "allon",
+      "dict": "klader",
+      "answer": "apris",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "Hundspann",
+      "dict": "sprak",
+      "answer": "Holländska",
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "vannas",
-      "known": false
+      "dict": "djur",
+      "answer": "terrier",
+      "known": true
     },
     {
       "dict": "djur",
@@ -639,27 +639,27 @@
     },
     {
       "dict": "lan",
-      "answer": "östergötlandx",
+      "answer": "örebrox",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "formel   1",
+      "dict": "frukt",
+      "answer": "hoodie",
       "known": false
     },
     {
-      "dict": "insekt",
-      "answer": "BLOMFLUGA",
+      "dict": "vaxt",
+      "answer": "BLÅHALLON",
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "lastbil!",
+      "dict": "yrke",
+      "answer": "korsikanska!",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "en citron",
+      "dict": "frukt",
+      "answer": "en endive",
       "known": false
     },
     {
@@ -668,33 +668,33 @@
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "långtradarex",
+      "dict": "fordon",
+      "answer": "latinx",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "triangel",
+      "dict": "fordon",
+      "answer": "tandemcykel",
       "known": true
     },
     {
-      "dict": "bakverk",
-      "answer": "en profiterole",
+      "dict": "dryck",
+      "answer": "en rosevin",
       "known": true
     },
     {
-      "dict": "fisk",
+      "dict": "insekt",
       "answer": "tromsö",
       "known": false
     },
     {
-      "dict": "lan",
-      "answer": "en norrbotten",
+      "dict": "kommun",
+      "answer": "en ljusdal",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "Filipstad",
+      "dict": "sprak",
+      "answer": "Corgi",
       "known": false
     },
     {
@@ -703,38 +703,38 @@
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "kantalup",
-      "known": false
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "kvalsterx",
-      "known": false
-    },
-    {
-      "dict": "insekt",
-      "answer": "GULT",
-      "known": false
-    },
-    {
-      "dict": "fornamn",
-      "answer": "åre",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "kungsljusx",
+      "dict": "djur",
+      "answer": "majrova",
       "known": false
     },
     {
       "dict": "grundamne",
-      "answer": "fjallig taggsvamp",
+      "answer": "lakritsx",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "lilian",
+      "dict": "vaxt",
+      "answer": "HUSVAGN",
+      "known": false
+    },
+    {
+      "dict": "yrke",
+      "answer": "åre",
+      "known": false
+    },
+    {
+      "dict": "svamp",
+      "answer": "murklax",
+      "known": false
+    },
+    {
+      "dict": "svenskt-lag",
+      "answer": "blabar",
+      "known": false
+    },
+    {
+      "dict": "yrke",
+      "answer": "matros",
       "known": true
     },
     {
@@ -744,17 +744,17 @@
     },
     {
       "dict": "landskap",
-      "answer": "kol",
+      "answer": "kazoo",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "  sjökapten  ",
+      "dict": "sport",
+      "answer": "  skidåkning  ",
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "Rubin",
+      "dict": "fordon",
+      "answer": "Släplift",
       "known": true
     },
     {
@@ -763,13 +763,13 @@
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "en ranunkel",
+      "dict": "trad",
+      "answer": "en plommonträd",
       "known": true
     },
     {
       "dict": "land",
-      "answer": "Moskovium",
+      "answer": "Linköping hc",
       "known": false
     },
     {
@@ -778,73 +778,68 @@
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "Ranunkel",
+      "dict": "trad",
+      "answer": "Plommonträd",
       "known": true
     },
     {
       "dict": "kommun",
-      "answer": "  busschaufför  ",
+      "answer": "  brännboll  ",
       "known": false
     },
     {
-      "dict": "lan",
+      "dict": "kommun",
       "answer": "ånglärka",
       "known": false
     },
     {
-      "dict": "kommun",
-      "answer": "VIMMERBY",
+      "dict": "djur",
+      "answer": "SÄLUNGE",
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "afghanhund",
-      "known": false
-    },
-    {
-      "dict": "bakverk",
-      "answer": "kanelbulle!",
+      "dict": "djur",
+      "answer": "alfågel",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "ango",
-      "known": false
-    },
-    {
-      "dict": "yrke",
-      "answer": "barista",
+      "dict": "dryck",
+      "answer": "julmust!",
       "known": true
     },
     {
-      "dict": "blomma",
+      "dict": "klader",
+      "answer": "boa",
+      "known": true
+    },
+    {
+      "dict": "svamp",
       "answer": "varmland",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "BLEKINGE LÄN",
+      "dict": "frukt",
+      "answer": "BENGTSFORS",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "  snabbtåg  ",
+      "dict": "instrument",
+      "answer": "  stortå  ",
       "known": false
     },
     {
-      "dict": "land",
+      "dict": "huvudstad",
       "answer": "askim",
       "known": false
     },
     {
       "dict": "land",
-      "answer": "vivel",
+      "answer": "zucchini",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "svartvinbär!",
+      "dict": "krydda",
+      "answer": "salt!",
       "known": true
     },
     {
@@ -858,8 +853,8 @@
       "known": true
     },
     {
-      "dict": "djur",
-      "answer": "CANE CORSO",
+      "dict": "hundras",
+      "answer": "BORDER COLLIE",
       "known": true
     },
     {
@@ -868,93 +863,93 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "MUSKOTBLOMMA",
-      "known": false
-    },
-    {
-      "dict": "grundamne",
-      "answer": "gallblåsax",
-      "known": false
-    },
-    {
-      "dict": "dryck",
-      "answer": "lemskivling",
-      "known": false
-    },
-    {
-      "dict": "landskap",
-      "answer": "smålandx",
-      "known": false
-    },
-    {
-      "dict": "hundras",
-      "answer": "VÄRMLAND",
-      "known": false
-    },
-    {
-      "dict": "lan",
-      "answer": "GÄVLEBORGS LÄN",
-      "known": true
-    },
-    {
-      "dict": "fisk",
-      "answer": "Guppy",
-      "known": true
-    },
-    {
-      "dict": "lan",
-      "answer": "  östergötlands län  ",
-      "known": true
-    },
-    {
-      "dict": "sprak",
-      "answer": "kurmanjix",
-      "known": false
-    },
-    {
-      "dict": "sprak",
-      "answer": "VÄSTERNORRLANDS LÄN",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "strandglim",
-      "known": true
-    },
-    {
-      "dict": "farg",
-      "answer": "tysklonn",
-      "known": false
-    },
-    {
-      "dict": "dryck",
-      "answer": "FRUKTSODA",
-      "known": true
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "skåpbilx",
-      "known": false
-    },
-    {
       "dict": "gronsak",
-      "answer": "en majs",
-      "known": true
+      "answer": "MAGNOLIA",
+      "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "gustav",
+      "dict": "svenskt-lag",
+      "answer": "flamländskax",
       "known": false
     },
     {
       "dict": "yrke",
-      "answer": "slätvar",
+      "answer": "elon",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "BELARUSISKA",
+      "dict": "lan",
+      "answer": "uppsalax",
+      "known": false
+    },
+    {
+      "dict": "fagel",
+      "answer": "VÄRMLAND",
+      "known": false
+    },
+    {
+      "dict": "kommun",
+      "answer": "GRÄSTORP",
+      "known": true
+    },
+    {
+      "dict": "fisk",
+      "answer": "Bönsyrsa",
+      "known": false
+    },
+    {
+      "dict": "kommun",
+      "answer": "  östra göinge  ",
+      "known": true
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "ken ringx",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "VÄSTERNORRLANDS LÄN",
+      "known": false
+    },
+    {
+      "dict": "svamp",
+      "answer": "ticka",
+      "known": true
+    },
+    {
+      "dict": "fordon",
+      "answer": "tistel",
+      "known": false
+    },
+    {
+      "dict": "fornamn",
+      "answer": "ELLEN",
+      "known": true
+    },
+    {
+      "dict": "grundamne",
+      "answer": "serbiskax",
+      "known": false
+    },
+    {
+      "dict": "bar",
+      "answer": "en kråkbär",
+      "known": true
+    },
+    {
+      "dict": "grundamne",
+      "answer": "gång",
+      "known": false
+    },
+    {
+      "dict": "klader",
+      "answer": "schäfer",
+      "known": false
+    },
+    {
+      "dict": "grundamne",
+      "answer": "BARIUM",
       "known": true
     },
     {
@@ -963,28 +958,28 @@
       "known": true
     },
     {
-      "dict": "klader",
-      "answer": "gin",
+      "dict": "instrument",
+      "answer": "elliot",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "smultron",
+      "dict": "krydda",
+      "answer": "rosepeppar",
       "known": true
     },
     {
-      "dict": "trad",
-      "answer": "ras   el   hanout",
+      "dict": "blomma",
+      "answer": "raggmunk",
       "known": false
     },
     {
       "dict": "stad",
-      "answer": "brottning",
+      "answer": "cerise",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "Lova",
+      "dict": "yrke",
+      "answer": "Museiintendent",
       "known": true
     },
     {
@@ -993,58 +988,58 @@
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "labrador   retriever",
+      "dict": "matratt",
+      "answer": "nötskrika",
       "known": false
     },
     {
-      "dict": "matratt",
+      "dict": "dryck",
       "answer": "malle!",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "GÅS",
-      "known": false
-    },
-    {
-      "dict": "hundras",
-      "answer": "en dvärgpudel",
-      "known": true
-    },
-    {
       "dict": "klader",
-      "answer": "STEKEL",
+      "answer": "DOBERMANN",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "indium",
+      "dict": "fagel",
+      "answer": "en hornuggla",
       "known": true
-    },
-    {
-      "dict": "hundras",
-      "answer": "HARKRANK",
-      "known": false
-    },
-    {
-      "dict": "lan",
-      "answer": "ronobergs län",
-      "known": false
     },
     {
       "dict": "instrument",
-      "answer": "ornett",
+      "answer": "STJÄRNFRUKT",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "  ängschampinjon  ",
+      "dict": "svenskt-lag",
+      "answer": "helsingborgs   if",
+      "known": true
+    },
+    {
+      "dict": "hundras",
+      "answer": "KAKTUS",
+      "known": false
+    },
+    {
+      "dict": "kommun",
+      "answer": "illa edet",
+      "known": false
+    },
+    {
+      "dict": "kroppsdel",
+      "answer": "age",
+      "known": false
+    },
+    {
+      "dict": "frukt",
+      "answer": "  vattenmelon  ",
       "known": true
     },
     {
       "dict": "huvudstad",
-      "answer": "snödroppe",
+      "answer": "skogslönn",
       "known": false
     },
     {
@@ -1053,28 +1048,28 @@
       "known": true
     },
     {
-      "dict": "hundras",
-      "answer": "  kuvasz  ",
+      "dict": "fagel",
+      "answer": "  nattskärra  ",
       "known": true
     },
     {
       "dict": "stad",
-      "answer": "spetskål",
+      "answer": "sälg",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "  mikael  ",
+      "dict": "yrke",
+      "answer": "  politiker  ",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "Golden retriever",
+      "dict": "gronsak",
+      "answer": "Chow chow",
       "known": false
     },
     {
-      "dict": "fagel",
-      "answer": "Kanadagås",
+      "dict": "fisk",
+      "answer": "Lerskädda",
       "known": true
     },
     {
@@ -1083,28 +1078,28 @@
       "known": true
     },
     {
-      "dict": "dryck",
+      "dict": "fornamn",
       "answer": "holland",
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "  krasse  ",
+      "dict": "bar",
+      "answer": "  havtorn  ",
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "vinthund",
+      "dict": "fornamn",
+      "answer": "trädkrypare",
       "known": false
     },
     {
-      "dict": "land",
-      "answer": "Daggmask",
+      "dict": "huvudstad",
+      "answer": "Ekorrbär",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "björksoppx",
+      "dict": "frukt",
+      "answer": "ananasx",
       "known": false
     },
     {
@@ -1114,77 +1109,77 @@
     },
     {
       "dict": "stad",
-      "answer": "HUVUD",
+      "answer": "HELIUM",
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "en persiska",
+      "dict": "trad",
+      "answer": "en marcus & martinus",
       "known": false
     },
     {
       "dict": "fagel",
-      "answer": "avremjölk",
+      "answer": "sther",
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "butternutpumpa",
-      "known": true
-    },
-    {
-      "dict": "yrke",
-      "answer": "väverskax",
-      "known": false
-    },
-    {
-      "dict": "hundras",
-      "answer": "en pekingese",
+      "dict": "bar",
+      "answer": "blåbär",
       "known": true
     },
     {
       "dict": "klader",
-      "answer": "SARI",
+      "answer": "vinterjackax",
+      "known": false
+    },
+    {
+      "dict": "fagel",
+      "answer": "en rördrom",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "fjällig bläcksvamp",
-      "known": false
-    },
-    {
-      "dict": "krydda",
-      "answer": "ros!",
-      "known": false
-    },
-    {
-      "dict": "sprak",
-      "answer": "panska",
-      "known": false
-    },
-    {
-      "dict": "fordon",
-      "answer": "godstågx",
-      "known": false
-    },
-    {
-      "dict": "insekt",
-      "answer": "  kålfjäril  ",
+      "dict": "instrument",
+      "answer": "PUKOR",
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "ekorrbär!",
-      "known": true
-    },
-    {
-      "dict": "svensk-ort",
-      "answer": "naps",
+      "dict": "svenskt-lag",
+      "answer": "blåbär",
       "known": false
     },
     {
       "dict": "bakverk",
-      "answer": "en svärmare",
+      "answer": "stenmurkla!",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "ovel ramel",
+      "known": false
+    },
+    {
+      "dict": "sprak",
+      "answer": "grekiskax",
+      "known": false
+    },
+    {
+      "dict": "vaxt",
+      "answer": "  liljekonvalj  ",
+      "known": true
+    },
+    {
+      "dict": "krydda",
+      "answer": "dill!",
+      "known": true
+    },
+    {
+      "dict": "land",
+      "answer": "ebecca",
+      "known": false
+    },
+    {
+      "dict": "fornamn",
+      "answer": "en tayberry",
       "known": false
     },
     {
@@ -1193,33 +1188,33 @@
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "  rosa  ",
+      "dict": "bakverk",
+      "answer": "  saxofon  ",
       "known": false
     },
     {
-      "dict": "sprak",
+      "dict": "svensk-artist",
       "answer": "tuppx",
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "ingefara",
-      "known": false
-    },
-    {
-      "dict": "frukt",
-      "answer": "gojibär!",
+      "dict": "matratt",
+      "answer": "gravlax",
       "known": true
     },
     {
-      "dict": "fornamn",
-      "answer": "ingvar",
+      "dict": "gronsak",
+      "answer": "jordärtskocka!",
       "known": true
     },
     {
       "dict": "yrke",
-      "answer": "klockarex",
+      "answer": "it-tekniker",
+      "known": true
+    },
+    {
+      "dict": "sport",
+      "answer": "karatex",
       "known": false
     },
     {
@@ -1228,44 +1223,44 @@
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "sturex",
-      "known": false
-    },
-    {
-      "dict": "bakverk",
-      "answer": "POSTBUD",
-      "known": false
-    },
-    {
-      "dict": "lan",
-      "answer": "en mint",
-      "known": false
-    },
-    {
-      "dict": "instrument",
-      "answer": "Ukulele",
-      "known": true
-    },
-    {
-      "dict": "krydda",
-      "answer": "sesam!",
-      "known": true
-    },
-    {
-      "dict": "instrument",
-      "answer": "Flygel",
-      "known": true
-    },
-    {
-      "dict": "fordon",
-      "answer": "en laxöring",
+      "dict": "djur",
+      "answer": "squashx",
       "known": false
     },
     {
       "dict": "fornamn",
-      "answer": "levi",
+      "answer": "REGNKAPPA",
+      "known": false
+    },
+    {
+      "dict": "kommun",
+      "answer": "en melodika",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "Tåg",
       "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "sotare!",
+      "known": true
+    },
+    {
+      "dict": "kroppsdel",
+      "answer": "Häl",
+      "known": true
+    },
+    {
+      "dict": "sprak",
+      "answer": "en irländsk varghund",
+      "known": false
+    },
+    {
+      "dict": "sport",
+      "answer": "lopning",
+      "known": false
     },
     {
       "dict": "djur",
@@ -1273,13 +1268,13 @@
       "known": true
     },
     {
-      "dict": "hundras",
-      "answer": "GOLDEN RETRIEVER",
+      "dict": "fagel",
+      "answer": "KAKADUA",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "VATTENSKIDOR",
+      "dict": "klader",
+      "answer": "VINTERJACKA",
       "known": true
     },
     {
@@ -1288,38 +1283,38 @@
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "farmaceutx",
+      "dict": "djur",
+      "answer": "fiskex",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "jörnbär",
+      "dict": "krydda",
+      "answer": "ayennepeppar",
       "known": false
     },
     {
       "dict": "vaxt",
-      "answer": "fnöskticka!",
-      "known": false
+      "answer": "clementin!",
+      "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "in",
+      "dict": "fornamn",
+      "answer": "ora",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "  storfors  ",
-      "known": true
-    },
-    {
-      "dict": "bar",
-      "answer": "tövslända",
+      "answer": "  rhodesian ridgeback  ",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "personbilx",
+      "dict": "krydda",
+      "answer": "agetes",
+      "known": false
+    },
+    {
+      "dict": "grundamne",
+      "answer": "nagelx",
       "known": false
     },
     {
@@ -1328,18 +1323,18 @@
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "rättika",
+      "dict": "bar",
+      "answer": "slånbär",
       "known": true
     },
     {
-      "dict": "insekt",
+      "dict": "vaxt",
       "answer": "bangladesh",
       "known": false
     },
     {
-      "dict": "huvudstad",
-      "answer": "puka",
+      "dict": "vatten",
+      "answer": "skalle",
       "known": false
     },
     {
@@ -1348,103 +1343,103 @@
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "DUNJACKA",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "löjtnantshjärtax",
+      "dict": "frukt",
+      "answer": "CEMBALO",
       "known": false
     },
     {
       "dict": "svamp",
-      "answer": "usseron",
+      "answer": "rödgul trumpetsvampx",
+      "known": false
+    },
+    {
+      "dict": "frukt",
+      "answer": "aki",
       "known": false
     },
     {
       "dict": "land",
-      "answer": "en laxrosa",
+      "answer": "en motorbåt",
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "  majrova  ",
+      "dict": "bar",
+      "answer": "  kråkbär  ",
       "known": true
     },
     {
-      "dict": "fornamn",
-      "answer": "en hannes",
+      "dict": "sport",
+      "answer": "en handboll",
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "  gran  ",
-      "known": true
-    },
-    {
-      "dict": "hundras",
-      "answer": "irländsk setter",
+      "dict": "trad",
+      "answer": "  douglasgran  ",
       "known": true
     },
     {
       "dict": "fagel",
-      "answer": "hona",
-      "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "  fiskbullar  ",
-      "known": true
-    },
-    {
-      "dict": "farg",
-      "answer": "Grön",
-      "known": true
-    },
-    {
-      "dict": "kommun",
-      "answer": "Uppvidinge",
-      "known": true
-    },
-    {
-      "dict": "land",
-      "answer": "kirgiziska",
-      "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "TACOS",
-      "known": true
-    },
-    {
-      "dict": "krydda",
-      "answer": "persilja",
-      "known": true
-    },
-    {
-      "dict": "land",
-      "answer": "oysenbär",
-      "known": false
-    },
-    {
-      "dict": "svamp",
-      "answer": "  getapel  ",
-      "known": false
-    },
-    {
-      "dict": "insekt",
-      "answer": "bromsfluga",
+      "answer": "kyckling",
       "known": true
     },
     {
       "dict": "fisk",
-      "answer": "  ruda  ",
+      "answer": "lake",
       "known": true
     },
     {
       "dict": "bakverk",
-      "answer": "juk pepparkaka",
+      "answer": "  donut  ",
+      "known": true
+    },
+    {
+      "dict": "fordon",
+      "answer": "Helikopter",
+      "known": true
+    },
+    {
+      "dict": "djur",
+      "answer": "Storskrake",
+      "known": true
+    },
+    {
+      "dict": "huvudstad",
+      "answer": "hov1",
+      "known": false
+    },
+    {
+      "dict": "bakverk",
+      "answer": "TOSCA",
+      "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "pyttipanna",
+      "known": true
+    },
+    {
+      "dict": "land",
+      "answer": "urry",
+      "known": false
+    },
+    {
+      "dict": "frukt",
+      "answer": "  kamomill  ",
+      "known": false
+    },
+    {
+      "dict": "vaxt",
+      "answer": "brännässla",
+      "known": true
+    },
+    {
+      "dict": "insekt",
+      "answer": "  mördarsnigel  ",
+      "known": true
+    },
+    {
+      "dict": "dryck",
+      "answer": "jöd",
       "known": false
     },
     {
@@ -1453,8 +1448,8 @@
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "en ängsvädd",
+      "dict": "svamp",
+      "answer": "en ängschampinjon",
       "known": true
     },
     {
@@ -1463,18 +1458,18 @@
       "known": true
     },
     {
-      "dict": "fisk",
-      "answer": "lyrtorsk",
+      "dict": "insekt",
+      "answer": "husfluga",
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "freestyle",
+      "dict": "krydda",
+      "answer": "gul",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "rehjuling",
+      "dict": "frukt",
+      "answer": "rinblåsa",
       "known": false
     },
     {
@@ -1483,32 +1478,32 @@
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "piggvar",
+      "dict": "bar",
+      "answer": "mask",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "whiskyx",
+      "dict": "fornamn",
+      "answer": "victoriax",
       "known": false
+    },
+    {
+      "dict": "instrument",
+      "answer": "mungiga",
+      "known": true
+    },
+    {
+      "dict": "frukt",
+      "answer": "PLOMMON",
+      "known": true
     },
     {
       "dict": "farg",
-      "answer": "mint",
-      "known": true
-    },
-    {
-      "dict": "svamp",
-      "answer": "STENSOPP",
-      "known": true
-    },
-    {
-      "dict": "klader",
       "answer": "ängschampinjon",
       "known": false
     },
     {
-      "dict": "frukt",
+      "dict": "gronsak",
       "answer": "frankrikex",
       "known": false
     },
@@ -1518,13 +1513,13 @@
       "known": false
     },
     {
-      "dict": "bar",
+      "dict": "krydda",
       "answer": "tonfisk!",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "  coq au vin  ",
+      "dict": "insekt",
+      "answer": "  chokladmjölk  ",
       "known": false
     },
     {
@@ -1533,98 +1528,98 @@
       "known": true
     },
     {
+      "dict": "klader",
+      "answer": "  lök  ",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "Rallyförare",
+      "known": false
+    },
+    {
+      "dict": "svamp",
+      "answer": "rännboll",
+      "known": false
+    },
+    {
+      "dict": "farg",
+      "answer": "ockerärter",
+      "known": false
+    },
+    {
       "dict": "yrke",
-      "answer": "  mungböna  ",
+      "answer": "kexchoklad",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "Nicklas",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "ryggare",
-      "known": false
-    },
-    {
-      "dict": "sport",
-      "answer": "ambutan",
-      "known": false
-    },
-    {
-      "dict": "fornamn",
-      "answer": "kalvstek",
-      "known": false
-    },
-    {
-      "dict": "instrument",
+      "dict": "kroppsdel",
       "answer": "serbienx",
       "known": false
     },
     {
+      "dict": "blomma",
+      "answer": "fläder!",
+      "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "Revbensspjäll",
+      "known": true
+    },
+    {
       "dict": "trad",
-      "answer": "blodbok!",
-      "known": true
-    },
-    {
-      "dict": "krydda",
-      "answer": "Rosmarin",
-      "known": true
-    },
-    {
-      "dict": "vaxt",
       "answer": "norbergx",
       "known": false
     },
     {
       "dict": "djur",
-      "answer": "kra",
+      "answer": "ingonbär",
       "known": false
     },
     {
       "dict": "djur",
-      "answer": "Meitnerium",
+      "answer": "Leksands if",
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "dataanalytiker!",
+      "dict": "trad",
+      "answer": "discgolf!",
+      "known": false
+    },
+    {
+      "dict": "fornamn",
+      "answer": "rebro",
       "known": false
     },
     {
       "dict": "dryck",
-      "answer": "stergötland",
-      "known": false
-    },
-    {
-      "dict": "bakverk",
-      "answer": "skorpor!",
+      "answer": "sportdryck!",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "Lantan",
+      "dict": "svenskt-lag",
+      "answer": "Jönköpings södra",
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "diakonx",
+      "dict": "sport",
+      "answer": "dragracingx",
       "known": false
     },
     {
       "dict": "lan",
-      "answer": "havssalt",
+      "answer": "finska pinnar",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "bat",
+      "dict": "kroppsdel",
+      "answer": "blasa",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "Fästing",
+      "answer": "Cavalier king charles spaniel",
       "known": false
     },
     {
@@ -1633,43 +1628,38 @@
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "mandelblomx",
+      "dict": "svamp",
+      "answer": "birger!",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "cappuccino!",
-      "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "äggröra!",
+      "dict": "bakverk",
+      "answer": "wienerlängd!",
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "naverlur",
-      "known": false
+      "dict": "kroppsdel",
+      "answer": "panna",
+      "known": true
     },
     {
-      "dict": "sport",
+      "dict": "farg",
       "answer": "aten",
       "known": false
     },
     {
       "dict": "land",
-      "answer": "Adamsäpple",
+      "answer": "Aktinium",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "RADIUM",
+      "dict": "svenskt-lag",
+      "answer": "ROSENGÅRD",
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "hästhov",
+      "dict": "trad",
+      "answer": "fläder",
       "known": true
     },
     {
@@ -1678,23 +1668,23 @@
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "midsommarblomster!",
+      "dict": "svamp",
+      "answer": "röksvamp!",
       "known": true
     },
     {
-      "dict": "matratt",
+      "dict": "bakverk",
       "answer": "en trollslända",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "harmonium",
+      "dict": "kroppsdel",
+      "answer": "kotor",
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "ARGON",
+      "dict": "fordon",
+      "answer": "BJÖRKLÖVEN",
       "known": false
     },
     {
@@ -1703,28 +1693,28 @@
       "known": true
     },
     {
-      "dict": "bakverk",
+      "dict": "dryck",
       "answer": "ästrikland",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "midsommarblomster",
+      "dict": "svamp",
+      "answer": "röksvamp",
       "known": true
     },
     {
-      "dict": "vatten",
+      "dict": "landskap",
       "answer": "ffenpinscher",
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "enved",
+      "dict": "blomma",
+      "answer": "ahlia",
       "known": false
     },
     {
       "dict": "hundras",
-      "answer": "irlandsk setter",
+      "answer": "kyckling",
       "known": false
     },
     {
@@ -1733,8 +1723,8 @@
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "tvestjart",
+      "dict": "krydda",
+      "answer": "vildhallon",
       "known": false
     },
     {
@@ -1743,43 +1733,43 @@
       "known": true
     },
     {
-      "dict": "gronsak",
-      "answer": "a'atar",
+      "dict": "krydda",
+      "answer": "ppelstrudel",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "en gallium",
+      "dict": "svenskt-lag",
+      "answer": "en gefle if",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "attenmelon",
+      "dict": "gronsak",
+      "answer": "itlök",
       "known": false
+    },
+    {
+      "dict": "klader",
+      "answer": "Ridbyxor",
+      "known": true
+    },
+    {
+      "dict": "fisk",
+      "answer": "ngschampinjon",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "en zeppelinare",
+      "known": true
     },
     {
       "dict": "sport",
-      "answer": "Rodel",
-      "known": true
-    },
-    {
-      "dict": "fagel",
-      "answer": "ngsvädd",
-      "known": false
-    },
-    {
-      "dict": "instrument",
-      "answer": "en xylofon",
-      "known": true
-    },
-    {
-      "dict": "yrke",
-      "answer": "en stork",
+      "answer": "en siberian husky",
       "known": false
     },
     {
       "dict": "huvudstad",
-      "answer": "  dans  ",
+      "answer": "  cyan  ",
       "known": false
     },
     {
@@ -1788,48 +1778,48 @@
       "known": true
     },
     {
+      "dict": "farg",
+      "answer": "choklad",
+      "known": true
+    },
+    {
+      "dict": "gronsak",
+      "answer": "Gulbeta",
+      "known": true
+    },
+    {
+      "dict": "hundras",
+      "answer": "TAXAR",
+      "known": true
+    },
+    {
       "dict": "sport",
-      "answer": "curling",
+      "answer": "motorsport!",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "Durian",
+      "dict": "krydda",
+      "answer": "kyndel",
       "known": true
     },
     {
-      "dict": "djur",
-      "answer": "TORNFALK",
+      "dict": "kroppsdel",
+      "answer": "en ländrygg",
       "known": true
     },
     {
       "dict": "yrke",
-      "answer": "modedesigner!",
-      "known": true
-    },
-    {
-      "dict": "bar",
-      "answer": "jordgubbe",
-      "known": true
-    },
-    {
-      "dict": "instrument",
-      "answer": "en keyboard",
-      "known": true
-    },
-    {
-      "dict": "fornamn",
       "answer": "  gabon  ",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "  amerikansk fotboll  ",
+      "dict": "klader",
+      "answer": "  baddräkt  ",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "en krysantemum",
+      "dict": "svamp",
+      "answer": "en murkla",
       "known": true
     },
     {
@@ -1838,8 +1828,8 @@
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "remla",
+      "dict": "frukt",
+      "answer": "uava",
       "known": false
     },
     {
@@ -1848,28 +1838,28 @@
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "Lättöl",
+      "dict": "farg",
+      "answer": "Köksbiträde",
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "PAULA",
+      "dict": "bakverk",
+      "answer": "SKIDOR",
       "known": false
-    },
-    {
-      "dict": "kommun",
-      "answer": "karlshamn",
-      "known": true
-    },
-    {
-      "dict": "bar",
-      "answer": "vildjordgubbe",
-      "known": true
     },
     {
       "dict": "djur",
-      "answer": "kråkbär",
+      "answer": "harkrank",
+      "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "teriyaki",
+      "known": true
+    },
+    {
+      "dict": "hundras",
+      "answer": "lakrits",
       "known": false
     },
     {
@@ -1888,73 +1878,73 @@
       "known": true
     },
     {
+      "dict": "klader",
+      "answer": "andaler",
+      "known": false
+    },
+    {
+      "dict": "insekt",
+      "answer": "  linne  ",
+      "known": false
+    },
+    {
       "dict": "yrke",
-      "answer": "allyförare",
+      "answer": "kåne län",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "  klättring  ",
-      "known": false
-    },
-    {
-      "dict": "fornamn",
-      "answer": "orrbotten",
-      "known": false
-    },
-    {
-      "dict": "trad",
-      "answer": "  akacia  ",
+      "dict": "blomma",
+      "answer": "  akleja  ",
       "known": true
     },
     {
-      "dict": "hundras",
+      "dict": "fagel",
       "answer": "tanganyikasjön!",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "projektledare!",
+      "dict": "svenskt-lag",
+      "answer": "rodel!",
       "known": false
     },
     {
-      "dict": "lan",
-      "answer": "hallands län!",
+      "dict": "kommun",
+      "answer": "haparanda!",
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "pekfingerx",
-      "known": false
-    },
-    {
-      "dict": "hundras",
-      "answer": "avalier king charles spaniel",
+      "dict": "grundamne",
+      "answer": "palladiumx",
       "known": false
     },
     {
       "dict": "fagel",
-      "answer": "Tantal",
+      "answer": "räsand",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "sicilianska!",
+      "dict": "fisk",
+      "answer": "Silvana imam",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "oscar zia!",
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "vitpil",
+      "dict": "djur",
+      "answer": "vitsippa",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "spigg",
+      "dict": "gronsak",
+      "answer": "skoldlus",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "häst och vagnx",
+      "dict": "svenskt-lag",
+      "answer": "italienskax",
       "known": false
     },
     {
@@ -1968,18 +1958,18 @@
       "known": true
     },
     {
-      "dict": "matratt",
+      "dict": "bakverk",
       "answer": "en vindelälven",
       "known": false
     },
     {
-      "dict": "yrke",
+      "dict": "sport",
       "answer": "ekvatorialguinea!",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "en tandkött",
+      "dict": "grundamne",
+      "answer": "en skandium",
       "known": true
     },
     {
@@ -1989,32 +1979,32 @@
     },
     {
       "dict": "huvudstad",
-      "answer": "en isbergssallad",
+      "answer": "en gojibär",
       "known": false
     },
     {
-      "dict": "landskap",
-      "answer": "  cerise  ",
+      "dict": "lan",
+      "answer": "  dumper  ",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "havssalt",
+      "dict": "insekt",
+      "answer": "finska   pinnar",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "prinsesstarta",
+      "dict": "svamp",
+      "answer": "rooibos",
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "ek",
+      "dict": "trad",
+      "answer": "brakved",
       "known": true
     },
     {
       "dict": "vatten",
-      "answer": "Halsmandel",
+      "answer": "Fosfor",
       "known": false
     },
     {
@@ -2028,33 +2018,38 @@
       "known": true
     },
     {
-      "dict": "huvudstad",
-      "answer": "  strömstare  ",
+      "dict": "blomma",
+      "answer": "löjtnantshjärtax",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "  lila  ",
+      "dict": "huvudstad",
+      "answer": "  strömming  ",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "  motorbåt  ",
+      "known": true
+    },
+    {
+      "dict": "blomma",
+      "answer": "Akleja",
+      "known": true
+    },
+    {
+      "dict": "land",
+      "answer": "kuba!",
       "known": true
     },
     {
       "dict": "trad",
-      "answer": "Akacia",
-      "known": true
-    },
-    {
-      "dict": "svensk-ort",
-      "answer": "laxå!",
-      "known": true
-    },
-    {
-      "dict": "vaxt",
       "answer": "etlanda",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "blazer",
+      "dict": "instrument",
+      "answer": "basfiol",
       "known": true
     },
     {
@@ -2068,18 +2063,18 @@
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "ilver",
+      "dict": "svenskt-lag",
+      "answer": "imrå ik",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "  bly  ",
+      "dict": "svenskt-lag",
+      "answer": "  broberg  ",
       "known": true
     },
     {
-      "dict": "klader",
-      "answer": "kappa",
+      "dict": "farg",
+      "answer": "kaffe",
       "known": true
     },
     {
@@ -2089,7 +2084,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "  hagtorn  ",
+      "answer": "  enbuske  ",
       "known": false
     },
     {
@@ -2099,12 +2094,12 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "långtradare!",
+      "answer": "latin!",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "gustafx",
+      "dict": "yrke",
+      "answer": "glasmästarex",
       "known": false
     },
     {
@@ -2113,18 +2108,18 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "MOÄLVEN",
+      "dict": "gronsak",
+      "answer": "NORRBOTTEN",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "mandelmjölkx",
+      "dict": "yrke",
+      "answer": "livvaktx",
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "krabbsallad",
+      "dict": "bakverk",
+      "answer": "kokostoppar",
       "known": true
     },
     {
@@ -2133,13 +2128,13 @@
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "Basilika",
+      "dict": "matratt",
+      "answer": "Biff lindström",
       "known": true
     },
     {
-      "dict": "gronsak",
-      "answer": "bambuskott",
+      "dict": "bar",
+      "answer": "acaibär",
       "known": true
     },
     {
@@ -2153,23 +2148,23 @@
       "known": true
     },
     {
-      "dict": "trad",
-      "answer": "vildjordgubbe!",
-      "known": false
-    },
-    {
       "dict": "blomma",
-      "answer": "lematis",
+      "answer": "vanilj!",
       "known": false
     },
     {
-      "dict": "vaxt",
+      "dict": "svamp",
+      "answer": "andelkremla",
+      "known": false
+    },
+    {
+      "dict": "trad",
       "answer": "ovre sjon",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "  kokospalm  ",
+      "dict": "instrument",
+      "answer": "  luktärt  ",
       "known": false
     },
     {
@@ -2183,13 +2178,13 @@
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "tolk",
+      "dict": "klader",
+      "answer": "trosor",
       "known": true
     },
     {
-      "dict": "stad",
-      "answer": "hobart",
+      "dict": "svensk-ort",
+      "answer": "hässelby",
       "known": true
     },
     {
@@ -2198,18 +2193,18 @@
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "klockare",
+      "dict": "klader",
+      "answer": "kostymbyxor",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "sigrid",
+      "dict": "svenskt-lag",
+      "answer": "statsminister",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "en kåldolmar",
+      "dict": "grundamne",
+      "answer": "en limpa",
       "known": false
     },
     {
@@ -2218,18 +2213,18 @@
       "known": false
     },
     {
-      "dict": "sprak",
+      "dict": "svensk-artist",
       "answer": "havsörnx",
       "known": false
     },
     {
       "dict": "djur",
-      "answer": "vitt",
+      "answer": "ånglok",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "karljohan",
+      "answer": "granatäpple",
       "known": false
     },
     {
@@ -2238,38 +2233,38 @@
       "known": true
     },
     {
-      "dict": "fornamn",
-      "answer": "hassan",
+      "dict": "sport",
+      "answer": "hinderlöpning",
       "known": true
     },
     {
       "dict": "stad",
-      "answer": "en karmin",
+      "answer": "en kajak",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "containerfartygx",
+      "dict": "sprak",
+      "answer": "bulgariskax",
       "known": false
     },
     {
-      "dict": "fagel",
-      "answer": "buskskvätta!",
+      "dict": "fisk",
+      "answer": "fjärsing!",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "DYKNING",
+      "dict": "gronsak",
+      "answer": "GRÄDDVIT",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "en irländsk setter",
+      "answer": "en kyckling",
       "known": false
     },
     {
-      "dict": "kommun",
-      "answer": "Valdemarsvik",
+      "dict": "djur",
+      "answer": "Strömstare",
       "known": true
     },
     {
@@ -2288,73 +2283,73 @@
       "known": true
     },
     {
-      "dict": "huvudstad",
-      "answer": "santo domingo",
-      "known": true
+      "dict": "vatten",
+      "answer": "tornealven",
+      "known": false
     },
     {
       "dict": "land",
-      "answer": "gordon setter!",
+      "answer": "cocker spaniel!",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "täckjackax",
+      "dict": "instrument",
+      "answer": "valthornx",
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "sk",
+      "dict": "blomma",
+      "answer": "egonia",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "JETSKI",
+      "dict": "sprak",
+      "answer": "KANTONESISKA",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "en limousin",
+      "dict": "sprak",
+      "answer": "en kroatiska",
       "known": true
     },
     {
-      "dict": "fisk",
-      "answer": "marulk",
+      "dict": "insekt",
+      "answer": "kvalster",
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "GRÅSEJ",
       "known": false
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "GARDASJÖN",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "rosevin",
+      "dict": "fornamn",
+      "answer": "nadia",
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "  fläderbär  ",
+      "dict": "matratt",
+      "answer": "  flygande jacob  ",
       "known": true
     },
     {
       "dict": "djur",
-      "answer": "plattsattare",
+      "answer": "polo",
       "known": false
     },
     {
-      "dict": "frukt",
+      "dict": "gronsak",
       "answer": "  uppsala län  ",
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "armeniskax",
+      "dict": "matratt",
+      "answer": "alessox",
       "known": false
     },
     {
@@ -2363,8 +2358,8 @@
       "known": false
     },
     {
-      "dict": "insekt",
-      "answer": "  malle  ",
+      "dict": "vaxt",
+      "answer": "  kvalster  ",
       "known": false
     },
     {
@@ -2373,33 +2368,33 @@
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "VANSBRO",
+      "dict": "djur",
+      "answer": "SUTARE",
       "known": true
     },
     {
       "dict": "svensk-ort",
-      "answer": "oppa",
+      "answer": "inser",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "Mjölskivling",
+      "dict": "frukt",
+      "answer": "Jordgubbe",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "johannesort",
+      "dict": "svamp",
+      "answer": "kantarell",
+      "known": true
+    },
+    {
+      "dict": "klader",
+      "answer": "loppa",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "mört",
-      "known": false
-    },
-    {
-      "dict": "vatten",
-      "answer": "stora lulevatten!",
+      "dict": "landskap",
+      "answer": "värmland!",
       "known": true
     },
     {
@@ -2413,23 +2408,23 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "HAJMAL",
-      "known": false
-    },
-    {
-      "dict": "dryck",
-      "answer": "ÖLAND",
+      "dict": "gronsak",
+      "answer": "DYKARE",
       "known": false
     },
     {
       "dict": "yrke",
-      "answer": "ERLAND",
+      "answer": "ÖREBRO",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "rune",
+      "dict": "sport",
+      "answer": "FJÄLLVANDRING",
+      "known": true
+    },
+    {
+      "dict": "yrke",
+      "answer": "smed",
       "known": true
     },
     {
@@ -2438,33 +2433,33 @@
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "en rödvin",
-      "known": true
-    },
-    {
-      "dict": "insekt",
-      "answer": "Club sandwich",
-      "known": false
-    },
-    {
-      "dict": "grundamne",
-      "answer": "balaklava!",
-      "known": false
-    },
-    {
-      "dict": "instrument",
-      "answer": "lekeberg",
-      "known": false
-    },
-    {
-      "dict": "frukt",
-      "answer": "en acai",
+      "dict": "fornamn",
+      "answer": "en niklas",
       "known": true
     },
     {
       "dict": "vaxt",
-      "answer": "  clementin  ",
+      "answer": "Chokladmjölk",
+      "known": false
+    },
+    {
+      "dict": "svenskt-lag",
+      "answer": "balalajka!",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "lekeberg",
+      "known": false
+    },
+    {
+      "dict": "gronsak",
+      "answer": "en aubergine",
+      "known": true
+    },
+    {
+      "dict": "trad",
+      "answer": "  björk  ",
       "known": true
     },
     {
@@ -2473,23 +2468,23 @@
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "en jämtland",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "druva",
+      "dict": "gronsak",
+      "answer": "gul   lök",
       "known": true
     },
     {
       "dict": "fisk",
-      "answer": "äpple",
+      "answer": "ärtor",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "KORNISKA",
+      "dict": "svensk-artist",
+      "answer": "IN FLAMES",
       "known": true
     },
     {
@@ -2498,18 +2493,18 @@
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "rumhinna",
+      "dict": "grundamne",
+      "answer": "allium",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "fluga",
+      "dict": "klader",
+      "answer": "graal",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "en astronaut",
+      "dict": "sport",
+      "answer": "en beachvolleyboll",
       "known": true
     },
     {
@@ -2518,28 +2513,28 @@
       "known": true
     },
     {
-      "dict": "land",
-      "answer": "salomonöarna",
+      "dict": "huvudstad",
+      "answer": "praia",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "personbil!",
+      "dict": "sprak",
+      "answer": "mongoliska!",
       "known": true
     },
     {
-      "dict": "vaxt",
+      "dict": "trad",
       "answer": "enbärx",
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "rödkål",
+      "dict": "trad",
+      "answer": "robinia",
       "known": true
     },
     {
       "dict": "huvudstad",
-      "answer": "kalvfrikasse",
+      "answer": "kefir",
       "known": false
     },
     {
@@ -2553,33 +2548,33 @@
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "MÖLNLYCKE",
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "  körvel  ",
-      "known": true
-    },
-    {
-      "dict": "fisk",
-      "answer": "Sutare",
-      "known": true
-    },
-    {
       "dict": "bakverk",
+      "answer": "  kärleksmums  ",
+      "known": true
+    },
+    {
+      "dict": "insekt",
+      "answer": "Stekel",
+      "known": true
+    },
+    {
+      "dict": "dryck",
       "answer": "gransångarex",
       "known": false
     },
     {
       "dict": "stad",
-      "answer": "längdskidåkning",
+      "answer": "magenta",
       "known": false
     },
     {
-      "dict": "kommun",
-      "answer": "KVITTEN",
+      "dict": "djur",
+      "answer": "PAK CHOI",
       "known": false
     },
     {
@@ -2588,23 +2583,23 @@
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "en cappuccino",
+      "dict": "gronsak",
+      "answer": "en bergsprängare",
       "known": false
     },
     {
-      "dict": "fagel",
-      "answer": "falk",
+      "dict": "fisk",
+      "answer": "gädda",
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "fjärilslarvx",
+      "dict": "sport",
+      "answer": "grobladx",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "ljusblå",
+      "answer": "mandolin",
       "known": false
     },
     {
@@ -2613,13 +2608,13 @@
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "tellurx",
+      "dict": "frukt",
+      "answer": "villa lidköpingx",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "en vit flugsvamp",
+      "answer": "en tranbär",
       "known": false
     },
     {
@@ -2628,13 +2623,13 @@
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "gul taggsvamp",
+      "dict": "frukt",
+      "answer": "druva",
       "known": true
     },
     {
-      "dict": "trad",
-      "answer": "  poppel  ",
+      "dict": "blomma",
+      "answer": "  påsklilja  ",
       "known": true
     },
     {
@@ -2643,13 +2638,13 @@
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "en rodd",
+      "dict": "svenskt-lag",
+      "answer": "en petrol",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "apelsinjuice",
+      "dict": "instrument",
+      "answer": "alicia",
       "known": false
     },
     {
@@ -2663,8 +2658,8 @@
       "known": true
     },
     {
-      "dict": "trad",
-      "answer": "pommac",
+      "dict": "blomma",
+      "answer": "malin",
       "known": false
     },
     {
@@ -2674,12 +2669,12 @@
     },
     {
       "dict": "lan",
-      "answer": "kurmanji",
+      "answer": "ken ring",
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "smörgåstårta!",
+      "dict": "bakverk",
+      "answer": "smulpaj!",
       "known": true
     },
     {
@@ -2688,103 +2683,103 @@
       "known": true
     },
     {
-      "dict": "djur",
-      "answer": "Tilapia",
-      "known": true
-    },
-    {
-      "dict": "fordon",
-      "answer": "ogserbåt",
-      "known": false
-    },
-    {
-      "dict": "sport",
-      "answer": "ak choi",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "bohuslän",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "Kejsarkrona",
-      "known": true
-    },
-    {
-      "dict": "klader",
-      "answer": "  underbyxor  ",
-      "known": true
-    },
-    {
-      "dict": "fornamn",
-      "answer": "moax",
-      "known": false
-    },
-    {
-      "dict": "sprak",
-      "answer": "BURMESISKA",
-      "known": true
-    },
-    {
-      "dict": "svensk-ort",
-      "answer": "  sotsvärmare  ",
-      "known": false
-    },
-    {
-      "dict": "instrument",
-      "answer": "polisbil",
-      "known": false
-    },
-    {
       "dict": "hundras",
-      "answer": "  serbien  ",
-      "known": false
-    },
-    {
-      "dict": "bakverk",
-      "answer": "NORGE",
-      "known": false
+      "answer": "Tax",
+      "known": true
     },
     {
       "dict": "sprak",
-      "answer": "en swahili",
-      "known": true
-    },
-    {
-      "dict": "landskap",
-      "answer": "en gästrikland",
-      "known": true
-    },
-    {
-      "dict": "bar",
-      "answer": "fågelbärx",
-      "known": false
-    },
-    {
-      "dict": "landskap",
-      "answer": "Röksvamp",
+      "answer": "zerbajdzjanska",
       "known": false
     },
     {
       "dict": "farg",
-      "answer": "en gerbera",
+      "answer": "oltebär",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "huskyx",
+      "dict": "blomma",
+      "answer": "dalarna",
       "known": false
+    },
+    {
+      "dict": "svamp",
+      "answer": "Mandelkremla",
+      "known": true
+    },
+    {
+      "dict": "farg",
+      "answer": "  umbra  ",
+      "known": true
+    },
+    {
+      "dict": "yrke",
+      "answer": "professorx",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "AVICII",
+      "known": true
     },
     {
       "dict": "svensk-ort",
-      "answer": "  nyköping  ",
+      "answer": "  sockerbeta  ",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "nepali",
+      "known": false
+    },
+    {
+      "dict": "hundras",
+      "answer": "  reykjavik  ",
+      "known": false
+    },
+    {
+      "dict": "dryck",
+      "answer": "NOUAKCHOTT",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
+      "answer": "en sabaton",
+      "known": true
+    },
+    {
+      "dict": "lan",
+      "answer": "en hallands län",
       "known": true
     },
     {
       "dict": "krydda",
-      "answer": "sjötunga",
+      "answer": "gurkmejax",
+      "known": false
+    },
+    {
+      "dict": "lan",
+      "answer": "Mandarin",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "en fårticka",
+      "known": false
+    },
+    {
+      "dict": "farg",
+      "answer": "huskyx",
+      "known": false
+    },
+    {
+      "dict": "land",
+      "answer": "  montenegro  ",
+      "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "skogsmyra",
       "known": false
     },
     {
@@ -2793,23 +2788,23 @@
       "known": true
     },
     {
-      "dict": "matratt",
-      "answer": "blodpuddingx",
+      "dict": "bakverk",
+      "answer": "bondkakorx",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "öksbiträde",
+      "dict": "grundamne",
+      "answer": "ovikkavantar",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "en krusbär",
+      "dict": "sprak",
+      "answer": "en mangold",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "Blindtarm",
+      "dict": "insekt",
+      "answer": "Berkelium",
       "known": false
     },
     {
@@ -2818,13 +2813,13 @@
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "en kokkaffe",
+      "dict": "fornamn",
+      "answer": "en henrik",
       "known": true
     },
     {
-      "dict": "matratt",
-      "answer": "victoria!",
+      "dict": "dryck",
+      "answer": "triathlon!",
       "known": false
     },
     {
@@ -2833,48 +2828,48 @@
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "öntgenium",
-      "known": false
-    },
-    {
-      "dict": "fisk",
-      "answer": "blåhaj",
-      "known": true
-    },
-    {
-      "dict": "fornamn",
-      "answer": "wienerlängd",
-      "known": false
-    },
-    {
-      "dict": "svamp",
-      "answer": "smultron",
-      "known": false
-    },
-    {
-      "dict": "instrument",
-      "answer": "toscax",
+      "dict": "svenskt-lag",
+      "answer": "ävehof",
       "known": false
     },
     {
       "dict": "insekt",
-      "answer": "sandflugax",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "primula",
+      "answer": "bi",
       "known": true
     },
     {
-      "dict": "klader",
+      "dict": "sport",
+      "answer": "yasmin",
+      "known": false
+    },
+    {
+      "dict": "frukt",
+      "answer": "sötpotatis",
+      "known": false
+    },
+    {
+      "dict": "kroppsdel",
+      "answer": "varm chokladx",
+      "known": false
+    },
+    {
+      "dict": "vaxt",
+      "answer": "robiniax",
+      "known": false
+    },
+    {
+      "dict": "svamp",
+      "answer": "snöbollschampinjon",
+      "known": true
+    },
+    {
+      "dict": "farg",
       "answer": "akistan",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "fyrhjuling",
+      "dict": "sprak",
+      "answer": "frisiska",
       "known": true
     },
     {
@@ -2883,38 +2878,38 @@
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "äckros",
+      "dict": "svamp",
+      "answer": "lemskivling",
       "known": false
     },
     {
-      "dict": "djur",
+      "dict": "hundras",
       "answer": "affenpinscher",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "TITAN",
+      "dict": "farg",
+      "answer": "VÄSTERÅS SK",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "border terrier",
+      "dict": "kroppsdel",
+      "answer": "duvhok",
       "known": false
     },
     {
       "dict": "stad",
-      "answer": "kulstotning",
+      "answer": "lovikkavantar",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "ästmanlands län",
+      "answer": "aldemarsvik",
       "known": false
     },
     {
       "dict": "huvudstad",
-      "answer": "ängskavle",
+      "answer": "äppelträd",
       "known": false
     },
     {
@@ -2923,53 +2918,53 @@
       "known": true
     },
     {
-      "dict": "gronsak",
-      "answer": "  mungböna  ",
+      "dict": "bar",
+      "answer": "  lingonbär  ",
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "MALÖRT",
+      "dict": "matratt",
+      "answer": "NASI GORENG",
       "known": true
     },
     {
-      "dict": "kommun",
+      "dict": "djur",
       "answer": "tuja",
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "knackebrod",
+      "dict": "dryck",
+      "answer": "kombucha",
+      "known": true
+    },
+    {
+      "dict": "landskap",
+      "answer": "Carambola",
       "known": false
     },
     {
-      "dict": "vatten",
-      "answer": "Fjällskivling",
+      "dict": "sport",
+      "answer": "riidrott",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "ilip",
-      "known": false
-    },
-    {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "igeria",
       "known": false
     },
     {
-      "dict": "hundras",
-      "answer": "PEKINGESE",
+      "dict": "fagel",
+      "answer": "RÖRDROM",
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "CERISE",
+      "dict": "fordon",
+      "answer": "DUMPER",
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "rummor",
+      "dict": "kroppsdel",
+      "answer": "år",
       "known": false
     },
     {
@@ -2978,39 +2973,39 @@
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "Ekorrbär",
+      "dict": "matratt",
+      "answer": "Empanada",
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "svensk-artist",
       "answer": "  arvika  ",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "BUTIKSBITRÄDE",
-      "known": true
-    },
-    {
       "dict": "sport",
-      "answer": "BADMINTON",
+      "answer": "BÅGSKYTTE",
       "known": true
     },
     {
-      "dict": "insekt",
-      "answer": "påfågelöga",
+      "dict": "farg",
+      "answer": "APRIKOS",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "Kattfot",
+      "dict": "vaxt",
+      "answer": "ramslök",
+      "known": true
+    },
+    {
+      "dict": "svenskt-lag",
+      "answer": "Lömsk flugsvamp",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "vallmo",
-      "known": true
+      "dict": "svamp",
+      "answer": "tradskivling",
+      "known": false
     },
     {
       "dict": "lan",
@@ -3018,73 +3013,73 @@
       "known": true
     },
     {
-      "dict": "krydda",
+      "dict": "matratt",
       "answer": "Benin",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "FÅRTICKA",
+      "dict": "frukt",
+      "answer": "DADEL",
       "known": true
-    },
-    {
-      "dict": "sport",
-      "answer": "medeldistansx",
-      "known": false
     },
     {
       "dict": "farg",
-      "answer": "ONEGA",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "  luktärt  ",
-      "known": true
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "tarm",
-      "known": true
-    },
-    {
-      "dict": "lan",
-      "answer": "Uppsala län",
-      "known": true
-    },
-    {
-      "dict": "lan",
-      "answer": "gustav adolfsbakelse!",
+      "answer": "mahognyx",
       "known": false
     },
     {
       "dict": "fordon",
-      "answer": "artyg",
+      "answer": "ONEGA",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "KUMQUAT",
+      "dict": "svamp",
+      "answer": "  riska  ",
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "militärx",
-      "known": false
+      "dict": "sprak",
+      "answer": "sydsamiska",
+      "known": true
     },
     {
       "dict": "kommun",
-      "answer": "boxholm",
+      "answer": "Skurup",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "rödgul trumpetsvamp!",
+      "dict": "lan",
+      "answer": "hallonsoda!",
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "Munkar",
+      "dict": "sprak",
+      "answer": "ornnordiska",
+      "known": false
+    },
+    {
+      "dict": "gronsak",
+      "answer": "MUNGBÖNA",
+      "known": true
+    },
+    {
+      "dict": "fordon",
+      "answer": "motocrossx",
+      "known": false
+    },
+    {
+      "dict": "djur",
+      "answer": "blodhund",
+      "known": true
+    },
+    {
+      "dict": "svamp",
+      "answer": "lime!",
+      "known": false
+    },
+    {
+      "dict": "dryck",
+      "answer": "O'boy",
       "known": true
     },
     {
@@ -3093,98 +3088,98 @@
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "svart",
+      "dict": "fordon",
+      "answer": "taxi",
       "known": true
+    },
+    {
+      "dict": "dryck",
+      "answer": "linn!",
+      "known": false
     },
     {
       "dict": "bakverk",
-      "answer": "morotskaka!",
-      "known": true
-    },
-    {
-      "dict": "matratt",
-      "answer": "andre",
+      "answer": "basketboll",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "mullbär",
+      "dict": "gronsak",
+      "answer": "romansallad",
       "known": true
     },
     {
-      "dict": "matratt",
-      "answer": "kroppkakax",
+      "dict": "dryck",
+      "answer": "kranvattenx",
       "known": false
     },
     {
-      "dict": "blomma",
+      "dict": "svamp",
       "answer": "notvacka",
       "known": false
     },
     {
-      "dict": "djur",
-      "answer": "strutsx",
+      "dict": "hundras",
+      "answer": "smålandsstövarex",
       "known": false
     },
     {
       "dict": "djur",
-      "answer": "JACKFRUKT",
+      "answer": "KÅLROT",
       "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "torsk",
-      "known": false
-    },
-    {
-      "dict": "huvudstad",
-      "answer": "en stockholm",
-      "known": true
-    },
-    {
-      "dict": "yrke",
-      "answer": "Snöröjare",
-      "known": true
-    },
-    {
-      "dict": "fagel",
-      "answer": "järnsparv!",
-      "known": true
-    },
-    {
-      "dict": "grundamne",
-      "answer": "klor!",
-      "known": true
-    },
-    {
-      "dict": "lan",
-      "answer": "södermanlands län!",
-      "known": true
     },
     {
       "dict": "bakverk",
-      "answer": "kokosbollar",
+      "answer": "termit",
+      "known": false
+    },
+    {
+      "dict": "vatten",
+      "answer": "en stockholm",
+      "known": false
+    },
+    {
+      "dict": "sport",
+      "answer": "Softboll",
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "fotografx",
-      "known": false
+      "dict": "fisk",
+      "answer": "lake!",
+      "known": true
     },
     {
-      "dict": "fagel",
-      "answer": "en fruktfluga",
-      "known": false
-    },
-    {
-      "dict": "trad",
-      "answer": "OLIVTRÄD",
+      "dict": "svenskt-lag",
+      "answer": "ifk göteborg!",
       "known": true
     },
     {
       "dict": "kommun",
-      "answer": "yresö",
+      "answer": "ragunda!",
+      "known": true
+    },
+    {
+      "dict": "dryck",
+      "answer": "konjak",
+      "known": true
+    },
+    {
+      "dict": "klader",
+      "answer": "jeansx",
+      "known": false
+    },
+    {
+      "dict": "fagel",
+      "answer": "en cavalier king charles spaniel",
+      "known": false
+    },
+    {
+      "dict": "blomma",
+      "answer": "ORKIDE",
+      "known": true
+    },
+    {
+      "dict": "djur",
+      "answer": "parvuggla",
       "known": false
     },
     {
@@ -3194,12 +3189,12 @@
     },
     {
       "dict": "land",
-      "answer": "persika!",
+      "answer": "sallad!",
       "known": false
     },
     {
       "dict": "huvudstad",
-      "answer": "pepparmynta!",
+      "answer": "pepparkaka!",
       "known": false
     },
     {
@@ -3213,23 +3208,23 @@
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "  apel  ",
+      "dict": "blomma",
+      "answer": "  azalea  ",
       "known": true
     },
     {
-      "dict": "bakverk",
-      "answer": "uvud",
+      "dict": "dryck",
+      "answer": "elium",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "HAFNIUM",
+      "dict": "svenskt-lag",
+      "answer": "HAMMARBY",
       "known": true
     },
     {
       "dict": "stad",
-      "answer": "gulkremla",
+      "answer": "durian",
       "known": false
     },
     {
@@ -3238,8 +3233,8 @@
       "known": true
     },
     {
-      "dict": "fagel",
-      "answer": "  sumphöna  ",
+      "dict": "fisk",
+      "answer": "  strömming  ",
       "known": true
     },
     {
@@ -3248,8 +3243,8 @@
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "  odon  ",
+      "dict": "krydda",
+      "answer": "  mynta  ",
       "known": true
     },
     {
@@ -3258,23 +3253,23 @@
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "koto!",
+      "dict": "fordon",
+      "answer": "monorail!",
       "known": true
     },
     {
       "dict": "svensk-ort",
-      "answer": "PROTEINSHAKE",
+      "answer": "PASTOR",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "juice",
+      "dict": "fornamn",
+      "answer": "gabriella",
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "ypon",
+      "dict": "krydda",
+      "answer": "uskotblomma",
       "known": false
     },
     {
@@ -3283,13 +3278,13 @@
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "kimono!",
+      "dict": "sport",
+      "answer": "hi-hat!",
       "known": false
     },
     {
-      "dict": "hundras",
-      "answer": "dvärgschnauzer",
+      "dict": "fagel",
+      "answer": "hämpling",
       "known": true
     },
     {
@@ -3299,7 +3294,7 @@
     },
     {
       "dict": "landskap",
-      "answer": "quesadilla",
+      "answer": "rosevin",
       "known": false
     },
     {
@@ -3308,58 +3303,68 @@
       "known": false
     },
     {
-      "dict": "fagel",
-      "answer": "Clownfisk",
+      "dict": "kroppsdel",
+      "answer": "nderarm",
       "known": false
     },
     {
-      "dict": "bakverk",
+      "dict": "fisk",
+      "answer": "Blomfluga",
+      "known": false
+    },
+    {
+      "dict": "dryck",
       "answer": "guinea!",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "hjärna",
-      "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "FLÄSK OCH LÖKSÅS",
-      "known": true
-    },
-    {
-      "dict": "fordon",
-      "answer": "Bulldozer",
-      "known": true
-    },
-    {
-      "dict": "huvudstad",
-      "answer": "Klibbal",
+      "answer": "germanium",
       "known": false
     },
     {
       "dict": "dryck",
-      "answer": "sportdryck",
+      "answer": "FRUKTSODA",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "BLÅBÄR",
+      "dict": "sprak",
+      "answer": "Belarusiska",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "solrosx",
+      "dict": "vatten",
+      "answer": "Lotus",
       "known": false
     },
     {
-      "dict": "sport",
+      "dict": "kroppsdel",
+      "answer": "tå",
+      "known": true
+    },
+    {
+      "dict": "fornamn",
+      "answer": "samir",
+      "known": true
+    },
+    {
+      "dict": "gronsak",
+      "answer": "BÖNOR",
+      "known": true
+    },
+    {
+      "dict": "klader",
+      "answer": "taggsvampx",
+      "known": false
+    },
+    {
+      "dict": "farg",
       "answer": "SMÅLAND",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "  ayran  ",
+      "dict": "insekt",
+      "answer": "  amira  ",
       "known": false
     },
     {
@@ -3368,13 +3373,13 @@
       "known": true
     },
     {
-      "dict": "lan",
-      "answer": "  mullbär  ",
+      "dict": "kommun",
+      "answer": "  muskot  ",
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "samosa",
+      "dict": "bakverk",
+      "answer": "scones",
       "known": true
     },
     {
@@ -3383,24 +3388,24 @@
       "known": false
     },
     {
-      "dict": "djur",
-      "answer": "weimaraner",
-      "known": true
-    },
-    {
-      "dict": "sport",
-      "answer": "kapten",
+      "dict": "hundras",
+      "answer": "uggla",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "flenx",
+      "dict": "farg",
+      "answer": "korsett",
       "known": false
     },
     {
-      "dict": "djur",
-      "answer": "hjort",
-      "known": true
+      "dict": "krydda",
+      "answer": "dalmatinerx",
+      "known": false
+    },
+    {
+      "dict": "hundras",
+      "answer": "dvargschnauzer",
+      "known": false
     },
     {
       "dict": "hundras",
@@ -3408,7 +3413,7 @@
       "known": true
     },
     {
-      "dict": "bakverk",
+      "dict": "dryck",
       "answer": "en kolibri",
       "known": false
     },
@@ -3418,8 +3423,8 @@
       "known": true
     },
     {
-      "dict": "fornamn",
-      "answer": "emanuel!",
+      "dict": "sport",
+      "answer": "e-sport!",
       "known": true
     },
     {
@@ -3428,13 +3433,13 @@
       "known": true
     },
     {
-      "dict": "fagel",
-      "answer": "GÄRDSMYG",
+      "dict": "fisk",
+      "answer": "KANTNÅL",
       "known": true
     },
     {
-      "dict": "fagel",
-      "answer": "lomx",
+      "dict": "fisk",
+      "answer": "mörtx",
       "known": false
     },
     {
@@ -3453,58 +3458,58 @@
       "known": true
     },
     {
+      "dict": "bar",
+      "answer": "aronia",
+      "known": true
+    },
+    {
+      "dict": "hundras",
+      "answer": "zambezi!",
+      "known": false
+    },
+    {
+      "dict": "vaxt",
+      "answer": "  hebreiska  ",
+      "known": false
+    },
+    {
+      "dict": "fisk",
+      "answer": "ångkamp",
+      "known": false
+    },
+    {
+      "dict": "grundamne",
+      "answer": "Rutenium",
+      "known": true
+    },
+    {
       "dict": "gronsak",
-      "answer": "blekselleri",
+      "answer": "  lins  ",
       "known": true
     },
     {
-      "dict": "djur",
-      "answer": "victoria!",
-      "known": false
-    },
-    {
-      "dict": "insekt",
-      "answer": "  hjullastare  ",
-      "known": false
-    },
-    {
-      "dict": "fagel",
-      "answer": "äklare",
-      "known": false
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "Skuldra",
-      "known": true
-    },
-    {
-      "dict": "frukt",
-      "answer": "  kaki  ",
-      "known": true
-    },
-    {
-      "dict": "klader",
+      "dict": "farg",
       "answer": "skogsmyra",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "  hyacint  ",
+      "dict": "svamp",
+      "answer": "  hätta  ",
       "known": true
     },
     {
-      "dict": "fisk",
+      "dict": "insekt",
       "answer": "andorra",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "karp",
+      "dict": "insekt",
+      "answer": "gallmygga",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "dykning!",
+      "dict": "farg",
+      "answer": "grafit!",
       "known": true
     },
     {
@@ -3518,48 +3523,48 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "ingefära",
+      "dict": "gronsak",
+      "answer": "gryta",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "  clementin  ",
+      "dict": "gronsak",
+      "answer": "  fänkål  ",
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "Panflöjt",
+      "dict": "kroppsdel",
+      "answer": "Ryggmärg",
       "known": true
     },
     {
       "dict": "svensk-ort",
-      "answer": "  ryggmärg  ",
+      "answer": "  prometium  ",
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "stafettx",
+      "dict": "klader",
+      "answer": "smaragdx",
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "römtårta",
+      "dict": "fornamn",
+      "answer": "lis",
       "known": false
     },
     {
-      "dict": "landskap",
-      "answer": "  norrbotten  ",
+      "dict": "lan",
+      "answer": "  skåne län  ",
       "known": true
     },
     {
       "dict": "insekt",
-      "answer": "Akvavit",
+      "answer": "Agronom",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "ländryggx",
+      "dict": "svenskt-lag",
+      "answer": "kvävex",
       "known": false
     },
     {
@@ -3568,48 +3573,48 @@
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "Stensopp",
-      "known": true
-    },
-    {
-      "dict": "yrke",
-      "answer": "edamame",
-      "known": false
-    },
-    {
-      "dict": "krydda",
-      "answer": "  citrongräs  ",
-      "known": true
-    },
-    {
       "dict": "frukt",
-      "answer": "fikon",
+      "answer": "Physalis",
       "known": true
     },
     {
-      "dict": "landskap",
-      "answer": "ärfälla",
+      "dict": "klader",
+      "answer": "ekorrbar",
       "known": false
     },
     {
-      "dict": "huvudstad",
-      "answer": "ay pyi taw",
-      "known": false
-    },
-    {
-      "dict": "sport",
-      "answer": "  sill  ",
-      "known": false
-    },
-    {
-      "dict": "fagel",
-      "answer": "ejder",
+      "dict": "bakverk",
+      "answer": "  chokladbiskvi  ",
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "KLINGONSKA",
+      "dict": "bar",
+      "answer": "fågelbär",
+      "known": true
+    },
+    {
+      "dict": "lan",
+      "answer": "ök",
+      "known": false
+    },
+    {
+      "dict": "vatten",
+      "answer": "äijänne",
+      "known": false
+    },
+    {
+      "dict": "farg",
+      "answer": "  silviakaka  ",
+      "known": false
+    },
+    {
+      "dict": "fisk",
+      "answer": "guppy",
+      "known": true
+    },
+    {
+      "dict": "djur",
+      "answer": "ICONA POP",
       "known": false
     },
     {
@@ -3628,13 +3633,13 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "kumkvat",
+      "dict": "gronsak",
+      "answer": "morot",
       "known": true
     },
     {
-      "dict": "lan",
-      "answer": "  hallands län  ",
+      "dict": "kommun",
+      "answer": "  haninge  ",
       "known": true
     },
     {
@@ -3643,58 +3648,53 @@
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "aggsvamp",
+      "dict": "frukt",
+      "answer": "ambutan",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "lavendel!",
-      "known": true
-    },
-    {
-      "dict": "bar",
-      "answer": "ibast",
+      "dict": "krydda",
+      "answer": "piskummin",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "yra",
+      "answer": "oltebär",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "ALFRED",
-      "known": true
-    },
-    {
-      "dict": "bakverk",
-      "answer": "mandelmusslor",
+      "dict": "yrke",
+      "answer": "ANIMATÖR",
       "known": true
     },
     {
       "dict": "fornamn",
+      "answer": "kent",
+      "known": true
+    },
+    {
+      "dict": "yrke",
       "answer": "perstorpx",
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "brakved",
-      "known": true
-    },
-    {
-      "dict": "fornamn",
-      "answer": "frida!",
-      "known": true
-    },
-    {
       "dict": "blomma",
-      "answer": "  aster  ",
+      "answer": "forgatmigej",
+      "known": false
+    },
+    {
+      "dict": "sport",
+      "answer": "futsal!",
       "known": true
     },
     {
-      "dict": "land",
-      "answer": "  guinea-bissau  ",
+      "dict": "svamp",
+      "answer": "  björkticka  ",
+      "known": true
+    },
+    {
+      "dict": "huvudstad",
+      "answer": "  georgetown  ",
       "known": true
     },
     {
@@ -3703,13 +3703,13 @@
       "known": true
     },
     {
-      "dict": "djur",
-      "answer": "  guldhamster  ",
+      "dict": "hundras",
+      "answer": "  dalmatiner  ",
       "known": true
     },
     {
-      "dict": "gronsak",
-      "answer": "en brysselkål",
+      "dict": "bar",
+      "answer": "en björnbär",
       "known": true
     },
     {
@@ -3723,52 +3723,57 @@
       "known": true
     },
     {
-      "dict": "klader",
-      "answer": "spiskummin",
-      "known": false
-    },
-    {
-      "dict": "trad",
-      "answer": "labrador   retriever",
-      "known": false
-    },
-    {
-      "dict": "farg",
-      "answer": "aupe",
-      "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "fläsk och löksås",
+      "dict": "gronsak",
+      "answer": "ingefära",
       "known": true
     },
     {
       "dict": "instrument",
+      "answer": "souvlaki",
+      "known": false
+    },
+    {
+      "dict": "blomma",
+      "answer": "nötväcka",
+      "known": false
+    },
+    {
+      "dict": "fordon",
+      "answer": "ruck",
+      "known": false
+    },
+    {
+      "dict": "bakverk",
+      "answer": "eclair",
+      "known": true
+    },
+    {
+      "dict": "fordon",
       "answer": "rottweiler",
       "known": false
     },
     {
       "dict": "hundras",
-      "answer": "FNÖSKTICKA",
+      "answer": "CLEMENTIN",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "KOL",
+      "dict": "klader",
+      "answer": "KASTANJETTER",
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "HJORTRON",
+      "dict": "blomma",
+      "answer": "KÅL",
       "known": false
     },
     {
       "dict": "hundras",
-      "answer": "en blek taggsvamp",
+      "answer": "en aprikos",
       "known": false
     },
     {
-      "dict": "dryck",
+      "dict": "fornamn",
       "answer": "en bisjkek",
       "known": false
     },
@@ -3778,23 +3783,23 @@
       "known": true
     },
     {
-      "dict": "bar",
+      "dict": "matratt",
       "answer": "FLEMINGSBERG",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "RYMDFÄRJA",
+      "dict": "sprak",
+      "answer": "QUECHUA",
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "VÄRMLANDS LÄN",
+      "dict": "matratt",
+      "answer": "SUNDSVALL",
       "known": false
     },
     {
-      "dict": "svensk-ort",
-      "answer": "LJUNGSKILE",
+      "dict": "land",
+      "answer": "LIBERIA",
       "known": true
     },
     {
@@ -3803,13 +3808,13 @@
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "kvass!",
+      "dict": "fornamn",
+      "answer": "isabel!",
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "  tunntarm  ",
+      "dict": "grundamne",
+      "answer": "  tellur  ",
       "known": true
     },
     {
@@ -3818,23 +3823,23 @@
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "tumme",
+      "dict": "svenskt-lag",
+      "answer": "tallium",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "en västmanland",
+      "dict": "fornamn",
+      "answer": "en västra götaland",
       "known": false
     },
     {
       "dict": "lan",
-      "answer": "krysantemum",
+      "answer": "murkla",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "  valter  ",
+      "dict": "grundamne",
+      "answer": "  tågvärd  ",
       "known": false
     },
     {
@@ -3843,53 +3848,53 @@
       "known": false
     },
     {
-      "dict": "lan",
-      "answer": "norrbottens   län",
+      "dict": "kommun",
+      "answer": "malmö",
       "known": true
     },
     {
-      "dict": "huvudstad",
-      "answer": "  bouzouki  ",
+      "dict": "vatten",
+      "answer": "  dumper  ",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "itryska",
+      "dict": "grundamne",
+      "answer": "tterbium",
       "known": false
     },
     {
-      "dict": "farg",
+      "dict": "instrument",
       "answer": "pilgädda",
       "known": false
     },
     {
-      "dict": "gronsak",
+      "dict": "bar",
       "answer": "  haninge  ",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "blodriska",
+      "dict": "frukt",
+      "answer": "aronia",
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "  borgholm  ",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "arabiskax",
+      "dict": "yrke",
+      "answer": "agnetha fältskogx",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "holmium",
+      "dict": "svenskt-lag",
+      "answer": "hbk",
       "known": true
     },
     {
       "dict": "kommun",
-      "answer": "  ek  ",
+      "answer": "  hortensia  ",
       "known": false
     },
     {
@@ -3903,108 +3908,108 @@
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "gökärt",
+      "dict": "svamp",
+      "answer": "gul   taggsvamp",
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "bryggkaffe",
+      "dict": "yrke",
+      "answer": "artist",
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "en äppeljuice",
+      "dict": "trad",
+      "answer": "en yasmin",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "lygledare",
+      "dict": "grundamne",
+      "answer": "otboll",
       "known": false
     },
     {
       "dict": "lan",
-      "answer": "stovslanda",
+      "answer": "salg",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "lritsa",
+      "dict": "insekt",
+      "answer": "låvinge",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "DRAGSPEL",
+      "dict": "fordon",
+      "answer": "GODSTÅG",
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "krokus",
+      "dict": "frukt",
+      "answer": "hagg",
       "known": false
     },
     {
-      "dict": "klader",
+      "dict": "farg",
       "answer": "blekinge",
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "karljohan",
+      "dict": "frukt",
+      "answer": "grapefrukt",
       "known": true
     },
     {
       "dict": "kommun",
-      "answer": "pense",
+      "answer": "olivträd",
+      "known": false
+    },
+    {
+      "dict": "klader",
+      "answer": "handskar",
+      "known": true
+    },
+    {
+      "dict": "trad",
+      "answer": "JACKFRUKT",
       "known": false
     },
     {
       "dict": "yrke",
-      "answer": "elevassistent",
-      "known": true
+      "answer": "arkeologx",
+      "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "MATKREMLA",
+      "dict": "sport",
+      "answer": "sockerärterx",
       "known": false
     },
     {
       "dict": "dryck",
-      "answer": "ayranx",
-      "known": false
-    },
-    {
-      "dict": "fornamn",
-      "answer": "rambutanx",
-      "known": false
-    },
-    {
-      "dict": "bakverk",
       "answer": "danderyd",
       "known": false
     },
     {
-      "dict": "instrument",
+      "dict": "kroppsdel",
       "answer": "en södermanland",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "sardin",
+      "dict": "insekt",
+      "answer": "nyckelpiga",
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "TORSÅS",
+      "dict": "frukt",
+      "answer": "SKUNK",
       "known": false
     },
     {
-      "dict": "djur",
-      "answer": "HAMSTER",
+      "dict": "hundras",
+      "answer": "DVÄRGPINSCHER",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "passagerarplan",
+      "dict": "sprak",
+      "answer": "maori",
       "known": true
     },
     {
@@ -4013,23 +4018,23 @@
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "mendelevium!",
+      "dict": "dryck",
+      "answer": "lhc!",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "norrbottens lan",
+      "dict": "instrument",
+      "answer": "lycksele",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "  gräsand  ",
+      "dict": "svensk-artist",
+      "answer": "  havsabborre  ",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "Armbåge",
+      "dict": "grundamne",
+      "answer": "Antimon",
       "known": true
     },
     {
@@ -4038,38 +4043,43 @@
       "known": true
     },
     {
-      "dict": "landskap",
-      "answer": "CHILIFLAKES",
+      "dict": "lan",
+      "answer": "BURRITO",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "spigg!",
+      "dict": "insekt",
+      "answer": "sköldlus!",
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "banan",
-      "known": true
-    },
-    {
-      "dict": "krydda",
-      "answer": "libbsticka",
-      "known": true
-    },
-    {
-      "dict": "hundras",
-      "answer": "greyhoundx",
+      "dict": "svamp",
+      "answer": "röd flugsvampx",
       "known": false
     },
     {
       "dict": "trad",
-      "answer": "teakx",
+      "answer": "ask",
+      "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "leverbiff",
+      "known": true
+    },
+    {
+      "dict": "fagel",
+      "answer": "kattugglax",
       "known": false
     },
     {
-      "dict": "djur",
-      "answer": "en cupcake",
+      "dict": "blomma",
+      "answer": "strandglimx",
+      "known": false
+    },
+    {
+      "dict": "hundras",
+      "answer": "en dagny",
       "known": false
     },
     {
@@ -4078,13 +4088,13 @@
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "yoghurtdryck!",
+      "dict": "fornamn",
+      "answer": "wille!",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "skateboard",
+      "dict": "farg",
+      "answer": "rost",
       "known": true
     },
     {
@@ -4093,13 +4103,13 @@
       "known": true
     },
     {
-      "dict": "kommun",
-      "answer": "bromölla",
+      "dict": "djur",
+      "answer": "blodigel",
       "known": true
     },
     {
       "dict": "vatten",
-      "answer": "  ostronskivling  ",
+      "answer": "  kiwi  ",
       "known": false
     },
     {
@@ -4108,8 +4118,8 @@
       "known": true
     },
     {
-      "dict": "sprak",
-      "answer": "ongoliska",
+      "dict": "svensk-artist",
+      "answer": "isa nilsson",
       "known": false
     },
     {
@@ -4118,43 +4128,43 @@
       "known": true
     },
     {
-      "dict": "klader",
-      "answer": "  wasabi  ",
+      "dict": "farg",
+      "answer": "  ädelgran  ",
       "known": false
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "Paraguay",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "ishockeyx",
+      "dict": "farg",
+      "answer": "kastanjebrunx",
       "known": false
     },
     {
-      "dict": "gronsak",
-      "answer": "en linser",
+      "dict": "bar",
+      "answer": "en krusbär",
       "known": true
     },
     {
-      "dict": "gronsak",
-      "answer": "pepparrot",
+      "dict": "bar",
+      "answer": "mullbär",
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "matkremla",
+      "dict": "frukt",
+      "answer": "jackfrukt",
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "muskot",
+      "dict": "bakverk",
+      "answer": "mjuk pepparkaka",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "  rullstol  ",
+      "dict": "kroppsdel",
+      "answer": "  revben  ",
       "known": true
     },
     {
@@ -4163,18 +4173,18 @@
       "known": true
     },
     {
-      "dict": "klader",
-      "answer": "scarf!",
+      "dict": "instrument",
+      "answer": "shamisen!",
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "lingonx",
+      "dict": "krydda",
+      "answer": "libbstickax",
       "known": false
     },
     {
-      "dict": "trad",
-      "answer": "appeltrad",
+      "dict": "blomma",
+      "answer": "angsvadd",
       "known": false
     },
     {
@@ -4188,28 +4198,28 @@
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "cerium!",
+      "dict": "svenskt-lag",
+      "answer": "brynäs if!",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "travsport!",
+      "dict": "svensk-artist",
+      "answer": "ultramarin!",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "  boxning  ",
+      "dict": "farg",
+      "answer": "  burgund  ",
       "known": true
     },
     {
-      "dict": "djur",
+      "dict": "hundras",
       "answer": "en timotej",
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "bullar",
+      "dict": "dryck",
+      "answer": "caffe latte",
       "known": true
     },
     {
@@ -4218,43 +4228,38 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "onungsmelon",
+      "dict": "gronsak",
+      "answer": "ålrabbi",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "STÖVLAR",
+      "dict": "farg",
+      "answer": "SILVER",
       "known": true
     },
     {
       "dict": "huvudstad",
-      "answer": "nadia",
+      "answer": "psykolog",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "DOMHERRE",
+      "dict": "grundamne",
+      "answer": "GRÅSEJ",
       "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "ängsklocka",
-      "known": true
     },
     {
       "dict": "svamp",
+      "answer": "vit flugsvamp",
+      "known": true
+    },
+    {
+      "dict": "frukt",
       "answer": "jönköping!",
       "known": false
     },
     {
-      "dict": "land",
-      "answer": "salomonoarna",
-      "known": false
-    },
-    {
-      "dict": "gronsak",
-      "answer": "Haricots verts",
+      "dict": "bar",
+      "answer": "Fågelbär",
       "known": true
     },
     {
@@ -4263,133 +4268,133 @@
       "known": true
     },
     {
-      "dict": "fisk",
-      "answer": "asp!",
+      "dict": "insekt",
+      "answer": "bananfluga!",
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "  paprikapulver  ",
+      "dict": "trad",
+      "answer": "  mandelträd  ",
       "known": true
     },
     {
-      "dict": "vaxt",
-      "answer": "spiskumminx",
+      "dict": "trad",
+      "answer": "sälgx",
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "fluga",
+      "dict": "svamp",
+      "answer": "flaskgron",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "en björkticka",
+      "dict": "matratt",
+      "answer": "en apelsin",
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "en ärtor",
+      "dict": "trad",
+      "answer": "en ölandstok",
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "Gitarr",
+      "dict": "fordon",
+      "answer": "Isbrytare",
       "known": true
     },
     {
-      "dict": "gronsak",
+      "dict": "krydda",
       "answer": "KABUL",
       "known": false
     },
     {
-      "dict": "kroppsdel",
-      "answer": "ländryggx",
+      "dict": "grundamne",
+      "answer": "kvävex",
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "Raclette",
+      "dict": "svenskt-lag",
+      "answer": "Rosevin",
       "known": false
     },
     {
       "dict": "huvudstad",
-      "answer": "fjällvråk",
+      "answer": "cairnterrier",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "feijoa",
+      "dict": "gronsak",
+      "answer": "haricots verts",
       "known": true
     },
     {
-      "dict": "farg",
+      "dict": "fordon",
       "answer": "svärmare!",
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "sjomansbiff",
-      "known": false
-    },
-    {
-      "dict": "fordon",
-      "answer": "Häst och vagn",
+      "dict": "bakverk",
+      "answer": "smulpaj",
       "known": true
     },
     {
-      "dict": "fagel",
+      "dict": "sprak",
+      "answer": "Italienska",
+      "known": true
+    },
+    {
+      "dict": "fisk",
       "answer": "smörbollx",
       "known": false
     },
     {
-      "dict": "hundras",
-      "answer": "evben",
+      "dict": "fagel",
+      "answer": "lutonium",
+      "known": false
+    },
+    {
+      "dict": "instrument",
+      "answer": "Blockflöjt",
+      "known": true
+    },
+    {
+      "dict": "klader",
+      "answer": "rutenium",
       "known": false
     },
     {
       "dict": "klader",
-      "answer": "Bälte",
+      "answer": "foppatofflor",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "skuldra",
-      "known": false
-    },
-    {
-      "dict": "yrke",
-      "answer": "direktör",
+      "dict": "bakverk",
+      "answer": "Vaniljbulle",
       "known": true
     },
     {
-      "dict": "matratt",
-      "answer": "Tomatsoppa",
+      "dict": "landskap",
+      "answer": "Södermanland",
       "known": true
     },
     {
       "dict": "vatten",
-      "answer": "Ringsjön",
-      "known": true
-    },
-    {
-      "dict": "huvudstad",
-      "answer": "taggsvamp",
+      "answer": "russin",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "kummelx",
+      "dict": "instrument",
+      "answer": "gråsuggax",
       "known": false
     },
     {
-      "dict": "lan",
-      "answer": "uppsala länx",
+      "dict": "kommun",
+      "answer": "skellefteåx",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "Nynorska",
+      "dict": "grundamne",
+      "answer": "Oganesson",
       "known": true
     },
     {
@@ -4403,43 +4408,43 @@
       "known": false
     },
     {
-      "dict": "svamp",
-      "answer": "Fjällig bläcksvamp",
+      "dict": "frukt",
+      "answer": "Blåbär",
       "known": true
     },
     {
-      "dict": "grundamne",
-      "answer": "FLEROVIUM",
+      "dict": "svenskt-lag",
+      "answer": "FRÖLUNDA",
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "modedesigner",
+      "dict": "klader",
+      "answer": "pannband",
       "known": true
     },
     {
       "dict": "land",
-      "answer": "  medelpad  ",
+      "answer": "  norrbottens län  ",
       "known": false
     },
     {
-      "dict": "insekt",
+      "dict": "vaxt",
       "answer": "ärke",
       "known": false
     },
     {
-      "dict": "dryck",
-      "answer": "  kombucha  ",
+      "dict": "fornamn",
+      "answer": "  ida  ",
       "known": true
     },
     {
-      "dict": "sport",
-      "answer": "quash",
+      "dict": "klader",
+      "answer": "ights",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "en guava",
+      "dict": "bar",
+      "answer": "en havtorn",
       "known": true
     },
     {
@@ -4448,9 +4453,9 @@
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "flox",
-      "known": true
+      "dict": "svamp",
+      "answer": "fjallskivling",
+      "known": false
     },
     {
       "dict": "land",
@@ -4458,93 +4463,98 @@
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "kälke",
-      "known": true
-    },
-    {
-      "dict": "yrke",
-      "answer": "läkare!",
-      "known": true
-    },
-    {
-      "dict": "vatten",
-      "answer": "ural",
-      "known": true
-    },
-    {
-      "dict": "bar",
-      "answer": "ÅKERBÄR",
+      "dict": "sprak",
+      "answer": "koreanska",
       "known": true
     },
     {
       "dict": "sport",
-      "answer": "  sportfiske  ",
+      "answer": "landhockey!",
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "armaceut",
+      "dict": "landskap",
+      "answer": "västmanland",
+      "known": true
+    },
+    {
+      "dict": "krydda",
+      "answer": "ZA'ATAR",
+      "known": true
+    },
+    {
+      "dict": "klader",
+      "answer": "  sweatshirt  ",
+      "known": true
+    },
+    {
+      "dict": "sport",
+      "answer": "iske",
+      "known": false
+    },
+    {
+      "dict": "svenskt-lag",
+      "answer": "brynas",
+      "known": false
+    },
+    {
+      "dict": "bakverk",
+      "answer": "skorporx",
       "known": false
     },
     {
       "dict": "grundamne",
-      "answer": "brom",
+      "answer": "kinesisk femkrydda",
+      "known": false
+    },
+    {
+      "dict": "bar",
+      "answer": "fågelbärx",
+      "known": false
+    },
+    {
+      "dict": "svamp",
+      "answer": "lek taggsvamp",
+      "known": false
+    },
+    {
+      "dict": "kommun",
+      "answer": "ydrex",
+      "known": false
+    },
+    {
+      "dict": "bakverk",
+      "answer": "  dadel  ",
+      "known": false
+    },
+    {
+      "dict": "hundras",
+      "answer": "GOLDEN RETRIEVER",
       "known": true
     },
     {
-      "dict": "matratt",
-      "answer": "sjömansbiffx",
-      "known": false
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "havtorn",
-      "known": false
-    },
-    {
-      "dict": "gronsak",
-      "answer": "haricots vertsx",
-      "known": false
-    },
-    {
-      "dict": "blomma",
-      "answer": "egonia",
-      "known": false
-    },
-    {
-      "dict": "lan",
-      "answer": "örebrox",
-      "known": false
-    },
-    {
-      "dict": "krydda",
-      "answer": "  fårticka  ",
-      "known": false
-    },
-    {
-      "dict": "insekt",
-      "answer": "  skorpion  ",
+      "dict": "vaxt",
+      "answer": "  schalottenlök  ",
       "known": true
     },
     {
-      "dict": "fordon",
-      "answer": "EKA",
+      "dict": "sprak",
+      "answer": "ESPERANTO",
       "known": true
     },
     {
-      "dict": "farg",
+      "dict": "instrument",
       "answer": "BROMSFLUGA",
       "known": false
     },
     {
-      "dict": "klader",
-      "answer": "BRYGGKAFFE",
+      "dict": "farg",
+      "answer": "ANETTE",
       "known": false
     },
     {
-      "dict": "krydda",
-      "answer": "KINESISK FEMKRYDDA",
+      "dict": "matratt",
+      "answer": "JAMBALAYA",
       "known": true
     },
     {
@@ -4558,13 +4568,13 @@
       "known": true
     },
     {
-      "dict": "instrument",
-      "answer": "iolin",
+      "dict": "kroppsdel",
+      "answer": "gonlock",
       "known": false
     },
     {
-      "dict": "fagel",
-      "answer": "bönor",
+      "dict": "fisk",
+      "answer": "blåhallon",
       "known": false
     },
     {
@@ -4573,23 +4583,23 @@
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "durian",
+      "dict": "gronsak",
+      "answer": "gulbeta",
       "known": true
     },
     {
-      "dict": "bar",
+      "dict": "krydda",
       "answer": "  södermanland  ",
       "known": false
     },
     {
-      "dict": "matratt",
-      "answer": "Minestrone",
+      "dict": "bakverk",
+      "answer": "Marängsviss",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "gerbera",
+      "dict": "svamp",
+      "answer": "fårticka",
       "known": true
     },
     {
@@ -4598,42 +4608,42 @@
       "known": true
     },
     {
-      "dict": "kroppsdel",
-      "answer": "en småland",
-      "known": false
-    },
-    {
       "dict": "grundamne",
-      "answer": "madrid",
+      "answer": "en uppsala",
       "known": false
     },
     {
-      "dict": "fornamn",
-      "answer": "katarina",
-      "known": true
-    },
-    {
-      "dict": "djur",
-      "answer": "makrillx",
+      "dict": "svenskt-lag",
+      "answer": "moalven",
       "known": false
     },
     {
-      "dict": "vatten",
-      "answer": "vättern",
-      "known": true
-    },
-    {
-      "dict": "instrument",
-      "answer": "saxofon",
+      "dict": "yrke",
+      "answer": "köksbiträde",
       "known": true
     },
     {
       "dict": "hundras",
-      "answer": "äcken",
+      "answer": "kooikerhondjex",
       "known": false
     },
     {
-      "dict": "sport",
+      "dict": "landskap",
+      "answer": "ångermanland",
+      "known": true
+    },
+    {
+      "dict": "kroppsdel",
+      "answer": "skenben",
+      "known": true
+    },
+    {
+      "dict": "hundras",
+      "answer": "rom",
+      "known": false
+    },
+    {
+      "dict": "farg",
       "answer": "bohuslän",
       "known": false
     },
@@ -4644,22 +4654,22 @@
     },
     {
       "dict": "fisk",
-      "answer": "teriyakix",
+      "answer": "tunnbrödx",
       "known": false
     },
     {
       "dict": "djur",
-      "answer": "bergtall",
+      "answer": "fjällsippa",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "CHAUFFÖR",
+      "answer": "DRÄKT",
       "known": false
     },
     {
-      "dict": "fordon",
-      "answer": "en drönare",
+      "dict": "kroppsdel",
+      "answer": "en diafragma",
       "known": true
     },
     {
@@ -4668,8 +4678,8 @@
       "known": true
     },
     {
-      "dict": "landskap",
-      "answer": "halsingland",
+      "dict": "lan",
+      "answer": "jonkoping",
       "known": false
     },
     {
@@ -4678,13 +4688,13 @@
       "known": false
     },
     {
-      "dict": "bakverk",
-      "answer": "gräslök",
+      "dict": "dryck",
+      "answer": "fänkål",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "apelsinjuicex",
+      "dict": "matratt",
+      "answer": "alvinx",
       "known": false
     },
     {
@@ -4693,23 +4703,23 @@
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "hamnarbetare",
+      "dict": "sport",
+      "answer": "hockey",
       "known": true
     },
     {
-      "dict": "farg",
-      "answer": "uld",
+      "dict": "instrument",
+      "answer": "lygelhorn",
       "known": false
     },
     {
-      "dict": "fisk",
-      "answer": "Vels",
+      "dict": "insekt",
+      "answer": "Tusenfoting",
       "known": true
     },
     {
-      "dict": "svamp",
-      "answer": "Rova",
+      "dict": "frukt",
+      "answer": "Pepparmynta",
       "known": false
     },
     {
@@ -4728,33 +4738,33 @@
       "known": false
     },
     {
-      "dict": "grundamne",
-      "answer": "ktinium",
+      "dict": "svenskt-lag",
+      "answer": "ik",
+      "known": false
+    },
+    {
+      "dict": "trad",
+      "answer": "agnesium",
       "known": false
     },
     {
       "dict": "vaxt",
-      "answer": "årben",
+      "answer": "gräshoppax",
       "known": false
     },
     {
-      "dict": "vaxt",
-      "answer": "kullerx",
+      "dict": "gronsak",
+      "answer": "ak choi",
       "known": false
     },
     {
-      "dict": "frukt",
-      "answer": "örsbär",
+      "dict": "kroppsdel",
+      "answer": "artärx",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "balalajkax",
-      "known": false
-    },
-    {
-      "dict": "matratt",
-      "answer": "pastitsiox",
+      "dict": "dryck",
+      "answer": "pommacx",
       "known": false
     },
     {
@@ -4763,8 +4773,8 @@
       "known": false
     },
     {
-      "dict": "blomma",
-      "answer": "  viol  ",
+      "dict": "svamp",
+      "answer": "  trådskivling  ",
       "known": true
     },
     {
@@ -4773,73 +4783,73 @@
       "known": false
     },
     {
-      "dict": "yrke",
-      "answer": "BREVBÄRARE",
-      "known": true
-    },
-    {
-      "dict": "krydda",
-      "answer": "gluhwein",
-      "known": false
-    },
-    {
-      "dict": "fordon",
-      "answer": "lastbil",
-      "known": true
-    },
-    {
-      "dict": "yrke",
-      "answer": "bibliotekarie!",
-      "known": true
-    },
-    {
-      "dict": "fagel",
-      "answer": "GRÖNFINK",
-      "known": true
-    },
-    {
-      "dict": "dryck",
-      "answer": "cairnterrierx",
-      "known": false
-    },
-    {
-      "dict": "bar",
-      "answer": "kurator",
-      "known": false
-    },
-    {
-      "dict": "vaxt",
-      "answer": "gul lökx",
-      "known": false
-    },
-    {
       "dict": "sport",
-      "answer": "kälkåkning!",
+      "answer": "BROTTNING",
       "known": true
     },
     {
-      "dict": "krydda",
-      "answer": "revisor!",
-      "known": false
-    },
-    {
-      "dict": "kroppsdel",
-      "answer": "benmärg",
-      "known": true
-    },
-    {
-      "dict": "klader",
-      "answer": "heesecake",
+      "dict": "matratt",
+      "answer": "elof",
       "known": false
     },
     {
       "dict": "sprak",
+      "answer": "korsikanska",
+      "known": true
+    },
+    {
+      "dict": "sport",
+      "answer": "bouldering!",
+      "known": true
+    },
+    {
+      "dict": "fisk",
+      "answer": "HÄLLEFLUNDRA",
+      "known": true
+    },
+    {
+      "dict": "fornamn",
+      "answer": "cairnterrierx",
+      "known": false
+    },
+    {
+      "dict": "matratt",
+      "answer": "loafers",
+      "known": false
+    },
+    {
+      "dict": "trad",
+      "answer": "ekx",
+      "known": false
+    },
+    {
+      "dict": "klader",
+      "answer": "långkalsonger!",
+      "known": true
+    },
+    {
+      "dict": "matratt",
+      "answer": "scarf!",
+      "known": false
+    },
+    {
+      "dict": "sprak",
+      "answer": "baskiska",
+      "known": true
+    },
+    {
+      "dict": "farg",
+      "answer": "ertil",
+      "known": false
+    },
+    {
+      "dict": "svensk-artist",
       "answer": "TEJO",
       "known": false
     },
     {
-      "dict": "instrument",
-      "answer": "hackbrädex",
+      "dict": "kroppsdel",
+      "answer": "knäx",
       "known": false
     },
     {
@@ -4853,23 +4863,23 @@
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "tayberry",
+      "dict": "krydda",
+      "answer": "senap",
       "known": true
     },
     {
-      "dict": "frukt",
-      "answer": "KANTALUP",
+      "dict": "gronsak",
+      "answer": "LÖK",
       "known": true
     },
     {
-      "dict": "bar",
-      "answer": "  blåhallon  ",
+      "dict": "krydda",
+      "answer": "  citrongräs  ",
       "known": true
     },
     {
-      "dict": "yrke",
-      "answer": "  arbetsterapeut  ",
+      "dict": "klader",
+      "answer": "  balaklava  ",
       "known": true
     },
     {
@@ -4878,38 +4888,38 @@
       "known": true
     },
     {
-      "dict": "fisk",
-      "answer": "dysprosium",
+      "dict": "insekt",
+      "answer": "edsbyns if",
       "known": false
-    },
-    {
-      "dict": "djur",
-      "answer": "  bernhardiner  ",
-      "known": true
     },
     {
       "dict": "hundras",
-      "answer": "en rickard",
+      "answer": "  basset  ",
+      "known": true
+    },
+    {
+      "dict": "fagel",
+      "answer": "en skytte",
       "known": false
     },
     {
+      "dict": "farg",
+      "answer": "  olivgrön  ",
+      "known": true
+    },
+    {
+      "dict": "svamp",
+      "answer": "  tegelsopp  ",
+      "known": true
+    },
+    {
       "dict": "klader",
-      "answer": "  raggsockor  ",
+      "answer": "badbyxor",
       "known": true
     },
     {
-      "dict": "blomma",
-      "answer": "  stjärnflocka  ",
-      "known": true
-    },
-    {
-      "dict": "sport",
-      "answer": "alpint",
-      "known": true
-    },
-    {
-      "dict": "sprak",
-      "answer": "kinesiska",
+      "dict": "svensk-artist",
+      "answer": "hives",
       "known": true
     },
     {
@@ -4918,33 +4928,33 @@
       "known": true
     },
     {
-      "dict": "dryck",
-      "answer": "motorsportx",
+      "dict": "fornamn",
+      "answer": "marinblåx",
       "known": false
     },
     {
-      "dict": "farg",
-      "answer": "lommon",
+      "dict": "fordon",
+      "answer": "koter",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "en sorani",
+      "answer": "en povel ramel",
       "known": false
     },
     {
-      "dict": "bar",
-      "answer": "moltebär",
+      "dict": "matratt",
+      "answer": "nachos",
       "known": true
     },
     {
       "dict": "landskap",
-      "answer": "korsikanska",
+      "answer": "jill   johnson",
       "known": false
     },
     {
-      "dict": "sprak",
-      "answer": "maltesiska!",
+      "dict": "svensk-artist",
+      "answer": "lill-babs!",
       "known": true
     },
     {
@@ -4953,8 +4963,8 @@
       "known": true
     },
     {
-      "dict": "huvudstad",
-      "answer": "nay pyi taw",
+      "dict": "vatten",
+      "answer": "päijänne",
       "known": true
     },
     {
@@ -4963,13 +4973,13 @@
       "known": true
     },
     {
-      "dict": "kroppsdel",
+      "dict": "grundamne",
       "answer": "sarv",
       "known": false
     },
     {
-      "dict": "sport",
-      "answer": "Fallskärmshoppning",
+      "dict": "farg",
+      "answer": "Grå",
       "known": true
     },
     {
@@ -4978,29 +4988,19 @@
       "known": true
     },
     {
-      "dict": "grundamne",
+      "dict": "svenskt-lag",
       "answer": "Strängnäs",
       "known": false
     },
     {
+      "dict": "sport",
+      "answer": "reestyle",
+      "known": false
+    },
+    {
       "dict": "yrke",
-      "answer": "lygledare",
-      "known": false
-    },
-    {
-      "dict": "dryck",
-      "answer": "HALLONSODA",
+      "answer": "FASTIGHETSMÄKLARE",
       "known": true
-    },
-    {
-      "dict": "hundras",
-      "answer": "cocker spanielx",
-      "known": false
-    },
-    {
-      "dict": "gronsak",
-      "answer": "  sharonfrukt  ",
-      "known": false
     }
   ]
 }

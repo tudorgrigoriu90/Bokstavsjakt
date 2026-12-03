@@ -1186,7 +1186,7 @@
 ### BJ-205 · Category packs: pack catalogue data, entitlement gating (server and client)
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (content done)
 - **Depends on:** BJ-260
 - **Requirements:** FR-063, FR-123, §8.3
 - **Labels:** content, pro · **Track:** CONTENT+DB+APP

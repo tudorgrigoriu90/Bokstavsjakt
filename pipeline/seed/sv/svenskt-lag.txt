@@ -1,0 +1,124 @@
+# Svenska idrottsklubbar (fotboll, ishockey, bandy, handboll, basket) med vanliga namnformer.
+AIK
+Djurgården
+Djurgårdens IF
+Hammarby
+Hammarby IF
+Bajen
+IFK Göteborg
+Blåvitt
+Malmö FF
+MFF
+Helsingborgs IF
+HIF
+IF Elfsborg
+Elfsborg
+BK Häcken
+Häcken
+IFK Norrköping
+Peking
+Kalmar FF
+Örebro SK
+ÖSK
+GAIS
+Örgryte
+Örgryte IS
+Halmstads BK
+HBK
+IFK Värnamo
+Värnamo
+Mjällby
+Mjällby AIF
+IK Sirius
+Sirius
+Degerfors IF
+Degerfors
+Varbergs BoIS
+Varberg
+Brommapojkarna
+BP
+Östers IF
+Öster
+Trelleborgs FF
+Gefle IF
+GIF Sundsvall
+Landskrona BoIS
+Jönköpings Södra
+Åtvidabergs FF
+Falkenbergs FF
+Västerås SK
+Östersunds FK
+Östersund
+Umeå FC
+IFK Eskilstuna
+Eskilstuna United
+Linköping FC
+Rosengård
+FC Rosengård
+Kopparbergs/Göteborg FC
+Piteå IF
+Kristianstads DFF
+Frölunda
+Frölunda HC
+Färjestad
+Färjestad BK
+Luleå HF
+Luleå Hockey
+Skellefteå AIK
+Brynäs
+Brynäs IF
+HV71
+Linköping HC
+LHC
+Växjö Lakers
+Rögle
+Rögle BK
+Örebro HK
+Leksand
+Leksands IF
+Modo
+Modo Hockey
+Timrå IK
+Timrå
+Malmö Redhawks
+Djurgården Hockey
+AIK Hockey
+Södertälje SK
+Mora IK
+Björklöven
+IF Björklöven
+Västerås IK
+Karlskrona HK
+Tingsryds AIF
+Almtuna
+Oskarshamn
+IK Oskarshamn
+Västervik
+Huddinge IK
+Hammarby Hockey
+Sandvikens AIK
+Bollnäs GIF
+Edsbyns IF
+Villa Lidköping
+Västerås SK Bandy
+Broberg
+Vetlanda BK
+Ljusdals BK
+Sirius Bandy
+IFK Kristianstad
+Redbergslids IK
+IK Sävehof
+Sävehof
+Alingsås HK
+Ystads IF
+HK Drott
+Lugi
+Lugi HF
+Hammarby Handboll
+IFK Skövde
+Södertälje Kings
+Norrköping Dolphins
+Luleå Basket
+Borås Basket
+Uppsala Basket
+Jämtland Basket

@@ -46,6 +46,8 @@ export const DICTIONARY_TYPES = [
   'kroppsdel',
   'sprak',
   'grundamne',
+  'svensk-artist',
+  'svenskt-lag',
 ] as const;
 
 export type DictionaryType = (typeof DICTIONARY_TYPES)[number];

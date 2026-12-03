@@ -34,6 +34,8 @@ import fordon from '../../dictionaries/sv/fordon.json';
 import kroppsdel from '../../dictionaries/sv/kroppsdel.json';
 import sprak from '../../dictionaries/sv/sprak.json';
 import grundamne from '../../dictionaries/sv/grundamne.json';
+import svenskArtist from '../../dictionaries/sv/svensk-artist.json';
+import svensktLag from '../../dictionaries/sv/svenskt-lag.json';
 import type { DictionaryType } from '../types';
 
 /** Raw bundle JSON per dictionary type (validated by `../dictionaries.ts`). */
@@ -72,4 +74,6 @@ export const SV_DICTIONARIES: Readonly<Record<DictionaryType, unknown>> = {
   kroppsdel,
   sprak,
   grundamne,
+  'svensk-artist': svenskArtist,
+  'svenskt-lag': svensktLag,
 };

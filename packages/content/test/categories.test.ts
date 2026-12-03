@@ -4,6 +4,7 @@ import {
   DICTIONARY_TYPES,
   getCategory,
   getCategoryLibrary,
+  getPacks,
   isDictionaryType,
   randomCategories,
   type Category,
@@ -68,8 +69,11 @@ describe('Swedish category library (BJ-200)', () => {
     }
   });
 
-  it('uses every dictionary type from at least one category', () => {
-    const used = new Set(library.map((c) => c.dict));
+  it('uses every dictionary type from at least one library or pack category', () => {
+    const used = new Set<string | null>([
+      ...library.map((c) => c.dict),
+      ...getPacks('sv').flatMap((p) => p.categories.map((c) => c.dict)),
+    ]);
     for (const dict of DICTIONARY_TYPES) expect(used.has(dict)).toBe(true);
   });
 
