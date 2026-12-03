@@ -89,6 +89,49 @@ export const sv = {
     },
     home: 'Till startsidan',
     retry: 'Försök igen',
+    roomFull: {
+      title: 'Rummet är fullt',
+      body: 'Alla {max} platser är upptagna.',
+      bodyUnknown: 'Alla platser är upptagna.',
+    },
+    roomClosed: {
+      title: 'Rummet är stängt',
+      body: 'Värden har stängt rummet, eller så har det varit tomt ett tag.',
+    },
+    roomNotFound: {
+      title: 'Inget rum med den koden',
+      body: 'Kolla koden med den som bjöd in dig.',
+    },
+    wrongPassword: {
+      title: 'Fel lösenord',
+      body: 'Fråga värden efter lösenordet och försök igen.',
+    },
+    kicked: {
+      title: 'Du har tagits bort från rummet',
+      body: 'Du kan gå med igen om en stund.',
+    },
+    kickedBan: { body: 'Du kan gå med igen om {minutes} minuter.' },
+    blocked: {
+      title: 'Du kan inte gå med i det här rummet',
+      body: 'Prova ett annat rum eller skapa ett eget.',
+    },
+    banned: {
+      title: 'Ditt konto är avstängt',
+      body: 'Du kan inte skapa eller gå med i rum till {until}. Dagens utmaning och Öva själv fungerar. Tror du att det är fel? Mejla {email}.',
+      bodyNoDate:
+        'Du kan inte skapa eller gå med i rum. Dagens utmaning och Öva själv fungerar. Tror du att det är fel? Mejla {email}.',
+      email: 'Mejla supporten',
+    },
+    versionTooOld: {
+      title: 'Dags att uppdatera',
+      body: 'Den här versionen fungerar inte längre med spelet. Uppdatera för att spela vidare.',
+      action: 'Uppdatera i Google Play',
+    },
+    createOwn: 'Skapa eget rum',
+    readMore: 'Läs mer',
+  },
+  upsell: {
+    roomFull: 'Med Pro: upp till 50.',
   },
   home: {
     tagline: 'Stad, land, flod – med kompisarna',

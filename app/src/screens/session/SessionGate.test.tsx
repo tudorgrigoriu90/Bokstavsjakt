@@ -36,6 +36,17 @@ describe('SessionGate', () => {
     expect(await screen.findByText('Startsidan')).toBeOnTheScreen();
   });
 
+  it('lets an offline cold start practise solo and come back (BJ-332)', async () => {
+    const fake = fakeSupabase({ ensure_profile: () => testProfile() });
+    fake.auth.getSession.mockRejectedValue(new TypeError('Network request failed'));
+    await render(<App />);
+    await screen.findByRole('header', { name: 'Ingen anslutning' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Öva själv' }));
+    expect(screen.getByRole('header', { name: 'Öva själv' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(screen.getByRole('header', { name: 'Ingen anslutning' })).toBeOnTheScreen();
+  });
+
   it('shows a friendly error state', async () => {
     fakeSupabase({
       ensure_profile: () => {

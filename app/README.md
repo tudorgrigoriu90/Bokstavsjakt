@@ -70,6 +70,10 @@ files (knip flags unused re-exports).
   validates both directions with the `@bokstavsjakt/protocol` `RPC` registry and throws
   `ApiError` with a typed `code` (docs/API.md §5 plus client codes `network`,
   `invalid_response`, `unknown`).
+- Error states: when an action fails with an `ApiError`, render
+  `<ErrorState code={err.code} params={…} onRetry={…} />` from `src/screens/errors/ErrorState`
+  (docs/design/19). Pass `inPlay: true` during a game so no Pro note appears. Use a toast only
+  for errors that don't block the screen.
 - Connectivity: read `useConnectivity((s) => s.online)` (NetInfo, started in the root layout).
   Show `<Banner>` under the TopBar when offline and disable entries that need the server. Solo
   practice must stay usable. Tests set `useConnectivity.setState({ online: false })`.

@@ -640,7 +640,7 @@
 ### BJ-332 · Error and empty states (offline, room full, room closed, wrong password, kicked, banned, version too old)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-157, BJ-304
 - **Requirements:** §9.3, FR-124, NFR-REL-6
 - **Labels:** app, ux · **Track:** APP

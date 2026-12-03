@@ -1,10 +1,11 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { StateScreen } from '../../components/StateScreen';
 import { Text } from '../../components/Text';
 import { APP_NAME } from '../../config/brand';
 import { useT } from '../../i18n';
+import { SoloScreen } from '../solo/SoloScreen';
 import { useStoresHydrated } from '../../stores/hydration';
 import { useSession } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
@@ -20,12 +21,15 @@ export function SessionGate({ children }: { children: ReactNode }) {
   const bootstrap = useSession((s) => s.bootstrap);
   const retryNow = useSession((s) => s.retryNow);
   const hydrated = useStoresHydrated();
+  // Offline cold start: solo practice works without the server (docs/design/19, BJ-332).
+  const [solo, setSolo] = useState(false);
 
   useEffect(() => {
     if (useSession.getState().status === 'idle') void bootstrap();
   }, [bootstrap]);
 
   if (status === 'ready' && hydrated) return <>{children}</>;
+  if (status === 'offline' && solo) return <SoloScreen onExit={() => setSolo(false)} />;
   if (status === 'offline') {
     return (
       <StateScreen
@@ -33,6 +37,7 @@ export function SessionGate({ children }: { children: ReactNode }) {
         title={t('state.offline.title')}
         body={t('state.offline.body')}
         primary={{ label: t('state.retry'), onPress: () => void retryNow() }}
+        secondary={{ label: t('state.offline.solo'), onPress: () => setSolo(true) }}
       />
     );
   }

@@ -83,6 +83,49 @@ export const en: Dictionary = {
     },
     home: 'To the home screen',
     retry: 'Try again',
+    roomFull: {
+      title: 'The room is full',
+      body: 'All {max} places are taken.',
+      bodyUnknown: 'All places are taken.',
+    },
+    roomClosed: {
+      title: 'The room is closed',
+      body: 'The host closed the room, or it was empty for a while.',
+    },
+    roomNotFound: {
+      title: 'No room with that code',
+      body: 'Check the code with whoever invited you.',
+    },
+    wrongPassword: {
+      title: 'Wrong password',
+      body: 'Ask the host for the password and try again.',
+    },
+    kicked: {
+      title: 'You were removed from the room',
+      body: 'You can join again in a while.',
+    },
+    kickedBan: { body: 'You can join again in {minutes} minutes.' },
+    blocked: {
+      title: "You can't join this room",
+      body: 'Try another room or create your own.',
+    },
+    banned: {
+      title: 'Your account is suspended',
+      body: "You can't create or join rooms until {until}. The daily challenge and solo practice still work. Think this is a mistake? Email {email}.",
+      bodyNoDate:
+        "You can't create or join rooms. The daily challenge and solo practice still work. Think this is a mistake? Email {email}.",
+      email: 'Email support',
+    },
+    versionTooOld: {
+      title: 'Time to update',
+      body: 'This version no longer works with the game. Update to keep playing.',
+      action: 'Update in Google Play',
+    },
+    createOwn: 'Create your own room',
+    readMore: 'Read more',
+  },
+  upsell: {
+    roomFull: 'With Pro: up to 50.',
   },
   home: {
     tagline: 'The name-a-thing word game – with friends',
