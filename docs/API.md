@@ -417,3 +417,7 @@ with `stateVersion < known` are ignored.
   reaches `eligible` (participants still present) the screen closes at once (`state_changed`).
   In "Värden går vidare" mode a guest's `advance_room` is not due (snapshot unchanged, game-core
   `nextState`), so only the host or "all done" moves on.
+- **Mute / block (BJ-232).** `set_block` upserts (`mute` ↔ `block`) and `kind: null` removes
+  (idempotent); `kind` must be present. Blocking yourself or an unknown user is `invalid_payload`
+  with `{"field": "userId"}`. `list_blocks` returns only the caller's rows, newest first. A user
+  the host has blocked gets `blocked` from `join_room`; a mute only hides chat (in the app).

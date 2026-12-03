@@ -1489,7 +1489,7 @@
 ### BJ-232 · Block / mute: blocks table + RPCs, blocked cannot join my rooms, chat hidden
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (server done)
 - **Depends on:** BJ-115
 - **Requirements:** FR-092, LEG-3
 - **Labels:** backend, app · **Track:** DB+APP
