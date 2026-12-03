@@ -324,3 +324,8 @@ with `stateVersion < known` are ignored.
   avatar id (`invalid_avatar`); `settings` are merged into the stored ones (`null` removes a
   key) and unknown keys or wrong types are `invalid_payload` with `"settings.<key>"`. Errors carry
   `{"field": "nickname" | "avatar"}`. Room nicknames are copied at join and are not renamed.
+- **Age confirmation (BJ-135, OQ-15).** `chatMode: 'free'` needs the host and every present
+  player to have `ageConfirmed`; choosing it otherwise is `invalid_settings` with
+  `{"field": "chatMode"}`. A free-text room drops to `phrases` (one `state_changed`, before
+  `player_joined`) when an unconfirmed player joins or a member withdraws the confirmation; the
+  host may switch back once that player has left.
