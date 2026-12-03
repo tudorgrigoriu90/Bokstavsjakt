@@ -23,6 +23,13 @@ export const en: Dictionary = {
     letterTile: 'The letter {letter}',
     menu: 'More options',
     avatar: 'Avatar of {name}',
+    home: {
+      profile: 'Your profile',
+      settings: 'Settings',
+      streak_one: 'Streak: {count} day in a row',
+      streak_other: 'Streak: {count} days in a row',
+      daily: 'Daily challenge. {status}',
+    },
   },
   error: {
     invalid_payload: 'Something went wrong. Try again.',
@@ -79,6 +86,19 @@ export const en: Dictionary = {
   },
   home: {
     tagline: 'The name-a-thing word game – with friends',
+    createRoom: 'Create room',
+    joinRoom: 'Join with code',
+    offline: 'No connection. Solo practice still works.',
+    daily: {
+      title: 'Daily challenge',
+      play: 'Play now',
+      played: 'Done for today',
+      offline: "Today's challenge loads when you're online",
+      streak_one: '🔥 {count} day',
+      streak_other: '🔥 {count} days',
+    },
+    solo: { title: 'Practise solo', subtitle: 'Against the clock' },
+    store: { title: 'Shop', subtitle: 'Pro and packs' },
   },
   onboarding: {
     skip: 'Skip',

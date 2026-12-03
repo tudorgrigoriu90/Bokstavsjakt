@@ -1,0 +1,93 @@
+import { Text } from 'react-native';
+import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+
+import Home from '../../app/index';
+import { useConnectivity } from '../../src/stores/connectivity';
+import { useDailyStatus } from '../../src/stores/dailyStatus';
+import { stockholmDate } from '../../src/lib/time';
+import { completeOnboarding, resetStores } from '../utils';
+
+const stub = (name: string) =>
+  function Stub() {
+    return <Text>{name}</Text>;
+  };
+
+const routes = {
+  index: Home,
+  'room/create': stub('create'),
+  join: stub('join'),
+  daily: stub('daily'),
+  solo: stub('solo'),
+  store: stub('store'),
+  profile: stub('profile'),
+  'settings/index': stub('settings'),
+};
+
+beforeEach(completeOnboarding);
+afterEach(() => {
+  resetStores();
+  useDailyStatus.setState({ lastPlayedDate: null, streak: 0 });
+});
+
+async function renderHome() {
+  await renderRouter(routes, { initialUrl: '/' });
+  await screen.findByRole('header', { name: 'Bokstavsjakt' });
+}
+
+describe('Home (BJ-140)', () => {
+  it.each([
+    ['Skapa rum', '/room/create'],
+    ['Gå med med kod', '/join'],
+    ['Dagens utmaning. Spela nu', '/daily'],
+    ['Öva själv. Mot klockan', '/solo'],
+    ['Butik. Pro och paket', '/store'],
+    ['Din profil', '/profile'],
+    ['Inställningar', '/settings'],
+  ])('"%s" opens %s', async (label, path) => {
+    await renderHome();
+    await fireEvent.press(screen.getByRole('button', { name: label }));
+    expect(screen).toHavePathname(path);
+  });
+
+  it('keeps the primary actions in the bottom zone, Skapa rum first', async () => {
+    await renderHome();
+    const footer = screen.getByTestId('home-actions');
+    const buttons = within(footer).getAllByRole('button');
+    expect(buttons.map((b) => b.props.accessibilityLabel)).toEqual(['Skapa rum', 'Gå med med kod']);
+  });
+
+  it('shows the streak and the played state from the daily status', async () => {
+    useDailyStatus.setState({ lastPlayedDate: stockholmDate(new Date()), streak: 4 });
+    await renderHome();
+    expect(
+      screen.getByRole('button', {
+        name: 'Dagens utmaning. Klar för idag. Svit: 4 dagar i rad',
+      }),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('🔥 4 dagar', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('uses the singular for a one-day streak and hides a zero streak', async () => {
+    useDailyStatus.setState({ lastPlayedDate: '2000-01-01', streak: 1 });
+    await renderHome();
+    expect(screen.getByText('🔥 1 dag', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('shows an offline banner and keeps solo practice enabled when offline', async () => {
+    useConnectivity.setState({ online: false });
+    await renderHome();
+    expect(screen.getByText('Ingen anslutning. Öva själv fungerar ändå.')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Skapa rum' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Gå med med kod' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /Dagens utmaning/ })).toBeNull();
+    expect(screen.getByText('Dagens utmaning laddas när du är online')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Öva själv. Mot klockan' }));
+    expect(screen).toHavePathname('/solo');
+  });
+
+  it('has no offline banner when online', async () => {
+    await renderHome();
+    expect(screen.queryByText('Ingen anslutning. Öva själv fungerar ändå.')).toBeNull();
+    expect(screen.queryByText(/🔥/, { includeHiddenElements: true })).toBeNull();
+  });
+});

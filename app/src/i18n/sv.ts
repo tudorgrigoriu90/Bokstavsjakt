@@ -29,6 +29,13 @@ export const sv = {
     letterTile: 'Bokstaven {letter}',
     menu: 'Fler val',
     avatar: 'Avatar för {name}',
+    home: {
+      profile: 'Din profil',
+      settings: 'Inställningar',
+      streak_one: 'Svit: {count} dag i rad',
+      streak_other: 'Svit: {count} dagar i rad',
+      daily: 'Dagens utmaning. {status}',
+    },
   },
   error: {
     invalid_payload: 'Något gick fel. Försök igen.',
@@ -85,6 +92,19 @@ export const sv = {
   },
   home: {
     tagline: 'Stad, land, flod – med kompisarna',
+    createRoom: 'Skapa rum',
+    joinRoom: 'Gå med med kod',
+    offline: 'Ingen anslutning. Öva själv fungerar ändå.',
+    daily: {
+      title: 'Dagens utmaning',
+      play: 'Spela nu',
+      played: 'Klar för idag',
+      offline: 'Dagens utmaning laddas när du är online',
+      streak_one: '🔥 {count} dag',
+      streak_other: '🔥 {count} dagar',
+    },
+    solo: { title: 'Öva själv', subtitle: 'Mot klockan' },
+    store: { title: 'Butik', subtitle: 'Pro och paket' },
   },
   onboarding: {
     skip: 'Hoppa över',

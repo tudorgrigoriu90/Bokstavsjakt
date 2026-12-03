@@ -11,6 +11,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Profile } from '../src/api/profile';
 import { setSupabaseForTests } from '../src/api/supabase';
 import { useAnalyticsId } from '../src/stores/analyticsId';
+import { useConnectivity } from '../src/stores/connectivity';
 import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
 import { resetSessionForTests } from '../src/stores/session';
 import { DEFAULT_SETTINGS, useSettings, type ThemePreference } from '../src/stores/settings';
@@ -23,6 +24,7 @@ export function resetStores(): void {
   useSettings.setState(DEFAULT_SETTINGS);
   useOnboarding.setState({ done: {} });
   useAnalyticsId.setState({ id: null });
+  useConnectivity.setState({ online: true });
   resetSessionForTests();
 }
 

@@ -9,6 +9,7 @@ import { useAnalyticsLifecycle } from '@/analytics';
 import { ToastHost } from '@/components/Toast';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startReminderSync } from '@/notifications/reminders';
+import { startConnectivityWatch } from '@/stores/connectivity';
 import { useSession } from '@/stores/session';
 import { startSettingsSync } from '@/stores/settingsSync';
 import { fontAssets } from '@/theme/fonts';
@@ -21,6 +22,8 @@ export default function RootLayout() {
   useEffect(() => startSettingsSync(), []);
   // Local daily reminders, re-planned from Settings and the daily status (FR-100).
   useEffect(() => startReminderSync(), []);
+  // Offline banners (BJ-140).
+  useEffect(() => startConnectivityWatch(), []);
   // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).
   useAnalyticsLifecycle(useSession((s) => s.status === 'ready'));
   // Keep the native splash until the bundled fonts are ready; fall back to system fonts on error.

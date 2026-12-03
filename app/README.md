@@ -70,6 +70,9 @@ files (knip flags unused re-exports).
   validates both directions with the `@bokstavsjakt/protocol` `RPC` registry and throws
   `ApiError` with a typed `code` (docs/API.md §5 plus client codes `network`,
   `invalid_response`, `unknown`).
+- Connectivity: read `useConnectivity((s) => s.online)` (NetInfo, started in the root layout).
+  Show `<Banner>` under the TopBar when offline and disable entries that need the server. Solo
+  practice must stay usable. Tests set `useConnectivity.setState({ online: false })`.
 - Analytics: only `track(name, props)` from `src/analytics` (BJ-136). Events and their property
   types are the closed list in `src/analytics/events.ts`; free text never fits. It is a no-op
   without `EXPO_PUBLIC_POSTHOG_KEY`, without `analyticsConsent === true` or without a confirmed

@@ -593,7 +593,7 @@
 ### BJ-140 · Home screen: Skapa rum, Gå med, Dagens utmaning, Öva själv, Profil/Inställningar
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-118, BJ-119
 - **Requirements:** FR-010
 - **Labels:** app · **Track:** APP
