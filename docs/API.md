@@ -437,3 +437,7 @@ with `stateVersion < known` are ignored.
   the server time; clients cannot read reports. Reporting yourself or an unknown user is
   `invalid_payload` `{"field": "targetId"}`; an unknown reason `{"field": "reason"}`. The 21st
   report within a sliding 24 h is `rate_limited` `{"action": "report"}`.
+- **Rematch.** `rematch` (host, GAME_OVER only; game-core `nextState`) keeps the room, its code,
+  settings and present players, deletes the finished game's rounds and answers, resets
+  `scoreTotal`, `currentRound` and the used-letter pool, seats waiting players and publishes LOBBY
+  (`stateVersion + 1`, one `state_changed`).

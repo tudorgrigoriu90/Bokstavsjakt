@@ -1081,7 +1081,7 @@
 ### BJ-192 · `rematch` RPC: reset scores, keep players and settings
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-182
 - **Requirements:** §6.8
 - **Labels:** backend · **Track:** DB
