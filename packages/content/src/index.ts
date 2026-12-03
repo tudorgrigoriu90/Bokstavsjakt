@@ -90,3 +90,13 @@ export {
   type SeasonalCategory,
   type SeasonalSet,
 } from './seasons';
+export {
+  SOUND_BUDGET_BYTES,
+  SOUND_IDS,
+  SOUND_SAMPLE_RATE,
+  decodeWav,
+  encodeWav,
+  soundFileName,
+  synthesizeSound,
+  type SoundEffectId,
+} from './sounds';

@@ -43,14 +43,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 
 ## Sounds
 
-### Sound effects (letter reveal, STOPP, podium)
+### Sound effects (letter reveal, STOPP, podium, tick, success)
 
-- **Id:** `sounds.kenney`
+- **Id:** `sounds.effects`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kenney (kenney.nl) CC0 audio packs
-- **URL:** https://kenney.nl/assets
-- **Retrieved:** 2026-12-01
-- **Items:** n/a
+- **Source:** Bokstavsjakt project (synthesised by packages/content/src/sounds.ts into packages/content/sounds/*.wav)
+- **URL:** n/a
+- **Retrieved:** 2026-12-03
+- **Items:** 5
 - **Status:** planned (not shipped yet)
 
 ## Game content

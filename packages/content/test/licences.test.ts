@@ -137,7 +137,7 @@ describe('project licence data', () => {
     const byId = new Map(LICENCE_ENTRIES.map((e) => [e.id, e]));
     expect(byId.get('font.rubik')?.licence).toBe('OFL-1.1');
     expect(byId.get('font.nunito-sans')?.licence).toBe('OFL-1.1');
-    expect(byId.get('sounds.kenney')?.licence).toBe('CC0-1.0');
+    expect(byId.get('sounds.effects')?.licence).toBe('CC0-1.0');
     expect(LICENCE_ENTRIES.some((e) => e.kind === 'avatar')).toBe(true);
   });
 

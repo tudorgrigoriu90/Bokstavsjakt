@@ -10,7 +10,8 @@
     "test": "jest --coverage",
     "licenses": "tsx scripts/gen-licenses.ts",
     "profanity": "tsx scripts/gen-profanity.ts",
-    "vectors": "tsx scripts/gen-dictionary-vectors.ts"
+    "vectors": "tsx scripts/gen-dictionary-vectors.ts",
+    "sounds": "tsx scripts/gen-sounds.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15"

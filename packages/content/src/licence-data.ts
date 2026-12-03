@@ -3,6 +3,7 @@ import { dictionaryLicenceEntries } from './dictionaries';
 import type { LicenceEntry } from './licences';
 import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
+import { SOUND_IDS } from './sounds';
 import { SV_CATEGORIES } from './sv/categories';
 
 /** Hand-maintained entries for assets that are not generated content bundles. */
@@ -43,14 +44,17 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
     status: 'shipped',
   },
   {
-    id: 'sounds.kenney',
+    id: 'sounds.effects',
     kind: 'sound',
-    title: 'Sound effects (letter reveal, STOPP, podium)',
-    source: 'Kenney (kenney.nl) CC0 audio packs',
+    title: 'Sound effects (letter reveal, STOPP, podium, tick, success)',
+    source:
+      'Bokstavsjakt project (synthesised by packages/content/src/sounds.ts into packages/content/sounds/*.wav)',
+    // Original work, dedicated to the public domain so the app's CC0-only sound rule (LEG-5) holds.
     licence: 'CC0-1.0',
-    url: 'https://kenney.nl/assets',
-    retrieved: '2026-12-01',
-    count: null,
+    url: null,
+    retrieved: '2026-12-03',
+    count: SOUND_IDS.length,
+    // Becomes 'shipped' when the app bundles the files (SOUND_FILES, BJ-333 app, OQ-39).
     status: 'planned',
   },
 ];
