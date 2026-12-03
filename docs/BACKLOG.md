@@ -1864,7 +1864,7 @@
 ### BJ-286 · School-safe packs, chat forced off, teacher removes nicknames
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (content done)
 - **Depends on:** BJ-285
 - **Requirements:** FR-151
 - **Labels:** school · **Track:** CONTENT+APP

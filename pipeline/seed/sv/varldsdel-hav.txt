@@ -1,0 +1,43 @@
+# Världsdelar och världshav (svenska namnformer), för SO-paketet.
+Afrika
+Amerika
+Antarktis
+Asien
+Australien
+Europa
+Nordamerika
+Oceanien
+Sydamerika
+Arktis
+Atlanten
+Indiska oceanen
+Norra ishavet
+Stilla havet
+Stilla oceanen
+Södra ishavet
+Antarktiska oceanen
+Arktiska oceanen
+Atlantiska oceanen
+Pacifiska oceanen
+Medelhavet
+Östersjön
+Nordsjön
+Karibiska havet
+Röda havet
+Svarta havet
+Kaspiska havet
+Barents hav
+Beringshavet
+Arabiska havet
+Sydkinesiska havet
+Gula havet
+Japanska havet
+Norska havet
+Tasmanska havet
+Korallhavet
+Sargassohavet
+Weddellhavet
+Rosshavet
+Bengaliska viken
+Mexikanska golfen
+Persiska viken

@@ -1,0 +1,54 @@
+# English job titles (school pack "Engelska ord").
+Actor
+Architect
+Artist
+Astronaut
+Baker
+Barber
+Builder
+Bus driver
+Butcher
+Carpenter
+Cashier
+Chef
+Cleaner
+Coach
+Cook
+Dancer
+Dentist
+Designer
+Doctor
+Driver
+Electrician
+Engineer
+Farmer
+Firefighter
+Fisherman
+Gardener
+Hairdresser
+Journalist
+Judge
+Lawyer
+Librarian
+Mechanic
+Musician
+Nurse
+Painter
+Photographer
+Pilot
+Plumber
+Police officer
+Postman
+Programmer
+Scientist
+Secretary
+Singer
+Soldier
+Surgeon
+Tailor
+Taxi driver
+Teacher
+Vet
+Waiter
+Waitress
+Writer

@@ -1,0 +1,41 @@
+# Religioner och livsåskådningar (svenska namnformer), för SO-paketet.
+Asatro
+Bahá'í
+Buddhism
+Daoism
+Druzisk tro
+Hinduism
+Humanism
+Islam
+Jainism
+Judendom
+Katolicism
+Konfucianism
+Kristendom
+Ortodox kristendom
+Protestantism
+Rastafari
+Samisk religion
+Shinto
+Shiaislam
+Sikhism
+Sunniislam
+Taoism
+Zarathustrism
+Zoroastrism
+Ateism
+Agnosticism
+Lutherdom
+Mahayana
+Theravada
+Zenbuddhism
+Hasidism
+Sufism
+Animism
+Fornnordisk religion
+Pingströrelsen
+Metodism
+Baptism
+Anglikanism
+Kalvinism
+Mormonism

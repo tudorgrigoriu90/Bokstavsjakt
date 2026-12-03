@@ -36,6 +36,16 @@ import sprak from '../../dictionaries/sv/sprak.json';
 import grundamne from '../../dictionaries/sv/grundamne.json';
 import svenskArtist from '../../dictionaries/sv/svensk-artist.json';
 import svensktLag from '../../dictionaries/sv/svenskt-lag.json';
+import religion from '../../dictionaries/sv/religion.json';
+import svenskMonark from '../../dictionaries/sv/svensk-monark.json';
+import valuta from '../../dictionaries/sv/valuta.json';
+import varldsdelHav from '../../dictionaries/sv/varldsdel-hav.json';
+import engelsktDjur from '../../dictionaries/sv/engelskt-djur.json';
+import engelskFarg from '../../dictionaries/sv/engelsk-farg.json';
+import engelskMat from '../../dictionaries/sv/engelsk-mat.json';
+import engelskKroppsdel from '../../dictionaries/sv/engelsk-kroppsdel.json';
+import engelsktYrke from '../../dictionaries/sv/engelskt-yrke.json';
+import engelsktKladesplagg from '../../dictionaries/sv/engelskt-kladesplagg.json';
 import type { DictionaryType } from '../types';
 
 /** Raw bundle JSON per dictionary type (validated by `../dictionaries.ts`). */
@@ -76,4 +86,14 @@ export const SV_DICTIONARIES: Readonly<Record<DictionaryType, unknown>> = {
   grundamne,
   'svensk-artist': svenskArtist,
   'svenskt-lag': svensktLag,
+  religion,
+  'svensk-monark': svenskMonark,
+  valuta,
+  'varldsdel-hav': varldsdelHav,
+  'engelskt-djur': engelsktDjur,
+  'engelsk-farg': engelskFarg,
+  'engelsk-mat': engelskMat,
+  'engelsk-kroppsdel': engelskKroppsdel,
+  'engelskt-yrke': engelsktYrke,
+  'engelskt-kladesplagg': engelsktKladesplagg,
 };

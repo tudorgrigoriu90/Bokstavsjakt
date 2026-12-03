@@ -1,0 +1,61 @@
+# Valutor (svenska namnformer, singular), för SO-paketet.
+Krona
+Svensk krona
+Norsk krona
+Dansk krona
+Isländsk krona
+Tjeckisk krona
+Euro
+Dollar
+Amerikansk dollar
+Kanadensisk dollar
+Australisk dollar
+Nyzeeländsk dollar
+Pund
+Brittiskt pund
+Yen
+Yuan
+Renminbi
+Rubel
+Rupie
+Indisk rupie
+Real
+Peso
+Mexikansk peso
+Argentinsk peso
+Franc
+Schweizisk franc
+Zloty
+Forint
+Lira
+Turkisk lira
+Lei
+Leu
+Rand
+Won
+Baht
+Dirham
+Dinar
+Rial
+Riyal
+Shekel
+Ringgit
+Dong
+Naira
+Shilling
+Kenyansk shilling
+Hryvnja
+Lev
+Lari
+Dram
+Tenge
+Sol
+Bolívar
+Quetzal
+Colón
+Gulden
+Mark
+D-mark
+Peseta
+Drakma
+Lire

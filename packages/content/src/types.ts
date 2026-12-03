@@ -48,6 +48,16 @@ export const DICTIONARY_TYPES = [
   'grundamne',
   'svensk-artist',
   'svenskt-lag',
+  'religion',
+  'svensk-monark',
+  'valuta',
+  'varldsdel-hav',
+  'engelskt-djur',
+  'engelsk-farg',
+  'engelsk-mat',
+  'engelsk-kroppsdel',
+  'engelskt-yrke',
+  'engelskt-kladesplagg',
 ] as const;
 
 export type DictionaryType = (typeof DICTIONARY_TYPES)[number];

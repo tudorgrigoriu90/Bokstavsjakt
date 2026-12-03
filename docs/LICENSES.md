@@ -147,6 +147,66 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 98
 - **Status:** shipped
 
+### Dictionary sv/engelsk-farg (vc01781c74100)
+
+- **Id:** `dict.sv.engelsk-farg`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 45
+- **Status:** shipped
+
+### Dictionary sv/engelsk-kroppsdel (v5e6b83ebb2a8)
+
+- **Id:** `dict.sv.engelsk-kroppsdel`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 44
+- **Status:** shipped
+
+### Dictionary sv/engelsk-mat (vc02f417dc5fc)
+
+- **Id:** `dict.sv.engelsk-mat`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 71
+- **Status:** shipped
+
+### Dictionary sv/engelskt-djur (v1a8855c1ffc0)
+
+- **Id:** `dict.sv.engelskt-djur`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 109
+- **Status:** shipped
+
+### Dictionary sv/engelskt-kladesplagg (v66721eb9d1e5)
+
+- **Id:** `dict.sv.engelskt-kladesplagg`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 47
+- **Status:** shipped
+
+### Dictionary sv/engelskt-yrke (v3e25e23fe8a8)
+
+- **Id:** `dict.sv.engelskt-yrke`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 53
+- **Status:** shipped
+
 ### Dictionary sv/fagel (v76e16cb0d975)
 
 - **Id:** `dict.sv.fagel`
@@ -347,6 +407,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 223
 - **Status:** shipped
 
+### Dictionary sv/religion (v733fb6969d9f)
+
+- **Id:** `dict.sv.religion`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 40
+- **Status:** shipped
+
 ### Dictionary sv/sport (va40593f246d0)
 
 - **Id:** `dict.sv.sport`
@@ -397,6 +467,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 141
 - **Status:** shipped
 
+### Dictionary sv/svensk-monark (vc44844842d51)
+
+- **Id:** `dict.sv.svensk-monark`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 59
+- **Status:** shipped
+
 ### Dictionary sv/svensk-ort (vc17f784d80a4)
 
 - **Id:** `dict.sv.svensk-ort`
@@ -425,6 +505,26 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
 - **Items:** 83
+- **Status:** shipped
+
+### Dictionary sv/valuta (vaa3c7367629e)
+
+- **Id:** `dict.sv.valuta`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 60
+- **Status:** shipped
+
+### Dictionary sv/varldsdel-hav (v07f33932ce74)
+
+- **Id:** `dict.sv.varldsdel-hav`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **URL:** n/a
+- **Retrieved:** 2026-12-02
+- **Items:** 42
 - **Status:** shipped
 
 ### Dictionary sv/vatten (v11f0876a0cec)

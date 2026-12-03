@@ -100,3 +100,4 @@ export {
   synthesizeSound,
   type SoundEffectId,
 } from './sounds';
+export { getSchoolPack, getSchoolPacks, type SchoolCategory, type SchoolPack } from './school';
