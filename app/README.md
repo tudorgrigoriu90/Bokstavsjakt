@@ -66,10 +66,15 @@ files (knip flags unused re-exports).
   data. `useSettings` (theme, language), `useSession` (anonymous sign-in, profile; BJ-130).
   Tests reset stores with `resetStores()` from `test/utils.tsx` — add new stores there.
 - Server calls: one typed function per RPC (see `src/api/profile.ts`) built on
-  `callRpc(name, payload, { payload: schema, result: schema })` from `src/api/rpc.ts`. It sends
-  `supabase.rpc(name, { p })`, validates both directions with zod (strict objects; use the
-  `@bokstavsjakt/protocol` schemas once that package lands) and throws `ApiError` with a typed
-  `code` (docs/API.md §5 plus client codes `network`, `invalid_response`, `unknown`).
+  `callRpc(name, payload)` from `src/api/rpc.ts`. It sends `supabase.rpc(name, { p })`,
+  validates both directions with the `@bokstavsjakt/protocol` `RPC` registry and throws
+  `ApiError` with a typed `code` (docs/API.md §5 plus client codes `network`,
+  `invalid_response`, `unknown`).
+- Analytics: only `track(name, props)` from `src/analytics` (BJ-136). Events and their property
+  types are the closed list in `src/analytics/events.ts`; free text never fits. It is a no-op
+  without `EXPO_PUBLIC_POSTHOG_KEY`, without `analyticsConsent === true` or without a confirmed
+  age of 13+. Writing `analyticsConsent` anywhere (dialog, Settings) creates or deletes the random
+  analytics id immediately.
 - Tests: `fakeSupabase({ rpc_name: (p) => result })` installs a fake client (throw
   `rpcFailure('room_full')` for server errors); `testProfile()` builds a profile.
 - Backoff for retries: `backoffDelay(attempt)` from `src/lib/backoff.ts`.

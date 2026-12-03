@@ -4,8 +4,10 @@ import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-librar
 import Home from '../../app/index';
 import OnboardingIntro from '../../app/onboarding/index';
 import OnboardingAge from '../../app/onboarding/age';
+import OnboardingConsent from '../../app/onboarding/consent';
 import OnboardingProfile from '../../app/onboarding/profile';
 import { useOnboarding } from '../../src/stores/onboarding';
+import { useSettings } from '../../src/stores/settings';
 import { completeOnboarding, fakeSupabase, resetStores, testProfile } from '../utils';
 
 afterEach(resetStores);
@@ -15,6 +17,7 @@ const routes = {
   'onboarding/index': OnboardingIntro,
   'onboarding/profile': OnboardingProfile,
   'onboarding/age': OnboardingAge,
+  'onboarding/consent': OnboardingConsent,
 };
 
 describe('first launch routing (BJ-133, BJ-134)', () => {
@@ -34,6 +37,22 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
     expect(useOnboarding.getState().done.intro).toBe(true);
     expect(useOnboarding.getState().done.profile).toBe(true);
     expect(useOnboarding.getState().done.age).toBe(true);
+    expect(useOnboarding.getState().done.consent).toBeUndefined();
+    expect(useSettings.getState().analyticsConsent).toBeNull();
+  });
+
+  it('asks a 13+ player for analytics consent after the age step (BJ-136)', async () => {
+    fakeSupabase({ update_profile: (p) => testProfile(p as object) });
+    useOnboarding.setState({ done: { intro: true, profile: true } });
+    await renderRouter(routes, { initialUrl: '/' });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Jag är 13 år eller äldre' }));
+    expect(
+      await screen.findByRole('header', { name: 'Får vi lära oss av hur appen används?' }),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Nej tack' }));
+    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(useOnboarding.getState().done.consent).toBe(true);
+    expect(useSettings.getState().analyticsConsent).toBe(false);
   });
 
   it('goes straight home once onboarding is done', async () => {

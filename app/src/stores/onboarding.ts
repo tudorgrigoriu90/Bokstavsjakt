@@ -2,14 +2,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { isAgeConfirmed, useSession } from './session';
+
 /** First-launch steps in order (docs/design/01-onboarding.md). */
-export const ONBOARDING_STEPS = ['intro', 'profile', 'age'] as const;
+export const ONBOARDING_STEPS = ['intro', 'profile', 'age', 'consent'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 export const ONBOARDING_ROUTES: Record<OnboardingStep, string> = {
   intro: '/onboarding',
   profile: '/onboarding/profile',
   age: '/onboarding/age',
+  consent: '/onboarding/consent',
 };
 
 export interface OnboardingState {
@@ -34,13 +37,32 @@ export const useOnboarding = create<OnboardingState>()(
   ),
 );
 
+export interface OnboardingContext {
+  /** Under 13 (or unknown): the consent dialog is skipped, analytics stay off (BJ-135 AC3). */
+  ageConfirmed: boolean;
+}
+
+function currentContext(): OnboardingContext {
+  return { ageConfirmed: isAgeConfirmed(useSession.getState()) };
+}
+
 /** The first unfinished step, or null when onboarding is complete. */
-export function nextOnboardingStep(state: Pick<OnboardingState, 'done'>): OnboardingStep | null {
-  return ONBOARDING_STEPS.find((step) => !state.done[step]) ?? null;
+export function nextOnboardingStep(
+  state: Pick<OnboardingState, 'done'>,
+  ctx: OnboardingContext = currentContext(),
+): OnboardingStep | null {
+  return (
+    ONBOARDING_STEPS.find(
+      (step) => !state.done[step] && !(step === 'consent' && !ctx.ageConfirmed),
+    ) ?? null
+  );
 }
 
 /** Route of the first unfinished step, or null. */
-export function nextOnboardingRoute(state: Pick<OnboardingState, 'done'>): string | null {
-  const step = nextOnboardingStep(state);
+export function nextOnboardingRoute(
+  state: Pick<OnboardingState, 'done'>,
+  ctx: OnboardingContext = currentContext(),
+): string | null {
+  const step = nextOnboardingStep(state, ctx);
   return step ? ONBOARDING_ROUTES[step] : null;
 }

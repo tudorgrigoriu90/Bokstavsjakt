@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, renderHook } from '@testing-library/react-native';
 
-import { resetStores } from '../../test/utils';
+import { resetStores, testProfile } from '../../test/utils';
 import { useStoresHydrated } from './hydration';
 import {
   nextOnboardingRoute,
@@ -10,7 +10,9 @@ import {
   ONBOARDING_STORAGE_KEY,
   useOnboarding,
 } from './onboarding';
+import { useSession } from './session';
 import { useSettings } from './settings';
+import { useAnalyticsId } from './analyticsId';
 
 afterEach(resetStores);
 
@@ -23,6 +25,17 @@ describe('onboarding store', () => {
     for (const step of ONBOARDING_STEPS) useOnboarding.getState().complete(step);
     expect(nextOnboardingStep(useOnboarding.getState())).toBeNull();
     expect(nextOnboardingRoute(useOnboarding.getState())).toBeNull();
+  });
+
+  it('asks for analytics consent only after a confirmed age of 13+ (BJ-136)', () => {
+    useOnboarding.setState({ done: { intro: true, profile: true, age: true } });
+    expect(nextOnboardingStep(useOnboarding.getState())).toBeNull();
+    expect(nextOnboardingStep(useOnboarding.getState(), { ageConfirmed: false })).toBeNull();
+    expect(nextOnboardingRoute(useOnboarding.getState(), { ageConfirmed: true })).toBe(
+      '/onboarding/consent',
+    );
+    useSession.setState({ profile: testProfile({ ageConfirmed: true }) });
+    expect(nextOnboardingStep(useOnboarding.getState())).toBe('consent');
   });
 
   it('persists the flags so the cards never show again', async () => {
@@ -38,7 +51,7 @@ describe('onboarding store', () => {
 
 describe('useStoresHydrated', () => {
   it('waits for every persisted store', async () => {
-    const spies = [useSettings, useOnboarding].map((s) => {
+    const spies = [useSettings, useOnboarding, useAnalyticsId].map((s) => {
       let listener: () => void = () => undefined;
       const hydrated = jest.spyOn(s.persist, 'hasHydrated').mockReturnValue(false);
       jest.spyOn(s.persist, 'onFinishHydration').mockImplementation((fn) => {

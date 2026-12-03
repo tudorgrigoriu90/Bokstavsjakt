@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import { useAnalyticsId } from './analyticsId';
 import { useOnboarding } from './onboarding';
 import { useSettings } from './settings';
 
@@ -8,7 +9,7 @@ interface Persisted {
 }
 
 /** Every persisted store; add new ones here so the app waits for them on start. */
-const PERSISTED: Persisted[] = [useSettings, useOnboarding];
+const PERSISTED: Persisted[] = [useSettings, useOnboarding, useAnalyticsId];
 
 function allHydrated(): boolean {
   return PERSISTED.every((s) => s.persist.hasHydrated());

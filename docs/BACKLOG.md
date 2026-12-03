@@ -555,7 +555,7 @@
 ### BJ-136 · Consent dialog + consent-gated analytics wrapper (PostHog EU via HTTP, documented event list, no PII)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-133
 - **Requirements:** FR-006, NFR-OBS-1, NFR-PRIV-2, LEG-2
 - **Labels:** app, privacy · **Track:** APP

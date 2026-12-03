@@ -5,9 +5,11 @@ import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useAnalyticsLifecycle } from '@/analytics';
 import { ToastHost } from '@/components/Toast';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startReminderSync } from '@/notifications/reminders';
+import { useSession } from '@/stores/session';
 import { startSettingsSync } from '@/stores/settingsSync';
 import { fontAssets } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
@@ -19,6 +21,8 @@ export default function RootLayout() {
   useEffect(() => startSettingsSync(), []);
   // Local daily reminders, re-planned from Settings and the daily status (FR-100).
   useEffect(() => startReminderSync(), []);
+  // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).
+  useAnalyticsLifecycle(useSession((s) => s.status === 'ready'));
   // Keep the native splash until the bundled fonts are ready; fall back to system fonts on error.
   if (!fontsLoaded && !fontError) return null;
   return (
