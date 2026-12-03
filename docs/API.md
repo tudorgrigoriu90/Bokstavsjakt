@@ -408,3 +408,12 @@ with `stateVersion < known` are ignored.
   always for Pro hosts; otherwise `pro_required` with `{"field": "categories.<i>"}`. The
   `flags.seasonalOverride` flag opens every season. A room keeps seasonal categories it already
   has when the season ends (updates that leave `categories` unchanged are accepted).
+- **Klar.** `submit_reviews` first applies due transitions (an expired review timer closes the
+  screen). A screen already closed, or a finished round, is `too_late` (returned as a committed
+  error so the close persists); a later screen, another state or a player not taking part in the
+  round is `wrong_state`. The first request per player and category counts: its reports are kept
+  only for answers of other players that are not empty or auto-invalid; repeats return the counts
+  and change nothing. `review_progress` follows the 10 % milestone rule above; when `doneCount`
+  reaches `eligible` (participants still present) the screen closes at once (`state_changed`).
+  In "Värden går vidare" mode a guest's `advance_room` is not due (snapshot unchanged, game-core
+  `nextState`), so only the host or "all done" moves on.

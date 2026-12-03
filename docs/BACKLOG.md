@@ -980,7 +980,7 @@
 ### BJ-181 · `submit_reviews` RPC (one request per category screen, self-report rejected) + review_progress counts + auto-advance when all done / timer
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-180
 - **Requirements:** FR-041, §6.6, NFR-SCALE-1, NFR-REL-3
 - **Labels:** backend · **Track:** DB
