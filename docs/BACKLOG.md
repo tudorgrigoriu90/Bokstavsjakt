@@ -1152,7 +1152,7 @@
 ### BJ-203 · Saved category sets (Pro): CRUD RPCs, ≤ 50 per user, RLS owner-only
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-260
 - **Requirements:** FR-062, FR-121, FR-123
 - **Labels:** backend, pro · **Track:** DB

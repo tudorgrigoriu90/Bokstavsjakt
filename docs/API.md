@@ -383,3 +383,10 @@ with `stateVersion < known` are ignored.
   `{ accepted: false }` with it. Others' answers are readable (only `display_text`, via RLS) from
   VALIDATING on. When the stopper submits, `rounds.stop_claim_ok` records whether the answers meet
   the STOPP rule (OQ-42; no penalty yet).
+- **Saved category sets (BJ-203).** `save_category_set` needs Pro (`pro_required` with
+  `{"field": "categorySets"}`), also to update; `list_category_sets` (newest edit first) and
+  `delete_category_set` (idempotent) always work, so sets survive a refund (OQ-18). Name: trimmed,
+  2–30 characters, no profanity, unique per owner case-insensitively (`invalid_settings` /
+  `profanity` with `{"field": "name"}`); categories follow the room rules and come back
+  canonical. A new set beyond 50 is `set_limit` `{"limit": 50}`. An `id` that is not the caller's
+  set creates a new set with a fresh id (no data leak).
