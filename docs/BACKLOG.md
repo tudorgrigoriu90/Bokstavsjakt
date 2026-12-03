@@ -1725,7 +1725,7 @@
 ### BJ-263 · Gentle limit-hit upsell + guard: no upsell during play/validation/podium
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-262
 - **Requirements:** FR-124
 - **Labels:** app, pro · **Track:** APP

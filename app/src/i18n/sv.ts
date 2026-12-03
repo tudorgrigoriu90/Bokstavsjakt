@@ -133,6 +133,11 @@ export const sv = {
   },
   upsell: {
     roomFull: 'Med Pro: upp till 50.',
+    roomFullFact: 'Rummet är fullt ({max}).',
+    customCategoriesFact: 'Du har {max} egna kategorier.',
+    customCategories: 'Med Pro: obegränsat.',
+    savedSets: 'Spara egna listor med Pro.',
+    pack: 'Den här kategorin ingår i ett kategoripaket.',
     maxPlayers: 'Med Pro: upp till 50.',
     readMore: 'Läs mer',
   },

@@ -127,6 +127,11 @@ export const en: Dictionary = {
   },
   upsell: {
     roomFull: 'With Pro: up to 50.',
+    roomFullFact: 'The room is full ({max}).',
+    customCategoriesFact: 'You have {max} custom categories.',
+    customCategories: 'With Pro: unlimited.',
+    savedSets: 'Save your own sets with Pro.',
+    pack: 'This category is part of a category pack.',
     maxPlayers: 'With Pro: up to 50.',
     readMore: 'Read more',
   },
