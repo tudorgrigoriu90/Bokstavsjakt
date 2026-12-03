@@ -351,3 +351,10 @@ with `stateVersion < known` are ignored.
   idempotent by id, an older event never overrides a newer one, and every change is logged
   (`entitlement_log`). `get_entitlements.packs` lists every usable pack (all of them with
   `allPacks`); Pro alone grants no pack.
+- **STOPP.** `press_stop` first applies any due transition, so a press after the answering deadline
+  finds COLLECTING (timeout, `stoppedBy: null`) and is a no-op like every second press; it returns
+  the snapshot without a broadcast. Otherwise only a participant of the current round in ANSWERING
+  may press (`wrong_state`, also for another `roundId`); `filledCount` above the round's category
+  count is `invalid_payload`; the room's `stopRule` decides (`stop_not_allowed`). Success sets the
+  round deadline to now, `graceUntil` = now + 3 s, and sends `state_changed` then `stop_pressed`.
+  The claimed `filledCount` is stored for the check in `submit_answers` (OQ-42).

@@ -862,7 +862,7 @@
 ### BJ-171 · `press_stop` RPC respecting STOPP rule; deadline = now; broadcast stop_pressed
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-170
 - **Requirements:** §6.3, FR-034
 - **Labels:** backend · **Track:** DB
