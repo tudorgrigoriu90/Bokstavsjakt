@@ -1,4 +1,4 @@
-import { formatTime, parseTime, shiftTime } from './time';
+import { formatTime, parseTime, shiftTime, stockholmDate } from './time';
 
 describe('time helpers', () => {
   it('parses valid HH:MM and rejects the rest', () => {
@@ -22,5 +22,11 @@ describe('time helpers', () => {
     expect(shiftTime('00:00', -60)).toBe('23:00');
     expect(shiftTime('bad', 60)).toBe('19:00');
     expect(shiftTime('bad', 0, '07:00')).toBe('07:00');
+  });
+
+  it('uses the Stockholm calendar day, not UTC', () => {
+    expect(stockholmDate(new Date('2026-12-02T22:30:00Z'))).toBe('2026-12-02');
+    expect(stockholmDate(new Date('2026-12-02T23:30:00Z'))).toBe('2026-12-03');
+    expect(stockholmDate(new Date('2026-06-30T22:30:00Z'))).toBe('2026-07-01');
   });
 });

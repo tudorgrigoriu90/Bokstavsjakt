@@ -150,6 +150,12 @@ export const sv = {
       software: 'Programvara',
     },
   },
+  notifications: {
+    channel: 'Påminnelser',
+    title: 'Dagens utmaning',
+    daily: 'Dagens utmaning väntar! Bokstaven är redo.',
+    streak: 'Din svit tar slut i kväll – hinner du en runda?',
+  },
   settings: {
     language: 'Språk',
     languageSv: 'Svenska',
@@ -177,6 +183,8 @@ export const sv = {
     under13: 'Fri chatt är avstängd för din profil.',
     dailyReminder: 'Dagens utmaning',
     reminderTime: 'Tid',
+    notificationsOff: 'Notiser är avstängda för appen i telefonens inställningar.',
+    openPhoneSettings: 'Öppna inställningar',
     reminderTimeA11y: 'Tid för påminnelsen, {time}',
     reminderTimeTitle: 'När vill du bli påmind?',
     hourEarlier: 'En timme tidigare',

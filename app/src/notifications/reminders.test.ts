@@ -1,0 +1,174 @@
+import * as Notifications from 'expo-notifications';
+import { Platform } from 'react-native';
+
+import { resetStores } from '../../test/utils';
+import { useDailyStatus } from '../stores/dailyStatus';
+import { useSettings } from '../stores/settings';
+import {
+  applyReminders,
+  DAYS_AHEAD,
+  planReminders,
+  refreshReminders,
+  requestNotificationPermission,
+  startReminderSync,
+} from './reminders';
+
+const N = jest.mocked(Notifications);
+
+// Local time on the test machine; the planner only uses local wall-clock times.
+const local = (y: number, mo: number, d: number, h: number, mi = 0) =>
+  new Date(y, mo - 1, d, h, mi);
+
+afterEach(() => {
+  resetStores();
+  useDailyStatus.setState({ lastPlayedDate: null, streak: 0 });
+  jest.clearAllMocks();
+});
+
+describe('planReminders', () => {
+  const base = { enabled: true, time: '18:00', playedToday: false, streak: 0 };
+
+  it('plans nothing when the reminder is off (opt-in)', () => {
+    expect(planReminders({ ...base, enabled: false, now: local(2026, 12, 3, 9) })).toEqual([]);
+  });
+
+  it('plans the chosen time today and the next days', () => {
+    const plan = planReminders({ ...base, now: local(2026, 12, 3, 9) });
+    expect(plan).toHaveLength(DAYS_AHEAD);
+    expect(plan[0]).toEqual({ kind: 'daily', date: local(2026, 12, 3, 18) });
+    expect(plan[DAYS_AHEAD - 1]?.date).toEqual(local(2026, 12, 9, 18));
+  });
+
+  it('skips today when it is already played or the time has passed', () => {
+    const played = planReminders({ ...base, playedToday: true, now: local(2026, 12, 3, 9) });
+    expect(played[0]?.date).toEqual(local(2026, 12, 4, 18));
+    expect(played).toHaveLength(DAYS_AHEAD - 1);
+    const late = planReminders({ ...base, now: local(2026, 12, 3, 18, 30) });
+    expect(late[0]?.date).toEqual(local(2026, 12, 4, 18));
+  });
+
+  it('warns at 21:00 only with a streak and an unplayed day', () => {
+    const now = local(2026, 12, 3, 19);
+    const warn = planReminders({ ...base, streak: 3, now });
+    expect(warn).toContainEqual({ kind: 'streak', date: local(2026, 12, 3, 21) });
+    expect(planReminders({ ...base, streak: 0, now }).some((p) => p.kind === 'streak')).toBe(false);
+    expect(
+      planReminders({ ...base, streak: 3, playedToday: true, now }).some(
+        (p) => p.kind === 'streak',
+      ),
+    ).toBe(false);
+    expect(
+      planReminders({ ...base, streak: 3, now: local(2026, 12, 3, 21, 5) }).some(
+        (p) => p.kind === 'streak',
+      ),
+    ).toBe(false);
+  });
+
+  it('sorts by time, uses the custom time and falls back to 18:00 on bad input', () => {
+    const plan = planReminders({ ...base, time: '07:30', streak: 1, now: local(2026, 12, 3, 6) });
+    expect(plan[0]?.date).toEqual(local(2026, 12, 3, 7, 30));
+    expect(plan[1]).toEqual({ kind: 'streak', date: local(2026, 12, 3, 21) });
+    expect(planReminders({ ...base, time: 'x', now: local(2026, 12, 3, 9) })[0]?.date).toEqual(
+      local(2026, 12, 3, 18),
+    );
+  });
+
+  it('crosses month boundaries', () => {
+    const plan = planReminders({ ...base, now: local(2026, 12, 30, 20) });
+    expect(plan[0]?.date).toEqual(local(2026, 12, 31, 18));
+    expect(plan[1]?.date).toEqual(local(2027, 1, 1, 18));
+  });
+});
+
+describe('requestNotificationPermission', () => {
+  it('returns true without asking when already granted', async () => {
+    N.getPermissionsAsync.mockResolvedValueOnce({ granted: true, canAskAgain: true } as never);
+    await expect(requestNotificationPermission()).resolves.toBe(true);
+    expect(N.requestPermissionsAsync).not.toHaveBeenCalled();
+  });
+
+  it('asks the OS when it may, and respects a permanent no', async () => {
+    await expect(requestNotificationPermission()).resolves.toBe(true);
+    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    N.getPermissionsAsync.mockResolvedValueOnce({ granted: false, canAskAgain: false } as never);
+    await expect(requestNotificationPermission()).resolves.toBe(false);
+    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('treats errors as not granted', async () => {
+    N.getPermissionsAsync.mockRejectedValueOnce(new Error('boom'));
+    await expect(requestNotificationPermission()).resolves.toBe(false);
+  });
+});
+
+describe('applyReminders', () => {
+  it('cancels everything first and schedules Swedish one-shot notifications', async () => {
+    const date = local(2026, 12, 3, 18);
+    await applyReminders([
+      { kind: 'daily', date },
+      { kind: 'streak', date: local(2026, 12, 3, 21) },
+    ]);
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+    expect(N.scheduleNotificationAsync).toHaveBeenCalledWith({
+      content: { title: 'Dagens utmaning', body: 'Dagens utmaning väntar! Bokstaven är redo.' },
+      trigger: { type: 'date', date, channelId: 'reminders' },
+    });
+    expect(N.scheduleNotificationAsync).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        content: expect.objectContaining({
+          body: 'Din svit tar slut i kväll – hinner du en runda?',
+        }),
+      }),
+    );
+  });
+
+  it('creates the Android channel and only cancels for an empty plan', async () => {
+    const os = Platform.OS;
+    Platform.OS = 'android';
+    await applyReminders([{ kind: 'daily', date: local(2026, 12, 3, 18) }]);
+    expect(N.setNotificationChannelAsync).toHaveBeenCalledWith('reminders', {
+      name: 'Påminnelser',
+      importance: 3,
+    });
+    jest.clearAllMocks();
+    await applyReminders([]);
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+    expect(N.scheduleNotificationAsync).not.toHaveBeenCalled();
+    Platform.OS = os;
+  });
+
+  it('never throws', async () => {
+    N.cancelAllScheduledNotificationsAsync.mockRejectedValueOnce(new Error('x'));
+    await expect(applyReminders([])).resolves.toBeUndefined();
+  });
+});
+
+describe('refreshReminders / startReminderSync', () => {
+  it('uses the Stockholm day to know whether today is played', async () => {
+    const now = new Date('2026-12-03T08:00:00Z');
+    useSettings.setState({ reminderEnabled: true, reminderTime: '23:59' });
+    useDailyStatus.setState({ lastPlayedDate: '2026-12-03', streak: 2 });
+    await refreshReminders(now);
+    expect(N.scheduleNotificationAsync).toHaveBeenCalledTimes(DAYS_AHEAD - 1);
+  });
+
+  it('re-plans when the setting or the daily status changes, and turning off cancels all', async () => {
+    const stop = startReminderSync();
+    await Promise.resolve();
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);
+    expect(N.scheduleNotificationAsync).not.toHaveBeenCalled();
+    useSettings.getState().update({ reminderEnabled: true });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(N.scheduleNotificationAsync).toHaveBeenCalled();
+    useSettings.getState().update({ sound: false }); // unrelated: no re-plan
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(2);
+    useDailyStatus.getState().setStatus({ lastPlayedDate: '2026-01-01', streak: 1 });
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(3);
+    useSettings.getState().update({ reminderEnabled: false });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(4);
+    stop();
+    useSettings.getState().update({ reminderEnabled: true });
+    expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(4);
+  });
+});

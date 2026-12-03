@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Linking } from 'react-native';
 
 import { ListRow, SectionHeader } from '@/components/ListRow';
 import { Screen } from '@/components/Screen';
@@ -9,6 +10,7 @@ import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
+import { requestNotificationPermission } from '@/notifications/reminders';
 import {
   useSettings,
   type ChatDefault,
@@ -50,6 +52,18 @@ export function SettingsScreen({
   const s = useSettings();
   const reducedMotion = useReducedMotion();
   const [timeOpen, setTimeOpen] = useState(false);
+  const [permissionDenied, setPermissionDenied] = useState(false);
+
+  // Opt-in (FR-100): the OS permission is asked only when the player turns the reminder on.
+  const toggleReminder = async (on: boolean) => {
+    if (!on) {
+      s.update({ reminderEnabled: false });
+      return;
+    }
+    const granted = await requestNotificationPermission();
+    setPermissionDenied(!granted);
+    if (granted) s.update({ reminderEnabled: true });
+  };
 
   const chatOptions: { value: ChatDefault; label: string }[] = [
     { value: 'off', label: t('settings.chatOff') },
@@ -144,8 +158,21 @@ export function SettingsScreen({
       <ToggleRow
         label={t('settings.dailyReminder')}
         value={s.reminderEnabled}
-        onChange={(reminderEnabled) => s.update({ reminderEnabled })}
+        onChange={(on) => void toggleReminder(on)}
       />
+      {permissionDenied ? (
+        <>
+          <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
+            {t('settings.notificationsOff')}
+          </Text>
+          <ListRow
+            label={t('settings.openPhoneSettings')}
+            role="link"
+            trailing="external"
+            onPress={() => void Linking.openSettings()}
+          />
+        </>
+      ) : null}
       <ListRow
         label={t('settings.reminderTime')}
         value={s.reminderTime}

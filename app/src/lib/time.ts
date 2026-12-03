@@ -21,3 +21,9 @@ export function formatTime(minutes: number): string {
 export function shiftTime(value: string, delta: number, fallback = '18:00'): string {
   return formatTime((parseTime(value) ?? (parseTime(fallback) as number)) + delta);
 }
+
+/** The daily-challenge day (YYYY-MM-DD) in Europe/Stockholm for an instant (docs/API.md). */
+export function stockholmDate(now: Date): string {
+  // sv-SE formats dates as YYYY-MM-DD.
+  return now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+}

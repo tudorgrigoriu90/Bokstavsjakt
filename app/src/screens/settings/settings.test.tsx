@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import * as Notifications from 'expo-notifications';
+import { AccessibilityInfo, Linking } from 'react-native';
 
 import { useToasts } from '@/components/Toast';
 import { useSettings } from '@/stores/settings';
@@ -9,6 +10,7 @@ import { BlockedScreen } from './BlockedScreen';
 import { SettingsScreen, type SettingsScreenProps } from './SettingsScreen';
 
 beforeEach(() => {
+  jest.clearAllMocks();
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
 });
 afterEach(() => {
@@ -113,6 +115,33 @@ describe('SettingsScreen', () => {
     expect(screen.getByLabelText('Tid för påminnelsen, 16:45')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Spara' }));
     expect(useSettings.getState().reminderTime).toBe('16:45');
+  });
+
+  it('asks for the OS permission only when turning the reminder on, and explains a refusal', async () => {
+    const N = jest.mocked(Notifications);
+    N.requestPermissionsAsync.mockResolvedValueOnce({
+      granted: false,
+      canAskAgain: false,
+    } as never);
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    await renderSettings().done;
+    expect(N.requestPermissionsAsync).not.toHaveBeenCalled();
+    await fireEvent(screen.getByRole('switch', { name: 'Dagens utmaning' }), 'valueChange', true);
+    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(useSettings.getState().reminderEnabled).toBe(false);
+    expect(
+      screen.getByText('Notiser är avstängda för appen i telefonens inställningar.'),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('link', { name: 'Öppna inställningar' }));
+    expect(openSettings).toHaveBeenCalled();
+  });
+
+  it('turning the reminder off needs no permission', async () => {
+    useSettings.setState({ reminderEnabled: true });
+    await renderSettings().done;
+    await fireEvent(screen.getByRole('switch', { name: 'Dagens utmaning' }), 'valueChange', false);
+    expect(useSettings.getState().reminderEnabled).toBe(false);
+    expect(jest.mocked(Notifications).getPermissionsAsync).not.toHaveBeenCalled();
   });
 
   it('cancelling the time dialog keeps the old time', async () => {

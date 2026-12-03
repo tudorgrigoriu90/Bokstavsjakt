@@ -144,6 +144,12 @@ export const en: Dictionary = {
       software: 'Software',
     },
   },
+  notifications: {
+    channel: 'Reminders',
+    title: 'Daily challenge',
+    daily: "Today's challenge is waiting! The letter is ready.",
+    streak: 'Your streak ends tonight – time for a round?',
+  },
   settings: {
     language: 'Language',
     languageSv: 'Svenska',
@@ -171,6 +177,8 @@ export const en: Dictionary = {
     under13: 'Free chat is off for your profile.',
     dailyReminder: 'Daily challenge',
     reminderTime: 'Time',
+    notificationsOff: "Notifications are off for the app in your phone's settings.",
+    openPhoneSettings: 'Open settings',
     reminderTimeA11y: 'Reminder time, {time}',
     reminderTimeTitle: 'When should we remind you?',
     hourEarlier: 'One hour earlier',

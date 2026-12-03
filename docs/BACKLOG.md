@@ -1558,7 +1558,7 @@
 ### BJ-240 · Daily reminder (user time, default 18:00) + streak-ends-tonight, opt-in local notifications
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-215
 - **Requirements:** FR-100
 - **Labels:** app · **Track:** APP
