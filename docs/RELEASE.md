@@ -48,7 +48,7 @@ main (verify green) ──► internal testing ──► closed testing ──�
 | 6   | **Load test**: 50 simulated clients, a full round ≤ 300 messages per client, p95 ≤ 500 ms       | Load simulation (NFR-PERF-1/4), `docs/CAPACITY.md`         |
 | 7   | **Accessibility** review: TalkBack pass, 200 % font, contrast test, reduced motion              | NFR-ACC, `docs/design/dark-theme.md`                       |
 | 8   | **Security** review: RLS tests, secrets scan, webhook secret check, rate limits                 | NFR-SEC, BJ-E19 stories                                    |
-| 9   | **Privacy** review: `docs/PRIVACY.md` matches the build; policy pages live; consent default off | `docs/PRIVACY.md` (BJ-317), `web/`                         |
+| 9   | **Privacy** review: `docs/PRIVACY.md` matches the build; policy pages live; consent default off | [PRIVACY.md](PRIVACY.md) (BJ-317), `web/`                  |
 | 10  | **Cost** review: `docs/COSTS.md` up to date, usage < 70 % of every limit                        | [COSTS.md](COSTS.md), usage dashboard                      |
 | 11  | Licences: `docs/LICENSES.md` regenerated and shown in "Om appen / Licenser"                     | LEG-5                                                      |
 | 12  | Invariants: no ad SDK, no upsell in game screens, server-authoritative scoring, original IP     | PRD §14.13                                                 |

@@ -15,17 +15,18 @@ families and classes. Expo (React Native) + Supabase, built to run at ≈ $0/mon
 
 ## Documentation
 
-| Document                                            | What                                                               |
-| --------------------------------------------------- | ------------------------------------------------------------------ |
-| [docs/API.md](docs/API.md)                          | Client ↔ server contract (RPCs, realtime events, error codes)      |
-| [docs/adr/](docs/adr/0000-template.md)              | Architecture decisions (ADR 0001–…)                                |
-| [docs/design/README.md](docs/design/README.md)      | Wireframes, components, tokens, copy guide (build spec for `app/`) |
-| [docs/COSTS.md](docs/COSTS.md)                      | Every service, free-tier limits, the $0 cost invariant             |
-| [docs/CAPACITY.md](docs/CAPACITY.md)                | Realtime message budget, games / month and rooms on the free plan  |
-| [docs/RELEASE.md](docs/RELEASE.md)                  | Release process, versioning, pre-release checks, rollout           |
-| [docs/QA-CHECKLIST.md](docs/QA-CHECKLIST.md)        | Director device test checklist (pass/fail per release)             |
-| [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)    | Ambiguities and the defaults taken                                 |
-| [docs/runbooks/](docs/runbooks/supabase-restore.md) | Operational runbooks (Supabase pause/restore, …)                   |
+| Document                                            | What                                                                  |
+| --------------------------------------------------- | --------------------------------------------------------------------- |
+| [docs/API.md](docs/API.md)                          | Client ↔ server contract (RPCs, realtime events, error codes)         |
+| [docs/adr/](docs/adr/0000-template.md)              | Architecture decisions (ADR 0001–…)                                   |
+| [docs/design/README.md](docs/design/README.md)      | Wireframes, components, tokens, copy guide (build spec for `app/`)    |
+| [docs/COSTS.md](docs/COSTS.md)                      | Every service, free-tier limits, the $0 cost invariant                |
+| [docs/CAPACITY.md](docs/CAPACITY.md)                | Realtime message budget, games / month and rooms on the free plan     |
+| [docs/PRIVACY.md](docs/PRIVACY.md)                  | Records of processing (GDPR art. 30) and the privacy review checklist |
+| [docs/RELEASE.md](docs/RELEASE.md)                  | Release process, versioning, pre-release checks, rollout              |
+| [docs/QA-CHECKLIST.md](docs/QA-CHECKLIST.md)        | Director device test checklist (pass/fail per release)                |
+| [docs/OPEN-QUESTIONS.md](docs/OPEN-QUESTIONS.md)    | Ambiguities and the defaults taken                                    |
+| [docs/runbooks/](docs/runbooks/supabase-restore.md) | Operational runbooks (Supabase pause/restore, …)                      |
 
 ## Development
 

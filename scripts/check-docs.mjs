@@ -164,6 +164,7 @@ export const REQUIRED_DOCS = [
   'docs/API.md',
   'docs/COSTS.md',
   'docs/CAPACITY.md',
+  'docs/PRIVACY.md',
   'docs/RELEASE.md',
   'docs/QA-CHECKLIST.md',
   'docs/OPEN-QUESTIONS.md',

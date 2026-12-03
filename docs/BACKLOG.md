@@ -2179,7 +2179,7 @@
 ### BJ-317 · Privacy review + PRIVACY.md records of processing
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (records + schema check done; export/delete tests pending BJ-251/BJ-252)
 - **Depends on:** BJ-251
 - **Requirements:** LEG-1, LEG-2, NFR-PRIV-1, NFR-PRIV-2, NFR-PRIV-3, NFR-PRIV-4, NFR-PRIV-5
 - **Labels:** privacy · **Track:** DOCS
