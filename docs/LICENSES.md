@@ -85,6 +85,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 24
 - **Status:** shipped
 
+### Romanian category library
+
+- **Id:** `content.ro.categories`
+- **Licence:** Original work, owned by the Bokstavsjakt project (`LicenseRef-Original`)
+- **Source:** Bokstavsjakt project (authored in packages/content/src/ro/categories.ts)
+- **URL:** n/a
+- **Retrieved:** 2026-12-03
+- **Items:** 67
+- **Status:** shipped
+
 ### Swedish category library
 
 - **Id:** `content.sv.categories`

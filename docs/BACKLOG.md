@@ -1901,7 +1901,7 @@
 ### BJ-290 · Romanian language pack (ț/ș/ă/â/î, library)
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** IN-PROGRESS (core done; Romanian category library (CONTENT) and i18n file (APP) pending)
+- **Status:** IN-PROGRESS (core done; content done; Romanian i18n file (APP) pending)
 - **Depends on:** BJ-104
 - **Requirements:** FR-162, FR-161
 - **Labels:** i18n · **Track:** CORE+CONTENT

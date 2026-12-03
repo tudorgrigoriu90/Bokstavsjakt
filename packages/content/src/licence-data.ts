@@ -3,6 +3,7 @@ import { dictionaryLicenceEntries } from './dictionaries';
 import type { LicenceEntry } from './licences';
 import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
+import { getRomanianCategoryLibrary } from './romanian';
 import { SOUND_IDS } from './sounds';
 import { SV_CATEGORIES } from './sv/categories';
 
@@ -70,6 +71,17 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
     url: null,
     retrieved: '2026-12-01',
     count: SV_CATEGORIES.length,
+    status: 'shipped',
+  },
+  {
+    id: 'content.ro.categories',
+    kind: 'content',
+    title: 'Romanian category library',
+    source: 'Bokstavsjakt project (authored in packages/content/src/ro/categories.ts)',
+    licence: 'LicenseRef-Original',
+    url: null,
+    retrieved: '2026-12-03',
+    count: getRomanianCategoryLibrary().length,
     status: 'shipped',
   },
   {

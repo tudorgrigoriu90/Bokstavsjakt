@@ -101,3 +101,12 @@ export {
   type SoundEffectId,
 } from './sounds';
 export { getSchoolPack, getSchoolPacks, type SchoolCategory, type SchoolPack } from './school';
+export {
+  RO_CATEGORY_THEMES,
+  RO_DEFAULT_CATEGORY_IDS,
+  getRomanianCategory,
+  getRomanianCategoryLibrary,
+  type RoLabel,
+  type RomanianCategory,
+  type RomanianTheme,
+} from './romanian';
