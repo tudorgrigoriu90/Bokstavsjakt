@@ -37,6 +37,17 @@ export const sv = {
       daily: 'Dagens utmaning. {status}',
     },
     stepper: { increase: 'Öka', decrease: 'Minska', value: '{label}, {value}' },
+    reveal: 'Omgång {number} av {total}. Bokstaven är {letter}.',
+    timeLeft: '{seconds} sekunder kvar',
+  },
+  room: {
+    lobbyPlaceholder: 'Väntar på att värden startar spelet…',
+  },
+  reveal: {
+    round: 'Omgång {number} av {total}',
+    letterIs: 'Bokstaven är {letter}!',
+    tapToSkip: 'Tryck för att börja',
+    skipA11y: 'Börja skriva',
   },
   error: {
     invalid_payload: 'Något gick fel. Försök igen.',

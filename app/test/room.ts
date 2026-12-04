@@ -52,3 +52,51 @@ export function testPlayer(userId: string, nickname = 'Nykomling') {
   if (!base) throw new Error('fixture has no players');
   return { ...base, userId, nickname, isHost: false };
 }
+
+/** A snapshot of the fixture room in `state` (round, deadlines and results as given). */
+export function stateSnapshot(
+  state: RoomSnapshot['room']['state'],
+  over: Omit<DeepPartialSnapshot, 'round'> & {
+    round?: Partial<NonNullable<RoomSnapshot['round']>> | null;
+  } = {},
+): RoomSnapshot {
+  const baseRound = BASE_SNAPSHOT.round;
+  if (!baseRound) throw new Error('fixture has no round');
+  const { round, ...rest } = over;
+  return testSnapshot({
+    ...rest,
+    room: { state, ...over.room },
+    round: round === null ? null : { ...baseRound, ...round },
+  });
+}
+
+export interface FakeRoomChannel {
+  /** Delivers a Broadcast envelope as the server would. */
+  emit: (event: RealtimeEvent) => void;
+  status: (status: 'SUBSCRIBED' | 'CHANNEL_ERROR' | 'TIMED_OUT' | 'CLOSED') => void;
+}
+
+/**
+ * Gives a fake Supabase client (from `fakeSupabase`) a Broadcast channel, so screens that call
+ * `useRoomConnection` run unchanged in tests.
+ */
+export function installRoomChannel(client: object): FakeRoomChannel {
+  let onMessage: (m: { payload?: unknown }) => void = () => undefined;
+  let onStatus: (s: string) => void = () => undefined;
+  interface Chain {
+    on: (_k: string, _f: object, fn: (m: { payload?: unknown }) => void) => Chain;
+    subscribe: (fn: (s: string) => void) => Chain;
+  }
+  const channel: Chain = {
+    on: (_k, _f, fn) => {
+      onMessage = fn;
+      return channel;
+    },
+    subscribe: (fn) => {
+      onStatus = fn;
+      return channel;
+    },
+  };
+  Object.assign(client, { channel: () => channel, removeChannel: async () => 'ok' });
+  return { emit: (event) => onMessage({ payload: event }), status: (s) => onStatus(s) };
+}

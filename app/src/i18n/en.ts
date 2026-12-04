@@ -31,6 +31,17 @@ export const en: Dictionary = {
       daily: 'Daily challenge. {status}',
     },
     stepper: { increase: 'Increase', decrease: 'Decrease', value: '{label}, {value}' },
+    reveal: 'Round {number} of {total}. The letter is {letter}.',
+    timeLeft: '{seconds} seconds left',
+  },
+  room: {
+    lobbyPlaceholder: 'Waiting for the host to start the game…',
+  },
+  reveal: {
+    round: 'Round {number} of {total}',
+    letterIs: 'The letter is {letter}!',
+    tapToSkip: 'Tap to start',
+    skipA11y: 'Start writing',
   },
   error: {
     invalid_payload: 'Something went wrong. Try again.',

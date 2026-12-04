@@ -895,7 +895,7 @@
 ### BJ-173 · Letter reveal screen (≤ 2 s, skippable, reduced motion)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-159
 - **Requirements:** FR-030, NFR-ACC-4, §6.1
 - **Labels:** app · **Track:** APP
