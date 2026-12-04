@@ -2131,7 +2131,7 @@
 ### BJ-314 · Load simulation: 50 simulated players through a full round counting realtime messages
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-182
 - **Requirements:** NFR-PERF-1, NFR-PERF-4
 - **Labels:** backend, perf · **Track:** DB

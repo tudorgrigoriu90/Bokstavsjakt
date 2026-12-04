@@ -74,6 +74,35 @@ Per game (5 rounds, 8 categories, lobby included):
 **NFR-PERF-4 holds:** a 50-player round sends 108 messages to each client with the default 8
 categories and at most 185 with 15 categories, below the 300-message budget.
 
+## Load simulation (BJ-314)
+
+`supabase/tests/load.test.ts` (runs in CI with `npm run verify`) plays one full round with **50
+simulated clients** against the SQL harness: all 50 call `advance_room` at each deadline at the
+same time, the host presses STOPP, 50 answer submissions arrive at once, and on each of the 8 review
+screens all 50 press Klar concurrently (a third with two reports). It counts every broadcast on
+the room topic, which is what each client receives. Measured (2026-12-04):
+
+| Event           | Per client per round | Model above (50 players) |
+| --------------- | -------------------- | ------------------------ |
+| state_changed   | 12                   | 12                       |
+| stop_pressed    | 1                    | 1                        |
+| review_progress | 80 (10 per screen)   | 80                       |
+| **Total**       | **93** (budget 300)  | 93 + 15 chat/reactions   |
+
+- Concurrent calls make exactly one transition each (row lock); every screen closes as soon as
+  the 50th Klar arrives.
+- The largest message is the ROUND_RESULTS `state_changed` with all 50 × 8 answers: **≈ 72 kB**
+  (one RoundResult only, BJ-182). Realtime payload limits must stay above this; with 15
+  categories it grows to ≈ 135 kB.
+- `press_stop` takes ≈ 20 ms of database time in the harness.
+
+**STOPP → overlay latency** (NFR-PERF-1, p95 ≤ 500 ms) needs a real Supabase project and is a
+manual release step: `SUPABASE_URL=… SUPABASE_PUBLISHABLE_KEY=… PLAYERS=8 SAMPLES=10 node
+supabase/scripts/stop-latency.mjs` (50 players also need `SUPABASE_SERVICE_ROLE_KEY` in the shell to
+make the test host Pro). It prints p50 / p95 / max from sending `press_stop` to each client
+receiving `stop_pressed` and exits 1 when p95 > 500 ms. **Not yet run** (no project in the build
+container, OQ-50); record the result here before the first release.
+
 ## What this means
 
 - With ≈ 2 M messages per month the free plan carries roughly **4 000 two-player games**,
