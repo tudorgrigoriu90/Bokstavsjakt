@@ -55,8 +55,8 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
     url: null,
     retrieved: '2026-12-03',
     count: SOUND_IDS.length,
-    // Becomes 'shipped' when the app bundles the files (SOUND_FILES, BJ-333 app, OQ-39).
-    status: 'planned',
+    // Bundled by the app (SOUND_FILES in app/src/lib/feedback.ts, BJ-333).
+    status: 'shipped',
   },
 ];
 

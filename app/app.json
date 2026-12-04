@@ -7,7 +7,8 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "se.bokstavsjakt.app"
+      "package": "se.bokstavsjakt.app",
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },
     "ios": {
       "bundleIdentifier": "se.bokstavsjakt.app",
@@ -17,7 +18,18 @@
       "bundler": "metro",
       "output": "single"
     },
-    "plugins": ["expo-router", "expo-font"],
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ]
+    ],
     "extra": {
       "pagesDomain": "tudorgrigoriu90.github.io",
       "pagesBaseUrl": "https://tudorgrigoriu90.github.io/Bokstavsjakt",

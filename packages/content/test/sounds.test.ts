@@ -81,12 +81,12 @@ describe('sound effects (BJ-333)', () => {
     expect(total).toBeLessThanOrEqual(SOUND_BUDGET_BYTES);
   });
 
-  it('is listed as original CC0 work, planned until the app bundles it in the licence data (AC1)', () => {
+  it('is listed as original CC0 work and shipped by the app in the licence data (AC1)', () => {
     const entry = LICENCE_ENTRIES.find((e) => e.id === 'sounds.effects');
     expect(entry).toMatchObject({
       kind: 'sound',
       licence: 'CC0-1.0',
-      status: 'planned',
+      status: 'shipped',
       count: SOUND_IDS.length,
     });
   });

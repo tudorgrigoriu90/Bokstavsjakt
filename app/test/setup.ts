@@ -8,6 +8,16 @@ jest.mock('@react-native-async-storage/async-storage', () => mockAsyncStorage);
 jest.mock('react-native-safe-area-context', () => mockSafeAreaContext);
 jest.mock('@react-native-community/netinfo', () => mockNetInfo);
 // RevenueCat (BJ-261): native SDK replaced by mocks; purchase tests use the fake service.
+// expo-audio (BJ-333): native players replaced by inert mocks.
+jest.mock('expo-audio', () => ({
+  setAudioModeAsync: jest.fn(async () => undefined),
+  createAudioPlayer: jest.fn(() => ({
+    play: jest.fn(),
+    seekTo: jest.fn(async () => undefined),
+    release: jest.fn(),
+  })),
+}));
+
 jest.mock('react-native-purchases', () => ({
   __esModule: true,
   default: {
