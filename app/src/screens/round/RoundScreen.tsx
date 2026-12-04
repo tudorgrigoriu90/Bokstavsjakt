@@ -1,10 +1,14 @@
 import { StateScreen } from '@/components/StateScreen';
 import { useT } from '@/i18n';
 import type { RoomData } from '@/realtime/roomReducer';
+import { useAnswers } from '@/stores/answers';
 
 import { Answering } from './Answering';
 import { LetterReveal } from './LetterReveal';
+import { useAnswerSubmission } from './useAnswerSubmission';
 import { useAutoAdvance } from './useAutoAdvance';
+
+const submitNow = () => void useAnswers.getState().submit();
 
 export interface RoundScreenProps {
   data: RoomData;
@@ -20,6 +24,7 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
   const t = useT();
   const { snapshot, clockOffsetMs } = data;
   useAutoAdvance(snapshot, clockOffsetMs);
+  useAnswerSubmission(snapshot, clockOffsetMs);
   switch (snapshot.room.state) {
     case 'LETTER_REVEAL':
       return <LetterReveal key={snapshot.round?.id} snapshot={snapshot} />;
@@ -31,6 +36,7 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
           snapshot={snapshot}
           clockOffsetMs={clockOffsetMs}
           reconnecting={reconnecting}
+          onStopped={submitNow}
         />
       );
     default:

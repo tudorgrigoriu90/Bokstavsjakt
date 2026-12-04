@@ -927,7 +927,7 @@
 ### BJ-175 · Local answer persistence + submission retry with idempotency key
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-174
 - **Requirements:** FR-032, NFR-REL-1
 - **Labels:** app · **Track:** APP

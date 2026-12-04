@@ -1,11 +1,13 @@
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { initRoom } from '@/realtime/roomReducer';
+import { useAnswers } from '@/stores/answers';
 import { useRoom } from '@/stores/room';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { stateSnapshot } from '../../../test/room';
 import { RoundScreen } from './RoundScreen';
+import { SUBMIT_MARGIN_MS } from './useAnswerSubmission';
 import { ADVANCE_SLACK_MS, phaseDeadline } from './useAutoAdvance';
 
 const NOW = Date.parse('2026-12-01T18:00:00.000Z');
@@ -29,8 +31,12 @@ beforeEach(() => {
 afterEach(() => {
   jest.useRealTimers();
   useRoom.getState().leave();
+  useAnswers.getState().reset();
   resetStores();
 });
+
+const ACK = { accepted: true, receivedAt: '2026-12-01T18:00:03.000Z' };
+const submits = (rpc: jest.Mock) => rpc.mock.calls.filter(([n]) => n === 'submit_answers');
 
 describe('phaseDeadline', () => {
   it('uses the grace end in COLLECTING and nothing in lobby / game over', () => {
@@ -116,5 +122,86 @@ describe('RoundScreen auto-advance', () => {
     await act(async () => reject(rpcFailure('network')));
     await advance(60_000);
     expect(fake.rpc).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('RoundScreen answer submission (BJ-175)', () => {
+  const graceUntil = new Date(NOW + 3000).toISOString();
+
+  it('submits once in COLLECTING just before the grace ends, then locks the fields', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    const collecting = stateSnapshot('COLLECTING', {
+      serverNow: new Date(NOW).toISOString(),
+      round: { graceUntil, stoppedBy: null },
+    });
+    await render(<RoundScreen data={initRoom(collecting, NOW)} />);
+    await act(async () => {
+      fireEvent.changeText(screen.getByLabelText('Stad, svar 1 av 4'), 'Örebro');
+    });
+    await advance(3000 - SUBMIT_MARGIN_MS - 10);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    await advance(20);
+    expect(submits(fake.rpc)).toHaveLength(1);
+    expect(submits(fake.rpc)[0]?.[1].p.answers).toEqual(['Örebro', '', '', '']);
+    expect(useAnswers.getState().status).toBe('sent');
+    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(false);
+  });
+
+  it('falls back to deadline + 3 s without graceUntil', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    const collecting = stateSnapshot('COLLECTING', {
+      serverNow: new Date(NOW).toISOString(),
+      room: { deadlineAt: new Date(NOW).toISOString() },
+      round: { graceUntil: null },
+    });
+    await render(<RoundScreen data={initRoom(collecting, NOW)} />);
+    await advance(3000 - SUBMIT_MARGIN_MS + 10);
+    expect(submits(fake.rpc)).toHaveLength(1);
+  });
+
+  it('submits at once when my STOPP was accepted', async () => {
+    const after = stateSnapshot('COLLECTING', { room: { stateVersion: 13 } });
+    const base = stateSnapshot('ANSWERING');
+    const half = stateSnapshot('ANSWERING', {
+      serverNow: new Date(NOW).toISOString(),
+      room: { settings: { ...base.room.settings, stopRule: 'half_filled' } },
+    });
+    const fake = fakeSupabase({ press_stop: () => after, submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(half, NOW)} />);
+    for (const n of [1, 2]) {
+      await act(async () => {
+        fireEvent.changeText(
+          screen.getByLabelText(`${['Stad', 'Land'][n - 1]}, svar ${n} av 4`),
+          'Ö',
+        );
+      });
+    }
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('stop'));
+    });
+    await advance(0);
+    expect(submits(fake.rpc)).toHaveLength(1);
+  });
+
+  it('submits a restored draft at once when the round already moved on', async () => {
+    const fake = fakeSupabase({
+      submit_answers: () => {
+        throw rpcFailure('too_late');
+      },
+      get_review: () => ({ categoryIndex: 0, groups: [] }),
+    });
+    await render(<RoundScreen data={initRoom(stateSnapshot('VALIDATING'), NOW)} />);
+    await advance(0);
+    expect(submits(fake.rpc)).toHaveLength(1);
+    expect(useAnswers.getState().status).toBe('too_late');
+  });
+
+  it('marks the round sent when the server already has my answers', async () => {
+    const fake = fakeSupabase({});
+    const done = stateSnapshot('COLLECTING', { me: { submitted: true }, round: { graceUntil } });
+    await render(<RoundScreen data={initRoom(done, NOW)} />);
+    await advance(5000);
+    expect(useAnswers.getState().status).toBe('sent');
+    expect(submits(fake.rpc)).toHaveLength(0);
   });
 });

@@ -49,9 +49,11 @@ export function Answering({
   const total = categories.length;
   const start = useAnswers((s) => s.start);
   useEffect(() => {
-    if (roundId) start(roomId, roundId, total);
+    if (roundId) void start(roomId, roundId, total);
   }, [start, roomId, roundId, total]);
 
+  const idle = useAnswers((s) => s.status === 'idle');
+  const canEdit = editable && idle;
   const t = useT();
   const online = useConnectivity((s) => s.online);
   const inputs = useRef<(Input | null)[]>([]);
@@ -97,7 +99,7 @@ export function Answering({
         <StopFooter
           snapshot={snapshot}
           total={total}
-          disabled={!editable || snapshot.room.state !== 'ANSWERING'}
+          disabled={!canEdit || snapshot.room.state !== 'ANSWERING'}
           onStopped={onStopped}
         />
       }
@@ -109,7 +111,7 @@ export function Answering({
           total={total}
           category={category.name}
           letter={round?.letter ?? ''}
-          editable={editable}
+          editable={canEdit}
           inputRef={refs[i] ?? null}
           onNext={onNext}
         />
