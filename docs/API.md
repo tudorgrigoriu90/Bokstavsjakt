@@ -445,3 +445,9 @@ with `stateVersion < known` are ignored.
   24 h (dismissed reports excluded) set `chat_muted_until = now + 24 h` and move those reports to
   `pending_review`. A running mute is neither extended nor shortened; after it ends, a new wave
   mutes again. `send_chat` answers `chat_muted` while it runs.
+- **Late join.** A player who joins outside LOBBY appears in `players` at once but does not take
+  part in the running round (`submit_answers`, `press_stop` and `submit_reviews` are
+  `wrong_state`; not counted in `eligibleReviewers`). At the next LETTER_REVEAL they are seated
+  with 0 points, or with the lowest `scoreTotal` of the players already playing when
+  `lateJoinScore` is `'lowest'`; someone who already played in this game and rejoins keeps their
+  score. `room_full` applies as in the lobby.

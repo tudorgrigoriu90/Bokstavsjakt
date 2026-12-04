@@ -727,7 +727,7 @@
 ### BJ-154 · Late join (enter at next LETTER_REVEAL, 0 or lowest score)
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-170
 - **Requirements:** FR-026
 - **Labels:** backend · **Track:** DB
