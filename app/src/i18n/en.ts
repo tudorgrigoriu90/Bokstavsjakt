@@ -207,7 +207,6 @@ export const en: Dictionary = {
       empty: 'No custom categories yet. Make one up that suits your group!',
       removeA11y: 'Remove {name}',
     },
-    saved: { soon: 'Saved sets are coming soon.' },
   },
   createRoom: {
     title: 'Create room',

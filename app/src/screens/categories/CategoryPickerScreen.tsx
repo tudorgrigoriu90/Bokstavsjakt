@@ -14,6 +14,7 @@ import { TextField } from '../../components/TextField';
 import { TopBar } from '../../components/TopBar';
 import { useLanguage, useT } from '../../i18n';
 import { LimitNote } from '../../pro/LimitNote';
+import { SavedSetsPanel } from '../sets/SavedSetsPanel';
 import { useEntitlements } from '../../stores/entitlements';
 import { useRoomDraft } from '../../stores/roomDraft';
 import { useTheme } from '../../theme/useTheme';
@@ -77,6 +78,8 @@ export function CategoryPickerScreen({
   const [selected, setSelected] = useState<Category[]>(
     () => useRoomDraft.getState().settings.categories,
   );
+  // What the selection was last loaded from (the draft or a saved set), for "Använd" confirms.
+  const [loaded, setLoaded] = useState<readonly Category[]>(selected);
   const [tab, setTab] = useState<Tab>('library');
   const [query, setQuery] = useState('');
   const [customSeed, setCustomSeed] = useState('');
@@ -98,6 +101,7 @@ export function CategoryPickerScreen({
   const visible = useMemo(() => filterGroups(groups, query, filter), [groups, query, filter]);
   const selectedIds = new Set(selected.map((c) => c.id));
   const count = selected.length;
+  const dirty = JSON.stringify(selected) !== JSON.stringify(loaded);
   const atMax = count >= MAX_CATEGORIES;
   const tooFew = count < MIN_CATEGORIES;
 
@@ -311,30 +315,32 @@ export function CategoryPickerScreen({
         keyboardShouldPersistTaps="handled"
         initialNumToRender={12}
       />
+    ) : tab === 'saved' ? (
+      <View style={{ flex: 1, paddingTop: spacing.sm }}>
+        <SavedSetsPanel
+          current={selected}
+          hasUnsavedChanges={dirty}
+          onUse={(categories) => {
+            setSelected(categories);
+            setLoaded(categories);
+          }}
+        />
+      </View>
     ) : (
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled">
         {selectedBlock}
-        {tab === 'custom' ? (
-          <CustomCategoriesPanel
-            key={customSeed}
-            selected={selected}
-            groups={groups}
-            pro={pro}
-            initialText={customSeed}
-            onAdd={(c) => setSelected((s) => [...s, c])}
-            onRemove={removeAt}
-            onPickLibrary={(item) =>
-              setSelected((s) =>
-                s.some((c) => c.id === item.id) ? s : [...s, toRoomCategory(item)],
-              )
-            }
-          />
-        ) : (
-          <View style={{ gap: spacing.sm }}>
-            <Text color="textMuted">{t('categories.saved.soon')}</Text>
-            {pro ? null : <LimitNote limit="saved_sets" where={{ screen: 'categoryPicker' }} />}
-          </View>
-        )}
+        <CustomCategoriesPanel
+          key={customSeed}
+          selected={selected}
+          groups={groups}
+          pro={pro}
+          initialText={customSeed}
+          onAdd={(c) => setSelected((s) => [...s, c])}
+          onRemove={removeAt}
+          onPickLibrary={(item) =>
+            setSelected((s) => (s.some((c) => c.id === item.id) ? s : [...s, toRoomCategory(item)]))
+          }
+        />
       </ScrollView>
     );
 

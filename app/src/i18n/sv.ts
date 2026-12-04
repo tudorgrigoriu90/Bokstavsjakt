@@ -213,7 +213,6 @@ export const sv = {
       empty: 'Inga egna kategorier än. Hitta på en som passar ert gäng!',
       removeA11y: 'Ta bort {name}',
     },
-    saved: { soon: 'Sparade listor kommer snart.' },
   },
   createRoom: {
     title: 'Skapa rum',

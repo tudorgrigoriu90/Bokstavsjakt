@@ -242,15 +242,36 @@ describe('Category picker (BJ-201)', () => {
     expect(box('Blomma i kransen')).toBeOnTheScreen();
   });
 
-  it('has a Sparade tab with the Pro note for free hosts only', async () => {
-    await open();
-    await fireEvent.press(screen.getByRole('radio', { name: 'Sparade' }));
-    expect(screen.getByText(/Spara egna listor med Pro\./)).toBeOnTheScreen();
-    expect(chips()).toHaveLength(8);
-    await act(() => screen.unmount());
+  it('mounts the saved sets in Sparade and loads one, asking first after edits (BJ-204)', async () => {
+    const set = {
+      id: '11111111-1111-4111-8111-111111111111',
+      name: 'Fredagsmys',
+      categories: [custom('Godis'), custom('Film'), custom('Snacks')],
+      updatedAt: '2026-12-01T10:00:00.000Z',
+    };
+    fakeSupabase({ list_category_sets: () => ({ sets: [set] }) });
     await open({ pro: true });
     await fireEvent.press(screen.getByRole('radio', { name: 'Sparade' }));
-    expect(screen.queryByText(/Spara egna listor med Pro\./)).toBeNull();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Använd Fredagsmys' }));
+    await fireEvent.press(doneButton());
+    expect(useRoomDraft.getState().settings.categories.map((c) => c.name)).toEqual([
+      'Godis',
+      'Film',
+      'Snacks',
+    ]);
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Bibliotek' }));
+    await fireEvent.press(box('Stad'));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Sparade' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Använd Fredagsmys' }));
+    expect(screen.getByText('Ersätta dina nuvarande kategorier?')).toBeOnTheScreen();
+  });
+
+  it('shows the saved-sets Pro note to free hosts without sets', async () => {
+    fakeSupabase({ list_category_sets: () => ({ sets: [] }) });
+    await open();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Sparade' }));
+    expect(await screen.findByText(/Spara egna listor med Pro\./)).toBeOnTheScreen();
   });
 
   it('reads entitlements when they are not loaded yet', async () => {
