@@ -5,6 +5,24 @@
     { "name": "empty string", "input": "", "profane": false, "masked": "" },
     { "name": "plain Swedish", "input": "Hej på dig!", "profane": false, "masked": "Hej på dig!" },
     {
+      "name": "Horror film is allowed (OQ-41)",
+      "input": "Horror film",
+      "profane": false,
+      "masked": "Horror film"
+    },
+    {
+      "name": "horrorfilm is allowed (OQ-41)",
+      "input": "Bästa horrorfilm",
+      "profane": false,
+      "masked": "Bästa horrorfilm"
+    },
+    {
+      "name": "horor stays profane next to an allowed horror",
+      "input": "horror horor",
+      "profane": true,
+      "masked": "horror ****"
+    },
+    {
       "name": "Fittja (Stockholm suburb) is allowed",
       "input": "Fittja",
       "profane": false,

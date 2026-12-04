@@ -48,5 +48,5 @@
     { "term": "pattar", "mode": "word" },
     { "term": "pattarna", "mode": "word" }
   ],
-  "allow": ["fittja", "fittjabor", "kukkola", "kukkolaforsen"]
+  "allow": ["fittja", "fittjabor", "horror", "horrorfilm", "kukkola", "kukkolaforsen"]
 }
