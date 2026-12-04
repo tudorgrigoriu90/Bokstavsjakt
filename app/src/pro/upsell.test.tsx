@@ -68,7 +68,9 @@ describe('LimitNote', () => {
         onReadMore={onReadMore}
       />,
     );
-    expect(screen.getByText('Du har 3 egna kategorier. Med Pro: obegränsat.')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Du har 3 egna kategorier. Med Pro: obegränsat antal egna kategorier.'),
+    ).toBeOnTheScreen();
     expect(trackSpy).toHaveBeenCalledWith('limit_hit', { limit: 'custom_categories' });
     await fireEvent.press(screen.getByRole('link', { name: 'Läs mer' }));
     expect(onReadMore).toHaveBeenCalled();

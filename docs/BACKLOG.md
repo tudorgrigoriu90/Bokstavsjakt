@@ -1134,7 +1134,7 @@
 ### BJ-202 · Custom categories: free ≤ 3 per room, Pro unlimited, 2–30 chars, unique, profanity filtered; enforced server-side
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** IN-PROGRESS (server done)
+- **Status:** DONE
 - **Depends on:** BJ-150, BJ-230
 - **Requirements:** FR-061, §6.2, FR-123, FR-090, FR-124, LEG-3
 - **Labels:** backend, app, pro · **Track:** DB+APP

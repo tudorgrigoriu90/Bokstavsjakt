@@ -17,6 +17,7 @@ import { LimitNote } from '../../pro/LimitNote';
 import { useEntitlements } from '../../stores/entitlements';
 import { useRoomDraft } from '../../stores/roomDraft';
 import { useTheme } from '../../theme/useTheme';
+import { CustomCategoriesPanel } from './CustomCategoriesPanel';
 import {
   filterGroups,
   itemIndex,
@@ -78,6 +79,7 @@ export function CategoryPickerScreen({
   );
   const [tab, setTab] = useState<Tab>('library');
   const [query, setQuery] = useState('');
+  const [customSeed, setCustomSeed] = useState('');
   const [filter, setFilter] = useState<GroupFilter>(null);
   const [lockedGroup, setLockedGroup] = useState<PickerGroup | null>(null);
   const [moving, setMoving] = useState<number | null>(null);
@@ -280,7 +282,10 @@ export function CategoryPickerScreen({
         <Button
           variant="tertiary"
           label={t('categories.addAsCustom')}
-          onPress={() => setTab('custom')}
+          onPress={() => {
+            setCustomSeed(query.trim());
+            setTab('custom');
+          }}
         />
       ) : null}
     </View>
@@ -310,7 +315,20 @@ export function CategoryPickerScreen({
       <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled">
         {selectedBlock}
         {tab === 'custom' ? (
-          <Text color="textMuted">{t('categories.custom.soon')}</Text>
+          <CustomCategoriesPanel
+            key={customSeed}
+            selected={selected}
+            groups={groups}
+            pro={pro}
+            initialText={customSeed}
+            onAdd={(c) => setSelected((s) => [...s, c])}
+            onRemove={removeAt}
+            onPickLibrary={(item) =>
+              setSelected((s) =>
+                s.some((c) => c.id === item.id) ? s : [...s, toRoomCategory(item)],
+              )
+            }
+          />
         ) : (
           <View style={{ gap: spacing.sm }}>
             <Text color="textMuted">{t('categories.saved.soon')}</Text>

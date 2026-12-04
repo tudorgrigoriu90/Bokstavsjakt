@@ -191,6 +191,75 @@ describe('Create room (BJ-156)', () => {
     expect(await screen.findByTestId(testID)).toHaveTextContent(`⚠ ${text}`);
   });
 
+  it.each([
+    [
+      'pro_required',
+      '{"field":"categories.2"}',
+      'categories-error',
+      'Flod eller sjö: Det här kräver Pro.',
+    ],
+    [
+      'pack_required',
+      '{"field":"categories.0"}',
+      'categories-error',
+      'Stad: Den här kategorin ingår i ett paket.',
+    ],
+    [
+      'invalid_settings',
+      '{"field":"categories.1.name"}',
+      'categories-error',
+      'Land: Någon inställning är ogiltig. Kontrollera och försök igen.',
+    ],
+    [
+      'invalid_settings',
+      '{"field":"maxPlayers"}',
+      'maxPlayers-error',
+      'Någon inställning är ogiltig. Kontrollera och försök igen.',
+    ],
+    [
+      'profanity',
+      '{"field":"password"}',
+      'password-error',
+      'Det ordet går inte att använda. Välj ett annat.',
+    ],
+    [
+      'custom_category_limit',
+      '{"field":"categories","limit":3}',
+      'categories-error',
+      'Du kan ha 3 egna kategorier per rum.',
+    ],
+    ['pro_required', 'not json', 'maxPlayers-error', 'Det här kräver Pro.'],
+  ])('routes %s with detail %s to the named control', async (code, detail, testID, text) => {
+    fakeSupabase({
+      create_room: () => {
+        throw rpcFailure(code, detail);
+      },
+    });
+    await open();
+    if (testID === 'password-error') {
+      await fireEvent(screen.getByRole('switch', { name: 'Lösenord' }), 'valueChange', true);
+      await fireEvent.changeText(screen.getByTestId('password-field'), 'hemlis');
+    }
+    await fireEvent.press(createButton());
+    expect(await screen.findByTestId(testID)).toHaveTextContent(`⚠ ${text}`);
+  });
+
+  it('names the category in a local duplicate error', async () => {
+    await open();
+    await act(() =>
+      useRoomDraft.getState().update({
+        categories: [
+          ...DEFAULT_SETTINGS.categories.slice(0, 3),
+          { id: null, name: 'stad', custom: true, dict: null },
+        ],
+      }),
+    );
+    await fireEvent.press(createButton());
+    expect(screen.getByTestId('categories-error')).toHaveTextContent(
+      '⚠ stad: Någon inställning är ogiltig. Kontrollera och försök igen.',
+    );
+  });
+
   it('shows rate limits as a snackbar', async () => {
     fakeSupabase({
       create_room: () => {

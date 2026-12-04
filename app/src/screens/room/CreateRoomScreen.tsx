@@ -54,7 +54,27 @@ const STOP_RULES = ['all_filled', 'half_filled', 'time_only'] as const;
 
 function fieldForPath(path: string): Field {
   const root = path.split('.')[0];
-  return root === 'maxPlayers' || root === 'categories' || root === 'letters' ? root : 'form';
+  return root === 'maxPlayers' || root === 'categories' || root === 'letters' || root === 'password'
+    ? root
+    : 'form';
+}
+
+/** `detail.field` of a settings error (docs/API.md §6), e.g. "categories.3.name". */
+function detailField(detail: string | null): string | null {
+  try {
+    const parsed: unknown = JSON.parse(detail ?? '');
+    return parsed && typeof parsed === 'object' && 'field' in parsed
+      ? String((parsed as { field: unknown }).field)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The category a path such as "categories.3.name" points at, if any. */
+function categoryAt(path: string | null, categories: readonly { name: string }[]): string | null {
+  const match = /^categories\.(\d+)/u.exec(path ?? '');
+  return match ? (categories[Number(match[1])]?.name ?? null) : null;
 }
 
 function bannedUntil(detail: string | null): string | undefined {
@@ -105,9 +125,10 @@ export function CreateRoomScreen() {
     });
     if (!check.ok) {
       const field = fieldForPath(check.path);
-      setErrors({
-        [field]: field === 'letters' ? t('createRoom.letters.min') : errorMessage(t, check.code),
-      });
+      const name = categoryAt(check.path, settings.categories);
+      const message =
+        field === 'letters' ? t('createRoom.letters.min') : errorMessage(t, check.code);
+      setErrors({ [field]: name ? `${name}: ${message}` : message });
       return;
     }
     if (draft.passwordOn && (draft.password.length === 0 || !isValidPassword(draft.password))) {
@@ -125,9 +146,12 @@ export function CreateRoomScreen() {
       router.replace(`/room/${snapshot.room.id}`);
     } catch (err) {
       const e = toApiError(err);
-      const field = FIELD_BY_CODE[e.code];
+      const path = detailField(e.detail);
+      const field = FIELD_BY_CODE[e.code] && path ? fieldForPath(path) : FIELD_BY_CODE[e.code];
+      const name = categoryAt(path, settings.categories);
+      const message = errorMessage(t, e.code);
       if (e.code === 'banned') setBanned({ until: bannedUntil(e.detail) });
-      else if (field) setErrors({ [field]: errorMessage(t, e.code) });
+      else if (field) setErrors({ [field]: name ? `${name}: ${message}` : message });
       else showToast(errorMessage(t, e.code), 'error');
     } finally {
       setBusy(false);
