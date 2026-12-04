@@ -1,0 +1,65 @@
+import { MAX_ANSWER_LENGTH, startsWithLetter } from '@bokstavsjakt/game-core';
+import { memo, type ComponentRef, type Ref } from 'react';
+import type { TextInput } from 'react-native';
+
+import { TextField } from '@/components/TextField';
+import { useT } from '@/i18n';
+import { useAnswers } from '@/stores/answers';
+
+/** The counter appears from this many characters (docs/design/08). */
+export const COUNTER_FROM = 35;
+
+export interface AnswerFieldProps {
+  index: number;
+  total: number;
+  category: string;
+  letter: string;
+  editable: boolean;
+  inputRef: Ref<ComponentRef<typeof TextInput>>;
+  onNext: (index: number) => void;
+}
+
+/**
+ * One answer input. Subscribes to its own answer only, so typing re-renders this field and not
+ * the other 14 (NFR-PERF-3). The value is stored exactly as typed: no trimming, case changes or
+ * autocorrect, so IME composition and å/ä/ö are never interrupted (NFR-COMP-3). A wrong first
+ * letter is a soft warning only (FR-031); the server decides.
+ */
+export const AnswerField = memo(function AnswerField({
+  index,
+  total,
+  category,
+  letter,
+  editable,
+  inputRef,
+  onNext,
+}: AnswerFieldProps) {
+  const t = useT();
+  const value = useAnswers((s) => s.answers[index] ?? '');
+  const setAnswer = useAnswers((s) => s.setAnswer);
+  const wrong = value.trim() !== '' && !startsWithLetter(value, letter, 'sv');
+  const last = index === total - 1;
+  return (
+    <TextField
+      ref={inputRef}
+      testID={`answer-${index}`}
+      label={category}
+      accessibilityLabel={t('a11y.answering.field', { category, index: index + 1, total })}
+      value={value}
+      onChangeText={(v) => setAnswer(index, v)}
+      maxLength={MAX_ANSWER_LENGTH}
+      showCounter={value.length >= COUNTER_FROM}
+      error={wrong ? t('answering.wrongLetter', { letter }) : null}
+      editable={editable}
+      autoCorrect={false}
+      spellCheck={false}
+      autoComplete="off"
+      autoCapitalize="sentences"
+      keyboardType="default"
+      returnKeyType={last ? 'done' : 'next'}
+      returnKeyLabel={last ? undefined : t('answering.next')}
+      submitBehavior={last ? 'blurAndSubmit' : 'submit'}
+      onSubmitEditing={() => onNext(index)}
+    />
+  );
+});

@@ -1,0 +1,189 @@
+import { canPressStop } from '@bokstavsjakt/game-core';
+import type { RoomSnapshot } from '@bokstavsjakt/protocol';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import type { TextInput } from 'react-native';
+
+import { ApiError } from '@/api/errors';
+import { callRpc } from '@/api/rpc';
+import { Banner } from '@/components/Banner';
+import { Button } from '@/components/Button';
+import { Screen } from '@/components/Screen';
+import { Text } from '@/components/Text';
+import { showToast } from '@/components/Toast';
+import { errorMessage, useT } from '@/i18n';
+import { haptic } from '@/lib/feedback';
+import { filledCount, useAnswers } from '@/stores/answers';
+import { useConnectivity } from '@/stores/connectivity';
+import { useRoom } from '@/stores/room';
+
+import { AnswerField } from './AnswerField';
+import { GameHeader } from './GameHeader';
+
+export interface AnsweringProps {
+  snapshot: RoomSnapshot;
+  clockOffsetMs: number;
+  reconnecting?: boolean;
+  /** False once the grace period is over (inputs become read-only). */
+  editable?: boolean;
+  /** Called after a successful STOPP press (BJ-175 sends the answers at once). */
+  onStopped?: () => void;
+}
+
+type Input = ComponentRef<typeof TextInput>;
+
+/**
+ * Answering (docs/design/08, BJ-174): one input per category with "Nästa" auto-advance, the
+ * countdown from the server deadline and the STOPP button per the room's rule.
+ */
+export function Answering({
+  snapshot,
+  clockOffsetMs,
+  reconnecting = false,
+  editable = true,
+  onStopped,
+}: AnsweringProps) {
+  const round = snapshot.round;
+  const roomId = snapshot.room.id;
+  const roundId = round?.id ?? '';
+  const categories = round?.categories ?? [];
+  const total = categories.length;
+  const start = useAnswers((s) => s.start);
+  useEffect(() => {
+    if (roundId) start(roomId, roundId, total);
+  }, [start, roomId, roundId, total]);
+
+  const t = useT();
+  const online = useConnectivity((s) => s.online);
+  const inputs = useRef<(Input | null)[]>([]);
+  const onNext = useCallback(
+    (i: number) => {
+      const next = inputs.current[i + 1];
+      if (next) next.focus();
+      else inputs.current[i]?.blur();
+    },
+    [inputs],
+  );
+  const refs = useMemo(
+    () =>
+      Array.from({ length: total }, (_, i) => (el: Input | null) => {
+        inputs.current[i] = el;
+      }),
+    [total],
+  );
+  const started = round?.startedAt ? Date.parse(round.startedAt) : NaN;
+  const deadline = round?.deadlineAt ? Date.parse(round.deadlineAt) : NaN;
+  const totalMs = Number.isNaN(started) || Number.isNaN(deadline) ? 0 : deadline - started;
+
+  return (
+    <Screen
+      header={
+        <>
+          <GameHeader
+            title={t('answering.round', {
+              number: round?.number ?? snapshot.room.currentRound,
+              total: snapshot.room.totalRounds,
+            })}
+            letter={round?.letter ?? ''}
+            deadlineAt={round?.deadlineAt}
+            totalMs={totalMs}
+            clockOffsetMs={clockOffsetMs}
+            reconnecting={reconnecting}
+            onLow={() => void haptic('warning')}
+          />
+          {online ? null : <Banner text={t('answering.offline')} testID="offline" />}
+        </>
+      }
+      footer={
+        <StopFooter
+          snapshot={snapshot}
+          total={total}
+          disabled={!editable || snapshot.room.state !== 'ANSWERING'}
+          onStopped={onStopped}
+        />
+      }
+    >
+      {categories.map((category, i) => (
+        <AnswerField
+          key={`${roundId}-${i}`}
+          index={i}
+          total={total}
+          category={category.name}
+          letter={round?.letter ?? ''}
+          editable={editable}
+          inputRef={refs[i] ?? null}
+          onNext={onNext}
+        />
+      ))}
+    </Screen>
+  );
+}
+
+interface StopFooterProps {
+  snapshot: RoomSnapshot;
+  total: number;
+  disabled: boolean;
+  onStopped?: () => void;
+}
+
+/** "6/8 ifyllda" + STOPP (or the time-only note). Re-renders on the filled count only. */
+function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
+  const t = useT();
+  const rule = snapshot.room.settings.stopRule;
+  const filled = useAnswers((s) => filledCount(s.answers));
+  const [busy, setBusy] = useState(false);
+  const allowed = canPressStop(rule, filled, total);
+  const hint =
+    rule === 'all_filled'
+      ? t('answering.stopNeedAll')
+      : t('answering.stopNeedHalf', { count: Math.ceil(total / 2) });
+
+  const press = async () => {
+    const round = snapshot.round;
+    if (!round) return;
+    setBusy(true);
+    try {
+      const next = await callRpc('press_stop', {
+        roomId: snapshot.room.id,
+        roundId: round.id,
+        filledCount: filled,
+      });
+      useRoom.getState().receiveSnapshot(next);
+      void haptic('impact');
+      onStopped?.();
+    } catch (err) {
+      const code = err instanceof ApiError ? err.code : 'unknown';
+      showToast(errorMessage(t, code), 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <Text color="textMuted" center testID="filled">
+        {t('answering.filled', { count: filled, total })}
+      </Text>
+      {rule === 'time_only' ? (
+        <Text variant="caption" color="textMuted" center>
+          {t('answering.timeOnly')}
+        </Text>
+      ) : (
+        <>
+          {allowed ? null : (
+            <Text variant="caption" color="textMuted" center importantForAccessibility="no">
+              {hint}
+            </Text>
+          )}
+          <Button
+            label={t('answering.stop')}
+            onPress={() => void press()}
+            disabled={!allowed || disabled}
+            loading={busy}
+            accessibilityHint={allowed ? undefined : hint}
+            testID="stop"
+          />
+        </>
+      )}
+    </>
+  );
+}

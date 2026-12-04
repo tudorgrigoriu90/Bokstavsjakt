@@ -45,6 +45,18 @@ describe('phaseDeadline', () => {
   });
 });
 
+describe('RoundScreen states', () => {
+  it.each(['ANSWERING', 'COLLECTING'] as const)(
+    'shows the answering screen in %s',
+    async (state) => {
+      fakeSupabase({});
+      await render(<RoundScreen data={initRoom(stateSnapshot(state), NOW)} reconnecting />);
+      expect(screen.getByLabelText('Stad, svar 1 av 4')).toBeOnTheScreen();
+      expect(screen.getByText('Ansluter… Dina svar är sparade.')).toBeOnTheScreen();
+    },
+  );
+});
+
 describe('RoundScreen auto-advance', () => {
   it('asks the server once the deadline has passed, then follows the new snapshot', async () => {
     const next = stateSnapshot('ANSWERING', { room: { stateVersion: 13 } });

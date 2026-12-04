@@ -910,7 +910,7 @@
 ### BJ-174 · Answering screen: inputs, Nästa auto-advance, soft first-letter warning, countdown from server time, STOPP button per rule
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-173
 - **Requirements:** FR-030, FR-031, NFR-COMP-3, NFR-PERF-3
 - **Labels:** app · **Track:** APP

@@ -33,6 +33,7 @@ export const en: Dictionary = {
     stepper: { increase: 'Increase', decrease: 'Decrease', value: '{label}, {value}' },
     reveal: 'Round {number} of {total}. The letter is {letter}.',
     timeLeft: '{seconds} seconds left',
+    answering: { field: '{category}, answer {index} of {total}' },
   },
   room: {
     lobbyPlaceholder: 'Waiting for the host to start the game…',
@@ -42,6 +43,17 @@ export const en: Dictionary = {
     letterIs: 'The letter is {letter}!',
     tapToSkip: 'Tap to start',
     skipA11y: 'Start writing',
+  },
+  answering: {
+    round: 'Round {number}/{total}',
+    filled: '{count}/{total} filled',
+    stop: 'STOP!',
+    stopNeedAll: 'Fill in all fields to press STOP.',
+    stopNeedHalf: 'Fill in at least {count} fields to press STOP.',
+    timeOnly: 'The round ends when time runs out.',
+    wrongLetter: "Doesn't start with {letter}",
+    next: 'Next',
+    offline: 'No connection – your answers are saved on your phone.',
   },
   error: {
     invalid_payload: 'Something went wrong. Try again.',

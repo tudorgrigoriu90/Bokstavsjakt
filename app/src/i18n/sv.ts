@@ -39,6 +39,7 @@ export const sv = {
     stepper: { increase: 'Öka', decrease: 'Minska', value: '{label}, {value}' },
     reveal: 'Omgång {number} av {total}. Bokstaven är {letter}.',
     timeLeft: '{seconds} sekunder kvar',
+    answering: { field: '{category}, svar {index} av {total}' },
   },
   room: {
     lobbyPlaceholder: 'Väntar på att värden startar spelet…',
@@ -48,6 +49,17 @@ export const sv = {
     letterIs: 'Bokstaven är {letter}!',
     tapToSkip: 'Tryck för att börja',
     skipA11y: 'Börja skriva',
+  },
+  answering: {
+    round: 'Omgång {number}/{total}',
+    filled: '{count}/{total} ifyllda',
+    stop: 'STOPP!',
+    stopNeedAll: 'Fyll i alla fält för att trycka STOPP.',
+    stopNeedHalf: 'Fyll i minst {count} fält för att trycka STOPP.',
+    timeOnly: 'Omgången slutar när tiden är ute.',
+    wrongLetter: 'Börjar inte på {letter}',
+    next: 'Nästa',
+    offline: 'Ingen anslutning – dina svar sparas på telefonen.',
   },
   error: {
     invalid_payload: 'Något gick fel. Försök igen.',

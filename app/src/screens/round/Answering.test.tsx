@@ -1,0 +1,209 @@
+import type { StopRule } from '@bokstavsjakt/game-core';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import * as Haptics from 'expo-haptics';
+import { AccessibilityInfo, TextInput } from 'react-native';
+
+import { useToasts } from '@/components/Toast';
+import { useAnswers } from '@/stores/answers';
+import { useConnectivity } from '@/stores/connectivity';
+import { useRoom } from '@/stores/room';
+import { lightColors } from '@/theme/tokens';
+
+import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
+import { ROOM_ID, stateSnapshot } from '../../../test/room';
+import { Answering } from './Answering';
+
+jest.mock('expo-haptics', () => ({
+  selectionAsync: jest.fn(async () => undefined),
+  impactAsync: jest.fn(async () => undefined),
+  notificationAsync: jest.fn(async () => undefined),
+  ImpactFeedbackStyle: { Medium: 'medium' },
+  NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
+}));
+
+const NOW = Date.parse('2026-12-01T18:00:00.000Z');
+const ROUND_ID = 'c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f';
+
+function answering(stopRule: StopRule = 'all_filled') {
+  const base = stateSnapshot('ANSWERING');
+  return stateSnapshot('ANSWERING', {
+    room: { settings: { ...base.room.settings, stopRule } },
+  });
+}
+
+async function show(stopRule: StopRule = 'all_filled', props: { editable?: boolean } = {}) {
+  await render(<Answering snapshot={answering(stopRule)} clockOffsetMs={0} {...props} />);
+}
+
+const field = (n: number) => screen.getByLabelText(new RegExp(`, svar ${n} av 4$`));
+const type = (n: number, text: string) => fireEvent.changeText(field(n), text);
+const stop = () => screen.getByTestId('stop');
+
+beforeEach(() => jest.useFakeTimers({ now: NOW }));
+afterEach(() => {
+  jest.useRealTimers();
+  useAnswers.getState().reset();
+  useRoom.getState().leave();
+  useToasts.setState({ current: null });
+  resetStores();
+});
+
+describe('Answering (BJ-174)', () => {
+  it('shows one labelled input per category, the round and the server countdown', async () => {
+    await show();
+    expect(screen.getByRole('header', { name: 'Omgång 2/5' })).toBeOnTheScreen();
+    expect(field(1)).toBeOnTheScreen();
+    expect(screen.getByLabelText('Glass, svar 4 av 4')).toBeOnTheScreen();
+    expect(screen.getByTestId('time-left')).toHaveTextContent('1:30');
+    expect(screen.getByLabelText('90 sekunder kvar')).toBeOnTheScreen();
+    expect(screen.getByText('0/4 ifyllda')).toBeOnTheScreen();
+    expect(field(1).props.maxLength).toBe(40);
+    expect(field(1).props.autoCorrect).toBe(false);
+    expect(field(1).props.returnKeyType).toBe('next');
+    expect(field(4).props.returnKeyType).toBe('done');
+  });
+
+  it('moves to the next field on "Nästa" and closes the keyboard on the last', async () => {
+    const focus = jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    const blur = jest.spyOn(TextInput.prototype, 'blur').mockImplementation(() => undefined);
+    await show();
+    await fireEvent(field(1), 'submitEditing');
+    expect(focus).toHaveBeenCalledTimes(1);
+    await fireEvent(field(4), 'submitEditing');
+    expect(blur).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps å/ä/ö through IME composition and warns softly on a wrong first letter', async () => {
+    await show();
+    for (const step of ['O', 'Ö', 'Ör', 'Öre', 'Örebro']) await type(1, step);
+    expect(field(1).props.value).toBe('Örebro');
+    expect(screen.queryByText(/Börjar inte på/)).toBeNull();
+    await type(2, 'Oslo');
+    expect(screen.getByText(/Börjar inte på Ö/)).toBeOnTheScreen();
+    expect(field(2).props.value).toBe('Oslo');
+    await type(3, '  ');
+    expect(screen.getAllByText(/Börjar inte på Ö/)).toHaveLength(1);
+    expect(screen.getByText('2/4 ifyllda')).toBeOnTheScreen();
+  });
+
+  it('shows the counter from 35 characters', async () => {
+    await show();
+    await type(1, 'Ö'.repeat(35));
+    expect(screen.getByText('35/40')).toBeOnTheScreen();
+  });
+
+  it('all_filled: STOPP waits for every field, then sends press_stop', async () => {
+    const after = stateSnapshot('COLLECTING', { room: { stateVersion: 13 } });
+    const fake = fakeSupabase({ press_stop: () => after });
+    const onStopped = jest.fn();
+    await render(<Answering snapshot={answering()} clockOffsetMs={0} onStopped={onStopped} />);
+    expect(stop()).toBeDisabled();
+    expect(screen.getByText('Fyll i alla fält för att trycka STOPP.')).toBeOnTheScreen();
+    for (const n of [1, 2, 3]) await type(n, 'Ö');
+    expect(stop()).toBeDisabled();
+    await type(4, 'Ölglass');
+    expect(stop()).toBeEnabled();
+    await fireEvent.press(stop());
+    expect(fake.rpc).toHaveBeenCalledWith('press_stop', {
+      p: { roomId: ROOM_ID, roundId: ROUND_ID, filledCount: 4 },
+    });
+    expect(useRoom.getState().data?.snapshot.room.state).toBe('COLLECTING');
+    expect(onStopped).toHaveBeenCalled();
+  });
+
+  it('half_filled: STOPP from half the fields', async () => {
+    fakeSupabase({ press_stop: () => answering() });
+    await show('half_filled');
+    expect(screen.getByText('Fyll i minst 2 fält för att trycka STOPP.')).toBeOnTheScreen();
+    await type(1, 'Ö');
+    expect(stop()).toBeDisabled();
+    await type(2, 'Ö');
+    expect(stop()).toBeEnabled();
+    await fireEvent.press(stop());
+  });
+
+  it('time_only: no STOPP button, a note instead', async () => {
+    await show('time_only');
+    expect(screen.queryByTestId('stop')).toBeNull();
+    expect(screen.getByText('Omgången slutar när tiden är ute.')).toBeOnTheScreen();
+  });
+
+  it('shows a friendly toast when STOPP is refused', async () => {
+    fakeSupabase({
+      press_stop: () => {
+        throw rpcFailure('stop_not_allowed');
+      },
+    });
+    await show('half_filled');
+    for (const n of [1, 2]) await type(n, 'Ö');
+    await fireEvent.press(stop());
+    expect(useToasts.getState().current?.text).toBe('Fyll i fler fält innan du trycker STOPP.');
+    expect(stop()).toBeEnabled();
+  });
+
+  it('uses the generic message for unexpected failures', async () => {
+    fakeSupabase({
+      press_stop: () => {
+        throw new Error('boom');
+      },
+    });
+    await show('half_filled');
+    for (const n of [1, 2]) await type(n, 'Ö');
+    await fireEvent.press(stop());
+    expect(useToasts.getState().current?.text).toBe('Något gick fel. Försök igen.');
+  });
+
+  it('turns the timer to timerLow, announces 30 s and 10 s once and pulses once', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    await show();
+    const fill = () => screen.getByTestId('timer-fill', { includeHiddenElements: true });
+    expect(fill()).toHaveStyle({ backgroundColor: lightColors.accent });
+    await act(async () => {
+      jest.advanceTimersByTime(60_500);
+    });
+    expect(announce).toHaveBeenCalledWith('30 sekunder kvar');
+    await act(async () => {
+      jest.advanceTimersByTime(20_000);
+    });
+    expect(fill()).toHaveStyle({ backgroundColor: lightColors.timerLow });
+    expect(announce).toHaveBeenCalledWith('10 sekunder kvar');
+    expect(Haptics.notificationAsync).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      jest.advanceTimersByTime(20_000);
+    });
+    expect(screen.getByTestId('time-left')).toHaveTextContent('0:00');
+    expect(announce).toHaveBeenCalledTimes(2);
+  });
+
+  it('locks the fields after grace and shows the offline banner', async () => {
+    useConnectivity.setState({ online: false });
+    await show('all_filled', { editable: false });
+    expect(field(1).props.editable).toBe(false);
+    expect(screen.getByText('Ingen anslutning – dina svar sparas på telefonen.')).toBeOnTheScreen();
+  });
+
+  it('copes with a snapshot without round (nothing to type)', async () => {
+    await render(
+      <Answering snapshot={stateSnapshot('ANSWERING', { round: null })} clockOffsetMs={0} />,
+    );
+    expect(screen.getByText('0/0 ifyllda')).toBeOnTheScreen();
+    expect(screen.queryByTestId('time-left')).toBeNull();
+  });
+});
+
+describe('useAnswers', () => {
+  it('keeps the answers of the same round and ignores out-of-range or unchanged writes', () => {
+    const s = useAnswers.getState();
+    s.start(ROOM_ID, ROUND_ID, 2);
+    s.setAnswer(0, 'Ö');
+    const before = useAnswers.getState().answers;
+    s.setAnswer(0, 'Ö');
+    s.setAnswer(5, 'x');
+    s.setAnswer(-1, 'x');
+    expect(useAnswers.getState().answers).toBe(before);
+    s.start(ROOM_ID, ROUND_ID, 2);
+    expect(useAnswers.getState().answers).toEqual(['Ö', '']);
+    s.start(ROOM_ID, 'other', 2);
+    expect(useAnswers.getState().answers).toEqual(['', '']);
+  });
+});
