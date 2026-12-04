@@ -1,0 +1,138 @@
+import { DEFAULT_CATEGORIES, type Category } from '@bokstavsjakt/game-core';
+
+import {
+  filterGroups,
+  itemIndex,
+  moveBy,
+  pairs,
+  pickerGroups,
+  shuffleSelection,
+  toRoomCategory,
+} from './catalogue';
+
+const FREE = { pro: false, packs: [] as string[], allPacks: false };
+const IN_DECEMBER = new Date('2026-12-04T12:00:00Z');
+const IN_MAY = new Date('2026-05-10T12:00:00Z');
+
+/** Deterministic PRNG (mulberry32) so shuffles are reproducible. */
+function seeded(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const custom = (name: string): Category => ({ id: null, name, custom: true, dict: null });
+
+describe('pickerGroups', () => {
+  it('lists the MVP themes, then packs, then seasonal sets (no Skola)', () => {
+    const groups = pickerGroups(FREE, IN_DECEMBER);
+    expect(groups[0]?.key).toBe('theme:klassiker');
+    expect(groups.some((g) => g.key === 'theme:skola')).toBe(false);
+    const kinds = groups.map((g) => g.kind);
+    expect(kinds.indexOf('pack')).toBeGreaterThan(kinds.lastIndexOf('theme'));
+    expect(kinds.indexOf('season')).toBeGreaterThan(kinds.lastIndexOf('pack'));
+  });
+
+  it('locks packs unless owned; Pro alone unlocks none, Alla paket unlocks all', () => {
+    const locked = (e: typeof FREE) =>
+      pickerGroups(e, IN_DECEMBER)
+        .filter((g) => g.kind === 'pack' && g.locked)
+        .map((g) => g.key);
+    expect(locked(FREE)).toHaveLength(6);
+    expect(locked({ ...FREE, pro: true })).toHaveLength(6);
+    expect(locked({ ...FREE, packs: ['melodifestivalen'] })).not.toContain('pack:melodifestivalen');
+    expect(locked({ ...FREE, allPacks: true })).toEqual([]);
+  });
+
+  it('opens a seasonal set in its window, and always for Pro', () => {
+    const jul = (e: typeof FREE, d: Date) =>
+      pickerGroups(e, d).find((g) => g.key === 'season:sasong_jul');
+    expect(jul(FREE, IN_DECEMBER)?.locked).toBe(false);
+    expect(jul(FREE, IN_MAY)?.locked).toBe(true);
+    expect(jul({ ...FREE, pro: true }, IN_MAY)?.locked).toBe(false);
+    expect(jul(FREE, IN_MAY)?.window).toEqual({ from: '1/12', to: '31/12' });
+  });
+});
+
+describe('filterGroups', () => {
+  const groups = pickerGroups(FREE, IN_DECEMBER);
+
+  it('returns everything for an empty query and no filter', () => {
+    expect(filterGroups(groups, '  ', null)).toEqual(groups);
+  });
+
+  it('filters by theme, packs and seasons', () => {
+    expect(filterGroups(groups, '', 'natur').map((g) => g.key)).toEqual(['theme:natur']);
+    expect(filterGroups(groups, '', 'packs').every((g) => g.kind === 'pack')).toBe(true);
+    expect(filterGroups(groups, '', 'seasons').every((g) => g.kind === 'season')).toBe(true);
+  });
+
+  it('searches case-insensitively in both languages and drops empty groups', () => {
+    const hits = filterGroups(groups, 'FÅGEL', null).flatMap((g) => g.items.map((i) => i.id));
+    expect(hits).toContain('natur.fagel');
+    const en = filterGroups(groups, 'bird', null).flatMap((g) => g.items.map((i) => i.id));
+    expect(en).toContain('natur.fagel');
+    expect(filterGroups(groups, 'zzzz', null)).toEqual([]);
+  });
+
+  it('keeps å, ä and ö distinct (PRD §6.5)', () => {
+    const ids = (q: string) =>
+      filterGroups(groups, q, null).flatMap((g) => g.items.map((i) => i.id));
+    expect(ids('sjö')).toContain('klassiker.flod-sjo');
+    expect(ids('sjo')).not.toContain('klassiker.flod-sjo');
+  });
+});
+
+describe('helpers', () => {
+  it('maps an item to a room category with the room-language name', () => {
+    const item = itemIndex(pickerGroups(FREE, IN_DECEMBER)).get('natur.fagel');
+    expect(item && toRoomCategory(item)).toEqual({
+      id: 'natur.fagel',
+      name: 'Fågel',
+      custom: false,
+      dict: 'fagel',
+    });
+  });
+
+  it('moves items within bounds only', () => {
+    expect(moveBy(['a', 'b', 'c'], 0, 1)).toEqual(['b', 'a', 'c']);
+    expect(moveBy(['a', 'b', 'c'], 2, -2)).toEqual(['c', 'a', 'b']);
+    expect(moveBy(['a', 'b'], 0, -1)).toEqual(['a', 'b']);
+    expect(moveBy(['a', 'b'], 5, 1)).toEqual(['a', 'b']);
+  });
+
+  it('splits into rows of two', () => {
+    expect(pairs([1, 2, 3])).toEqual([[1, 2], [3]]);
+    expect(pairs([])).toEqual([]);
+  });
+});
+
+describe('shuffleSelection (Slumpa)', () => {
+  it('keeps the current size and the custom categories', () => {
+    const selected = [...DEFAULT_CATEGORIES.slice(0, 4), custom('Saker i en ryggsäck')];
+    const next = shuffleSelection(selected, seeded(1));
+    expect(next).toHaveLength(5);
+    expect(next.at(-1)).toEqual(custom('Saker i en ryggsäck'));
+    expect(
+      next.filter((c) => !c.custom).every((c) => /^(klassiker|sverige)\./.test(c.id ?? '')),
+    ).toBe(true);
+    expect(new Set(next.map((c) => c.id)).size).toBe(5);
+  });
+
+  it('picks 8 when fewer than 3 are selected', () => {
+    expect(shuffleSelection([], seeded(2))).toHaveLength(8);
+    expect(shuffleSelection([custom('Egen')], seeded(3))).toHaveLength(8);
+  });
+
+  it('never exceeds 15 and is reproducible with the same seed', () => {
+    const many = Array.from({ length: 15 }, (_, i) => custom(`Egen ${i}`));
+    expect(shuffleSelection(many, seeded(4))).toEqual(many);
+    expect(shuffleSelection(DEFAULT_CATEGORIES, seeded(5))).toEqual(
+      shuffleSelection(DEFAULT_CATEGORIES, seeded(5)),
+    );
+  });
+});

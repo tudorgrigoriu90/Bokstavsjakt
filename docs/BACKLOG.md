@@ -1118,7 +1118,7 @@
 ### BJ-201 · Category picker: themes, search, Slumpa, selected list 3–15
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-156, BJ-200
 - **Requirements:** FR-060
 - **Labels:** app · **Track:** APP

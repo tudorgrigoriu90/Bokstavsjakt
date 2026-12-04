@@ -1,0 +1,163 @@
+import {
+  CATEGORY_THEMES,
+  getCategoryLibrary,
+  getPacks,
+  getSeasonalSets,
+  isSeasonalAvailable,
+  ownsPack,
+  randomCategories,
+  type Label,
+  type ThemeId,
+} from '@bokstavsjakt/content';
+import { MAX_CATEGORIES, normalize, type Category } from '@bokstavsjakt/game-core';
+
+import type { Entitlements } from '../../stores/entitlements';
+
+/** A category the picker can offer: a library, pack or seasonal category. */
+export interface PickerItem {
+  id: string;
+  name: Label;
+  dict: string | null;
+}
+
+export type GroupKind = 'theme' | 'pack' | 'season';
+
+/** One section of the library list (a theme, a pack or a seasonal set). */
+export interface PickerGroup {
+  /** `theme:<id>`, `pack:<id>` or `season:<id>`. */
+  key: string;
+  kind: GroupKind;
+  title: Label;
+  description: Label | null;
+  items: readonly PickerItem[];
+  /** Not usable by this host: pack not owned, or season closed without Pro. */
+  locked: boolean;
+  /** Seasonal window as "d/m" strings, for the locked note. */
+  window: { from: string; to: string } | null;
+}
+
+/** Filter chips above the list: every theme plus packs and seasons. */
+export type GroupFilter = ThemeId | 'packs' | 'seasons' | null;
+
+/** "Slumpa" draws from these themes (docs/design/04). */
+export const RANDOM_THEMES: readonly ThemeId[] = ['klassiker', 'sverige'];
+
+/** Size of a fresh random selection (FR-060). */
+export const DEFAULT_RANDOM_SIZE = 8;
+
+const dm = (md: { month: number; day: number }) => `${md.day}/${md.month}`;
+
+/**
+ * The library as the picker shows it (FR-060, FR-063, FR-064): MVP themes, then the category
+ * packs (locked unless owned, Pro alone unlocks none), then the seasonal sets (open in season,
+ * always for Pro). Lock state only mirrors `get_entitlements`; the server enforces it.
+ */
+export function pickerGroups(
+  entitlements: Pick<Entitlements, 'pro' | 'packs' | 'allPacks'>,
+  now: Date,
+): PickerGroup[] {
+  const library = getCategoryLibrary('sv');
+  const themes: PickerGroup[] = CATEGORY_THEMES.filter((t) => t.phase === 'mvp').map((t) => ({
+    key: `theme:${t.id}`,
+    kind: 'theme',
+    title: t.name,
+    description: null,
+    items: library.filter((c) => c.theme === t.id),
+    locked: false,
+    window: null,
+  }));
+  const packs: PickerGroup[] = getPacks('sv').map((p) => ({
+    key: `pack:${p.id}`,
+    kind: 'pack',
+    title: p.name,
+    description: p.description,
+    items: p.categories,
+    locked: !ownsPack(p.id, entitlements),
+    window: null,
+  }));
+  const seasons: PickerGroup[] = getSeasonalSets('sv').map((s) => ({
+    key: `season:${s.id}`,
+    kind: 'season',
+    title: s.name,
+    description: s.description,
+    items: s.categories,
+    locked: !isSeasonalAvailable(s, now, entitlements),
+    window: { from: dm(s.window.from), to: dm(s.window.to) },
+  }));
+  return [...themes, ...packs, ...seasons];
+}
+
+function matchesFilter(group: PickerGroup, filter: GroupFilter): boolean {
+  if (filter === null) return true;
+  if (filter === 'packs') return group.kind === 'pack';
+  if (filter === 'seasons') return group.kind === 'season';
+  return group.key === `theme:${filter}`;
+}
+
+/**
+ * Narrows the groups to a filter chip and a search query. The search compares game-core
+ * `normalize` forms, so case, spacing and accents like é do not matter but å, ä and ö stay
+ * distinct letters (PRD §6.5). Both UI languages' names match. Groups without hits disappear.
+ */
+export function filterGroups(
+  groups: readonly PickerGroup[],
+  query: string,
+  filter: GroupFilter,
+): PickerGroup[] {
+  const q = normalize(query, 'sv');
+  return groups
+    .filter((g) => matchesFilter(g, filter))
+    .map((g) =>
+      q === ''
+        ? g
+        : {
+            ...g,
+            items: g.items.filter(
+              (c) =>
+                normalize(c.name.sv, 'sv').includes(q) || normalize(c.name.en, 'sv').includes(q),
+            ),
+          },
+    )
+    .filter((g) => g.items.length > 0);
+}
+
+/** The room category for a library/pack/seasonal item (rooms store the room-language name). */
+export function toRoomCategory(item: PickerItem): Category {
+  return { id: item.id, name: item.name.sv, custom: false, dict: item.dict };
+}
+
+/** Every offered item by id, to show the UI-language name of a selected library category. */
+export function itemIndex(groups: readonly PickerGroup[]): ReadonlyMap<string, PickerItem> {
+  return new Map(groups.flatMap((g) => g.items.map((i) => [i.id, i] as const)));
+}
+
+/**
+ * "Slumpa" (FR-060, docs/design/04): replaces the non-custom selection with random categories
+ * from Klassiker + Sverige, keeping the current size (8 when fewer than 3 are selected) and every
+ * custom category.
+ */
+export function shuffleSelection(selected: readonly Category[], rng: () => number): Category[] {
+  const custom = selected.filter((c) => c.custom);
+  const size = selected.length >= 3 ? selected.length : DEFAULT_RANDOM_SIZE;
+  const poolSize = getCategoryLibrary('sv').filter((c) => RANDOM_THEMES.includes(c.theme)).length;
+  const n = Math.max(0, Math.min(size - custom.length, poolSize, MAX_CATEGORIES - custom.length));
+  const picked = randomCategories(n, rng, { themes: RANDOM_THEMES }).map(toRoomCategory);
+  return [...picked, ...custom];
+}
+
+/** Moves the element at `from` by `delta` places; out-of-range moves return the same list. */
+export function moveBy<T>(list: readonly T[], from: number, delta: number): T[] {
+  const to = from + delta;
+  if (from < 0 || from >= list.length || to < 0 || to >= list.length) return [...list];
+  const next = [...list];
+  const [item] = next.splice(from, 1);
+  next.splice(to, 0, item as T);
+  return next;
+}
+
+/** Splits items into rows of two for the 2-column checkbox grid. */
+export function pairs<T>(items: readonly T[]): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += 2) rows.push(items.slice(i, i + 2));
+  return rows;
+}
