@@ -39,6 +39,7 @@ export const sv = {
     stepper: { increase: 'Öka', decrease: 'Minska', value: '{label}, {value}' },
     reveal: 'Omgång {number} av {total}. Bokstaven är {letter}.',
     timeLeft: '{seconds} sekunder kvar',
+    stop: 'STOPP! {line} {seconds} sekunder kvar.',
     answering: { field: '{category}, svar {index} av {total}' },
   },
   room: {
@@ -60,6 +61,17 @@ export const sv = {
     wrongLetter: 'Börjar inte på {letter}',
     next: 'Nästa',
     offline: 'Ingen anslutning – dina svar sparas på telefonen.',
+  },
+  stop: {
+    title: 'STOPP!',
+    byPlayer: '{name} tryckte STOPP!',
+    byYou: 'Du tryckte STOPP!',
+    timeUp: 'Tiden är ute!',
+    grace: 'Skriv klart – svaren skickas.',
+    sent: 'Svaren är skickade',
+    waitingAll: 'Väntar på alla…',
+    sendFailed: 'Svaren kom inte fram. Försöker igen…',
+    tooLate: 'Tiden tog slut innan svaren kom fram.',
   },
   error: {
     invalid_payload: 'Något gick fel. Försök igen.',

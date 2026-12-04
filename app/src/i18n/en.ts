@@ -33,6 +33,7 @@ export const en: Dictionary = {
     stepper: { increase: 'Increase', decrease: 'Decrease', value: '{label}, {value}' },
     reveal: 'Round {number} of {total}. The letter is {letter}.',
     timeLeft: '{seconds} seconds left',
+    stop: 'STOP! {line} {seconds} seconds left.',
     answering: { field: '{category}, answer {index} of {total}' },
   },
   room: {
@@ -54,6 +55,17 @@ export const en: Dictionary = {
     wrongLetter: "Doesn't start with {letter}",
     next: 'Next',
     offline: 'No connection – your answers are saved on your phone.',
+  },
+  stop: {
+    title: 'STOP!',
+    byPlayer: '{name} pressed STOP!',
+    byYou: 'You pressed STOP!',
+    timeUp: "Time's up!",
+    grace: 'Finish typing – answers are being sent.',
+    sent: 'Answers sent',
+    waitingAll: 'Waiting for everyone…',
+    sendFailed: "Answers didn't arrive. Retrying…",
+    tooLate: 'Time ran out before your answers arrived.',
   },
   error: {
     invalid_payload: 'Something went wrong. Try again.',

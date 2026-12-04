@@ -943,7 +943,7 @@
 ### BJ-176 · STOPP / grace overlay ("Alex tryckte STOPP!")
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-174
 - **Requirements:** FR-034, NFR-PERF-1
 - **Labels:** app · **Track:** APP

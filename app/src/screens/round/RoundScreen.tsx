@@ -1,3 +1,5 @@
+import { View } from 'react-native';
+
 import { StateScreen } from '@/components/StateScreen';
 import { useT } from '@/i18n';
 import type { RoomData } from '@/realtime/roomReducer';
@@ -5,6 +7,7 @@ import { useAnswers } from '@/stores/answers';
 
 import { Answering } from './Answering';
 import { LetterReveal } from './LetterReveal';
+import { StopOverlay } from './StopOverlay';
 import { useAnswerSubmission } from './useAnswerSubmission';
 import { useAutoAdvance } from './useAutoAdvance';
 
@@ -31,13 +34,22 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
     case 'ANSWERING':
     case 'COLLECTING':
       return (
-        <Answering
-          key={snapshot.round?.id}
-          snapshot={snapshot}
-          clockOffsetMs={clockOffsetMs}
-          reconnecting={reconnecting}
-          onStopped={submitNow}
-        />
+        <View style={{ flex: 1 }}>
+          <Answering
+            key={snapshot.round?.id}
+            snapshot={snapshot}
+            clockOffsetMs={clockOffsetMs}
+            reconnecting={reconnecting}
+            onStopped={submitNow}
+          />
+          {snapshot.room.state === 'COLLECTING' ? (
+            <StopOverlay
+              key={`stop-${snapshot.round?.id}`}
+              snapshot={snapshot}
+              clockOffsetMs={clockOffsetMs}
+            />
+          ) : null}
+        </View>
       );
     default:
       return <StateScreen title={t('common.loading')} />;
