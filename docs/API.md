@@ -462,3 +462,7 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   with 0 points, or with the lowest `scoreTotal` of the players already playing when
   `lateJoinScore` is `'lowest'`; someone who already played in this game and rejoins keeps their
   score. `room_full` applies as in the lobby.
+- **Admin (BJ-234).** Not part of the API: the schema `admin` (`open_reports`, `user_history`,
+  `ban_user`, `resolve_report`, audit table `actions`) is usable only by `postgres` and
+  `service_role` (docs/runbooks/moderation.md, OQ-47). A ban makes `create_room` and `join_room`
+  answer `banned` until `banned_until`.

@@ -9,10 +9,9 @@ There is no admin app in MVP: everything happens in the **Supabase dashboard →
 which runs as the `postgres` / service role. The admin views and functions are **not** callable
 from the app (`anon` / `authenticated` are denied, tested in SQL).
 
-> **Status (2026-12-03):** written ahead of the server part. The views and functions below are
-> the names and arguments fixed by BJ-234's acceptance criteria. Reports (BJ-231) and auto-mute
-> (BJ-233) are not on `main` yet. When they land, check the names against the migration and
-> update this file in the same commit if anything differs.
+> The views and functions live in the schema `admin` (BJ-234, migration
+> `20261205130000_bj_admin.sql`). The app's API cannot see that schema at all; only the SQL editor
+> (`postgres`) and the service role can use it (OQ-47).
 
 > Never copy report snapshots, nicknames or user ids out of the dashboard (chat, e-mail,
 > screenshots). They are personal data with a 90-day retention ([PRIVACY.md](../PRIVACY.md), P9).
@@ -31,14 +30,14 @@ from the app (`anon` / `authenticated` are denied, tested in SQL).
 
 ```sql
 -- Oldest first. One row per report with target, reporter, reason, snapshot, room and counts.
-select * from public.admin_open_reports order by created_at limit 50;
+select * from admin.open_reports order by created_at limit 50;
 ```
 
 For a target with several reports, look at the history:
 
 ```sql
 -- All reports about and by the user, previous bans and mutes, account age.
-select * from public.admin_user_history where user_id = '<target uuid>';
+select * from admin.user_history where user_id = '<target uuid>';
 ```
 
 Decide per target using the guide below. Be consistent and proportionate; when in doubt, mute
@@ -57,21 +56,26 @@ rather than ban, and dismiss rather than punish on a single unclear report.
 
 ```sql
 -- status: 'resolved' (action taken) or 'dismissed' (no action). Optionally lift the auto-mute.
-select public.admin_resolve_report('<report uuid>', 'dismissed');
-select public.admin_resolve_report('<report uuid>', 'resolved');
+select admin.resolve_report('<report uuid>', 'dismissed');
+select admin.resolve_report('<report uuid>', 'resolved');
 ```
 
-`admin_resolve_report` can also lift an auto-mute (BJ-234 AC 3). Use that when every open
-report about an **auto-muted** user is dismissed. The exact argument is documented in the
-function's comment in the migration. Afterwards, check with `admin_user_history` that
-`chat_muted_until` is cleared.
+`admin.resolve_report` can also lift an auto-mute (BJ-234 AC 3) with a third argument `true`.
+Use that when every open report about an **auto-muted** user is dismissed:
+
+```sql
+select admin.resolve_report('<report uuid>', 'dismissed', true);  -- also clears chat_muted_until
+```
+
+Afterwards, check with `admin.user_history` that `chat_muted_until` is cleared; the lifted mute is
+logged in its `actions` column.
 
 ## 3. Ban a user
 
 ```sql
 -- Sets profiles.banned_until and logs the action with the reason.
-select public.admin_ban_user('<user uuid>', now() + interval '7 days', 'offensive nickname');
-select public.admin_ban_user('<user uuid>', 'infinity', 'threats');   -- permanent
+select admin.ban_user('<user uuid>', now() + interval '7 days', 'offensive nickname');
+select admin.ban_user('<user uuid>', 'infinity', 'threats');   -- permanent
 ```
 
 Effects: `create_room` and `join_room` fail with `banned`; the app shows "Ditt konto är
@@ -82,7 +86,7 @@ nickname is the problem, §5). Then resolve the report(s) (§2).
 **Unban** (appeal accepted):
 
 ```sql
-select public.admin_ban_user('<user uuid>', now(), 'appeal accepted');
+select admin.ban_user('<user uuid>', now(), 'appeal accepted');
 ```
 
 ## 4. Serious cases

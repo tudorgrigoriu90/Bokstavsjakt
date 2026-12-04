@@ -55,7 +55,7 @@ with the system language set to English.
 | --- | -------------------------------------------------------------------------------------------------- | --------- | ---- | ----- |
 | 3.1 | Chat modes Av / Snabbfraser / Fritext behave as set; Fritext refused when an under-13 player is in |           |      |       |
 | 3.2 | Free text: profanity masked, 120-char limit, 1 message / 2 s                                       |           |      |       |
-| 3.3 | Report a player → confirmation; the report appears in `admin_open_reports` (runbook)               |           |      |       |
+| 3.3 | Report a player → confirmation; the report appears in `admin.open_reports` (runbook)               |           |      |       |
 | 3.4 | Mute hides chat; block prevents joining your rooms                                                 |           |      |       |
 | 3.5 | Admin ban (runbook) → banned user sees the banned state on create/join                             |           |      |       |
 
