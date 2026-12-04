@@ -466,3 +466,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   `ban_user`, `resolve_report`, audit table `actions`) is usable only by `postgres` and
   `service_role` (docs/runbooks/moderation.md, OQ-47). A ban makes `create_room` and `join_room`
   answer `banned` until `banned_until`.
+- **Sweep.** pg_cron job `bj-sweep-rooms` runs `bj.sweep_rooms()` every minute: for every open
+  room it applies presence (timeouts after 5 min, host migration after 30 s, close when empty),
+  then every due transition, and closes LOBBY / GAME_OVER rooms idle for 30 min (no state change
+  in that time). It sends the same broadcasts as a client-driven `advance_room` and is idempotent.
+  The migration enables `pg_cron` when the extension is available (Supabase: Database →
+  Extensions) and schedules the job only when the `cron` schema exists.

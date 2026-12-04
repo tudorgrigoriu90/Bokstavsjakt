@@ -2209,7 +2209,7 @@
 ### BJ-319 · pg_cron every minute: advance or close stale rooms; close idle 30 min
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-182
 - **Requirements:** NFR-REL-4, §6.9, FR-025
 - **Labels:** backend · **Track:** DB

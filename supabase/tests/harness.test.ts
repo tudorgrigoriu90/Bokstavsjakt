@@ -104,9 +104,9 @@ describe('shims', () => {
   it('cron.schedule records jobs by name (upsert) and cron.unschedule removes them', async () => {
     await db.sql(`select cron.schedule('j', '* * * * *', 'select 1')`);
     await db.sql(`select cron.schedule('j', '*/5 * * * *', 'select 2')`);
-    expect(await db.sql('select jobname, schedule, command from cron.job')).toEqual([
-      { jobname: 'j', schedule: '*/5 * * * *', command: 'select 2' },
-    ]);
+    expect(
+      await db.sql(`select jobname, schedule, command from cron.job where jobname = 'j'`),
+    ).toEqual([{ jobname: 'j', schedule: '*/5 * * * *', command: 'select 2' }]);
     expect(await db.sql(`select cron.unschedule('j') as ok`)).toEqual([{ ok: true }]);
     expect(await db.sql(`select cron.unschedule('j') as ok`)).toEqual([{ ok: false }]);
   });
