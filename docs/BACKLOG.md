@@ -814,7 +814,7 @@
 - **Description:** As a player, I want the app to stay in sync with the server even on shaky 4G, so I never see a wrong state (NFR-REL-2).
 - **Acceptance criteria:**
   1. The client subscribes to `room:<id>`; each inbound event is parsed with the protocol schema and invalid ones are dropped.
-  2. Events with `stateVersion` ≤ the current one are ignored; a gap triggers `get_room_snapshot`.
+  2. `state_changed` with `stateVersion` ≤ the current one is ignored, other events below it are ignored; a gap triggers `get_room_snapshot` (rules in `docs/API.md` §4).
   3. Reconnect uses exponential backoff with jitter (1 s → max 30 s) and refetches the full snapshot.
   4. Countdowns are computed from server timestamps and a clock offset from `serverNow`; no timer-driven outbound messages exist.
   5. Room state lives in a Zustand store with pure reducers.

@@ -279,8 +279,19 @@ Message budget (NFR-PERF-4, BJ-312, [CAPACITY.md](CAPACITY.md)):
 - `chat` and `reaction` together are capped at 1 event per second per room, in addition to the
   per-user limits; `send_chat` / `send_reaction` beyond the room cap fail with `rate_limited`.
 
-A client that receives `stateVersion > known + 1` (a gap) re-fetches `get_room_snapshot`. Messages
-with `stateVersion < known` are ignored.
+Versioning: the server bumps `stateVersion` only on state transitions / lobby changes
+(`state_changed`) and on player joins/leaves (`player_joined`, `player_left`). Every other event
+(`stop_pressed`, `review_progress`, `chat`, `reaction`) is sent at the current version.
+
+The client (`app/src/realtime/roomReducer.ts`) applies these rules:
+
+- `state_changed` is applied when its version is newer than the known one, otherwise ignored.
+- Any other event with `stateVersion < known` is stale and ignored.
+- `stateVersion > known + 1` (a gap) re-fetches `get_room_snapshot`.
+- `stateVersion = known + 1` is accepted only for `player_joined` / `player_left` (their own
+  bump); for any other event it means a missed message and also re-fetches the snapshot.
+- `player_joined` / `player_left` at the known version (sent right after a `state_changed` with
+  the same version) are applied idempotently.
 
 ## 5. Error codes
 
