@@ -1,0 +1,233 @@
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import { useToasts } from '@/components/Toast';
+import { useRoom } from '@/stores/room';
+
+import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
+import { ME, NEWCOMER, OTHER, ROOM_ID, roomEvent, stateSnapshot } from '../../../test/room';
+import type { ReviewGroup } from './ReviewCard';
+import { Validation } from './Validation';
+
+const NOW = Date.parse('2026-12-01T18:02:00.000Z');
+const ROUND_ID = 'c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f';
+const GHOST = '11111111-2222-4333-8444-555555555555';
+
+const group = (over: Partial<ReviewGroup> & { key: string }): ReviewGroup => ({
+  display: over.key,
+  userIds: [OTHER],
+  knownWord: false,
+  autoInvalid: null,
+  ...over,
+});
+
+const GROUPS: ReviewGroup[] = [
+  group({ key: 'örebro', display: 'Örebro', userIds: [ME, OTHER], knownWord: true }),
+  group({ key: 'ölstad', display: 'Ölstad', userIds: [OTHER] }),
+  group({ key: 'oslo', display: 'Oslo', userIds: [NEWCOMER], autoInvalid: 'wrong_letter' }),
+  group({ key: '****#1', display: '****', userIds: [GHOST], autoInvalid: 'profanity' }),
+  group({
+    key: 'östra',
+    display: 'Östra',
+    userIds: [OTHER, NEWCOMER, GHOST, ME, '22222222-3333-4444-8555-666666666666'],
+  }),
+];
+
+function validating(
+  over: { reviewTimer?: 0 | 10 | 20 | 30; isHost?: boolean; done?: boolean } = {},
+) {
+  const base = stateSnapshot('VALIDATING');
+  return stateSnapshot('VALIDATING', {
+    serverNow: new Date(NOW).toISOString(),
+    room: { settings: { ...base.room.settings, reviewTimer: over.reviewTimer ?? 20 } },
+    me: { isHost: over.isHost ?? true, reviewDoneForCurrent: over.done ?? false },
+    round: {
+      reviewCategoryIndex: 0,
+      reviewDeadlineAt: new Date(NOW + 20_000).toISOString(),
+      reviewDoneCount: 1,
+      eligibleReviewers: 3,
+    },
+  });
+}
+
+async function show(
+  handlers: Record<string, (p: unknown) => unknown> = {},
+  snapshot = validating(),
+) {
+  const fake = fakeSupabase({
+    get_review: () => ({ categoryIndex: 0, groups: GROUPS }),
+    ...handlers,
+  });
+  const view = await render(<Validation snapshot={snapshot} clockOffsetMs={0} />);
+  await screen.findByText('Örebro');
+  return { fake, view };
+}
+
+const toggle = (text: string) => screen.getByRole('switch', { name: `Rapportera ${text}` });
+
+beforeEach(() => jest.useFakeTimers({ now: NOW }));
+afterEach(() => {
+  jest.useRealTimers();
+  useRoom.getState().leave();
+  useToasts.setState({ current: null });
+  resetStores();
+});
+
+describe('Validation (BJ-183)', () => {
+  it('shows the category header, grouped answers, badges and the done counter', async () => {
+    const { fake } = await show();
+    expect(fake.rpc).toHaveBeenCalledWith('get_review', {
+      p: { roomId: ROOM_ID, roundId: ROUND_ID, categoryIndex: 0 },
+    });
+    expect(screen.getByRole('header', { name: 'Stad 1/4' })).toBeOnTheScreen();
+    expect(screen.getByTestId('time-left')).toHaveTextContent('0:20');
+    expect(screen.getByText('Tryck på svar som inte räknas.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Örebro, av Saga och Saga#2, känt ord')).toBeOnTheScreen();
+    expect(screen.getByText('×2')).toBeOnTheScreen();
+    expect(screen.getByText('Känt ord')).toBeOnTheScreen();
+    expect(screen.getAllByText('(ditt svar)')).toHaveLength(2);
+    expect(screen.getByText('Fel bokstav')).toBeOnTheScreen();
+    expect(screen.getByText('Dolt ord')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Dolt ord, av Tidigare spelare')).toBeOnTheScreen();
+    expect(screen.getByText('+2')).toBeOnTheScreen();
+    expect(screen.getByText('1/3 klara')).toBeOnTheScreen();
+  });
+
+  it('offers Rapportera only on others’ valid answers', async () => {
+    await show();
+    expect(screen.getAllByRole('switch')).toHaveLength(1);
+    expect(toggle('Ölstad')).toBeOnTheScreen();
+    expect(screen.queryByRole('switch', { name: 'Rapportera Örebro' })).toBeNull();
+    expect(screen.queryByRole('switch', { name: 'Rapportera Oslo' })).toBeNull();
+  });
+
+  it('toggles reports and sends them in one submit_reviews on Klar', async () => {
+    const { fake } = await show({ submit_reviews: () => ({ doneCount: 2, eligible: 3 }) });
+    await fireEvent.press(toggle('Ölstad'));
+    expect(toggle('Ölstad')).toBeChecked();
+    expect(screen.getByText(/Rapporterad/)).toBeOnTheScreen();
+    await fireEvent.press(toggle('Ölstad'));
+    expect(toggle('Ölstad')).not.toBeChecked();
+    await fireEvent.press(toggle('Ölstad'));
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+    expect(fake.rpc).toHaveBeenCalledWith('submit_reviews', {
+      p: { roomId: ROOM_ID, roundId: ROUND_ID, categoryIndex: 0, reportedUserIds: [OTHER] },
+    });
+    expect(screen.getByText('Väntar på de andra… (2/3)')).toBeOnTheScreen();
+    expect(screen.getByText('2/3 klara')).toBeOnTheScreen();
+    expect(toggle('Ölstad')).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Klar' })).toBeNull();
+  });
+
+  it('takes the coalesced counter from review_progress (jumps, never back)', async () => {
+    const snapshot = validating();
+    fakeSupabase({ get_review: () => ({ categoryIndex: 0, groups: GROUPS }) });
+    useRoom.getState().receiveSnapshot(snapshot);
+    function Live() {
+      const data = useRoom((s) => s.data);
+      return data ? <Validation snapshot={data.snapshot} clockOffsetMs={0} /> : null;
+    }
+    await render(<Live />);
+    await screen.findByText('Örebro');
+    const v = snapshot.room.stateVersion;
+    await act(async () => {
+      useRoom
+        .getState()
+        .receiveEvent(
+          roomEvent('review_progress', v, { categoryIndex: 0, doneCount: 3, eligible: 3 }),
+        );
+    });
+    expect(screen.getByText('3/3 klara')).toBeOnTheScreen();
+  });
+
+  it('locks when the screen already closed (too_late) and toasts other errors', async () => {
+    let code = 'rate_limited';
+    await show({
+      submit_reviews: () => {
+        throw rpcFailure(code);
+      },
+    });
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+    expect(useToasts.getState().current?.text).toBe(
+      'Lugn i stormen! Vänta en stund och försök igen.',
+    );
+    code = 'too_late';
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+    expect(screen.getByText('Väntar på de andra… (1/3)')).toBeOnTheScreen();
+  });
+
+  it('shows the done state from the snapshot after a reconnect', async () => {
+    await show({}, validating({ done: true }));
+    expect(screen.getByText('Väntar på de andra… (1/3)')).toBeOnTheScreen();
+  });
+
+  it('"Värden går vidare": no timer, the host moves on after Klar', async () => {
+    const next = stateSnapshot('VALIDATING', { room: { stateVersion: 20 } });
+    const { fake } = await show(
+      { submit_reviews: () => ({ doneCount: 1, eligible: 3 }), advance_room: () => next },
+      validating({ reviewTimer: 0 }),
+    );
+    expect(screen.queryByTestId('time-left')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa kategori' }));
+    expect(fake.rpc).toHaveBeenCalledWith('advance_room', {
+      p: { roomId: ROOM_ID, expectedVersion: 12 },
+    });
+    expect(useRoom.getState().data?.snapshot.room.stateVersion).toBe(20);
+  });
+
+  it('host advance failure shows a toast', async () => {
+    await show(
+      {
+        advance_room: () => {
+          throw rpcFailure('not_host');
+        },
+      },
+      validating({ reviewTimer: 0, done: true }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa kategori' }));
+    expect(useToasts.getState().current?.text).toBe('Bara värden kan göra det.');
+  });
+
+  it('guests wait for the host in "Värden går vidare"', async () => {
+    await show({}, validating({ reviewTimer: 0, isHost: false, done: true }));
+    expect(screen.getByText('Värden går vidare när alla är klara.')).toBeOnTheScreen();
+  });
+
+  it('loading, empty and error states', async () => {
+    let calls = 0;
+    let reject: (e: unknown) => void = () => undefined;
+    fakeSupabase({
+      get_review: () => {
+        calls += 1;
+        if (calls === 1) return new Promise((_r, j) => (reject = j));
+        return { categoryIndex: 0, groups: [] };
+      },
+    });
+    await render(<Validation snapshot={validating()} clockOffsetMs={0} />);
+    expect(screen.getByTestId('review-loading')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Klar' })).toBeDisabled();
+    await act(async () => reject(rpcFailure('answers_hidden')));
+    expect(screen.getByText('Svaren visas när omgången är slut.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Försök igen' }));
+    expect(await screen.findByText('Ingen svarade i den här kategorin.')).toBeOnTheScreen();
+  });
+
+  it('ignores an answer for a screen that is gone and copes without a round', async () => {
+    let resolve: (v: unknown) => void = () => undefined;
+    let reject: (v: unknown) => void = () => undefined;
+    fakeSupabase({ get_review: () => new Promise((r, j) => ((resolve = r), (reject = j))) });
+    const view = await render(<Validation snapshot={validating()} clockOffsetMs={0} />);
+    await view.unmount();
+    await act(async () => resolve({ categoryIndex: 0, groups: [] }));
+    await act(async () => reject(rpcFailure('network')));
+    await render(
+      <Validation snapshot={stateSnapshot('VALIDATING', { round: null })} clockOffsetMs={0} />,
+    );
+    expect(screen.getByText('0/0 klara')).toBeOnTheScreen();
+  });
+
+  it('shows no Pro or store text (FR-124)', async () => {
+    await show();
+    expect(screen.queryByText(/Pro|Butik|Köp/)).toBeNull();
+  });
+});

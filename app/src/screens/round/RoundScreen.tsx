@@ -8,6 +8,7 @@ import { useAnswers } from '@/stores/answers';
 import { Answering } from './Answering';
 import { LetterReveal } from './LetterReveal';
 import { StopOverlay } from './StopOverlay';
+import { Validation } from './Validation';
 import { useAnswerSubmission } from './useAnswerSubmission';
 import { useAutoAdvance } from './useAutoAdvance';
 
@@ -50,6 +51,10 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
             />
           ) : null}
         </View>
+      );
+    case 'VALIDATING':
+      return (
+        <Validation snapshot={snapshot} clockOffsetMs={clockOffsetMs} reconnecting={reconnecting} />
       );
     default:
       return <StateScreen title={t('common.loading')} />;
