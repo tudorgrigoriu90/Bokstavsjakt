@@ -1169,7 +1169,7 @@
 ### BJ-204 · Saved sets UI: save current, name, edit, reuse
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (Sparade panel done; mounted in the picker by BJ-201)
 - **Depends on:** BJ-201, BJ-203
 - **Requirements:** FR-062, FR-121, FR-124
 - **Labels:** app, pro · **Track:** APP
