@@ -1505,7 +1505,7 @@
 ### BJ-233 · Auto chat-mute 24 h at ≥ 3 distinct reporters in 24 h
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-231
 - **Requirements:** FR-093
 - **Labels:** backend · **Track:** DB

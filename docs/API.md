@@ -441,3 +441,7 @@ with `stateVersion < known` are ignored.
   settings and present players, deletes the finished game's rounds and answers, resets
   `scoreTotal`, `currentRound` and the used-letter pool, seats waiting players and publishes LOBBY
   (`stateVersion + 1`, one `state_changed`).
+- **Auto-mute (BJ-233).** Reports from ≥ 3 distinct reporters about one user within a sliding
+  24 h (dismissed reports excluded) set `chat_muted_until = now + 24 h` and move those reports to
+  `pending_review`. A running mute is neither extended nor shortened; after it ends, a new wave
+  mutes again. `send_chat` answers `chat_muted` while it runs.
