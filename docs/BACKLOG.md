@@ -539,7 +539,7 @@
 ### BJ-135 · Age confirmation (13+) and its effects on chat/public rooms
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (app done; server room chat-mode rules done, send_chat age check lands with BJ-221)
+- **Status:** DONE
 - **Depends on:** BJ-133
 - **Requirements:** FR-005, LEG-2, FR-080
 - **Labels:** app, backend · **Track:** APP+DB
@@ -1403,7 +1403,7 @@
 ### BJ-221 · `send_chat` RPC: ephemeral broadcast, 120 chars, filter, 1 msg / 2 s, not during answering, age gate, global mute
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-220, BJ-233
 - **Requirements:** FR-080, FR-082, FR-083, NFR-SEC-5, LEG-3
 - **Labels:** backend · **Track:** DB

@@ -477,3 +477,12 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   switching the flag off drops every open `free` room to `phrases` with one `state_changed`.
   Quick-phrase ids and reaction emoji are the content sets (`app_config.quick_phrases`,
   `reaction_emoji`).
+- **Chat and reactions (BJ-221).** Broadcast only (`chat` / `reaction` at the current version),
+  never stored. Checks in order: payload (exactly one of `text` / `phraseId`; `text` 1–120
+  characters and not only spaces, `{"field": "text"}`; unknown `phraseId` / `emoji` with
+  `{"field": …}`), `not_member`, `wrong_state` (ANSWERING or CLOSED), `chat_off`, `chat_muted`
+  (chat only: reactions are a fixed set, OQ-49), `phrases_only` (free text unless the room is
+  `free`, the `freeTextChat` flag is on and the sender is 13+ confirmed), then the limits:
+  1 chat and 1 reaction per 2 s per user (`rate_limited` `{"action": "chat" | "reaction"}`) and
+  1 chat-or-reaction event per second per room (`{"action": "room"}`). Rejected calls do not
+  count. Profanity in text is masked `****` with the room language's list. `sentAt` is server time.
