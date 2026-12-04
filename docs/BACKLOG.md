@@ -1387,7 +1387,7 @@
 ### BJ-220 · Chat modes (Av / Snabbfraser / Fritext) + ≥ 20 quick phrases data
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (content done)
+- **Status:** DONE
 - **Depends on:** BJ-152
 - **Requirements:** FR-080, FR-081
 - **Labels:** backend, content · **Track:** CONTENT+DB

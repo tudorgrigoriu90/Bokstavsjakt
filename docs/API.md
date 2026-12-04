@@ -472,3 +472,8 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   in that time). It sends the same broadcasts as a client-driven `advance_room` and is idempotent.
   The migration enables `pg_cron` when the extension is available (Supabase: Database →
   Extensions) and schedules the job only when the `cron` schema exists.
+- **Chat modes (BJ-220).** `chatMode` defaults to `phrases`. `free` also needs the
+  `flags.freeTextChat` kill switch on (otherwise `invalid_settings` `{"field": "chatMode"}`);
+  switching the flag off drops every open `free` room to `phrases` with one `state_changed`.
+  Quick-phrase ids and reaction emoji are the content sets (`app_config.quick_phrases`,
+  `reaction_emoji`).
