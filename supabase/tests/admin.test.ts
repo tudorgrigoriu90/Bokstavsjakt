@@ -73,6 +73,7 @@ describe('admin.open_reports', () => {
     const b = await db.createUser({ nickname: 'Bo' });
     db.clock.set('2026-12-01T10:00:00Z');
     await report(a, target, 'chat', 'elak text');
+    db.clock.set('2026-12-01T10:01:00Z');
     await report(b, target, 'nickname');
     const rows = await openReports(target);
     expect(rows).toMatchObject([
