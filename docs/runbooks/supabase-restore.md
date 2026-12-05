@@ -39,8 +39,9 @@ Symptoms: every RPC fails, the CI usage check fails, the dashboard shows the pro
      runs within minutes.
    - Check that today's daily challenge exists:
      `select * from public.daily_challenges where date = (now() at time zone 'Europe/Stockholm')::date;`
-     If it is missing (the job did not run while paused), call the creation function once (see
-     the daily-challenge story's migration for its name) and re-check.
+     If it is missing (the job did not run while paused), run the hourly job once by hand:
+     `select bj.daily_job();` (job `bj-daily`, BJ-212). It creates today and tomorrow and freezes
+     the results of past days. `get_daily` also creates today's challenge on first use.
    - Open the app on a device: create a room, join from a second device, play one round.
 5. Note the incident (date, duration, cause) in the release log / `docs/OPEN-QUESTIONS.md` if
    something must change.

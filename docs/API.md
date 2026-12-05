@@ -486,3 +486,14 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   1 chat and 1 reaction per 2 s per user (`rate_limited` `{"action": "chat" | "reaction"}`) and
   1 chat-or-reaction event per second per room (`{"action": "room"}`). Rejected calls do not
   count. Profanity in text is masked `****` with the room language's list. `sentAt` is server time.
+- **Daily challenge (BJ-212).** One challenge per Europe/Stockholm day (letter from the sv default
+  pool, 8 library categories with a dictionary and ≥ 3 words on that letter), created by the
+  hourly `bj-daily` job or on the first `get_daily`. `submit_daily`: `answers[i]` is the answer
+  for category `i` (at most 8, each ≤ 40 code points, else `invalid_payload`
+  `{"field": "answers"}`; a malformed date is `{"field": "date"}`). An answer is valid iff its
+  normalised form starts with the letter and is in the category's dictionary. Points per valid
+  answer from the share of the day's players with the same answer in that category: < 5 % → 10,
+  5–20 % (inclusive) → 7, > 20 % → 4. `total`, `rank` (competition ranking: ties share a rank)
+  and `players` are live during the day and frozen after it ends. The same `idempotencyKey`
+  returns the stored result (also after midnight); another attempt is `already_played`; a date
+  other than today is `wrong_day`.

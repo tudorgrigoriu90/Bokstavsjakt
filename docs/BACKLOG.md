@@ -1257,7 +1257,7 @@
 ### BJ-212 · Daily challenge server: daily generation (pg_cron), one attempt, rarity scoring 10/7/4, final at day end
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-211
 - **Requirements:** FR-070, FR-071, NFR-REL-7, NFR-SEC-2
 - **Labels:** backend · **Track:** DB
