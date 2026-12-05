@@ -1610,7 +1610,7 @@
 ### BJ-251 · Delete my data (≤ 2 taps): `delete_my_data` RPC + auth revoke + integration tests
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (server done)
 - **Depends on:** BJ-250
 - **Requirements:** FR-111, NFR-PRIV-5, LEG-1, NFR-PRIV-3
 - **Labels:** backend, privacy · **Track:** DB+APP

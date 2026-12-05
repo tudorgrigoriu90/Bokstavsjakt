@@ -517,3 +517,11 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   `player_stats` (not deleted with game content; deleted with the account). `get_my_stats`
   returns `Stats` without `extended` (Pro, BJ-272): `averageRoundPoints` has one decimal and
   `mostUsedLetter` is the most played letter (ties: lowest code point), `null` before any game.
+- **Delete my data (BJ-251).** `delete_my_data` first leaves every room the caller is in, the
+  same way `leave_room` does (the crown passes on and `player_left` is broadcast). Rooms the
+  caller still hosts with nobody else seated are deleted, and the caller's id is removed from
+  other rooms' rounds. It then deletes the reports they authored, their rate-limit, idempotency
+  and entitlement-log rows, and finally the auth user. The cascade removes the profile, stats,
+  streak, saved sets, blocks, entitlements, daily answers, co-player pairs and reports about the
+  caller. Afterwards no row in `public`, `admin` or `auth` mentions the id (integration test).
+  Count aggregates without user ids stay. The client must sign out and clear local storage.
