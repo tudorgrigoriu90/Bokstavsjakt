@@ -2329,6 +2329,118 @@
 
 ---
 
+## BJ-E20 · Brand: Kubi
+
+> Goal: the app is called **Kubi**, with Kubi the letter cube as mascot (owner decision 2026-12-05, OQ-62).
+
+### BJ-338 · Rename the app to Kubi (display name, texts, web, store draft); internal ids unchanged
+
+- **Type:** Story · **Priority:** High · **Phase:** 1.1 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-250
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** brand, app, web · **Track:** APP+DOCS
+- **Description:** As a player, I want one short, memorable name everywhere, so I can find and recommend the game.
+- **Acceptance criteria:**
+  1. The app display name (app.json `name`), every user-visible text in sv/ro i18n, share texts, the Pages site titles and the store listing draft say "Kubi" (e.g. "Kubi Pro", "Spela Kubi med mig!").
+  2. Package id, URL scheme, Supabase project, repo and Pages path stay unchanged until the trademark check (BJ-300) clears the name; the change list for them is written down in docs/OPEN-QUESTIONS.md OQ-62.
+  3. No "Bokstavsjakt" remains in user-visible strings; a test guards it.
+- **Tests (write first):** i18n scan test that no user-visible string contains the old name; existing text tests updated.
+- **Definition of Done:** §14.7
+
+### BJ-339 · Kubi mascot and the letter-reveal animation (laugh, spin, land on the letter)
+
+- **Type:** Story · **Priority:** High · **Phase:** 1.1 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-173, BJ-338
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** brand, app, design · **Track:** APP+CONTENT
+- **Description:** As a player, I want Kubi to draw the letter with a little show, so every round starts with a moment of suspense.
+- **Acceptance criteria:**
+  1. Kubi is an original SVG character (a rounded letter cube with a face; Dala palette), with at least the poses idle, laugh and wink; its licence entry is "original" in docs/LICENSES.md.
+  2. Letter reveal: Kubi laughs, starts to spin while its faces flick through letters from the room pool (incl. Å Ä Ö), slows down and stops on the face showing the round letter, which pops; the show ends within the existing reveal window (≤ 2 s, never delaying the server clock) and a tap skips to the end.
+  3. Reduced motion: no spin; Kubi winks and the letter fades in (≤ 300 ms). Screen readers still hear "Omgång n av m. Bokstaven är X." once; the reveal sound plays on landing.
+  4. Kubi also appears on the onboarding start, empty states (lobby "Bjud in dina vänner!") and as the app icon / adaptive icon.
+  5. No new animation dependency unless justified in the commit body (react-native Animated and react-native-svg are available).
+- **Tests (write first):** Component tests with fake timers for the sequence, skip, reduced motion and the announcement; the a11y audit includes the new states.
+- **Definition of Done:** §14.7
+
+## BJ-E21 · Kubi Club (later version)
+
+> Goal: recurring revenue from returning players through a subscription that adds fresh value every month. Not in the current release (owner decision 2026-12-05); Pro stays a one-time purchase for hosts.
+
+### BJ-340 · Club model decision: ADR + PRD update (29 kr/month, 199 kr/year; Pro stays one-time)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-301
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** monetisation, docs · **Track:** DOCS
+- **Description:** As the owner, I want the subscription model written down before it is built, so prices, entitlements and promises are consistent.
+- **Acceptance criteria:**
+  1. An ADR describes the two layers (Pro one-time for hosts, Club subscription for returning players), what Club includes, and the store / RevenueCat products.
+  2. PRD §8.3 and FR-120 are updated; server entitlements gain an expiry for subscriptions.
+- **Tests (write first):** Docs checks (links, backlog traceability).
+- **Definition of Done:** §14.7
+
+### BJ-341 · Club: monthly themed category drop
+
+- **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-340
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** monetisation, content · **Track:** CONTENT+DB+APP
+- **Description:** As a Club member, I want a new themed pack every month, so the game stays fresh.
+- **Acceptance criteria:**
+  1. A new pack goes live on the 1st of each month for Club members; non-members see a preview.
+  2. Packs pass the profanity filter and have dictionaries.
+- **Tests (write first):** Entitlement tests for active and expired Club; content vector tests.
+- **Definition of Done:** §14.7
+
+### BJ-342 · Club: daily-challenge leagues and seasons (Bronze → Diamond)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-340, BJ-214
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** monetisation, daily · **Track:** DB+APP
+- **Description:** As a Club member, I want to climb a league each season, so I have a reason to come back daily.
+- **Acceptance criteria:**
+  1. Seasons reset ranks; promotion and relegation are computed server-side.
+  2. Free players keep the normal daily leaderboard.
+- **Tests (write first):** SQL tests for promotion, relegation and season reset.
+- **Definition of Done:** §14.7
+
+### BJ-343 · Club: private friend and office leagues
+
+- **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-342
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** monetisation, social · **Track:** DB+APP
+- **Description:** As a group of friends or colleagues, we want our own league, so we compete with people we know.
+- **Acceptance criteria:**
+  1. A member creates a league with an invite code; members see a weekly table.
+  2. Leagues respect blocks and the moderation rules.
+- **Tests (write first):** SQL and app tests for create, join, leave and the weekly table.
+- **Definition of Done:** §14.7
+
+### BJ-344 · Club: streak shield, extended stats and the yearly "Wrapped"
+
+- **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-340, BJ-272
+- **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
+- **Labels:** monetisation, stats · **Track:** DB+APP
+- **Description:** As a Club member, I want my streak protected and a shareable year in review, so my progress feels valued.
+- **Acceptance criteria:**
+  1. Two streak shields per month; a missed day uses one automatically.
+  2. A December "Wrapped" summary is shareable and reveals no other player’s answers or nicknames.
+- **Tests (write first):** Streak and Wrapped tests (server-side numbers, share text contents).
+- **Definition of Done:** §14.7
+
+---
+
 ## Phase summary
 
 Keys are listed in a valid build order (each story after all its dependencies; ties by key).
