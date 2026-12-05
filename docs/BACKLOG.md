@@ -2285,7 +2285,7 @@
 ### BJ-322 · Performance checks: cold start budget, virtualised lists, 60 fps notes
 
 - **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (lists virtualised and guarded by test/perf; device cold-start and fps measurements pending, QA-CHECKLIST §10)
 - **Depends on:** BJ-191
 - **Requirements:** NFR-PERF-2, NFR-PERF-3
 - **Labels:** perf · **Track:** APP

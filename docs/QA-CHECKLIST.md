@@ -120,3 +120,19 @@ with the system language set to English.
 | 9.2 | **Å is not A:** letter A, a player answers "Åmål" for Stad → automatically invalid "fel bokstav", not reportable                                                          |           |      |       |
 | 9.3 | **Server-enforced Pro limit:** a host without Pro cannot open a 50-player room (UI stops at 10; a forged request is rejected `pro_required` — see the SQL test)           |           |      |       |
 | 9.4 | **No lost answers:** type 5 answers, kill the app, reopen before the deadline → the 5 answers are restored and submitted at round end                                     |           |      |       |
+
+## 10. Performance (NFR-PERF-2, NFR-PERF-3, BJ-322)
+
+Measure on the mid-range device from "Devices" with a **release** build (`android-release.yml`
+artifact), not a debug or Expo Go build. Write the measured number in Notes.
+
+Automated already: `app/test/perf/lists.test.tsx` fails if the lobby, validation, round-results
+or game-over list stops being virtualised with 50 players, or if the answering screen starts
+rendering per-player UI.
+
+| #    | Check                                                                                                                                                                                                                                      | Pass/Fail | Date | Notes |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ---- | ----- |
+| 10.1 | Cold start ≤ 3 s to an interactive Home: force-stop, then `adb shell am start -W -n se.bokstavsjakt.app/.MainActivity` (TotalTime), and confirm the Home buttons respond; median of 5                                                      |           |      |       |
+| 10.2 | Room as full as possible (Pro host, 50 slots; join from every phone/emulator available, record the player count in Notes): answering holds 60 fps while typing, per Developer options → Profile HWUI rendering (bars under the green line) |           |      |       |
+| 10.3 | Same room: scroll the validation list and the lobby/results/game-over lists quickly; no dropped-frame bursts, no blank rows that persist                                                                                                   |           |      |       |
+| 10.4 | Android Studio profiler (or `adb shell dumpsys gfxinfo se.bokstavsjakt.app`): janky frames < 5 % over one full round                                                                                                                       |           |      |       |
