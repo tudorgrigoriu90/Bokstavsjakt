@@ -90,7 +90,7 @@ export const ro: PartialDictionary = {
       wrongLetter: 'literă greșită',
       reported: 'raportat {count}/{total}',
       profanity: 'cuvânt ascuns',
-      host: 'decizia gazdei',
+      host: 'Gazda a respins',
       hostApproved: 'Gazda a aprobat',
     },
     didNotSubmit: 'Niciun răspuns n-a ajuns în această rundă.',

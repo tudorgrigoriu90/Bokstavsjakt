@@ -104,6 +104,14 @@ export const sv = {
     empty: 'Ingen svarade i den här kategorin.',
     hostMovesOn: 'Värden går vidare när alla är klara.',
     hostNext: 'Nästa kategori',
+    host: {
+      approve: 'Godkänn',
+      reject: 'Underkänn',
+      approveA11y: 'Godkänn {text}',
+      rejectA11y: 'Underkänn {text}',
+      approved: 'Värden godkände',
+      rejected: 'Värden underkände',
+    },
     outcome: {
       summary: '{category}: {valid}, {invalid}',
       validCount_one: '{count} giltigt',
@@ -135,7 +143,7 @@ export const sv = {
       wrongLetter: 'fel bokstav',
       reported: 'rapporterad {count}/{total}',
       profanity: 'dolt ord',
-      host: 'värdens beslut',
+      host: 'Värden underkände',
       hostApproved: 'Värden godkände',
     },
     didNotSubmit: 'Inga svar kom fram den här omgången.',

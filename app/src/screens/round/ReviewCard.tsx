@@ -27,6 +27,11 @@ export interface ReviewCardProps {
   reported: boolean;
   locked: boolean;
   onToggle: (key: string) => void;
+  /** Host override (BJ-184): the host may approve or reject others' disputed answers. */
+  hostCanDecide?: boolean;
+  /** The host's override for this group: true approved, false rejected, null none. */
+  hostDecision?: boolean | null;
+  onHostDecide?: (group: ReviewGroup, valid: boolean | null) => void;
 }
 
 /**
@@ -41,6 +46,9 @@ export const ReviewCard = memo(function ReviewCard({
   reported,
   locked,
   onToggle,
+  hostCanDecide = false,
+  hostDecision = null,
+  onHostDecide,
 }: ReviewCardProps) {
   const t = useT();
   const { colors, spacing, radius, border } = useTheme();
@@ -113,7 +121,51 @@ export const ReviewCard = memo(function ReviewCard({
             {t('review.yours')}
           </Text>
         ) : null}
+        {reportable && hostDecision !== null ? (
+          <Badge
+            variant="override"
+            label={hostDecision ? t('review.host.approved') : t('review.host.rejected')}
+          />
+        ) : null}
       </View>
+      {reportable && hostCanDecide && onHostDecide ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {([true, false] as const).map((valid) => {
+            const selected = hostDecision === valid;
+            return (
+              <Pressable
+                key={String(valid)}
+                accessibilityRole="button"
+                accessibilityLabel={t(
+                  valid ? 'review.host.approveA11y' : 'review.host.rejectA11y',
+                  {
+                    text: group.display,
+                  },
+                )}
+                accessibilityState={{ selected }}
+                onPress={() => onHostDecide(group, selected ? null : valid)}
+                style={{
+                  minHeight: 48,
+                  justifyContent: 'center',
+                  paddingHorizontal: spacing.md,
+                  borderRadius: radius.pill,
+                  borderWidth: selected ? border.thick : border.thin,
+                  borderColor: selected ? colors.text : colors.outline,
+                  backgroundColor: selected ? colors.surfaceAlt : colors.surface,
+                }}
+              >
+                <Text variant="label">
+                  {
+                    valid
+                      ? `✓ ${t('review.host.approve')}` /* i18n-ignore: check glyph */
+                      : `✕ ${t('review.host.reject')}` /* i18n-ignore: cross glyph */
+                  }
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
       {reportable ? (
         <Pressable
           accessibilityRole="switch"

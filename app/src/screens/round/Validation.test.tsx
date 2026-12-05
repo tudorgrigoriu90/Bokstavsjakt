@@ -306,3 +306,90 @@ describe('outcome flash after each category (BJ-183 AC4)', () => {
     expect(screen.queryByTestId('outcome-flash')).toBeNull();
   });
 });
+
+describe('host override (BJ-184)', () => {
+  const PAIR = group({ key: 'kalmar', display: 'Kalmar', userIds: [OTHER, NEWCOMER] });
+
+  function overrideRoom(over: { isHost?: boolean; hostOverride?: boolean; done?: boolean } = {}) {
+    const snap = validating({ isHost: over.isHost ?? true, done: over.done ?? false });
+    return {
+      ...snap,
+      room: {
+        ...snap.room,
+        settings: { ...snap.room.settings, hostOverride: over.hostOverride ?? true },
+      },
+    };
+  }
+
+  const overrides = (rpc: jest.Mock) => rpc.mock.calls.filter(([n]) => n === 'host_override');
+
+  it('lets the host approve, reject and clear a disputed answer, even after Klar', async () => {
+    const { fake } = await show(
+      {
+        get_review: () => ({ categoryIndex: 0, groups: GROUPS }),
+        host_override: () => ({ ok: true }),
+      },
+      overrideRoom({ done: true }),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Godkänn Ölstad' }));
+    expect(overrides(fake.rpc)).toEqual([
+      [
+        'host_override',
+        { p: { roomId: ROOM_ID, roundId: ROUND_ID, categoryIndex: 0, userId: OTHER, valid: true } },
+      ],
+    ]);
+    expect(screen.getByRole('button', { name: 'Godkänn Ölstad' })).toBeSelected();
+    expect(screen.getByText('Värden godkände')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Underkänn Ölstad' }));
+    expect(overrides(fake.rpc)[1]?.[1]).toMatchObject({ p: { valid: false } });
+    expect(screen.getByText('Värden underkände')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Underkänn Ölstad' }));
+    expect(overrides(fake.rpc)[2]?.[1]).toMatchObject({ p: { valid: null } });
+    expect(screen.queryByText('Värden underkände')).toBeNull();
+  });
+
+  it('overrides every player behind a shared answer', async () => {
+    const { fake } = await show(
+      {
+        get_review: () => ({ categoryIndex: 0, groups: [...GROUPS, PAIR] }),
+        host_override: () => ({ ok: true }),
+      },
+      overrideRoom(),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Underkänn Kalmar' }));
+    expect(overrides(fake.rpc).map(([, a]) => (a as { p: { userId: string } }).p.userId)).toEqual([
+      OTHER,
+      NEWCOMER,
+    ]);
+  });
+
+  it('is offered only to the host, only with the setting, never on own or auto-invalid answers', async () => {
+    await show({}, overrideRoom());
+    expect(screen.getByRole('button', { name: 'Godkänn Ölstad' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Godkänn Örebro' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Godkänn Oslo' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Godkänn ****' })).toBeNull();
+    await show({}, overrideRoom({ isHost: false }));
+    expect(screen.queryByRole('button', { name: 'Godkänn Ölstad' })).toBeNull();
+    await show({}, overrideRoom({ hostOverride: false }));
+    expect(screen.queryByRole('button', { name: 'Godkänn Ölstad' })).toBeNull();
+  });
+
+  it('undoes the choice and explains a refused override', async () => {
+    await show(
+      {
+        host_override: () => {
+          throw rpcFailure('wrong_state');
+        },
+      },
+      overrideRoom(),
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Godkänn Ölstad' }));
+    await act(async () => undefined);
+    expect(screen.getByRole('button', { name: 'Godkänn Ölstad' })).not.toBeSelected();
+    expect(screen.queryByText('Värden godkände')).toBeNull();
+    expect(useToasts.getState().current?.text).toBe('Spelet har redan gått vidare.');
+  });
+});

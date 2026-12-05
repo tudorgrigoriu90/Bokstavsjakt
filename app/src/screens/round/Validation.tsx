@@ -56,6 +56,11 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
   const [done, setDone] = useState<{ key: string; count: number } | null>(null);
   const [sending, setSending] = useState(false);
   const [advancing, setAdvancing] = useState(false);
+  const canOverride = isHost && snapshot.room.settings.hostOverride;
+  const [decisions, setDecisions] = useState<{
+    key: string;
+    map: ReadonlyMap<string, boolean | null>;
+  }>({ key: screenKey, map: new Map() });
 
   useEffect(() => {
     if (!roundId) return;
@@ -92,6 +97,35 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
         return { key: screenKey, groups };
       }),
     [screenKey],
+  );
+
+  const myDecisions = useMemo(
+    () => (decisions.key === screenKey ? decisions.map : new Map<string, boolean | null>()),
+    [decisions, screenKey],
+  );
+  const setDecision = useCallback(
+    (groupKey: string, valid: boolean | null) =>
+      setDecisions((prev) => {
+        const map = new Map(prev.key === screenKey ? prev.map : []);
+        map.set(groupKey, valid);
+        return { key: screenKey, map };
+      }),
+    [screenKey],
+  );
+  const onHostDecide = useCallback(
+    (group: ReviewGroup, valid: boolean | null) => {
+      const before = myDecisions.get(group.key) ?? null;
+      setDecision(group.key, valid);
+      Promise.all(
+        group.userIds.map((userId) =>
+          callRpc('host_override', { roomId, roundId, categoryIndex: index, userId, valid }),
+        ),
+      ).catch((err: unknown) => {
+        setDecision(group.key, before);
+        showToast(errorMessage(t, codeOf(err)), 'error');
+      });
+    },
+    [myDecisions, setDecision, roomId, roundId, index, t],
   );
 
   const sendDone = async () => {
@@ -225,7 +259,7 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
           keyExtractor={(g) => g.key}
           initialNumToRender={12}
           windowSize={7}
-          extraData={{ myReports, iAmDone, sending }}
+          extraData={{ myReports, iAmDone, sending, myDecisions }}
           renderItem={({ item }) => (
             <ReviewCard
               group={item}
@@ -234,6 +268,9 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
               reported={myReports.has(item.key)}
               locked={iAmDone || sending}
               onToggle={onToggle}
+              hostCanDecide={canOverride}
+              hostDecision={myDecisions.get(item.key) ?? null}
+              onHostDecide={onHostDecide}
             />
           )}
         />

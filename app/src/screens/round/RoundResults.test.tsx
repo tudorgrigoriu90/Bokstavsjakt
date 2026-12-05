@@ -132,7 +132,7 @@ describe('RoundResults (BJ-190)', () => {
     expect(other.getByLabelText('Stad, Östersund, ✓ 15 p ensam kvar')).toBeOnTheScreen();
     expect(other.getByLabelText('Land, –, ✕ 0 p tomt')).toBeOnTheScreen();
     expect(other.getByLabelText('Djur, Ölstad, ✕ 0 p rapporterad 2/3')).toBeOnTheScreen();
-    expect(other.getByLabelText('Glass, Ö, ✕ 0 p värdens beslut')).toBeOnTheScreen();
+    expect(other.getByLabelText('Glass, Ö, ✕ 0 p Värden underkände')).toBeOnTheScreen();
     expect(other.getByLabelText('Yrke, Örtagårdsmästare, ✓ 5 p Värden godkände')).toBeOnTheScreen();
   });
 

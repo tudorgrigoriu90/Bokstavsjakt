@@ -1029,7 +1029,7 @@
 ### BJ-184 · Host override per answer (setting, shown as "Värden godkände")
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (server done)
+- **Status:** DONE
 - **Depends on:** BJ-182
 - **Requirements:** FR-043
 - **Labels:** backend, app · **Track:** DB+APP

@@ -98,6 +98,14 @@ export const en: Dictionary = {
     empty: 'Nobody answered in this category.',
     hostMovesOn: 'The host moves on when everyone is done.',
     hostNext: 'Next category',
+    host: {
+      approve: 'Approve',
+      reject: 'Reject',
+      approveA11y: 'Approve {text}',
+      rejectA11y: 'Reject {text}',
+      approved: 'Host approved',
+      rejected: 'Host rejected',
+    },
     outcome: {
       summary: '{category}: {valid}, {invalid}',
       validCount_one: '{count} valid',
@@ -132,7 +140,7 @@ export const en: Dictionary = {
       wrongLetter: 'wrong letter',
       reported: 'reported {count}/{total}',
       profanity: 'hidden word',
-      host: 'host decision',
+      host: 'Host rejected',
       hostApproved: 'Host approved',
     },
     didNotSubmit: 'No answers arrived this round.',
