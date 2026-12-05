@@ -17,6 +17,7 @@ const TABLES = [
   'blocks',
   'category_library',
   'category_sets',
+  'co_players',
   'daily_answers',
   'daily_challenges',
   'daily_stats',

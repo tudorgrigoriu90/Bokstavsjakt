@@ -501,3 +501,13 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   consecutive Europe/Stockholm days with a daily submission. It stays while the last played day
   is today or yesterday and reads 0 after a missed day. It is stored per user (`daily_streaks`),
   so it survives the 7-day deletion of daily answers, and it is deleted with the account.
+- **Daily leaderboard (BJ-214).** `get_daily_leaderboard` ranks the day's players by points
+  (frozen after the day ends, live before) with competition ranking (ties share a rank; equal
+  points are listed by submission time). `top` has at most 100 rows; `me` is the caller's row even
+  outside the top, or `null` if they did not play. `friends` is empty unless the caller has opted
+  in (`profiles.settings.friendsLeaderboard: true`; not settable through `update_profile` until
+  the next protocol version adds the key, OQ-54). It then holds the caller (if they played) and players who
+  also opted in and shared a room with the caller in the last 30 days, each with their global
+  rank. A shared room is recorded only while both have opted in, and opting out deletes the
+  caller's pairs. Rows carry nickname and avatar only. A date without a challenge gives empty
+  lists; a malformed date is `invalid_payload` `{"field": "date"}`.
