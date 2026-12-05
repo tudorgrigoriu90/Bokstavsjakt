@@ -1050,7 +1050,7 @@
 ### BJ-190 · Round results screen: round points, totals, ▲▼ rank change, per-category detail
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-183
 - **Requirements:** FR-050
 - **Labels:** app · **Track:** APP
