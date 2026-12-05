@@ -1828,7 +1828,7 @@
 ### BJ-282 · Web join (Expo web) from browser link
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (hosted on Pages at /play/ and plays end to end; /r/<CODE> → browser join and the web purchase guard still open)
 - **Depends on:** BJ-280
 - **Requirements:** FR-142
 - **Labels:** app, web · **Track:** APP

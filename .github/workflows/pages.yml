@@ -1,12 +1,17 @@
 name: Pages
 
 # Publishes web/ (privacy policy, terms, join-link fallback, assetlinks.json) to GitHub Pages
-# (BJ-120, NFR-PRIV-4). The Director must enable Pages once: Settings → Pages → Source:
+# (BJ-120, NFR-PRIV-4), plus the browser version of the game under /play/ (Expo web export). The Director must enable Pages once: Settings → Pages → Source:
 # "GitHub Actions" (see docs/OPEN-QUESTIONS.md).
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/pages.yml']
+    paths:
+      - 'web/**'
+      - 'app/**'
+      - 'packages/**'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +26,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,9 +37,21 @@ jobs:
           node-version-file: .nvmrc
       - name: Check pages (links, lang, title, viewport, CSP, no third-party requests)
         run: node scripts/check-web.mjs
+      - run: npm ci
+      # Public client configuration only (the Supabase publishable key ships inside every app
+      # build). Repository variables override the defaults, e.g. for a staging project.
+      - name: Build the browser game (Expo web) for /play/
+        working-directory: app
+        env:
+          EXPO_WEB_BASE_URL: /${{ github.event.repository.name }}/play
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL || 'https://pumdkeykuzzxyunorqhf.supabase.co' }}
+          EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_TuA6T7T4vyYh3DONR7HL-g_oTOapIW3' }}
+        run: npx expo export --platform web --output-dir ../_site/play
+      - name: Assemble the site
+        run: cp -r web/. _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

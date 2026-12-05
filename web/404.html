@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'sha256-uRMcWrRkQc6Yi6YL5zAU9g0lccA3FUhG0X5jk7ErCwg='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'sha256-qSkj99u+pbL9HZVIdiOhVTDzHOgK0dCo2r796lV0boQ='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
@@ -48,6 +48,13 @@
       (function () {
         var onPages = /\.github\.io$/.test(location.hostname);
         var base = onPages ? '/' + location.pathname.split('/')[1] + '/' : '/';
+        // The browser game (/play/) is a single-page app: a reload or shared link on one of its
+        // routes lands here, so go back to the game's start page.
+        var play = /^(.*\/play)\/./.exec(location.pathname);
+        if (play) {
+          location.replace(play[1] + '/');
+          return;
+        }
         var m = /^(.*)\/r\/([^/?#]+)\/?$/.exec(location.pathname);
         if (m) {
           location.replace(m[1] + '/r/?code=' + encodeURIComponent(m[2]));
