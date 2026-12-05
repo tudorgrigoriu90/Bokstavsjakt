@@ -244,7 +244,7 @@ JSON object.
 | `submit_answers`        | `{ roomId, roundId, answers: string[], idempotencyKey }`             | `{ accepted: boolean, receivedAt }`                                            | One per player per round; resubmits with the same key are no-ops. `too_late` after deadline + 3 s grace.                                                 |
 | `get_review`            | `{ roomId, roundId, categoryIndex }`                                 | `{ categoryIndex, groups: ReviewGroup[] }`                                     | Only from VALIDATING on; `answers_hidden` before. `outcome` set per group once the category closed (BJ-336).                                             |
 | `submit_reviews`        | `{ roomId, roundId, categoryIndex, reportedUserIds: string[] }`      | `{ doneCount, eligible }`                                                      | One per player per category ("Klar"); own answer ignored.                                                                                                |
-| `host_override`         | `{ roomId, roundId, categoryIndex, userId, valid: boolean \| null }` | `{ ok: true }`                                                                 | v1.1; `not_host`, `override_disabled`                                                                                                                    |
+| `host_override`         | `{ roomId, roundId, categoryIndex, userId, valid: boolean \| null }` | `{ ok: true }`                                                                 | BJ-184; VALIDATING only. `override_disabled`, `not_host`, `wrong_state`; own/empty/auto-invalid answer → `invalid_payload {field: userId}`               |
 | `rematch`               | `{ roomId }`                                                         | `RoomSnapshot`                                                                 | GAME_OVER → LOBBY, scores reset. `not_host`                                                                                                              |
 | `send_chat`             | `{ roomId, text? , phraseId? }` (exactly one)                        | `{ ok: true }`                                                                 | Ephemeral broadcast only. `chat_off`, `phrases_only`, `chat_muted`, `rate_limited` (1 / 2 s), `wrong_state` (answering), `profanity` → masked, not error |
 | `send_reaction`         | `{ roomId, emoji }`                                                  | `{ ok: true }`                                                                 | Fixed emoji set; `rate_limited`                                                                                                                          |
@@ -570,6 +570,27 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
 { action: "room_status" }`. The client removes rows that are not open. Joining still goes
   through `join_room`. The server's `protocolVersion` comes from `bj.protocol_version()`, which is
   bumped together with `PROTOCOL_VERSION`.
+- **Host override (BJ-184).** `host_override({ roomId, roundId, categoryIndex, userId, valid })`
+  only works while the round is `VALIDATING`, only for the host, and only in a room with
+  `settings.hostOverride`. `valid` is required: `true` approves, `false` rejects and `null` clears
+  the override. Any category of the round may be overridden; a category whose screen has already
+  closed is decided again at once, so `get_review`'s `outcome` follows the override.
+
+  The override beats reports but not automatic invalidity (OQ-30). The host's own answer, an
+  empty answer and an automatically invalid answer give `invalid_payload { field: "userId" }`
+  (OQ-57).
+
+  Errors are checked in this order:
+  1. payload: `invalid_payload`
+  2. `not_member`
+  3. `wrong_state` (unknown round, or the round is not in `VALIDATING`)
+  4. `override_disabled`
+  5. `not_host`
+  6. `invalid_payload` for the category index or the user
+
+  There is no broadcast. `RoundResult` answers carry `hostOverride` (`true`/`false`/`null`), and
+  `reason: "host"` marks a rejection ("Värden godkände" / "Värden underkände").
+
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
