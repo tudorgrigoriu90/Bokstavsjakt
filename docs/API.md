@@ -511,3 +511,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   rank. A shared room is recorded only while both have opted in, and opting out deletes the
   caller's pairs. Rows carry nickname and avatar only. A date without a challenge gives empty
   lists; a malformed date is `invalid_payload` `{"field": "date"}`.
+- **Stats (BJ-270).** Counted once per game when the room enters GAME_OVER, for every participant
+  of the game's rounds: games, wins (equal best `score_total` counts for each), rounds taken part
+  in, points per round (sum of answer points), best round and letter counts. Kept in
+  `player_stats` (not deleted with game content; deleted with the account). `get_my_stats`
+  returns `Stats` without `extended` (Pro, BJ-272): `averageRoundPoints` has one decimal and
+  `mostUsedLetter` is the most played letter (ties: lowest code point), `null` before any game.

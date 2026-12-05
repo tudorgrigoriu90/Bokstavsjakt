@@ -1746,7 +1746,7 @@
 ### BJ-270 · Stats aggregation at game end (games, wins, avg/round, best round, letters, streak)
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-182
 - **Requirements:** FR-130
 - **Labels:** backend · **Track:** DB

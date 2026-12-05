@@ -31,6 +31,7 @@ const TABLES = [
   'languages',
   'moderation_reports',
   'packs',
+  'player_stats',
   'profanity_terms',
   'profiles',
   'rate_limit_events',
@@ -40,6 +41,7 @@ const TABLES = [
   'round_submissions',
   'rounds',
   'seasonal_sets',
+  'stats_games',
   'usage_daily',
 ];
 
