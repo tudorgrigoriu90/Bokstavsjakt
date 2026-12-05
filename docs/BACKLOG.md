@@ -1986,7 +1986,7 @@
 ### BJ-304 · Minimum supported version check (app_config, soft prompt / hard block)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (server done)
+- **Status:** DONE
 - **Depends on:** BJ-155
 - **Requirements:** NFR-REL-6
 - **Labels:** backend, app · **Track:** DB+APP

@@ -16,6 +16,7 @@ import { useConnectivity } from '../../stores/connectivity';
 import { useDailyStatus } from '../../stores/dailyStatus';
 import { useSession } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
+import { UpdateBanner } from '../../version/UpdateBanner';
 
 const go = (href: Href) => () => router.push(href);
 
@@ -80,6 +81,7 @@ export function HomeScreen() {
             }
           />
           {online ? null : <Banner text={t('home.offline')} testID="home-offline" />}
+          <UpdateBanner />
         </>
       }
       footer={

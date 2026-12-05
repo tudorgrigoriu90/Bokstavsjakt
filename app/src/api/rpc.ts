@@ -1,7 +1,22 @@
 import { RPC, type RpcName, type RpcRequest, type RpcResponse } from '@bokstavsjakt/protocol';
 
-import { ApiError, toApiError } from './errors';
+import { ApiError, toApiError, type ApiErrorCode } from './errors';
 import { getSupabase } from './supabase';
+
+type RpcErrorListener = (code: ApiErrorCode) => void;
+const listeners = new Set<RpcErrorListener>();
+
+/** App-wide reactions to server error codes, e.g. `update_required` blocks the app (BJ-304). */
+export function onRpcError(listener: RpcErrorListener): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function serverError(raw: unknown): ApiError {
+  const err = toApiError(raw);
+  for (const listener of listeners) listener(err.code);
+  return err;
+}
 
 /**
  * Calls `fn(p jsonb)` as `supabase.rpc(name, { p })` (docs/API.md §1). The payload and the answer
@@ -21,7 +36,7 @@ export async function callRpc<N extends RpcName>(
   } catch (err) {
     throw toApiError(err);
   }
-  if (response.error) throw toApiError(response.error);
+  if (response.error) throw serverError(response.error);
   const parsed = schemas.response.safeParse(response.data);
   if (!parsed.success) throw new ApiError('invalid_response', `${name}: ${parsed.error.message}`);
   return parsed.data as RpcResponse<N>;

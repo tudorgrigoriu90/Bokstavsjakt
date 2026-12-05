@@ -444,6 +444,8 @@ export const en: Dictionary = {
   },
   home: {
     tagline: 'The name-a-thing word game – with friends',
+    updateBanner: 'A new version is available.',
+    update: 'Update',
     createRoom: 'Create room',
     joinRoom: 'Join with code',
     offline: 'No connection. Solo practice still works.',

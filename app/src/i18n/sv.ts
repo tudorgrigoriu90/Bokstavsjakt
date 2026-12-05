@@ -448,6 +448,8 @@ export const sv = {
   },
   home: {
     tagline: 'Stad, land, flod – med kompisarna',
+    updateBanner: 'En ny version finns.',
+    update: 'Uppdatera',
     createRoom: 'Skapa rum',
     joinRoom: 'Gå med med kod',
     offline: 'Ingen anslutning. Öva själv fungerar ändå.',

@@ -322,6 +322,8 @@ export const ro: PartialDictionary = {
   },
   home: {
     tagline: 'Țări, orașe, ape – cu prietenii',
+    updateBanner: 'Există o versiune nouă.',
+    update: 'Actualizează',
     createRoom: 'Creează cameră',
     joinRoom: 'Intră cu cod',
     offline: 'Fără conexiune. Exersarea singur merge oricum.',

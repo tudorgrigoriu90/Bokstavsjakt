@@ -16,6 +16,8 @@ import { useSession } from '@/stores/session';
 import { startSettingsSync } from '@/stores/settingsSync';
 import { fontAssets } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
+import { startAppVersionCheck } from '@/version/appVersion';
+import { VersionGate } from '@/version/VersionGate';
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
@@ -30,6 +32,8 @@ export default function RootLayout() {
   useEffect(() => startPurchasesIdentity(), []);
   // Pro and packs as the server sees them, re-read on every sign-in (FR-121).
   useEffect(() => startEntitlementsSync(), []);
+  // Minimum supported version: blocking screen or Home banner (NFR-REL-6, BJ-304).
+  useEffect(() => startAppVersionCheck(), []);
   // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).
   useAnalyticsLifecycle(useSession((s) => s.status === 'ready'));
   // Keep the native splash until the bundled fonts are ready; fall back to system fonts on error.
@@ -38,14 +42,16 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
       <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-        <SessionGate>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: theme.colors.background },
-            }}
-          />
-        </SessionGate>
+        <VersionGate>
+          <SessionGate>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: theme.colors.background },
+              }}
+            />
+          </SessionGate>
+        </VersionGate>
         <ToastHost />
       </View>
     </SafeAreaProvider>
