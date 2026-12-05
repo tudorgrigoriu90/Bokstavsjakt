@@ -35,7 +35,7 @@ Share card (image, 1080 × 1350, generated on device):
 
 ```text
 +------------------------------+
-|  Bokstavsjakt · 1 dec        |  <- wordmark + date
+|  Kubi · 1 dec        |  <- wordmark + date
 |  ===========================  |  <- wheat stripe
 |  Bokstäver: R Ö S K A        |
 |  1. Sam 312 p                |
@@ -48,20 +48,20 @@ Share card (image, 1080 × 1350, generated on device):
 
 ## Copy (sv)
 
-| Key                       | sv                                                     | en                                                       |
-| ------------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
-| `gameOver.title`          | Slutresultat                                           | Final results                                            |
-| `gameOver.winner`         | {name} vann!                                           | {name} won!                                              |
-| `gameOver.winnerYou`      | Du vann! Snyggt!                                       | You won! Nice!                                           |
-| `gameOver.tie`            | Delad seger!                                           | Shared victory!                                          |
-| `gameOver.rounds`         | Visa omgång för omgång                                 | Show round by round                                      |
-| `gameOver.share`          | Dela                                                   | Share                                                    |
-| `gameOver.leave`          | Lämna                                                  | Leave                                                    |
-| `gameOver.rematch`        | Spela igen                                             | Play again                                               |
-| `gameOver.waitingRematch` | Väntar på att {name} startar en ny match…              | Waiting for {name} to start a new game…                  |
-| `gameOver.shareText`      | Bokstavsjakt {date} · {letters} · {points} p {squares} | Bokstavsjakt {date} · {letters} · {points} pts {squares} |
-| `gameOver.reportPlayer`   | Rapportera spelare                                     | Report player                                            |
-| `a11y.gameOver.podium`    | Pallen: etta {first}, tvåa {second}, trea {third}      | Podium: first {first}, second {second}, third {third}    |
+| Key                       | sv                                                | en                                                    |
+| ------------------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| `gameOver.title`          | Slutresultat                                      | Final results                                         |
+| `gameOver.winner`         | {name} vann!                                      | {name} won!                                           |
+| `gameOver.winnerYou`      | Du vann! Snyggt!                                  | You won! Nice!                                        |
+| `gameOver.tie`            | Delad seger!                                      | Shared victory!                                       |
+| `gameOver.rounds`         | Visa omgång för omgång                            | Show round by round                                   |
+| `gameOver.share`          | Dela                                              | Share                                                 |
+| `gameOver.leave`          | Lämna                                             | Leave                                                 |
+| `gameOver.rematch`        | Spela igen                                        | Play again                                            |
+| `gameOver.waitingRematch` | Väntar på att {name} startar en ny match…         | Waiting for {name} to start a new game…               |
+| `gameOver.shareText`      | Kubi {date} · {letters} · {points} p {squares}    | Kubi {date} · {letters} · {points} pts {squares}      |
+| `gameOver.reportPlayer`   | Rapportera spelare                                | Report player                                         |
+| `a11y.gameOver.podium`    | Pallen: etta {first}, tvåa {second}, trea {third} | Podium: first {first}, second {second}, third {third} |
 
 ## States
 

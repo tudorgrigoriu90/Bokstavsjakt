@@ -58,7 +58,7 @@ Om appen:
 +----------------------------------------+
 | ←  Om appen                            |
 |========================================|
-|  Bokstavsjakt 1.0.0 (42)               |
+|  Kubi 1.0.0 (42)               |
 |  Integritetspolicy                  ↗  |
 |  Villkor                            ↗  |
 |  Licenser                           ›  |  <- generated from docs/LICENSES.md
@@ -112,7 +112,7 @@ siblings in code (`settings.themeAuto`, `settings.sectionGame`, …).
 | `settings.delete.confirm`    | Radera allt                                                                                                        | Delete everything                                                                                               |
 | `settings.delete.done`       | Din data är raderad.                                                                                               | Your data has been deleted.                                                                                     |
 | `settings.about`             | Om appen                                                                                                           | About                                                                                                           |
-| `about.version`              | Bokstavsjakt {version} ({build})                                                                                   | Bokstavsjakt {version} ({build})                                                                                |
+| `about.version`              | Kubi {version} ({build})                                                                                           | Kubi {version} ({build})                                                                                        |
 | `about.privacy`              | Integritetspolicy                                                                                                  | Privacy policy                                                                                                  |
 | `about.terms`                | Villkor                                                                                                            | Terms                                                                                                           |
 | `about.licenses`             | Licenser                                                                                                           | Licences                                                                                                        |

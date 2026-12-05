@@ -60,7 +60,7 @@ function renderAbout() {
 describe('AboutScreen', () => {
   it('shows version and build', async () => {
     await renderAbout().view;
-    expect(screen.getByText('Bokstavsjakt 1.0.0 (42)')).toBeOnTheScreen();
+    expect(screen.getByText('Kubi 1.0.0 (42)')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Om appen' })).toBeOnTheScreen();
   });
 
@@ -119,7 +119,7 @@ describe('AboutScreen', () => {
     await render(
       <AboutScreen onBack={jest.fn()} onOpenLicenses={jest.fn()} onHowToPlay={jest.fn()} />,
     );
-    expect(screen.getByText(/^Bokstavsjakt \d+\.\d+\.\d+ \(.+\)$/)).toBeOnTheScreen();
+    expect(screen.getByText(/^Kubi \d+\.\d+\.\d+ \(.+\)$/)).toBeOnTheScreen();
   });
 });
 

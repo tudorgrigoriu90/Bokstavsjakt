@@ -52,7 +52,7 @@ QR expanded (tap [QR]):
 | `lobby.title`              | Rummet                                                 | Room                                                   |
 | `lobby.shareHint`          | Dela koden eller länken                                | Share the code or the link                             |
 | `lobby.share`              | Dela                                                   | Share                                                  |
-| `lobby.shareMessage`       | Spela Bokstavsjakt med mig! Kod {code}: {url}          | Play Bokstavsjakt with me! Code {code}: {url}          |
+| `lobby.shareMessage`       | Spela Kubi med mig! Kod {code}: {url}                  | Play Kubi with me! Code {code}: {url}                  |
 | `lobby.qr`                 | QR-kod                                                 | QR code                                                |
 | `lobby.summary`            | {rounds} omg · {categories} kat · {seconds} s · {chat} | {rounds} rds · {categories} cat · {seconds} s · {chat} |
 | `lobby.players`            | Spelare {count}/{max}                                  | Players {count}/{max}                                  |

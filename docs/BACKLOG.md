@@ -2336,7 +2336,7 @@
 ### BJ-338 · Rename the app to Kubi (display name, texts, web, store draft); internal ids unchanged
 
 - **Type:** Story · **Priority:** High · **Phase:** 1.1 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-250
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** brand, app, web · **Track:** APP+DOCS

@@ -33,7 +33,7 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Fortsätt' }));
     expect(await screen.findByRole('header', { name: 'Hur gammal är du?' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Jag är yngre än 13' }));
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
     expect(useOnboarding.getState().done.intro).toBe(true);
     expect(useOnboarding.getState().done.profile).toBe(true);
     expect(useOnboarding.getState().done.age).toBe(true);
@@ -50,7 +50,7 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
       await screen.findByRole('header', { name: 'Får vi lära oss av hur appen används?' }),
     ).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Nej tack' }));
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
     expect(useOnboarding.getState().done.consent).toBe(true);
     expect(useSettings.getState().analyticsConsent).toBe(false);
   });
@@ -58,22 +58,22 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
   it('goes straight home once onboarding is done', async () => {
     completeOnboarding();
     await renderRouter(routes, { initialUrl: '/' });
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
   });
 
   it('replays the intro from Settings and returns', async () => {
     completeOnboarding();
     await renderRouter(routes, { initialUrl: '/' });
-    await screen.findByRole('header', { name: 'Bokstavsjakt' });
+    await screen.findByRole('header', { name: 'Kubi' });
     await act(() => router.push('/onboarding'));
     await fireEvent.press(await screen.findByRole('link', { name: 'Hoppa över' }));
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
   });
 
   it('replays without history and still lands home', async () => {
     completeOnboarding();
     await renderRouter(routes, { initialUrl: '/onboarding' });
     await fireEvent.press(await screen.findByRole('link', { name: 'Hoppa över' }));
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
   });
 });

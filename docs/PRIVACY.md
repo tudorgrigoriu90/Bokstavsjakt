@@ -4,7 +4,7 @@ LEG-1, LEG-2, NFR-PRIV-1…5, BJ-317. This is the controller's **record of proce
 (GDPR art. 30) and the privacy review checklist for each release. The public policy is
 `web/integritet.html` (sv) / `web/privacy.html` (en); both must say the same as this file.
 
-- **Controller:** the developer of Bokstavsjakt (legal name, organisation number and address:
+- **Controller:** the developer of Kubi (legal name, organisation number and address:
   Director to fill in, see `docs/OPEN-QUESTIONS.md`). Contact: `support@bokstavsjakt.se`.
 - **Data protection officer:** not required (no large-scale processing of special categories, no
   systematic monitoring).

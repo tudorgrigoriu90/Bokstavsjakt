@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Bokstavsjakt",
+    "name": "Kubi",
     "slug": "bokstavsjakt",
     "scheme": "bokstavsjakt",
     "version": "0.1.0",
@@ -48,7 +48,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Bokstavsjakt använder kameran bara för att skanna rummets QR-kod.",
+          "cameraPermission": "Kubi använder kameran bara för att skanna rummets QR-kod.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

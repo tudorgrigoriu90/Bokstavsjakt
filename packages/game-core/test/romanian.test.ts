@@ -41,7 +41,7 @@ describe('Romanian language data (BJ-290)', () => {
 
   it('formats share dates with Romanian month names', () => {
     expect(buildShareText({ date: '2026-12-01', letter: 'Ș', points: [10] }, lang)).toBe(
-      'Bokstavsjakt 1 dec · Ș · 10 p 🟩',
+      'Kubi 1 dec · Ș · 10 p 🟩',
     );
   });
 

@@ -385,7 +385,7 @@ export const ro: PartialDictionary = {
   },
   about: {
     title: 'Despre aplicație',
-    version: 'Bokstavsjakt {version} ({build})',
+    version: 'Kubi {version} ({build})',
     privacy: 'Politica de confidențialitate',
     terms: 'Termeni',
     licenses: 'Licențe',
@@ -426,7 +426,7 @@ export const ro: PartialDictionary = {
     pointsA11y: '{points} puncte',
     provisional: 'Provizoriu – final la miezul nopții.',
     share: 'Distribuie',
-    shareTitle: 'Bokstavsjakt · Provocarea zilei {date}',
+    shareTitle: 'Kubi · Provocarea zilei {date}',
     shareSummary: '{letter} · {points} p · locul {rank} din {players}',
     shareStreak_one: '{count} zi la rând',
     shareStreak_other: '{count} zile la rând',
@@ -483,7 +483,7 @@ export const ro: PartialDictionary = {
   },
   store: {
     title: 'Magazin',
-    proTitle: 'Bokstavsjakt Pro',
+    proTitle: 'Kubi Pro',
     proRooms: 'Camere cu până la 50 de jucători',
     proCustom: 'Categorii proprii nelimitate',
     proSets: 'Salvează-ți listele de categorii',

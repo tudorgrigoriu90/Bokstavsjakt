@@ -25,7 +25,7 @@ describe('buildShareText', () => {
       { date: new Date('2026-12-01T12:00:00Z'), letter: 'Ö', points: [10, 5, 0, 15, 7] },
       'sv',
     );
-    expect(text).toBe('Bokstavsjakt 1 dec · Ö · 37 p 🟩🟨⬜🟩🟨');
+    expect(text).toBe('Kubi 1 dec · Ö · 37 p 🟩🟨⬜🟩🟨');
     const rest = text.replace(SHARE_TITLE, '').replace(/[🟩🟨⬜]/gu, '');
     expect(rest).toMatch(/^ \d{1,2} [a-zåäö]+ · \p{Lu} · \d+ p ?$/u);
   });
@@ -46,7 +46,7 @@ describe('buildShareText', () => {
   it('uses the language data for month names', () => {
     const xx = parseLanguageDefinition(fixture);
     expect(buildShareText({ date: '2026-02-03', letter: 'A', points: [] }, xx)).toBe(
-      'Bokstavsjakt 3 m2 · A · 0 p',
+      'Kubi 3 m2 · A · 0 p',
     );
   });
 });

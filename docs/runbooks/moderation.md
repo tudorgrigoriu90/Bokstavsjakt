@@ -111,7 +111,7 @@ Say what was decided, never who reported. Template:
 
 ```text
 Hej! Tack för att du hörde av dig. Vi har granskat kontot och [häver avstängningen / avstängningen
-gäller till {datum}] eftersom [kort skäl enligt villkoren]. Vänliga hälsningar, Bokstavsjakt
+gäller till {datum}] eftersom [kort skäl enligt villkoren]. Vänliga hälsningar, Kubi
 ```
 
 ## 7. Log

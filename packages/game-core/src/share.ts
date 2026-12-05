@@ -2,7 +2,7 @@ import type { LanguageInput } from './languages';
 import { resolveLanguage } from './languages';
 
 /** Brand name at the start of the share text (D1: rename here if the final name changes). */
-export const SHARE_TITLE = 'Bokstavsjakt';
+export const SHARE_TITLE = 'Kubi';
 
 export type ShareSquare = '🟩' | '🟨' | '⬜';
 
@@ -60,7 +60,7 @@ export interface ShareInput {
 }
 
 /**
- * Spoiler-free share text, e.g. "Bokstavsjakt 1 dec · Ö · 62 p 🟩🟩🟨⬜" (FR-075). The input
+ * Spoiler-free share text, e.g. "Kubi 1 dec · Ö · 62 p 🟩🟩🟨⬜" (FR-075). The input
  * carries only numbers, a letter and a date, so answers and nicknames cannot leak.
  */
 export function buildShareText(input: ShareInput, lang: LanguageInput): string {

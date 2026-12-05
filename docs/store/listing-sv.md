@@ -9,12 +9,13 @@
   kategorispel, festspel, frågesport, partyspel, bokstavsspel.
 - Truthfulness: "inga reklamavbrott" / "inga annonser" is true because no ad SDK can ship
   (`scripts/check-cost.mjs`). "Upp till 50 vänner" needs a Pro host (stated in the text).
-- Final app name is D1 (Director); replace "Bokstavsjakt" everywhere if it changes.
+- App name: **Kubi** (owner decision 2026-12-05, OQ-62, BJ-338). The package id and support
+  e-mail keep the old `bokstavsjakt` id until the trademark check (BJ-300).
 
 ## Titel
 
 ```text
-Bokstavsjakt: Stad, land, flod
+Kubi: Stad, land, flod
 ```
 
 ## Kort beskrivning
@@ -26,7 +27,7 @@ Svenskt ordspel med vänner – egna kategorier, å ä ö och inga reklamavbrott
 ## Fullständig beskrivning
 
 ```text
-Bokstavsjakt är det svenska Stad, land, flod-spelet för kompisgänget, familjen och festen. En bokstav dras – sedan gäller det att hitta en stad, ett djur, en artist och mycket mer som börjar på just den bokstaven. Först klar trycker STOPP!
+Kubi är det svenska Stad, land, flod-spelet för kompisgänget, familjen och festen. En bokstav dras – sedan gäller det att hitta en stad, ett djur, en artist och mycket mer som börjar på just den bokstaven. Först klar trycker STOPP!
 
 SÅ SPELAR NI
 • Skapa ett rum och bjud in med kod, länk eller QR-kod. Inget konto behövs.
@@ -60,7 +61,7 @@ PRO (ENGÅNGSKÖP)
 • Obegränsat med egna kategorier och sparade kategorilistor
 • Utökad statistik och säsongslistor för alltid
 
-Bokstavsjakt är ett ordspel och kategorispel för alla som gillar frågesport, festspel och klassiska bokstavsspel – nu på riktig svenska.
+Kubi är ett ordspel och kategorispel för alla som gillar frågesport, festspel och klassiska bokstavsspel – nu på riktig svenska.
 
 Integritetspolicy: https://<domän>/integritet
 Frågor eller tips? Mejla support@bokstavsjakt.se

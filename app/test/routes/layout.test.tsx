@@ -21,14 +21,14 @@ describe('root layout', () => {
   it('renders the home route once fonts are loaded', async () => {
     jest.mocked(useFonts).mockReturnValue([true, null]);
     await renderRouter({ _layout: RootLayout, index: Home }, { initialUrl: '/' });
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
   });
 
   it('still renders with system fonts if loading fails, in dark mode', async () => {
     setTheme('dark');
     jest.mocked(useFonts).mockReturnValue([false, new Error('font')]);
     await renderRouter({ _layout: RootLayout, index: Home }, { initialUrl: '/' });
-    expect(await screen.findByRole('header', { name: 'Bokstavsjakt' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
   });
 
   it('renders nothing while fonts load (splash stays up)', async () => {

@@ -31,7 +31,7 @@ Rules:
 ## Example — first release (1.0.0)
 
 ```text
-Välkommen till Bokstavsjakt – det svenska Stad, land, flod-spelet!
+Välkommen till Kubi – det svenska Stad, land, flod-spelet!
 • Spela med upp till 10 vänner – eller 50 med Pro.
 • Å, Ä och Ö är riktiga bokstäver. Örebro räknas på Ö!
 • Dagens utmaning: samma bokstav för hela Sverige varje dag.

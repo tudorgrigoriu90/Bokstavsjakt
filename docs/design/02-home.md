@@ -7,7 +7,7 @@
 
 ```text
 +----------------------------------------+
-| Bokstavsjakt                (Av) ⚙      |  <- TopBar: wordmark; avatar → Profile (16),
+| Kubi                (Av) ⚙      |  <- TopBar: wordmark; avatar → Profile (16),
 |========================================|     gear → Settings (17); 48dp each
 |                                        |
 |  +----------------------------------+  |
@@ -37,7 +37,7 @@
 
 | Key                       | sv                               | en                               |
 | ------------------------- | -------------------------------- | -------------------------------- |
-| `home.title`              | Bokstavsjakt                     | Bokstavsjakt                     |
+| `home.title`              | Kubi                             | Kubi                             |
 | `home.createRoom`         | Skapa rum                        | Create room                      |
 | `home.joinRoom`           | Gå med med kod                   | Join with code                   |
 | `home.daily.title`        | Dagens utmaning                  | Daily challenge                  |

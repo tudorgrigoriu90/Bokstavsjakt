@@ -250,8 +250,7 @@ describe('DailyScreen', () => {
     await renderDaily({ onOpenLeaderboard }).done;
     await fireEvent.press(await screen.findByRole('button', { name: 'Dela' }));
     expect(share).toHaveBeenCalledWith({
-      message:
-        'Bokstavsjakt · Dagens utmaning 2026-12-01\nR · 14 p · plats 12 av 340\n🔥 5 dagar i rad',
+      message: 'Kubi · Dagens utmaning 2026-12-01\nR · 14 p · plats 12 av 340\n🔥 5 dagar i rad',
     });
     await fireEvent.press(screen.getByRole('button', { name: 'Topplista' }));
     expect(onOpenLeaderboard).toHaveBeenCalled();
@@ -296,7 +295,7 @@ describe('DailyResults rows', () => {
     expect(screen.queryByRole('button', { name: 'Topplista' })).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Dela' }));
     expect(share).toHaveBeenCalledWith({
-      message: 'Bokstavsjakt · Dagens utmaning 2026-12-01\nR · 7 p',
+      message: 'Kubi · Dagens utmaning 2026-12-01\nR · 7 p',
     });
   });
 });

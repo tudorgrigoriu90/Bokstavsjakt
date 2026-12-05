@@ -47,16 +47,16 @@ afterEach(() => {
 describe('share card (BJ-217)', () => {
   it('builds the text from letters, total and squares only — never answers or nicknames', () => {
     const text = gameShareText([R1], R2, ME, ENDED);
-    expect(text).toBe('Bokstavsjakt 1 dec · R Ö · 30 p 🟩🟨🟩⬜');
+    expect(text).toBe('Kubi 1 dec · R Ö · 30 p 🟩🟨🟩⬜');
     for (const secret of ['Örebro', 'hemlig', 'Saga', 'Stad']) expect(text).not.toContain(secret);
   });
 
   it('uses the history alone, or the final result alone', () => {
-    expect(gameShareText([R1, R2], R2, ME, ENDED)).toBe('Bokstavsjakt 1 dec · R Ö · 30 p 🟩🟨🟩⬜');
-    expect(gameShareText([], R2, ME, ENDED)).toBe('Bokstavsjakt 1 dec · Ö · 30 p 🟩⬜');
-    expect(gameShareText([R1], null, ME, ENDED)).toBe('Bokstavsjakt 1 dec · R · 15 p 🟩🟨');
-    expect(gameShareText([], null, ME, ENDED)).toBe('Bokstavsjakt 1 dec ·  · 0 p');
-    expect(gameShareText([], R2, OTHER, ENDED)).toBe('Bokstavsjakt 1 dec · Ö · 0 p ⬜⬜');
+    expect(gameShareText([R1, R2], R2, ME, ENDED)).toBe('Kubi 1 dec · R Ö · 30 p 🟩🟨🟩⬜');
+    expect(gameShareText([], R2, ME, ENDED)).toBe('Kubi 1 dec · Ö · 30 p 🟩⬜');
+    expect(gameShareText([R1], null, ME, ENDED)).toBe('Kubi 1 dec · R · 15 p 🟩🟨');
+    expect(gameShareText([], null, ME, ENDED)).toBe('Kubi 1 dec ·  · 0 p');
+    expect(gameShareText([], R2, OTHER, ENDED)).toBe('Kubi 1 dec · Ö · 0 p ⬜⬜');
   });
 
   it('opens the system share sheet', async () => {
@@ -69,7 +69,7 @@ describe('share card (BJ-217)', () => {
     const snapshot = stateSnapshot('GAME_OVER', { results: [R2] });
     await render(<ShareButton snapshot={snapshot} now={() => ENDED} />);
     await fireEvent.press(screen.getByRole('button', { name: 'Dela' }));
-    expect(share).toHaveBeenCalledWith({ message: 'Bokstavsjakt 1 dec · R Ö · 30 p 🟩🟨🟩⬜' });
+    expect(share).toHaveBeenCalledWith({ message: 'Kubi 1 dec · R Ö · 30 p 🟩🟨🟩⬜' });
   });
 
   it('shows a snackbar when sharing fails', async () => {

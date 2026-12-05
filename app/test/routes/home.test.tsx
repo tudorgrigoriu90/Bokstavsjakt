@@ -31,7 +31,7 @@ afterEach(() => {
 
 async function renderHome() {
   await renderRouter(routes, { initialUrl: '/' });
-  await screen.findByRole('header', { name: 'Bokstavsjakt' });
+  await screen.findByRole('header', { name: 'Kubi' });
 }
 
 describe('Home (BJ-140)', () => {

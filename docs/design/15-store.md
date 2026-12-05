@@ -11,7 +11,7 @@
 | ←  Butik                               |
 |========================================|
 |  +----------------------------------+  |
-|  |  Bokstavsjakt Pro          49 kr |  |  <- Card raised; price from store
+|  |  Kubi Pro          49 kr |  |  <- Card raised; price from store
 |  |  ✓ Rum med upp till 50 spelare   |  |
 |  |  ✓ Obegränsat med egna kategorier|  |
 |  |  ✓ Spara egna kategorilistor     |  |
@@ -37,7 +37,7 @@
 | Key                      | sv                                          | en                                                   |
 | ------------------------ | ------------------------------------------- | ---------------------------------------------------- |
 | `store.title`            | Butik                                       | Shop                                                 |
-| `store.pro.title`        | Bokstavsjakt Pro                            | Bokstavsjakt Pro                                     |
+| `store.pro.title`        | Kubi Pro                                    | Kubi Pro                                             |
 | `store.pro.rooms`        | Rum med upp till 50 spelare                 | Rooms with up to 50 players                          |
 | `store.pro.custom`       | Obegränsat med egna kategorier              | Unlimited custom categories                          |
 | `store.pro.sets`         | Spara egna kategorilistor                   | Save your own category sets                          |
