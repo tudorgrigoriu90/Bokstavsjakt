@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { initRoom } from '@/realtime/roomReducer';
 import { useAnswers } from '@/stores/answers';
+import { useGameHistory } from '@/stores/gameHistory';
 import { useRoom } from '@/stores/room';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -61,6 +62,21 @@ describe('RoundScreen states', () => {
       expect(screen.getByText('Ansluter… Dina svar är sparade.')).toBeOnTheScreen();
     },
   );
+});
+
+describe('RoundScreen results and game over', () => {
+  it('records each round result and shows results / game over', async () => {
+    fakeSupabase({});
+    const result = { roundNumber: 2, letter: 'Ö', players: [], categories: [] };
+    await render(
+      <RoundScreen data={initRoom(stateSnapshot('ROUND_RESULTS', { results: [result] }), NOW)} />,
+    );
+    expect(screen.getByRole('header', { name: 'Omgång 2 av 5 – resultat' })).toBeOnTheScreen();
+    expect(useGameHistory.getState().rounds).toEqual([result]);
+    await render(<RoundScreen data={initRoom(stateSnapshot('GAME_OVER'), NOW)} />);
+    expect(screen.getByRole('header', { name: 'Slutresultat' })).toBeOnTheScreen();
+    useGameHistory.getState().reset();
+  });
 });
 
 describe('RoundScreen auto-advance', () => {

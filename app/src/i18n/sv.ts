@@ -40,6 +40,10 @@ export const sv = {
     stepper: { increase: 'Öka', decrease: 'Minska', value: '{label}, {value}' },
     reveal: 'Omgång {number} av {total}. Bokstaven är {letter}.',
     timeLeft: '{seconds} sekunder kvar',
+    gameOver: {
+      podium: 'Pallen: etta {first}, tvåa {second}, trea {third}',
+      row: 'Plats {rank}, {name}, {total} poäng',
+    },
     results: {
       row: 'Plats {rank}, {name}, {points} poäng denna omgång, {total} totalt, {change}',
       up: 'upp {count}',
@@ -125,6 +129,18 @@ export const sv = {
       hostApproved: 'Värden godkände',
     },
     didNotSubmit: 'Inga svar kom fram den här omgången.',
+  },
+  gameOver: {
+    title: 'Slutresultat',
+    winner: '{name} vann!',
+    winnerYou: 'Du vann! Snyggt!',
+    tie: 'Delad seger!',
+    rounds: 'Visa omgång för omgång',
+    noRounds: 'Omgångarna visas för de omgångar du var med i.',
+    roundLine: 'Omgång {number} · {letter} · +{points} p · plats {rank}',
+    leave: 'Lämna',
+    rematch: 'Spela igen',
+    waitingRematch: 'Väntar på att {name} startar en ny match…',
   },
   error: {
     invalid_payload: 'Något gick fel. Försök igen.',

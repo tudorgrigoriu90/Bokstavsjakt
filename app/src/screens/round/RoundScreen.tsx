@@ -1,12 +1,16 @@
+import { useEffect } from 'react';
 import { View } from 'react-native';
 
 import { StateScreen } from '@/components/StateScreen';
 import { useT } from '@/i18n';
 import type { RoomData } from '@/realtime/roomReducer';
 import { useAnswers } from '@/stores/answers';
+import { useGameHistory } from '@/stores/gameHistory';
 
 import { Answering } from './Answering';
+import { GameOver } from './GameOver';
 import { LetterReveal } from './LetterReveal';
+import { latestResult } from './results';
 import { RoundResults } from './RoundResults';
 import { StopOverlay } from './StopOverlay';
 import { Validation } from './Validation';
@@ -30,6 +34,11 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
   const { snapshot, clockOffsetMs } = data;
   useAutoAdvance(snapshot, clockOffsetMs);
   useAnswerSubmission(snapshot, clockOffsetMs);
+  const latest = latestResult(snapshot);
+  const roomId = snapshot.room.id;
+  useEffect(() => {
+    if (latest) useGameHistory.getState().record(roomId, latest);
+  }, [latest, roomId]);
   switch (snapshot.room.state) {
     case 'LETTER_REVEAL':
       return <LetterReveal key={snapshot.round?.id} snapshot={snapshot} />;
@@ -65,6 +74,8 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
           reconnecting={reconnecting}
         />
       );
+    case 'GAME_OVER':
+      return <GameOver snapshot={snapshot} reconnecting={reconnecting} />;
     default:
       return <StateScreen title={t('common.loading')} />;
   }

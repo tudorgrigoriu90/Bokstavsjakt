@@ -1065,7 +1065,7 @@
 ### BJ-191 · Game-over screen: podium, leaderboard, Spela igen, Lämna, share
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-190
 - **Requirements:** FR-051, §6.8
 - **Labels:** app · **Track:** APP

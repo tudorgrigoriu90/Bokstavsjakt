@@ -34,6 +34,10 @@ export const en: Dictionary = {
     stepper: { increase: 'Increase', decrease: 'Decrease', value: '{label}, {value}' },
     reveal: 'Round {number} of {total}. The letter is {letter}.',
     timeLeft: '{seconds} seconds left',
+    gameOver: {
+      podium: 'Podium: first {first}, second {second}, third {third}',
+      row: 'Place {rank}, {name}, {total} points',
+    },
     results: {
       row: 'Place {rank}, {name}, {points} points this round, {total} total, {change}',
       up: 'up {count}',
@@ -122,6 +126,18 @@ export const en: Dictionary = {
       hostApproved: 'Host approved',
     },
     didNotSubmit: 'No answers arrived this round.',
+  },
+  gameOver: {
+    title: 'Final results',
+    winner: '{name} won!',
+    winnerYou: 'You won! Nice!',
+    tie: 'Shared victory!',
+    rounds: 'Show round by round',
+    noRounds: 'Rounds appear for the rounds you played.',
+    roundLine: 'Round {number} · {letter} · +{points} pts · place {rank}',
+    leave: 'Leave',
+    rematch: 'Play again',
+    waitingRematch: 'Waiting for {name} to start a new game…',
   },
   error: {
     invalid_payload: 'Something went wrong. Try again.',

@@ -1,0 +1,169 @@
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import { AccessibilityInfo } from 'react-native';
+
+import { useToasts } from '@/components/Toast';
+import { useGameHistory } from '@/stores/gameHistory';
+import { useRoom } from '@/stores/room';
+
+import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
+import { ME, NEWCOMER, OTHER, ROOM_ID, stateSnapshot, testPlayer } from '../../../test/room';
+import { GameOver } from './GameOver';
+import type { RoundResult } from './results';
+
+jest.mock('expo-router', () => ({ router: { replace: jest.fn() } }));
+
+const GHOST = '11111111-2222-4333-8444-555555555555';
+
+function final(
+  placements: RoundResult['players'],
+  over: { isHost?: boolean } = {},
+): ReturnType<typeof stateSnapshot> {
+  const base = stateSnapshot('GAME_OVER');
+  return stateSnapshot('GAME_OVER', {
+    me: { isHost: over.isHost ?? true },
+    players: [...base.players, testPlayer(NEWCOMER, 'Kim'), testPlayer(GHOST, 'Robin')],
+    results: [{ roundNumber: 5, letter: 'K', players: placements, categories: [] }],
+  });
+}
+
+const p = (userId: string, rank: number, total: number) => ({
+  userId,
+  points: 10,
+  total,
+  rank,
+  prevRank: rank,
+});
+
+const FOUR = [p(OTHER, 1, 312), p(ME, 2, 298), p(NEWCOMER, 3, 270), p(GHOST, 4, 255)];
+
+afterEach(() => {
+  useRoom.getState().leave();
+  useGameHistory.getState().reset();
+  useToasts.setState({ current: null });
+  jest.mocked(router.replace).mockClear();
+  resetStores();
+});
+
+describe('GameOver (BJ-191)', () => {
+  it('shows the podium, the winner and the full leaderboard', async () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    await render(<GameOver snapshot={final(FOUR)} />);
+    expect(screen.getByRole('header', { name: 'Slutresultat' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Saga#2 vann!' })).toBeOnTheScreen();
+    expect(announce).toHaveBeenCalledWith('Saga#2 vann!');
+    expect(screen.getByLabelText('Pallen: etta Saga#2, tvåa Saga, trea Kim')).toBeOnTheScreen();
+    expect(within(screen.getByTestId('podium-1')).getByText('312 p')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Plats 4, Robin, 255 poäng')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Plats 2, Saga (du), 298 poäng')).toBeOnTheScreen();
+    expect(screen.getByTestId('ornament-flower', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('ties share a step; two players show two steps', async () => {
+    await render(
+      <GameOver snapshot={final([p(OTHER, 1, 50), p(ME, 1, 50), p(NEWCOMER, 3, 20)])} />,
+    );
+    expect(screen.getByRole('header', { name: 'Delad seger!' })).toBeOnTheScreen();
+    expect(screen.queryByTestId('podium-2')).toBeNull();
+    expect(within(screen.getByTestId('podium-1')).getAllByText(/Saga/)).toHaveLength(2);
+    expect(
+      screen.getByLabelText('Pallen: etta Saga#2 och Saga, tvåa –, trea Kim'),
+    ).toBeOnTheScreen();
+
+    await render(<GameOver snapshot={final([p(ME, 1, 50), p(OTHER, 2, 40)])} />);
+    expect(screen.getByRole('header', { name: 'Du vann! Snyggt!' })).toBeOnTheScreen();
+    expect(screen.queryByTestId('podium-3')).toBeNull();
+  });
+
+  it('host: Spela igen sends rematch and follows the lobby snapshot', async () => {
+    let fail = true;
+    const lobby = stateSnapshot('LOBBY', { round: null, room: { stateVersion: 40 } });
+    const fake = fakeSupabase({
+      rematch: () => {
+        if (fail) throw rpcFailure('not_host');
+        return lobby;
+      },
+    });
+    await render(<GameOver snapshot={final(FOUR)} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Spela igen' }));
+    expect(useToasts.getState().current?.text).toBe('Bara värden kan göra det.');
+    fail = false;
+    await fireEvent.press(screen.getByRole('button', { name: 'Spela igen' }));
+    expect(fake.rpc).toHaveBeenLastCalledWith('rematch', { p: { roomId: ROOM_ID } });
+    expect(useRoom.getState().data?.snapshot.room.state).toBe('LOBBY');
+  });
+
+  it('guests wait for the host', async () => {
+    await render(<GameOver snapshot={final(FOUR, { isHost: false })} />);
+    expect(screen.queryByRole('button', { name: 'Spela igen' })).toBeNull();
+    expect(screen.getByText('Väntar på att Saga startar en ny match…')).toBeOnTheScreen();
+  });
+
+  it('Lämna leaves the room (even when the call fails) and goes home', async () => {
+    const fake = fakeSupabase({
+      leave_room: () => {
+        throw rpcFailure('network');
+      },
+    });
+    useRoom.getState().receiveSnapshot(final(FOUR));
+    await render(<GameOver snapshot={final(FOUR)} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Lämna' }));
+    expect(fake.rpc).toHaveBeenCalledWith('leave_room', { p: { roomId: ROOM_ID } });
+    expect(useRoom.getState().data).toBeNull();
+    expect(router.replace).toHaveBeenCalledWith('/');
+  });
+
+  it('shows round by round from the rounds seen this game', async () => {
+    await render(<GameOver snapshot={final(FOUR)} />);
+    await fireEvent.press(screen.getByRole('link', { name: 'Visa omgång för omgång' }));
+    expect(
+      within(screen.getByTestId('rounds-sheet')).getByText(
+        'Omgångarna visas för de omgångar du var med i.',
+      ),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Stäng' }));
+    await act(async () => {
+      useGameHistory.getState().record(ROOM_ID, {
+        roundNumber: 1,
+        letter: 'A',
+        players: [p(ME, 2, 30)],
+        categories: [],
+      });
+      useGameHistory.getState().record(ROOM_ID, {
+        roundNumber: 2,
+        letter: 'B',
+        players: [p(OTHER, 1, 30)],
+        categories: [],
+      });
+    });
+    await fireEvent.press(screen.getByRole('link', { name: 'Visa omgång för omgång' }));
+    expect(screen.getByText('Omgång 1 · A · +10 p · plats 2')).toBeOnTheScreen();
+    expect(screen.getByText('Omgång 2 · B · +0 p · plats –')).toBeOnTheScreen();
+  });
+
+  it('has no purchase prompt or store link (FR-124)', async () => {
+    await render(<GameOver snapshot={final(FOUR)} share={null} />);
+    expect(screen.queryByText(/Pro|Butik|Köp|Läs mer/)).toBeNull();
+    expect(screen.queryByRole('link', { name: /Pro|Butik/ })).toBeNull();
+  });
+
+  it('copes without results', async () => {
+    await render(<GameOver snapshot={stateSnapshot('GAME_OVER', { results: null })} />);
+    expect(screen.getByRole('header', { name: 'Slutresultat' })).toBeOnTheScreen();
+  });
+});
+
+describe('useGameHistory', () => {
+  it('keeps one result per round and restarts on a new game or room', () => {
+    const h = useGameHistory.getState();
+    const r = (n: number) => ({ roundNumber: n, letter: 'A', players: [], categories: [] });
+    h.record(ROOM_ID, r(1));
+    h.record(ROOM_ID, r(2));
+    h.record(ROOM_ID, r(2));
+    expect(useGameHistory.getState().rounds.map((x) => x.roundNumber)).toEqual([1, 2]);
+    h.record(ROOM_ID, r(1));
+    expect(useGameHistory.getState().rounds.map((x) => x.roundNumber)).toEqual([1]);
+    h.record(OTHER, r(3));
+    expect(useGameHistory.getState()).toMatchObject({ roomId: OTHER, rounds: [r(3)] });
+  });
+});
