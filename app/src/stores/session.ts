@@ -99,9 +99,14 @@ export function useAgeConfirmed(): boolean {
   return useSession(isAgeConfirmed);
 }
 
-/** Test hook. */
-export function resetSessionForTests(): void {
+/** Forgets the signed-in player (after "Radera mina data"); the next bootstrap signs in anew. */
+export function resetSession(): void {
   clearRetry();
   inFlight = null;
   useSession.setState({ status: 'idle', userId: null, profile: null, error: null, attempt: 0 });
+}
+
+/** Test hook. */
+export function resetSessionForTests(): void {
+  resetSession();
 }

@@ -54,7 +54,7 @@ type Handler = (p: unknown) => unknown;
 export interface FakeSupabase {
   client: SupabaseClient;
   rpc: jest.Mock;
-  auth: { getSession: jest.Mock; signInAnonymously: jest.Mock };
+  auth: { getSession: jest.Mock; signInAnonymously: jest.Mock; signOut: jest.Mock };
 }
 
 export const TEST_USER_ID = '00000000-0000-4000-8000-000000000001';
@@ -94,6 +94,7 @@ export function fakeSupabase(
       error: null,
     })),
     signInAnonymously: jest.fn(async () => ({ data: { user, session: { user } }, error: null })),
+    signOut: jest.fn(async () => ({ error: null })),
   };
   const client = { rpc, auth } as unknown as SupabaseClient;
   setSupabaseForTests(client);

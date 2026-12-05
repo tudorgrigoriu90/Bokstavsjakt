@@ -725,6 +725,11 @@ export const sv = {
     export: 'Exportera mina data',
     delete: 'Radera mina data',
     deleteHint: 'Öppnar en bekräftelse',
+    deleteTitle: 'Radera all din data?',
+    deleteBody:
+      'Profil, statistik, sparade listor och rapporter du skickat tas bort. Köp finns kvar i butiken och kan återställas.',
+    deleteConfirm: 'Radera allt',
+    deleteDone: 'Din data är raderad.',
     about: 'Om appen',
   },
 } as const;

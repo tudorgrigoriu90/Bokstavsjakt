@@ -599,6 +599,11 @@ export const ro: PartialDictionary = {
     export: 'Exportă datele mele',
     delete: 'Șterge datele mele',
     deleteHint: 'Deschide o confirmare',
+    deleteTitle: 'Ștergi toate datele tale?',
+    deleteBody:
+      'Profilul, statisticile, listele salvate și rapoartele trimise de tine sunt șterse. Cumpărăturile rămân în magazin și pot fi restaurate.',
+    deleteConfirm: 'Șterge tot',
+    deleteDone: 'Datele tale au fost șterse.',
     about: 'Despre aplicație',
   },
 };

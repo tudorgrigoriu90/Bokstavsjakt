@@ -721,6 +721,11 @@ export const en: Dictionary = {
     export: 'Export my data',
     delete: 'Delete my data',
     deleteHint: 'Opens a confirmation',
+    deleteTitle: 'Delete all your data?',
+    deleteBody:
+      'Profile, stats, saved sets and reports you sent are deleted. Purchases stay with the store and can be restored.',
+    deleteConfirm: 'Delete everything',
+    deleteDone: 'Your data has been deleted.',
     about: 'About',
   },
 };
