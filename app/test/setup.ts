@@ -41,6 +41,12 @@ jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn(async () => true),
 }));
 
+// @sentry/react-native (BJ-321): native SDK replaced by spies.
+jest.mock('@sentry/react-native', () => ({
+  init: jest.fn(),
+  close: jest.fn(async () => true),
+}));
+
 jest.mock('react-native-purchases', () => ({
   __esModule: true,
   default: {

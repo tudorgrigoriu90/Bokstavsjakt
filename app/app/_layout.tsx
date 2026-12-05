@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAnalyticsLifecycle } from '@/analytics';
 import { ToastHost } from '@/components/Toast';
+import { sentrySdk, startCrashReporting } from '@/crash';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startReminderSync } from '@/notifications/reminders';
 import { startConnectivityWatch } from '@/stores/connectivity';
@@ -32,6 +33,16 @@ export default function RootLayout() {
   useEffect(() => startPurchasesIdentity(), []);
   // Pro and packs as the server sees them, re-read on every sign-in (FR-121).
   useEffect(() => startEntitlementsSync(), []);
+  // Crash reports: consent + 13+ + an EU DSN only, scrubbed of PII (NFR-OBS-2, BJ-321).
+  useEffect(
+    () =>
+      startCrashReporting({
+        dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+        sdk: sentrySdk,
+        environment: __DEV__ ? 'development' : 'production',
+      }),
+    [],
+  );
   // Minimum supported version: blocking screen or Home banner (NFR-REL-6, BJ-304).
   useEffect(() => startAppVersionCheck(), []);
   // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).

@@ -2270,7 +2270,7 @@
 ### BJ-321 · Consent-gated crash reporting with PII scrubbing
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-136
 - **Requirements:** NFR-OBS-2, NFR-REL-5
 - **Labels:** app · **Track:** APP
