@@ -20,6 +20,27 @@ jest.mock('expo-audio', () => ({
   })),
 }));
 
+// expo-file-system / expo-sharing (BJ-252): an in-memory file and a share sheet that resolves.
+jest.mock('expo-file-system', () => {
+  class File {
+    uri: string;
+    constructor(dir: { uri: string }, name: string) {
+      this.uri = `${dir.uri}/${name}`;
+    }
+    create(): void {
+      // in memory: nothing to create
+    }
+    write() {
+      return Promise.resolve();
+    }
+  }
+  return { File, Paths: { cache: { uri: 'file:///cache' } } };
+});
+jest.mock('expo-sharing', () => ({
+  shareAsync: jest.fn(async () => undefined),
+  isAvailableAsync: jest.fn(async () => true),
+}));
+
 jest.mock('react-native-purchases', () => ({
   __esModule: true,
   default: {

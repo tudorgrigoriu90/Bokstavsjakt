@@ -597,6 +597,7 @@ export const ro: PartialDictionary = {
     unmuteA11y: 'Reactivează-l pe {name}',
     unblocked: '{name} nu mai este blocat.',
     export: 'Exportă datele mele',
+    exportReady: 'Datele tale sunt gata de trimis.',
     delete: 'Șterge datele mele',
     deleteHint: 'Deschide o confirmare',
     deleteTitle: 'Ștergi toate datele tale?',

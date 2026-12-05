@@ -719,6 +719,7 @@ export const en: Dictionary = {
     unmuteA11y: 'Unmute {name}',
     unblocked: '{name} is no longer blocked.',
     export: 'Export my data',
+    exportReady: 'Your data is ready to share.',
     delete: 'Delete my data',
     deleteHint: 'Opens a confirmation',
     deleteTitle: 'Delete all your data?',

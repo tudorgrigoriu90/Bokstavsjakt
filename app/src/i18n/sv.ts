@@ -723,6 +723,7 @@ export const sv = {
     unmuteA11y: 'Sluta tysta {name}',
     unblocked: '{name} är inte blockerad längre.',
     export: 'Exportera mina data',
+    exportReady: 'Din data är klar att dela.',
     delete: 'Radera mina data',
     deleteHint: 'Öppnar en bekräftelse',
     deleteTitle: 'Radera all din data?',

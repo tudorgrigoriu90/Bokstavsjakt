@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import * as Sharing from 'expo-sharing';
 import { AccessibilityInfo, Text } from 'react-native';
 
 import IndexRoute from '../../app/index';
@@ -65,6 +66,41 @@ describe('settings routes', () => {
     expect(await screen.findByText('första start')).toBeOnTheScreen();
     expect(fake.rpc).toHaveBeenCalledWith('delete_my_data', { p: {} });
     expect(useToasts.getState().current).toMatchObject({ text: 'Din data är raderad.' });
+  });
+
+  it('"Exportera mina data" shares a JSON file, once at a time (BJ-252)', async () => {
+    let release: () => void = () => undefined;
+    const fake = fakeSupabase({
+      list_blocks: () => ({ blocks: [] }),
+      export_my_data: () => new Promise((r) => (release = () => r({ profile: {} }))),
+    });
+    await renderRouter(routes, { initialUrl: '/settings' });
+    const row = screen.getByRole('button', { name: 'Exportera mina data' });
+    await fireEvent.press(row);
+    await fireEvent.press(row);
+    await act(async () => release());
+    await waitFor(() =>
+      expect(Sharing.shareAsync).toHaveBeenCalledWith(
+        expect.stringMatching(/^file:\/\/\/cache\/bokstavsjakt-data-.*\.json$/),
+        expect.objectContaining({
+          mimeType: 'application/json',
+          dialogTitle: 'Din data är klar att dela.',
+        }),
+      ),
+    );
+    expect(fake.rpc.mock.calls.filter(([n]) => n === 'export_my_data')).toHaveLength(1);
+  });
+
+  it('an export failure is a snackbar', async () => {
+    fakeSupabase({
+      list_blocks: () => ({ blocks: [] }),
+      export_my_data: () => {
+        throw new Error('Network request failed');
+      },
+    });
+    await renderRouter(routes, { initialUrl: '/settings' });
+    await fireEvent.press(screen.getByRole('button', { name: 'Exportera mina data' }));
+    await waitFor(() => expect(useToasts.getState().current).toMatchObject({ tone: 'error' }));
   });
 
   it('offers free chat when the profile confirmed 13+', async () => {
