@@ -1,4 +1,5 @@
 import { AVATARS } from './avatars';
+import { KUBI_POSES } from './kubi';
 import { dictionaryLicenceEntries } from './dictionaries';
 import type { LicenceEntry } from './licences';
 import { QUICK_PHRASES } from './phrases';
@@ -42,6 +43,18 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
     url: null,
     retrieved: '2026-12-02',
     count: AVATARS.length,
+    status: 'shipped',
+  },
+  {
+    id: 'mascot.kubi',
+    kind: 'avatar',
+    title: 'Kubi, the letter cube (mascot, letter reveal and app icon)',
+    source:
+      'Kubi project (original SVG artwork in packages/content/src/kubi.ts; app icons rendered by packages/content/scripts/gen-kubi-icons.ts)',
+    licence: 'LicenseRef-Original',
+    url: null,
+    retrieved: '2026-12-05',
+    count: KUBI_POSES.length,
     status: 'shipped',
   },
   {

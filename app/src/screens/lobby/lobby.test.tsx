@@ -120,6 +120,7 @@ describe('Lobby (BJ-158)', () => {
   it('needs two players: alone shows the invite prompt and a disabled Starta', async () => {
     await open(lobby({ players: lobby().players.slice(0, 1) }));
     expect(screen.getByText('Bjud in dina vänner!')).toBeOnTheScreen();
+    expect(screen.getByTestId('kubi-wink', { includeHiddenElements: true })).toBeOnTheScreen();
     const startButton = screen.getByRole('button', { name: 'Starta' });
     expect(startButton).toBeDisabled();
     expect(startButton.props.accessibilityHint).toBe('Ni behöver vara minst 2 för att starta.');

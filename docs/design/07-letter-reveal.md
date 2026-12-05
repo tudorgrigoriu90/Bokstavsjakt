@@ -37,12 +37,16 @@
 
 ## States
 
-- **Animation (≤ 2 s total, `motion.reveal` 1.6 s):** the tile flips through 4–6 random letters
-  from the room's pool and lands on the drawn letter with a small bounce; the wheat ring draws
-  around it. Sound (if on): a short original "tick-tick-pling".
-- **Skip:** tapping anywhere jumps to the final frame; answering starts at the server's
+- **Animation (≤ 2 s total, `motion.reveal` 1.6 s; BJ-339):** Kubi, the letter cube
+  (`packages/content/src/kubi.ts`, drawn by `components/Kubi`), laughs with a little hop
+  (0–320 ms), turns away and spins: each half-turn (rotateY with perspective) shows a new face
+  with a letter from the room's pool (5 decoys, never the same twice in a row, at least one of
+  Å Ä Ö when the pool has one), every turn 30 % slower than the one before, until the face with
+  the round letter turns in and eases to a stop (~1 400 ms) and pops (200 ms). The reveal sound
+  plays on landing. Timing: `revealTimeline()` in `LetterReveal.tsx`.
+- **Skip:** tapping anywhere jumps to the landed frame (sound once); answering starts at the server's
   `startedAt` regardless — the animation never delays the server clock.
-- **Reduced motion:** no flip; the final tile fades in over 300 ms.
+- **Reduced motion:** no spin; Kubi winks and the letter face fades in over 300 ms.
 - **Late joiner:** sees this screen as their first game screen, with "Välkommen in!" above the
   round line (`reveal.welcomeLate`, en "Welcome in!").
 - **Reconnect during reveal:** if `startedAt` has passed, go straight to 08.
@@ -56,4 +60,5 @@
 
 ## Tokens and components
 
-`color.background`, compact `TopBar`, `LetterTile xl`, `fontSize.h1`, `motion.reveal`.
+`color.background`, compact `TopBar`, `Kubi` (200 dp, letter in `fonts.display`), `fontSize.h1`,
+`motion.reveal`.

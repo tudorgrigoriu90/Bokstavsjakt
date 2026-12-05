@@ -28,6 +28,7 @@ export const ro: PartialDictionary = {
     and: 'și',
   },
   a11y: {
+    kubi: 'Kubi, cubul cu litere',
     back: 'Înapoi',
     letterTile: 'Litera {letter}',
     menu: 'Mai multe opțiuni',

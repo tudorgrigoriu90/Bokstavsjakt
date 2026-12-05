@@ -15,11 +15,14 @@ describe('IntroScreen (BJ-133)', () => {
     await render(<IntroScreen onDone={onDone} />);
     expect(screen.getByRole('header', { name: 'En bokstav. Åtta kategorier.' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Bokstaven Ö')).toBeOnTheScreen();
+    // Kubi greets on the start card (BJ-339).
+    expect(screen.getByRole('image', { name: 'Kubi, bokstavskuben' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Sida 1 av 3')).toBeOnTheScreen();
     expect(screen.getByRole('link', { name: 'Hoppa över' })).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
     expect(screen.getByRole('header', { name: 'Först klar trycker STOPP' })).toBeOnTheScreen();
+    expect(screen.queryByRole('image', { name: 'Kubi, bokstavskuben' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Hoppa över' })).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));

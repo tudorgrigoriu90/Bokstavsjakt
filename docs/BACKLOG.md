@@ -2351,7 +2351,7 @@
 ### BJ-339 · Kubi mascot and the letter-reveal animation (laugh, spin, land on the letter)
 
 - **Type:** Story · **Priority:** High · **Phase:** 1.1 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-173, BJ-338
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** brand, app, design · **Track:** APP+CONTENT

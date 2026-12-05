@@ -41,6 +41,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 28
 - **Status:** shipped
 
+### Kubi, the letter cube (mascot, letter reveal and app icon)
+
+- **Id:** `mascot.kubi`
+- **Licence:** Original work, owned by the Kubi project (`LicenseRef-Original`)
+- **Source:** Kubi project (original SVG artwork in packages/content/src/kubi.ts; app icons rendered by packages/content/scripts/gen-kubi-icons.ts)
+- **URL:** n/a
+- **Retrieved:** 2026-12-05
+- **Items:** 4
+- **Status:** shipped
+
 ## Sounds
 
 ### Sound effects (letter reveal, STOPP, podium, tick, success)

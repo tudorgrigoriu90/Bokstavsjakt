@@ -10,7 +10,7 @@ import { callRpc } from '../../api/rpc';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
-import { Ornament } from '../../components/Ornament';
+import { Kubi } from '../../components/Kubi';
 import { Screen } from '../../components/Screen';
 import { Sheet } from '../../components/Sheet';
 import { Text } from '../../components/Text';
@@ -200,7 +200,7 @@ export function LobbyScreen({ data, reconnecting = false }: LobbyScreenProps) {
       ) : null}
       {alone ? (
         <View style={{ alignItems: 'center', gap: spacing.xs, paddingVertical: spacing.sm }}>
-          <Ornament />
+          <Kubi pose="wink" size={72} />
           <Text variant="bodyBold">{t('lobby.alone')}</Text>
         </View>
       ) : null}

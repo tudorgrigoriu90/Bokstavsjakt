@@ -20,6 +20,7 @@ export const en: Dictionary = {
     and: 'and',
   },
   a11y: {
+    kubi: 'Kubi, the letter cube',
     back: 'Back',
     letterTile: 'The letter {letter}',
     menu: 'More options',

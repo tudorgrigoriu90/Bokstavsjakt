@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Animated, View } from 'react-native';
 
 import { Button } from '../../components/Button';
+import { Kubi } from '../../components/Kubi';
 import { LetterTile } from '../../components/LetterTile';
 import { Ornament } from '../../components/Ornament';
 import { Screen } from '../../components/Screen';
@@ -78,13 +79,18 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
           transform: [{ translateX }],
         }}
       >
-        <Ornament kind={index === 1 ? 'leaf' : 'flower'} />
         {card.letter ? (
-          <LetterTile
-            letter={card.letter}
-            accessibilityLabel={t('a11y.letterTile', { letter: card.letter })}
-          />
-        ) : null}
+          // The start card: Kubi greets next to the letter (BJ-339).
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <Kubi pose="wink" size={112} accessibilityLabel={t('a11y.kubi')} />
+            <LetterTile
+              letter={card.letter}
+              accessibilityLabel={t('a11y.letterTile', { letter: card.letter })}
+            />
+          </View>
+        ) : (
+          <Ornament kind={index === 1 ? 'leaf' : 'flower'} />
+        )}
         <Text variant="h1" center accessibilityRole="header">
           {t(card.title)}
         </Text>

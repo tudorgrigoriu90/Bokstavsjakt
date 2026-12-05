@@ -7,7 +7,7 @@
  *    maxFontSizeMultiplier 2) without being clipped; heights are minHeight only.
  * Contrast (light/dark) is covered by theme/tokens.test.ts, reduced motion by LetterReveal.test.
  */
-import { act, renderRouter, screen } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 
 import DailyRoute from '../../app/daily/index';
@@ -33,6 +33,7 @@ import StoreRoute from '../../app/store';
 import { useEntitlements } from '../../src/stores/entitlements';
 import { useRoom } from '../../src/stores/room';
 import { useSession } from '../../src/stores/session';
+import { useSettings } from '../../src/stores/settings';
 import { installRoomChannel, ME, OTHER, ROOM_ID, stateSnapshot } from '../room';
 import { completeOnboarding, fakeSupabase, resetStores, testProfile } from '../utils';
 
@@ -235,6 +236,18 @@ describe('accessibility audit (BJ-315)', () => {
       me: { isHost: true },
     });
     expect(await visit(`/room/${ROOM_ID}`, room)).toEqual([]);
+  });
+
+  it('room LETTER_REVEAL with reduced motion (Kubi winks, BJ-339) and after a skip', async () => {
+    const room = stateSnapshot('LETTER_REVEAL', { round: {}, me: { isHost: true } });
+    useSettings.setState({ reduceMotion: true });
+    expect(await visit(`/room/${ROOM_ID}`, room)).toEqual([]);
+    expect(screen.getByTestId('kubi-wink', { includeHiddenElements: true })).toBeOnTheScreen();
+    useSettings.setState({ reduceMotion: false });
+    await act(async () => {
+      fireEvent.press(screen.getByRole('button', { name: 'Börja skriva' }));
+    });
+    expect(audit('LETTER_REVEAL landed')).toEqual([]);
   });
 
   it('the audit itself catches an unnamed control, a raw key and a fixed height', () => {

@@ -26,6 +26,7 @@ export const sv = {
     and: 'och',
   },
   a11y: {
+    kubi: 'Kubi, bokstavskuben',
     back: 'Tillbaka',
     letterTile: 'Bokstaven {letter}',
     menu: 'Fler val',

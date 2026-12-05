@@ -51,6 +51,15 @@ export {
   type Avatar,
 } from './avatars';
 export {
+  KUBI_FRONT,
+  KUBI_POSES,
+  KUBI_VIEWBOX,
+  kubiSvg,
+  type KubiPalette,
+  type KubiPose,
+  type KubiSvgOptions,
+} from './kubi';
+export {
   QUICK_PHRASES,
   REACTION_EMOJI,
   getQuickPhrase,
