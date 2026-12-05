@@ -19,6 +19,8 @@ import {
 } from '@/stores/settings';
 
 import { ProBadgeToggle } from './ProBadgeToggle';
+import { getAppInfo } from '@/config/appInfo';
+import { openExternal } from '@/lib/openExternal';
 import { useFeatureFlag } from '@/version/appVersion';
 
 import { ReminderTimeDialog } from './ReminderTimeDialog';
@@ -53,6 +55,8 @@ export function SettingsScreen({
 }: SettingsScreenProps) {
   const t = useT();
   const freeChat = useFeatureFlag('free_text_chat');
+  // Store UGC policies want the support address reachable from Settings (FR-095, BJ-235).
+  const contactEmail = getAppInfo().contactEmail;
   const s = useSettings();
   const reducedMotion = useReducedMotion();
   const [timeOpen, setTimeOpen] = useState(false);
@@ -197,6 +201,11 @@ export function SettingsScreen({
       />
       <ListRow label={t('settings.blockedPlayers')} onPress={onOpenBlocked} />
       <ListRow label={t('settings.about')} onPress={onOpenAbout} />
+      <ListRow
+        label={t('about.contact', { email: contactEmail })}
+        accessibilityLabel={t('about.contactA11y', { email: contactEmail })}
+        onPress={() => void openExternal(`mailto:${contactEmail}`)}
+      />
 
       {timeOpen ? (
         <ReminderTimeDialog

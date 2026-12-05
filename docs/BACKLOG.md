@@ -1536,7 +1536,7 @@
 ### BJ-235 · Contact and support e-mail in app and listing
 
 - **Type:** Task · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (app and site done; waits for the Director's address and the Play Console entry)
 - **Assignee:** Claude Code (build) + Director (approval/console steps)
 - **Depends on:** BJ-253
 - **Requirements:** FR-095, LEG-3

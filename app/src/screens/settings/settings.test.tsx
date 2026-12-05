@@ -79,6 +79,16 @@ describe('SettingsScreen', () => {
     expect(useSettings.getState().theme).toBe('system');
   });
 
+  it('shows the support address with a mailto link (BJ-235)', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await renderSettings().done;
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Skicka e-post till support@bokstavsjakt.se' }),
+    );
+    expect(open).toHaveBeenCalledWith('mailto:support@bokstavsjakt.se');
+    expect(screen.getByText('Kontakt: support@bokstavsjakt.se')).toBeOnTheScreen();
+  });
+
   it('hides free chat while the free_text_chat flag is off (BJ-331)', async () => {
     useAppVersion.setState({ flags: { free_text_chat: false } });
     useSettings.setState({ chatDefault: 'free' });

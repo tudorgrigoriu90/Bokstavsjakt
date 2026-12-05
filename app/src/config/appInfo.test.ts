@@ -1,3 +1,7 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import appJson from '../../app.json';
 import { CONTACT_EMAIL_PLACEHOLDER, getAppInfo, readAppInfo } from './appInfo';
 
 describe('readAppInfo', () => {
@@ -40,5 +44,26 @@ describe('readAppInfo', () => {
     const info = getAppInfo();
     expect(info.privacyUrl('sv')).toMatch(/^https:\/\/.+\/integritet$/);
     expect(info.contactEmail).toContain('@');
+  });
+});
+
+describe('support address (BJ-235): one config value', () => {
+  const email = appJson.expo.extra.contactEmail;
+
+  it('app.json holds it and the app reads it', () => {
+    expect(email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/);
+    expect(readAppInfo({ extra: appJson.expo.extra }).contactEmail).toBe(email);
+  });
+
+  it('every GitHub Pages mailto link uses the same address', () => {
+    const web = join(__dirname, '../../../web');
+    const pages = readdirSync(web).filter((f) => f.endsWith('.html'));
+    const found = new Set<string>();
+    for (const page of pages) {
+      for (const m of readFileSync(join(web, page), 'utf8').matchAll(/mailto:([^"?<\s]+)/g)) {
+        found.add(m[1] ?? '');
+      }
+    }
+    expect([...found]).toEqual([email]);
   });
 });
