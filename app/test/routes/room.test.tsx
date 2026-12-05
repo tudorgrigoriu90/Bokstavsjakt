@@ -22,7 +22,7 @@ describe('room route (/room/[id])', () => {
   it('connects and shows the lobby placeholder, then the letter reveal', async () => {
     const lobby = stateSnapshot('LOBBY', { round: null, room: { stateVersion: 3 } });
     const { channel } = await open({ get_room_snapshot: () => lobby });
-    expect(await screen.findByText('Väntar på att värden startar spelet…')).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Rummet' })).toBeOnTheScreen();
     const reveal = stateSnapshot('LETTER_REVEAL', { room: { stateVersion: 4 } });
     await act(async () => channel.emit(roomEvent('state_changed', 4, publicSnapshot(reveal))));
     expect(await screen.findByRole('header', { name: 'Omgång 2 av 5' })).toBeOnTheScreen();
@@ -48,7 +48,7 @@ describe('room route (/room/[id])', () => {
   it('shows the kicked state', async () => {
     const lobby = stateSnapshot('LOBBY', { round: null, room: { stateVersion: 3 } });
     const { channel } = await open({ get_room_snapshot: () => lobby });
-    await screen.findByText('Väntar på att värden startar spelet…');
+    await screen.findByRole('header', { name: 'Rummet' });
     await act(async () =>
       channel.emit(roomEvent('player_left', 4, { userId: ME, reason: 'kicked' })),
     );

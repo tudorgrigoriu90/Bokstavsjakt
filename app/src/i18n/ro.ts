@@ -56,9 +56,6 @@ export const ro: PartialDictionary = {
     },
     answering: { field: '{category}, răspunsul {index} din {total}' },
   },
-  room: {
-    lobbyPlaceholder: 'Așteptăm ca gazda să pornească jocul…',
-  },
   reveal: {
     round: 'Runda {number} din {total}',
     letterIs: 'Litera este {letter}!',

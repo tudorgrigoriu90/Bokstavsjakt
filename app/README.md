@@ -99,6 +99,14 @@ gone`). Show the reconnecting `<Banner>` while `reconnecting`, and `<ErrorState>
 - Tests: `fakeSupabase({ rpc_name: (p) => result })` installs a fake client (throw
   `rpcFailure('room_full')` for server errors); `testProfile()` builds a profile.
 - Backoff for retries: `backoffDelay(attempt)` from `src/lib/backoff.ts`.
+- Lobby (BJ-158): `src/screens/lobby/LobbyScreen` is rendered by `RoomScreen`'s `LOBBY` branch.
+  Room settings are edited at `/room/[id]/settings`, which is `CreateRoomScreen` with
+  `editRoomId` (an empty password field keeps an existing password). The chat track's `ChatPanel` (BJ-222)
+  sits under the player list.
+- Reporting: `src/screens/moderation/ReportSheet` (`target`, `roomId`, `snapshot`, `onClose`)
+  is the one report dialog. Reuse it from chat and the podium (BJ-231).
+- Invites: `getAppInfo().inviteUrl(code)` builds the `https://…/r/<CODE>` link and
+  `codeFromInvite` / `filterCodeInput` in `src/lib/invite.ts` read a code back.
 
 ## Tests
 

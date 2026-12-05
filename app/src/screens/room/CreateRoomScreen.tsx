@@ -93,8 +93,31 @@ function bannedUntil(detail: string | null): string | undefined {
  * checks mirror `validateSettings`; the server enforces them again. The only upsell is the calm
  * note at the free limit of 10 players (FR-124).
  */
-export function CreateRoomScreen() {
+export interface CreateRoomScreenProps {
+  /**
+   * Edit mode (`/room/[id]/settings`, BJ-158): the same form for the room's current settings,
+   * saved with `update_room_settings`. The room must be the one in the room store.
+   */
+  editRoomId?: string;
+}
+
+export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const t = useT();
+  const room = useRoom((s) =>
+    editRoomId && s.data?.snapshot.room.id === editRoomId ? s.data.snapshot : null,
+  );
+  const editing = editRoomId !== undefined;
+  // Edit mode starts from the room's settings, once per visit (the picker edits the same draft).
+  const [loadedFrom] = useState(() => {
+    if (room) {
+      useRoomDraft.setState({
+        settings: JSON.parse(JSON.stringify(room.room.settings)) as RoomSettings,
+        passwordOn: room.room.hasPassword,
+        password: '',
+      });
+    }
+    return room;
+  });
   const { spacing } = useTheme();
   const draft = useRoomDraft();
   const { settings } = draft;
@@ -131,12 +154,36 @@ export function CreateRoomScreen() {
       setErrors({ [field]: name ? `${name}: ${message}` : message });
       return;
     }
-    if (draft.passwordOn && (draft.password.length === 0 || !isValidPassword(draft.password))) {
+    // Editing a room that has a password: an empty field keeps it.
+    const keepPassword = editing && loadedFrom?.room.hasPassword === true && draft.password === '';
+    if (
+      draft.passwordOn &&
+      !keepPassword &&
+      (draft.password.length === 0 || !isValidPassword(draft.password))
+    ) {
       setErrors({ password: t('createRoom.passwordHelp') });
       return;
     }
     setBusy(true);
     try {
+      if (editRoomId) {
+        const password = !draft.passwordOn
+          ? loadedFrom?.room.hasPassword
+            ? { password: null }
+            : {}
+          : keepPassword
+            ? {}
+            : { password: draft.password };
+        const snapshot = await callRpc('update_room_settings', {
+          roomId: editRoomId,
+          settings,
+          ...password,
+        });
+        useRoom.getState().receiveSnapshot(snapshot);
+        draft.reset();
+        router.back();
+        return;
+      }
       const snapshot = await callRpc('create_room', {
         settings,
         ...(draft.passwordOn ? { password: draft.password } : {}),
@@ -159,6 +206,7 @@ export function CreateRoomScreen() {
   }
 
   if (banned) return <ErrorState code="banned" params={banned} />;
+  if (editing && !loadedFrom) return <ErrorState code="not_member" />;
 
   const fieldError = (field: Field) =>
     errors[field] ? (
@@ -174,14 +222,18 @@ export function CreateRoomScreen() {
       <Screen
         header={
           <TopBar
-            title={t('createRoom.title')}
+            title={editing ? t('createRoom.settingsTitle') : t('createRoom.title')}
             onBack={() => router.back()}
             backLabel={t('a11y.back')}
           />
         }
         footer={
           <View testID="create-actions">
-            <Button label={t('createRoom.submit')} onPress={() => void submit()} loading={busy} />
+            <Button
+              label={editing ? t('createRoom.saveSettings') : t('createRoom.submit')}
+              onPress={() => void submit()}
+              loading={busy}
+            />
           </View>
         }
       >
@@ -208,7 +260,7 @@ export function CreateRoomScreen() {
           <Stepper
             label={t('createRoom.maxPlayers')}
             value={settings.maxPlayers}
-            min={MIN_PLAYERS}
+            min={Math.max(MIN_PLAYERS, loadedFrom?.players.length ?? 0)}
             max={maxPlayersLimit}
             onChange={(maxPlayers) => update({ maxPlayers })}
             testID="maxPlayers"

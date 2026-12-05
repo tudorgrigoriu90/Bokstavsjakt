@@ -791,7 +791,7 @@
 ### BJ-158 · Lobby screen: players (virtualised), host crown, Pro badge, QR, share, Starta, host controls
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-157, BJ-159
 - **Requirements:** FR-023, FR-024, FR-028, NFR-PERF-3
 - **Labels:** app · **Track:** APP
