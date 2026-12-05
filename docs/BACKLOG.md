@@ -775,7 +775,7 @@
 ### BJ-157 · Join screen: code, password, QR scan
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-140
 - **Requirements:** FR-022
 - **Labels:** app · **Track:** APP

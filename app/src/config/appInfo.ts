@@ -14,6 +14,10 @@ export interface AppInfo {
   contactEmail: string;
   privacyUrl: (language: Language) => string;
   termsUrl: (language: Language) => string;
+  /** Room invite link `<pagesBaseUrl>/r/<CODE>` (FR-011; web/r/ is the no-app fallback). */
+  inviteUrl: (code: string) => string;
+  /** Host of the Pages site, for App Links (`extra.pagesDomain`'s source of truth). */
+  pagesHost: string;
 }
 
 /** Placeholder until the Director confirms the real address (OQ in docs/OPEN-QUESTIONS.md). */
@@ -48,6 +52,9 @@ export function readAppInfo(config: ExpoConfigLike | null | undefined): AppInfo 
     contactEmail: email?.includes('@') ? email : CONTACT_EMAIL_PLACEHOLDER,
     privacyUrl: (language) => `${pagesBase}/${language === 'sv' ? 'integritet' : 'privacy'}`,
     termsUrl: (language) => `${pagesBase}/${language === 'sv' ? 'villkor' : 'terms'}`,
+    inviteUrl: (code) => `${pagesBase}/r/${code}`,
+    // pagesBase always starts with https:// (checked above); `new URL().host` is not in RN.
+    pagesHost: pagesBase.slice('https://'.length).split('/')[0] as string,
   };
 }
 

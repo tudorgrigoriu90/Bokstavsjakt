@@ -1,5 +1,7 @@
 // Global test setup for the app (jest-expo preset + React Native Testing Library).
 // RNTL 14 registers its built-in matchers automatically (toBeOnTheScreen, toHaveTextContent, …).
+import type React from 'react';
+import type * as ReactNative from 'react-native';
 import mockAsyncStorage from '@react-native-async-storage/async-storage/jest/async-storage-mock';
 import mockSafeAreaContext from 'react-native-safe-area-context/jest/mock';
 import mockNetInfo from '@react-native-community/netinfo/jest/netinfo-mock';
@@ -50,4 +52,17 @@ jest.mock('expo-notifications', () => ({
 
 afterEach(async () => {
   await mockAsyncStorage.clear();
+});
+// Camera (BJ-157): the QR scanner renders a plain View; tests call its onBarcodeScanned prop and
+// override the permission answer per test.
+jest.mock('expo-camera', () => {
+  const { View } = jest.requireActual<typeof ReactNative>('react-native');
+  const { createElement } = jest.requireActual<typeof React>('react');
+  return {
+    CameraView: (props: Record<string, unknown>) =>
+      createElement(View, { testID: 'qr-camera', ...props }),
+    Camera: {
+      requestCameraPermissionsAsync: jest.fn(async () => ({ granted: true, canAskAgain: true })),
+    },
+  };
 });
