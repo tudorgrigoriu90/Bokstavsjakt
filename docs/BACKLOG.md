@@ -1305,7 +1305,7 @@
 ### BJ-215 · Streak counter
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** IN-PROGRESS (server done)
+- **Status:** DONE
 - **Depends on:** BJ-212
 - **Requirements:** FR-073
 - **Labels:** backend, app · **Track:** DB+APP
