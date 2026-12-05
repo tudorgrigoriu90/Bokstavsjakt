@@ -533,6 +533,21 @@ export const ro: PartialDictionary = {
     empty: 'Nicio listă salvată încă. Salveaz-o pe prima!',
     limit: 'Ai 50 de liste. Șterge una ca să salvezi una nouă.',
   },
+  profile: {
+    title: 'Profil',
+    edit: 'Schimbă numele și figura',
+    pro: 'Pro',
+    stat: {
+      games: 'meciuri',
+      wins: 'victorii',
+      avg: 'medie/rundă',
+      best: 'cea mai bună rundă',
+      letter: 'cea mai folosită literă',
+      streak: 'zile la rând',
+    },
+    empty: 'Joacă primul meci și completăm aici!',
+    cached: 'Actualizat ultima dată la {time}',
+  },
   settings: {
     language: 'Limbă',
     languageSv: 'Svenska',

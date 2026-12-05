@@ -11,6 +11,7 @@ export default function SettingsRoute() {
       onBack={() => router.back()}
       onOpenBlocked={() => router.push('/settings/blocked')}
       onOpenAbout={() => router.push('/settings/about')}
+      onEditProfile={() => router.push('/profile/edit')}
     />
   );
 }

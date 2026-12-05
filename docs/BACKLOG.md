@@ -1761,7 +1761,7 @@
 ### BJ-271 · Profile stats screen
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-270
 - **Requirements:** FR-130
 - **Labels:** app · **Track:** APP

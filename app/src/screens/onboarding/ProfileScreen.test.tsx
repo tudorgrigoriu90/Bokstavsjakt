@@ -110,6 +110,16 @@ describe('ProfileScreen (BJ-134)', () => {
     expect(screen.getByLabelText('Smeknamn').props.value).toBe('Alex');
     expect(screen.getByRole('radio', { name: /^Figur 5:/ })).toBeChecked();
   });
+
+  it('edit mode (BJ-271): own title, Spara and a back button', async () => {
+    await act(() => useSession.setState({ profile: testProfile({ nickname: 'Alex' }) }));
+    const onBack = jest.fn();
+    await render(<ProfileScreen mode="edit" onDone={jest.fn()} onBack={onBack} />);
+    expect(screen.getByText('Ändra namn och figur')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Spara' })).toBeEnabled();
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(onBack).toHaveBeenCalled();
+  });
 });
 
 class ApiLikeError extends Error {}

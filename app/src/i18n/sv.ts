@@ -659,6 +659,21 @@ export const sv = {
     empty: 'Inga sparade listor än. Spara din första!',
     limit: 'Du har 50 set. Ta bort ett för att spara ett nytt.',
   },
+  profile: {
+    title: 'Profil',
+    edit: 'Ändra namn och figur',
+    pro: 'Pro',
+    stat: {
+      games: 'matcher',
+      wins: 'vinster',
+      avg: 'snitt/omgång',
+      best: 'bästa omgång',
+      letter: 'vanligaste bokstav',
+      streak: 'dagars svit',
+    },
+    empty: 'Spela din första match så fyller vi på här!',
+    cached: 'Senast uppdaterad {time}',
+  },
   settings: {
     language: 'Språk',
     languageSv: 'Svenska',

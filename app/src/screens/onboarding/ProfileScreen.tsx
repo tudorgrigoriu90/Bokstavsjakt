@@ -19,10 +19,14 @@ const FIELD_ERRORS: readonly ApiErrorCode[] = ['invalid_nickname', 'profanity'];
 
 export interface ProfileScreenProps {
   onDone: () => void;
+  /** "edit" is the same form opened from Profil/Inställningar (docs/design/16): Spara + back. */
+  mode?: 'onboarding' | 'edit';
+  onBack?: () => void;
 }
 
 /** Nickname + avatar on one screen (FR-002, docs/design/01-onboarding.md step B). */
-export function ProfileScreen({ onDone }: ProfileScreenProps) {
+export function ProfileScreen({ onDone, mode = 'onboarding', onBack }: ProfileScreenProps) {
+  const editing = mode === 'edit';
   const t = useT();
   const profile = useSession((s) => s.profile);
   const setProfile = useSession((s) => s.setProfile);
@@ -60,10 +64,16 @@ export function ProfileScreen({ onDone }: ProfileScreenProps) {
 
   return (
     <Screen
-      header={<TopBar title={t('onboarding.profile.title')} />}
+      header={
+        <TopBar
+          title={editing ? t('profile.edit') : t('onboarding.profile.title')}
+          onBack={onBack}
+          backLabel={t('a11y.back')}
+        />
+      }
       footer={
         <Button
-          label={t('onboarding.profile.continue')}
+          label={editing ? t('common.save') : t('onboarding.profile.continue')}
           onPress={() => void save()}
           disabled={!valid}
           loading={saving}

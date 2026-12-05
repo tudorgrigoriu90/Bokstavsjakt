@@ -655,6 +655,21 @@ export const en: Dictionary = {
     empty: 'No saved sets yet. Save your first!',
     limit: 'You have 50 sets. Delete one to save a new one.',
   },
+  profile: {
+    title: 'Profile',
+    edit: 'Edit name and avatar',
+    pro: 'Pro',
+    stat: {
+      games: 'games',
+      wins: 'wins',
+      avg: 'avg/round',
+      best: 'best round',
+      letter: 'most common letter',
+      streak: 'day streak',
+    },
+    empty: "Play your first game and we'll fill this in!",
+    cached: 'Last updated {time}',
+  },
   settings: {
     language: 'Language',
     languageSv: 'Svenska',
