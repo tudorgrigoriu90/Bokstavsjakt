@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { failure } from './helpers/errors';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
@@ -36,6 +39,17 @@ async function preRequest(uid: string, path: string, headers: Record<string, str
     return q('select bj.pre_request()');
   });
 }
+
+describe('seeded versions (BJ-304)', () => {
+  it('never blocks the app version that ships from this repository', async () => {
+    const appJson = JSON.parse(readFileSync(join(__dirname, '../../app/app.json'), 'utf8')) as {
+      expo: { version: string };
+    };
+    const me = await db.createUser();
+    const c = await db.rpc<AppConfig>(me, 'get_app_config', { appVersion: appJson.expo.version });
+    expect(c.updateRequired).toBe(false);
+  });
+});
 
 describe('get_app_config (BJ-304, NFR-REL-6)', () => {
   afterEach(async () => {
