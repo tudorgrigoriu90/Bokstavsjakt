@@ -1,6 +1,11 @@
 import NetInfo, { type NetInfoState } from '@react-native-community/netinfo';
 
-import { isOnline, startConnectivityWatch, useConnectivity } from './connectivity';
+import {
+  isOnline,
+  reachabilityConfig,
+  startConnectivityWatch,
+  useConnectivity,
+} from './connectivity';
 
 afterEach(() => useConnectivity.setState({ online: true }));
 
@@ -31,5 +36,26 @@ describe('connectivity (BJ-140)', () => {
     expect(useConnectivity.getState().online).toBe(true);
     stop();
     expect(unsubscribe).toHaveBeenCalled();
+  });
+
+  it('checks reachability against our own backend, not the site root or a third party', async () => {
+    const config = reachabilityConfig('https://abc.supabase.co/');
+    expect(config.reachabilityUrl).toBe('https://abc.supabase.co/auth/v1/health');
+    expect(config.reachabilityMethod).toBe('HEAD');
+    // Any answer from the backend (even 401 without a key) means the internet is reachable.
+    expect(await config.reachabilityTest({ status: 401 } as Response)).toBe(true);
+    expect(await config.reachabilityTest({ status: 200 } as Response)).toBe(true);
+    expect(await config.reachabilityTest({ status: 503 } as Response)).toBe(false);
+  });
+
+  it('configures NetInfo with the backend check when a Supabase URL is given', () => {
+    jest.mocked(NetInfo.configure).mockClear();
+    startConnectivityWatch('https://abc.supabase.co')();
+    expect(NetInfo.configure).toHaveBeenCalledWith(
+      expect.objectContaining({ reachabilityUrl: 'https://abc.supabase.co/auth/v1/health' }),
+    );
+    jest.mocked(NetInfo.configure).mockClear();
+    startConnectivityWatch()();
+    expect(NetInfo.configure).not.toHaveBeenCalled();
   });
 });

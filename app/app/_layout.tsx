@@ -28,8 +28,8 @@ export default function RootLayout() {
   useEffect(() => startSettingsSync(), []);
   // Local daily reminders, re-planned from Settings and the daily status (FR-100).
   useEffect(() => startReminderSync(), []);
-  // Offline banners (BJ-140).
-  useEffect(() => startConnectivityWatch(), []);
+  // Offline banners (BJ-140); reachability is probed against our own backend.
+  useEffect(() => startConnectivityWatch(process.env.EXPO_PUBLIC_SUPABASE_URL), []);
   // Store purchases are tied to the Supabase uid for the webhook (ADR-0003).
   useEffect(() => startPurchasesIdentity(), []);
   // Pro and packs as the server sees them, re-read on every sign-in (FR-121).

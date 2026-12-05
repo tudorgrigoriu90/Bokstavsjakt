@@ -17,8 +17,26 @@ export function isOnline(
   return state.isConnected !== false && state.isInternetReachable !== false;
 }
 
-/** Root-layout effect: mirrors NetInfo into the store; returns the unsubscribe function. */
-export function startConnectivityWatch(): () => void {
+/**
+ * NetInfo's internet check probes a URL. Its defaults are wrong for us: on web it fetches the site
+ * root (a 404 on the project Pages site, so the browser game always looked offline), and on native
+ * it pings a third-party host. We probe our own backend instead; any answer below 500 (even 401
+ * without a key) proves the internet, and the backend, are reachable.
+ */
+export function reachabilityConfig(supabaseUrl: string) {
+  return {
+    reachabilityUrl: `${supabaseUrl.replace(/\/+$/, '')}/auth/v1/health`,
+    reachabilityMethod: 'HEAD' as const,
+    reachabilityTest: (response: Response) => Promise.resolve(response.status < 500),
+  };
+}
+
+/**
+ * Root-layout effect: mirrors NetInfo into the store; returns the unsubscribe function. With the
+ * Supabase URL, reachability is checked against that backend (`reachabilityConfig`).
+ */
+export function startConnectivityWatch(supabaseUrl?: string): () => void {
+  if (supabaseUrl) NetInfo.configure(reachabilityConfig(supabaseUrl));
   return NetInfo.addEventListener((state) => {
     useConnectivity.setState({ online: isOnline(state) });
   });
