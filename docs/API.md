@@ -549,6 +549,17 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   any request below `minVersion` with `update_required { minVersion }`, except
   `/rpc/get_app_config`. A request without the header, or with a malformed one, is let through
   (OQ-56).
+- **Feature flags (BJ-331).** `app_config.flags` holds `publicRooms` (default `false`),
+  `freeTextChat` (default `true`) and `seasonalOverride` (default `false`). The backlog's snake_case
+  names map to these camelCase keys. The server reads them only through `bj.flag(name, default)`,
+  which falls back to the default for a missing key or a non-boolean value:
+  - `freeTextChat` off: free text cannot be chosen, and open rooms drop to phrases (BJ-220).
+  - `seasonalOverride` on: every seasonal set is free (BJ-206).
+  - `publicRooms`: nothing reads it until public rooms ship (v2, FR-029).
+
+  Clients get every boolean flag from `get_app_config`. Flags are changed with SQL in the
+  dashboard and take effect at once, with no release.
+
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
