@@ -497,3 +497,7 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   and `players` are live during the day and frozen after it ends. The same `idempotencyKey`
   returns the stored result (also after midnight); another attempt is `already_played`; a date
   other than today is `wrong_day`.
+- **Streak (BJ-215).** `streak` (in `DailyResult`, and `Stats.dailyStreak` once BJ-270 lands) counts
+  consecutive Europe/Stockholm days with a daily submission. It stays while the last played day
+  is today or yesterday and reads 0 after a missed day. It is stored per user (`daily_streaks`),
+  so it survives the 7-day deletion of daily answers, and it is deleted with the account.
