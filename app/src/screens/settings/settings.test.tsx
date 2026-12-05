@@ -4,6 +4,7 @@ import { AccessibilityInfo, Linking } from 'react-native';
 
 import { useToasts } from '@/components/Toast';
 import { useSettings } from '@/stores/settings';
+import { resetAppVersionForTests, useAppVersion } from '@/version/appVersion';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { BlockedScreen } from './BlockedScreen';
@@ -76,6 +77,15 @@ describe('SettingsScreen', () => {
     expect(useSettings.getState().theme).toBe('dark');
     await fireEvent.press(screen.getByRole('radio', { name: 'Auto' }));
     expect(useSettings.getState().theme).toBe('system');
+  });
+
+  it('hides free chat while the free_text_chat flag is off (BJ-331)', async () => {
+    useAppVersion.setState({ flags: { free_text_chat: false } });
+    useSettings.setState({ chatDefault: 'free' });
+    await renderSettings().done;
+    expect(screen.queryByRole('radio', { name: 'Fri chatt' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Snabbfraser' })).toBeChecked();
+    resetAppVersionForTests();
   });
 
   it('offers free chat as chat default only from 13 years', async () => {

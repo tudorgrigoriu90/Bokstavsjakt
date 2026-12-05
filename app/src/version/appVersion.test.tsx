@@ -10,6 +10,7 @@ import {
   resetAppVersionForTests,
   startAppVersionCheck,
   useAppVersion,
+  useFeatureFlag,
 } from './appVersion';
 import { UpdateBanner } from './UpdateBanner';
 import { VersionGate } from './VersionGate';
@@ -114,6 +115,23 @@ describe('checkAppVersion (BJ-304)', () => {
     await act(async () => useSession.setState({ status: 'ready' }));
     expect(asked).toHaveLength(2);
     stop();
+  });
+});
+
+describe('useFeatureFlag (BJ-331)', () => {
+  function Flags() {
+    const pub = useFeatureFlag('public_rooms');
+    const free = useFeatureFlag('free_text_chat');
+    return <Text>{`${String(pub)} ${String(free)}`}</Text>;
+  }
+
+  it('uses the defaults until the server answers, then the server flags', async () => {
+    await render(<Flags />);
+    expect(screen.getByText('false true')).toBeOnTheScreen();
+    await act(async () =>
+      useAppVersion.setState({ flags: { public_rooms: true, free_text_chat: false } }),
+    );
+    expect(screen.getByText('true false')).toBeOnTheScreen();
   });
 });
 

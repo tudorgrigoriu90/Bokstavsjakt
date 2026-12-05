@@ -19,6 +19,8 @@ import {
 } from '@/stores/settings';
 
 import { ProBadgeToggle } from './ProBadgeToggle';
+import { useFeatureFlag } from '@/version/appVersion';
+
 import { ReminderTimeDialog } from './ReminderTimeDialog';
 
 export interface SettingsScreenProps {
@@ -50,6 +52,7 @@ export function SettingsScreen({
   under13,
 }: SettingsScreenProps) {
   const t = useT();
+  const freeChat = useFeatureFlag('free_text_chat');
   const s = useSettings();
   const reducedMotion = useReducedMotion();
   const [timeOpen, setTimeOpen] = useState(false);
@@ -70,8 +73,10 @@ export function SettingsScreen({
     { value: 'off', label: t('settings.chatOff') },
     { value: 'phrases', label: t('settings.chatPhrases') },
   ];
-  if (!under13) chatOptions.push({ value: 'free', label: t('settings.chatFree') });
-  const chatValue: ChatDefault = under13 && s.chatDefault === 'free' ? 'phrases' : s.chatDefault;
+  const freeAllowed = !under13 && freeChat;
+  if (freeAllowed) chatOptions.push({ value: 'free', label: t('settings.chatFree') });
+  const chatValue: ChatDefault =
+    !freeAllowed && s.chatDefault === 'free' ? 'phrases' : s.chatDefault;
 
   return (
     <Screen

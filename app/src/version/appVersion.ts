@@ -59,6 +59,22 @@ export function startAppVersionCheck(): () => void {
   });
 }
 
+/**
+ * Feature flags from `app_config.flags` (§14.11, BJ-331) with their defaults until the server has
+ * answered. The server enforces the same flags; the client only hides what is switched off.
+ */
+export const FLAG_DEFAULTS = {
+  public_rooms: false,
+  free_text_chat: true,
+  seasonal_override: false,
+} as const;
+
+export type FeatureFlag = keyof typeof FLAG_DEFAULTS;
+
+export function useFeatureFlag(flag: FeatureFlag): boolean {
+  return useAppVersion((s) => s.flags[flag] ?? FLAG_DEFAULTS[flag]);
+}
+
 /** Test hook. */
 export function resetAppVersionForTests(): void {
   useAppVersion.setState(INITIAL);

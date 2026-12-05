@@ -9,6 +9,7 @@ import { useEntitlements } from '../../src/stores/entitlements';
 import { useRoom } from '../../src/stores/room';
 import { useRoomDraft } from '../../src/stores/roomDraft';
 import { useSession } from '../../src/stores/session';
+import { resetAppVersionForTests, useAppVersion } from '../../src/version/appVersion';
 import { BASE_SNAPSHOT } from '../room';
 import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../utils';
 
@@ -36,6 +37,7 @@ const press = (name: string | RegExp) => fireEvent.press(screen.getByRole('butto
 const createButton = () => within(screen.getByTestId('create-actions')).getByRole('button');
 
 afterEach(() => {
+  resetAppVersionForTests();
   resetStores();
   useRoomDraft.getState().reset();
   useRoom.getState().leave();
@@ -116,6 +118,15 @@ describe('Create room (BJ-156)', () => {
     await open({ adult: false });
     expect(screen.getByRole('radio', { name: 'Fritext' })).toBeDisabled();
     expect(screen.getByText('Bara om alla i rummet är 13 år eller äldre.')).toBeOnTheScreen();
+  });
+
+  it('hides free-text chat while the free_text_chat flag is off (BJ-331)', async () => {
+    useAppVersion.setState({ flags: { free_text_chat: false } });
+    useRoomDraft.getState().update({ chatMode: 'free' });
+    await open({ adult: true });
+    expect(screen.queryByRole('radio', { name: 'Fritext' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Snabbfraser' })).toBeChecked();
+    expect(screen.queryByText('Bara om alla i rummet är 13 år eller äldre.')).toBeNull();
   });
 
   it('opens the category picker', async () => {

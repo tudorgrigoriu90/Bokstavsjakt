@@ -2315,7 +2315,7 @@
 ### BJ-331 · Feature flags in `app_config` (public rooms, free-text chat, seasonal override) read by server and client
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (server done)
+- **Status:** DONE
 - **Depends on:** BJ-221, BJ-304
 - **Requirements:** §14.11, FR-029, FR-080
 - **Labels:** backend, app, flags · **Track:** DB+APP

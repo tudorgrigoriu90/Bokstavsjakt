@@ -36,6 +36,7 @@ import { useRoom } from '../../stores/room';
 import { useRoomDraft } from '../../stores/roomDraft';
 import { useAgeConfirmed } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
+import { useFeatureFlag } from '../../version/appVersion';
 import { ErrorState } from '../errors/ErrorState';
 import { LetterSheet } from './LetterSheet';
 
@@ -123,6 +124,8 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const { settings } = draft;
   const ent = useEntitlements();
   const adult = useAgeConfirmed();
+  // Free text can be switched off for everyone without a release (BJ-331); the server agrees.
+  const freeChat = useFeatureFlag('free_text_chat');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [lettersOpen, setLettersOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -323,12 +326,14 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
             options={[
               { value: 'off', label: t('createRoom.chat.off') },
               { value: 'phrases', label: t('createRoom.chat.phrases') },
-              { value: 'free', label: t('createRoom.chat.free'), disabled: !adult },
+              ...(freeChat
+                ? [{ value: 'free' as const, label: t('createRoom.chat.free'), disabled: !adult }]
+                : []),
             ]}
-            value={settings.chatMode}
+            value={!freeChat && settings.chatMode === 'free' ? 'phrases' : settings.chatMode}
             onChange={(chatMode) => update({ chatMode })}
           />
-          {adult ? null : (
+          {adult || !freeChat ? null : (
             <Text variant="caption" color="textMuted">
               {t('createRoom.chat.freeHint')}
             </Text>
