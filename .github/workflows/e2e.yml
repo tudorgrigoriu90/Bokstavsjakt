@@ -1,0 +1,96 @@
+name: E2E (Maestro, nightly)
+
+# BJ-318 / PRD §13: the critical flows in app/e2e (create → join via link → round → validate →
+# results; delete data) on an Android emulator. It needs a booted emulator and a real backend, so
+# it runs nightly and on demand, not on every push. ci.yml checks on every push that the flows'
+# texts and testIDs still exist (app/test/e2e).
+#
+# Backend: a separate free Supabase project for tests, never production (OQ-59). Set the
+# repository variables E2E_SUPABASE_URL and E2E_SUPABASE_KEY (publishable key) to enable it.
+# Until then the job only warns.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 3 * * *'
+
+concurrency:
+  group: e2e
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  maestro:
+    name: Maestro flows on an Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.E2E_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.E2E_SUPABASE_KEY }}
+      MAESTRO_VERSION: 1.39.13
+    steps:
+      - name: Backend configured?
+        id: cfg
+        run: |
+          if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ] || [ -z "$EXPO_PUBLIC_SUPABASE_KEY" ]; then
+            echo "::warning::E2E_SUPABASE_URL / E2E_SUPABASE_KEY are not set (OQ-59): skipping the Maestro run."
+            echo "run=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.run == '1'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.run == '1'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        if: steps.cfg.outputs.run == '1'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: steps.cfg.outputs.run == '1'
+        run: npm ci
+      - name: App version (sent as x-app-version by the bot, like the app)
+        if: steps.cfg.outputs.run == '1'
+        run: echo "APP_VERSION=$(node -p "require('./app/app.json').expo.version")" >> "$GITHUB_ENV"
+      - name: Generate the native project
+        if: steps.cfg.outputs.run == '1'
+        working-directory: app
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Build a release APK for the emulator (x86_64, debug-signed)
+        if: steps.cfg.outputs.run == '1'
+        working-directory: app/android
+        run: ./gradlew --no-daemon assembleRelease -PreactNativeArchitectures=x86_64
+      - name: Install Maestro
+        if: steps.cfg.outputs.run == '1'
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Enable KVM
+        if: steps.cfg.outputs.run == '1'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the flows
+        if: steps.cfg.outputs.run == '1'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r app/android/app/build/outputs/apk/release/app-release.apk
+            maestro test app/e2e --include-tags nightly --format junit --output "$RUNNER_TEMP/maestro.xml" --env SUPABASE_URL="$EXPO_PUBLIC_SUPABASE_URL" --env SUPABASE_KEY="$EXPO_PUBLIC_SUPABASE_KEY" --env APP_VERSION="$APP_VERSION"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.cfg.outputs.run == '1'
+        with:
+          name: maestro-report
+          path: |
+            ${{ runner.temp }}/maestro.xml
+            ~/.maestro/tests
+          retention-days: 14

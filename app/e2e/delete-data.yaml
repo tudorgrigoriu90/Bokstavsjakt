@@ -1,0 +1,16 @@
+# Critical flow (PRD §13 E2E, BJ-318, FR-111): "Radera mina data" from Settings wipes the account
+# and the phone, and the app starts over at onboarding.
+appId: se.bokstavsjakt.app
+tags:
+  - nightly
+---
+- runFlow: onboarding.yaml
+- tapOn: 'Inställningar'
+- scrollUntilVisible:
+    element: 'Radera mina data'
+- tapOn: 'Radera mina data'
+- tapOn: 'Radera allt'
+- extendedWaitUntil:
+    visible: 'Hoppa över'
+    timeout: 20000
+- assertVisible: 'En bokstav. Åtta kategorier.'

@@ -2224,7 +2224,7 @@
 ### BJ-318 · Maestro E2E flows (create → join → round → validate → results; delete data) + nightly workflow
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (flows, bot and nightly workflow done; first emulator run waits for the E2E backend, OQ-59)
 - **Depends on:** BJ-191
 - **Requirements:** §13 E2E
 - **Labels:** e2e · **Track:** APP

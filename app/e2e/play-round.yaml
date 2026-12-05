@@ -1,0 +1,56 @@
+# Critical flow (PRD §13 E2E, BJ-318): a bot host creates a room, the app joins through the invite
+# link, both play one round on the letter K, validate, and see the round results and game over.
+appId: se.bokstavsjakt.app
+tags:
+  - nightly
+---
+- runFlow: onboarding.yaml
+- runScript:
+    file: bot.js
+    env:
+      ACTION: host
+- openLink: 'bokstavsjakt://r/${output.code}'
+- extendedWaitUntil:
+    visible: 'Väntar på att Robot startar…'
+    timeout: 20000
+- runScript:
+    file: bot.js
+    env:
+      ACTION: start
+- extendedWaitUntil:
+    visible: 'Stad, svar 1 av 3'
+    timeout: 20000
+- runScript:
+    file: bot.js
+    env:
+      ACTION: answer
+- tapOn: 'Stad, svar 1 av 3'
+- inputText: 'Kalmar'
+- tapOn: 'Land, svar 2 av 3'
+- inputText: 'Kanada'
+- tapOn: 'Djur, svar 3 av 3'
+- inputText: 'Katt'
+- hideKeyboard
+- tapOn: 'STOPP!'
+# Validation: one "Klar" per category. A tap that finds no "Klar" (the next category is not up
+# yet) is skipped; the 10 s review timer closes any category left open.
+- extendedWaitUntil:
+    visible: 'Klar'
+    timeout: 30000
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          text: 'Klar'
+          optional: true
+- extendedWaitUntil:
+    visible: 'Omgång 1 av 1 – resultat'
+    timeout: 40000
+- assertVisible: 'Robot'
+- runScript:
+    file: bot.js
+    env:
+      ACTION: advance
+- extendedWaitUntil:
+    visible: 'Slutresultat'
+    timeout: 60000

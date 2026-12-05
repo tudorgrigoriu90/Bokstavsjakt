@@ -1,0 +1,19 @@
+# Sub-flow: first launch from a clean install → Home (BJ-120..124). Used by the other flows.
+appId: se.bokstavsjakt.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Hoppa över'
+    timeout: 30000
+- tapOn: 'Hoppa över'
+- tapOn:
+    id: 'nickname'
+- inputText: 'Testare'
+- hideKeyboard
+- tapOn: 'Fortsätt'
+- tapOn: 'Jag är 13 år eller äldre'
+- tapOn: 'Nej tack'
+- extendedWaitUntil:
+    visible: 'Inställningar'
+    timeout: 15000

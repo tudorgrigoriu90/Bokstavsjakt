@@ -81,6 +81,9 @@ with the system language set to English.
 
 ## 6. Store purchase and restore (test track, licence tester account)
 
+The nightly Maestro run (`app/e2e`, BJ-318) cannot buy: Play Billing needs a signed build from a
+test track and a licence tester account. This section is the purchase end-to-end check (PRD §13).
+
 | #   | Check                                                                            | Pass/Fail | Date | Notes |
 | --- | -------------------------------------------------------------------------------- | --------- | ---- | ----- |
 | 6.1 | Store shows localised prices incl. VAT from Google Play (no hard-coded price)    |           |      |       |
