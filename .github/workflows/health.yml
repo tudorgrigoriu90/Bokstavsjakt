@@ -1,0 +1,26 @@
+name: Weekly health summary
+
+# BJ-320 / NFR-OBS-3: posts counts (open rooms, the week's activity, open reports, failed
+# scheduled jobs, free-tier usage) as this run's job summary. No user content or nicknames.
+# Needs the SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY repository secrets (OQ-58).
+on:
+  schedule:
+    - cron: '47 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/health-summary.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

@@ -2255,7 +2255,7 @@
 ### BJ-320 · Weekly health summary job
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-311
 - **Requirements:** NFR-OBS-3
 - **Labels:** ops · **Track:** DB+ORCH

@@ -32,3 +32,17 @@ begin
   return found;
 end
 $$;
+
+-- pg_cron's run log (one row per run; status 'succeeded' or 'failed'). Tests insert rows.
+create table if not exists cron.job_run_details (
+  jobid bigint,
+  runid bigint generated always as identity primary key,
+  job_pid integer,
+  database text,
+  username text,
+  command text,
+  status text,
+  return_message text,
+  start_time timestamptz,
+  end_time timestamptz
+);

@@ -614,6 +614,16 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   (70). `.github/workflows/usage.yml` runs `scripts/check-usage.mjs` daily and fails (GitHub
   e-mails the owner) on any alert.
 
+- **Weekly health summary (BJ-320).** The view `health_summary` (service role only, counts only)
+  returns:
+  - open rooms;
+  - rooms, games and rounds of the last 7 days;
+  - open moderation reports;
+  - pg_cron runs and failed runs of the last 7 days (`cron.job_run_details`).
+
+  `.github/workflows/health.yml` runs `scripts/health-summary.mjs` every Monday, which posts the
+  summary with `usage_vs_limits` as the run's job summary.
+
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
