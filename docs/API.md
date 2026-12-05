@@ -268,6 +268,8 @@ JSON object.
   `realtime.messages` that checks membership in `room_players`.
 - Server functions send with `realtime.send(payload, event, topic, true)`. Every payload is
   `{ type, roomId, stateVersion, payload }` and is validated with the protocol schema on receipt.
+  Supabase Realtime adds its own message `id` to every sent payload; clients remove that key
+  before validation (`app/src/realtime/supabaseChannel.ts`), since the envelope schema is strict.
 
 | `type`            | `payload`                                             | Sent when                                                       |
 | ----------------- | ----------------------------------------------------- | --------------------------------------------------------------- |

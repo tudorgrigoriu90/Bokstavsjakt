@@ -33,6 +33,14 @@ describe('supabaseRoomChannel', () => {
     ch.subscribe(onMessage, onStatus);
     onBroadcast({ payload: { type: 'reaction' } });
     expect(onMessage).toHaveBeenCalledWith({ type: 'reaction' });
+    // Supabase Realtime adds the message id to every `realtime.send` payload; the strict
+    // protocol envelope has no such key, so it is removed before validation.
+    onBroadcast({ payload: { id: 'msg-1', type: 'chat', roomId: 'abc' } });
+    expect(onMessage).toHaveBeenLastCalledWith({ type: 'chat', roomId: 'abc' });
+    onBroadcast({ payload: 'not-an-object' });
+    expect(onMessage).toHaveBeenLastCalledWith('not-an-object');
+    onBroadcast({});
+    expect(onMessage).toHaveBeenLastCalledWith(undefined);
     onSubscribe('SUBSCRIBED');
     expect(onStatus).toHaveBeenCalledWith('SUBSCRIBED');
     ch.close();
