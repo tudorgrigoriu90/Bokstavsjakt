@@ -1,0 +1,27 @@
+name: Free-tier usage alert
+
+# BJ-311 / NFR-SCALE-3: fails (GitHub e-mails the owner) when any Supabase free-tier limit is at
+# ≥ 70 % (app_config.free_tier.alertPercent). Runs after the daily usage job (00:23 UTC).
+# Secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are set by the owner in the repository
+# settings; until then the check only warns (OQ-58).
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/check-usage.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

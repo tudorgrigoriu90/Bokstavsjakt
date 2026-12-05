@@ -42,6 +42,7 @@ const TABLES = [
   'rounds',
   'seasonal_sets',
   'stats_games',
+  'usage_active_users',
   'usage_daily',
 ];
 

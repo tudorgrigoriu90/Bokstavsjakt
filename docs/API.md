@@ -602,6 +602,18 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
 
   See PRIVACY.md for the full list.
 
+- **Free-tier usage (BJ-311).** The daily pg_cron job `bj-usage` (`bj.usage_job()`, 00:23 UTC)
+  writes the previous Stockholm day's `usage_daily` row:
+  - DB size;
+  - realtime messages, each broadcast counted once per seat of the room (CAPACITY.md rule);
+  - active users.
+
+  Users are also collected per month in `usage_active_users` for the monthly active users.
+  Rooms, games and rounds are counted live. The view `usage_vs_limits` (service role only)
+  compares the latest values with `app_config.free_tier` and sets `alert` at ≥ `alertPercent`
+  (70). `.github/workflows/usage.yml` runs `scripts/check-usage.mjs` daily and fails (GitHub
+  e-mails the owner) on any alert.
+
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`

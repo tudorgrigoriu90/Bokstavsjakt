@@ -2116,7 +2116,7 @@
 ### BJ-311 · Usage dashboard view + daily usage row + GitHub Actions 70 % alert
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-310
 - **Requirements:** NFR-SCALE-3
 - **Labels:** backend, ops · **Track:** DB+ORCH
