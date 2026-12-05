@@ -11,6 +11,7 @@ import { sentrySdk, startCrashReporting } from '@/crash';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startReminderSync } from '@/notifications/reminders';
 import { startConnectivityWatch } from '@/stores/connectivity';
+import { startRecentRoomsSync } from '@/stores/recentRooms';
 import { startEntitlementsSync } from '@/stores/entitlements';
 import { startPurchasesIdentity } from '@/purchases';
 import { useSession } from '@/stores/session';
@@ -43,6 +44,8 @@ export default function RootLayout() {
       }),
     [],
   );
+  // "Senaste rum" on Home: every room I enter is remembered (FR-012, BJ-142).
+  useEffect(() => startRecentRoomsSync(), []);
   // Minimum supported version: blocking screen or Home banner (NFR-REL-6, BJ-304).
   useEffect(() => startAppVersionCheck(), []);
   // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).

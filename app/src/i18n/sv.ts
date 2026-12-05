@@ -450,6 +450,7 @@ export const sv = {
     tagline: 'Stad, land, flod – med kompisarna',
     updateBanner: 'En ny version finns.',
     update: 'Uppdatera',
+    recent: { title: 'Senaste rum', rejoin: 'Gå med', rowA11y: 'Gå med i rum {code}, värd {host}' },
     createRoom: 'Skapa rum',
     joinRoom: 'Gå med med kod',
     offline: 'Ingen anslutning. Öva själv fungerar ändå.',

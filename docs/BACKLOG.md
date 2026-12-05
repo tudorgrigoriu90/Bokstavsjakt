@@ -625,7 +625,7 @@
 ### BJ-142 · Senaste rum (last 5 open rooms)
 
 - **Type:** Story · **Priority:** Low · **Phase:** v1.1 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-157
 - **Requirements:** FR-012
 - **Labels:** app · **Track:** APP

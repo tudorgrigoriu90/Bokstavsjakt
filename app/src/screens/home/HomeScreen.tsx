@@ -17,6 +17,7 @@ import { useDailyStatus } from '../../stores/dailyStatus';
 import { useSession } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
 import { UpdateBanner } from '../../version/UpdateBanner';
+import { RecentRooms } from './RecentRooms';
 
 const go = (href: Href) => () => router.push(href);
 
@@ -127,6 +128,7 @@ export function HomeScreen() {
             onPress={online ? go('/store') : undefined}
           />
         </View>
+        <RecentRooms />
       </View>
     </Screen>
   );

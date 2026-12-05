@@ -10,6 +10,7 @@ import { useDailyStatus } from '../stores/dailyStatus';
 import { useGameHistory } from '../stores/gameHistory';
 import { useOnboarding } from '../stores/onboarding';
 import { usePendingInvite } from '../stores/pendingInvite';
+import { useRecentRooms } from '../stores/recentRooms';
 import { useRoom } from '../stores/room';
 import { useRoomDraft } from '../stores/roomDraft';
 import { resetSession, useSession } from '../stores/session';
@@ -40,6 +41,7 @@ const PLAYER_STORES: readonly (() => void)[] = [
   resettable(useRoom),
   resettable(useRoomDraft),
   resettable(usePendingInvite),
+  resettable(useRecentRooms),
 ];
 
 /**

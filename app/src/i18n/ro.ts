@@ -324,6 +324,11 @@ export const ro: PartialDictionary = {
     tagline: 'Țări, orașe, ape – cu prietenii',
     updateBanner: 'Există o versiune nouă.',
     update: 'Actualizează',
+    recent: {
+      title: 'Camere recente',
+      rejoin: 'Intră',
+      rowA11y: 'Intră în camera {code}, gazdă {host}',
+    },
     createRoom: 'Creează cameră',
     joinRoom: 'Intră cu cod',
     offline: 'Fără conexiune. Exersarea singur merge oricum.',
