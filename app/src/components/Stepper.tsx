@@ -30,8 +30,9 @@ export function Stepper({ label, value, min, max, onChange, testID }: StepperPro
       onPress={() => set(value + delta)}
       testID={testID ? `${testID}-${delta > 0 ? 'inc' : 'dec'}` : undefined}
       style={{
-        width: size.tap,
-        height: size.tap,
+        // min*, not fixed: the glyph grows with the font scale (BJ-315, 200 %).
+        minWidth: size.tap,
+        minHeight: size.tap,
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: radius.sm,

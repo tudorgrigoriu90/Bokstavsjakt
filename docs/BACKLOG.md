@@ -2177,7 +2177,7 @@
 ### BJ-315 · Accessibility audit: labels, contrast test, 200 % font scale, reduced motion
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-191
 - **Requirements:** NFR-ACC-1, NFR-ACC-2, NFR-ACC-3, NFR-ACC-4, NFR-ACC-5, LEG-6
 - **Labels:** a11y · **Track:** APP

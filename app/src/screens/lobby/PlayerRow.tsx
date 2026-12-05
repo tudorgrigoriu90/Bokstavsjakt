@@ -72,12 +72,12 @@ export const PlayerRow = memo(function PlayerRow({
       {player.showProBadge ? <Badge variant="pro" label={t('lobby.pro')} /> : null}
       <View style={{ flex: 1 }} />
       {player.isConnected ? null : (
-        <Text variant="caption" color="textMuted">
+        <Text variant="caption" color="textMuted" numberOfLines={1}>
           {t('lobby.disconnected')}
         </Text>
       )}
       {onPress ? (
-        <Text variant="h3" color="textMuted" importantForAccessibility="no">
+        <Text variant="h3" color="textMuted" importantForAccessibility="no" numberOfLines={1}>
           {'⋮' /* i18n-ignore: menu glyph */}
         </Text>
       ) : null}

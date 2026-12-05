@@ -47,11 +47,16 @@ export function Badge({ label, variant = 'count', accessibilityLabel, testID }: 
       }}
     >
       {look.icon ? (
-        <Text variant="caption" color={look.fg} importantForAccessibility="no">
+        <Text variant="caption" color={look.fg} importantForAccessibility="no" numberOfLines={1}>
           {look.icon}
         </Text>
       ) : null}
-      <Text variant="caption" color={look.fg} style={{ fontFamily: theme.fonts.bodyHeavy }}>
+      <Text
+        variant="caption"
+        color={look.fg}
+        numberOfLines={1}
+        style={{ fontFamily: theme.fonts.bodyHeavy }}
+      >
         {label}
       </Text>
     </View>
