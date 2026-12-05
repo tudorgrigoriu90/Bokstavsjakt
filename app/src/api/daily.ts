@@ -17,3 +17,11 @@ export function getDaily(): Promise<DailyChallenge> {
 export function submitDaily(req: RpcRequest<'submit_daily'>): Promise<DailyResult> {
   return callRpc('submit_daily', req);
 }
+
+export type DailyLeaderboard = RpcResponse<'get_daily_leaderboard'>;
+export type LeaderboardRow = DailyLeaderboard['top'][number];
+
+/** Top 100, my own rank (also outside the top) and opted-in friends for a day (FR-072). */
+export function getDailyLeaderboard(date: string): Promise<DailyLeaderboard> {
+  return callRpc('get_daily_leaderboard', { date });
+}

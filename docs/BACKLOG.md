@@ -1290,7 +1290,7 @@
 ### BJ-214 · Daily leaderboard: top 100, own rank, friends (opt-in)
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** IN-PROGRESS (server done)
+- **Status:** IN-PROGRESS (server and app done; friends opt-in toggle waits for OQ-54)
 - **Depends on:** BJ-212
 - **Requirements:** FR-072
 - **Labels:** backend, app · **Track:** DB+APP
