@@ -1419,7 +1419,7 @@
 ### BJ-222 · Chat panel + emoji reactions UI, mute hides
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-221, BJ-158
 - **Requirements:** FR-081, FR-082, FR-092
 - **Labels:** app · **Track:** APP

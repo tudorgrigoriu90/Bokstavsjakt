@@ -5,6 +5,8 @@ import { StateScreen } from '@/components/StateScreen';
 import { useT } from '@/i18n';
 import type { RoomData } from '@/realtime/roomReducer';
 import { useAnswers } from '@/stores/answers';
+import { ChatPanel } from '@/screens/chat/ChatPanel';
+import { ReactionBar } from '@/screens/chat/ReactionBar';
 import { useGameHistory } from '@/stores/gameHistory';
 
 import { Answering } from './Answering';
@@ -73,6 +75,12 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
           snapshot={snapshot}
           clockOffsetMs={clockOffsetMs}
           reconnecting={reconnecting}
+          social={
+            <>
+              <ReactionBar roomId={roomId} />
+              <ChatPanel snapshot={snapshot} maxLines={3} />
+            </>
+          }
         />
       );
     case 'GAME_OVER':
