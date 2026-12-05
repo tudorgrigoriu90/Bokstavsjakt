@@ -57,23 +57,30 @@ advertising-id and tracking SDKs.
 
 ## Retention jobs (NFR-PRIV-3)
 
-| Job (pg_cron, BJ-310)           | Deletes                                               | Test (pending, DB track)                |
-| ------------------------------- | ----------------------------------------------------- | --------------------------------------- |
-| Game retention (daily / hourly) | Rooms, rounds, answers, answer reports 24 h after end | SQL test in `supabase/tests` (BJ-310)   |
-| Daily-answer retention          | `daily_answers` older than 7 days                     | SQL test (BJ-310)                       |
-| Moderation retention            | Reports / snapshots older than 90 days                | SQL test (BJ-310)                       |
-| Co-player retention             | Pairs older than 30 days                              | SQL test (BJ-310)                       |
-| Account purge                   | Remaining rows of deleted accounts (≤ 30 days)        | SQL test with `delete_my_data` (BJ-251) |
+One pg_cron job, `bj-retention` (`bj.retention_job()`), runs daily at 03:17 UTC (BJ-310). It is
+idempotent, and the counts it returns show what each rule deleted. All rules are tested in
+`supabase/tests/retention.test.ts` with the test clock.
+
+| Rule          | Deletes                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| Game content  | Closed rooms 24 h after the game ended, with rounds, answers, answer reports, review rows and seats      |
+| Daily answers | `daily_answers` older than 7 days (aggregates in `daily_challenges` / `daily_stats` and the streak stay) |
+| Moderation    | Reports with their snapshots 90 days after they were made                                                |
+| Co-players    | Pairs not refreshed for 30 days                                                                          |
+| Housekeeping  | Rate-limit events, idempotency keys and the stats ledger after 48 h                                      |
+| Account purge | Rows without a foreign key of accounts no longer in `auth.users` (at the next run, ≤ 1 day)              |
+
+`delete_my_data` removes an account's rows at once (BJ-251, `supabase/tests/delete-my-data.test.ts`).
 
 ## Data-subject rights (FR-111, FR-112, NFR-PRIV-5)
 
-| Right                     | How                                                        | Test                                                   |
-| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| Access / portability      | Settings → "Exportera mina data" (`export_my_data`, JSON)  | Integration test of `export_my_data` (BJ-252, pending) |
-| Erasure                   | Settings → "Radera mina data", ≤ 2 taps (`delete_my_data`) | Integration test of `delete_my_data` (BJ-251, pending) |
-| Rectification             | Edit nickname / avatar                                     | `supabase/tests/profile.test.ts` (BJ-131)              |
-| Withdraw consent / object | Settings toggle; e-mail for objections to P9               | App consent tests (BJ-136, pending)                    |
-| Complaint                 | IMY (imy.se), named in the policy                          | –                                                      |
+| Right                     | How                                                        | Test                                             |
+| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------ |
+| Access / portability      | Settings → "Exportera mina data" (`export_my_data`, JSON)  | `supabase/tests/export-my-data.test.ts` (BJ-252) |
+| Erasure                   | Settings → "Radera mina data", ≤ 2 taps (`delete_my_data`) | `supabase/tests/delete-my-data.test.ts` (BJ-251) |
+| Rectification             | Edit nickname / avatar                                     | `supabase/tests/profile.test.ts` (BJ-131)        |
+| Withdraw consent / object | Settings toggle; e-mail for objections to P9               | App consent tests (BJ-136, pending)              |
+| Complaint                 | IMY (imy.se), named in the policy                          | –                                                |
 
 Purchases survive deletion at the store and can be restored ("Återställ köp"); this is stated in
 the deletion dialog (docs/design/17-settings.md).

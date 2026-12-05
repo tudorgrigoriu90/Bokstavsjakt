@@ -2100,7 +2100,7 @@
 ### BJ-310 · Retention jobs: game content 24 h, daily answers 7 d, moderation 90 d, deleted accounts 30 d
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-212
 - **Requirements:** NFR-SCALE-4, NFR-PRIV-3
 - **Labels:** backend, privacy · **Track:** DB

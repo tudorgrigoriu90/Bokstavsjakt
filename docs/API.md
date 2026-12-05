@@ -591,6 +591,17 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   There is no broadcast. `RoundResult` answers carry `hostOverride` (`true`/`false`/`null`), and
   `reason: "host"` marks a rejection ("Värden godkände" / "Värden underkände").
 
+- **Retention (BJ-310).** The daily pg_cron job `bj-retention` (`bj.retention_job()`, 03:17 UTC)
+  deletes:
+  - closed rooms 24 h after the game ended, with all game content;
+  - `daily_answers` older than 7 days;
+  - moderation reports after 90 days;
+  - co-player pairs after 30 days;
+  - rate-limit events, idempotency keys and the stats ledger after 48 h;
+  - rows without a foreign key that belong to accounts no longer in `auth.users`.
+
+  See PRIVACY.md for the full list.
+
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
