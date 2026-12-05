@@ -1,6 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { DEFAULT_SETTINGS, pickSettings, SETTINGS_STORAGE_KEY, useSettings } from './settings';
+import {
+  DEFAULT_SETTINGS,
+  pickSettings,
+  SELECTABLE_LANGUAGES,
+  SETTINGS_STORAGE_KEY,
+  useSettings,
+} from './settings';
 
 describe('settings store', () => {
   it('defaults to Swedish and the system theme', () => {
@@ -11,13 +17,13 @@ describe('settings store', () => {
 
   it('updates and persists only the data fields', async () => {
     useSettings.getState().setTheme('dark');
-    useSettings.getState().setLanguage('en');
-    expect(useSettings.getState()).toMatchObject({ theme: 'dark', language: 'en' });
+    useSettings.getState().setLanguage('sv');
+    expect(useSettings.getState()).toMatchObject({ theme: 'dark', language: 'sv' });
     const raw = await AsyncStorage.getItem(SETTINGS_STORAGE_KEY);
     expect(JSON.parse(raw ?? '{}').state).toEqual({
       ...DEFAULT_SETTINGS,
       theme: 'dark',
-      language: 'en',
+      language: 'sv',
     });
   });
 
@@ -35,6 +41,26 @@ describe('settings store', () => {
     const picked = pickSettings(useSettings.getState());
     expect(picked).toMatchObject({ sound: false, reminderTime: '07:30' });
     expect(Object.keys(picked).sort()).toEqual(Object.keys(DEFAULT_SETTINGS).sort());
+    useSettings.setState(DEFAULT_SETTINGS);
+  });
+
+  it('keeps English hidden: only Swedish can be chosen until another game language ships', () => {
+    expect(SELECTABLE_LANGUAGES).toEqual(['sv']);
+    useSettings.getState().setLanguage('en');
+    expect(useSettings.getState().language).toBe('sv');
+    // A server copy (profiles.settings) or an old device may still say English.
+    useSettings.getState().update({ language: 'en', sound: false });
+    expect(useSettings.getState()).toMatchObject({ language: 'sv', sound: false });
+    useSettings.setState(DEFAULT_SETTINGS);
+  });
+
+  it('turns a stored English choice back into Swedish when the app starts', async () => {
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({ state: { ...DEFAULT_SETTINGS, language: 'en', sound: false }, version: 0 }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState()).toMatchObject({ language: 'sv', sound: false });
     useSettings.setState(DEFAULT_SETTINGS);
   });
 });

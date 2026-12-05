@@ -40,14 +40,10 @@ describe('SettingsScreen', () => {
     }
   });
 
-  it('switches language live (sv → en) and back', async () => {
+  it('offers no language choice while Swedish is the only playable language', async () => {
     await renderSettings().done;
-    await fireEvent.press(screen.getByRole('radio', { name: 'English' }));
-    expect(useSettings.getState().language).toBe('en');
-    expect(screen.getByRole('header', { name: 'Settings' })).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'English' })).toBeChecked();
-    await fireEvent.press(screen.getByRole('radio', { name: 'Svenska' }));
-    expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
+    expect(screen.queryByRole('radio', { name: 'English' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Svenska' })).toBeNull();
   });
 
   it('toggles sound, music, haptics and reduce motion immediately', async () => {

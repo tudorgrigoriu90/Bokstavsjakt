@@ -82,7 +82,8 @@ describe('startSettingsSync', () => {
     ready({ uiLanguage: 'en', haptics: false });
     const push = jest.fn().mockResolvedValue(undefined);
     const stop = startSettingsSync({ push, debounceMs: 50 });
-    expect(useSettings.getState()).toMatchObject({ language: 'en', haptics: false });
+    // English is hidden (SELECTABLE_LANGUAGES), so a stored 'en' plays in Swedish.
+    expect(useSettings.getState()).toMatchObject({ language: 'sv', haptics: false });
     jest.advanceTimersByTime(50);
     expect(push).not.toHaveBeenCalled();
     stop();

@@ -4,6 +4,17 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type Language = 'sv' | 'en';
+
+/**
+ * Languages players can pick in Settings. English UI texts exist, but rooms are played in Swedish
+ * only (letters Å Ä Ö, Swedish dictionaries), so offering English would change the menus but not
+ * the game. It stays hidden until English rooms ship; add 'en' here to show it again.
+ */
+export const SELECTABLE_LANGUAGES: readonly Language[] = ['sv'];
+
+function selectable(language: Language): Language {
+  return SELECTABLE_LANGUAGES.includes(language) ? language : 'sv';
+}
 /** Default chat mode for rooms this player creates (docs/API.md `ChatMode`). */
 export type ChatDefault = 'off' | 'phrases' | 'free';
 
@@ -65,13 +76,24 @@ export const useSettings = create<SettingsState>()(
     (set) => ({
       ...DEFAULT_SETTINGS,
       setTheme: (theme) => set({ theme }),
-      setLanguage: (language) => set({ language }),
-      update: (patch) => set(patch),
+      setLanguage: (language) => set({ language: selectable(language) }),
+      update: (patch) =>
+        set(
+          patch.language === undefined ? patch : { ...patch, language: selectable(patch.language) },
+        ),
     }),
     {
       name: SETTINGS_STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state): SettingsData => pickSettings(state),
+      merge: (persisted, current) => {
+        const stored = (persisted ?? {}) as Partial<SettingsData>;
+        return {
+          ...current,
+          ...stored,
+          language: selectable(stored.language ?? current.language),
+        };
+      },
     },
   ),
 );

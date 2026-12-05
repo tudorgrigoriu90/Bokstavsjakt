@@ -97,7 +97,7 @@ describe('translate', () => {
 
   it('t() follows the Settings language', () => {
     expect(t('common.back')).toBe('Tillbaka');
-    useSettings.getState().setLanguage('en');
+    useSettings.setState({ language: 'en' }); // the mechanism; English is hidden in Settings
     expect(t('common.back')).toBe('Back');
     expect(makeT('sv')('common.points', { count: 2 })).toBe('2 p');
   });
@@ -117,7 +117,7 @@ describe('useT', () => {
   it('switches language at runtime without restart', async () => {
     await render(<Probe />);
     expect(screen.getByText('Tillbaka/sv')).toBeOnTheScreen();
-    await act(() => useSettings.getState().setLanguage('en'));
+    await act(() => useSettings.setState({ language: 'en' }));
     expect(screen.getByText('Back/en')).toBeOnTheScreen();
   });
 });

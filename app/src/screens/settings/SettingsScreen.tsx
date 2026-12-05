@@ -11,12 +11,7 @@ import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { requestNotificationPermission } from '@/notifications/reminders';
-import {
-  useSettings,
-  type ChatDefault,
-  type Language,
-  type ThemePreference,
-} from '@/stores/settings';
+import { useSettings, type ChatDefault, type ThemePreference } from '@/stores/settings';
 
 import { ProBadgeToggle } from './ProBadgeToggle';
 import { getAppInfo } from '@/config/appInfo';
@@ -91,15 +86,6 @@ export function SettingsScreen({
         label={t('settings.profile')}
         onPress={onEditProfile ?? (() => undefined)}
         disabled={!onEditProfile}
-      />
-      <SegmentedControl<Language>
-        label={t('settings.language')}
-        value={s.language}
-        onChange={s.setLanguage}
-        options={[
-          { value: 'sv', label: t('settings.languageSv') },
-          { value: 'en', label: t('settings.languageEn') },
-        ]}
       />
       <ProBadgeToggle />
 
