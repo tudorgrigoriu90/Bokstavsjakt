@@ -4,7 +4,7 @@ do $$
 declare
   r text;
 begin
-  foreach r in array array['anon', 'authenticated', 'service_role'] loop
+  foreach r in array array['anon', 'authenticated', 'service_role', 'authenticator'] loop
     begin
       execute format('create role %I nologin', r);
     exception

@@ -147,7 +147,9 @@ describe('tables and RLS (NFR-SEC-1)', () => {
     );
     expect(
       rows.every((r) =>
-        ['can_access_topic', 'is_room_member', 'round_answers_visible'].includes(r.name),
+        ['can_access_topic', 'is_room_member', 'pre_request', 'round_answers_visible'].includes(
+          r.name,
+        ),
       ),
     ).toBe(true);
   });

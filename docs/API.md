@@ -539,6 +539,16 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   streak, saved sets, blocks, entitlements, daily answers, co-player pairs and reports about the
   caller. Afterwards no row in `public`, `admin` or `auth` mentions the id (integration test).
   Count aggregates without user ids stay. The client must sign out and clear local storage.
+- **Minimum version (BJ-304).** `app_config.versions` holds `{ minVersion, recommendedVersion }`
+  (this is "`min_version`" in RELEASE.md). `get_app_config({ appVersion })` returns them, all
+  boolean keys of `app_config.flags`, `updateRequired` (appVersion < minVersion) and
+  `updateRecommended` (appVersion < recommendedVersion). Versions are compared numerically per
+  part, and a version that is not `x.y.z` is rejected with `invalid_payload { field: "appVersion" }`.
+  **The client sends its version as the `x-app-version` HTTP header on every request** (the
+  supabase-js `global.headers` option). PostgREST's pre-request hook `bj.pre_request` then fails
+  any request below `minVersion` with `update_required { minVersion }`, except
+  `/rpc/get_app_config`. A request without the header, or with a malformed one, is let through
+  (OQ-56).
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
