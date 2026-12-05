@@ -226,6 +226,19 @@ export const RPC = {
   /** Everything stored about the caller (FR-112); free-form JSON object by design. */
   export_my_data: { request: EmptySchema, response: z.record(z.string(), z.unknown()) },
   delete_my_data: { request: EmptySchema, response: OkSchema },
+  /** Protocol 3 (BJ-337): are these recent rooms still open? Read-only, rate limited. */
+  room_status: {
+    request: z.strictObject({ codes: z.array(RoomCodeSchema).min(1).max(5) }),
+    response: z.strictObject({
+      rooms: z.array(
+        z.strictObject({
+          code: RoomCodeSchema,
+          open: z.boolean(),
+          playerCount: NonNegativeIntSchema,
+        }),
+      ),
+    }),
+  },
 } as const;
 
 export type RpcName = keyof typeof RPC;

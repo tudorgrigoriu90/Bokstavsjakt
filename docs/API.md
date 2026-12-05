@@ -4,12 +4,13 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 2`
+`PROTOCOL_VERSION = 3`
 
 Version history:
 
 - 1: initial contract.
 - 2 (BJ-336): `ReviewGroup.outcome`, the decided outcome of a closed review category.
+- 3 (BJ-337): `room_status`.
 
 ## 1. Conventions
 
@@ -259,6 +260,7 @@ JSON object.
 | `get_my_stats`          | `{}`                                                                 | `Stats` (+ `extended` when Pro)                                                |                                                                                                                                                          |
 | `export_my_data`        | `{}`                                                                 | JSON of everything stored about the caller                                     | FR-112                                                                                                                                                   |
 | `delete_my_data`        | `{}`                                                                 | `{ ok: true }`                                                                 | FR-111; also deletes `auth.users` row                                                                                                                    |
+| `room_status`           | `{ codes: string[] }` (1–5 room codes)                               | `{ rooms: { code, open, playerCount }[] }`                                     | BJ-337, for "Senaste rum" (BJ-142); read-only; `rate_limited` (20 / h)                                                                                   |
 
 ## 4. Realtime (Supabase Broadcast)
 
@@ -560,6 +562,14 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   Clients get every boolean flag from `get_app_config`. Flags are changed with SQL in the
   dashboard and take effect at once, with no release.
 
+- **Recent rooms (BJ-337).** `room_status({ codes })` checks 1–5 codes without joining. For each
+  code it returns `open`, which is true when a room with that code is not `CLOSED`, and
+  `playerCount`, the number of seated players (0 when not open). The answer is in request order.
+  A code outside the room-code alphabet gives `invalid_payload { field: "codes" }`. The call is
+  limited to 20 per hour per user (`limits.roomStatusPerHour`), which gives `rate_limited
+{ action: "room_status" }`. The client removes rows that are not open. Joining still goes
+  through `join_room`. The server's `protocolVersion` comes from `bj.protocol_version()`, which is
+  bumped together with `PROTOCOL_VERSION`.
 - **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`

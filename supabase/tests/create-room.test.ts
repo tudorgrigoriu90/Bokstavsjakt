@@ -1,4 +1,5 @@
 import { DEFAULT_CATEGORY_IDS, getCategory, getCategoryLibrary } from '@bokstavsjakt/content';
+import { PROTOCOL_VERSION } from '@bokstavsjakt/protocol';
 import sv from '../../packages/game-core/src/languages/sv.json';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
@@ -48,7 +49,7 @@ describe('create_room', () => {
   it('returns a LOBBY snapshot with defaults; the caller is host and first player', async () => {
     const uid = await db.createUser({ nickname: 'Alva', avatar: 'av07' });
     const s = await create(uid);
-    expect(s.protocolVersion).toBe(2);
+    expect(s.protocolVersion).toBe(PROTOCOL_VERSION);
     expect(s.serverNow).toMatch(ISO);
     expect(s.room).toMatchObject({
       code: expect.stringMatching(/^[A-HJKMNP-Z2-9]{6}$/),

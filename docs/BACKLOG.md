@@ -2076,6 +2076,21 @@
 - **Tests (write first):** SQL integration test; protocol fixtures and snapshot.
 - **Definition of Done:** §14.7
 
+### BJ-337 · room_status RPC for "Senaste rum" (server part of BJ-142)
+
+- **Type:** Story · **Priority:** Low · **Phase:** v1.1 · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-151
+- **Requirements:** FR-012, NFR-SEC-5
+- **Labels:** backend, protocol · **Track:** DB
+- **Description:** As a player, I want my recent rooms checked without joining them, so the "Senaste rum" list shows only open rooms (BJ-142 AC2).
+- **Acceptance criteria:**
+  1. `room_status({ codes })` (1–5 codes) returns `{ code, open, playerCount }` per code in request order, without joining (PROTOCOL_VERSION 3).
+  2. Closed and unknown codes are `open: false, playerCount: 0`; players who left are not counted.
+  3. 20 calls per hour per user (`rate_limited`); invalid code lists → `invalid_payload`.
+- **Tests (write first):** SQL integration test; protocol fixtures and snapshot.
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E19 · Quality and NFR verification

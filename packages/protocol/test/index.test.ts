@@ -2,7 +2,7 @@ import * as protocol from '../src';
 
 describe('@bokstavsjakt/protocol', () => {
   it('exports protocol version 1', () => {
-    expect(protocol.PROTOCOL_VERSION).toBe(2);
+    expect(protocol.PROTOCOL_VERSION).toBe(3);
   });
 
   it('defines every export', () => {

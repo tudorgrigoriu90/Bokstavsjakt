@@ -1,0 +1,78 @@
+{
+  "request": {
+    "valid": [
+      {
+        "codes": ["K7M3PX"]
+      },
+      {
+        "codes": ["K7M3PX", "ABCDE2", "ZZZZZZ", "HJ2345", "9QRSTU"]
+      }
+    ],
+    "invalid": [
+      {
+        "codes": []
+      },
+      {
+        "codes": ["K7M3PX", "ABCDE2", "ZZZZZZ", "HJ2345", "9QRSTU", "ABCDE3"]
+      },
+      {
+        "codes": ["O0O0O0"]
+      },
+      {},
+      {
+        "codes": ["K7M3PX"],
+        "unexpectedKey": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "open": true,
+            "playerCount": 4
+          },
+          {
+            "code": "ABCDE2",
+            "open": false,
+            "playerCount": 0
+          }
+        ]
+      },
+      {
+        "rooms": []
+      }
+    ],
+    "invalid": [
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "open": true
+          }
+        ]
+      },
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "open": true,
+            "playerCount": -1
+          }
+        ]
+      },
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "open": true,
+            "playerCount": 1,
+            "hostId": "x"
+          }
+        ]
+      }
+    ]
+  }
+}
