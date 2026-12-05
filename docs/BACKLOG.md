@@ -1274,7 +1274,7 @@
 ### BJ-213 · Daily challenge UI: play, submit, results
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-212
 - **Requirements:** FR-070, FR-071
 - **Labels:** app · **Track:** APP
