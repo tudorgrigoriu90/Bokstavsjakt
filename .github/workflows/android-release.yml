@@ -1,0 +1,88 @@
+name: Android release build
+
+# BJ-280 / FR-140: a reproducible release AAB. It costs CI minutes, so it runs only on manual
+# dispatch and nightly (OQ-1); every push runs the `verify` job in ci.yml instead.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+
+concurrency:
+  group: android-release
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    name: release AAB + size budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Public client config only (publishable keys), from repository variables.
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY }}
+      EXPO_PUBLIC_POSTHOG_KEY: ${{ vars.EXPO_PUBLIC_POSTHOG_KEY }}
+      EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ vars.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY }}
+      EXPO_PUBLIC_SENTRY_DSN: ${{ vars.EXPO_PUBLIC_SENTRY_DSN }}
+      BUNDLETOOL_VERSION: 1.17.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Release config (package id, versionCode, App Links, target SDK, triggers)
+        run: node scripts/check-android-build.mjs
+      - name: Generate the native project
+        working-directory: app
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Upload keystore from secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "SIGNING=1" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: the AAB is built for the size check only and cannot be uploaded to Play."
+          fi
+      - name: Build release AAB
+        working-directory: app/android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          args=()
+          if [ "${SIGNING:-}" = "1" ]; then
+            args+=(
+              "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/upload.jks"
+              "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD"
+              "-Pandroid.injected.signing.key.alias=$KEY_ALIAS"
+              "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
+            )
+          fi
+          ./gradlew --no-daemon bundleRelease "${args[@]}"
+      - name: Size budget (≤ 40 MB download per device, NFR-PERF-5)
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/bundletool.jar" \
+            "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks \
+            --bundle app/android/app/build/outputs/bundle/release/app-release.aab \
+            --output "$RUNNER_TEMP/app.apks"
+          java -jar "$RUNNER_TEMP/bundletool.jar" get-size total \
+            --apks "$RUNNER_TEMP/app.apks" > "$RUNNER_TEMP/size.csv"
+          cat "$RUNNER_TEMP/size.csv"
+          node scripts/check-android-build.mjs --size "$RUNNER_TEMP/size.csv"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: app/android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 14

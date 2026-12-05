@@ -1797,7 +1797,7 @@
 ### BJ-280 · Android build config: app.json, package id, App Links intent filters, Gradle release build workflow (manual/nightly), size budget check
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-141
 - **Requirements:** FR-140, NFR-PERF-5, NFR-COMP-1, NFR-COMP-2
 - **Labels:** build · **Track:** APP

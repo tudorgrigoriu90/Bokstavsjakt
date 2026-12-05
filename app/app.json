@@ -8,6 +8,7 @@
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "se.bokstavsjakt.app",
+      "versionCode": 1,
       "blockedPermissions": ["android.permission.RECORD_AUDIO"],
       "intentFilters": [
         {
