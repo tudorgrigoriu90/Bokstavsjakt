@@ -140,6 +140,7 @@ export const sv = {
     roundLine: 'Omgång {number} · {letter} · +{points} p · plats {rank}',
     leave: 'Lämna',
     rematch: 'Spela igen',
+    share: 'Dela',
     waitingRematch: 'Väntar på att {name} startar en ny match…',
   },
   error: {

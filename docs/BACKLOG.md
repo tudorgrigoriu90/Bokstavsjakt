@@ -1335,7 +1335,7 @@
 ### BJ-217 · Share card: emoji text + image via share sheet, no answers revealed
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (core done, APP part pending)
+- **Status:** IN-PROGRESS (text card done in the app; image variant deferred, OQ-53)
 - **Depends on:** BJ-191
 - **Requirements:** FR-075
 - **Labels:** app · **Track:** CORE+APP

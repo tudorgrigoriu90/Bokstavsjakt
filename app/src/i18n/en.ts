@@ -137,6 +137,7 @@ export const en: Dictionary = {
     roundLine: 'Round {number} · {letter} · +{points} pts · place {rank}',
     leave: 'Leave',
     rematch: 'Play again',
+    share: 'Share',
     waitingRematch: 'Waiting for {name} to start a new game…',
   },
   error: {

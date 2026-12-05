@@ -12,6 +12,7 @@ import { GameOver } from './GameOver';
 import { LetterReveal } from './LetterReveal';
 import { latestResult } from './results';
 import { RoundResults } from './RoundResults';
+import { ShareButton } from './ShareButton';
 import { StopOverlay } from './StopOverlay';
 import { Validation } from './Validation';
 import { useAnswerSubmission } from './useAnswerSubmission';
@@ -75,7 +76,13 @@ export function RoundScreen({ data, reconnecting = false }: RoundScreenProps) {
         />
       );
     case 'GAME_OVER':
-      return <GameOver snapshot={snapshot} reconnecting={reconnecting} />;
+      return (
+        <GameOver
+          snapshot={snapshot}
+          reconnecting={reconnecting}
+          share={<ShareButton snapshot={snapshot} />}
+        />
+      );
     default:
       return <StateScreen title={t('common.loading')} />;
   }
