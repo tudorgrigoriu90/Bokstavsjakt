@@ -8,11 +8,26 @@
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "se.bokstavsjakt.app",
-      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "tudorgrigoriu90.github.io",
+              "pathPrefix": "/Bokstavsjakt/r"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
     "ios": {
       "bundleIdentifier": "se.bokstavsjakt.app",
-      "supportsTablet": true
+      "supportsTablet": true,
+      "associatedDomains": ["applinks:tudorgrigoriu90.github.io"]
     },
     "web": {
       "bundler": "metro",

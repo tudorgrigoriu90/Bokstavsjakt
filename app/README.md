@@ -107,6 +107,10 @@ gone`). Show the reconnecting `<Banner>` while `reconnecting`, and `<ErrorState>
   is the one report dialog. Reuse it from chat and the podium (BJ-231).
 - Invites: `getAppInfo().inviteUrl(code)` builds the `https://…/r/<CODE>` link and
   `codeFromInvite` / `filterCodeInput` in `src/lib/invite.ts` read a code back.
+- Deep links (BJ-141): `app/+native-intent.tsx` maps `bokstavsjakt://r/<CODE>` and
+  `https://<pages>/Bokstavsjakt/r/<CODE>` to `/r/[code]` (`InviteScreen`, auto-join with source
+  `link`). Before onboarding is done the code waits in `usePendingInvite` and Home redirects back
+  to `/r/<CODE>` once onboarding finishes.
 
 ## Tests
 

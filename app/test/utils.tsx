@@ -13,6 +13,7 @@ import { setSupabaseForTests } from '../src/api/supabase';
 import { useAnalyticsId } from '../src/stores/analyticsId';
 import { useConnectivity } from '../src/stores/connectivity';
 import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
+import { usePendingInvite } from '../src/stores/pendingInvite';
 import { resetSessionForTests } from '../src/stores/session';
 import { DEFAULT_SETTINGS, useSettings, type ThemePreference } from '../src/stores/settings';
 
@@ -25,6 +26,7 @@ export function resetStores(): void {
   useOnboarding.setState({ done: {} });
   useAnalyticsId.setState({ id: null });
   useConnectivity.setState({ online: true });
+  usePendingInvite.setState({ code: null });
   resetSessionForTests();
 }
 

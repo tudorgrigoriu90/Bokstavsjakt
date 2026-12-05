@@ -609,7 +609,7 @@
 ### BJ-141 · Deep links `https://<domain>/r/<CODE>` and `bokstavsjakt://r/<CODE>` into the join flow
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-157, BJ-120
 - **Requirements:** FR-011
 - **Labels:** app · **Track:** APP
