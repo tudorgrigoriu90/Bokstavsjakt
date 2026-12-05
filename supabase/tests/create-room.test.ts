@@ -48,7 +48,7 @@ describe('create_room', () => {
   it('returns a LOBBY snapshot with defaults; the caller is host and first player', async () => {
     const uid = await db.createUser({ nickname: 'Alva', avatar: 'av07' });
     const s = await create(uid);
-    expect(s.protocolVersion).toBe(1);
+    expect(s.protocolVersion).toBe(2);
     expect(s.serverNow).toMatch(ISO);
     expect(s.room).toMatchObject({
       code: expect.stringMatching(/^[A-HJKMNP-Z2-9]{6}$/),

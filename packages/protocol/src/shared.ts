@@ -192,6 +192,9 @@ export const ReviewGroupSchema = z.strictObject({
   userIds: z.array(IdSchema).min(1),
   knownWord: z.boolean(),
   autoInvalid: z.enum(['wrong_letter', 'profanity']).nullable(),
+  // Added in protocol 2 (BJ-336): the decided outcome once the category's screen has closed,
+  // null while it is open. valid = every member valid; reports = the highest member count.
+  outcome: z.strictObject({ valid: z.boolean(), reports: NonNegativeIntSchema }).nullable(),
 });
 
 // ---- Profile, sets, daily, stats (docs/API.md §2, added in BJ-113) ----------------------------

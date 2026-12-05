@@ -4,7 +4,12 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 1`
+`PROTOCOL_VERSION = 2`
+
+Version history:
+
+- 1: initial contract.
+- 2 (BJ-336): `ReviewGroup.outcome`, the decided outcome of a closed review category.
 
 ## 1. Conventions
 
@@ -143,6 +148,7 @@ interface ReviewGroup {
   userIds: string[]; // authors (×N badge = length)
   knownWord: boolean; // "✓ Känt ord"
   autoInvalid: 'wrong_letter' | 'profanity' | null; // struck through, not reportable
+  outcome: { valid: boolean; reports: number } | null; // protocol 2: set once the category closed
 }
 
 // Added in BJ-113 (packages/protocol is the executable form of these shapes).
@@ -235,7 +241,7 @@ JSON object.
 | `advance_room`          | `{ roomId, expectedVersion? }`                                       | `RoomSnapshot`                                                                 | Anyone may call; the server checks deadlines / all-done conditions.                                                                                      |
 | `press_stop`            | `{ roomId, roundId, filledCount }`                                   | `RoomSnapshot`                                                                 | `stop_not_allowed` (rule not met or `time_only`), `wrong_state`. Server re-checks `filledCount` against the submitted answers when they arrive.          |
 | `submit_answers`        | `{ roomId, roundId, answers: string[], idempotencyKey }`             | `{ accepted: boolean, receivedAt }`                                            | One per player per round; resubmits with the same key are no-ops. `too_late` after deadline + 3 s grace.                                                 |
-| `get_review`            | `{ roomId, roundId, categoryIndex }`                                 | `{ categoryIndex, groups: ReviewGroup[] }`                                     | Only from VALIDATING on; `answers_hidden` before.                                                                                                        |
+| `get_review`            | `{ roomId, roundId, categoryIndex }`                                 | `{ categoryIndex, groups: ReviewGroup[] }`                                     | Only from VALIDATING on; `answers_hidden` before. `outcome` set per group once the category closed (BJ-336).                                             |
 | `submit_reviews`        | `{ roomId, roundId, categoryIndex, reportedUserIds: string[] }`      | `{ doneCount, eligible }`                                                      | One per player per category ("Klar"); own answer ignored.                                                                                                |
 | `host_override`         | `{ roomId, roundId, categoryIndex, userId, valid: boolean \| null }` | `{ ok: true }`                                                                 | v1.1; `not_host`, `override_disabled`                                                                                                                    |
 | `rematch`               | `{ roomId }`                                                         | `RoomSnapshot`                                                                 | GAME_OVER → LOBBY, scores reset. `not_host`                                                                                                              |
@@ -409,6 +415,14 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   their first author. `display` is the first author's masked text; `knownWord` is true when any
   member's form is in `dictionary_entries` for the category's `dict` (never for custom
   categories); profane groups get the opaque key `****#<n>` so the key does not reveal the word.
+- **Closed category outcome (BJ-336, OQ-51).** While a category's review screen is open, every
+  group's `outcome` is `null`. Once it has closed (the last "Klar", the review timer or the host
+  moving on; `state_changed` shows `reviewCategoryIndex` moving past it) and in `DONE`,
+  `get_review` returns `{ valid, reports }` as decided by the server. A group is valid only when
+  every member's answer is valid; they can differ because a player's own report never counts
+  against their own answer. `reports` is the highest member count, and auto-invalid groups have
+  `{ valid: false, reports: 0 }`. There is no extra broadcast: the client calls `get_review` again
+  for the closed category, which is one request per player per category.
 - **Category packs (BJ-205).** The catalogue (`packs`) and pack categories
   (`category_library.pack_id`, ids `<packId>.<slug>`) are seeded from `packages/content`.
   `create_room` / `update_room_settings` with a pack category need the host's `pack_<id>` or

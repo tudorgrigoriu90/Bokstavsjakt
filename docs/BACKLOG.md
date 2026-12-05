@@ -1012,7 +1012,7 @@
 ### BJ-183 · Validation screen: per category, grouped answers, Känt ord, Rapportera toggles, Klar, timer, done counter, outcome flash
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** IN-PROGRESS (app done except the AC4 outcome flash: no per-category validity before ROUND_RESULTS, OQ-51)
+- **Status:** IN-PROGRESS (app done except the AC4 outcome flash; the server part is done in BJ-336: `get_review` `outcome`)
 - **Depends on:** BJ-176
 - **Requirements:** FR-040, FR-041, FR-042, NFR-ACC-2, NFR-PERF-3
 - **Labels:** app · **Track:** APP
@@ -2059,6 +2059,21 @@
   2. Production rollout 20 % → 100 % with crash-free sessions ≥ 99.5 % watched between steps.
   3. A Swedish store changelog is published with the release (BJ-305 template).
 - **Tests (write first):** n/a (Director checklist).
+- **Definition of Done:** §14.7
+
+### BJ-336 · get_review returns the outcome of a closed review category
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-180, BJ-182
+- **Requirements:** FR-042
+- **Labels:** backend, protocol · **Track:** DB
+- **Description:** As a reviewer, I want to see each answer's outcome right after a category closes, so the validation screen can flash giltig / ogiltig (BJ-183 AC4, OQ-51).
+- **Acceptance criteria:**
+  1. `ReviewGroup.outcome` is `null` while the category is open and `{ valid, reports }` once it has closed or the round is DONE (PROTOCOL_VERSION 2).
+  2. A group is valid only when every member is; `reports` is the highest member count; auto-invalid groups are `{ valid: false, reports: 0 }`.
+  3. No new broadcast (message budget unchanged).
+- **Tests (write first):** SQL integration test; protocol fixtures and snapshot.
 - **Definition of Done:** §14.7
 
 ---

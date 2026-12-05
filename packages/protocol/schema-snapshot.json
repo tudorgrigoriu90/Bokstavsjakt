@@ -1,6 +1,7 @@
 {
-  "protocolVersion": 1,
+  "protocolVersion": 2,
   "hashes": {
-    "1": "d912a5ab62039771ac7c6f3ca82576f9af5c2c9288faa957896348efd6a4423c"
+    "1": "d912a5ab62039771ac7c6f3ca82576f9af5c2c9288faa957896348efd6a4423c",
+    "2": "2a5f00f4aa4a178ec5566aa13df2b6b5e3f044cf09fd4e8c46ba197fb9340deb"
   }
 }

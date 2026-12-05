@@ -22,6 +22,7 @@ interface Group {
   userIds: string[];
   knownWord: boolean;
   autoInvalid: 'wrong_letter' | 'profanity' | null;
+  outcome: { valid: boolean; reports: number } | null;
 }
 interface Review {
   categoryIndex: number;
@@ -92,16 +93,38 @@ describe('get_review', () => {
     expect(r).toEqual({
       categoryIndex: 0,
       groups: [
-        { key: 'borås', display: 'Borås', userIds: [p0, p2], knownWord: false, autoInvalid: null },
-        { key: 'boden', display: 'Boden', userIds: [p1], knownWord: false, autoInvalid: null },
+        {
+          key: 'borås',
+          display: 'Borås',
+          userIds: [p0, p2],
+          knownWord: false,
+          autoInvalid: null,
+          outcome: null,
+        },
+        {
+          key: 'boden',
+          display: 'Boden',
+          userIds: [p1],
+          knownWord: false,
+          autoInvalid: null,
+          outcome: null,
+        },
         {
           key: 'ale',
           display: 'Ale',
           userIds: [p3],
           knownWord: false,
           autoInvalid: 'wrong_letter',
+          outcome: null,
         },
-        { key: 'boråås', display: 'Boråås', userIds: [p5], knownWord: false, autoInvalid: null },
+        {
+          key: 'boråås',
+          display: 'Boråås',
+          userIds: [p5],
+          knownWord: false,
+          autoInvalid: null,
+          outcome: null,
+        },
       ],
     });
     // Empty answers (and players who never submitted) are not shown.
@@ -164,6 +187,65 @@ describe('get_review', () => {
     const [g] = (await review(players[1] as string, roomId, round.id)).groups;
     expect(g).toMatchObject({ display: '****', autoInvalid: 'profanity', userIds: [players[0]] });
     expect(JSON.stringify(g)).not.toContain(bad.input);
+  });
+
+  it("a closed category carries each group's outcome; open ones stay null (BJ-336, OQ-51)", async () => {
+    const { players, roomId, round } = await answering(4);
+    const [p0, p1, p2, p3] = players as [string, string, string, string];
+    await submitCat0(roomId, round.id, players, ['Borås', 'borås', 'Boden', 'Ale']);
+    await toValidating(p0, roomId);
+    const outcomes = async (categoryIndex = 0) =>
+      (await review(p1, roomId, round.id, categoryIndex)).groups.map((g) => [g.key, g.outcome]);
+    expect(await outcomes()).toEqual([
+      ['borås', null],
+      ['boden', null],
+      ['ale', null],
+    ]);
+
+    // Everyone but p2 reports Boden; p2 reports the Borås card (both authors).
+    const klar = (uid: string, reportedUserIds: string[]) =>
+      db.rpc(uid, 'submit_reviews', {
+        roomId,
+        roundId: round.id,
+        categoryIndex: 0,
+        reportedUserIds,
+      });
+    await klar(p0, [p2]);
+    await klar(p1, [p2]);
+    await klar(p2, [p0, p1]);
+    // Still open until the last Klar: no outcome leaks early.
+    expect((await outcomes()).every(([, o]) => o === null)).toBe(true);
+    await klar(p3, [p2]);
+
+    expect(await outcomes()).toEqual([
+      ['borås', { valid: true, reports: 1 }],
+      ['boden', { valid: false, reports: 3 }],
+      ['ale', { valid: false, reports: 0 }],
+    ]);
+    // The next category is the open screen now.
+    expect((await review(p1, roomId, round.id, 1)).groups.every((g) => g.outcome === null)).toBe(
+      true,
+    );
+  });
+
+  it('a group is valid only when every member is; reports is the highest member count', async () => {
+    const { players, roomId, round } = await answering(3);
+    const [p0, p1, p2] = players as [string, string, string];
+    await submitCat0(roomId, round.id, players, ['Borås', 'Borås', 'Boden']);
+    await toValidating(p0, roomId);
+    const klar = (uid: string, reportedUserIds: string[]) =>
+      db.rpc(uid, 'submit_reviews', {
+        roomId,
+        roundId: round.id,
+        categoryIndex: 0,
+        reportedUserIds,
+      });
+    // p0 reports its own card (ignored for p0) → p1 gets 2 of 2 reports, p0 only 1 of 2.
+    await klar(p0, [p0, p1]);
+    await klar(p1, []);
+    await klar(p2, [p0, p1]);
+    const [borås] = (await review(p2, roomId, round.id)).groups;
+    expect(borås).toMatchObject({ userIds: [p0, p1], outcome: { valid: false, reports: 2 } });
   });
 
   it('errors: not_member, wrong round, bad category index', async () => {

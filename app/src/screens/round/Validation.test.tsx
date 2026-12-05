@@ -17,6 +17,7 @@ const group = (over: Partial<ReviewGroup> & { key: string }): ReviewGroup => ({
   userIds: [OTHER],
   knownWord: false,
   autoInvalid: null,
+  outcome: null,
   ...over,
 });
 
