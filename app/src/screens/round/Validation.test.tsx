@@ -6,6 +6,7 @@ import { useRoom } from '@/stores/room';
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { ME, NEWCOMER, OTHER, ROOM_ID, roomEvent, stateSnapshot } from '../../../test/room';
 import type { ReviewGroup } from './ReviewCard';
+import { FLASH_MS } from './OutcomeFlash';
 import { Validation } from './Validation';
 
 const NOW = Date.parse('2026-12-01T18:02:00.000Z');
@@ -230,5 +231,78 @@ describe('Validation (BJ-183)', () => {
   it('shows no Pro or store text (FR-124)', async () => {
     await show();
     expect(screen.queryByText(/Pro|Butik|Köp/)).toBeNull();
+  });
+});
+
+describe('outcome flash after each category (BJ-183 AC4)', () => {
+  const closed: ReviewGroup[] = [
+    group({ key: 'örebro', display: 'Örebro', outcome: { valid: true, reports: 0 } }),
+    group({ key: 'ölstad', display: 'Ölstad', outcome: { valid: false, reports: 3 } }),
+    group({ key: 'kiruna', display: 'Kiruna', outcome: { valid: false, reports: 1 } }),
+  ];
+
+  async function second(handlers: Record<string, (p: unknown) => unknown> = {}) {
+    const snap = validating();
+    const round = snap.round;
+    if (!round) throw new Error('no round');
+    fakeSupabase({
+      get_review: (p) =>
+        (p as { categoryIndex: number }).categoryIndex === 0
+          ? { categoryIndex: 0, groups: closed }
+          : { categoryIndex: 1, groups: GROUPS },
+      ...handlers,
+    });
+    const at1 = { ...snap, round: { ...round, reviewCategoryIndex: 1 } };
+    return render(<Validation snapshot={at1} clockOffsetMs={0} />);
+  }
+
+  it('shows the closed category’s outcome with icon and words, then fades out', async () => {
+    await second();
+    const flash = await screen.findByTestId('outcome-flash');
+    expect(flash).toBeOnTheScreen();
+    expect(screen.getByText('Stad: 1 giltigt, 2 ogiltiga')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Örebro: giltigt')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Ölstad: ogiltigt, 3 rapporter')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Kiruna: ogiltigt, 1 rapport')).toBeOnTheScreen();
+    expect(screen.getAllByText('✕')).not.toHaveLength(0);
+    await act(async () => {
+      jest.advanceTimersByTime(FLASH_MS);
+    });
+    expect(screen.queryByTestId('outcome-flash')).toBeNull();
+  });
+
+  it('closes on tap', async () => {
+    await second();
+    await screen.findByTestId('outcome-flash');
+    await fireEvent.press(screen.getByRole('button', { name: 'Stäng' }));
+    expect(screen.queryByTestId('outcome-flash')).toBeNull();
+  });
+
+  it('lists invalid answers first and folds the rest into "+N till"', async () => {
+    const many = Array.from({ length: 7 }, (_, i) =>
+      group({ key: `k${i}`, display: `Ord${i}`, outcome: { valid: i !== 6, reports: 0 } }),
+    );
+    await second({ get_review: () => ({ categoryIndex: 0, groups: many }) });
+    await screen.findByTestId('outcome-flash');
+    expect(screen.getByLabelText('Ord6: ogiltigt')).toBeOnTheScreen();
+    expect(screen.getByText('+3 till')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Ord5: giltigt')).toBeNull();
+  });
+
+  it('shows nothing for the first category, an open category or a failed fetch', async () => {
+    const { fake } = await show();
+    expect(fake.rpc).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('outcome-flash')).toBeNull();
+    await second({ get_review: () => ({ categoryIndex: 0, groups: GROUPS }) });
+    await act(async () => undefined);
+    expect(screen.queryByTestId('outcome-flash')).toBeNull();
+    await second({
+      get_review: (p) => {
+        if ((p as { categoryIndex: number }).categoryIndex === 0) throw rpcFailure('unknown');
+        return { categoryIndex: 1, groups: GROUPS };
+      },
+    });
+    await act(async () => undefined);
+    expect(screen.queryByTestId('outcome-flash')).toBeNull();
   });
 });

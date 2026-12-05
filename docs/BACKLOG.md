@@ -1012,7 +1012,7 @@
 ### BJ-183 · Validation screen: per category, grouped answers, Känt ord, Rapportera toggles, Klar, timer, done counter, outcome flash
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** IN-PROGRESS (app done except the AC4 outcome flash; the server part is done in BJ-336: `get_review` `outcome`)
+- **Status:** DONE
 - **Depends on:** BJ-176
 - **Requirements:** FR-040, FR-041, FR-042, NFR-ACC-2, NFR-PERF-3
 - **Labels:** app · **Track:** APP

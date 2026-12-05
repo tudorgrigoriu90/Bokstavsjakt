@@ -13,6 +13,7 @@ import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
 
 import { GameHeader } from './GameHeader';
+import { OutcomeFlash } from './OutcomeFlash';
 import { ReviewCard, type ReviewGroup } from './ReviewCard';
 
 export interface ValidationProps {
@@ -188,6 +189,15 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
         </>
       }
     >
+      {index > 0 && roundId ? (
+        <OutcomeFlash
+          key={screenKey}
+          roomId={roomId}
+          roundId={roundId}
+          categoryIndex={index - 1}
+          category={categories[index - 1]?.name ?? ''}
+        />
+      ) : null}
       <Text variant="caption" color="textMuted" style={{ marginBottom: spacing.sm }}>
         {t('review.instructions')}
       </Text>
