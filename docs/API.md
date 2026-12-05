@@ -525,3 +525,17 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   streak, saved sets, blocks, entitlements, daily answers, co-player pairs and reports about the
   caller. Afterwards no row in `public`, `admin` or `auth` mentions the id (integration test).
   Count aggregates without user ids stay. The client must sign out and clear local storage.
+- **Export my data (BJ-252).** `export_my_data({})` returns one object with these keys:
+  - `exportedAt`
+  - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
+  - `stats`: the `get_my_stats` result
+  - `categorySets`: `CategorySet[]`
+  - `entitlements`: `{productId, active, source, expiresAt, updatedAt}[]`
+  - `blocks`: `{userId, kind, createdAt}[]`
+  - `reportsAuthored`: `{targetId, roomId, reason, snapshot, status, createdAt}[]`
+  - `dailyAnswers`: `{date, answers: {text, valid}[], result, submittedAt}[]`. A day's answers
+    are included until 7 Stockholm days after that day.
+  - `coPlayers`: `{userId, lastPlayedAt}[]`
+
+  Every list is `[]` when there is nothing to export. Reports _about_ the caller are left out
+  because they would identify the reporter; a running mute or ban is visible on `profile`.

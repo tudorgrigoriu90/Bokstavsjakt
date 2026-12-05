@@ -1626,7 +1626,7 @@
 ### BJ-252 · Export my data as JSON via share sheet
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (server done)
 - **Depends on:** BJ-250
 - **Requirements:** FR-112, NFR-PRIV-5, LEG-1
 - **Labels:** backend, privacy · **Track:** DB+APP
