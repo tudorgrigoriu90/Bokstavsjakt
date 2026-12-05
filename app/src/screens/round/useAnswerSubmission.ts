@@ -7,9 +7,10 @@ import { useAnswers } from '@/stores/answers';
 
 /**
  * Answers are sent this long before the server's grace end, so network latency does not turn a
- * last-second submission into `too_late` (the inputs lock at the same moment).
+ * last-second submission into `too_late` (the inputs lock at the same moment). 1 s covers mobile
+ * round trips measured against the live backend (OQ-60).
  */
-export const SUBMIT_MARGIN_MS = 500;
+export const SUBMIT_MARGIN_MS = 1000;
 
 const ROUND_STATES = new Set(['ANSWERING', 'COLLECTING', 'VALIDATING']);
 
