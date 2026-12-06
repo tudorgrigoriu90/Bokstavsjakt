@@ -4,9 +4,10 @@ import { AccessibilityInfo, Text } from 'react-native';
 
 import EditProfileRoute from '../../app/profile/edit';
 import ProfileRoute from '../../app/profile/index';
+import ExtendedStatsRoute from '../../app/profile/stats';
 import SettingsRoute from '../../app/settings/index';
 import { useSession } from '../../src/stores/session';
-import { fakeSupabase, resetStores, testProfile } from '../utils';
+import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../utils';
 
 function Home() {
   return <Text>hem</Text>;
@@ -16,6 +17,8 @@ const routes = {
   index: Home,
   'profile/index': ProfileRoute,
   'profile/edit': EditProfileRoute,
+  'profile/stats': ExtendedStatsRoute,
+  store: () => <Text>butik</Text>,
   'settings/index': SettingsRoute,
 };
 
@@ -33,6 +36,9 @@ beforeEach(() => {
       mostUsedLetter: 'K',
       dailyStreak: 2,
     }),
+    get_extended_stats: () => {
+      throw rpcFailure('pro_required');
+    },
     update_profile: (p) => {
       saved.push(p);
       return testProfile({ nickname: 'Kimmy' });
@@ -67,5 +73,18 @@ describe('/profile', () => {
     expect(screen).toHavePathname('/profile/edit');
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     expect(screen).toHavePathname('/settings');
+  });
+
+  it('Utökad statistik opens /profile/stats; without Pro "Läs mer" opens the store', async () => {
+    await renderRouter(routes, { initialUrl: '/' });
+    await act(() => router.push('/profile'));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Utökad statistik' }));
+    expect(screen).toHavePathname('/profile/stats');
+    await fireEvent.press(await screen.findByRole('link', { name: 'Läs mer' }));
+    expect(screen).toHavePathname('/store');
+    expect(screen).toHaveSearchParams({ from: 'profile' });
+    await act(() => router.back());
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(screen).toHavePathname('/profile');
   });
 });

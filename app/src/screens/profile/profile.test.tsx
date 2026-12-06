@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Platform } from 'react-native';
 
+import * as upsell from '@/pro/upsell';
 import { useConnectivity } from '@/stores/connectivity';
 import { useDailyStatus } from '@/stores/dailyStatus';
 import { useEntitlements } from '@/stores/entitlements';
@@ -36,10 +38,17 @@ function serve(stats: unknown) {
 function renderProfile(props: Partial<Parameters<typeof ProfileStatsScreen>[0]> = {}) {
   const onBack = jest.fn();
   const onEdit = jest.fn();
+  const onExtended = jest.fn();
   const result = render(
-    <ProfileStatsScreen onBack={onBack} onEdit={onEdit} now={() => NOW} {...props} />,
+    <ProfileStatsScreen
+      onBack={onBack}
+      onEdit={onEdit}
+      onExtended={onExtended}
+      now={() => NOW}
+      {...props}
+    />,
   );
-  return { onBack, onEdit, done: result };
+  return { onBack, onEdit, onExtended, done: result };
 }
 
 beforeEach(() => {
@@ -49,6 +58,7 @@ beforeEach(() => {
   serve(STATS);
 });
 afterEach(() => {
+  jest.restoreAllMocks();
   resetStores();
   useEntitlements.setState({ pro: false });
 });
@@ -100,6 +110,33 @@ describe('ProfileStatsScreen', () => {
     expect(onEdit).toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     expect(onBack).toHaveBeenCalled();
+  });
+
+  it('opens the extended stats (BJ-272); free players see a calm Pro note', async () => {
+    const { onExtended, done } = renderProfile();
+    await done;
+    await fireEvent.press(await screen.findByRole('button', { name: 'Utökad statistik' }));
+    expect(onExtended).toHaveBeenCalled();
+    expect(screen.getByText('Med Pro får du statistik per kategori.')).toBeOnTheScreen();
+
+    useEntitlements.setState({ pro: true });
+    await renderProfile().done;
+    expect(await screen.findByRole('button', { name: 'Utökad statistik' })).toBeOnTheScreen();
+    expect(screen.queryByText('Med Pro får du statistik per kategori.')).toBeNull();
+  });
+
+  it('the Pro note follows canShowUpsell', async () => {
+    jest.spyOn(upsell, 'canShowUpsell').mockReturnValue(false);
+    await renderProfile().done;
+    expect(await screen.findByRole('button', { name: 'Utökad statistik' })).toBeOnTheScreen();
+    expect(screen.queryByText('Med Pro får du statistik per kategori.')).toBeNull();
+  });
+
+  it('in the browser the note says Pro is in the app', async () => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+    await renderProfile().done;
+    expect(await screen.findByText('Pro och kategoripaket finns i appen.')).toBeOnTheScreen();
+    expect(screen.queryByText('Med Pro får du statistik per kategori.')).toBeNull();
   });
 
   it('shows the Pro badge and toggle for Pro players only', async () => {

@@ -14,6 +14,7 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { errorMessage, useT } from '@/i18n';
+import { canShowUpsell, purchasesAvailable } from '@/pro/upsell';
 import { ProBadgeToggle } from '@/screens/settings/ProBadgeToggle';
 import { useConnectivity } from '@/stores/connectivity';
 import { useDailyStatus } from '@/stores/dailyStatus';
@@ -25,6 +26,8 @@ import { useTheme } from '@/theme/useTheme';
 export interface ProfileStatsScreenProps {
   onBack: () => void;
   onEdit: () => void;
+  /** "Utökad statistik" (FR-131, BJ-272). */
+  onExtended: () => void;
   now?: () => number;
 }
 
@@ -52,7 +55,12 @@ function Tile({ value, label }: { value: string; label: string }) {
  * Profil (FR-130, docs/design/16): avatar, nickname, Pro badge and six stat tiles. Every number
  * comes from `get_my_stats`; the last answer is kept for offline use.
  */
-export function ProfileStatsScreen({ onBack, onEdit, now = Date.now }: ProfileStatsScreenProps) {
+export function ProfileStatsScreen({
+  onBack,
+  onEdit,
+  onExtended,
+  now = Date.now,
+}: ProfileStatsScreenProps) {
   const t = useT();
   const { spacing } = useTheme();
   const profile = useSession((s) => s.profile);
@@ -151,6 +159,12 @@ export function ProfileStatsScreen({ onBack, onEdit, now = Date.now }: ProfileSt
       </View>
       <ListRow label={t('profile.edit')} onPress={onEdit} />
       {body}
+      <ListRow label={t('profile.extended')} onPress={onExtended} />
+      {!pro && canShowUpsell({ screen: 'profile' }) ? (
+        <Text variant="caption" color="textMuted">
+          {purchasesAvailable() ? t('upsell.extendedStats') : t('upsell.web')}
+        </Text>
+      ) : null}
       <ProBadgeToggle />
     </Screen>
   );

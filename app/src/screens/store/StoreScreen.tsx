@@ -18,7 +18,7 @@ import type { PurchaseResult, StoreProduct } from '@/purchases/types';
 import { useEntitlements, waitForEntitlement } from '@/stores/entitlements';
 import { useTheme } from '@/theme/useTheme';
 
-export type StoreSource = 'home' | 'settings' | 'limit';
+export type StoreSource = 'home' | 'settings' | 'limit' | 'profile';
 
 export interface StoreScreenProps {
   onBack: () => void;

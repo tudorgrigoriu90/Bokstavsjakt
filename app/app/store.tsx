@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 
 import { StoreScreen, type StoreSource } from '@/screens/store/StoreScreen';
 
-const SOURCES: readonly StoreSource[] = ['home', 'settings', 'limit'];
+const SOURCES: readonly StoreSource[] = ['home', 'settings', 'limit', 'profile'];
 
 export default function StoreRoute() {
   const { from } = useLocalSearchParams<{ from?: string }>();

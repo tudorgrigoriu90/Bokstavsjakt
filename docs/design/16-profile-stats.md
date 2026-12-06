@@ -51,7 +51,13 @@
 ## States
 
 - **Loading:** tile skeletons. **No games yet:** tiles hidden, ornament + `profile.empty`.
-- **Free user:** "Utökad statistik" row shows `upsell.extendedStats` → 15 (allowed surface).
+- **Free user:** "Utökad statistik" row has `upsell.extendedStats` under it (allowed surface,
+  `canShowUpsell({ screen: 'profile' })`; `upsell.web` in the browser).
+- **Utökad statistik (`/profile/stats`, BJ-272):** `get_extended_stats` → three sections
+  (`extendedStats.categories`, `.rarest`, `.headToHead`), each with `extendedStats.sectionEmpty`
+  when empty and `extendedStats.empty` when all are. `pro_required` → a calm teaser
+  (`extendedStats.proOnly`, `extendedStats.teaser`, "Läs mer" → 15 with `from=profile`; "Ladda
+  ner appen" in the browser). Other errors: message + "Försök igen"; offline: fetches on reconnect.
 - **Edit:** opens the 01 step B layout as a modal (nickname + avatar), saving via `update_profile`.
 - **Offline:** last cached stats with caption "Senast uppdaterad {time}" (`profile.cached`).
 

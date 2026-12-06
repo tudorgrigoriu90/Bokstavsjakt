@@ -19,7 +19,7 @@ export const EVENT_SPECS = {
   game_completed: { rounds: 'number', players: 'number' },
   daily_started: {},
   daily_completed: { points: 'number' },
-  store_viewed: { source: ['home', 'settings', 'limit'] },
+  store_viewed: { source: ['home', 'settings', 'limit', 'profile'] },
   purchase_completed: { product: ['pro', 'pack'] },
   limit_hit: { limit: ['players', 'custom_categories', 'saved_sets', 'pack'] },
   report_sent: { reason: ['nickname', 'chat', 'answers', 'behaviour', 'other'] },

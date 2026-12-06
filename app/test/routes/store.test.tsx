@@ -35,6 +35,11 @@ describe('store route', () => {
     expect(screen).toHavePathname('/');
   });
 
+  it('knows the profile source (extended stats teaser, BJ-272)', async () => {
+    await renderRouter({ store: StoreRoute }, { initialUrl: '/store?from=profile' });
+    expect(trackSpy).toHaveBeenCalledWith('store_viewed', { source: 'profile' });
+  });
+
   it('falls back to home for an unknown source', async () => {
     await renderRouter({ store: StoreRoute }, { initialUrl: '/store?from=evil' });
     expect(trackSpy).toHaveBeenCalledWith('store_viewed', { source: 'home' });

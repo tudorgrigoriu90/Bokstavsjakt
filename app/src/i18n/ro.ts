@@ -228,6 +228,7 @@ export const ro: PartialDictionary = {
     customCategories: 'Cu Pro: nelimitat.',
     savedSets: 'Salvează-ți listele cu Pro.',
     pack: 'Categoria aceasta face parte dintr-un pachet de categorii.',
+    extendedStats: 'Cu Pro ai statistici pe categorii.',
     maxPlayers: 'Cu Pro: până la 50.',
     readMore: 'Află mai multe',
   },
@@ -568,6 +569,35 @@ export const ro: PartialDictionary = {
     },
     empty: 'Joacă primul meci și completăm aici!',
     cached: 'Actualizat ultima dată la {time}',
+    extended: 'Statistici extinse',
+  },
+  extendedStats: {
+    title: 'Statistici extinse',
+    categories: 'Pe categorii',
+    rate: '{percent} %',
+    categoryRounds_one: '{valid} din {count} rundă',
+    categoryRounds_other: '{valid} din {count} runde',
+    categoryA11y_one: '{name}: {percent} % valide, {valid} din {count} rundă',
+    categoryA11y_other: '{name}: {percent} % valide, {valid} din {count} runde',
+    rarest: 'Cele mai rare răspunsuri ale tale',
+    rarestMeta_one: '{category} pe {letter} · dat o dată ({count})',
+    rarestMeta_other: '{category} pe {letter} · dat de {count} ori',
+    rarestA11y_one:
+      '{text}, {category} pe {letter}, dat o singură dată ({count}) de toți jucătorii',
+    rarestA11y_other: '{text}, {category} pe {letter}, dat de {count} ori de toți jucătorii',
+    headToHead: 'Împotriva celor cu care joci',
+    games_one: '{count} meci',
+    games_other: '{count} meciuri',
+    record: '{wins} V · {losses} Î · {draws} E',
+    headToHeadA11y_one:
+      'Împotriva lui {name}: {count} meci, {wins} victorii, {losses} înfrângeri, {draws} egaluri',
+    headToHeadA11y_other:
+      'Împotriva lui {name}: {count} meciuri, {wins} victorii, {losses} înfrângeri, {draws} egaluri',
+    empty: 'Joacă câteva meciuri și completăm aici!',
+    sectionEmpty: 'Nimic aici încă.',
+    proOnly: 'Statisticile extinse fac parte din Kubi Pro.',
+    teaser:
+      'Cu Pro ai statistici pe categorii, cele mai rare răspunsuri ale tale și cum te descurci împotriva celor cu care joci cel mai des.',
   },
   settings: {
     language: 'Limbă',
