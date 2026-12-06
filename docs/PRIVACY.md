@@ -10,13 +10,14 @@ LEG-1, LEG-2, NFR-PRIV-1…5, BJ-317. This is the controller's **record of proce
   systematic monitoring).
 - **Data subjects:** players aged 13+ (and under-13 players who state their age; their profile
   gets free chat and public rooms disabled, FR-005). No profiling of minors, no ads (LEG-2).
-- **Last reviewed:** 2026-12-03 (BJ-317) — repeat at every release (`docs/RELEASE.md`, row 9).
+- **Last reviewed:** 2026-12-06 (BJ-317) — repeat at every release (`docs/RELEASE.md`, row 9).
 
 ## Data minimisation (NFR-PRIV-1)
 
 Collected: anonymous user id, nickname, avatar id, age-confirmation flag, settings, game
 content (24 h), game stats, daily-challenge answers (7 days) and aggregates, purchases /
-entitlements, moderation records, blocks/mutes, opt-in co-player pairs (30 days).
+entitlements, moderation records, blocks/mutes, opt-in co-player pairs (30 days), and the
+months a player was active (for the free-tier usage check, about two months).
 
 **Never collected:** e-mail, phone number, contacts, precise or coarse location, advertising id,
 device identifiers beyond what the OS gives the store, IP addresses (not stored by our code),
@@ -29,21 +30,22 @@ advertising-id and tracking SDKs.
 
 ## Records of processing
 
-| #   | Purpose                                   | Data                                                                                                 | Lawful basis (GDPR art. 6)                                 | Retention                                                           | Processors / recipients           | Transfer outside EU                  |
-| --- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------- | ------------------------------------ |
-| P1  | Identity without sign-up (FR-003)         | Anonymous auth user id, created/last-seen timestamps                                                 | 6.1 b contract                                             | Until deletion; purged ≤ 30 days after "Radera mina data"           | Supabase (Auth)                   | No (EU region, Director to confirm)  |
-| P2  | Profile (FR-002, FR-005, FR-110)          | Nickname, avatar id, age-confirmation flag, settings, Pro-badge choice                               | 6.1 b contract                                             | Until deletion                                                      | Supabase                          | No                                   |
-| P3  | Running games (E03–E06)                   | Rooms, players, rounds, answers, answer reports, scores                                              | 6.1 b contract                                             | **24 h after game end** (NFR-SCALE-4); aggregated stats kept        | Supabase (DB, Realtime)           | No                                   |
-| P4  | Chat (FR-080–083)                         | Message text / phrase id, sender id — broadcast only                                                 | 6.1 b contract                                             | **Not stored**                                                      | Supabase Realtime (transit)       | No                                   |
-| P5  | Statistics (FR-130)                       | Games, wins, points, best round, letters, streak                                                     | 6.1 b contract                                             | Until deletion                                                      | Supabase                          | No                                   |
-| P6  | Daily challenge (FR-070–072)              | Daily answers, score, rank; per-answer counts                                                        | 6.1 b contract                                             | Individual answers **7 days**; aggregate counts (no user id) kept   | Supabase                          | No                                   |
-| P7  | Friends leaderboard (FR-072, OQ-27)       | (user, co-player, last played at) pairs                                                              | 6.1 a consent (opt-in)                                     | **30 days**, and on opt-out / deletion                              | Supabase                          | No                                   |
-| P8  | Purchases (FR-120–123)                    | App user id (= anonymous id), product ids, entitlement state, store event ids                        | 6.1 b contract                                             | Until deletion (store keeps its own records)                        | RevenueCat, Google Play, Supabase | RevenueCat: USA (SCC / EU–US DPF)    |
-| P9  | Moderation and safety (FR-090–094, LEG-3) | Reports (reporter, target, room, reason, content snapshot), bans, mutes, blocks, rate-limit counters | 6.1 f legitimate interest (player safety, store UGC rules) | Reports and snapshots **90 days**; blocks until removed or deletion | Supabase                          | No                                   |
-| P10 | Product analytics (NFR-OBS-1, ADR-0008)   | Random analytics id (not the user id), closed event list, app version, OS                            | 6.1 a consent (FR-006)                                     | PostHog project retention (set to the minimum offered)              | PostHog (EU cloud)                | No (EU host)                         |
-| P11 | Crash reporting (NFR-OBS-2)               | Stack traces, device model, OS, app version; PII scrubbed                                            | 6.1 a consent (FR-006)                                     | Sentry plan retention (≤ 90 days)                                   | Sentry                            | Choose the EU data region (Director) |
-| P12 | Support e-mail (FR-095)                   | Whatever the player writes to `support@…`                                                            | 6.1 f legitimate interest                                  | Deleted 12 months after the case is closed                          | E-mail provider (Director)        | Depends on the provider              |
-| P13 | Public web pages (NFR-PRIV-4)             | Server logs of the host (IP, user agent) — no trackers, no cookies                                   | 6.1 f legitimate interest                                  | Host's log retention                                                | GitHub Pages                      | USA (GitHub, DPF)                    |
+| #   | Purpose                                   | Data                                                                                                 | Lawful basis (GDPR art. 6)                                 | Retention                                                                                                          | Processors / recipients           | Transfer outside EU                  |
+| --- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------- | ------------------------------------ |
+| P1  | Identity without sign-up (FR-003)         | Anonymous auth user id, created/last-seen timestamps                                                 | 6.1 b contract                                             | Until deletion; purged ≤ 30 days after "Radera mina data"                                                          | Supabase (Auth)                   | No (EU region, Director to confirm)  |
+| P2  | Profile (FR-002, FR-005, FR-110)          | Nickname, avatar id, age-confirmation flag, settings, Pro-badge choice                               | 6.1 b contract                                             | Until deletion                                                                                                     | Supabase                          | No                                   |
+| P3  | Running games (E03–E06)                   | Rooms, players, rounds, answers, answer reports, scores                                              | 6.1 b contract                                             | **24 h after game end** (NFR-SCALE-4); aggregated stats kept                                                       | Supabase (DB, Realtime)           | No                                   |
+| P4  | Chat (FR-080–083)                         | Message text / phrase id, sender id — broadcast only                                                 | 6.1 b contract                                             | **Not stored** by us; Realtime keeps broadcasts about 3 days (transport)                                           | Supabase Realtime (transit)       | No                                   |
+| P5  | Statistics (FR-130)                       | Games, wins, points, best round, letters, streak                                                     | 6.1 b contract                                             | Until deletion                                                                                                     | Supabase                          | No                                   |
+| P6  | Daily challenge (FR-070–072)              | Daily answers, score, rank; per-answer counts                                                        | 6.1 b contract                                             | Individual answers **7 days**; aggregate counts (no user id) kept                                                  | Supabase                          | No                                   |
+| P7  | Friends leaderboard (FR-072, OQ-27)       | (user, co-player, last played at) pairs                                                              | 6.1 a consent (opt-in)                                     | **30 days**, and on opt-out / deletion                                                                             | Supabase                          | No                                   |
+| P8  | Purchases (FR-120–123)                    | App user id (= anonymous id), product ids, entitlement state, store event ids                        | 6.1 b contract                                             | Until deletion (store keeps its own records)                                                                       | RevenueCat, Google Play, Supabase | RevenueCat: USA (SCC / EU–US DPF)    |
+| P9  | Moderation and safety (FR-090–094, LEG-3) | Reports (reporter, target, room, reason, content snapshot), bans, mutes, blocks, rate-limit counters | 6.1 f legitimate interest (player safety, store UGC rules) | Reports and snapshots **90 days**; blocks until removed; bans, mutes and the moderators' action log until deletion | Supabase                          | No                                   |
+| P10 | Product analytics (NFR-OBS-1, ADR-0008)   | Random analytics id (not the user id), closed event list, app version, OS                            | 6.1 a consent (FR-006)                                     | PostHog project retention (set to the minimum offered)                                                             | PostHog (EU cloud)                | No (EU host)                         |
+| P11 | Crash reporting (NFR-OBS-2)               | Stack traces, device model, OS, app version; PII scrubbed                                            | 6.1 a consent (FR-006)                                     | Sentry plan retention (≤ 90 days)                                                                                  | Sentry                            | Choose the EU data region (Director) |
+| P12 | Support e-mail (FR-095)                   | Whatever the player writes to `support@…`                                                            | 6.1 f legitimate interest                                  | Deleted 12 months after the case is closed                                                                         | E-mail provider (Director)        | Depends on the provider              |
+| P13 | Public web pages (NFR-PRIV-4)             | Server logs of the host (IP, user agent) — no trackers, no cookies                                   | 6.1 f legitimate interest                                  | Host's log retention                                                                                               | GitHub Pages                      | USA (GitHub, DPF)                    |
+| P14 | Free-tier capacity check (NFR-SCALE-3)    | (month, user id) of players active that month; daily counts without user ids                         | 6.1 f legitimate interest (keeping the free service up)    | Current and previous month; counts kept                                                                            | Supabase                          | No                                   |
 
 ## Consent (FR-006, NFR-PRIV-2)
 
@@ -51,9 +53,11 @@ advertising-id and tracking SDKs.
   two equal buttons, dismissing = no. Changeable at any time in Settings; withdrawal stops
   sending immediately and deletes the local analytics id (ADR-0008).
 - Without a key (dev, CI) the analytics and crash modules are no-ops.
-- Tests (pending, APP track): BJ-136 (analytics wrapper) and BJ-321 (crash reporting) must
-  unit-test "no event is sent before consent" and "withdrawal drops the queue"; link them here
-  when they land.
+- Tests: `app/src/analytics/index.test.tsx` ("track is a no-op without consent", "creates a
+  random id on consent and deletes it when withdrawn"), `app/src/analytics/client.test.ts`
+  ("drops the queue when consent is withdrawn before a flush"), `app/src/crash/crash.test.ts`
+  ("stays off without consent", "starts on consent with scrubbing and no PII, and stops when
+  consent is withdrawn") and `app/src/screens/onboarding/ConsentSheet.test.tsx` (BJ-136, BJ-321).
 
 ## Retention jobs (NFR-PRIV-3)
 
@@ -68,19 +72,70 @@ idempotent, and the counts it returns show what each rule deleted. All rules are
 | Moderation    | Reports with their snapshots 90 days after they were made                                                |
 | Co-players    | Pairs not refreshed for 30 days                                                                          |
 | Housekeeping  | Rate-limit events, idempotency keys and the stats ledger after 48 h                                      |
+| Usage marks   | `usage_active_users` months before the previous one (`bj.usage_job()`, daily, BJ-311)                    |
 | Account purge | Rows without a foreign key of accounts no longer in `auth.users` (at the next run, ≤ 1 day)              |
 
 `delete_my_data` removes an account's rows at once (BJ-251, `supabase/tests/delete-my-data.test.ts`).
 
+Supabase Realtime itself stores every broadcast (also chat) in `realtime.messages` for about three
+days before it drops the daily partition. Our code never reads chat text from there (the usage job
+only counts messages): this is transport, not a chat history we keep (FR-083).
+
+## Where the data lives
+
+Every table, the record it belongs to (— = no personal data), what deletes its rows and its key
+in `export_my_data`. Names in backticks in "Deleted by" are the keys `bj.retention_job()` returns,
+or another job function; every row with a user id also goes with "Radera mina data".
+`supabase/tests/privacy.test.ts` fails if a table, a retention rule or an export key is missing
+here, so a schema change must update this file.
+
+| Table                       | Record | Deleted by                                                    | Export                                                                              |
+| --------------------------- | ------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `auth.users`                | P1     | account deletion only                                         | `profile` (user id)                                                                 |
+| `public.profiles`           | P2     | account deletion only                                         | `profile`                                                                           |
+| `public.category_sets`      | P2     | the player, account deletion                                  | `categorySets`                                                                      |
+| `public.rooms`              | P3     | `rooms` (24 h after the game); the sweep closes idle rooms    | — (game content, shown in the app while it exists)                                  |
+| `public.room_players`       | P3     | with the room                                                 | — (game content)                                                                    |
+| `public.rounds`             | P3     | with the room                                                 | — (game content)                                                                    |
+| `public.answers`            | P3     | with the room                                                 | — (game content)                                                                    |
+| `public.answer_reports`     | P3     | with the room                                                 | — (game content)                                                                    |
+| `public.review_done`        | P3     | with the room                                                 | — (game content)                                                                    |
+| `public.round_submissions`  | P3     | with the room                                                 | — (game content)                                                                    |
+| `public.idempotency_keys`   | P3     | `idempotencyKeys` (48 h), `orphans`                           | — (request replay protection, 48 h)                                                 |
+| `public.stats_games`        | —      | `statsGames` (48 h); room ids only                            | —                                                                                   |
+| `public.player_stats`       | P5     | account deletion only                                         | `stats`                                                                             |
+| `public.daily_streaks`      | P5     | account deletion only                                         | `stats` (daily streak)                                                              |
+| `public.daily_answers`      | P6     | `dailyAnswers` (7 days)                                       | `dailyAnswers`                                                                      |
+| `public.daily_challenges`   | —      | kept (letter and categories of the day)                       | —                                                                                   |
+| `public.daily_stats`        | —      | kept (answer counts without user ids)                         | —                                                                                   |
+| `public.co_players`         | P7     | `coPlayers` (30 days), opt-out                                | `coPlayers`                                                                         |
+| `public.entitlements`       | P8     | account deletion only                                         | `entitlements`                                                                      |
+| `public.entitlement_log`    | P8     | `orphans` (after the account is gone)                         | `entitlementLog`                                                                    |
+| `public.entitlement_events` | —      | kept (store event ids and counts for idempotency, no user id) | —                                                                                   |
+| `public.moderation_reports` | P9     | `reports` (90 days)                                           | `reportsAuthored` (reports about the player are left out: they reveal the reporter) |
+| `public.blocks`             | P9     | the player, account deletion                                  | `blocks`                                                                            |
+| `public.rate_limit_events`  | P9     | `rateLimitEvents` (48 h), `orphans`                           | — (abuse protection, 48 h)                                                          |
+| `admin.actions`             | P9     | account deletion only                                         | — (a running mute or ban is on `profile`; moderators' notes stay internal, OQ-66)   |
+| `public.usage_active_users` | P14    | `bj.usage_job` (months before the previous one)               | `activeMonths`                                                                      |
+| `public.usage_daily`        | —      | kept (daily counts)                                           | —                                                                                   |
+| `public.app_config`         | —      | configuration                                                 | —                                                                                   |
+| `public.category_library`   | —      | content                                                       | —                                                                                   |
+| `public.dictionary_entries` | —      | content                                                       | —                                                                                   |
+| `public.languages`          | —      | content                                                       | —                                                                                   |
+| `public.language_folds`     | —      | content                                                       | —                                                                                   |
+| `public.packs`              | —      | content                                                       | —                                                                                   |
+| `public.profanity_terms`    | —      | content                                                       | —                                                                                   |
+| `public.seasonal_sets`      | —      | content                                                       | —                                                                                   |
+
 ## Data-subject rights (FR-111, FR-112, NFR-PRIV-5)
 
-| Right                     | How                                                        | Test                                             |
-| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------ |
-| Access / portability      | Settings → "Exportera mina data" (`export_my_data`, JSON)  | `supabase/tests/export-my-data.test.ts` (BJ-252) |
-| Erasure                   | Settings → "Radera mina data", ≤ 2 taps (`delete_my_data`) | `supabase/tests/delete-my-data.test.ts` (BJ-251) |
-| Rectification             | Edit nickname / avatar                                     | `supabase/tests/profile.test.ts` (BJ-131)        |
-| Withdraw consent / object | Settings toggle; e-mail for objections to P9               | App consent tests (BJ-136, pending)              |
-| Complaint                 | IMY (imy.se), named in the policy                          | –                                                |
+| Right                     | How                                                        | Test                                                                                                               |
+| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Access / portability      | Settings → "Exportera mina data" (`export_my_data`, JSON)  | `supabase/tests/export-my-data.test.ts` (BJ-252); `privacy.test.ts` (every key documented)                         |
+| Erasure                   | Settings → "Radera mina data", ≤ 2 taps (`delete_my_data`) | `supabase/tests/delete-my-data.test.ts` (BJ-251): afterwards no row in `public`, `admin` or `auth` mentions the id |
+| Rectification             | Edit nickname / avatar                                     | `supabase/tests/profile.test.ts` (BJ-131)                                                                          |
+| Withdraw consent / object | Settings toggle; e-mail for objections to P9               | `app/src/analytics/index.test.tsx`, `app/src/crash/crash.test.ts` (BJ-136, BJ-321)                                 |
+| Complaint                 | IMY (imy.se), named in the policy                          | –                                                                                                                  |
 
 Purchases survive deletion at the store and can be restored ("Återställ köp"); this is stated in
 the deletion dialog (docs/design/17-settings.md).
@@ -93,4 +148,4 @@ the deletion dialog (docs/design/17-settings.md).
 - [ ] Consent default is off; analytics events contain no answers, nicknames or free text.
 - [ ] Retention jobs ran in production in the last 24 h (`cron.job_run_details`).
 - [ ] Export and delete tested on a device (QA checklist §7).
-- [ ] Google Play data-safety form matches P1–P13 (Director).
+- [ ] Google Play data-safety form matches P1–P14 (Director).

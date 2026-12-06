@@ -30,6 +30,8 @@ type Export = Record<string, unknown> & {
   reportsAuthored: { targetId: string; reason: string; snapshot: string | null }[];
   dailyAnswers: { date: string; answers: { text: string }[] }[];
   coPlayers: { userId: string }[];
+  entitlementLog: Record<string, unknown>[];
+  activeMonths: string[];
 };
 
 describe('export_my_data (BJ-252, FR-112)', () => {
@@ -58,6 +60,12 @@ describe('export_my_data (BJ-252, FR-112)', () => {
        values ($1, 3, 1, 9, 90, 25, '{"K": 4}')`,
       [me],
     );
+    await db.sql(
+      `insert into entitlement_log (user_id, product_id, event_id, event_type, active, payload)
+       values ($1, 'pro', 'ev-1', 'INITIAL_PURCHASE', true, '{"store": "PLAY_STORE"}')`,
+      [me],
+    );
+    await db.sql(`insert into usage_active_users (month, user_id) values ('2026-11-01', $1)`, [me]);
     db.clock.set('2026-11-20T12:00:00Z');
     const { date } = await db.rpc<{ date: string }>(me, 'get_daily', {});
     await db.rpc(me, 'submit_daily', { date, answers: ['bxa'], idempotencyKey: randomUUID() });
@@ -83,6 +91,21 @@ describe('export_my_data (BJ-252, FR-112)', () => {
       expect.objectContaining({ date, answers: [{ text: 'bxa', valid: true }] }),
     ]);
     expect(x.coPlayers).toEqual([{ userId: other, lastPlayedAt: expect.any(String) }]);
+    // BJ-317: the purchase history and the months the player was counted as active.
+    // db.grant writes the entitlements directly, which the log records as "direct" changes.
+    expect(x.entitlementLog.map((e) => [e['productId'], e['eventType']])).toEqual([
+      ['pro', 'direct'],
+      ['pack_jul', 'direct'],
+      ['pro', 'INITIAL_PURCHASE'],
+    ]);
+    expect(x.entitlementLog[2]).toEqual({
+      productId: 'pro',
+      eventType: 'INITIAL_PURCHASE',
+      active: true,
+      expiresAt: null,
+      createdAt: expect.any(String),
+    });
+    expect(x.activeMonths).toEqual(['2026-11']);
     expect(typeof x['exportedAt']).toBe('string');
     expect(JSON.stringify(x)).not.toContain(`"reporterId"`);
   });
@@ -108,6 +131,8 @@ describe('export_my_data (BJ-252, FR-112)', () => {
       'reportsAuthored',
       'dailyAnswers',
       'coPlayers',
+      'entitlementLog',
+      'activeMonths',
     ]) {
       expect(x[k]).toEqual([]);
     }

@@ -77,8 +77,9 @@
       <p>
         We do <strong>not</strong> collect e-mail, phone numbers, contacts, location or advertising
         ids. Chat messages go straight to the others in the room and are
-        <strong>not stored</strong>, except as a snapshot in a report. Reminders are local
-        notifications on your phone; we store no push token. The app shows no ads.
+        <strong>not stored</strong> by us, except as a snapshot in a report (our database provider's
+        realtime service deletes each delivered message automatically after about 3 days). Reminders
+        are local notifications on your phone; we store no push token. The app shows no ads.
       </p>
 
       <h2 id="purposes">3. Why, and on what legal basis?</h2>
@@ -119,6 +120,11 @@
               <td>Co-players in the last 30 days</td>
               <td>Consent (Art. 6(1)(a))</td>
             </tr>
+            <tr>
+              <td>Keeping the free service running: counting active players per month</td>
+              <td>User id and the months you played</td>
+              <td>Legitimate interest (Art. 6(1)(f)) – staying within the free hosting limits</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -139,7 +145,10 @@
             </tr>
             <tr>
               <td>Chat</td>
-              <td>Never stored (except inside a report)</td>
+              <td>
+                Never stored by us (except inside a report); the realtime service drops messages
+                after about 3 days
+              </td>
             </tr>
             <tr>
               <td>Daily challenge answers</td>
@@ -154,6 +163,14 @@
             <tr>
               <td>Co-players (friends list)</td>
               <td>30 days, or until you turn the friends list off</td>
+            </tr>
+            <tr>
+              <td>Months you were active</td>
+              <td>The current and the previous month</td>
+            </tr>
+            <tr>
+              <td>Suspensions and mutes</td>
+              <td>Until you choose "Delete my data"</td>
             </tr>
             <tr>
               <td>Profile, settings, statistics, purchases</td>

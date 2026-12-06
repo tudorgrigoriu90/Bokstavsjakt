@@ -639,6 +639,10 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   - `dailyAnswers`: `{date, answers: {text, valid}[], result, submittedAt}[]`. A day's answers
     are included until 7 Stockholm days after that day.
   - `coPlayers`: `{userId, lastPlayedAt}[]`
+  - `entitlementLog`: `{productId, eventType, active, expiresAt, createdAt}[]`, the purchase
+    history (BJ-317)
+  - `activeMonths`: `"YYYY-MM"[]`, the months the caller was counted as an active player for the
+    free-tier usage check (BJ-317)
 
   Every list is `[]` when there is nothing to export. Reports _about_ the caller are left out
   because they would identify the reporter; a running mute or ban is visible on `profile`.
