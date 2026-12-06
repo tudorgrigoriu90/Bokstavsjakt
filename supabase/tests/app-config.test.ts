@@ -138,6 +138,10 @@ describe('bj.pre_request: update_required for clients below minVersion (BJ-304 A
     expect(rows.flatMap((r) => r.cfg ?? [])).toContain('pgrst.db_pre_request=bj.pre_request');
   });
 
+  it('service_role may call it, or every request with the secret key fails (BJ-350)', async () => {
+    await expect(db.asService((q) => q('select bj.pre_request()'))).resolves.toBeDefined();
+  });
+
   it('anon may not call it (PostgREST only calls RPCs as authenticated here)', async () => {
     await expect(db.asAnon((q) => q('select bj.pre_request()'))).rejects.toThrow(
       /permission denied/,

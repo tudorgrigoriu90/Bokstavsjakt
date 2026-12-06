@@ -2508,6 +2508,19 @@
 - **Tests (write first):** protocol schema test, SQL test that `update_profile` stores the flag and opt-out deletes pairs, a settings screen test.
 - **Definition of Done:** §14.7
 
+### BJ-350 · The secret key can call the API (pre-request hook grant)
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-304
+- **Requirements:** NFR-OBS-3, FR-120
+- **Labels:** backend, ops · **Track:** DB
+- **Description:** As the operator, I want requests made with the secret key to work, so the usage and health jobs and the RevenueCat webhook can reach the database.
+- **Acceptance criteria:**
+  1. `service_role` may execute `bj.pre_request()`; `anon` still may not.
+- **Tests (write first):** `app-config.test.ts` calls the hook as `service_role`.
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary
