@@ -4,8 +4,9 @@ LEG-1, LEG-2, NFR-PRIV-1…5, BJ-317. This is the controller's **record of proce
 (GDPR art. 30) and the privacy review checklist for each release. The public policy is
 `web/integritet.html` (sv) / `web/privacy.html` (en); both must say the same as this file.
 
-- **Controller:** the developer of Kubi (legal name, organisation number and address:
-  Director to fill in, see `docs/OPEN-QUESTIONS.md`). Contact: `info@nytta-ai.se`.
+- **Controller:** Tudor Grigoriu, sole trader (enskild firma), Växjö, Sweden. The personal identity
+  number (the sole trader's organisation number) and the street address are deliberately not
+  published (OQ-68); the postal address is given on request. Contact: `info@nytta-ai.se`.
 - **Data protection officer:** not required (no large-scale processing of special categories, no
   systematic monitoring).
 - **Data subjects:** players aged 13+ (and under-13 players who state their age; their profile
@@ -32,7 +33,7 @@ advertising-id and tracking SDKs.
 
 | #   | Purpose                                   | Data                                                                                                                            | Lawful basis (GDPR art. 6)                                 | Retention                                                                                                          | Processors / recipients           | Transfer outside EU                  |
 | --- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------- | ------------------------------------ |
-| P1  | Identity without sign-up (FR-003)         | Anonymous auth user id, created/last-seen timestamps                                                                            | 6.1 b contract                                             | Until deletion; purged ≤ 30 days after "Radera mina data"                                                          | Supabase (Auth)                   | No (EU region, Director to confirm)  |
+| P1  | Identity without sign-up (FR-003)         | Anonymous auth user id, created/last-seen timestamps                                                                            | 6.1 b contract                                             | Until deletion; purged ≤ 30 days after "Radera mina data"                                                          | Supabase (Auth)                   | No (EU, eu-north-1 Stockholm)        |
 | P2  | Profile (FR-002, FR-005, FR-110)          | Nickname, avatar id, age-confirmation flag, settings, Pro-badge choice                                                          | 6.1 b contract                                             | Until deletion                                                                                                     | Supabase                          | No                                   |
 | P3  | Running games (E03–E06)                   | Rooms, players, rounds, answers, answer reports, scores                                                                         | 6.1 b contract                                             | **24 h after game end** (NFR-SCALE-4); aggregated stats kept                                                       | Supabase (DB, Realtime)           | No                                   |
 | P4  | Chat (FR-080–083)                         | Message text / phrase id, sender id — broadcast only                                                                            | 6.1 b contract                                             | **Not stored** by us; Realtime keeps broadcasts about 3 days (transport)                                           | Supabase Realtime (transit)       | No                                   |

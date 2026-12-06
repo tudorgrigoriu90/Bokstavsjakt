@@ -1335,7 +1335,7 @@
 ### BJ-217 · Share card: emoji text + image via share sheet, no answers revealed
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (text card done in the app; image variant deferred, OQ-53)
+- **Status:** DONE
 - **Depends on:** BJ-191
 - **Requirements:** FR-075
 - **Labels:** app · **Track:** CORE+APP
@@ -2484,7 +2484,7 @@
 ### BJ-348 · Controller identity on the privacy pages
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-120
 - **Requirements:** LEG-1
 - **Labels:** legal, docs · **Track:** DOCS

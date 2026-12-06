@@ -273,6 +273,21 @@ export function checkEmbedded(file, doc, block, command) {
     : [`${file}: generated block is stale; paste the output of \`${command}\``];
 }
 
+// BJ-348 / OQ-68: the public pages name the controller but never carry a launch placeholder
+// or a Swedish personal identity number (the owner is a sole trader).
+const LEGAL_PLACEHOLDERS = ['fylls i före lansering', 'to be added before', 'TODO-DIRECTOR'];
+const PERSONAL_NUMBER = /\b(?:19|20)?\d{6}[-+]\d{4}\b/;
+
+/** @param {string} file @param {string} text @returns {string[]} */
+export function checkLegalPage(file, text) {
+  const problems = [];
+  for (const p of LEGAL_PLACEHOLDERS) {
+    if (text.includes(p)) problems.push(`${file}: placeholder "${p}" must be filled in`);
+  }
+  if (PERSONAL_NUMBER.test(text)) problems.push(`${file}: contains a personal identity number`);
+  return problems;
+}
+
 /** Runs every check against the repository rooted at `root`. */
 export function checkRepo(root) {
   const problems = [];
@@ -326,6 +341,9 @@ export function checkRepo(root) {
     problems.push(...checkQaChecklist(read('docs/QA-CHECKLIST.md')));
   if (exists('docs/store/listing-sv.md')) {
     problems.push(...checkListing(read('docs/store/listing-sv.md')));
+  }
+  for (const f of listFiles(join(root, 'web'), /\.html$/)) {
+    problems.push(...checkLegalPage(`web/${f}`, read(`web/${f}`)));
   }
   for (const f of mdFiles.filter((p) => p.startsWith('docs/store/'))) {
     for (const n of findCompetitorNames(read(f))) problems.push(`${f}: mentions "${n}"`);

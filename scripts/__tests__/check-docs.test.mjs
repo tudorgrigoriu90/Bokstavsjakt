@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   checkAdr,
+  checkLegalPage,
   checkWireframe,
   checkDesignIndex,
   findCompetitorNames,
@@ -230,4 +231,15 @@ test('checkListing requires the no-ads claim, support e-mail and policy link, an
   assert.match(problems, /integritet/);
   assert.match(problems, /stopots/);
   assert.match(checkListing('# nothing').join('\n'), /missing "## Titel"/);
+});
+
+test('checkLegalPage flags launch placeholders and personal identity numbers (BJ-348)', () => {
+  assert.deepEqual(checkLegalPage('web/a.html', '<p>Tudor Grigoriu, Växjö. 2026-12-06</p>'), []);
+  const p = checkLegalPage(
+    'web/a.html',
+    '<!-- TODO-DIRECTOR: x --> [namn fylls i före lansering] 19900101-1234 900101+1234',
+  ).join('\n');
+  assert.match(p, /placeholder/);
+  assert.match(p, /TODO-DIRECTOR/);
+  assert.match(p, /personal identity number/);
 });
