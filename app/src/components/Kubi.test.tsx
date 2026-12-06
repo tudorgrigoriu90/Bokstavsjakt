@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react-native';
 import { StyleSheet, type TextStyle } from 'react-native';
 
 import appJson from '../../app.json';
-import { lightColors } from '../theme/tokens';
+import { darkColors, lightColors } from '../theme/tokens';
 import { Kubi } from './Kubi';
 
 const HIDDEN = { includeHiddenElements: true };
@@ -24,6 +24,26 @@ describe('Kubi app icons (BJ-339)', () => {
     expect(pngSize(expo.android.adaptiveIcon.foregroundImage)).toEqual([1024, 1024]);
     expect(expo.android.adaptiveIcon.backgroundColor).toBe(lightColors.background);
     expect(pngSize(expo.web.favicon)).toEqual([48, 48]);
+  });
+
+  it('app.json has the Android themed (monochrome) icon and a Kubi splash in both themes', () => {
+    const { expo } = appJson;
+    expect(pngSize(expo.android.adaptiveIcon.monochromeImage)).toEqual([1024, 1024]);
+    const plugins = expo.plugins as unknown[];
+    const splash = plugins.find(
+      (p): p is [string, Record<string, unknown>] =>
+        Array.isArray(p) && p[0] === 'expo-splash-screen',
+    );
+    expect(splash).toBeDefined();
+    const options = splash?.[1] as {
+      image: string;
+      backgroundColor: string;
+      dark: { image: string; backgroundColor: string };
+    };
+    expect(pngSize(options.image)).toEqual([1024, 1024]);
+    expect(options.backgroundColor).toBe(lightColors.background);
+    expect(options.dark.backgroundColor).toBe(darkColors.background);
+    expect(options.dark.image).toBe(options.image);
   });
 });
 
