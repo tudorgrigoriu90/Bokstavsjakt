@@ -127,11 +127,13 @@ export function StoreScreen({ onBack, source }: StoreScreenProps) {
     ...packs.map((p) => ({
       productId: p.productId,
       name: p.name[language],
+      description: p.description[language],
       owned: ownsPack(p.id, entitlements),
     })),
     {
       productId: ALL_PACKS_PRODUCT_ID,
       name: t('store.allPacks'),
+      description: t('store.allPacksDescription'),
       owned: entitlements.allPacks,
     },
   ].filter((row) => prices?.has(row.productId));
@@ -198,22 +200,27 @@ export function StoreScreen({ onBack, source }: StoreScreenProps) {
       {packRows.length > 0 ? <SectionHeader title={t('store.packsTitle')} /> : null}
       {packRows.map((row) => {
         const price = prices?.get(row.productId) ?? '';
-        return row.owned ? (
-          <ListRow
-            key={row.productId}
-            label={row.name}
-            value={t('store.packOwned')}
-            accessibilityLabel={t('store.packOwnedA11y', { name: row.name })}
-          />
-        ) : (
-          <ListRow
-            key={row.productId}
-            label={row.name}
-            value={`${price} · ${t('store.packBuy')}`}
-            accessibilityLabel={t('store.packBuyA11y', { name: row.name, price })}
-            disabled={busy !== null}
-            onPress={() => void buy(row.productId)}
-          />
+        return (
+          <View key={row.productId}>
+            {row.owned ? (
+              <ListRow
+                label={row.name}
+                value={t('store.packOwned')}
+                accessibilityLabel={t('store.packOwnedA11y', { name: row.name })}
+              />
+            ) : (
+              <ListRow
+                label={row.name}
+                value={`${price} · ${t('store.packBuy')}`}
+                accessibilityLabel={t('store.packBuyA11y', { name: row.name, price })}
+                disabled={busy !== null}
+                onPress={() => void buy(row.productId)}
+              />
+            )}
+            <Text variant="caption" color="textMuted">
+              {row.description}
+            </Text>
+          </View>
         );
       })}
 

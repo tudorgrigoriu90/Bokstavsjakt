@@ -16,12 +16,18 @@ let onDone: jest.Mock;
 let onBack: jest.Mock;
 
 async function open(
-  opts: { pro?: boolean; packs?: string[]; categories?: Category[]; now?: () => Date } = {},
+  opts: {
+    pro?: boolean;
+    packs?: string[];
+    allPacks?: boolean;
+    categories?: Category[];
+    now?: () => Date;
+  } = {},
 ) {
   useEntitlements.setState({
     pro: opts.pro ?? false,
     packs: opts.packs ?? [],
-    allPacks: false,
+    allPacks: opts.allPacks ?? false,
     loaded: true,
   });
   if (opts.categories) useRoomDraft.getState().update({ categories: opts.categories });
@@ -206,6 +212,44 @@ describe('Category picker (BJ-201)', () => {
     await fireEvent.press(box('Melloartist'));
     await fireEvent.press(doneButton());
     expect(useRoomDraft.getState().settings.categories.at(-1)?.id).toBe('melodifestivalen.artist');
+  });
+
+  it('marks owned packs "Ägs" and the others "Paket"; Pro alone unlocks none (BJ-205)', async () => {
+    await open({ pro: true, packs: ['film_och_tv'] });
+    await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
+    expect(screen.getByRole('header', { name: 'Film & TV, ägs' })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Melodifestivalen, låst. Visa mer' }),
+    ).toBeOnTheScreen();
+  });
+
+  it('opens every pack with Alla paket (BJ-205)', async () => {
+    await open({ allPacks: true });
+    await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
+    expect(screen.queryByRole('button', { name: /låst\. Visa mer$/ })).toBeNull();
+    expect(box('Melloartist')).toBeOnTheScreen();
+  });
+
+  it('flags selected pack categories the host does not own and removes them (BJ-205)', async () => {
+    const mello: Category = {
+      id: 'melodifestivalen.artist',
+      name: 'Melloartist',
+      custom: false,
+      dict: 'svensk-artist',
+    };
+    await open({ categories: [...DEFAULT_CATEGORIES, mello] });
+    expect(screen.getByText('Låst för dig just nu: Melloartist.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ta bort låsta' }));
+    expect(screen.queryByText(/Låst för dig just nu/)).toBeNull();
+    expect(chips()).not.toContain('Melloartist');
+    await act(() => screen.unmount());
+
+    // Not judged before get_entitlements has answered (the server decides anyway).
+    useEntitlements.setState({ loaded: false });
+    fakeSupabase({ get_entitlements: () => new Promise(() => undefined) });
+    useRoomDraft.getState().update({ categories: [...DEFAULT_CATEGORIES, mello] });
+    await render(<CategoryPickerScreen onDone={jest.fn()} onBack={jest.fn()} />);
+    expect(screen.queryByText(/Låst för dig just nu/)).toBeNull();
   });
 
   it('opens seasonal sets in season and locks them outside it', async () => {

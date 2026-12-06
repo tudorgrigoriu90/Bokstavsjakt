@@ -57,6 +57,16 @@ describe('StoreScreen', () => {
     expect(trackSpy).toHaveBeenCalledWith('store_viewed', { source: 'home' });
   });
 
+  it('describes each pack and keeps owned packs without a buy button (BJ-205)', async () => {
+    owned = { pro: true, packs: [], allPacks: false };
+    await render(<StoreScreen source="home" onBack={jest.fn()} />);
+    expect(await screen.findByText(pack.description.sv)).toBeOnTheScreen();
+    // Pro alone does not unlock packs (§8.2): the pack can still be bought.
+    expect(
+      screen.getByRole('button', { name: `Köp ${pack.name.sv} för 19,00 kr` }),
+    ).toBeOnTheScreen();
+  });
+
   it('hides packs the store does not sell and disables buying until prices load', async () => {
     let resolve: (v: { id: string; priceString: string }[]) => void = () => undefined;
     fake.getProducts = () => new Promise((r) => (resolve = r));

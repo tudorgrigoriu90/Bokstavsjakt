@@ -22,6 +22,7 @@ import { CustomCategoriesPanel } from './CustomCategoriesPanel';
 import {
   filterGroups,
   itemIndex,
+  lockedIds,
   moveBy,
   pairs,
   pickerGroups,
@@ -75,6 +76,7 @@ export function CategoryPickerScreen({
   const pro = useEntitlements((s) => s.pro);
   const packs = useEntitlements((s) => s.packs);
   const allPacks = useEntitlements((s) => s.allPacks);
+  const entitlementsLoaded = useEntitlements((s) => s.loaded);
   const [selected, setSelected] = useState<Category[]>(
     () => useRoomDraft.getState().settings.categories,
   );
@@ -98,6 +100,7 @@ export function CategoryPickerScreen({
     [pro, packs, allPacks, today],
   );
   const index = useMemo(() => itemIndex(groups), [groups]);
+  const locked = useMemo(() => lockedIds(groups), [groups]);
   const visible = useMemo(() => filterGroups(groups, query, filter), [groups, query, filter]);
   const selectedIds = new Set(selected.map((c) => c.id));
   const count = selected.length;
@@ -107,6 +110,10 @@ export function CategoryPickerScreen({
 
   const displayName = (c: Category) =>
     c.custom || c.id === null ? c.name : (index.get(c.id)?.name[language] ?? c.name);
+  // Selected categories this host cannot use (a draft or saved set from before a refund, a closed
+  // season). Only judged once get_entitlements has answered; the server rejects them anyway.
+  const isLocked = (c: Category) => entitlementsLoaded && c.id !== null && locked.has(c.id);
+  const lockedSelected = selected.filter(isLocked);
 
   const toggle = (item: PickerItem) =>
     setSelected((s) =>
@@ -163,13 +170,30 @@ export function CategoryPickerScreen({
           {t('categories.max')}
         </Text>
       ) : null}
+      {lockedSelected.length > 0 ? (
+        <View style={{ gap: spacing.xs }}>
+          <Text color="dangerText" accessibilityLiveRegion="polite">
+            {t('categories.lockedSelected', {
+              names: lockedSelected.map(displayName).join(', '),
+            })}
+          </Text>
+          <Button
+            variant="tertiary"
+            label={t('categories.removeLocked')}
+            onPress={() => setSelected((s) => s.filter((c) => !isLocked(c)))}
+          />
+        </View>
+      ) : null}
     </View>
   );
 
   const groupHeader = (g: PickerGroup) => {
     const badge =
       g.kind === 'pack' ? (
-        <Badge label={t('categories.pack.locked')} variant="count" />
+        <Badge
+          label={g.locked ? t('categories.pack.locked') : t('categories.pack.owned')}
+          variant={g.locked ? 'count' : 'known'}
+        />
       ) : g.kind === 'season' ? (
         <Badge label={t('categories.season')} variant="override" />
       ) : null;
@@ -196,7 +220,13 @@ export function CategoryPickerScreen({
     );
     if (!g.locked) {
       return (
-        <View accessibilityRole="header" accessible accessibilityLabel={title}>
+        <View
+          accessibilityRole="header"
+          accessible
+          accessibilityLabel={
+            g.kind === 'pack' ? t('categories.pack.ownedA11y', { name: title }) : title
+          }
+        >
           {row}
         </View>
       );

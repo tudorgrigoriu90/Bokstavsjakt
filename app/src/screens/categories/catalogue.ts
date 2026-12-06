@@ -131,6 +131,11 @@ export function itemIndex(groups: readonly PickerGroup[]): ReadonlyMap<string, P
   return new Map(groups.flatMap((g) => g.items.map((i) => [i.id, i] as const)));
 }
 
+/** Ids of every category in a locked group (packs not owned, closed seasons without Pro). */
+export function lockedIds(groups: readonly PickerGroup[]): ReadonlySet<string> {
+  return new Set(groups.filter((g) => g.locked).flatMap((g) => g.items.map((i) => i.id)));
+}
+
 /**
  * "Slumpa" (FR-060, docs/design/04): replaces the non-custom selection with random categories
  * from Klassiker + Sverige, keeping the current size (8 when fewer than 3 are selected) and every
