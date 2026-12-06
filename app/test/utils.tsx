@@ -16,6 +16,7 @@ import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
 import { usePendingInvite } from '../src/stores/pendingInvite';
 import { resetSessionForTests } from '../src/stores/session';
 import { DEFAULT_SETTINGS, useSettings, type ThemePreference } from '../src/stores/settings';
+import { resetAppVersionForTests } from '../src/version/appVersion';
 
 export function setTheme(theme: ThemePreference): void {
   useSettings.setState({ theme });
@@ -28,6 +29,7 @@ export function resetStores(): void {
   useConnectivity.setState({ online: true });
   usePendingInvite.setState({ code: null });
   resetSessionForTests();
+  resetAppVersionForTests();
 }
 
 /** Marks every first-launch step as done, so routes render the home screen. */

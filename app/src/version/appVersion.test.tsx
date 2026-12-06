@@ -120,8 +120,8 @@ describe('checkAppVersion (BJ-304)', () => {
 
 describe('useFeatureFlag (BJ-331)', () => {
   function Flags() {
-    const pub = useFeatureFlag('public_rooms');
-    const free = useFeatureFlag('free_text_chat');
+    const pub = useFeatureFlag('publicRooms');
+    const free = useFeatureFlag('freeTextChat');
     return <Text>{`${String(pub)} ${String(free)}`}</Text>;
   }
 
@@ -129,7 +129,7 @@ describe('useFeatureFlag (BJ-331)', () => {
     await render(<Flags />);
     expect(screen.getByText('false true')).toBeOnTheScreen();
     await act(async () =>
-      useAppVersion.setState({ flags: { public_rooms: true, free_text_chat: false } }),
+      useAppVersion.setState({ flags: { publicRooms: true, freeTextChat: false } }),
     );
     expect(screen.getByText('true false')).toBeOnTheScreen();
   });

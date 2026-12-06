@@ -125,7 +125,7 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const ent = useEntitlements();
   const adult = useAgeConfirmed();
   // Free text can be switched off for everyone without a release (BJ-331); the server agrees.
-  const freeChat = useFeatureFlag('free_text_chat');
+  const freeChat = useFeatureFlag('freeTextChat');
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [lettersOpen, setLettersOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);

@@ -120,8 +120,8 @@ describe('Create room (BJ-156)', () => {
     expect(screen.getByText('Bara om alla i rummet är 13 år eller äldre.')).toBeOnTheScreen();
   });
 
-  it('hides free-text chat while the free_text_chat flag is off (BJ-331)', async () => {
-    useAppVersion.setState({ flags: { free_text_chat: false } });
+  it('hides free-text chat while the freeTextChat flag is off (BJ-331)', async () => {
+    useAppVersion.setState({ flags: { freeTextChat: false } });
     useRoomDraft.getState().update({ chatMode: 'free' });
     await open({ adult: true });
     expect(screen.queryByRole('radio', { name: 'Fritext' })).toBeNull();

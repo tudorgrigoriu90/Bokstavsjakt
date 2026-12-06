@@ -18,6 +18,7 @@ import { SavedSetsPanel } from '../sets/SavedSetsPanel';
 import { useEntitlements } from '../../stores/entitlements';
 import { useRoomDraft } from '../../stores/roomDraft';
 import { useTheme } from '../../theme/useTheme';
+import { useFeatureFlag } from '../../version/appVersion';
 import { CustomCategoriesPanel } from './CustomCategoriesPanel';
 import {
   filterGroups,
@@ -95,9 +96,10 @@ export function CategoryPickerScreen({
 
   // Seasonal windows are judged once per visit.
   const [today] = useState(now);
+  const seasonalOverride = useFeatureFlag('seasonalOverride');
   const groups = useMemo(
-    () => pickerGroups({ pro, packs, allPacks }, today),
-    [pro, packs, allPacks, today],
+    () => pickerGroups({ pro, packs, allPacks }, today, seasonalOverride),
+    [pro, packs, allPacks, today, seasonalOverride],
   );
   const index = useMemo(() => itemIndex(groups), [groups]);
   const locked = useMemo(() => lockedIds(groups), [groups]);

@@ -49,7 +49,7 @@ export function SettingsScreen({
   under13,
 }: SettingsScreenProps) {
   const t = useT();
-  const freeChat = useFeatureFlag('free_text_chat');
+  const freeChat = useFeatureFlag('freeTextChat');
   // Store UGC policies want the support address reachable from Settings (FR-095, BJ-235).
   const contactEmail = getAppInfo().contactEmail;
   const s = useSettings();

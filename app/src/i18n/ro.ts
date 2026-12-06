@@ -345,6 +345,11 @@ export const ro: PartialDictionary = {
     },
     solo: { title: 'Exersează singur', subtitle: 'Contra cronometru' },
     store: { title: 'Magazin', subtitle: 'Pro și pachete' },
+    season: {
+      title: 'Sezon: {name}',
+      body_one: '{count} categorie de sezon, gratuită pentru toți până pe {to}.',
+      body_other: '{count} categorii de sezon, gratuite pentru toți până pe {to}.',
+    },
   },
   onboarding: {
     skip: 'Sari peste',

@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 
 import { useEntitlements } from '@/stores/entitlements';
 import { useRoomDraft } from '@/stores/roomDraft';
+import { useAppVersion } from '@/version/appVersion';
 
 import { fakeSupabase, resetStores } from '../../../test/utils';
 import { CategoryPickerScreen } from './CategoryPickerScreen';
@@ -278,6 +279,14 @@ describe('Category picker (BJ-201)', () => {
       within(screen.getByTestId('locked-sheet')).getByRole('button', { name: 'Stäng' }),
     );
     expect(screen.queryByTestId('locked-sheet')).toBeNull();
+  });
+
+  it('opens every season while the seasonalOverride flag is on (BJ-206)', async () => {
+    useAppVersion.setState({ flags: { seasonalOverride: true } });
+    await open({ now: MAY });
+    await fireEvent.press(screen.getByRole('radio', { name: 'Säsong' }));
+    expect(box('Blomma i kransen')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /låst\. Visa mer$/ })).toBeNull();
   });
 
   it('keeps seasonal sets open for Pro all year', async () => {

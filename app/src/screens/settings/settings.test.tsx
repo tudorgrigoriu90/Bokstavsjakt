@@ -85,8 +85,8 @@ describe('SettingsScreen', () => {
     expect(screen.getByText('Kontakt: support@bokstavsjakt.se')).toBeOnTheScreen();
   });
 
-  it('hides free chat while the free_text_chat flag is off (BJ-331)', async () => {
-    useAppVersion.setState({ flags: { free_text_chat: false } });
+  it('hides free chat while the freeTextChat flag is off (BJ-331)', async () => {
+    useAppVersion.setState({ flags: { freeTextChat: false } });
     useSettings.setState({ chatDefault: 'free' });
     await renderSettings().done;
     expect(screen.queryByRole('radio', { name: 'Fri chatt' })).toBeNull();

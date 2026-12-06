@@ -2,7 +2,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useTheme } from '../theme/useTheme';
 
-export type OrnamentKind = 'flower' | 'leaf';
+export type OrnamentKind = 'flower' | 'leaf' | 'wreath' | 'straw-star';
 
 export interface OrnamentProps {
   kind?: OrnamentKind;
@@ -11,7 +11,8 @@ export interface OrnamentProps {
 
 /**
  * Original painted-flower / leaf motif (§9.2): simple shapes drawn for this project, decorative
- * only (hidden from screen readers). Use sparingly: onboarding, empty states, podium.
+ * only (hidden from screen readers). Use sparingly: onboarding, empty states, podium. The seasonal
+ * skins (BJ-206, §9.2) add a Midsommar flower wreath and a Jul straw star in the same tokens.
  */
 export function Ornament({ kind = 'flower', size = 96 }: OrnamentProps) {
   const { colors } = useTheme();
@@ -25,7 +26,40 @@ export function Ornament({ kind = 'flower', size = 96 }: OrnamentProps) {
       importantForAccessibility="no-hide-descendants"
       testID={`ornament-${kind}`}
     >
-      {kind === 'flower' ? (
+      {kind === 'wreath' ? (
+        <>
+          <Circle cx={48} cy={48} r={30} fill="none" stroke={colors.success} strokeWidth={8} />
+          {[0, 60, 120, 180, 240, 300].map((deg) => {
+            const a = (deg * Math.PI) / 180;
+            return (
+              <Circle
+                key={deg}
+                cx={48 + 30 * Math.cos(a)}
+                cy={48 + 30 * Math.sin(a)}
+                r={7}
+                fill={deg % 120 === 0 ? colors.primary : colors.accent}
+                {...stroke}
+              />
+            );
+          })}
+        </>
+      ) : kind === 'straw-star' ? (
+        <>
+          <Path
+            d="M48 8 L48 88 M8 48 L88 48 M20 20 L76 76 M76 20 L20 76"
+            stroke={colors.accent}
+            strokeWidth={7}
+            strokeLinecap="round"
+          />
+          <Path
+            d="M48 8 L48 88 M8 48 L88 48 M20 20 L76 76 M76 20 L20 76"
+            stroke={colors.outline}
+            strokeWidth={1.5}
+            strokeLinecap="round"
+          />
+          <Circle cx={48} cy={48} r={9} fill={colors.primary} {...stroke} />
+        </>
+      ) : kind === 'flower' ? (
         <>
           <Path
             d="M48 70 C40 80 30 84 22 82 C26 74 36 70 48 70 Z"

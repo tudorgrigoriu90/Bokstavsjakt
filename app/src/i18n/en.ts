@@ -484,6 +484,11 @@ export const en: Dictionary = {
     },
     solo: { title: 'Practise solo', subtitle: 'Against the clock' },
     store: { title: 'Shop', subtitle: 'Pro and packs' },
+    season: {
+      title: 'Season: {name}',
+      body_one: '{count} seasonal category, free for everyone until {to}.',
+      body_other: '{count} seasonal categories, free for everyone until {to}.',
+    },
   },
   onboarding: {
     skip: 'Skip',

@@ -64,9 +64,9 @@ export function startAppVersionCheck(): () => void {
  * answered. The server enforces the same flags; the client only hides what is switched off.
  */
 export const FLAG_DEFAULTS = {
-  public_rooms: false,
-  free_text_chat: true,
-  seasonal_override: false,
+  publicRooms: false,
+  freeTextChat: true,
+  seasonalOverride: false,
 } as const;
 
 export type FeatureFlag = keyof typeof FLAG_DEFAULTS;

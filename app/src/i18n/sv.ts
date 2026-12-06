@@ -488,6 +488,11 @@ export const sv = {
     },
     solo: { title: 'Öva själv', subtitle: 'Mot klockan' },
     store: { title: 'Butik', subtitle: 'Pro och paket' },
+    season: {
+      title: 'Säsong: {name}',
+      body_one: '{count} säsongskategori, gratis för alla till {to}.',
+      body_other: '{count} säsongskategorier, gratis för alla till {to}.',
+    },
   },
   onboarding: {
     skip: 'Hoppa över',

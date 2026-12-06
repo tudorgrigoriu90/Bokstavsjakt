@@ -55,6 +55,8 @@ const dm = (md: { month: number; day: number }) => `${md.day}/${md.month}`;
 export function pickerGroups(
   entitlements: Pick<Entitlements, 'pro' | 'packs' | 'allPacks'>,
   now: Date,
+  /** `flags.seasonalOverride` (BJ-331): every season is open, as on the server. */
+  seasonalOverride = false,
 ): PickerGroup[] {
   const library = getCategoryLibrary('sv');
   const themes: PickerGroup[] = CATEGORY_THEMES.filter((t) => t.phase === 'mvp').map((t) => ({
@@ -81,7 +83,7 @@ export function pickerGroups(
     title: s.name,
     description: s.description,
     items: s.categories,
-    locked: !isSeasonalAvailable(s, now, entitlements),
+    locked: !seasonalOverride && !isSeasonalAvailable(s, now, entitlements),
     window: { from: dm(s.window.from), to: dm(s.window.to) },
   }));
   return [...themes, ...packs, ...seasons];
