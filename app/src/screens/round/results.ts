@@ -19,6 +19,14 @@ export function playerName(
   return players.get(userId)?.nickname ?? t('review.formerPlayer');
 }
 
+/** A player's answers in a round as shown on screen ("Stad: Örebro", "Land: –"), for reports. */
+export function answersOf(result: RoundResult | null, userId: string): string[] {
+  return (result?.categories ?? []).map((c) => {
+    const text = c.answers.find((a) => a.userId === userId)?.text;
+    return `${c.name}: ${text ? text : '–'}`;
+  });
+}
+
 /** ▲2 / ▼1 / – and its screen-reader words (arrows are never read as symbols). */
 export function rankChange(
   t: Translate,

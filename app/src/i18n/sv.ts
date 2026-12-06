@@ -172,7 +172,6 @@ export const sv = {
     longPressHint: 'Håll inne för att rapportera eller tysta',
     report: 'Rapportera',
     mute: 'Tysta',
-    reported: 'Tack! Vi tittar på det.',
     muted: '{name} är tystad.',
     unknownPhrase: '…',
   },

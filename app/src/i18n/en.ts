@@ -169,7 +169,6 @@ export const en: Dictionary = {
     longPressHint: 'Long press to report or mute',
     report: 'Report',
     mute: 'Mute',
-    reported: "Thanks! We'll take a look.",
     muted: '{name} is muted.',
     unknownPhrase: '…',
   },

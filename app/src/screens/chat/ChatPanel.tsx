@@ -17,6 +17,9 @@ import type { ChatEntry } from '@/realtime/roomReducer';
 import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
 
+import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
+import { reportSnapshot } from '../moderation/snapshot';
+
 /** Lines shown in the panel (the store keeps the last 100). */
 export const VISIBLE_LINES = 20;
 
@@ -69,6 +72,7 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
   const [picker, setPicker] = useState(false);
   const [draft, setDraft] = useState('');
   const [selected, setSelected] = useState<ChatEntry | null>(null);
+  const [report, setReport] = useState<(ReportTarget & { snapshot: string }) | null>(null);
   const mode = snapshot.room.settings.chatMode;
   const roomId = snapshot.room.id;
   const names = useMemo(
@@ -102,19 +106,19 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
     if (await send({ text })) setDraft('');
   };
 
-  const report = async (entry: ChatEntry) => {
+  // The report dialog (BJ-231) with "Chattmeddelande" preselected; the snapshot is the player's
+  // nickname and their recent lines in memory (docs/design/18), never stored elsewhere.
+  const openReport = (entry: ChatEntry) => {
     setSelected(null);
-    try {
-      await callRpc('report_player', {
-        targetId: entry.userId,
-        roomId,
-        reason: 'chat',
-        snapshot: messageText(entry, language, t),
-      });
-      showToast(t('chat.reported'), 'success');
-    } catch (err) {
-      showToast(errorMessage(t, codeOf(err)), 'error');
-    }
+    const nickname = nameOf(entry.userId);
+    const theirs = (chat ?? [])
+      .filter((m) => m.userId === entry.userId)
+      .map((m) => messageText(m, language, t));
+    setReport({
+      userId: entry.userId,
+      nickname,
+      snapshot: reportSnapshot({ nickname, chat: theirs }),
+    });
   };
 
   const mute = async (entry: ChatEntry) => {
@@ -213,11 +217,18 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
               <Button
                 variant="danger"
                 label={t('chat.report')}
-                onPress={() => void report(selected)}
+                onPress={() => openReport(selected)}
               />
             </>
           ) : null
         }
+      />
+      <ReportSheet
+        target={report}
+        roomId={roomId}
+        snapshot={report?.snapshot}
+        initialReason="chat"
+        onClose={() => setReport(null)}
       />
     </View>
   );

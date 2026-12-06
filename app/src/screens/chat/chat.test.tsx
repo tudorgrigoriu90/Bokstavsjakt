@@ -132,7 +132,7 @@ describe('ChatPanel (BJ-222)', () => {
     expect(screen.queryByRole('button', { name: 'Snabbfraser' })).toBeNull();
   });
 
-  it('long press → report with the message as snapshot, or mute (hides at once)', async () => {
+  it('long press → the report dialog with "Chattmeddelande" and the chat as snapshot, or mute (BJ-231)', async () => {
     let fail = false;
     const fake = await show('free', {
       report_player: () => {
@@ -152,17 +152,34 @@ describe('ChatPanel (BJ-222)', () => {
     const line = () => screen.getByRole('button', { name: 'Saga#2: elak text' });
     expect(line().props.accessibilityHint).toBe('Håll inne för att rapportera eller tysta');
 
+    await act(async () => say(OTHER, { text: 'ännu elakare' }, 2));
     await fireEvent(line(), 'longPress');
     await fireEvent.press(screen.getByRole('button', { name: 'Rapportera' }));
+    const sheet = within(screen.getByTestId('report-sheet'));
+    expect(sheet.getByText('Rapportera Saga#2')).toBeOnTheScreen();
+    expect(sheet.getByRole('radio', { name: 'Chattmeddelande' })).toBeChecked();
+    await fireEvent.press(sheet.getByRole('button', { name: 'Skicka' }));
     expect(fake.rpc).toHaveBeenCalledWith('report_player', {
-      p: { targetId: OTHER, roomId: ROOM_ID, reason: 'chat', snapshot: 'elak text' },
+      p: {
+        targetId: OTHER,
+        roomId: ROOM_ID,
+        reason: 'chat',
+        snapshot: 'nickname: Saga#2\nchat: elak text | ännu elakare',
+      },
     });
     expect(toastText()).toBe('Tack! Vi tittar på det.');
+    expect(screen.queryByTestId('report-sheet')).toBeNull();
 
     fail = true;
     await fireEvent(line(), 'longPress');
     await fireEvent.press(screen.getByRole('button', { name: 'Rapportera' }));
-    expect(toastText()).toBe('Lugn i stormen! Vänta en stund och försök igen.');
+    await fireEvent.press(
+      within(screen.getByTestId('report-sheet')).getByRole('button', { name: 'Skicka' }),
+    );
+    expect(toastText()).toBe('Du har skickat många rapporter idag. Försök igen i morgon.');
+    await fireEvent.press(
+      screen.getByTestId('report-sheet-scrim', { includeHiddenElements: true }),
+    );
 
     await fireEvent(line(), 'longPress');
     await fireEvent.press(screen.getByTestId('dialog-scrim', { includeHiddenElements: true }));

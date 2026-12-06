@@ -138,6 +138,32 @@ describe('RoundResults (BJ-190)', () => {
     expect(other.getByLabelText('Yrke, Örtagårdsmästare, ✓ 5 p Värden godkände')).toBeOnTheScreen();
   });
 
+  it('reports another player from the detail with their answers as snapshot (BJ-231)', async () => {
+    const fake = fakeSupabase({ report_player: () => ({ ok: true }) });
+    await render(<RoundResults snapshot={results()} clockOffsetMs={0} />);
+    await fireEvent.press(screen.getByRole('button', { name: /^Plats 2, Saga \(du\)/ }));
+    expect(screen.queryByRole('button', { name: /^Rapportera/ })).toBeNull();
+    await fireEvent.press(
+      within(screen.getByTestId('result-detail')).getByRole('button', { name: 'Stäng' }),
+    );
+
+    await fireEvent.press(screen.getByRole('button', { name: /^Plats 1, Saga#2/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Rapportera Saga#2' }));
+    expect(screen.queryByTestId('result-detail')).toBeNull();
+    const sheet = within(screen.getByTestId('report-sheet'));
+    await fireEvent.press(sheet.getByRole('radio', { name: 'Svar' }));
+    await fireEvent.press(sheet.getByRole('button', { name: 'Skicka' }));
+    expect(fake.rpc).toHaveBeenCalledWith('report_player', {
+      p: {
+        targetId: OTHER,
+        roomId: ROOM_ID,
+        reason: 'answers',
+        snapshot:
+          'nickname: Saga#2\nanswers: Stad: Östersund | Land: – | Djur: Ölstad | Glass: Ö | Yrke: Örtagårdsmästare',
+      },
+    });
+  });
+
   it('says when a player sent no answers', async () => {
     await render(<RoundResults snapshot={results()} clockOffsetMs={0} />);
     await fireEvent.press(screen.getByRole('button', { name: /^Plats 3, Kim/ }));

@@ -14,7 +14,7 @@ import { ToggleRow } from '../../components/ToggleRow';
 import { errorMessage, useT } from '../../i18n';
 import { useTheme } from '../../theme/useTheme';
 
-type ReportReason = (typeof REPORT_REASONS)[number];
+export type ReportReason = (typeof REPORT_REASONS)[number];
 
 export interface ReportTarget {
   userId: string;
@@ -26,6 +26,8 @@ export interface ReportSheetProps {
   roomId?: string;
   /** What is on screen about the player now (nickname, recent chat); ≤ 2000 characters. */
   snapshot?: string;
+  /** Preselected reason, e.g. `chat` when opened from a chat message (still changeable). */
+  initialReason?: ReportReason;
   onClose: () => void;
 }
 
@@ -33,16 +35,23 @@ export interface ReportSheetProps {
  * Report dialog (docs/design/18, FR-091): one reason, an honest note about the snapshot, and an
  * optional block. The server keeps at most 20 reports a day (`rate_limited`).
  */
-export function ReportSheet({ target, roomId, snapshot, onClose }: ReportSheetProps) {
+export function ReportSheet({
+  target,
+  roomId,
+  snapshot,
+  initialReason,
+  onClose,
+}: ReportSheetProps) {
   const t = useT();
   const { colors, spacing, border } = useTheme();
-  const [reason, setReason] = useState<ReportReason | null>(null);
+  const [reason, setReason] = useState<ReportReason | null>(initialReason ?? null);
   const [alsoBlock, setAlsoBlock] = useState(false);
   const [busy, setBusy] = useState(false);
   const name = target?.nickname ?? '';
 
+  // Closing resets the form, so the next player starts from the preselected reason again.
   const close = () => {
-    setReason(null);
+    setReason(initialReason ?? null);
     setAlsoBlock(false);
     onClose();
   };

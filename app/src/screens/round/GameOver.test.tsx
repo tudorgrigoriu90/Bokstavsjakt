@@ -9,7 +9,7 @@ import { useRoom } from '@/stores/room';
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { ME, NEWCOMER, OTHER, ROOM_ID, stateSnapshot, testPlayer } from '../../../test/room';
 import { GameOver } from './GameOver';
-import type { RoundResult } from './results';
+import { answersOf, type RoundResult } from './results';
 
 jest.mock('expo-router', () => ({ router: { replace: jest.fn() } }));
 
@@ -57,6 +57,52 @@ describe('GameOver (BJ-191)', () => {
     expect(screen.getByLabelText('Plats 4, Robin, 255 poäng')).toBeOnTheScreen();
     expect(screen.getByLabelText('Plats 2, Saga (du), 298 poäng')).toBeOnTheScreen();
     expect(screen.getByTestId('ornament-flower', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('reports another player from the leaderboard with their answers as snapshot (BJ-231)', async () => {
+    const fake = fakeSupabase({ report_player: () => ({ ok: true }) });
+    const snap = final(FOUR);
+    const result = snap.results?.[0];
+    if (!result) throw new Error('no result');
+    result.categories = [
+      {
+        index: 0,
+        name: 'Stad',
+        answers: [
+          {
+            userId: NEWCOMER,
+            text: 'Kiruna',
+            valid: true,
+            points: 10,
+            reason: null,
+            reports: 0,
+            hostOverride: null,
+          },
+        ],
+      },
+      { index: 1, name: 'Land', answers: [] },
+    ];
+    await render(<GameOver snapshot={snap} />);
+    // Not for yourself, nor for a player who already left (no nickname to show).
+    expect(screen.queryByRole('button', { name: 'Rapportera Saga' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Rapportera Tidigare/ })).toBeNull();
+    // The podium stays free of purchase prompts (FR-124).
+    expect(screen.queryByText(/Pro|Butik|Köp/)).toBeNull();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Rapportera Kim' }));
+    const sheet = within(screen.getByTestId('report-sheet'));
+    await fireEvent.press(sheet.getByRole('radio', { name: 'Svar' }));
+    await fireEvent.press(sheet.getByRole('button', { name: 'Skicka' }));
+    expect(fake.rpc).toHaveBeenCalledWith('report_player', {
+      p: {
+        targetId: NEWCOMER,
+        roomId: ROOM_ID,
+        reason: 'answers',
+        snapshot: 'nickname: Kim\nanswers: Stad: Kiruna | Land: –',
+      },
+    });
+    expect(screen.queryByTestId('report-sheet')).toBeNull();
+    expect(answersOf(null, NEWCOMER)).toEqual([]);
   });
 
   it('ties share a step; two players show two steps', async () => {

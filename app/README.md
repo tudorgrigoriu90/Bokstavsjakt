@@ -106,8 +106,10 @@ gone`). Show the reconnecting `<Banner>` while `reconnecting`, and `<ErrorState>
   Room settings are edited at `/room/[id]/settings`, which is `CreateRoomScreen` with
   `editRoomId` (an empty password field keeps an existing password). The chat track's `ChatPanel` (BJ-222)
   sits under the player list.
-- Reporting: `src/screens/moderation/ReportSheet` (`target`, `roomId`, `snapshot`, `onClose`)
-  is the one report dialog. Reuse it from chat and the podium (BJ-231).
+- Reporting: `src/screens/moderation/ReportSheet` (`target`, `roomId`, `snapshot`,
+  `initialReason?`, `onClose`) is the one report dialog, used from lobby rows, chat messages
+  (`chat` preselected), the round-result detail and the game-over leaderboard (BJ-231). Build the
+  snapshot with `reportSnapshot({ nickname, chat?, answers? })` (on-screen data only, ≤ 2000).
 - Invites: `getAppInfo().inviteUrl(code)` builds the `https://…/r/<CODE>` link and
   `codeFromInvite` / `filterCodeInput` in `src/lib/invite.ts` read a code back.
 - Deep links (BJ-141): `app/+native-intent.tsx` maps `bokstavsjakt://r/<CODE>` and

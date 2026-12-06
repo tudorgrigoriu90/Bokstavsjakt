@@ -2,7 +2,7 @@ import { getAvatar } from '@bokstavsjakt/content';
 import type { PlayerView, RoomSnapshot } from '@bokstavsjakt/protocol';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, FlatList, View } from 'react-native';
+import { AccessibilityInfo, FlatList, Pressable, View } from 'react-native';
 
 import { ApiError } from '@/api/errors';
 import { callRpc } from '@/api/rpc';
@@ -21,7 +21,9 @@ import { useRoom } from '@/stores/room';
 import type { ColorName } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-import { latestResult, playerName, type RoundResult } from './results';
+import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
+import { reportSnapshot } from '../moderation/snapshot';
+import { answersOf, latestResult, playerName, type RoundResult } from './results';
 
 export interface GameOverProps {
   snapshot: RoomSnapshot;
@@ -57,6 +59,7 @@ export function GameOver({ snapshot, share }: GameOverProps) {
   );
   const [rounds, setRounds] = useState(false);
   const [busy, setBusy] = useState<'rematch' | 'leave' | null>(null);
+  const [report, setReport] = useState<ReportTarget | null>(null);
 
   const winners = placements.filter((p) => p.rank === 1);
   const headline =
@@ -150,14 +153,36 @@ export function GameOver({ snapshot, share }: GameOverProps) {
         ListFooterComponent={
           <Button variant="link" label={t('gameOver.rounds')} onPress={() => setRounds(true)} />
         }
-        renderItem={({ item }) => (
-          <LeaderRow
-            row={item}
-            name={playerName(t, players, item.userId)}
-            player={players.get(item.userId)}
-            me={item.userId === snapshot.me.userId}
-          />
-        )}
+        renderItem={({ item }) => {
+          const player = players.get(item.userId);
+          const me = item.userId === snapshot.me.userId;
+          return (
+            <LeaderRow
+              row={item}
+              name={playerName(t, players, item.userId)}
+              player={player}
+              me={me}
+              onReport={
+                player && !me
+                  ? () => setReport({ userId: player.userId, nickname: player.nickname })
+                  : undefined
+              }
+            />
+          );
+        }}
+      />
+      <ReportSheet
+        target={report}
+        roomId={snapshot.room.id}
+        snapshot={
+          report
+            ? reportSnapshot({
+                nickname: report.nickname,
+                answers: answersOf(result, report.userId),
+              })
+            : undefined
+        }
+        onClose={() => setReport(null)}
       />
       <RoundsSheet
         visible={rounds}
@@ -255,27 +280,74 @@ function LeaderRow({
   name,
   player,
   me,
+  onReport,
 }: {
   row: Placement;
   name: string;
   player: PlayerView | undefined;
   me: boolean;
+  /** Opens the report dialog (BJ-231); absent for yourself and for players who left. */
+  onReport?: () => void;
 }) {
   const t = useT();
-  const { colors, spacing } = useTheme();
+  const { colors, size } = useTheme();
   const shown = me ? t('results.you', { name }) : name;
+  return (
+    <View
+      style={{
+        minHeight: 56,
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderBottomWidth: 1,
+        borderBottomColor: colors.outline,
+        backgroundColor: me ? colors.surfaceAlt : 'transparent',
+      }}
+    >
+      <LeaderRowBody row={row} name={name} shown={shown} player={player} />
+      {onReport ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('moderation.reportTitle', { name })}
+          onPress={onReport}
+          style={{
+            minWidth: size.tap,
+            minHeight: size.tap,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Text color="textMuted" importantForAccessibility="no">
+            {'⋮' /* i18n-ignore: overflow glyph */}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+function LeaderRowBody({
+  row,
+  name,
+  shown,
+  player,
+}: {
+  row: Placement;
+  name: string;
+  shown: string;
+  player: PlayerView | undefined;
+}) {
+  const t = useT();
+  const { spacing } = useTheme();
   return (
     <View
       accessible
       accessibilityLabel={t('a11y.gameOver.row', { rank: row.rank, name: shown, total: row.total })}
       style={{
+        flex: 1,
         minHeight: 56,
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing.sm,
-        borderBottomWidth: 1,
-        borderBottomColor: colors.outline,
-        backgroundColor: me ? colors.surfaceAlt : 'transparent',
       }}
     >
       <Text variant="h3" style={{ width: 28 }}>

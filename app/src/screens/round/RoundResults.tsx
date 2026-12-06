@@ -19,7 +19,16 @@ import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
 
 import { GameHeader } from './GameHeader';
-import { answerReason, latestResult, playerName, rankChange, type RoundResult } from './results';
+import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
+import { reportSnapshot } from '../moderation/snapshot';
+import {
+  answerReason,
+  answersOf,
+  latestResult,
+  playerName,
+  rankChange,
+  type RoundResult,
+} from './results';
 import { useNow } from './useNow';
 
 export interface RoundResultsProps {
@@ -50,6 +59,7 @@ export function RoundResults({
     [snapshot.players],
   );
   const [detail, setDetail] = useState<string | null>(null);
+  const [report, setReport] = useState<ReportTarget | null>(null);
   const [busy, setBusy] = useState(false);
   const number = result?.roundNumber ?? snapshot.room.currentRound;
   const last = snapshot.room.currentRound >= snapshot.room.totalRounds;
@@ -119,8 +129,29 @@ export function RoundResults({
           userId={detail}
           name={playerName(t, players, detail)}
           onClose={() => setDetail(null)}
+          onReport={
+            detail !== snapshot.me.userId && players.has(detail)
+              ? () => {
+                  setDetail(null);
+                  setReport({ userId: detail, nickname: playerName(t, players, detail) });
+                }
+              : undefined
+          }
         />
       ) : null}
+      <ReportSheet
+        target={report}
+        roomId={snapshot.room.id}
+        snapshot={
+          report
+            ? reportSnapshot({
+                nickname: report.nickname,
+                answers: answersOf(result, report.userId),
+              })
+            : undefined
+        }
+        onClose={() => setReport(null)}
+      />
     </Screen>
   );
 }
@@ -218,6 +249,7 @@ function DetailSheet({
   userId,
   name,
   onClose,
+  onReport,
 }: {
   result: RoundResult;
   /** Word list type per room category index (`settings.categories[i].dict`). */
@@ -225,6 +257,8 @@ function DetailSheet({
   userId: string;
   name: string;
   onClose: () => void;
+  /** Report this player (BJ-231); absent for yourself and for players who left. */
+  onReport?: () => void;
 }) {
   const t = useT();
   const { spacing } = useTheme();
@@ -276,6 +310,13 @@ function DetailSheet({
       ) : (
         <Text>{t('results.didNotSubmit')}</Text>
       )}
+      {onReport ? (
+        <Button
+          variant="tertiary"
+          label={t('moderation.reportTitle', { name })}
+          onPress={onReport}
+        />
+      ) : null}
       <Button variant="tertiary" label={t('common.close')} onPress={onClose} />
     </Sheet>
   );
