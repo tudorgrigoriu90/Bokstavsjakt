@@ -31,9 +31,10 @@ export function formatSummary(/** @type {UsageRow[]} */ rows) {
 }
 
 /** Fetches the view; `fetchImpl` is injectable for tests. */
+/** Sends the key in `apikey` only: `sb_secret_` keys are not JWTs and fail as a Bearer token. */
 export async function fetchUsage(url, key, fetchImpl = fetch) {
   const res = await fetchImpl(`${url.replace(/\/$/, '')}/rest/v1/usage_vs_limits?select=*`, {
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    headers: { apikey: key },
   });
   if (!res.ok) throw new Error(`usage_vs_limits: HTTP ${res.status}`);
   return /** @type {Promise<UsageRow[]>} */ (res.json());

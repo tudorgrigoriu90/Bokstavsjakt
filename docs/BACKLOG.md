@@ -2468,6 +2468,46 @@
 - **Tests (write first):** Streak and Wrapped tests (server-side numbers, share text contents).
 - **Definition of Done:** §14.7
 
+### BJ-347 · Health and usage jobs work with the new `sb_secret_` keys
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-313, BJ-320
+- **Requirements:** NFR-COST-2, NFR-OBS-3
+- **Labels:** ops · **Track:** DOCS
+- **Description:** As the owner, I want the usage and health jobs to accept the dashboard's new secret key, so I do not depend on the legacy JWT keys that Supabase retires in 2027.
+- **Acceptance criteria:**
+  1. `scripts/check-usage.mjs` and `scripts/health-summary.mjs` send the key only in the `apikey` header; an `sb_secret_` key in `Authorization: Bearer` is rejected because it is not a JWT.
+- **Tests (write first):** `check-usage` unit test asserts the exact headers.
+- **Definition of Done:** §14.7
+
+### BJ-348 · Controller identity on the privacy pages
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-120
+- **Requirements:** LEG-1
+- **Labels:** legal, docs · **Track:** DOCS
+- **Description:** As a player, I want to know who is responsible for my data, so I can contact them (GDPR art. 13). The owner is a sole trader and does not want the personal identity number or street address published (OQ-68).
+- **Acceptance criteria:**
+  1. `web/integritet.html`, `web/privacy.html` and `docs/PRIVACY.md` name the controller (name, sole trader, town) and the contact e-mail; no personal identity number and no street address appear in the repository.
+- **Tests (write first):** `check-docs` fails while a `[fylls i före lansering]` placeholder or a personal identity number pattern remains in `web/`.
+- **Definition of Done:** §14.7
+
+### BJ-349 · Friends leaderboard opt-in in settings
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-214
+- **Requirements:** FR-072
+- **Labels:** daily, privacy · **Track:** CORE+DB+APP
+- **Description:** As a player, I want to opt in to a friends leaderboard on the daily challenge, so I can compare with people I have played with (owner decision, OQ-54).
+- **Acceptance criteria:**
+  1. `ProfileSettings` gains `friendsLeaderboard?: boolean` (protocol bump); `update_profile` accepts it; default is off.
+  2. Settings shows a switch with a short explanation; turning it off removes the player from friends lists.
+- **Tests (write first):** protocol schema test, SQL test that `update_profile` stores the flag and opt-out deletes pairs, a settings screen test.
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary

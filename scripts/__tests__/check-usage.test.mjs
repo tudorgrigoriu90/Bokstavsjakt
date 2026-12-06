@@ -41,7 +41,8 @@ test('fetchUsage calls the view with the service key and fails on HTTP errors', 
   const f = fakeFetch(rows);
   assert.deepEqual(await fetchUsage('https://x.supabase.co/', 'k', f), rows);
   assert.equal(fakeFetch.last.url, 'https://x.supabase.co/rest/v1/usage_vs_limits?select=*');
-  assert.equal(fakeFetch.last.init.headers.Authorization, 'Bearer k');
+  // sb_secret_ keys are not JWTs: they go only in `apikey`, never as a Bearer token (BJ-345).
+  assert.deepEqual(fakeFetch.last.init.headers, { apikey: 'k' });
   await assert.rejects(fetchUsage('https://x', 'k', fakeFetch([], 401)), /HTTP 401/);
 });
 

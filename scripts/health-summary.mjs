@@ -43,7 +43,7 @@ export function formatHealth(
 
 async function get(url, key, view, fetchImpl) {
   const res = await fetchImpl(`${url.replace(/\/$/, '')}/rest/v1/${view}?select=*`, {
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
+    headers: { apikey: key },
   });
   if (!res.ok) throw new Error(`${view}: HTTP ${res.status}`);
   return res.json();
