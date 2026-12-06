@@ -437,7 +437,7 @@
 ### BJ-124 · Director: create Supabase project, enable anonymous sign-in, set GitHub/Supabase secrets
 
 - **Type:** Task · **Priority:** Highest · **Phase:** 0 · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (AC1 done: project `pumdkeykuzzxyunorqhf` in eu-north-1, anonymous sign-ins on, all migrations + seed applied; AC4: no second free project, the org has 2 active; AC2 GitHub secrets pending)
 - **Assignee:** Director
 - **Depends on:** BJ-115
 - **Requirements:** NFR-SEC-6
