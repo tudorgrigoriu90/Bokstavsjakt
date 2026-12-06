@@ -269,22 +269,48 @@ export const StatsSchema = z.strictObject({
   bestRound: NonNegativeIntSchema,
   mostUsedLetter: LetterSchema.nullable(),
   dailyStreak: NonNegativeIntSchema,
-  extended: z
-    .strictObject({
-      categorySuccess: z.array(
-        z.strictObject({ name: z.string(), rate: z.number().min(0).max(1) }),
-      ),
-      rarestAnswers: z.array(z.strictObject({ text: z.string(), category: z.string() })),
-      headToHead: z.array(
-        z.strictObject({
-          userId: IdSchema,
-          nickname: z.string(),
-          wins: NonNegativeIntSchema,
-          losses: NonNegativeIntSchema,
-        }),
-      ),
-    })
-    .optional(),
+});
+
+/** Protocol 4 (BJ-272, FR-131): Pro extended stats, `get_extended_stats`. */
+export const ExtendedStatsSchema = z.strictObject({
+  /** Library categories, most played first (at most 50). `rate` = valid / rounds, 2 decimals. */
+  categories: z
+    .array(
+      z.strictObject({
+        categoryId: z.string(),
+        name: z.string(),
+        rounds: z.int().min(1),
+        valid: NonNegativeIntSchema,
+        rate: z.number().min(0).max(1),
+      }),
+    )
+    .max(50),
+  /** The caller's own valid answers that the fewest players gave (at most 10). */
+  rarestAnswers: z
+    .array(
+      z.strictObject({
+        text: z.string(),
+        categoryId: z.string(),
+        category: z.string(),
+        letter: LetterSchema,
+        seenCount: z.int().min(1),
+      }),
+    )
+    .max(10),
+  /** Co-players, most games together first (at most 10); blocked players are left out. */
+  headToHead: z
+    .array(
+      z.strictObject({
+        userId: IdSchema,
+        nickname: z.string(),
+        avatar: z.string(),
+        games: z.int().min(1),
+        wins: NonNegativeIntSchema,
+        losses: NonNegativeIntSchema,
+        draws: NonNegativeIntSchema,
+      }),
+    )
+    .max(10),
 });
 
 export const OkSchema = z.strictObject({ ok: z.literal(true) });

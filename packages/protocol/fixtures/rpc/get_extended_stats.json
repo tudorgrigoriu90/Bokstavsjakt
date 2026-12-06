@@ -1,0 +1,76 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [{ "all": true }]
+  },
+  "response": {
+    "valid": [
+      { "categories": [], "rarestAnswers": [], "headToHead": [] },
+      {
+        "categories": [
+          { "categoryId": "klassiker.stad", "name": "Stad", "rounds": 3, "valid": 2, "rate": 0.67 },
+          { "categoryId": "klassiker.land", "name": "Land", "rounds": 3, "valid": 0, "rate": 0 }
+        ],
+        "rarestAnswers": [
+          {
+            "text": "Ödeshög",
+            "categoryId": "klassiker.stad",
+            "category": "Stad",
+            "letter": "Ö",
+            "seenCount": 1
+          }
+        ],
+        "headToHead": [
+          {
+            "userId": "7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d",
+            "nickname": "Saga",
+            "avatar": "av02",
+            "games": 3,
+            "wins": 2,
+            "losses": 0,
+            "draws": 1
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      { "categories": [], "rarestAnswers": [] },
+      {
+        "categories": [
+          { "categoryId": "klassiker.stad", "name": "Stad", "rounds": 1, "valid": 1, "rate": 1.5 }
+        ],
+        "rarestAnswers": [],
+        "headToHead": []
+      },
+      {
+        "categories": [],
+        "rarestAnswers": [
+          {
+            "text": "Ödeshög",
+            "categoryId": "klassiker.stad",
+            "category": "Stad",
+            "letter": "Ö",
+            "seenCount": 0
+          }
+        ],
+        "headToHead": []
+      },
+      {
+        "categories": [],
+        "rarestAnswers": [],
+        "headToHead": [
+          {
+            "userId": "not-a-uuid",
+            "nickname": "Saga",
+            "avatar": "av02",
+            "games": 1,
+            "wins": 1,
+            "losses": 0,
+            "draws": 0
+          }
+        ]
+      },
+      { "categories": [], "rarestAnswers": [], "headToHead": [], "unexpectedKey": 1 }
+    ]
+  }
+}

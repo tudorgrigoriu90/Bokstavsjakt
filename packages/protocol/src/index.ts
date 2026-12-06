@@ -3,7 +3,7 @@
  * snapshot test (`schema-snapshot.json`) fails until it is bumped and the snapshot regenerated
  * with `npm run schema:update -w @bokstavsjakt/protocol` (NFR-REL-6).
  */
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
 
 export {
   AnswerTextSchema,
@@ -14,6 +14,7 @@ export {
   ChatModeSchema,
   DailyResultSchema,
   DateSchema,
+  ExtendedStatsSchema,
   IdSchema,
   LangSchema,
   LateJoinScoreSchema,

@@ -4,13 +4,15 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 3`
+`PROTOCOL_VERSION = 4`
 
 Version history:
 
 - 1: initial contract.
 - 2 (BJ-336): `ReviewGroup.outcome`, the decided outcome of a closed review category.
 - 3 (BJ-337): `room_status`.
+- 4 (BJ-272): `get_extended_stats` (Pro extended stats); `Stats.extended`, which the server never
+  sent, is removed.
 
 ## 1. Conventions
 
@@ -206,12 +208,27 @@ interface Stats {
   bestRound: number;
   mostUsedLetter: string | null;
   dailyStreak: number;
-  extended?: {
-    // Pro only (FR-131)
-    categorySuccess: { name: string; rate: number }[]; // rate 0–1
-    rarestAnswers: { text: string; category: string }[];
-    headToHead: { userId: string; nickname: string; wins: number; losses: number }[];
-  };
+}
+
+interface ExtendedStats {
+  // Pro only (FR-131, protocol 4)
+  categories: { categoryId: string; name: string; rounds: number; valid: number; rate: number }[]; // ≤ 50, rate 0–1
+  rarestAnswers: {
+    text: string;
+    categoryId: string;
+    category: string;
+    letter: string;
+    seenCount: number;
+  }[]; // ≤ 10, own answers
+  headToHead: {
+    userId: string;
+    nickname: string;
+    avatar: string;
+    games: number;
+    wins: number;
+    losses: number;
+    draws: number;
+  }[]; // ≤ 10
 }
 ```
 
@@ -257,7 +274,8 @@ JSON object.
 | `get_daily`             | `{}`                                                                 | `{ date, letter, categories, played, result? }`                                | Europe/Stockholm day                                                                                                                                     |
 | `submit_daily`          | `{ date, answers: string[], idempotencyKey }`                        | `DailyResult`                                                                  | `already_played`, `wrong_day`                                                                                                                            |
 | `get_daily_leaderboard` | `{ date }`                                                           | `{ top: Row[], me: Row \| null, friends: Row[] }`                              |                                                                                                                                                          |
-| `get_my_stats`          | `{}`                                                                 | `Stats` (+ `extended` when Pro)                                                |                                                                                                                                                          |
+| `get_my_stats`          | `{}`                                                                 | `Stats`                                                                        |                                                                                                                                                          |
+| `get_extended_stats`    | `{}`                                                                 | `ExtendedStats`                                                                | BJ-272, Pro; `pro_required`                                                                                                                              |
 | `export_my_data`        | `{}`                                                                 | JSON of everything stored about the caller                                     | FR-112                                                                                                                                                   |
 | `delete_my_data`        | `{}`                                                                 | `{ ok: true }`                                                                 | FR-111; also deletes `auth.users` row                                                                                                                    |
 | `room_status`           | `{ codes: string[] }` (1–5 room codes)                               | `{ rooms: { code, open, playerCount }[] }`                                     | BJ-337, for "Senaste rum" (BJ-142); read-only; `rate_limited` (20 / h)                                                                                   |
@@ -535,8 +553,26 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   of the game's rounds: games, wins (equal best `score_total` counts for each), rounds taken part
   in, points per round (sum of answer points), best round and letter counts. Kept in
   `player_stats` (not deleted with game content; deleted with the account). `get_my_stats`
-  returns `Stats` without `extended` (Pro, BJ-272): `averageRoundPoints` has one decimal and
+  returns `Stats`: `averageRoundPoints` has one decimal and
   `mostUsedLetter` is the most played letter (ties: lowest code point), `null` before any game.
+- **Extended stats (BJ-272, FR-131).** Captured in the same once-per-game step, for every
+  participant (Pro or not), from the decided (`DONE`) rounds; no broadcast is sent. Reading them
+  with `get_extended_stats({})` needs Pro (`pro_required { field: "extendedStats" }`); the
+  export (`export_my_data.extendedStats`) has them for everyone.
+  - `categories`: per **library** category (custom categories are not tracked), `rounds` = rounds
+    the player took part in with that category, `valid` = their answers there that ended valid,
+    `rate` = valid / rounds with two decimals. Most rounds first, then the higher rate, then the
+    name; at most 50.
+  - `rarestAnswers`: the caller's own valid answers in library categories, ordered by
+    `seenCount` (how many times any player gave that answer validly in that category, over all
+    games, this one included), then the most recent, then the text; at most 10. The server keeps
+    the 20 rarest per player; global counts (`answer_frequency`) carry no user id.
+  - `headToHead`: per co-player who took part in the same game, `games`, and `wins` / `losses` /
+    `draws` by the final `score_total`. Most games first, then the most recent; at most 10;
+    players the caller has blocked (`kind: "block"`) are left out. `nickname` and `avatar` are the
+    co-player's current ones.
+  - Everything with a user id is deleted with the account; the rows stay when the game content is
+    deleted after 24 h.
 - **Delete my data (BJ-251).** `delete_my_data` first leaves every room the caller is in, the
   same way `leave_room` does (the crown passes on and `player_left` is broadcast). Rooms the
   caller still hosts with nobody else seated are deleted, and the caller's id is removed from
@@ -632,6 +668,7 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   - `exportedAt`
   - `profile`: the `Profile` plus `chatMutedUntil`, `bannedUntil` and `banReason`
   - `stats`: the `get_my_stats` result
+  - `extendedStats`: `ExtendedStats` (BJ-272), also for players without Pro
   - `categorySets`: `CategorySet[]`
   - `entitlements`: `{productId, active, source, expiresAt, updatedAt}[]`
   - `blocks`: `{userId, kind, createdAt}[]`

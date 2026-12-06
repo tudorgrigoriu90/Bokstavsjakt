@@ -8,6 +8,7 @@ import {
   DailyResultSchema,
   DateSchema,
   EmptySchema,
+  ExtendedStatsSchema,
   IdSchema,
   LeaderboardRowSchema,
   LetterSchema,
@@ -223,6 +224,8 @@ export const RPC = {
     }),
   },
   get_my_stats: { request: EmptySchema, response: StatsSchema },
+  /** Protocol 4 (BJ-272): Pro extended stats; `pro_required` otherwise. */
+  get_extended_stats: { request: EmptySchema, response: ExtendedStatsSchema },
   /** Everything stored about the caller (FR-112); free-form JSON object by design. */
   export_my_data: { request: EmptySchema, response: z.record(z.string(), z.unknown()) },
   delete_my_data: { request: EmptySchema, response: OkSchema },

@@ -11,6 +11,7 @@ afterAll(async () => {
 });
 
 const TABLES = [
+  'answer_frequency',
   'answer_reports',
   'answers',
   'app_config',
@@ -26,11 +27,14 @@ const TABLES = [
   'entitlement_events',
   'entitlement_log',
   'entitlements',
+  'head_to_head',
   'idempotency_keys',
   'language_folds',
   'languages',
   'moderation_reports',
   'packs',
+  'player_category_stats',
+  'player_rare_answers',
   'player_stats',
   'profanity_terms',
   'profiles',

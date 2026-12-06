@@ -1776,7 +1776,7 @@
 ### BJ-272 · Pro extended stats (per-category success, rarest answers, head-to-head)
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** IN-PROGRESS (server done: get_extended_stats, protocol 4; app screen pending, APP track)
 - **Depends on:** BJ-271
 - **Requirements:** FR-131
 - **Labels:** backend, app, pro · **Track:** DB+APP

@@ -3,6 +3,7 @@ import type {
   CategorySchema,
   CategorySetSchema,
   DailyResultSchema,
+  ExtendedStatsSchema,
   LeaderboardRowSchema,
   PlayerViewSchema,
   ProfileSchema,
@@ -29,3 +30,4 @@ export type CategorySet = z.infer<typeof CategorySetSchema>;
 export type DailyResult = z.infer<typeof DailyResultSchema>;
 export type LeaderboardRow = z.infer<typeof LeaderboardRowSchema>;
 export type Stats = z.infer<typeof StatsSchema>;
+export type ExtendedStats = z.infer<typeof ExtendedStatsSchema>;
