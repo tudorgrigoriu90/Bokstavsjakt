@@ -37,6 +37,8 @@ import { useRoomDraft } from '../../stores/roomDraft';
 import { useAgeConfirmed } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
+import { DownloadAppLink } from '../../pro/DownloadApp';
+import { purchasesAvailable } from '../../pro/upsell';
 import { ErrorState } from '../errors/ErrorState';
 import { LetterSheet } from './LetterSheet';
 
@@ -268,7 +270,15 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
             onChange={(maxPlayers) => update({ maxPlayers })}
             testID="maxPlayers"
           />
-          {showUpsell ? (
+          {showUpsell && !purchasesAvailable() ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Text color="textMuted" style={{ flex: 1 }}>
+                {t('upsell.web')}
+              </Text>
+              <DownloadAppLink />
+            </View>
+          ) : null}
+          {showUpsell && purchasesAvailable() ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <Text color="textMuted" style={{ flex: 1 }}>
                 {t('upsell.maxPlayers')}

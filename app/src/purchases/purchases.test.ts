@@ -113,6 +113,18 @@ describe('selectPurchases', () => {
     await expect(release.restore()).rejects.toBeInstanceOf(PurchasesUnavailableError);
   });
 
+  it('never sells in the browser game, whatever keys or build (BJ-282)', async () => {
+    const keys = {
+      EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: 'goog_x',
+      EXPO_PUBLIC_REVENUECAT_IOS_KEY: 'x',
+    };
+    for (const dev of [true, false]) {
+      const web = selectPurchases(keys, 'web', dev);
+      await expect(web.getProducts(['pro'])).rejects.toBeInstanceOf(PurchasesUnavailableError);
+      expect(await web.purchase('pro')).toEqual({ status: 'unavailable' });
+    }
+  });
+
   it('caches the selected service', () => {
     expect(getPurchases()).toBe(getPurchases());
   });

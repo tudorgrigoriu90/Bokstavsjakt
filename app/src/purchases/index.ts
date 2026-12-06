@@ -17,9 +17,11 @@ const unavailable: PurchasesService = {
 
 /**
  * Picks the implementation: RevenueCat with the public SDK key for this platform; without a key
- * the in-memory fake in development and "unavailable" in release builds.
+ * the in-memory fake in development and "unavailable" in release builds and always on web.
  */
 export function selectPurchases(env: Env, os: string, dev: boolean): PurchasesService {
+  // The browser game sells nothing (BJ-282): no SDK, no fake, whatever keys are set.
+  if (os === 'web') return unavailable;
   const key =
     os === 'ios' ? env.EXPO_PUBLIC_REVENUECAT_IOS_KEY : env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY;
   if (key?.trim()) return createRevenueCatPurchases(key.trim());

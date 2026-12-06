@@ -3,7 +3,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { checkHtml, internalLinks, inlineScriptHashes } from '../check-web.mjs';
-import { parseRoomCode, codeFromLocation } from '../../web/assets/join.js';
+import {
+  codeFromLocation,
+  isMobileUserAgent,
+  parseRoomCode,
+  playHref,
+} from '../../web/assets/join.js';
 
 const page = (body, head = '') => `<!doctype html>
 <html lang="sv">
@@ -96,4 +101,25 @@ test('codeFromLocation reads /r/<CODE>, ?code= and #code on any base path', () =
   assert.equal(codeFromLocation({ pathname: '/r/', search: '', hash: '#KX7P2M' }), 'KX7P2M');
   assert.equal(codeFromLocation({ pathname: '/r/', search: '?code=OOPS00', hash: '' }), null);
   assert.equal(codeFromLocation({ pathname: '/integritet', search: '', hash: '' }), null);
+});
+
+test('links into the browser game (web/play/, built by the Pages workflow) are not broken', () => {
+  const html = page('<a href="../play/">Spela i webbläsaren</a><a href="../nope/">x</a>');
+  const problems = checkHtml('web/r/index.html', html, exists);
+  assert.deepEqual(problems, ['web/r/index.html: broken link to web/nope/index.html']);
+});
+
+test('playHref hands the code to the browser game start route as ?code= (BJ-282)', () => {
+  assert.equal(playHref('KX7P2M'), '../play/?code=KX7P2M');
+});
+
+test('isMobileUserAgent: phones and tablets try the app, desktops go to the browser game', () => {
+  const android =
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Mobile Safari/537.36';
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15';
+  const desktop = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0';
+  assert.equal(isMobileUserAgent(android), true);
+  assert.equal(isMobileUserAgent(iphone), true);
+  assert.equal(isMobileUserAgent(desktop), false);
+  assert.equal(isMobileUserAgent(undefined), false);
 });

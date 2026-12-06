@@ -11,6 +11,8 @@ import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { TopBar } from '@/components/TopBar';
 import { useLanguage, useT, type TKey } from '@/i18n';
+import { openAppDownload } from '@/pro/DownloadApp';
+import { purchasesAvailable } from '@/pro/upsell';
 import { getPurchases } from '@/purchases';
 import type { PurchaseResult, StoreProduct } from '@/purchases/types';
 import { useEntitlements, waitForEntitlement } from '@/stores/entitlements';
@@ -51,8 +53,33 @@ const OUTCOME_TOAST: Record<
 /**
  * Butik (FR-120, FR-122, docs/design/15-store.md). Prices always come from the store (localised,
  * VAT included); ownership always comes from `get_entitlements`. Never reachable during a game.
+ * The browser game sells nothing (BJ-282): it shows where to get the app instead.
  */
-export function StoreScreen({ onBack, source }: StoreScreenProps) {
+export function StoreScreen(props: StoreScreenProps) {
+  return purchasesAvailable() ? <AppStore {...props} /> : <WebStore {...props} />;
+}
+
+function WebStore({ onBack, source }: StoreScreenProps) {
+  const t = useT();
+  const { spacing } = useTheme();
+  useEffect(() => {
+    track('store_viewed', { source });
+  }, [source]);
+  return (
+    <Screen header={<TopBar title={t('store.title')} onBack={onBack} backLabel={t('a11y.back')} />}>
+      <Card>
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="h2">{t('store.webTitle')}</Text>
+          <Text>{t('store.webBody')}</Text>
+          <Button label={t('upsell.download')} onPress={openAppDownload} />
+        </View>
+      </Card>
+      <Text variant="bodyBold">{t('store.noAds')}</Text>
+    </Screen>
+  );
+}
+
+function AppStore({ onBack, source }: StoreScreenProps) {
   const t = useT();
   const language = useLanguage();
   const { spacing } = useTheme();

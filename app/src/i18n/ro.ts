@@ -220,6 +220,8 @@ export const ro: PartialDictionary = {
     readMore: 'Află mai multe',
   },
   upsell: {
+    web: 'Pro și pachetele de categorii sunt în aplicație.',
+    download: 'Descarcă aplicația',
     roomFull: 'Cu Pro: până la 50.',
     roomFullFact: 'Camera este plină ({max}).',
     customCategoriesFact: 'Ai {max} categorii proprii.',
@@ -509,6 +511,9 @@ export const ro: PartialDictionary = {
     packOwnedA11y: '{name}, deținut',
     allPacks: 'Toate pachetele',
     allPacksDescription: 'Toate pachetele de categorii, inclusiv cele adăugate mai târziu.',
+    webTitle: 'Cumpărăturile se fac în aplicație',
+    webBody:
+      'Kubi Pro și pachetele de categorii se cumpără în aplicație. Aici, în browser, joci gratuit.',
     noAds: 'Fără reclame – niciodată.',
     restore: 'Restabilește cumpărăturile',
     restored: 'Cumpărăturile au fost restabilite.',

@@ -78,6 +78,30 @@ describe('Invite deep links (BJ-141)', () => {
     expect(rpc).toHaveBeenCalledWith('join_room', { p: { code: 'ABC234' } });
   });
 
+  it('the browser game: /?code=<CODE> from the Pages invite page joins the room (BJ-282)', async () => {
+    completeOnboarding();
+    const { rpc } = fakeSupabase({ join_room: () => LOBBY });
+    await renderRouter(routes(Home), { initialUrl: '/?code=abc234' });
+    expect(await screen.findByText('room')).toBeOnTheScreen();
+    expect(rpc).toHaveBeenCalledWith('join_room', { p: { code: 'ABC234' } });
+    expect(trackSpy).toHaveBeenCalledWith('room_joined', { source: 'link' });
+  });
+
+  it('the browser game: ?code= before onboarding waits for it; a bad ?code is ignored', async () => {
+    const { rpc } = fakeSupabase({ join_room: () => LOBBY });
+    await renderRouter(routes(Home), { initialUrl: '/?code=ABC234' });
+    expect(await screen.findByText('onboarding')).toBeOnTheScreen();
+    expect(usePendingInvite.getState().code).toBe('ABC234');
+    expect(rpc).not.toHaveBeenCalled();
+    await act(() => screen.unmount());
+
+    usePendingInvite.setState({ code: null });
+    completeOnboarding();
+    await renderRouter(routes(Home), { initialUrl: '/?code=NOPE' });
+    expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
   it('shows the room-not-found state for an invalid code without calling the server', async () => {
     completeOnboarding();
     const { rpc } = fakeSupabase({ join_room: () => LOBBY });

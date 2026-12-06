@@ -9,6 +9,8 @@ import { dirname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i; // scheme (https:, mailto:, bokstavsjakt:) or //host
+/** Built into the site by the Pages workflow (`expo export` → _site/play/), not kept in web/. */
+const GENERATED = ['web/play/'];
 
 /** @param {string} html @returns {string[]} CSP source expressions for each inline script */
 export function inlineScriptHashes(html) {
@@ -64,6 +66,7 @@ export function checkHtml(file, html, exists) {
     if (!csp?.includes(`'${h}'`)) problems.push(`${file}: inline script not allowed by CSP (${h})`);
   }
   for (const target of internalLinks(file, html)) {
+    if (GENERATED.some((dir) => target.startsWith(dir))) continue;
     if (!exists(target)) problems.push(`${file}: broken link to ${target}`);
   }
   return problems;

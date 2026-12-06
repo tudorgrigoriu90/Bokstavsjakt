@@ -1,6 +1,7 @@
 import { DEFAULT_CATEGORIES, type Category } from '@bokstavsjakt/game-core';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { Platform } from 'react-native';
 
 import { useEntitlements } from '@/stores/entitlements';
 import { useRoomDraft } from '@/stores/roomDraft';
@@ -269,6 +270,25 @@ describe('Category picker (BJ-201)', () => {
     ).toBeOnTheScreen();
     await fireEvent.press(within(sheet).getByRole('link', { name: 'Läs mer' }));
     expect(push).toHaveBeenCalledWith({ pathname: '/store', params: { from: 'limit' } });
+  });
+
+  it('in the browser game the locked sheets point to the app, never to the store (BJ-282)', async () => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+    const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+    await open({ now: MAY });
+    await fireEvent.press(screen.getByRole('radio', { name: 'Säsong' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Jul, låst. Visa mer' }));
+    const sheet = within(screen.getByTestId('locked-sheet'));
+    expect(sheet.queryByRole('link', { name: 'Läs mer' })).toBeNull();
+    expect(sheet.getByRole('link', { name: 'Ladda ner appen' })).toBeOnTheScreen();
+    await fireEvent.press(sheet.getByRole('button', { name: 'Stäng' }));
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Melodifestivalen, låst. Visa mer' }));
+    const pack = within(screen.getByTestId('locked-sheet'));
+    expect(pack.getByText('Pro och kategoripaket finns i appen.')).toBeOnTheScreen();
+    expect(pack.getByRole('link', { name: 'Ladda ner appen' })).toBeOnTheScreen();
+    expect(push).not.toHaveBeenCalled();
   });
 
   it('closes the locked sheet without leaving', async () => {

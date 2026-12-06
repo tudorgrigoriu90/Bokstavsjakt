@@ -281,6 +281,8 @@ export const sv = {
     readMore: 'Läs mer',
   },
   upsell: {
+    web: 'Pro och kategoripaket finns i appen.',
+    download: 'Ladda ner appen',
     roomFull: 'Med Pro: upp till 50.',
     roomFullFact: 'Rummet är fullt ({max}).',
     customCategoriesFact: 'Du har {max} egna kategorier.',
@@ -651,6 +653,8 @@ export const sv = {
     packOwnedA11y: '{name}, ägs',
     allPacks: 'Alla paket',
     allPacksDescription: 'Alla kategoripaket, även de som kommer senare.',
+    webTitle: 'Köp görs i appen',
+    webBody: 'Kubi Pro och kategoripaket köper du i appen. Här i webbläsaren spelar du gratis.',
     noAds: 'Inga annonser – aldrig.',
     restore: 'Återställ köp',
     restored: 'Köpen är återställda.',

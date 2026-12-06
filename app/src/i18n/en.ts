@@ -278,6 +278,8 @@ export const en: Dictionary = {
     readMore: 'Read more',
   },
   upsell: {
+    web: 'Pro and category packs are in the app.',
+    download: 'Download the app',
     roomFull: 'With Pro: up to 50.',
     roomFullFact: 'The room is full ({max}).',
     customCategoriesFact: 'You have {max} custom categories.',
@@ -647,6 +649,9 @@ export const en: Dictionary = {
     packOwnedA11y: '{name}, owned',
     allPacks: 'All packs',
     allPacksDescription: 'Every category pack, including those added later.',
+    webTitle: 'Purchases are made in the app',
+    webBody:
+      'Kubi Pro and category packs are bought in the app. Here in the browser you play for free.',
     noAds: 'No ads – ever.',
     restore: 'Restore purchases',
     restored: 'Purchases restored.',

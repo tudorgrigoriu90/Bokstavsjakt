@@ -1,10 +1,11 @@
 import { DEFAULT_SETTINGS } from '@bokstavsjakt/game-core';
 import { router } from 'expo-router';
-import { Text } from 'react-native';
+import { Linking, Platform, Text } from 'react-native';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import CreateRoom from '../../app/room/create/index';
 import { useToasts } from '../../src/components/Toast';
+import { PLAY_STORE_URL } from '../../src/config/brand';
 import { useEntitlements } from '../../src/stores/entitlements';
 import { useRoom } from '../../src/stores/room';
 import { useRoomDraft } from '../../src/stores/roomDraft';
@@ -69,6 +70,17 @@ describe('Create room (BJ-156)', () => {
     await fireEvent.press(screen.getByTestId('maxPlayers-inc'));
     await fireEvent.press(screen.getByRole('link', { name: 'Läs mer' }));
     expect(screen).toHavePathname('/store');
+  });
+
+  it('in the browser game the 10-player cap links to the app, not to Pro (BJ-282)', async () => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+    const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await open();
+    expect(screen.queryByText('Med Pro: upp till 50.')).toBeNull();
+    expect(screen.getByText('Pro och kategoripaket finns i appen.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('link', { name: 'Ladda ner appen' }));
+    expect(openURL).toHaveBeenCalledWith(PLAY_STORE_URL);
+    jest.restoreAllMocks();
   });
 
   it('lets a Pro host go up to 50 without any note', async () => {

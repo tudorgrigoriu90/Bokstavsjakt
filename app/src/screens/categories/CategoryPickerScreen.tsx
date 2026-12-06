@@ -13,7 +13,9 @@ import { Text } from '../../components/Text';
 import { TextField } from '../../components/TextField';
 import { TopBar } from '../../components/TopBar';
 import { useLanguage, useT } from '../../i18n';
+import { DownloadAppLink } from '../../pro/DownloadApp';
 import { LimitNote } from '../../pro/LimitNote';
+import { purchasesAvailable } from '../../pro/upsell';
 import { SavedSetsPanel } from '../sets/SavedSetsPanel';
 import { useEntitlements } from '../../stores/entitlements';
 import { useRoomDraft } from '../../stores/roomDraft';
@@ -452,9 +454,10 @@ export function CategoryPickerScreen({
         {lockedGroup?.kind === 'pack' ? (
           <LimitNote limit="pack" where={{ screen: 'categoryPicker' }} onReadMore={openStore} />
         ) : null}
-        {lockedGroup?.kind === 'season' ? (
+        {lockedGroup?.kind === 'season' && purchasesAvailable() ? (
           <Button variant="link" label={t('upsell.readMore')} onPress={openStore} />
         ) : null}
+        {lockedGroup?.kind === 'season' && !purchasesAvailable() ? <DownloadAppLink /> : null}
         <Button variant="tertiary" label={t('common.close')} onPress={() => setLockedGroup(null)} />
       </Sheet>
       <Sheet

@@ -6,6 +6,8 @@ import { getAppInfo } from '../../config/appInfo';
 import { PLAY_STORE_URL } from '../../config/brand';
 import { useLanguage, useT } from '../../i18n';
 import { openExternal } from '../../lib/openExternal';
+import { openAppDownload } from '../../pro/DownloadApp';
+import { purchasesAvailable } from '../../pro/upsell';
 
 /** The full-screen states of docs/design/19 (BJ-332). */
 export type StateKind =
@@ -110,9 +112,13 @@ export function ErrorState({ code, params = {}, onRetry, testID }: ErrorStatePro
           : t('state.roomFull.body', { max: params.max });
       const upsell =
         params.hostIsPro === false && params.max === FREE_MAX_PLAYERS && !params.inPlay;
-      if (upsell) {
+      if (upsell && purchasesAvailable()) {
         note = t('upsell.roomFull');
         secondary = { label: t('state.readMore'), onPress: () => router.push('/store') };
+      } else if (upsell) {
+        // The browser game sells nothing (BJ-282).
+        note = t('upsell.web');
+        secondary = { label: t('upsell.download'), onPress: openAppDownload };
       }
       break;
     }
