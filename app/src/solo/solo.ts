@@ -2,7 +2,6 @@ import {
   CATEGORY_THEMES,
   DEFAULT_CATEGORY_IDS,
   getCategoryLibrary,
-  isKnownWord,
   type Category,
 } from '@bokstavsjakt/content';
 import {
@@ -15,6 +14,8 @@ import {
   TIME_PRESETS,
   type RandomInt,
 } from '@bokstavsjakt/game-core';
+
+import { isKnownWord } from '../dictionary/knownWord';
 
 /**
  * Öva själv (FR-074, BJ-216): offline solo practice. Everything here is bundled data and pure
@@ -89,9 +90,7 @@ export function scoreSolo(
   const rows = categories.map((category, i) => {
     const answer = sanitizeAnswer(answers[i] ?? '');
     const known =
-      answer !== '' &&
-      startsWithLetter(answer, letter, 'sv') &&
-      isKnownWord('sv', category.dict, answer);
+      answer !== '' && startsWithLetter(answer, letter, 'sv') && isKnownWord(category.dict, answer);
     return { category, answer, known, points: known ? SOLO_POINTS_KNOWN : 0 };
   });
   return { rows, total: rows.reduce((sum, r) => sum + r.points, 0) };

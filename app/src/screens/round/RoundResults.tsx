@@ -6,11 +6,13 @@ import { FlatList, Pressable, View } from 'react-native';
 import { ApiError } from '@/api/errors';
 import { callRpc } from '@/api/rpc';
 import { Avatar } from '@/components/Avatar';
+import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Sheet } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
+import { isKnownWord } from '@/dictionary/knownWord';
 import { errorMessage, useT } from '@/i18n';
 import { remainingMs } from '@/realtime/clock';
 import { useRoom } from '@/stores/room';
@@ -113,6 +115,7 @@ export function RoundResults({
       {result && detail ? (
         <DetailSheet
           result={result}
+          dicts={snapshot.room.settings.categories.map((c) => c.dict)}
           userId={detail}
           name={playerName(t, players, detail)}
           onClose={() => setDetail(null)}
@@ -206,13 +209,19 @@ const ResultRowView = memo(function ResultRowView({ row, player, name, me, onPre
   );
 });
 
+/** Answers that can carry "✓ Känt ord": not empty, not struck through automatically. */
+const NOT_CHECKED = new Set(['empty', 'wrong_letter', 'profanity']);
+
 function DetailSheet({
   result,
+  dicts,
   userId,
   name,
   onClose,
 }: {
   result: RoundResult;
+  /** Word list type per room category index (`settings.categories[i].dict`). */
+  dicts: readonly (string | null)[];
   userId: string;
   name: string;
   onClose: () => void;
@@ -221,10 +230,14 @@ function DetailSheet({
   const { spacing } = useTheme();
   const points = result.players.find((p) => p.userId === userId)?.points ?? 0;
   const reviewers = Math.max(1, result.players.length - 1);
-  const rows = result.categories.map((c) => ({
-    name: c.name,
-    answer: c.answers.find((a) => a.userId === userId) ?? null,
-  }));
+  const rows = result.categories.map((c) => {
+    const answer = c.answers.find((a) => a.userId === userId) ?? null;
+    const known =
+      answer !== null &&
+      !NOT_CHECKED.has(answer.reason ?? '') &&
+      isKnownWord(dicts[c.index] ?? null, answer.text);
+    return { name: c.name, answer, known };
+  });
   const submitted = rows.some((r) => r.answer !== null);
   return (
     <Sheet
@@ -235,7 +248,7 @@ function DetailSheet({
       testID="result-detail"
     >
       {submitted ? (
-        rows.map(({ name: category, answer }) => {
+        rows.map(({ name: category, answer, known }) => {
           const ok = answer?.valid === true;
           const text = answer?.text ? answer.text : '–';
           const why = answer ? answerReason(t, answer, reviewers) : t('results.reason.empty');
@@ -248,13 +261,14 @@ function DetailSheet({
             <View
               key={category}
               accessible
-              accessibilityLabel={`${category}, ${text}, ${line}`}
+              accessibilityLabel={`${category}, ${text}, ${line}${known ? t('a11y.review.known') : ''}`}
               style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}
             >
               <Text variant="label" style={{ width: 88 }}>
                 {category}
               </Text>
               <Text style={{ flex: 1 }}>{text}</Text>
+              {known ? <Badge variant="known" label={t('review.knownWord')} /> : null}
               <Text color={ok ? 'successText' : 'dangerText'}>{line}</Text>
             </View>
           );

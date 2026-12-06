@@ -98,6 +98,9 @@ gone`). Show the reconnecting `<Banner>` while `reconnecting`, and `<ErrorState>
   analytics id immediately.
 - Tests: `fakeSupabase({ rpc_name: (p) => result })` installs a fake client (throw
   `rpcFailure('room_full')` for server errors); `testProfile()` builds a profile.
+- "✓ Känt ord" on the device: `isKnownWord(type, answer)` from `src/dictionary/knownWord` (bundled
+  lists, game-core `normalize`; `null` or an unknown list type is simply not known). Solo practice
+  and the round-result detail use it; the server answers the same from `dictionary_entries`.
 - Backoff for retries: `backoffDelay(attempt)` from `src/lib/backoff.ts`.
 - Lobby (BJ-158): `src/screens/lobby/LobbyScreen` is rendered by `RoomScreen`'s `LOBBY` branch.
   Room settings are edited at `/room/[id]/settings`, which is `CreateRoomScreen` with

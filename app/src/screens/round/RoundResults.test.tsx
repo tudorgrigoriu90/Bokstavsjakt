@@ -119,8 +119,10 @@ describe('RoundResults (BJ-190)', () => {
     await fireEvent.press(screen.getByRole('button', { name: /^Plats 2, Saga \(du\)/ }));
     const sheet = within(screen.getByTestId('result-detail'));
     expect(sheet.getByText('Saga – omgång 2 · +40 p')).toBeOnTheScreen();
-    expect(sheet.getByLabelText('Stad, Örebro, ✓ 5 p delat')).toBeOnTheScreen();
-    expect(sheet.getByLabelText('Land, Österrike, ✓ 10 p unikt')).toBeOnTheScreen();
+    // ✓ Känt ord from the bundled word lists (BJ-211); not for a wrong letter or a custom category.
+    expect(sheet.getByLabelText('Stad, Örebro, ✓ 5 p delat, känt ord')).toBeOnTheScreen();
+    expect(sheet.getByLabelText('Land, Österrike, ✓ 10 p unikt, känt ord')).toBeOnTheScreen();
+    expect(sheet.getAllByText('Känt ord')).toHaveLength(2);
     expect(sheet.getByLabelText('Djur, Oxe, ✕ 0 p fel bokstav')).toBeOnTheScreen();
     expect(sheet.getByLabelText('Glass, ****, ✕ 0 p dolt ord')).toBeOnTheScreen();
     expect(sheet.getByLabelText('Yrke, –, ✕ 0 p tomt')).toBeOnTheScreen();
@@ -129,7 +131,7 @@ describe('RoundResults (BJ-190)', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: /^Plats 1, Saga#2/ }));
     const other = within(screen.getByTestId('result-detail'));
-    expect(other.getByLabelText('Stad, Östersund, ✓ 15 p ensam kvar')).toBeOnTheScreen();
+    expect(other.getByLabelText('Stad, Östersund, ✓ 15 p ensam kvar, känt ord')).toBeOnTheScreen();
     expect(other.getByLabelText('Land, –, ✕ 0 p tomt')).toBeOnTheScreen();
     expect(other.getByLabelText('Djur, Ölstad, ✕ 0 p rapporterad 2/3')).toBeOnTheScreen();
     expect(other.getByLabelText('Glass, Ö, ✕ 0 p Värden underkände')).toBeOnTheScreen();
