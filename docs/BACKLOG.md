@@ -1242,7 +1242,7 @@
 ### BJ-211 · Dictionary lookup in app + loaded into Postgres (`dictionary_entries`)
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** IN-PROGRESS (content and app done; SQL side of the parity test open, OQ-65)
+- **Status:** DONE
 - **Depends on:** BJ-210
 - **Requirements:** CNT-2
 - **Labels:** content, backend · **Track:** CONTENT+DB
