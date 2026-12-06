@@ -16,7 +16,7 @@ Nytt i version {X.Y.Z}:
 Fixat:
 • {Felrättning som spelare märker, t.ex. "Svaren sparas nu även om appen startas om."}
 
-Tack för alla tips! Hör av dig på support@bokstavsjakt.se.
+Tack för alla tips! Hör av dig på info@nytta-ai.se.
 ```
 
 Rules:
@@ -38,7 +38,7 @@ Välkommen till Kubi – det svenska Stad, land, flod-spelet!
 • Gör egna kategorier och granska varandras svar.
 • Inga annonser. Aldrig.
 
-Hör av dig på support@bokstavsjakt.se.
+Hör av dig på info@nytta-ai.se.
 ```
 
 ## Example — patch (1.0.1)
@@ -48,5 +48,5 @@ Fixat:
 • Svaren skickas nu även om nätet försvinner precis när någon trycker STOPP.
 • Tydligare text när rummet är fullt.
 
-Tack för alla tips! Hör av dig på support@bokstavsjakt.se.
+Tack för alla tips! Hör av dig på info@nytta-ai.se.
 ```

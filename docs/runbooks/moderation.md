@@ -106,7 +106,7 @@ select admin.ban_user('<user uuid>', now(), 'appeal accepted');
 
 ## 6. Answer appeals and support e-mail
 
-Reply within 7 days from `support@bokstavsjakt.se`, in Swedish (English if written in English).
+Reply within 7 days from `info@nytta-ai.se`, in Swedish (English if written in English).
 Say what was decided, never who reported. Template:
 
 ```text

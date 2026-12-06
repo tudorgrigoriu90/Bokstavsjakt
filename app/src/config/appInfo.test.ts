@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import appJson from '../../app.json';
-import { CONTACT_EMAIL_PLACEHOLDER, getAppInfo, readAppInfo } from './appInfo';
+import { DEFAULT_CONTACT_EMAIL, getAppInfo, readAppInfo } from './appInfo';
 
 describe('readAppInfo', () => {
   it('reads version, Android build and the pages base URL from the Expo config', () => {
@@ -33,11 +33,11 @@ describe('readAppInfo', () => {
   it('uses safe defaults when the config is missing or malformed', () => {
     const info = readAppInfo(null);
     expect(info.version).toBe('0.0.0');
-    expect(info.contactEmail).toBe(CONTACT_EMAIL_PLACEHOLDER);
+    expect(info.contactEmail).toBe(DEFAULT_CONTACT_EMAIL);
     expect(info.privacyUrl('sv')).toMatch(/^https:\/\/.+\/integritet$/);
     const odd = readAppInfo({ extra: { pagesBaseUrl: 'http://insecure', contactEmail: 'nope' } });
     expect(odd.privacyUrl('en')).toMatch(/^https:\/\/.+\/privacy$/);
-    expect(odd.contactEmail).toBe(CONTACT_EMAIL_PLACEHOLDER);
+    expect(odd.contactEmail).toBe(DEFAULT_CONTACT_EMAIL);
   });
 
   it('reads the bundled app.json through expo-constants', () => {

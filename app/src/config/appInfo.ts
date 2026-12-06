@@ -20,8 +20,8 @@ export interface AppInfo {
   pagesHost: string;
 }
 
-/** Placeholder until the Director confirms the real address (OQ in docs/OPEN-QUESTIONS.md). */
-export const CONTACT_EMAIL_PLACEHOLDER = 'support@bokstavsjakt.se';
+/** Support address confirmed by the owner (BJ-235); `extra.contactEmail` in app.json wins. */
+export const DEFAULT_CONTACT_EMAIL = 'info@nytta-ai.se';
 const DEFAULT_PAGES_BASE_URL = 'https://tudorgrigoriu90.github.io/Bokstavsjakt';
 
 interface ExpoConfigLike {
@@ -49,7 +49,7 @@ export function readAppInfo(config: ExpoConfigLike | null | undefined): AppInfo 
   return {
     version: str(config?.version) ?? '0.0.0',
     build,
-    contactEmail: email?.includes('@') ? email : CONTACT_EMAIL_PLACEHOLDER,
+    contactEmail: email?.includes('@') ? email : DEFAULT_CONTACT_EMAIL,
     privacyUrl: (language) => `${pagesBase}/${language === 'sv' ? 'integritet' : 'privacy'}`,
     termsUrl: (language) => `${pagesBase}/${language === 'sv' ? 'villkor' : 'terms'}`,
     inviteUrl: (code) => `${pagesBase}/r/${code}`,

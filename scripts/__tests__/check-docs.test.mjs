@@ -210,7 +210,7 @@ test('checkRequiredDocs needs each required doc to exist and be linked from READ
 });
 const listing = (title, short, full) =>
   `# L\n\n## Titel\n\n\`\`\`text\n${title}\n\`\`\`\n\n## Kort beskrivning\n\n\`\`\`text\n${short}\n\`\`\`\n\n## Fullständig beskrivning\n\n\`\`\`text\n${full}\n\`\`\`\n`;
-const FULL = 'Inga reklamavbrott. https://x/integritet support@bokstavsjakt.se';
+const FULL = 'Inga reklamavbrott. https://x/integritet info@nytta-ai.se';
 
 test('checkListing accepts a listing within the Play limits with the required phrases', () => {
   assert.deepEqual(checkListing(listing('Bokstavsjakt', 'Ordspel', FULL)), []);
@@ -226,7 +226,7 @@ test('checkListing enforces the Play length limits in characters (å counts as o
 test('checkListing requires the no-ads claim, support e-mail and policy link, and no competitors', () => {
   const problems = checkListing(listing('T', 'S', 'Bättre än Stopots!')).join('\n');
   assert.match(problems, /inga reklamavbrott/);
-  assert.match(problems, /support@/);
+  assert.match(problems, /info@nytta-ai\.se/);
   assert.match(problems, /integritet/);
   assert.match(problems, /stopots/);
   assert.match(checkListing('# nothing').join('\n'), /missing "## Titel"/);

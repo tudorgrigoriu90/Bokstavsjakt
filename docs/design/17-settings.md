@@ -62,7 +62,7 @@ Om appen:
 |  Integritetspolicy                  ↗  |
 |  Villkor                            ↗  |
 |  Licenser                           ›  |  <- generated from docs/LICENSES.md
-|  Kontakt: support@bokstavsjakt.se      |  <- mailto, FR-095
+|  Kontakt: info@nytta-ai.se      |  <- mailto, FR-095
 |  Så spelar du                       ›  |  <- reopens intro cards
 +----------------------------------------+
 ```

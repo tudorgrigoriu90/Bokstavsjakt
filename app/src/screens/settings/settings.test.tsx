@@ -79,10 +79,10 @@ describe('SettingsScreen', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await renderSettings().done;
     await fireEvent.press(
-      screen.getByRole('button', { name: 'Skicka e-post till support@bokstavsjakt.se' }),
+      screen.getByRole('button', { name: 'Skicka e-post till info@nytta-ai.se' }),
     );
-    expect(open).toHaveBeenCalledWith('mailto:support@bokstavsjakt.se');
-    expect(screen.getByText('Kontakt: support@bokstavsjakt.se')).toBeOnTheScreen();
+    expect(open).toHaveBeenCalledWith('mailto:info@nytta-ai.se');
+    expect(screen.getByText('Kontakt: info@nytta-ai.se')).toBeOnTheScreen();
   });
 
   it('hides free chat while the freeTextChat flag is off (BJ-331)', async () => {

@@ -5,7 +5,7 @@ LEG-1, LEG-2, NFR-PRIV-1…5, BJ-317. This is the controller's **record of proce
 `web/integritet.html` (sv) / `web/privacy.html` (en); both must say the same as this file.
 
 - **Controller:** the developer of Kubi (legal name, organisation number and address:
-  Director to fill in, see `docs/OPEN-QUESTIONS.md`). Contact: `support@bokstavsjakt.se`.
+  Director to fill in, see `docs/OPEN-QUESTIONS.md`). Contact: `info@nytta-ai.se`.
 - **Data protection officer:** not required (no large-scale processing of special categories, no
   systematic monitoring).
 - **Data subjects:** players aged 13+ (and under-13 players who state their age; their profile

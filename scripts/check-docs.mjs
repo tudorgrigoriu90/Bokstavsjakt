@@ -256,7 +256,7 @@ export function checkListing(text) {
     }
   }
   const full = sections['Fullständig beskrivning'] ?? '';
-  for (const phrase of ['inga reklamavbrott', 'support@bokstavsjakt.se', '/integritet']) {
+  for (const phrase of ['inga reklamavbrott', 'info@nytta-ai.se', '/integritet']) {
     if (!full.toLowerCase().includes(phrase)) problems.push(`listing: full text lacks "${phrase}"`);
   }
   for (const n of findCompetitorNames(text)) problems.push(`listing: mentions "${n}"`);

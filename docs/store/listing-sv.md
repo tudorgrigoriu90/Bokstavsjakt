@@ -64,7 +64,7 @@ PRO (ENGÅNGSKÖP)
 Kubi är ett ordspel och kategorispel för alla som gillar frågesport, festspel och klassiska bokstavsspel – nu på riktig svenska.
 
 Integritetspolicy: https://<domän>/integritet
-Frågor eller tips? Mejla support@bokstavsjakt.se
+Frågor eller tips? Mejla info@nytta-ai.se
 ```
 
 ## Övrigt (Play Console)
@@ -73,7 +73,7 @@ Frågor eller tips? Mejla support@bokstavsjakt.se
 | ------------------ | ------------------------------------------------------------------------------------------------------------------ |
 | Category           | Games → Word                                                                                                       |
 | Tags               | Word, Party, Multiplayer, Trivia (choose the closest offered)                                                      |
-| Contact e-mail     | support@bokstavsjakt.se (Director to confirm)                                                                      |
+| Contact e-mail     | info@nytta-ai.se (Director to confirm)                                                                             |
 | Privacy policy URL | `https://<domain>/integritet` (GitHub Pages domain until a custom domain)                                          |
 | Ads                | "No, my app does not contain ads"                                                                                  |
 | Content rating     | IARC questionnaire: user interaction (chat, UGC), no gambling, no violence; target 13+ (PEGI 12 / USK 12 expected) |
