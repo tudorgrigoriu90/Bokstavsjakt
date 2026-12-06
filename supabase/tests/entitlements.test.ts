@@ -153,9 +153,18 @@ describe('clients cannot write entitlements (RLS, FR-123)', () => {
 
   it('apply_entitlement_event is for service_role only', async () => {
     const uid = await db.createUser();
+    // Not even executable by app users (BJ-316); the function's own role check stays as a second
+    // line of defence and answers not_authenticated to anything but service_role.
+    await expect(
+      db.rpc(uid, 'apply_entitlement_event', event({ changes: [change(uid)] })),
+    ).rejects.toThrow(/permission denied/);
+    await db.sql(
+      'grant execute on function public.apply_entitlement_event(jsonb) to authenticated',
+    );
     expect(
       await failure(db, uid, 'apply_entitlement_event', event({ changes: [change(uid)] })),
     ).toMatchObject({ code: 'not_authenticated' });
+    await db.sql('call bj.lockdown()');
     await expect(
       db.asAnon((q) => q(`select public.apply_entitlement_event('{}'::jsonb)`)),
     ).rejects.toThrow(/permission denied/);

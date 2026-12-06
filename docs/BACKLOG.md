@@ -2193,17 +2193,46 @@
 ### BJ-316 · Security review checklist (RLS denied cases, rate limits, secrets, audit)
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-260
 - **Requirements:** NFR-SEC-1, NFR-SEC-2, NFR-SEC-3, NFR-SEC-4, NFR-SEC-5, NFR-SEC-6, NFR-SEC-7, NFR-SEC-8, NFR-SEC-9
 - **Labels:** security · **Track:** ORCH
 - **Description:** Task: run a security review against NFR-SEC-1..9 before release.
 - **Acceptance criteria:**
-  1. `docs/SECURITY.md` maps each NFR-SEC item to the tests that prove it.
+  1. `docs/SECURITY.md` maps each NFR-SEC item to the tests that prove it (written as `docs/SECURITY-REVIEW.md`, OQ-64).
   2. RLS denied cases exist for every table; rate limits verified: rooms 10/h, joins, password 5 failures/10 min, chat 1/2 s, reports 20/day.
   3. Secret scan and audit gate pass; the webhook secret is checked; every payload schema is strict.
-  4. Findings become new stories (BJ-336+).
+  4. Findings become new stories (BJ-336+): BJ-345, BJ-346.
 - **Tests (write first):** The checklist links to existing tests; no new code unless gaps.
+- **Definition of Done:** §14.7
+
+### BJ-345 · Per-user request budget for RPCs without their own rate limit
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-316
+- **Requirements:** NFR-SEC-5
+- **Labels:** security, backend · **Track:** DB
+- **Description:** As the operator, I want a per-user request budget on every RPC, so a script cannot burn the free-tier quota through RPCs that have no limit of their own (SECURITY-REVIEW.md S3, S4).
+- **Acceptance criteria:**
+  1. `bj.pre_request` (or a shared helper) counts requests per user and RPC group in a sliding window from `app_config.limits`, and answers `rate_limited { action: "requests" }` above it; normal play (heartbeat every 10 s, a full round) stays far below it.
+  2. `update_profile`, `set_block`, `save_category_set`, `delete_category_set` and `export_my_data` get explicit per-user limits.
+  3. The Director confirms the anonymous sign-in limit per IP in Supabase Auth and records whether CAPTCHA is enabled.
+- **Tests (write first):** SQL tests with the test clock for each limit, and a load-test check that a full game stays under the budget.
+- **Definition of Done:** §14.7
+
+### BJ-346 · Secret scan before commit and over the git history
+
+- **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-316
+- **Requirements:** NFR-SEC-6
+- **Labels:** security, ci · **Track:** ORCH
+- **Description:** Task: catch a secret before it is pushed, and find any that already are in the history (SECURITY-REVIEW.md S5).
+- **Acceptance criteria:**
+  1. A documented, dependency-free git pre-commit hook runs `scripts/check-secrets.mjs` on the staged files.
+  2. A CI job (manual and weekly) scans every commit of the history with the same patterns and fails on a finding.
+- **Tests (write first):** Script tests for the staged-file and history modes.
 - **Definition of Done:** §14.7
 
 ### BJ-317 · Privacy review + PRIVACY.md records of processing

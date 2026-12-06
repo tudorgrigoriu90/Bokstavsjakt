@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scanText } from '../check-secrets.mjs';
+import { scanText, sensitivePath } from '../check-secrets.mjs';
 import { findHardcoded } from '../check-i18n.mjs';
 import { blockingAdvisories } from '../audit-gate.mjs';
 import { registeredPackages, unregistered } from '../check-deps.mjs';
@@ -18,6 +18,31 @@ test('secret scan flags private credentials', () => {
   assert.equal(scanText('a', 'key = "' + 'sb_' + 'secret_abcdefghijkl"').length, 1);
   assert.equal(scanText('a', '-----BEGIN ' + 'PRIVATE KEY-----').length, 1);
   assert.equal(scanText('a', 'x ' + jwt('service_role')).length, 1);
+});
+
+test('secret scan flags the other tokens this project uses (BJ-316)', () => {
+  const hex40 = 'a1b2c3d4e5'.repeat(4);
+  assert.equal(scanText('a', 'token ' + 'sbp_' + hex40).length, 1); // Supabase access token
+  assert.equal(scanText('a', 'SENTRY=' + 'sntrys_' + 'eyJpYXQiOjE3MDAwMDAwMDB9abc').length, 1);
+  assert.equal(scanText('a', 'ph ' + 'phx_' + 'AbCdEfGhIjKlMnOpQrStUvWxYz0123').length, 1);
+  assert.equal(scanText('a', 'REVENUECAT_WEBHOOK' + '_SECRET=' + 'q8Zr2LkP0aWm4NxT').length, 1);
+  assert.equal(scanText('a', 'EXPO' + "_TOKEN: '" + 'Ab12Cd34Ef56Gh78Ij90' + "'").length, 1);
+  // Documentation placeholders and secret references are fine.
+  assert.deepEqual(scanText('a', 'supabase secrets set REVENUECAT_WEBHOOK_SECRET=…'), []);
+  assert.deepEqual(scanText('a', 'EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}'), []);
+  assert.deepEqual(scanText('a', 'REVENUECAT_WEBHOOK_SECRET=<your-secret>'), []);
+});
+
+test('secret scan flags credential files by name', () => {
+  for (const f of ['.env', 'app/.env.local', 'upload.jks', 'android/app/release.keystore']) {
+    assert.ok(sensitivePath(f), f);
+  }
+  for (const f of ['AuthKey_ABC123.p8', 'cert.p12', 'svc.pfx', 'service-account.json']) {
+    assert.ok(sensitivePath(f), f);
+  }
+  for (const f of ['app/.env.example', 'docs/env.md', 'app/keystore.ts', 'README.md']) {
+    assert.equal(sensitivePath(f), null, f);
+  }
 });
 
 test('secret scan allows public keys, opt-outs and binaries', () => {

@@ -122,6 +122,7 @@ describe('tables and RLS (NFR-SEC-1)', () => {
   });
 
   it('every public function is a security definer RPC with an empty search_path, not for anon', async () => {
+    // Service-only RPCs (bj.service_rpcs, BJ-316) are checked in security.test.ts.
     const rows = await db.sql<{ name: string; ok: boolean }>(
       `select p.proname as name,
               p.prosecdef
@@ -129,7 +130,8 @@ describe('tables and RLS (NFR-SEC-1)', () => {
               and pg_get_function_identity_arguments(p.oid) = 'p jsonb'
               and p.prorettype = 'jsonb'::regtype
               and not has_function_privilege('anon', p.oid, 'EXECUTE')
-              and has_function_privilege('authenticated', p.oid, 'EXECUTE') as ok
+              and (has_function_privilege('authenticated', p.oid, 'EXECUTE')
+                   or p.oid in (select to_regprocedure(signature) from bj.service_rpcs)) as ok
          from pg_proc p where p.pronamespace = 'public'::regnamespace`,
     );
     expect(rows.filter((r) => !r.ok)).toEqual([]);

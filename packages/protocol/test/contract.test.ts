@@ -14,6 +14,7 @@ import {
   parseRealtimeEvent,
   parseRpcRequest,
   parseRpcResponse,
+  protocolJsonSchema,
   PROTOCOL_VERSION,
   ProtocolError,
   RoomSettingsSchema,
@@ -149,5 +150,20 @@ describe('shared constants come from game-core', () => {
   it('room states', () => {
     const snapshotRoom = RPC.get_room_snapshot.response.shape.room.shape.state;
     expect(snapshotRoom.options).toEqual([...ROOM_STATES]);
+  });
+});
+
+describe('strict payloads (NFR-SEC-9, BJ-316)', () => {
+  /** Paths of object schemas with named properties that accept unknown keys. */
+  function looseObjects(node: unknown, path: string): string[] {
+    if (Array.isArray(node)) return node.flatMap((n, i) => looseObjects(n, `${path}[${i}]`));
+    if (node === null || typeof node !== 'object') return [];
+    const o = node as Record<string, unknown>;
+    const own = 'properties' in o && o['additionalProperties'] !== false ? [path] : [];
+    return [...own, ...Object.entries(o).flatMap(([k, v]) => looseObjects(v, `${path}.${k}`))];
+  }
+
+  it('every object in every RPC request, response and realtime event rejects unknown keys', () => {
+    expect(looseObjects(protocolJsonSchema(), '$')).toEqual([]);
   });
 });

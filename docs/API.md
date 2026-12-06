@@ -373,7 +373,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
 - **Entitlements (BJ-260).** Only the RevenueCat webhook writes them: Edge Function
   `revenuecat-webhook` (deployed with `--no-verify-jwt`; secret `REVENUECAT_WEBHOOK_SECRET`, sent
   by RevenueCat as the Authorization header, with or without `Bearer `) → `apply_entitlement_event`
-  (service_role only; `not_authenticated` for app users). RevenueCat entitlement identifiers are
+  (service_role only: app users have no EXECUTE privilege, listed in `bj.service_rpcs` so
+  `bj.lockdown()` never grants it, BJ-316; the function also answers `not_authenticated` to any
+  other role). RevenueCat entitlement identifiers are
   our product ids (`pro`, `all_packs`, `pack_<id>`) and `app_user_id` is the Supabase uid
   (`Purchases.logIn`). Purchases/renewals grant; EXPIRATION, refunds (CANCELLATION with
   `CUSTOMER_SUPPORT`, or of a one-time purchase) revoke; TRANSFER moves the entitlements. Events are

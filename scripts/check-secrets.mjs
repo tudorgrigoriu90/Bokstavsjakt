@@ -14,7 +14,29 @@ const PATTERNS = [
   ['RevenueCat secret key', /\bsk_[A-Za-z0-9]{24,}\b/],
   ['Google service account', /"type":\s*"service_account"/],
   ['Slack token', /\bxox[abpr]-[A-Za-z0-9-]{10,}/],
+  ['Supabase access token', /\bsbp_[a-f0-9]{40}\b/],
+  ['Sentry auth token', /\bsntry[su]_[A-Za-z0-9_+/=-]{20,}/],
+  ['PostHog personal API key', /\bphx_[A-Za-z0-9]{30,}/],
+  // A literal value assigned to one of our secret names (env files, YAML, code). References such
+  // as ${{ secrets.X }}, placeholders (<…>, …) and empty values do not match.
+  [
+    'value assigned to a secret name',
+    /\b(?:REVENUECAT_WEBHOOK_SECRET|SUPABASE_SERVICE_ROLE_KEY|SERVICE_ROLE_KEY|SUPABASE_ACCESS_TOKEN|SENTRY_AUTH_TOKEN|EXPO_TOKEN|REVENUECAT_SECRET_KEY|POSTHOG_PERSONAL_API_KEY)\s*[=:]\s*['"]?[A-Za-z0-9_\-+/=.]{16,}/,
+  ],
 ];
+
+/** File names that hold credentials by nature (keystores, private keys, env files). */
+const SENSITIVE_PATHS = [
+  ['env file', /(^|\/)\.env(\.(?!example$)[^/]+)?$/],
+  ['Android keystore', /\.(jks|keystore)$/],
+  ['certificate / key bundle', /\.(p12|pfx|p8)$/],
+  ['service account key', /(^|\/)service[-_]?account[^/]*\.json$/i],
+];
+
+/** The kind of credential file `file` looks like, or null. */
+export function sensitivePath(file) {
+  return SENSITIVE_PATHS.find(([, re]) => re.test(file))?.[0] ?? null;
+}
 const JWT = /\beyJ[A-Za-z0-9_-]{8,}\.(eyJ[A-Za-z0-9_-]{8,})\.[A-Za-z0-9_-]{8,}/g;
 
 function jwtRole(payload) {
@@ -55,6 +77,8 @@ function main() {
     .filter(Boolean);
   const findings = [];
   for (const file of files) {
+    const kind = sensitivePath(file);
+    if (kind) findings.push(`${file}  ${kind} (must not be committed)`);
     try {
       if (statSync(file).size > 2_000_000) continue;
       findings.push(...scanText(file, readFileSync(file, 'utf8')));
