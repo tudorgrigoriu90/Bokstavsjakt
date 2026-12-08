@@ -4,11 +4,15 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { isAgeConfirmed, useSession } from './session';
 
-/** First-launch steps in order (docs/design/01-onboarding.md). */
-export const ONBOARDING_STEPS = ['intro', 'profile', 'age', 'consent'] as const;
+/**
+ * First-launch steps in order (docs/design/01-onboarding.md). The language comes first so the
+ * intro is already in the player's language (BJ-351).
+ */
+export const ONBOARDING_STEPS = ['language', 'intro', 'profile', 'age', 'consent'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 export const ONBOARDING_ROUTES: Record<OnboardingStep, string> = {
+  language: '/onboarding/language',
   intro: '/onboarding',
   profile: '/onboarding/profile',
   age: '/onboarding/age',

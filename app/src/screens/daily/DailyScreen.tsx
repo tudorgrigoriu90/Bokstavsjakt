@@ -10,7 +10,7 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { TopBar } from '@/components/TopBar';
-import { errorMessage, useLanguage, useT } from '@/i18n';
+import { errorMessage, localeOf, useLanguage, useT } from '@/i18n';
 import { stockholmDate } from '@/lib/time';
 import { DAILY_SECONDS, useDailyDraft, type DailyDraft } from '@/stores/dailyDraft';
 import { useDailyStatus } from '@/stores/dailyStatus';
@@ -150,7 +150,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
   if (phase.name === 'intro') {
     const { challenge } = phase;
     const dateLabel = new Date(`${challenge.date}T12:00:00Z`).toLocaleDateString(
-      language === 'sv' ? 'sv-SE' : 'en-GB',
+      localeOf(language),
       { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' },
     );
     return (

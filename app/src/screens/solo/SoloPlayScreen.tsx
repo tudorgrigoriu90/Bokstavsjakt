@@ -1,4 +1,4 @@
-import { useLanguage, useT } from '@/i18n';
+import { labelText, useLanguage, useT } from '@/i18n';
 import type { SoloCategory } from '@/solo/solo';
 
 import { TimedAnswerScreen } from '../play/TimedAnswerScreen';
@@ -25,7 +25,7 @@ export function SoloPlayScreen({ categories, ...rest }: SoloPlayScreenProps) {
       {...rest}
       title={t('solo.title')}
       finishLabel={t('solo.finish')}
-      fields={categories.map((c) => ({ key: c.id, label: c.name[language] }))}
+      fields={categories.map((c) => ({ key: c.id, label: labelText(c.name, language) }))}
       timerTestID="solo-timer"
     />
   );

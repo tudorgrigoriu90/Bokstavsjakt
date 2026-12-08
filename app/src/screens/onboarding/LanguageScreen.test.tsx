@@ -1,0 +1,39 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import { resetStores } from '../../../test/utils';
+import { useSettings } from '../../stores/settings';
+import { IntroScreen } from './IntroScreen';
+import { LanguageScreen } from './LanguageScreen';
+
+afterEach(resetStores);
+
+describe('LanguageScreen (BJ-351)', () => {
+  it('offers Svenska and Română, switches the screen at once and continues', async () => {
+    const onDone = jest.fn();
+    await render(<LanguageScreen onDone={onDone} suggested={null} />);
+    expect(screen.getByRole('header', { name: 'Välj språk' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Svenska' })).toBeSelected();
+    expect(screen.queryByRole('radio', { name: 'English' })).toBeNull();
+
+    await fireEvent.press(screen.getByRole('radio', { name: 'Română' }));
+    expect(useSettings.getState().language).toBe('ro');
+    expect(screen.getByRole('header', { name: 'Alege limba' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Română' })).toBeSelected();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuă' }));
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("suggests the phone's language when the app offers it", async () => {
+    await render(<LanguageScreen onDone={jest.fn()} suggested="ro" />);
+    expect(useSettings.getState().language).toBe('ro');
+    expect(screen.getByRole('header', { name: 'Alege limba' })).toBeOnTheScreen();
+  });
+
+  it('the intro then tells about the languages, in Romanian', async () => {
+    useSettings.setState({ language: 'ro' });
+    await render(<IntroScreen onDone={jest.fn()} />);
+    expect(screen.getByRole('header', { name: 'O literă. Opt categorii.' })).toBeOnTheScreen();
+    expect(screen.getByText(/disponibil în suedeză și română/)).toBeOnTheScreen();
+  });
+});

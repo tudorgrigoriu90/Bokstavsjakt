@@ -1,15 +1,12 @@
-import type { PartialDictionary } from './types';
+import type { Dictionary } from './types';
 
 /**
- * Romanian copy (FR-162, BJ-290). May only use keys of `sv.ts` (typecheck) with the same
- * `{placeholders}` (ro.test); keys added to sv later fall back until translated, so other
- * tracks are not blocked while Romanian is not selectable. Full parity becomes strict when
- * Română is enabled (OQ-52). Diacritics use the comma-below
- * forms ș/ț, never the cedilla forms ş/ţ (OQ-38). Plurals: Romanian has one/few/other, but the
- * shared shape has `_one`/`_other`, so `_other` is written to read naturally for 2–19 and 20+.
- * Not selectable yet: the server's `uiLanguage` accepts sv/en only and rooms stay sv (OQ-38).
+ * Romanian copy (FR-162, BJ-290, BJ-351). Same keys and `{placeholders}` as `sv.ts` (typecheck
+ * and ro.test). Diacritics use the comma-below forms ș/ț, never the cedilla forms ş/ţ (OQ-38).
+ * Plurals: Romanian has one/few/other, but the shared shape has `_one`/`_other`, so `_other` is
+ * written to read naturally for 2–19 and 20+. Selectable since BJ-351; rooms stay Swedish (OQ-38).
  */
-export const ro: PartialDictionary = {
+export const ro: Dictionary = {
   common: {
     cancel: 'Anulează',
     done: 'Gata',
@@ -43,6 +40,10 @@ export const ro: PartialDictionary = {
     stepper: { increase: 'Mărește', decrease: 'Micșorează', value: '{label}, {value}' },
     reveal: 'Runda {number} din {total}. Litera este {letter}.',
     timeLeft: 'Mai sunt {seconds} secunde',
+    gameOver: {
+      podium: 'Podiumul: locul întâi {first}, locul doi {second}, locul trei {third}',
+      row: 'Locul {rank}, {name}, {total} puncte',
+    },
     stop: 'STOP! {line} Mai sunt {seconds} secunde.',
     results: {
       row: 'Locul {rank}, {name}, {points} puncte în această rundă, {total} în total, {change}',
@@ -114,6 +115,154 @@ export const ro: PartialDictionary = {
     empty: 'Nimeni n-a răspuns la această categorie.',
     hostMovesOn: 'Gazda trece mai departe când toți sunt gata.',
     hostNext: 'Categoria următoare',
+    host: {
+      approve: 'Acceptă',
+      reject: 'Respinge',
+      approveA11y: 'Acceptă {text}',
+      rejectA11y: 'Respinge {text}',
+      approved: 'Gazda a acceptat',
+      rejected: 'Gazda a respins',
+    },
+    outcome: {
+      summary: '{category}: {valid}, {invalid}',
+      validCount_one: '{count} valid',
+      validCount_other: '{count} valide',
+      invalidCount_one: '{count} invalid',
+      invalidCount_other: '{count} invalide',
+      rowValid: '{answer}: valid',
+      rowInvalid: '{answer}: invalid, {reports}',
+      rowInvalidAuto: '{answer}: invalid',
+      reports_one: '{count} raportare',
+      reports_other: '{count} raportări',
+      more: 'încă {count}',
+    },
+  },
+  gameOver: {
+    title: 'Rezultatul final',
+    winner: '{name} a câștigat!',
+    winnerYou: 'Ai câștigat! Bravo!',
+    tie: 'Victorie la egalitate!',
+    rounds: 'Vezi rundă cu rundă',
+    noRounds: 'Sunt afișate doar rundele la care ai participat.',
+    roundLine: 'Runda {number} · {letter} · +{points} p · locul {rank}',
+    leave: 'Ieși',
+    rematch: 'Joacă din nou',
+    share: 'Distribuie',
+    waitingRematch: 'Așteptăm ca {name} să înceapă un meci nou…',
+  },
+  chat: {
+    title: 'Chat',
+    empty: 'Niciun mesaj încă.',
+    line: '{name}: {text}',
+    placeholder: 'Scrie un mesaj',
+    send: 'Trimite',
+    phrases: 'Fraze rapide',
+    longPressHint: 'Ține apăsat ca să raportezi sau să ascunzi',
+    report: 'Raportează',
+    mute: 'Ascunde',
+    muted: '{name} este ascuns.',
+    unknownPhrase: '…',
+  },
+  reactions: {
+    label: 'Reacționează',
+    from: '{emoji} {name}',
+    clap: 'Aplauze',
+    laugh: 'Râs',
+    wow: 'Uimire',
+    fire: 'Foc',
+    heart: 'Inimă',
+    monkey: 'Maimuță care își acoperă ochii',
+    thinking: 'Gânditor',
+    party: 'Petrecere',
+  },
+  join: {
+    title: 'Intră în joc',
+    code: 'Codul camerei',
+    codeHelp: 'Codul are 6 caractere.',
+    codeInvalid: 'Codul conține caractere care nu se folosesc.',
+    scan: 'Scanează codul QR',
+    scanHint: 'Îndreaptă camera spre codul QR de pe telefonul gazdei.',
+    cameraDenied: 'Camera este oprită pentru aplicație. Scrie codul în schimb.',
+    cameraA11y: 'Cameră pentru codul QR',
+    typeInstead: 'Scrie codul în schimb',
+    qrInvalid: 'Acesta nu este un cod de cameră.',
+    submit: 'Intră',
+    joining: 'Intri în {code}…',
+    lateJoin: 'Intri în joc de la runda următoare.',
+    password: {
+      title: 'Camera are o parolă',
+      label: 'Parolă',
+    },
+  },
+  lobby: {
+    title: 'Camera',
+    shareHint: 'Trimite codul sau linkul',
+    share: 'Distribuie',
+    shareMessage: 'Joacă Kubi cu mine! Cod {code}: {url}',
+    qr: 'Cod QR',
+    hideQr: 'Ascunde codul QR',
+    qrA11y: 'Cod QR pentru camera {code}',
+    codeA11y: 'Codul camerei {code}',
+    summary: '{rounds} runde · {categories} categ. · {seconds} s · {chat}',
+    summaryEditA11y: 'Setări: {summary}. Atinge de două ori ca să schimbi',
+    players: 'Jucători {count}/{max}',
+    host: 'Gazdă',
+    pro: 'Pro',
+    you: '(tu)',
+    connected: 'conectat',
+    disconnected: 'Deconectat',
+    rowA11y: '{name}{you}{host}{pro}, {status}',
+    rowHostA11y: ', gazdă',
+    rowProA11y: ', Pro',
+    rowYouA11y: ', tu',
+    alone: 'Invită-ți prietenii!',
+    start: 'Începe',
+    needTwo: 'Trebuie să fiți cel puțin 2 ca să începeți.',
+    waitingForHost: 'Așteptăm ca {name} să înceapă…',
+    menu: {
+      settings: 'Setări',
+      close: 'Închide camera',
+      leave: 'Ieși din cameră',
+    },
+    player: {
+      kick: 'Scoate din cameră',
+      kickBan: 'Blochează 10 minute',
+      kickConfirm: 'Îl scoți pe {name} din cameră?',
+      makeHost: 'Fă-l gazdă',
+      makeHostConfirm: 'Îl faci pe {name} gazdă? Tu devii jucător obișnuit.',
+      kicked: '{name} a fost scos din cameră.',
+    },
+    confirmClose: 'Închizi camera pentru toți?',
+    confirmLeave: 'Ieși din cameră?',
+    hostChanged: '{name} este noua gazdă.',
+  },
+  moderation: {
+    mute: 'Ascunde',
+    unmute: 'Nu mai ascunde',
+    block: 'Blochează',
+    unblock: 'Deblochează',
+    report: 'Raportează',
+    muteDone: '{name} este ascuns. Nu mai vezi mesajele lui din chat.',
+    unmuteDone: '{name} nu mai este ascuns.',
+    blockConfirm:
+      'Îl blochezi pe {name}? Nu va mai putea intra în camerele în care ești gazdă și nu-i vei mai vedea mesajele.',
+    blockDone: '{name} este blocat.',
+    unblockDone: '{name} nu mai este blocat.',
+    reportTitle: 'Raportează-l pe {name}',
+    reportQuestion: 'Care este problema?',
+    reason: {
+      nickname: 'Poreclă nepotrivită',
+      chat: 'Mesaj în chat',
+      answers: 'Răspunsuri',
+      behaviour: 'Comportament',
+      other: 'Altceva',
+    },
+    reportSnapshot:
+      'Trimitem și ce se vede acum (numele și ultimele mesaje), ca să putem verifica. {name} nu va afla cine ești.',
+    alsoBlock: 'Blochează-l și pe {name}',
+    send: 'Trimite',
+    thanks: 'Mulțumim! Ne uităm.',
+    limit: 'Ai trimis multe rapoarte azi. Încearcă din nou mâine.',
   },
   stop: {
     title: 'STOP!',
@@ -359,6 +508,13 @@ export const ro: PartialDictionary = {
     next: 'Mai departe',
     start: 'Să începem',
     page: 'Pagina {n} din {total}',
+    languages:
+      'Kubi este disponibil în suedeză și română, iar alte limbi sunt pe drum. Schimbă limba din Setări.',
+    language: {
+      title: 'Alege limba',
+      body: 'O poți schimba oricând din Setări.',
+      continue: 'Continuă',
+    },
     card1: {
       title: 'O literă. Opt categorii.',
       body: 'Scrie câte un cuvânt pe categorie care începe cu litera – repede!',
@@ -603,6 +759,7 @@ export const ro: PartialDictionary = {
     language: 'Limbă',
     languageSv: 'Svenska',
     languageEn: 'English',
+    languageRo: 'Română',
     title: 'Setări',
     sectionProfile: 'Profil',
     sectionData: 'Datele tale',

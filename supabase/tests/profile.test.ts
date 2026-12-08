@@ -113,6 +113,12 @@ describe('update_profile (BJ-131)', () => {
     expect(await db.rpc(uid, 'ensure_profile', {})).toEqual(profile);
   });
 
+  it('accepts Romanian as the UI language (BJ-351)', async () => {
+    const uid = await anonymousUser();
+    const p = await update(uid, { settings: { uiLanguage: 'ro' } });
+    expect(p).toMatchObject({ settings: { uiLanguage: 'ro' } });
+  });
+
   it('leaves absent keys unchanged, merges settings and removes keys set to null', async () => {
     const uid = await anonymousUser();
     await update(uid, {

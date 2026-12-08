@@ -497,6 +497,13 @@ export const en: Dictionary = {
     next: 'Next',
     start: 'Get started',
     page: 'Page {n} of {total}',
+    languages:
+      'Kubi is available in Swedish and Romanian, with more languages on the way. Change language in Settings.',
+    language: {
+      title: 'Choose your language',
+      body: 'You can change it any time in Settings.',
+      continue: 'Continue',
+    },
     card1: {
       title: 'One letter. Eight categories.',
       body: 'Write one word per category starting with the letter – fast!',
@@ -739,6 +746,7 @@ export const en: Dictionary = {
     language: 'Language',
     languageSv: 'Svenska',
     languageEn: 'English',
+    languageRo: 'Română',
     title: 'Settings',
     sectionProfile: 'Profile',
     sectionData: 'Your data',

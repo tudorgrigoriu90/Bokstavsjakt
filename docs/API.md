@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 4`
+`PROTOCOL_VERSION = 5` (5: `uiLanguage` accepts `ro`)
 
 Version history:
 
@@ -157,7 +157,7 @@ interface ReviewGroup {
 // Added in BJ-113 (packages/protocol is the executable form of these shapes).
 interface ProfileSettings {
   // every key optional; unknown keys rejected
-  uiLanguage?: 'sv' | 'en';
+  uiLanguage?: 'sv' | 'en' | 'ro';
   sound?: boolean;
   music?: boolean;
   haptics?: boolean;

@@ -11,7 +11,7 @@ import { Button } from '../../components/Button';
 import { ListRow } from '../../components/ListRow';
 import { Text } from '../../components/Text';
 import { TextField } from '../../components/TextField';
-import { useLanguage, useT, type TKey } from '../../i18n';
+import { labelText, useLanguage, useT, type TKey } from '../../i18n';
 import { LimitNote } from '../../pro/LimitNote';
 import { useTheme } from '../../theme/useTheme';
 import type { PickerGroup, PickerItem } from './catalogue';
@@ -81,7 +81,7 @@ export function CustomCategoriesPanel({
   const message = (f: Failure): string =>
     f.problem === 'library'
       ? t(f.locked ? 'categories.custom.inPack' : 'categories.custom.inLibrary', {
-          name: f.item.name[language],
+          name: labelText(f.item.name, language),
         })
       : t(MESSAGES[f.problem]);
 
@@ -116,7 +116,9 @@ export function CustomCategoriesPanel({
           {failure.problem === 'library' && !failure.locked ? (
             <Button
               variant="link"
-              label={t('categories.custom.useLibrary', { name: failure.item.name[language] })}
+              label={t('categories.custom.useLibrary', {
+                name: labelText(failure.item.name, language),
+              })}
               onPress={() => {
                 onPickLibrary(failure.item);
                 setText('');

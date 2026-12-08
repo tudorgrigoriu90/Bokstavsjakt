@@ -6,13 +6,6 @@ export type Widen<T> = T extends string ? string : { -readonly [K in keyof T]: W
 /** The dictionary shape every language must implement exactly (keys from `sv`). */
 export type Dictionary = Widen<typeof sv>;
 
-/**
- * A dictionary that may lag behind `sv` (missing keys fall back at runtime) but never has keys
- * `sv` lacks. Used by languages that are not selectable yet (Romanian, OQ-38).
- */
-export type PartialDictionary = DeepPartial<Dictionary>;
-type DeepPartial<T> = { [K in keyof T]?: T[K] extends string ? string : DeepPartial<T[K]> };
-
 type Join<P extends string, K extends string> = P extends '' ? K : `${P}.${K}`;
 
 /** Dotted paths to string leaves. */

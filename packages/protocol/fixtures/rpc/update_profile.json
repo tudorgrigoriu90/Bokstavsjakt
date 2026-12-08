@@ -13,6 +13,11 @@
           "haptics": false,
           "reminderTime": null
         }
+      },
+      {
+        "settings": {
+          "uiLanguage": "ro"
+        }
       }
     ],
     "invalid": [
@@ -35,7 +40,7 @@
       },
       {
         "settings": {
-          "uiLanguage": "ro"
+          "uiLanguage": "de"
         }
       },
       {

@@ -1913,6 +1913,24 @@
 - **Tests (write first):** Vector tests for Romanian normalisation.
 - **Definition of Done:** §14.7
 
+### BJ-351 · Română as a UI language, chosen on the first screen
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 3 SP
+- **Status:** DONE
+- **Depends on:** BJ-290, BJ-133, BJ-250
+- **Requirements:** FR-162, FR-160, FR-001, FR-110
+- **Labels:** i18n, onboarding · **Track:** APP+DB+CORE
+- **Description:** As a Romanian-speaking player, I want to pick my language before the tutorial, so every screen is in a language I read (owner request 2026-12-08, OQ-52).
+- **Acceptance criteria:**
+  1. A fresh install opens on "Välj språk / Alege limba" (Svenska, Română) before the intro; the phone's language is suggested and the screen switches at once.
+  2. The first intro card says more languages are available and where to change them.
+  3. `ro.ts` has exactly the keys of `sv.ts`; Settings offers Svenska/Română; English stays hidden (OQ-61).
+  4. `ProfileSettings.uiLanguage` accepts `ro` (protocol 5) and `update_profile` stores it.
+  5. Content without Romanian text (categories, avatars, seasons, packs) shows the Romanian library name when the English names match, else English; quick phrases are translated.
+  6. Rooms are still played in Swedish (OQ-38); Romanian rooms are separate work.
+- **Tests (write first):** ro key parity, LanguageScreen and onboarding route tests, settings switch, protocol snapshot, SQL test for `uiLanguage: 'ro'`.
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E18 · Release and store
@@ -2620,7 +2638,7 @@ Every requirement ID in `docs/PRD.md` mapped to the stories that implement or ve
 | FR-152 | School licence purchase (per school per year) via an invoice or web che… | v2        | BJ-287                                         |
 | FR-160 | All UI strings are in i18n files (sv default, en second). No hard-coded… | 0, MVP    | BJ-119, BJ-330                                 |
 | FR-161 | Alphabets, letter pools, normalisation folding rules, dictionaries and…  | 0, v2     | BJ-104, BJ-290                                 |
-| FR-162 | Romanian (ț/ș/ă/â/î handling, a Romanian library) as the second market.  | v2        | BJ-290                                         |
+| FR-162 | Romanian (ț/ș/ă/â/î handling, a Romanian library) as the second market.  | v2        | BJ-290, BJ-351                                 |
 
 ### Non-functional requirements
 

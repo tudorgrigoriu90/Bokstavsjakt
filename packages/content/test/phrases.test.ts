@@ -20,7 +20,7 @@ describe('quick phrases (BJ-220, FR-081)', () => {
     );
   });
 
-  it.each(['sv', 'en'] as const)('has unique, short, clean %s texts', (lang) => {
+  it.each(['sv', 'en', 'ro'] as const)('has unique, short, clean %s texts', (lang) => {
     const texts = QUICK_PHRASES.map((p) => p.text[lang]);
     expect(new Set(texts).size).toBe(texts.length);
     for (const t of texts) {
@@ -33,6 +33,7 @@ describe('quick phrases (BJ-220, FR-081)', () => {
 
   it('looks phrases up by id', () => {
     expect(getQuickPhrase('snyggt')?.text.en).toBe('Nice one!');
+    expect(getQuickPhrase('snyggt')?.text.ro).toBe('Frumos!');
     expect(getQuickPhrase('nope')).toBeUndefined();
   });
 });

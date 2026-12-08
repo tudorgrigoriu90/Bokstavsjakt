@@ -6,38 +6,44 @@ import { deepFreeze, type Label } from './types';
  */
 export interface QuickPhrase {
   readonly id: string;
-  readonly text: Label;
+  /** Swedish, English and Romanian (BJ-351): phrases are app copy, not room-language content. */
+  readonly text: Label & { readonly ro: string };
 }
 
-const ROWS: readonly (readonly [string, string, string])[] = [
-  ['hej', 'Hej allihop! 👋', 'Hi everyone! 👋'],
-  ['lycka-till', 'Lycka till!', 'Good luck!'],
-  ['snyggt', 'Snyggt!', 'Nice one!'],
-  ['bra-ord', 'Bra ord!', 'Great word!'],
-  ['raknas-inte', 'Det där räknas inte 😅', "That doesn't count 😅"],
-  ['hur-tankte-du', 'Hur tänkte du där? 😄', 'What were you thinking? 😄'],
-  ['sa-nara', 'Så nära!', 'So close!'],
-  ['svar-bokstav', 'Vilken svår bokstav!', 'What a tricky letter!'],
-  ['kom-inte-pa', 'Jag kom inte på något…', 'My mind went blank…'],
-  ['skynda', 'Skynda på! ⏱️', 'Hurry up! ⏱️'],
-  ['vanta', 'Vänta lite!', 'Hold on a sec!'],
-  ['klar', 'Jag är klar!', "I'm done!"],
-  ['haha', 'Haha! 😂', 'Haha! 😂'],
-  ['imponerande', 'Imponerande! 💪', 'Impressive! 💪'],
-  ['tjuvkik', 'Tjuvkikade du? 👀', 'Were you peeking? 👀'],
-  ['forlat', 'Förlåt, mitt fel!', 'Sorry, my bad!'],
-  ['grattis', 'Grattis! 🎉', 'Congrats! 🎉'],
-  ['bra-spelat', 'Bra spelat!', 'Well played!'],
-  ['revansch', 'Jag vill ha revansch!', 'I want a rematch!'],
-  ['en-runda-till', 'En runda till?', 'One more round?'],
-  ['kort-paus', 'Kort paus?', 'Quick break?'],
-  ['tack', 'Tack för spelet!', 'Thanks for the game!'],
-  ['hej-da', 'Hej då! 👋', 'Bye! 👋'],
-  ['kul', 'Vad kul det här var!', 'That was fun!'],
+const ROWS: readonly (readonly [string, string, string, string])[] = [
+  ['hej', 'Hej allihop! 👋', 'Hi everyone! 👋', 'Salut tuturor! 👋'],
+  ['lycka-till', 'Lycka till!', 'Good luck!', 'Baftă!'],
+  ['snyggt', 'Snyggt!', 'Nice one!', 'Frumos!'],
+  ['bra-ord', 'Bra ord!', 'Great word!', 'Ce cuvânt bun!'],
+  ['raknas-inte', 'Det där räknas inte 😅', "That doesn't count 😅", 'Asta nu se pune 😅'],
+  [
+    'hur-tankte-du',
+    'Hur tänkte du där? 😄',
+    'What were you thinking? 😄',
+    'La ce te-ai gândit? 😄',
+  ],
+  ['sa-nara', 'Så nära!', 'So close!', 'Ce aproape!'],
+  ['svar-bokstav', 'Vilken svår bokstav!', 'What a tricky letter!', 'Ce literă grea!'],
+  ['kom-inte-pa', 'Jag kom inte på något…', 'My mind went blank…', 'Nu mi-a venit nimic…'],
+  ['skynda', 'Skynda på! ⏱️', 'Hurry up! ⏱️', 'Grăbește-te! ⏱️'],
+  ['vanta', 'Vänta lite!', 'Hold on a sec!', 'Stai puțin!'],
+  ['klar', 'Jag är klar!', "I'm done!", 'Am terminat!'],
+  ['haha', 'Haha! 😂', 'Haha! 😂', 'Haha! 😂'],
+  ['imponerande', 'Imponerande! 💪', 'Impressive! 💪', 'Impresionant! 💪'],
+  ['tjuvkik', 'Tjuvkikade du? 👀', 'Were you peeking? 👀', 'Ai tras cu ochiul? 👀'],
+  ['forlat', 'Förlåt, mitt fel!', 'Sorry, my bad!', 'Scuze, greșeala mea!'],
+  ['grattis', 'Grattis! 🎉', 'Congrats! 🎉', 'Felicitări! 🎉'],
+  ['bra-spelat', 'Bra spelat!', 'Well played!', 'Bine jucat!'],
+  ['revansch', 'Jag vill ha revansch!', 'I want a rematch!', 'Vreau revanșa!'],
+  ['en-runda-till', 'En runda till?', 'One more round?', 'Încă o rundă?'],
+  ['kort-paus', 'Kort paus?', 'Quick break?', 'O pauză scurtă?'],
+  ['tack', 'Tack för spelet!', 'Thanks for the game!', 'Mersi pentru joc!'],
+  ['hej-da', 'Hej då! 👋', 'Bye! 👋', 'Pa! 👋'],
+  ['kul', 'Vad kul det här var!', 'That was fun!', 'Ce distractiv a fost!'],
 ];
 
 export const QUICK_PHRASES: readonly QuickPhrase[] = deepFreeze(
-  ROWS.map(([id, sv, en]) => ({ id, text: { sv, en } })),
+  ROWS.map(([id, sv, en, ro]) => ({ id, text: { sv, en, ro } })),
 );
 
 export function getQuickPhrase(id: string): QuickPhrase | undefined {

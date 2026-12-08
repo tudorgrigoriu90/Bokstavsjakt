@@ -8,7 +8,7 @@ import { Screen } from '@/components/Screen';
 import { SegmentedControl } from '@/components/SegmentedControl';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
-import { useLanguage, useT } from '@/i18n';
+import { labelText, useLanguage, useT } from '@/i18n';
 import {
   randomSoloLetter,
   resolveSoloCategories,
@@ -73,7 +73,7 @@ function CategoryPicker({ onClose }: { onClose: () => void }) {
           return (
             <Pressable
               accessibilityRole="checkbox"
-              accessibilityLabel={item.name[language]}
+              accessibilityLabel={labelText(item.name, language)}
               accessibilityState={{ checked }}
               onPress={() => toggle(item.id)}
               style={{
@@ -88,7 +88,7 @@ function CategoryPicker({ onClose }: { onClose: () => void }) {
               <Text variant="bodyBold" importantForAccessibility="no">
                 {checked ? '☑' : '☐' /* i18n-ignore: checkbox glyph */}
               </Text>
-              <Text style={{ flex: 1 }}>{item.name[language]}</Text>
+              <Text style={{ flex: 1 }}>{labelText(item.name, language)}</Text>
             </Pressable>
           );
         }}
@@ -126,7 +126,9 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
         accessibilityLabel={t('solo.changeA11y', { count: categories.length })}
         onPress={() => setPickerOpen(true)}
       />
-      <Text color="textMuted">{categories.map((c) => c.name[language]).join(' · ')}</Text>
+      <Text color="textMuted">
+        {categories.map((c) => labelText(c.name, language)).join(' · ')}
+      </Text>
       <SegmentedControl<string>
         label={t('solo.time')}
         value={String(seconds)}

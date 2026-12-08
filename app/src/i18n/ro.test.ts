@@ -34,11 +34,11 @@ describe('en dictionary (FR-162 key parity)', () => {
   });
 });
 
-describe('ro dictionary (FR-162 key parity, lagging keys allowed until enabled)', () => {
+describe('ro dictionary (FR-162 key parity, BJ-351)', () => {
   const d = leaves(ro);
 
-  it('has no keys that sv lacks', () => {
-    expect([...d.keys()].filter((k) => !SV.has(k))).toEqual([]);
+  it('has exactly the keys of sv', () => {
+    expect([...d.keys()].sort()).toEqual([...SV.keys()].sort());
   });
 
   it('keeps every {placeholder} of the Swedish text and no text is empty', () => {
@@ -46,10 +46,6 @@ describe('ro dictionary (FR-162 key parity, lagging keys allowed until enabled)'
       expect([key, placeholders(text)]).toEqual([key, placeholders(SV.get(key) ?? '')]);
       expect([key, text.trim().length > 0]).toEqual([key, true]);
     }
-  });
-
-  it('translates most of sv (≥ 80 % of the keys)', () => {
-    expect(d.size / SV.size).toBeGreaterThanOrEqual(0.8);
   });
 });
 

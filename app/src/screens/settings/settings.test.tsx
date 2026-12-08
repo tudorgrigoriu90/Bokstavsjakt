@@ -40,10 +40,14 @@ describe('SettingsScreen', () => {
     }
   });
 
-  it('offers no language choice while Swedish is the only playable language', async () => {
+  it('switches between Svenska and Română at once, English stays hidden (BJ-351)', async () => {
     await renderSettings().done;
     expect(screen.queryByRole('radio', { name: 'English' })).toBeNull();
-    expect(screen.queryByRole('radio', { name: 'Svenska' })).toBeNull();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Română' }));
+    expect(useSettings.getState().language).toBe('ro');
+    expect(await screen.findByRole('header', { name: 'Setări' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Svenska' }));
+    expect(await screen.findByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();
   });
 
   it('toggles sound, music, haptics and reduce motion immediately', async () => {

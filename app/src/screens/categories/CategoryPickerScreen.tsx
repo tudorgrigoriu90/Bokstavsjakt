@@ -12,7 +12,7 @@ import { Sheet } from '../../components/Sheet';
 import { Text } from '../../components/Text';
 import { TextField } from '../../components/TextField';
 import { TopBar } from '../../components/TopBar';
-import { useLanguage, useT } from '../../i18n';
+import { labelText, useLanguage, useT } from '../../i18n';
 import { DownloadAppLink } from '../../pro/DownloadApp';
 import { LimitNote } from '../../pro/LimitNote';
 import { purchasesAvailable } from '../../pro/upsell';
@@ -112,8 +112,14 @@ export function CategoryPickerScreen({
   const atMax = count >= MAX_CATEGORIES;
   const tooFew = count < MIN_CATEGORIES;
 
-  const displayName = (c: Category) =>
-    c.custom || c.id === null ? c.name : (index.get(c.id)?.name[language] ?? c.name);
+  const themeTitle = (f: string) => {
+    const group = groups.find((g) => g.key === `theme:${f}`);
+    return group ? labelText(group.title, language) : f;
+  };
+  const displayName = (c: Category) => {
+    const item = c.custom || c.id === null ? undefined : index.get(c.id);
+    return item ? labelText(item.name, language) : c.name;
+  };
   // Selected categories this host cannot use (a draft or saved set from before a refund, a closed
   // season). Only judged once get_entitlements has answered; the server rejects them anyway.
   const isLocked = (c: Category) => entitlementsLoaded && c.id !== null && locked.has(c.id);
@@ -201,7 +207,7 @@ export function CategoryPickerScreen({
       ) : g.kind === 'season' ? (
         <Badge label={t('categories.season')} variant="override" />
       ) : null;
-    const title = g.title[language];
+    const title = labelText(g.title, language);
     const row = (
       <View
         style={{
@@ -254,7 +260,7 @@ export function CategoryPickerScreen({
       <Pressable
         key={item.id}
         accessibilityRole="checkbox"
-        accessibilityLabel={item.name[language]}
+        accessibilityLabel={labelText(item.name, language)}
         accessibilityState={{ checked, disabled }}
         accessibilityHint={disabled ? t('categories.max') : undefined}
         disabled={disabled}
@@ -271,7 +277,7 @@ export function CategoryPickerScreen({
         <Text variant="bodyBold" importantForAccessibility="no">
           {checked ? '☑' : '☐' /* i18n-ignore: checkbox glyph */}
         </Text>
-        <Text style={{ flex: 1 }}>{item.name[language]}</Text>
+        <Text style={{ flex: 1 }}>{labelText(item.name, language)}</Text>
       </Pressable>
     );
   };
@@ -299,7 +305,7 @@ export function CategoryPickerScreen({
                     ? t('categories.filter.packs')
                     : f === 'seasons'
                       ? t('categories.filter.seasons')
-                      : (groups.find((g) => g.key === `theme:${f}`)?.title[language] ?? f)
+                      : themeTitle(f)
               }
               selected={filter === f}
               onPress={() => setFilter(f)}
@@ -437,8 +443,8 @@ export function CategoryPickerScreen({
       </Screen>
       <Sheet
         visible={lockedGroup !== null}
-        title={lockedGroup?.title[language] ?? ''}
-        body={lockedGroup?.description?.[language]}
+        title={lockedGroup ? labelText(lockedGroup.title, language) : ''}
+        body={lockedGroup?.description ? labelText(lockedGroup.description, language) : undefined}
         onDismiss={() => setLockedGroup(null)}
         dismissLabel={t('common.close')}
         testID="locked-sheet"
@@ -448,7 +454,7 @@ export function CategoryPickerScreen({
         ) : null}
         {lockedGroup ? (
           <Text color="textMuted">
-            {lockedGroup.items.map((i) => i.name[language]).join(' · ')}
+            {lockedGroup.items.map((i) => labelText(i.name, language)).join(' · ')}
           </Text>
         ) : null}
         {lockedGroup?.kind === 'pack' ? (
