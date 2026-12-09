@@ -93,6 +93,11 @@ export function Answering({
             onLow={() => void haptic('warning')}
           />
           {online ? null : <Banner text={t('answering.offline')} testID="offline" />}
+          {snapshot.room.settings.language === 'ro' ? (
+            <Text variant="caption" color="textMuted" center testID="diacritics-hint">
+              {t('country.diacritics')}
+            </Text>
+          ) : null}
         </>
       }
       footer={

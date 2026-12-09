@@ -506,6 +506,11 @@ export const sv = {
     nowPlaying: 'Nu spelar du i {country}!',
     noticeBody: 'Dagens utmaning, säsonger och nya rum följer landet.',
     noticeHint: 'Tryck för att stänga',
+    room: '{flag} Spelas i {country}',
+    roomA11y: 'Rummet spelas i {country}',
+    otherRoom: 'Det här rummet är från {country}: bokstäver, kategorier och svar gäller där.',
+    diacritics: 'Diakritiska tecken behövs inte: ș = s, ț = t, ă = a.',
+    joinedOther: 'Rummet spelas i {country}.',
   },
   onboarding: {
     skip: 'Hoppa över',

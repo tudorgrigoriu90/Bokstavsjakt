@@ -502,6 +502,12 @@ export const en: Dictionary = {
     nowPlaying: "You're now playing in {country}!",
     noticeBody: 'The daily challenge, seasons and new rooms follow the country.',
     noticeHint: 'Tap to close',
+    room: '{flag} Played in {country}',
+    roomA11y: 'The room is played in {country}',
+    otherRoom:
+      "This room is from {country}: letters, categories and answers follow that country's rules.",
+    diacritics: 'Diacritics are optional: ș = s, ț = t, ă = a.',
+    joinedOther: 'This room is played in {country}.',
   },
   onboarding: {
     skip: 'Skip',

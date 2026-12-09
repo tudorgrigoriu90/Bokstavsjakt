@@ -2650,7 +2650,7 @@
 ### BJ-359 · Joining a room from another country
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-358
 - **Requirements:** FR-162
 - **Labels:** app · **Track:** APP

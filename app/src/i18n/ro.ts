@@ -513,6 +513,12 @@ export const ro: Dictionary = {
     nowPlaying: 'Acum joci în {country}!',
     noticeBody: 'Provocarea zilei, sezoanele și camerele noi urmează țara.',
     noticeHint: 'Atinge pentru a închide',
+    room: '{flag} Se joacă în {country}',
+    roomA11y: 'Camera se joacă în {country}',
+    otherRoom:
+      'Această cameră este din {country}: literele, categoriile și răspunsurile urmează regulile de acolo.',
+    diacritics: 'Diacriticele nu sunt obligatorii: ș = s, ț = t, ă = a.',
+    joinedOther: 'Camera se joacă în {country}.',
   },
   onboarding: {
     skip: 'Sari peste',

@@ -206,4 +206,20 @@ describe('useAnswers', () => {
     s.start(ROOM_ID, 'other', 2);
     expect(useAnswers.getState().answers).toEqual(['', '']);
   });
+
+  it('reminds that diacritics are optional in a Romanian room (BJ-359)', async () => {
+    const base = answering();
+    await render(
+      <Answering
+        snapshot={{
+          ...base,
+          room: { ...base.room, settings: { ...base.room.settings, language: 'ro' } },
+        }}
+        clockOffsetMs={0}
+      />,
+    );
+    expect(screen.getByTestId('diacritics-hint')).toBeOnTheScreen();
+    await show();
+    expect(screen.queryByTestId('diacritics-hint')).toBeNull();
+  });
 });

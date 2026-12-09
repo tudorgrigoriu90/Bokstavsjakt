@@ -17,7 +17,9 @@ import { TopBar } from '../../components/TopBar';
 import { errorMessage, useT } from '../../i18n';
 import { useConnectivity } from '../../stores/connectivity';
 import { useRoom } from '../../stores/room';
+import { useSettings } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
+import { countryName } from '../country/country';
 import { ErrorState, type ErrorStateParams } from '../errors/ErrorState';
 import { CodeInput } from './CodeInput';
 import { QrScanner } from './QrScanner';
@@ -103,7 +105,12 @@ export function JoinScreen({
       });
       useRoom.getState().receiveSnapshot(snapshot);
       track('room_joined', { source: sourceRef.current });
+      const roomLang = snapshot.room.settings.language;
       if (snapshot.room.state !== 'LOBBY') showToast(t('join.lateJoin'), 'info');
+      else if (roomLang !== useSettings.getState().gameLanguage) {
+        // A room from another country (BJ-359): the lobby explains more.
+        showToast(t('country.joinedOther', { country: countryName(t, roomLang) }), 'info');
+      }
       setPwOpen(false);
       router.replace(`/room/${snapshot.room.id}`);
     } catch (err) {

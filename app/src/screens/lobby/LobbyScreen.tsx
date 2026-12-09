@@ -23,6 +23,7 @@ import type { RoomData } from '../../realtime/roomReducer';
 import { useRoom } from '../../stores/room';
 import { useTheme } from '../../theme/useTheme';
 import { ChatPanel } from '../chat/ChatPanel';
+import { RoomCountry } from '../country/RoomCountry';
 import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
 import { InviteCard } from './InviteCard';
 import { COMPACT_ROW_HEIGHT, PlayerRow, ROW_HEIGHT } from './PlayerRow';
@@ -192,6 +193,7 @@ export function LobbyScreen({ data, reconnecting = false }: LobbyScreenProps) {
       ) : (
         <Text color="textMuted">{summary}</Text>
       )}
+      <RoomCountry language={room.settings.language} />
       <Text variant="h3" accessibilityRole="header">
         {t('lobby.players', { count: players.length, max: room.settings.maxPlayers })}
       </Text>

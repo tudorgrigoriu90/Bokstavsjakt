@@ -443,4 +443,28 @@ describe('Lobby moderation (BJ-158, FR-091/092)', () => {
     );
     expect(screen.queryByTestId('report-sheet')).toBeNull();
   });
+
+  it('shows the room country and explains a room from another country (BJ-359)', async () => {
+    await open(lobby());
+    expect(screen.getByLabelText('Rummet spelas i Sverige')).toBeOnTheScreen();
+    expect(screen.queryByText(/Det här rummet är från/)).toBeNull();
+    expect(screen.queryByText(/Diakritiska tecken/)).toBeNull();
+  });
+
+  it('a Romanian room tells a Swedish player and says diacritics are optional', async () => {
+    const base = lobby();
+    await open({
+      ...base,
+      room: { ...base.room, settings: { ...base.room.settings, language: 'ro' } },
+    });
+    expect(screen.getByLabelText('Rummet spelas i Rumänien')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Det här rummet är från Rumänien: bokstäver, kategorier och svar gäller där.',
+      ),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByText('Diakritiska tecken behövs inte: ș = s, ț = t, ă = a.'),
+    ).toBeOnTheScreen();
+  });
 });

@@ -277,4 +277,24 @@ describe('QR scan (BJ-157)', () => {
     expect(codeField().props.value).toBe('KX7P2M');
     expect(rpc).not.toHaveBeenCalled();
   });
+
+  it('tells the player when the room is from another country (BJ-359)', async () => {
+    const base = stateSnapshot('LOBBY', { round: null });
+    await open(() => ({
+      ...base,
+      room: { ...base.room, settings: { ...base.room.settings, language: 'ro' } },
+    }));
+    await typeCode('KX7P2M');
+    await fireEvent.press(joinButton());
+    expect(await screen.findByText('room')).toBeOnTheScreen();
+    expect(useToasts.getState().current?.text).toBe('Rummet spelas i Rumänien.');
+  });
+
+  it('says nothing for a room in the game country', async () => {
+    await open(() => stateSnapshot('LOBBY', { round: null }));
+    await typeCode('KX7P2M');
+    await fireEvent.press(joinButton());
+    expect(await screen.findByText('room')).toBeOnTheScreen();
+    expect(useToasts.getState().current).toBeNull();
+  });
 });
