@@ -20,6 +20,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "check:secrets:history": "node scripts/check-secrets.mjs --history",
+    "hooks:install": "git config core.hooksPath scripts/git-hooks",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:unused": "knip --no-progress",
     "audit:gate": "node scripts/audit-gate.mjs",

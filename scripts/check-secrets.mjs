@@ -2,6 +2,10 @@
 // Secret scan (NFR-SEC-6). Fails if anything that looks like a private credential is in the
 // working tree. Public client keys (Supabase publishable/anon key, PostHog project key) are fine.
 // A line can opt out with the marker `secret-scan:allow` plus a reason.
+//
+//   node scripts/check-secrets.mjs            the working tree (npm run verify)
+//   node scripts/check-secrets.mjs --staged   the staged files (pre-commit hook, BJ-346)
+//   node scripts/check-secrets.mjs --history  every commit on every branch (weekly CI, BJ-346)
 import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -47,24 +51,109 @@ function jwtRole(payload) {
   }
 }
 
-/** Returns "file:line  kind" findings for one file's text. */
-export function scanText(file, text) {
-  const findings = [];
-  if (text.includes('\0')) return findings; // binary
-  text.split('\n').forEach((line, i) => {
-    if (line.includes('secret-scan:allow')) return;
-    for (const [name, re] of PATTERNS) {
-      if (re.test(line)) findings.push(`${file}:${i + 1}  ${name}`);
-    }
-    for (const m of line.matchAll(JWT)) {
-      const role = jwtRole(m[1]);
-      if (role && role !== 'anon') findings.push(`${file}:${i + 1}  JWT with role "${role}"`);
-    }
-  });
-  return findings;
+/** The kinds of secret one line looks like (none for an opted-out line). */
+function lineKinds(line) {
+  if (line.includes('secret-scan:allow')) return [];
+  const kinds = PATTERNS.filter(([, re]) => re.test(line)).map(([name]) => name);
+  for (const m of line.matchAll(JWT)) {
+    const role = jwtRole(m[1]);
+    if (role && role !== 'anon') kinds.push(`JWT with role "${role}"`);
+  }
+  return kinds;
 }
 
-function main() {
+/** Returns "file:line  kind" findings for one file's text. */
+export function scanText(file, text) {
+  if (text.includes('\0')) return []; // binary
+  return text
+    .split('\n')
+    .flatMap((line, i) => lineKinds(line).map((k) => `${file}:${i + 1}  ${k}`));
+}
+
+function git(cwd, args) {
+  return execFileSync('git', args, { cwd, maxBuffer: 1 << 30 });
+}
+
+/** Findings in the staged version of each added or changed file (what the commit will hold). */
+export function scanStaged(cwd = process.cwd()) {
+  const files = git(cwd, ['diff', '--cached', '--name-only', '-z', '--diff-filter=ACMR'])
+    .toString()
+    .split('\0')
+    .filter(Boolean);
+  return files.flatMap((file) => {
+    const kind = sensitivePath(file);
+    const byName = kind ? [`${file}  ${kind} (must not be committed)`] : [];
+    return [...byName, ...scanText(file, git(cwd, ['show', `:${file}`]).toString('utf8'))];
+  });
+}
+
+/**
+ * Findings in a `git log -p -U0 --format='commit %H'` text: each added line, and each file added
+ * or changed under a credential file name. Reported as "<commit> file:line  kind".
+ */
+export function parseHistory(log) {
+  const findings = new Set();
+  let commit = '';
+  let file = '';
+  let pending = null; // a credential file name seen in a diff header, unless it is deleted
+  let line = 0;
+  const flush = () => {
+    if (pending) findings.add(pending);
+    pending = null;
+  };
+  for (const text of log.split('\n')) {
+    if (text.startsWith('commit ')) {
+      flush();
+      commit = text.slice(7, 17);
+    } else if (text.startsWith('diff --git ')) {
+      flush();
+      file = text.slice(text.lastIndexOf(' b/') + 3);
+      const kind = sensitivePath(file);
+      if (kind) pending = `${commit} ${file}  ${kind} (must not be committed)`;
+    } else if (text.startsWith('deleted file mode')) {
+      pending = null;
+    } else if (text.startsWith('@@ ')) {
+      line = Number(/\+(\d+)/.exec(text)?.[1] ?? 0);
+    } else if (text.startsWith('+') && !text.startsWith('+++ ')) {
+      for (const kind of lineKinds(text.slice(1)))
+        findings.add(`${commit} ${file}:${line}  ${kind}`);
+      line += 1;
+    }
+  }
+  flush();
+  return [...findings];
+}
+
+/** Reviewed history findings (scripts/secret-history-allow.txt); a line needs a "# reason". */
+export function parseAllowList(text) {
+  return new Set(
+    text
+      .split('\n')
+      .map((line) => /^([^#].*?)\s+#\s*\S/.exec(line)?.[1]?.trim())
+      .filter(Boolean),
+  );
+}
+
+export function notAllowed(findings, allow) {
+  return findings.filter((f) => !allow.has(f));
+}
+
+/** Findings in every commit reachable from any ref. */
+export function scanHistory(cwd = process.cwd()) {
+  const log = git(cwd, [
+    'log',
+    '--all',
+    '-p',
+    '-U0',
+    '--no-color',
+    '--no-renames',
+    '--no-ext-diff',
+    '--format=commit %H',
+  ]).toString('utf8');
+  return parseHistory(log);
+}
+
+function scanWorkingTree() {
   const files = execFileSync('git', [
     'ls-files',
     '--cached',
@@ -86,11 +175,33 @@ function main() {
       // deleted in the working tree
     }
   }
+  return { findings, scope: `${files.length} files` };
+}
+
+function main() {
+  const mode = process.argv[2];
+  const { findings, scope } =
+    mode === '--staged'
+      ? { findings: scanStaged(), scope: 'staged files' }
+      : mode === '--history'
+        ? {
+            findings: notAllowed(
+              scanHistory(),
+              parseAllowList(
+                readFileSync(new URL('./secret-history-allow.txt', import.meta.url), 'utf8'),
+              ),
+            ),
+            scope: 'git history',
+          }
+        : scanWorkingTree();
   if (findings.length) {
     console.error('Possible secrets found (NFR-SEC-6):\n' + findings.join('\n'));
+    if (mode === '--history') {
+      console.error('A secret in the history is leaked: rotate it first, then rewrite history.');
+    }
     process.exit(1);
   }
-  console.log(`secret scan: ${files.length} files clean`);
+  console.log(`secret scan: ${scope} clean`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

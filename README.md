@@ -34,8 +34,12 @@ families and classes. Expo (React Native) + Supabase, built to run at ≈ $0/mon
 
 ```bash
 npm ci
-npm run verify   # the quality gate: format, lint (0 warnings), types, secrets, i18n, knip, tests
+npm run hooks:install   # once per clone: the pre-commit hook refuses staged secrets (BJ-346)
+npm run verify          # the quality gate: format, lint (0 warnings), types, secrets, i18n, knip, tests
 ```
+
+`npm run check:secrets:history` scans every commit; CI also runs it weekly
+(`.github/workflows/secret-history.yml`).
 
 Rules (PRD §14): TDD, trunk-based on `main`, one backlog story per push, commit subject starts
 with the story key (`BJ-123: …`), CI must be green before the next story.

@@ -1,0 +1,5 @@
+#!/bin/sh
+# BJ-346: refuse a commit whose staged files hold something that looks like a secret.
+# Install once per clone: npm run hooks:install  (sets core.hooksPath; no dependencies).
+# Skip only for a reviewed false positive: mark the line with `secret-scan:allow <reason>`.
+exec node scripts/check-secrets.mjs --staged

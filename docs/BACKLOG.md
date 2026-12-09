@@ -2242,7 +2242,7 @@
 ### BJ-346 · Secret scan before commit and over the git history
 
 - **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-316
 - **Requirements:** NFR-SEC-6
 - **Labels:** security, ci · **Track:** ORCH
