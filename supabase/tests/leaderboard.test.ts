@@ -46,13 +46,9 @@ async function play(uid: string, answers: string[]) {
   return date;
 }
 const board = (uid: string, date: string) => db.rpc<Board>(uid, 'get_daily_leaderboard', { date });
-/** The opt-in setting (OQ-54: not in the v1 update_profile contract yet, so set directly). */
+/** The opt-in setting, through update_profile like the app (BJ-349); null removes the key. */
 const optIn = (uid: string, on: boolean | null = true) =>
-  db.sql(
-    `update profiles set settings = case when $2::boolean is null then settings - 'friendsLeaderboard'
-       else jsonb_set(settings, '{friendsLeaderboard}', to_jsonb($2::boolean)) end where id = $1`,
-    [uid, on],
-  );
+  db.rpc(uid, 'update_profile', { settings: { friendsLeaderboard: on } });
 
 async function shareRoom(host: string, ...guests: string[]) {
   const s = await db.rpc<{ room: { code: string } }>(host, 'create_room', { settings: {} });

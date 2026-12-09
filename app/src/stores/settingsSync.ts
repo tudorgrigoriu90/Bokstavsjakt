@@ -10,7 +10,7 @@ export type ServerSettings = NonNullable<RpcRequest<'update_profile'>['settings'
 /**
  * Keeps `profiles.settings` (server) in step with the device settings (FR-110, BJ-250).
  *
- * - Synced: UI language, game country, sound, music, haptics, analytics consent, chat default and the reminder
+ * - Synced: UI language, game country, friends leaderboard opt-in, sound, music, haptics, analytics consent, chat default and the reminder
  *   time (`null` while the reminder is off). Theme and reduce motion stay device-local; so does
  *   turning the reminder on, because the OS permission is per device (FR-100).
  * - When the session becomes ready: a stored server copy (e.g. after a reinstall) is applied
@@ -28,6 +28,7 @@ export function toServerSettings(s: SettingsData): ServerSettings {
     haptics: s.haptics,
     chatDefault: s.chatDefault,
     reminderTime: s.reminderEnabled ? s.reminderTime : null,
+    friendsLeaderboard: s.friendsLeaderboard,
   };
   if (s.analyticsConsent !== null) out.analyticsConsent = s.analyticsConsent;
   return out;
@@ -51,6 +52,7 @@ export function settingsFromServer(raw: Record<string, unknown>): Partial<Settin
   if (v.haptics !== undefined) out.haptics = v.haptics;
   if (v.analyticsConsent !== undefined) out.analyticsConsent = v.analyticsConsent;
   if (v.chatDefault) out.chatDefault = v.chatDefault;
+  if (v.friendsLeaderboard !== undefined) out.friendsLeaderboard = v.friendsLeaderboard;
   if (v.reminderTime) out.reminderTime = v.reminderTime;
   return out;
 }

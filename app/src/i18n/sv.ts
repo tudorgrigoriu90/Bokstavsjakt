@@ -608,7 +608,10 @@ export const sv = {
     shareStreak_other: '{count} dagar i rad',
     leaderboard: 'Topplista',
     tab: { friends: 'Vänner' },
-    friends: { empty: 'Inga vänner här än. Spela ett rum så dyker de upp.' },
+    friends: {
+      empty: 'Inga vänner här än. Spela ett rum så dyker de upp.',
+      off: 'Slå på Vänlista i dagens utmaning under Inställningar för att jämföra dig med dem du har spelat med.',
+    },
     board: {
       rowA11y: 'Plats {rank}, {name}, {points} poäng',
       you: '{name} (du)',
@@ -806,6 +809,9 @@ export const sv = {
     minutesLater: 'En kvart senare',
     analytics: 'Anonym statistik',
     analyticsHelp: 'Hjälper oss förbättra appen. Inga svar eller smeknamn skickas.',
+    friendsLeaderboard: 'Vänlista i dagens utmaning',
+    friendsLeaderboardHelp:
+      'Jämför dig med dem du har spelat med de senaste 30 dagarna. Bara spelare som också har slagit på det syns. Stänger du av tas du bort ur deras listor.',
     blockedPlayers: 'Blockerade spelare',
     blockedEmpty: 'Du har inte blockerat någon.',
     blockedKindBlock: 'Blockerad',

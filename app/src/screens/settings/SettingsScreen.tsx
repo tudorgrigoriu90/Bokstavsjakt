@@ -212,6 +212,12 @@ export function SettingsScreen({
         value={s.analyticsConsent === true}
         onChange={(analyticsConsent) => s.update({ analyticsConsent })}
       />
+      <ToggleRow
+        label={t('settings.friendsLeaderboard')}
+        help={t('settings.friendsLeaderboardHelp')}
+        value={s.friendsLeaderboard}
+        onChange={(friendsLeaderboard) => s.update({ friendsLeaderboard })}
+      />
       <ListRow label={t('settings.blockedPlayers')} onPress={onOpenBlocked} />
       <ListRow label={t('settings.about')} onPress={onOpenAbout} />
       <ListRow

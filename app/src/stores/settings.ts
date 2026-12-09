@@ -49,6 +49,8 @@ export interface SettingsData {
   reminderTime: string;
   /** Analytics / crash-reporting consent (ADR-0008): `null` = not asked yet, treated as no. */
   analyticsConsent: boolean | null;
+  /** Friends list on the daily leaderboard (FR-072, BJ-349): opt-in, so off by default. */
+  friendsLeaderboard: boolean;
 }
 
 /**
@@ -77,6 +79,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   reminderEnabled: false,
   reminderTime: '18:00',
   analyticsConsent: null,
+  friendsLeaderboard: false,
 };
 
 const DATA_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof SettingsData)[];

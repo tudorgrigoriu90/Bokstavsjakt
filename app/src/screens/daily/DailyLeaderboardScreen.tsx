@@ -78,6 +78,7 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [tab, setTab] = useState<Tab>('country');
   const [lang] = useState(() => useSettings.getState().gameLanguage);
+  const friendsOn = useSettings((s) => s.friendsLeaderboard);
   const [date] = useState(() => gameDate(new Date(now()), lang));
 
   const fetchBoard = useCallback(() => {
@@ -109,7 +110,10 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
     const { board } = load;
     const rows = tab === 'country' ? board.top : board.friends;
     const listed = rows.some((r) => r.userId === myId);
-    const empty = tab === 'country' ? t('daily.board.empty') : t('daily.friends.empty');
+    const empty =
+      tab === 'country'
+        ? t('daily.board.empty')
+        : t(friendsOn ? 'daily.friends.empty' : 'daily.friends.off');
     body = (
       <View style={{ flex: 1 }}>
         <FlatList

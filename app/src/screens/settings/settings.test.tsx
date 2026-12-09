@@ -308,4 +308,14 @@ describe('BlockedScreen', () => {
     expect(useSettings.getState()).toMatchObject({ gameLanguage: 'ro', language: 'sv' });
     expect(useCountryNotice.getState().shown).toBe('ro');
   });
+
+  it('turns the friends leaderboard on and off, off by default (BJ-349)', async () => {
+    await renderSettings().done;
+    const toggle = screen.getByRole('switch', { name: 'Vänlista i dagens utmaning' });
+    expect(toggle).not.toBeChecked();
+    await fireEvent(toggle, 'valueChange', true);
+    expect(useSettings.getState().friendsLeaderboard).toBe(true);
+    await fireEvent(toggle, 'valueChange', false);
+    expect(useSettings.getState().friendsLeaderboard).toBe(false);
+  });
 });

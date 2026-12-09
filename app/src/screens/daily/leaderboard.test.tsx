@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
@@ -59,6 +59,7 @@ describe('DailyLeaderboardScreen', () => {
   });
 
   it('switches to friends, and explains when there are none', async () => {
+    useSettings.setState({ friendsLeaderboard: true });
     await render(<DailyLeaderboardScreen onBack={jest.fn()} now={NOW} />);
     await fireEvent.press(await screen.findByRole('radio', { name: 'Vänner' }));
     expect(screen.getByLabelText('Plats 3, Ugglan, 98 poäng')).toBeOnTheScreen();
@@ -105,5 +106,17 @@ describe('DailyLeaderboardScreen', () => {
     // 23:30 in Stockholm is already the next day in Bucharest.
     expect(asked).toEqual([{ date: '2026-12-02', lang: 'ro' }]);
     expect(screen.getByRole('radio', { name: 'Rumänien' })).toBeChecked();
+  });
+
+  it('points to Settings when the friends list is off, and is empty-but-on otherwise (BJ-349)', async () => {
+    serve({ top: TOP, me: MINE, friends: [] });
+    await render(<DailyLeaderboardScreen onBack={jest.fn()} now={NOW} />);
+    await screen.findByLabelText('Plats 1, Spelare 1, 100 poäng');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Vänner' }));
+    expect(screen.getByText(/Slå på Vänlista i dagens utmaning/)).toBeOnTheScreen();
+    await act(() => useSettings.setState({ friendsLeaderboard: true }));
+    expect(
+      screen.getByText('Inga vänner här än. Spela ett rum så dyker de upp.'),
+    ).toBeOnTheScreen();
   });
 });

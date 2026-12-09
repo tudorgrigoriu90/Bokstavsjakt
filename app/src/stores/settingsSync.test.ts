@@ -44,6 +44,14 @@ describe('settingsFromServer', () => {
     expect(settingsFromServer({ reminderTime: null })).toEqual({});
   });
 
+  it('syncs the friends leaderboard opt-in (BJ-349)', () => {
+    expect(settingsFromServer({ friendsLeaderboard: true })).toEqual({ friendsLeaderboard: true });
+    expect(settingsFromServer({ friendsLeaderboard: 'yes' })).toEqual({});
+    expect(
+      toServerSettings({ ...DEFAULT_SETTINGS, friendsLeaderboard: true }).friendsLeaderboard,
+    ).toBe(true);
+  });
+
   it('syncs the game country (BJ-358, OQ-70)', () => {
     expect(settingsFromServer({ gameLanguage: 'ro' })).toEqual({ gameLanguage: 'ro' });
     expect(settingsFromServer({ gameLanguage: 'de' })).toEqual({});
@@ -54,6 +62,7 @@ describe('settingsFromServer', () => {
     expect(SERVER_DEFAULTS).toEqual({
       uiLanguage: 'sv',
       gameLanguage: 'sv',
+      friendsLeaderboard: false,
       sound: true,
       music: false,
       haptics: true,

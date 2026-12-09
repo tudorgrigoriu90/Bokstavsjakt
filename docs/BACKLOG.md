@@ -2515,7 +2515,7 @@
 ### BJ-349 · Friends leaderboard opt-in in settings
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-214
 - **Requirements:** FR-072
 - **Labels:** daily, privacy · **Track:** CORE+DB+APP

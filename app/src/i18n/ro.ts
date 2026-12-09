@@ -616,7 +616,10 @@ export const ro: Dictionary = {
     shareStreak_other: '{count} zile la rând',
     leaderboard: 'Clasament',
     tab: { friends: 'Prieteni' },
-    friends: { empty: 'Niciun prieten aici încă. Joacă într-o cameră și vor apărea.' },
+    friends: {
+      empty: 'Niciun prieten aici încă. Joacă într-o cameră și vor apărea.',
+      off: 'Activează Prieteni în clasamentul zilei din Setări ca să te compari cu cei cu care ai jucat.',
+    },
     board: {
       rowA11y: 'Locul {rank}, {name}, {points} puncte',
       you: '{name} (tu)',
@@ -817,6 +820,9 @@ export const ro: Dictionary = {
     minutesLater: 'Cu un sfert de oră mai târziu',
     analytics: 'Statistici anonime',
     analyticsHelp: 'Ne ajută să îmbunătățim aplicația. Nu se trimit răspunsuri sau porecle.',
+    friendsLeaderboard: 'Prieteni în clasamentul zilei',
+    friendsLeaderboardHelp:
+      'Compară-te cu cei cu care ai jucat în ultimele 30 de zile. Apar doar jucătorii care au activat și ei opțiunea. Dacă o dezactivezi, ești eliminat din listele lor.',
     blockedPlayers: 'Jucători blocați',
     blockedEmpty: 'Nu ai blocat pe nimeni.',
     blockedKindBlock: 'Blocat',

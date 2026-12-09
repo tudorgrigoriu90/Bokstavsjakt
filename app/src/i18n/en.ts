@@ -605,7 +605,10 @@ export const en: Dictionary = {
     shareStreak_other: '{count} days in a row',
     leaderboard: 'Leaderboard',
     tab: { friends: 'Friends' },
-    friends: { empty: "No friends here yet. Play a room and they'll appear." },
+    friends: {
+      empty: "No friends here yet. Play a room and they'll appear.",
+      off: 'Turn on Friends on the daily leaderboard in Settings to compare yourself with people you have played with.',
+    },
     board: {
       rowA11y: 'Rank {rank}, {name}, {points} points',
       you: '{name} (you)',
@@ -804,6 +807,9 @@ export const en: Dictionary = {
     minutesLater: 'Fifteen minutes later',
     analytics: 'Anonymous statistics',
     analyticsHelp: 'Helps us improve the app. No answers or nicknames are sent.',
+    friendsLeaderboard: 'Friends on the daily leaderboard',
+    friendsLeaderboardHelp:
+      'Compare yourself with people you have played with in the last 30 days. Only players who also turned this on are shown. Turning it off removes you from their lists.',
     blockedPlayers: 'Blocked players',
     blockedEmpty: "You haven't blocked anyone.",
     blockedKindBlock: 'Blocked',
