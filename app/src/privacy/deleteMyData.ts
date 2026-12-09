@@ -24,25 +24,35 @@ function resettable<T>(store: StoreApi<T>): () => void {
 }
 
 /**
- * Every store that can hold something about the player. A new store with player data must be
- * added here. Entitlements reset themselves when the
- * session's user id goes to null (BJ-262); connectivity and toasts hold nothing personal.
+ * Stores that belong to the signed-in player rather than the device. Cleared when the phone
+ * switches to another player (Google sign-in, BJ-137). Entitlements reset themselves when the
+ * session's user id changes (BJ-262); connectivity and toasts hold nothing personal.
  */
-const PLAYER_STORES: readonly (() => void)[] = [
-  resettable(useSettings),
-  resettable(useOnboarding),
+const ACCOUNT_STORES: readonly (() => void)[] = [
   resettable(useAnalyticsId),
   resettable(useAnswers),
   resettable(useDailyDraft),
   resettable(useDailyStatus),
   resettable(useStatsCache),
-  resettable(useSolo),
   resettable(useGameHistory),
   resettable(useRoom),
   resettable(useRoomDraft),
   resettable(usePendingInvite),
   resettable(useRecentRooms),
 ];
+
+/** Every store that can hold something about the player. A new store with player data must be
+ * added here (or to ACCOUNT_STORES). */
+const PLAYER_STORES: readonly (() => void)[] = [
+  resettable(useSettings),
+  resettable(useOnboarding),
+  resettable(useSolo),
+  ...ACCOUNT_STORES,
+];
+
+export function resetAccountStores(): void {
+  for (const reset of ACCOUNT_STORES) reset();
+}
 
 /**
  * Clears the device (BJ-251 AC4): every store back to its first-launch state, the Supabase

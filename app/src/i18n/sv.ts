@@ -497,6 +497,27 @@ export const sv = {
       body_other: '{count} säsongskategorier, gratis för alla till {to}.',
     },
   },
+  account: {
+    section: 'Konto',
+    help: 'Koppla ett Google-konto så följer Pro och statistik med till en ny telefon.',
+    link: 'Koppla Google-konto',
+    signIn: 'Logga in med Google',
+    linked: 'Kopplat till Google ✓',
+    linkedHelp: 'Logga in med samma Google-konto på en ny telefon så är allt kvar.',
+    signInTitle: 'Logga in med Google?',
+    signInBody:
+      'Telefonen byter till spelaren som är kopplad till Google-kontot. Det du har spelat här utan koppling stannar på det gamla kontot.',
+    signInConfirm: 'Logga in',
+    finishing: 'Ansluter till Google…',
+    result: {
+      linked: 'Google-kontot är kopplat.',
+      signedIn: 'Inloggad med Google.',
+      cancelled: 'Avbrutet.',
+      alreadyLinked:
+        'Det Google-kontot hör redan till en annan spelare. Välj "Logga in med Google".',
+      failed: 'Det gick inte att ansluta till Google. Försök igen.',
+    },
+  },
   country: {
     name: { sv: 'Sverige', ro: 'Rumänien' },
     title: 'Välj land',

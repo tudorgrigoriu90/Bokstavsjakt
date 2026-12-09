@@ -493,6 +493,28 @@ export const en: Dictionary = {
       body_other: '{count} seasonal categories, free for everyone until {to}.',
     },
   },
+  account: {
+    section: 'Account',
+    help: 'Link a Google account so Pro and stats follow you to a new phone.',
+    link: 'Link Google account',
+    signIn: 'Sign in with Google',
+    linked: 'Linked to Google ✓',
+    linkedHelp:
+      'Sign in with the same Google account on a new phone and everything is still there.',
+    signInTitle: 'Sign in with Google?',
+    signInBody:
+      'This phone switches to the player linked to the Google account. What you played here without linking stays with the old account.',
+    signInConfirm: 'Sign in',
+    finishing: 'Connecting to Google…',
+    result: {
+      linked: 'Your Google account is linked.',
+      signedIn: 'Signed in with Google.',
+      cancelled: 'Cancelled.',
+      alreadyLinked:
+        'That Google account already belongs to another player. Choose "Sign in with Google".',
+      failed: 'Could not connect to Google. Try again.',
+    },
+  },
   country: {
     name: { sv: 'Sweden', ro: 'Romania' },
     title: 'Choose country',

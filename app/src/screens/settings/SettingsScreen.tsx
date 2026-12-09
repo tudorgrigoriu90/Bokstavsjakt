@@ -25,6 +25,7 @@ import { ProBadgeToggle } from './ProBadgeToggle';
 import { getAppInfo } from '@/config/appInfo';
 import { openExternal } from '@/lib/openExternal';
 import { useFeatureFlag } from '@/version/appVersion';
+import { GoogleAccountSection } from '@/account/GoogleAccountSection';
 
 import { ReminderTimeDialog } from './ReminderTimeDialog';
 
@@ -58,6 +59,7 @@ export function SettingsScreen({
 }: SettingsScreenProps) {
   const t = useT();
   const freeChat = useFeatureFlag('freeTextChat');
+  const googleLinking = useFeatureFlag('googleLinking');
   // Store UGC policies want the support address reachable from Settings (FR-095, BJ-235).
   const contactEmail = getAppInfo().contactEmail;
   const s = useSettings();
@@ -96,6 +98,7 @@ export function SettingsScreen({
         disabled={!onEditProfile}
       />
       <ProBadgeToggle />
+      {googleLinking ? <GoogleAccountSection /> : null}
 
       <SectionHeader title={t('settings.sectionData')} />
       <ListRow

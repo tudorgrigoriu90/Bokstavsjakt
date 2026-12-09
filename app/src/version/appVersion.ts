@@ -67,6 +67,8 @@ export const FLAG_DEFAULTS = {
   publicRooms: false,
   freeTextChat: true,
   seasonalOverride: false,
+  // Off until the Google provider is set up in Supabase Auth (BJ-137, OQ-73).
+  googleLinking: false,
 } as const;
 
 export type FeatureFlag = keyof typeof FLAG_DEFAULTS;

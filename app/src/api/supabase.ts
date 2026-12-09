@@ -27,6 +27,8 @@ export function createSupabase(
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false,
+      // Google linking returns `?code=` to the app (BJ-137): the PKCE flow needs no URL fragment.
+      flowType: 'pkce',
     },
     global: {
       headers: { 'x-app-version': appVersion },

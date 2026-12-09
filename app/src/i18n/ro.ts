@@ -504,6 +504,26 @@ export const ro: Dictionary = {
       body_other: '{count} categorii de sezon, gratuite pentru toți până pe {to}.',
     },
   },
+  account: {
+    section: 'Cont',
+    help: 'Conectează un cont Google ca Pro și statisticile să te urmeze pe un telefon nou.',
+    link: 'Conectează contul Google',
+    signIn: 'Intră cu Google',
+    linked: 'Conectat la Google ✓',
+    linkedHelp: 'Intră cu același cont Google pe un telefon nou și totul e acolo.',
+    signInTitle: 'Intri cu Google?',
+    signInBody:
+      'Telefonul trece la jucătorul conectat la contul Google. Ce ai jucat aici fără conectare rămâne la contul vechi.',
+    signInConfirm: 'Intră',
+    finishing: 'Se conectează la Google…',
+    result: {
+      linked: 'Contul Google e conectat.',
+      signedIn: 'Ai intrat cu Google.',
+      cancelled: 'Anulat.',
+      alreadyLinked: 'Contul Google aparține deja altui jucător. Alege „Intră cu Google”.',
+      failed: 'Nu s-a putut conecta la Google. Încearcă din nou.',
+    },
+  },
   country: {
     name: { sv: 'Suedia', ro: 'România' },
     title: 'Alege țara',

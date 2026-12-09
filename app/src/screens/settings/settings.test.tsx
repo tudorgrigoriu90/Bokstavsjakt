@@ -101,6 +101,16 @@ describe('SettingsScreen', () => {
     resetAppVersionForTests();
   });
 
+  it('shows the Google account section only while googleLinking is on (BJ-137)', async () => {
+    fakeSupabase({}, { session: true });
+    await renderSettings().done;
+    expect(screen.queryByText('Konto')).toBeNull();
+    useAppVersion.setState({ flags: { googleLinking: true } });
+    await renderSettings().done;
+    expect(await screen.findByRole('button', { name: 'Koppla Google-konto' })).toBeOnTheScreen();
+    resetAppVersionForTests();
+  });
+
   it('offers free chat as chat default only from 13 years', async () => {
     const { done } = renderSettings();
     await done;

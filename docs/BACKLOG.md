@@ -572,7 +572,7 @@
 ### BJ-137 · Optional Google account linking (keeps Pro and stats)
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-130
 - **Requirements:** FR-004
 - **Labels:** app, backend · **Track:** APP+DB
