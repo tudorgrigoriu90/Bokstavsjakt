@@ -11,9 +11,12 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { errorMessage, useT } from '@/i18n';
-import { stockholmDate } from '@/lib/time';
+import { gameDate } from '@/lib/time';
 import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
+
+import { countryName } from '../country/country';
 
 export interface DailyLeaderboardScreenProps {
   onBack: () => void;
@@ -25,7 +28,7 @@ type Load =
   | { status: 'error'; code: ApiErrorCode }
   | { status: 'ready'; board: DailyLeaderboard };
 
-type Tab = 'sweden' | 'friends';
+type Tab = 'country' | 'friends';
 
 function Row({ r, mine, pinned = false }: { r: LeaderboardRow; mine: boolean; pinned?: boolean }) {
   const t = useT();
@@ -65,7 +68,7 @@ function Row({ r, mine, pinned = false }: { r: LeaderboardRow; mine: boolean; pi
 }
 
 /**
- * Topplista (FR-072, docs/design/13): today's top 100 for Sweden or my friends (opt-in, OQ-27),
+ * Topplista (FR-072, docs/design/13): today's top 100 of the game country (OQ-70) or my friends (opt-in, OQ-27),
  * nickname and avatar only, with my own rank pinned at the bottom when it is outside the list.
  */
 export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderboardScreenProps) {
@@ -73,15 +76,16 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
   const { spacing } = useTheme();
   const myId = useSession((s) => s.userId);
   const [load, setLoad] = useState<Load>({ status: 'loading' });
-  const [tab, setTab] = useState<Tab>('sweden');
-  const [date] = useState(() => stockholmDate(new Date(now())));
+  const [tab, setTab] = useState<Tab>('country');
+  const [lang] = useState(() => useSettings.getState().gameLanguage);
+  const [date] = useState(() => gameDate(new Date(now()), lang));
 
   const fetchBoard = useCallback(() => {
-    getDailyLeaderboard(date).then(
+    getDailyLeaderboard(date, lang).then(
       (board) => setLoad({ status: 'ready', board }),
       (err: unknown) => setLoad({ status: 'error', code: toApiError(err).code }),
     );
-  }, [date]);
+  }, [date, lang]);
   useEffect(fetchBoard, [fetchBoard]);
 
   let body;
@@ -103,9 +107,9 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
     );
   } else {
     const { board } = load;
-    const rows = tab === 'sweden' ? board.top : board.friends;
+    const rows = tab === 'country' ? board.top : board.friends;
     const listed = rows.some((r) => r.userId === myId);
-    const empty = tab === 'sweden' ? t('daily.board.empty') : t('daily.friends.empty');
+    const empty = tab === 'country' ? t('daily.board.empty') : t('daily.friends.empty');
     body = (
       <View style={{ flex: 1 }}>
         <FlatList
@@ -114,7 +118,7 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
           renderItem={({ item }) => <Row r={item} mine={item.userId === myId} />}
           ListEmptyComponent={<Text>{empty}</Text>}
         />
-        {tab === 'sweden' && board.me && !listed ? <Row r={board.me} mine pinned /> : null}
+        {tab === 'country' && board.me && !listed ? <Row r={board.me} mine pinned /> : null}
       </View>
     );
   }
@@ -128,7 +132,7 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'sweden', label: t('daily.tab.sweden') },
+          { value: 'country', label: countryName(t, lang) },
           { value: 'friends', label: t('daily.tab.friends') },
         ]}
       />

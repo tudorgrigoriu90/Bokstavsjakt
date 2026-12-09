@@ -17,8 +17,13 @@ describe('LanguageScreen (BJ-351)', () => {
 
     await fireEvent.press(screen.getByRole('radio', { name: 'Română' }));
     expect(useSettings.getState().language).toBe('ro');
+    // The first choice also picks the game country (BJ-358); no notice yet.
+    expect(useSettings.getState().gameLanguage).toBe('ro');
     expect(screen.getByRole('header', { name: 'Alege limba' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Română' })).toBeSelected();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Svenska' }));
+    expect(useSettings.getState().gameLanguage).toBe('sv');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Română' }));
 
     await fireEvent.press(screen.getByRole('button', { name: 'Continuă' }));
     expect(onDone).toHaveBeenCalledTimes(1);
@@ -34,6 +39,6 @@ describe('LanguageScreen (BJ-351)', () => {
     useSettings.setState({ language: 'ro' });
     await render(<IntroScreen onDone={jest.fn()} />);
     expect(screen.getByRole('header', { name: 'O literă. Opt categorii.' })).toBeOnTheScreen();
-    expect(screen.getByText(/disponibil în suedeză și română/)).toBeOnTheScreen();
+    expect(screen.getByText(/Joacă în Suedia sau în România/)).toBeOnTheScreen();
   });
 });

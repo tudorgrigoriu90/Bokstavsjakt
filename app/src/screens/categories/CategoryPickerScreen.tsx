@@ -80,6 +80,8 @@ export function CategoryPickerScreen({
   const packs = useEntitlements((s) => s.packs);
   const allPacks = useEntitlements((s) => s.allPacks);
   const entitlementsLoaded = useEntitlements((s) => s.loaded);
+  // The room's language decides the library, packs and seasons on offer (OQ-70).
+  const lang = useRoomDraft((s) => s.settings.language);
   const [selected, setSelected] = useState<Category[]>(
     () => useRoomDraft.getState().settings.categories,
   );
@@ -100,12 +102,15 @@ export function CategoryPickerScreen({
   const [today] = useState(now);
   const seasonalOverride = useFeatureFlag('seasonalOverride');
   const groups = useMemo(
-    () => pickerGroups({ pro, packs, allPacks }, today, seasonalOverride),
-    [pro, packs, allPacks, today, seasonalOverride],
+    () => pickerGroups({ pro, packs, allPacks }, today, seasonalOverride, lang),
+    [pro, packs, allPacks, today, seasonalOverride, lang],
   );
   const index = useMemo(() => itemIndex(groups), [groups]);
   const locked = useMemo(() => lockedIds(groups), [groups]);
-  const visible = useMemo(() => filterGroups(groups, query, filter), [groups, query, filter]);
+  const visible = useMemo(
+    () => filterGroups(groups, query, filter, lang),
+    [groups, query, filter, lang],
+  );
   const selectedIds = new Set(selected.map((c) => c.id));
   const count = selected.length;
   const dirty = JSON.stringify(selected) !== JSON.stringify(loaded);
@@ -130,7 +135,7 @@ export function CategoryPickerScreen({
       s.some((c) => c.id === item.id)
         ? s.filter((c) => c.id !== item.id)
         : s.length < MAX_CATEGORIES
-          ? [...s, toRoomCategory(item)]
+          ? [...s, toRoomCategory(item, lang)]
           : s,
     );
   const removeAt = (i: number) => setSelected((s) => s.filter((_, j) => j !== i));
@@ -294,7 +299,10 @@ export function CategoryPickerScreen({
       />
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.xs }}>
-          {[null, ...FILTERS].map((f) => (
+          {[
+            null,
+            ...FILTERS.filter((f) => f !== 'packs' || groups.some((g) => g.kind === 'pack')),
+          ].map((f) => (
             <Chip
               key={f ?? 'all'}
               role="radio"
@@ -361,8 +369,10 @@ export function CategoryPickerScreen({
           current={selected}
           hasUnsavedChanges={dirty}
           onUse={(categories) => {
-            setSelected(categories);
-            setLoaded(categories);
+            // A set saved for another country keeps only its own categories (OQ-71).
+            const usable = categories.filter((c) => c.custom || (c.id !== null && index.has(c.id)));
+            setSelected(usable);
+            setLoaded(usable);
           }}
         />
       </View>
@@ -374,11 +384,14 @@ export function CategoryPickerScreen({
           selected={selected}
           groups={groups}
           pro={pro}
+          lang={lang}
           initialText={customSeed}
           onAdd={(c) => setSelected((s) => [...s, c])}
           onRemove={removeAt}
           onPickLibrary={(item) =>
-            setSelected((s) => (s.some((c) => c.id === item.id) ? s : [...s, toRoomCategory(item)]))
+            setSelected((s) =>
+              s.some((c) => c.id === item.id) ? s : [...s, toRoomCategory(item, lang)],
+            )
           }
         />
       </ScrollView>
@@ -415,7 +428,7 @@ export function CategoryPickerScreen({
               <Button
                 variant="secondary"
                 label={t('categories.random')}
-                onPress={() => setSelected((s) => shuffleSelection(s, rng))}
+                onPress={() => setSelected((s) => shuffleSelection(s, rng, lang))}
                 style={{ flex: 1 }}
               />
               <Button

@@ -10,7 +10,7 @@ export type ServerSettings = NonNullable<RpcRequest<'update_profile'>['settings'
 /**
  * Keeps `profiles.settings` (server) in step with the device settings (FR-110, BJ-250).
  *
- * - Synced: UI language, sound, music, haptics, analytics consent, chat default and the reminder
+ * - Synced: UI language, game country, sound, music, haptics, analytics consent, chat default and the reminder
  *   time (`null` while the reminder is off). Theme and reduce motion stay device-local; so does
  *   turning the reminder on, because the OS permission is per device (FR-100).
  * - When the session becomes ready: a stored server copy (e.g. after a reinstall) is applied
@@ -22,6 +22,7 @@ export type ServerSettings = NonNullable<RpcRequest<'update_profile'>['settings'
 export function toServerSettings(s: SettingsData): ServerSettings {
   const out: ServerSettings = {
     uiLanguage: s.language,
+    gameLanguage: s.gameLanguage,
     sound: s.sound,
     music: s.music,
     haptics: s.haptics,
@@ -44,6 +45,7 @@ export function settingsFromServer(raw: Record<string, unknown>): Partial<Settin
   const v = valid as ServerSettings;
   const out: Partial<SettingsData> = {};
   if (v.uiLanguage) out.language = v.uiLanguage;
+  if (v.gameLanguage) out.gameLanguage = v.gameLanguage;
   if (v.sound !== undefined) out.sound = v.sound;
   if (v.music !== undefined) out.music = v.music;
   if (v.haptics !== undefined) out.haptics = v.haptics;

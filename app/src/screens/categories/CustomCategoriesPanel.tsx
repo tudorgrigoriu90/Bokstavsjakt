@@ -1,3 +1,4 @@
+import type { ContentLang } from '@bokstavsjakt/content';
 import {
   CATEGORY_NAME_MAX_LENGTH,
   FREE_CUSTOM_CATEGORY_LIMIT,
@@ -21,6 +22,8 @@ export interface CustomCategoriesPanelProps {
   selected: readonly Category[];
   groups: readonly PickerGroup[];
   pro: boolean;
+  /** The room's language (OQ-69, OQ-70). */
+  lang?: ContentLang;
   /** Text carried over from a search without hits. */
   initialText?: string;
   onAdd: (category: Category) => void;
@@ -50,6 +53,7 @@ export function CustomCategoriesPanel({
   selected,
   groups,
   pro,
+  lang = 'sv',
   initialText = '',
   onAdd,
   onRemove,
@@ -68,7 +72,7 @@ export function CustomCategoriesPanel({
   const locked = atLimit || full;
 
   const add = () => {
-    const result = checkCustomName(text, selected, groups, pro);
+    const result = checkCustomName(text, selected, groups, pro, lang);
     if (result.ok) {
       onAdd(result.category);
       setText('');

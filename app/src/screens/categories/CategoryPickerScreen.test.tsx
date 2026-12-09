@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 
 import { useEntitlements } from '@/stores/entitlements';
 import { useRoomDraft } from '@/stores/roomDraft';
+import { useSettings } from '@/stores/settings';
 import { useAppVersion } from '@/version/appVersion';
 
 import { fakeSupabase, resetStores } from '../../../test/utils';
@@ -356,5 +357,48 @@ describe('Category picker (BJ-201)', () => {
     expect(rpc).toHaveBeenCalledWith('get_entitlements', { p: {} });
     await act(() => Promise.resolve());
     expect(useEntitlements.getState().packs).toEqual(['film_och_tv']);
+  });
+
+  it("offers a Romanian room Romania's library and keeps only usable saved categories (BJ-358)", async () => {
+    useSettings.setState({ gameLanguage: 'ro' });
+    useRoomDraft.getState().reset();
+    const set = {
+      id: '11111111-1111-4111-8111-111111111111',
+      name: 'Mix',
+      categories: [
+        { id: 'klassiker.stad', name: 'Stad', custom: false, dict: 'stad' },
+        { id: 'klassiker.oras', name: 'Oraș', custom: false, dict: 'stad' },
+        custom('Ciorbe'),
+        custom('Dulciuri'),
+      ],
+      updatedAt: '2026-12-01T10:00:00.000Z',
+    };
+    fakeSupabase({ list_category_sets: () => ({ sets: [set] }) });
+    await open({ pro: true });
+    expect(useRoomDraft.getState().settings.language).toBe('ro');
+    expect(chips()[0]).toBe('Stad');
+    expect(useRoomDraft.getState().settings.categories[0]).toEqual({
+      id: 'klassiker.oras',
+      name: 'Oraș',
+      custom: false,
+      dict: 'stad',
+    });
+    // Romanian categories read in Swedish where the Swedish library has the same one.
+    expect(box('Stad')).toBeOnTheScreen();
+    // Romania has no packs, so there is no packs filter either.
+    expect(screen.queryByRole('radio', { name: 'Paket' })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'Rumänien' })).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByLabelText('Sök kategori'), 'judet');
+    expect(box('Romanian county')).toBeOnTheScreen();
+    await fireEvent.press(box('Romanian county'));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Sparade' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Använd Mix' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Ersätt' }));
+    await fireEvent.press(doneButton());
+    expect(useRoomDraft.getState().settings.categories.map((c) => c.name)).toEqual([
+      'Oraș',
+      'Ciorbe',
+      'Dulciuri',
+    ]);
   });
 });

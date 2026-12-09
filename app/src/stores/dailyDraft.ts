@@ -3,13 +3,16 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { randomId } from './analyticsId';
+import type { GameLanguage } from './settings';
 
 /** The daily challenge's answering time (OQ-11). */
 export const DAILY_SECONDS = 90;
 
 export interface DailyDraft {
-  /** Europe/Stockholm day, YYYY-MM-DD. */
+  /** The country's local day, YYYY-MM-DD. */
   date: string;
+  /** The game country (OQ-70); drafts from before BJ-358 have none and are Swedish. */
+  lang?: GameLanguage;
   answers: string[];
   /** Sent with submit_daily so a retry after a lost response returns the same result. */
   idempotencyKey: string;
@@ -20,9 +23,14 @@ export interface DailyDraft {
 export interface DailyDraftState {
   draft: DailyDraft | null;
   /** Starts today's attempt, or returns the one already started for that date. */
-  start: (date: string, fields: number, now: number) => DailyDraft;
+  start: (date: string, fields: number, now: number, lang?: GameLanguage) => DailyDraft;
   setAnswers: (answers: string[]) => void;
   clear: () => void;
+}
+
+/** Whether a draft belongs to a country's challenge of a day. */
+export function isDraftFor(draft: DailyDraft, date: string, lang: GameLanguage): boolean {
+  return draft.date === date && (draft.lang ?? 'sv') === lang;
 }
 
 export const DAILY_DRAFT_STORAGE_KEY = 'bj.dailyDraft.v1';
@@ -35,11 +43,12 @@ export const useDailyDraft = create<DailyDraftState>()(
   persist(
     (set, get) => ({
       draft: null,
-      start: (date, fields, now) => {
+      start: (date, fields, now, lang = 'sv') => {
         const existing = get().draft;
-        if (existing?.date === date) return existing;
+        if (existing && isDraftFor(existing, date, lang)) return existing;
         const draft: DailyDraft = {
           date,
+          lang,
           answers: Array.from({ length: fields }, () => ''),
           idempotencyKey: randomId(),
           deadline: now + DAILY_SECONDS * 1000,

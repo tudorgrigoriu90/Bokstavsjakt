@@ -2634,7 +2634,7 @@
 ### BJ-358 · Game country context in the app (Sverige / România)
 
 - **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-354
 - **Requirements:** FR-162, FR-070
 - **Labels:** app, i18n · **Track:** APP

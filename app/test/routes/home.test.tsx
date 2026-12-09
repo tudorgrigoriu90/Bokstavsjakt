@@ -4,7 +4,8 @@ import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-lib
 import Home from '../../app/index';
 import { useConnectivity } from '../../src/stores/connectivity';
 import { useDailyStatus } from '../../src/stores/dailyStatus';
-import { stockholmDate } from '../../src/lib/time';
+import { gameDate, stockholmDate } from '../../src/lib/time';
+import { useSettings } from '../../src/stores/settings';
 import { completeOnboarding, resetStores } from '../utils';
 
 const stub = (name: string) =>
@@ -26,7 +27,9 @@ const routes = {
 beforeEach(completeOnboarding);
 afterEach(() => {
   resetStores();
-  useDailyStatus.setState({ lastPlayedDate: null, streak: 0 });
+  useDailyStatus.setState({
+    byLang: { sv: { lastPlayedDate: null, streak: 0 }, ro: { lastPlayedDate: null, streak: 0 } },
+  });
 });
 
 async function renderHome() {
@@ -38,7 +41,7 @@ describe('Home (BJ-140)', () => {
   it.each([
     ['Skapa rum', '/room/create'],
     ['Gå med med kod', '/join'],
-    ['Dagens utmaning. Spela nu', '/daily'],
+    ['Dagens utmaning. Spela nu. Sverige', '/daily'],
     ['Öva själv. Mot klockan', '/solo'],
     ['Butik. Pro och paket', '/store'],
     ['Din profil', '/profile'],
@@ -57,18 +60,28 @@ describe('Home (BJ-140)', () => {
   });
 
   it('shows the streak and the played state from the daily status', async () => {
-    useDailyStatus.setState({ lastPlayedDate: stockholmDate(new Date()), streak: 4 });
+    useDailyStatus.setState({
+      byLang: {
+        sv: { lastPlayedDate: stockholmDate(new Date()), streak: 4 },
+        ro: { lastPlayedDate: null, streak: 0 },
+      },
+    });
     await renderHome();
     expect(
       screen.getByRole('button', {
-        name: 'Dagens utmaning. Klar för idag. Svit: 4 dagar i rad',
+        name: 'Dagens utmaning. Klar för idag. Sverige. Svit: 4 dagar i rad',
       }),
     ).toBeOnTheScreen();
     expect(screen.getByText('🔥 4 dagar', { includeHiddenElements: true })).toBeOnTheScreen();
   });
 
   it('uses the singular for a one-day streak and hides a zero streak', async () => {
-    useDailyStatus.setState({ lastPlayedDate: '2000-01-01', streak: 1 });
+    useDailyStatus.setState({
+      byLang: {
+        sv: { lastPlayedDate: '2000-01-01', streak: 1 },
+        ro: { lastPlayedDate: null, streak: 0 },
+      },
+    });
     await renderHome();
     expect(screen.getByText('🔥 1 dag', { includeHiddenElements: true })).toBeOnTheScreen();
   });
@@ -89,5 +102,22 @@ describe('Home (BJ-140)', () => {
     await renderHome();
     expect(screen.queryByText('Ingen anslutning. Öva själv fungerar ändå.')).toBeNull();
     expect(screen.queryByText(/🔥/, { includeHiddenElements: true })).toBeNull();
+  });
+
+  it("follows the game country: Romania's streak, flag and switch (BJ-358)", async () => {
+    useSettings.setState({ gameLanguage: 'ro' });
+    useDailyStatus.setState({
+      byLang: {
+        sv: { lastPlayedDate: '2000-01-01', streak: 9 },
+        ro: { lastPlayedDate: gameDate(new Date(), 'ro'), streak: 2 },
+      },
+    });
+    await renderHome();
+    expect(
+      screen.getByRole('button', {
+        name: 'Dagens utmaning. Klar för idag. Rumänien. Svit: 2 dagar i rad',
+      }),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Land: Rumänien. Byt land' })).toBeOnTheScreen();
   });
 });

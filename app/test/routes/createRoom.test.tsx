@@ -8,8 +8,9 @@ import { useToasts } from '../../src/components/Toast';
 import { PLAY_STORE_URL } from '../../src/config/brand';
 import { useEntitlements } from '../../src/stores/entitlements';
 import { useRoom } from '../../src/stores/room';
-import { useRoomDraft } from '../../src/stores/roomDraft';
+import { defaultRoomSettings, useRoomDraft } from '../../src/stores/roomDraft';
 import { useSession } from '../../src/stores/session';
+import { useSettings } from '../../src/stores/settings';
 import { resetAppVersionForTests, useAppVersion } from '../../src/version/appVersion';
 import { BASE_SNAPSHOT } from '../room';
 import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../utils';
@@ -191,6 +192,25 @@ describe('Create room (BJ-156)', () => {
     expect(screen).toHavePathname(`/room/${BASE_SNAPSHOT.room.id}`);
     expect(useRoom.getState().data?.snapshot).toEqual(BASE_SNAPSHOT);
     expect(useRoomDraft.getState().settings.rounds).toBe(DEFAULT_SETTINGS.rounds);
+  });
+
+  it('creates a room in the game country, starting over a draft for another one (BJ-358)', async () => {
+    const fake = fakeSupabase({ create_room: () => BASE_SNAPSHOT });
+    useSettings.setState({ gameLanguage: 'ro' });
+    await open();
+    expect(screen.getByLabelText('Land: Rumänien')).toBeOnTheScreen();
+    expect(screen.getByText(/^Oraș · Țară/)).toBeOnTheScreen();
+    await fireEvent.press(createButton());
+    expect(fake.rpc).toHaveBeenCalledWith('create_room', {
+      p: { settings: defaultRoomSettings('ro') },
+    });
+    expect(defaultRoomSettings('ro')).toMatchObject({
+      language: 'ro',
+      categories: expect.arrayContaining([
+        { id: 'klassiker.oras', name: 'Oraș', custom: false, dict: 'stad' },
+      ]),
+    });
+    expect(defaultRoomSettings('sv')).toEqual(DEFAULT_SETTINGS);
   });
 
   it.each([

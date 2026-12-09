@@ -10,6 +10,7 @@ import {
   resetEntitlementsForTests,
   useEntitlements,
 } from '@/stores/entitlements';
+import { useSettings } from '@/stores/settings';
 
 import { fakeSupabase, resetStores } from '../../../test/utils';
 import { StoreScreen } from './StoreScreen';
@@ -55,6 +56,19 @@ describe('StoreScreen', () => {
     expect(screen.getByText('Priser inklusive moms.')).toBeOnTheScreen();
     expect(screen.getByText('Inga annonser – aldrig.')).toBeOnTheScreen();
     expect(trackSpy).toHaveBeenCalledWith('store_viewed', { source: 'home' });
+  });
+
+  it('offers Pro only when the game country has no packs (BJ-358)', async () => {
+    useSettings.setState({ gameLanguage: 'ro', language: 'ro' });
+    await render(<StoreScreen source="home" onBack={jest.fn()} />);
+    expect(await screen.findByText('49,00 kr')).toBeOnTheScreen();
+    expect(screen.queryByText(labelIn(pack.name, 'sv'))).toBeNull();
+    expect(screen.queryByText('Toate pachetele')).toBeNull();
+    expect(
+      screen.getByText(
+        'Pachetele de categorii nu sunt încă disponibile pentru această țară. Pro funcționează în toate țările.',
+      ),
+    ).toBeOnTheScreen();
   });
 
   it('describes each pack and keeps owned packs without a buy button (BJ-205)', async () => {

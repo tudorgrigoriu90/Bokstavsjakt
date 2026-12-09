@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useAnalyticsLifecycle } from '@/analytics';
 import { ToastHost } from '@/components/Toast';
+import { CountryNoticeHost } from '@/screens/country/CountryNotice';
 import { sentrySdk, startCrashReporting } from '@/crash';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startReminderSync } from '@/notifications/reminders';
@@ -67,6 +68,7 @@ export default function RootLayout() {
           </SessionGate>
         </VersionGate>
         <ToastHost />
+        <CountryNoticeHost />
       </View>
     </SafeAreaProvider>
   );

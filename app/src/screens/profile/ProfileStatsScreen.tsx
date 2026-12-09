@@ -17,7 +17,6 @@ import { errorMessage, useT } from '@/i18n';
 import { canShowUpsell, purchasesAvailable } from '@/pro/upsell';
 import { ProBadgeToggle } from '@/screens/settings/ProBadgeToggle';
 import { useConnectivity } from '@/stores/connectivity';
-import { useDailyStatus } from '@/stores/dailyStatus';
 import { useEntitlements } from '@/stores/entitlements';
 import { useSession } from '@/stores/session';
 import { useStatsCache } from '@/stores/statsCache';
@@ -75,8 +74,6 @@ export function ProfileStatsScreen({
     getMyStats().then(
       (stats) => {
         useStatsCache.getState().save(stats, now());
-        const daily = useDailyStatus.getState();
-        daily.setStatus({ lastPlayedDate: daily.lastPlayedDate, streak: stats.dailyStreak });
         setFresh(true);
       },
       (err: unknown) => setError(toApiError(err).code),

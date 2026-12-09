@@ -1,4 +1,9 @@
-import { isDictionaryType, isKnownWord as contentIsKnownWord } from '@bokstavsjakt/content';
+import {
+  dictionaryTypes,
+  isDictionaryType,
+  isKnownWord as contentIsKnownWord,
+  type ContentLang,
+} from '@bokstavsjakt/content';
 
 /**
  * "✓ Känt ord" in the app (CNT-2, BJ-211): true when the answer, normalised with game-core's
@@ -8,9 +13,16 @@ import { isDictionaryType, isKnownWord as contentIsKnownWord } from '@bokstavsja
  * vectors (packages/content/test-vectors/dictionary-lookup.json).
  *
  * `type` is a room category's `dict`: null (no list) and a list this app version does not bundle
- * (a newer server) are both "not known", never an error.
+ * (a newer server) are both "not known", never an error. `lang` is the room's language: each
+ * country has its own lists, and Romanian answers match without diacritics (OQ-69).
  */
-export function isKnownWord(type: string | null, answer: string): boolean {
-  if (type === null || !isDictionaryType(type)) return false;
-  return contentIsKnownWord('sv', type, answer);
+export function isKnownWord(
+  type: string | null,
+  answer: string,
+  lang: ContentLang = 'sv',
+): boolean {
+  if (type === null || !isDictionaryType(type) || !dictionaryTypes(lang).includes(type)) {
+    return false;
+  }
+  return contentIsKnownWord(lang, type, answer);
 }

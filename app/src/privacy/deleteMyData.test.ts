@@ -19,7 +19,12 @@ function fillDevice() {
   useSettings.setState({ language: 'en', analyticsConsent: true, reminderEnabled: true });
   useOnboarding.setState({ done: { language: true, intro: true, profile: true } });
   useAnalyticsId.setState({ id: 'abc' });
-  useDailyStatus.setState({ lastPlayedDate: '2026-12-01', streak: 3 });
+  useDailyStatus.setState({
+    byLang: {
+      sv: { lastPlayedDate: '2026-12-01', streak: 3 },
+      ro: { lastPlayedDate: null, streak: 0 },
+    },
+  });
   useDailyDraft.setState({
     draft: { date: '2026-12-01', answers: ['x'], idempotencyKey: 'k', deadline: 1 },
   });
@@ -41,7 +46,7 @@ function expectWiped() {
   expect(useSettings.getState()).toMatchObject(DEFAULT_SETTINGS);
   expect(useOnboarding.getState().done).toEqual({});
   expect(useAnalyticsId.getState().id).toBeNull();
-  expect(useDailyStatus.getState()).toMatchObject({ lastPlayedDate: null, streak: 0 });
+  expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: null, streak: 0 });
   expect(useDailyDraft.getState().draft).toBeNull();
   expect(useStatsCache.getState().stats).toBeNull();
   expect(useGameHistory.getState().rounds).toEqual([]);
@@ -102,7 +107,7 @@ describe('deleteMyDataEverywhere', () => {
     });
     fillDevice();
     await expect(deleteMyDataEverywhere()).rejects.toBeInstanceOf(ApiError);
-    expect(useDailyStatus.getState().streak).toBe(3);
+    expect(useDailyStatus.getState().byLang.sv.streak).toBe(3);
     expect(useSession.getState().userId).toBe('u1');
   });
 

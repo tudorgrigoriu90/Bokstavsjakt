@@ -7,7 +7,12 @@ import { Screen } from '../../components/Screen';
 import { Text } from '../../components/Text';
 import { LANGUAGE_NAMES, useLanguage, useT } from '../../i18n';
 import { deviceLanguage } from '../../lib/deviceLanguage';
-import { SELECTABLE_LANGUAGES, useSettings, type Language } from '../../stores/settings';
+import {
+  defaultGameLanguage,
+  SELECTABLE_LANGUAGES,
+  useSettings,
+  type Language,
+} from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 
 export interface LanguageScreenProps {
@@ -20,13 +25,20 @@ export interface LanguageScreenProps {
  * The very first screen (BJ-351): pick Svenska or Română before the intro. The choice applies at
  * once, so the screen itself switches language, and it can be changed later in Settings.
  */
+/** On the first screen the game country follows the language (OQ-70); it can be changed later. */
+function pick(language: Language): void {
+  const settings = useSettings.getState();
+  settings.setLanguage(language);
+  settings.setGameLanguage(defaultGameLanguage(useSettings.getState().language));
+}
+
 export function LanguageScreen({ onDone, suggested = deviceLanguage() }: LanguageScreenProps) {
   const t = useT();
   const language = useLanguage();
   const { colors, spacing, radius, shape } = useTheme();
 
   useEffect(() => {
-    if (suggested) useSettings.getState().setLanguage(suggested);
+    if (suggested) pick(suggested);
   }, [suggested]);
 
   return (
@@ -52,7 +64,7 @@ export function LanguageScreen({ onDone, suggested = deviceLanguage() }: Languag
                 accessibilityRole="radio"
                 accessibilityLabel={t(LANGUAGE_NAMES[option])}
                 accessibilityState={{ checked: selected, selected }}
-                onPress={() => useSettings.getState().setLanguage(option)}
+                onPress={() => pick(option)}
                 style={{
                   minHeight: shape.minTouch + spacing.md,
                   paddingHorizontal: spacing.lg,

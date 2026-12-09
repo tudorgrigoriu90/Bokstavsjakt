@@ -1,4 +1,4 @@
-import { containsProfanity, labelIn } from '@bokstavsjakt/content';
+import { containsProfanity, labelIn, type ContentLang } from '@bokstavsjakt/content';
 import {
   categoryNameKey,
   FREE_CUSTOM_CATEGORY_LIMIT,
@@ -30,7 +30,7 @@ export function customLimit(pro: boolean): number | null {
  * Client mirror of the server rules for a new custom category (BJ-202, FR-061, OQ-43), checked
  * in the order the host can act on them: 2–30 characters, room not full (15), free limit of 3,
  * not already in the room, not a library/pack/seasonal name (the library one is offered
- * instead: it has "Känt ord" and does not count toward the limit), and no profanity (sv + en).
+ * instead: it has "Känt ord" and does not count toward the limit), and no profanity (the room language's market).
  * The server checks all of this again.
  */
 export function checkCustomName(
@@ -38,6 +38,8 @@ export function checkCustomName(
   selected: readonly Category[],
   groups: readonly PickerGroup[],
   pro: boolean,
+  /** The room's language (OQ-69, OQ-70): name keys, library names and profanity market. */
+  lang: ContentLang = 'sv',
 ): CustomCheck {
   const name = tidyCategoryName(raw);
   if (!isValidCategoryName(name)) return { ok: false, problem: 'length' };
@@ -46,15 +48,15 @@ export function checkCustomName(
   if (limit !== null && selected.filter((c) => c.custom).length >= limit) {
     return { ok: false, problem: 'limit' };
   }
-  const key = categoryNameKey(name, 'sv');
-  if (selected.some((c) => categoryNameKey(c.name, 'sv') === key)) {
+  const key = categoryNameKey(name, lang);
+  if (selected.some((c) => categoryNameKey(c.name, lang) === key)) {
     return { ok: false, problem: 'duplicate' };
   }
   for (const group of groups) {
-    const item = group.items.find((i) => categoryNameKey(labelIn(i.name, 'sv'), 'sv') === key);
+    const item = group.items.find((i) => categoryNameKey(labelIn(i.name, lang), lang) === key);
     // A selected library category has the same name, so it was caught as a duplicate above.
     if (item) return { ok: false, problem: 'library', item, locked: group.locked };
   }
-  if (containsProfanity(name, 'sv')) return { ok: false, problem: 'profanity' };
+  if (containsProfanity(name, lang)) return { ok: false, problem: 'profanity' };
   return { ok: true, category: { id: null, name, custom: true, dict: null } };
 }

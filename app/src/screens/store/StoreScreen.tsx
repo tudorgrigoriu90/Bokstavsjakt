@@ -16,6 +16,7 @@ import { purchasesAvailable } from '@/pro/upsell';
 import { getPurchases } from '@/purchases';
 import type { PurchaseResult, StoreProduct } from '@/purchases/types';
 import { useEntitlements, waitForEntitlement } from '@/stores/entitlements';
+import { useGameLanguage } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
 export type StoreSource = 'home' | 'settings' | 'limit' | 'profile';
@@ -84,9 +85,14 @@ function AppStore({ onBack, source }: StoreScreenProps) {
   const language = useLanguage();
   const { spacing } = useTheme();
   const entitlements = useEntitlements();
-  const packs = useMemo(() => getPacks('sv'), []);
+  // Packs belong to a country (OQ-70): Romania has none yet, so it offers Pro only.
+  const lang = useGameLanguage();
+  const packs = useMemo(() => getPacks(lang), [lang]);
   const productIds = useMemo(
-    () => [PRO_PRODUCT_ID, ALL_PACKS_PRODUCT_ID, ...packs.map((p) => p.productId)],
+    () =>
+      packs.length > 0
+        ? [PRO_PRODUCT_ID, ALL_PACKS_PRODUCT_ID, ...packs.map((p) => p.productId)]
+        : [PRO_PRODUCT_ID],
     [packs],
   );
   const [load, setLoad] = useState<Load>({ status: 'loading' });
@@ -225,6 +231,7 @@ function AppStore({ onBack, source }: StoreScreenProps) {
       ) : null}
 
       {packRows.length > 0 ? <SectionHeader title={t('store.packsTitle')} /> : null}
+      {packs.length === 0 ? <Text color="textMuted">{t('store.noPacksInCountry')}</Text> : null}
       {packRows.map((row) => {
         const price = prices?.get(row.productId) ?? '';
         return (

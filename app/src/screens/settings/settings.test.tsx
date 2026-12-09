@@ -4,6 +4,7 @@ import { AccessibilityInfo, Linking } from 'react-native';
 
 import { useToasts } from '@/components/Toast';
 import { useSettings } from '@/stores/settings';
+import { useCountryNotice } from '../country/country';
 import { resetAppVersionForTests, useAppVersion } from '@/version/appVersion';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -298,5 +299,13 @@ describe('BlockedScreen', () => {
     fail = true;
     await act(async () => resolveSet({ ok: true }));
     expect(useToasts.getState().current?.tone).toBe('success');
+  });
+
+  it('chooses the game country apart from the language (BJ-358)', async () => {
+    await renderSettings().done;
+    expect(screen.getByRole('radio', { name: '🇸🇪 Sverige' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: '🇷🇴 Rumänien' }));
+    expect(useSettings.getState()).toMatchObject({ gameLanguage: 'ro', language: 'sv' });
+    expect(useCountryNotice.getState().shown).toBe('ro');
   });
 });

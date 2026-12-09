@@ -15,10 +15,12 @@ import {
   SELECTABLE_LANGUAGES,
   useSettings,
   type ChatDefault,
+  type GameLanguage,
   type Language,
   type ThemePreference,
 } from '@/stores/settings';
 
+import { COUNTRIES, COUNTRY_FLAGS, countryName, switchCountry } from '../country/country';
 import { ProBadgeToggle } from './ProBadgeToggle';
 import { getAppInfo } from '@/config/appInfo';
 import { openExternal } from '@/lib/openExternal';
@@ -110,13 +112,25 @@ export function SettingsScreen({
       />
 
       <SectionHeader title={t('settings.sectionGame')} />
-      {/* Menus only: rooms are still played in Swedish (OQ-38, BJ-351). */}
+      {/* The menus' language (BJ-351); the game country is a separate choice (OQ-70). */}
       <SegmentedControl<Language>
         label={t('settings.language')}
         value={s.language}
         onChange={s.setLanguage}
         options={SELECTABLE_LANGUAGES.map((value) => ({ value, label: t(LANGUAGE_NAMES[value]) }))}
       />
+      <SegmentedControl<GameLanguage>
+        label={t('settings.country')}
+        value={s.gameLanguage}
+        onChange={switchCountry}
+        options={COUNTRIES.map((value) => ({
+          value,
+          label: `${COUNTRY_FLAGS[value]} ${countryName(t, value)}`,
+        }))}
+      />
+      <Text variant="caption" color="textMuted">
+        {t('settings.countryHelp')}
+      </Text>
       <ToggleRow
         label={t('settings.sound')}
         value={s.sound}

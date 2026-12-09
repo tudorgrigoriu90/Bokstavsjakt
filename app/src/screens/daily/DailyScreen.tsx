@@ -11,11 +11,13 @@ import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { TopBar } from '@/components/TopBar';
 import { errorMessage, localeOf, useLanguage, useT } from '@/i18n';
-import { stockholmDate } from '@/lib/time';
-import { DAILY_SECONDS, useDailyDraft, type DailyDraft } from '@/stores/dailyDraft';
+import { gameDate } from '@/lib/time';
+import { DAILY_SECONDS, isDraftFor, useDailyDraft, type DailyDraft } from '@/stores/dailyDraft';
 import { useDailyStatus } from '@/stores/dailyStatus';
+import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
+import { COUNTRY_FLAGS, countryName } from '../country/country';
 import { TimedAnswerScreen } from '../play/TimedAnswerScreen';
 import { DailyResults } from './DailyResults';
 
@@ -44,28 +46,35 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
   const t = useT();
   const language = useLanguage();
   const { spacing } = useTheme();
-  const streak = useDailyStatus((s) => s.streak);
+  // The game country of this visit (OQ-70); switching countries opens the other challenge.
+  const [lang] = useState(() => useSettings.getState().gameLanguage);
+  const streak = useDailyStatus((s) => s.byLang[lang].streak);
   const [phase, setPhase] = useState<Phase>({ name: 'loading' });
 
   const showResult = useCallback(
     (challenge: DailyChallenge, result: DailyResult, alreadyPlayed: boolean) => {
-      useDailyStatus.getState().setStatus({ lastPlayedDate: result.date, streak: result.streak });
+      useDailyStatus
+        .getState()
+        .setStatus(lang, { lastPlayedDate: result.date, streak: result.streak });
       setPhase({ name: 'results', challenge, result, alreadyPlayed });
     },
-    [],
+    [lang],
   );
 
   const load = useCallback(() => {
-    getDaily().then(
+    getDaily(lang).then(
       (challenge) => {
-        if (challenge.played && challenge.result) {
+        const draft = useDailyDraft.getState().draft;
+        const mine = draft !== null && isDraftFor(draft, challenge.date, lang);
+        // A stale or finished draft of this country goes; another country's stays.
+        if (draft && (draft.lang ?? 'sv') === lang && (!mine || challenge.played)) {
           useDailyDraft.getState().clear();
+        }
+        if (challenge.played && challenge.result) {
           showResult(challenge, challenge.result, true);
           return;
         }
-        const draft = useDailyDraft.getState().draft;
-        if (draft && draft.date !== challenge.date) useDailyDraft.getState().clear();
-        if (draft?.date === challenge.date) {
+        if (draft && mine) {
           setPhase({ name: 'play', challenge, draft, submitting: false });
         } else {
           setPhase({ name: 'intro', challenge });
@@ -73,7 +82,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
       },
       (err: unknown) => setPhase({ name: 'error', code: toApiError(err).code }),
     );
-  }, [showResult]);
+  }, [showResult, lang]);
   useEffect(load, [load]);
 
   const reload = () => {
@@ -92,6 +101,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
         date: draft.date,
         answers: draft.answers,
         idempotencyKey: draft.idempotencyKey,
+        lang,
       });
       useDailyDraft.getState().clear();
       track('daily_completed', { points: result.total });
@@ -118,6 +128,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
         title={t('daily.title')}
         finishLabel={t('daily.submit')}
         letter={challenge.letter}
+        lang={lang}
         fields={challenge.categories.map((c, i) => ({ key: c.id ?? `c${i}`, label: c.name }))}
         seconds={DAILY_SECONDS}
         deadline={draft.deadline}
@@ -137,7 +148,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
       <DailyResults
         result={phase.result}
         categories={phase.challenge.categories.map((c) => c.name)}
-        provisional={phase.result.date === stockholmDate(new Date(now()))}
+        provisional={phase.result.date === gameDate(new Date(now()), lang)}
         alreadyPlayed={phase.alreadyPlayed}
         onBack={onBack}
         onOpenLeaderboard={onOpenLeaderboard}
@@ -151,7 +162,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
     const { challenge } = phase;
     const dateLabel = new Date(`${challenge.date}T12:00:00Z`).toLocaleDateString(
       localeOf(language),
-      { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' },
+      { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' },
     );
     return (
       <Screen
@@ -162,7 +173,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
             onPress={() => {
               const draft = useDailyDraft
                 .getState()
-                .start(challenge.date, challenge.categories.length, now());
+                .start(challenge.date, challenge.categories.length, now(), lang);
               track('daily_started', {});
               setPhase({ name: 'play', challenge, draft, submitting: false });
             }}
@@ -176,7 +187,12 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
             size="xl"
             accessibilityLabel={t('a11y.letterTile', { letter: challenge.letter })}
           />
-          <Text center>{t('daily.intro', { count: challenge.categories.length })}</Text>
+          <Text center>
+            {t('daily.intro', {
+              count: challenge.categories.length,
+              country: `${countryName(t, lang)} ${COUNTRY_FLAGS[lang]}`,
+            })}
+          </Text>
           <Text center>{t('daily.rarityHint')}</Text>
           {streak > 0 ? <Text center>{t('daily.streak', { count: streak })}</Text> : null}
         </View>

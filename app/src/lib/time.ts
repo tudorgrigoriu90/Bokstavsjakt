@@ -22,8 +22,16 @@ export function shiftTime(value: string, delta: number, fallback = '18:00'): str
   return formatTime((parseTime(value) ?? (parseTime(fallback) as number)) + delta);
 }
 
-/** The daily-challenge day (YYYY-MM-DD) in Europe/Stockholm for an instant (docs/API.md). */
-export function stockholmDate(now: Date): string {
+/** Each game country's time zone (`public.languages.time_zone` on the server, OQ-70). */
+const TIME_ZONES = { sv: 'Europe/Stockholm', ro: 'Europe/Bucharest' } as const;
+
+/** A country's daily-challenge day (YYYY-MM-DD) for an instant (docs/API.md). */
+export function gameDate(now: Date, lang: keyof typeof TIME_ZONES): string {
   // sv-SE formats dates as YYYY-MM-DD.
-  return now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+  return now.toLocaleDateString('sv-SE', { timeZone: TIME_ZONES[lang] });
+}
+
+/** The Swedish daily-challenge day (YYYY-MM-DD) in Europe/Stockholm. */
+export function stockholmDate(now: Date): string {
+  return gameDate(now, 'sv');
 }

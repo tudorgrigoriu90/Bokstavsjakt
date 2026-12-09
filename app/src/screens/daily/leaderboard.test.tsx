@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { DailyLeaderboardScreen } from './DailyLeaderboardScreen';
@@ -41,7 +42,7 @@ describe('DailyLeaderboardScreen', () => {
   it('asks for today (Stockholm) and lists the top with my rank pinned', async () => {
     await render(<DailyLeaderboardScreen onBack={jest.fn()} now={NOW} />);
     expect(await screen.findByLabelText('Plats 1, Spelare 1, 100 poäng')).toBeOnTheScreen();
-    expect(asked).toEqual([{ date: '2026-12-01' }]);
+    expect(asked).toEqual([{ date: '2026-12-01', lang: 'sv' }]);
     expect(screen.getByLabelText('Din placering: plats 1204, Kim, 62 poäng')).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Sverige' })).toBeChecked();
   });
@@ -95,5 +96,14 @@ describe('DailyLeaderboardScreen', () => {
     expect(await screen.findByLabelText('Plats 1, Spelare 1, 100 poäng')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     expect(onBack).toHaveBeenCalled();
+  });
+
+  it("shows the game country's board (BJ-358)", async () => {
+    useSettings.setState({ gameLanguage: 'ro' });
+    await render(<DailyLeaderboardScreen onBack={jest.fn()} now={NOW} />);
+    expect(await screen.findByLabelText('Plats 1, Spelare 1, 100 poäng')).toBeOnTheScreen();
+    // 23:30 in Stockholm is already the next day in Bucharest.
+    expect(asked).toEqual([{ date: '2026-12-02', lang: 'ro' }]);
+    expect(screen.getByRole('radio', { name: 'Rumänien' })).toBeChecked();
   });
 });

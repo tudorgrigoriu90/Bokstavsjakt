@@ -111,6 +111,7 @@ export function Answering({
           total={total}
           category={category.name}
           letter={round?.letter ?? ''}
+          lang={snapshot.room.settings.language}
           editable={canEdit}
           inputRef={refs[i] ?? null}
           onNext={onNext}

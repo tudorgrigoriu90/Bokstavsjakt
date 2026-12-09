@@ -7,14 +7,27 @@ export type Language = 'sv' | 'en' | 'ro';
 
 /**
  * Languages players can pick on the first screen and in Settings (BJ-351): Svenska and Română.
- * English UI texts exist but stay hidden (OQ-61); add 'en' here to show them again. Rooms are
- * still played in Swedish for every UI language (OQ-38).
+ * English UI texts exist but stay hidden (OQ-61); add 'en' here to show them again. The game
+ * country is a separate setting (`gameLanguage`, OQ-70).
  */
 export const SELECTABLE_LANGUAGES: readonly Language[] = ['sv', 'ro'];
 
 function selectable(language: Language): Language {
   return SELECTABLE_LANGUAGES.includes(language) ? language : 'sv';
 }
+/** The country whose game is played (OQ-70): letters, categories, daily challenge, seasons. */
+export type GameLanguage = 'sv' | 'ro';
+export const GAME_LANGUAGES: readonly GameLanguage[] = ['sv', 'ro'];
+
+/** The country a new player starts in: Romania for a Romanian UI, otherwise Sweden. */
+export function defaultGameLanguage(language: Language): GameLanguage {
+  return language === 'ro' ? 'ro' : 'sv';
+}
+
+function gameLanguageOf(value: unknown, fallback: GameLanguage): GameLanguage {
+  return GAME_LANGUAGES.includes(value as GameLanguage) ? (value as GameLanguage) : fallback;
+}
+
 /** Default chat mode for rooms this player creates (docs/API.md `ChatMode`). */
 export type ChatDefault = 'off' | 'phrases' | 'free';
 
@@ -22,6 +35,8 @@ export type ChatDefault = 'off' | 'phrases' | 'free';
 export interface SettingsData {
   theme: ThemePreference;
   language: Language;
+  /** The game country (BJ-358); independent of the UI language. */
+  gameLanguage: GameLanguage;
   sound: boolean;
   music: boolean;
   haptics: boolean;
@@ -44,6 +59,7 @@ export interface SettingsData {
 export interface SettingsState extends SettingsData {
   setTheme: (theme: ThemePreference) => void;
   setLanguage: (language: Language) => void;
+  setGameLanguage: (gameLanguage: GameLanguage) => void;
   update: (patch: Partial<SettingsData>) => void;
 }
 
@@ -52,6 +68,7 @@ export const SETTINGS_STORAGE_KEY = 'bj.settings.v1';
 export const DEFAULT_SETTINGS: SettingsData = {
   theme: 'system',
   language: 'sv',
+  gameLanguage: 'sv',
   sound: true,
   music: false,
   haptics: true,
@@ -77,6 +94,7 @@ export const useSettings = create<SettingsState>()(
       ...DEFAULT_SETTINGS,
       setTheme: (theme) => set({ theme }),
       setLanguage: (language) => set({ language: selectable(language) }),
+      setGameLanguage: (gameLanguage) => set({ gameLanguage }),
       update: (patch) =>
         set(
           patch.language === undefined ? patch : { ...patch, language: selectable(patch.language) },
@@ -88,12 +106,19 @@ export const useSettings = create<SettingsState>()(
       partialize: (state): SettingsData => pickSettings(state),
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<SettingsData>;
+        const language = selectable(stored.language ?? current.language);
         return {
           ...current,
           ...stored,
-          language: selectable(stored.language ?? current.language),
+          language,
+          gameLanguage: gameLanguageOf(stored.gameLanguage, defaultGameLanguage(language)),
         };
       },
     },
   ),
 );
+
+/** The game country (OQ-70): what Home, the daily challenge, solo and new rooms follow. */
+export function useGameLanguage(): GameLanguage {
+  return useSettings((s) => s.gameLanguage);
+}

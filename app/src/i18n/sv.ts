@@ -421,6 +421,7 @@ export const sv = {
   },
   createRoom: {
     title: 'Skapa rum',
+    country: 'Land',
     settingsTitle: 'Rummets inställningar',
     categories: 'Kategorier ({count})',
     change: 'Ändra',
@@ -496,13 +497,23 @@ export const sv = {
       body_other: '{count} säsongskategorier, gratis för alla till {to}.',
     },
   },
+  country: {
+    name: { sv: 'Sverige', ro: 'Rumänien' },
+    title: 'Välj land',
+    body: 'Bokstäver, kategorier, dagens utmaning och säsonger följer landet. Appens språk ändras inte.',
+    current: 'Valt',
+    switchA11y: 'Land: {country}. Byt land',
+    nowPlaying: 'Nu spelar du i {country}!',
+    noticeBody: 'Dagens utmaning, säsonger och nya rum följer landet.',
+    noticeHint: 'Tryck för att stänga',
+  },
   onboarding: {
     skip: 'Hoppa över',
     next: 'Nästa',
     start: 'Kom igång',
     page: 'Sida {n} av {total}',
     languages:
-      'Kubi finns på svenska och rumänska, och fler språk är på väg. Byt språk i Inställningar.',
+      'Spela i Sverige eller Rumänien – och fler länder är på väg. Byt land med flaggan på startsidan och språk i Inställningar.',
     language: {
       title: 'Välj språk',
       body: 'Du kan byta när du vill i Inställningar.',
@@ -569,7 +580,7 @@ export const sv = {
   },
   daily: {
     title: 'Dagens utmaning',
-    intro: 'Samma bokstav och {count} kategorier för alla i Sverige. Ett försök per dag.',
+    intro: 'Samma bokstav och {count} kategorier för alla i {country}. Ett försök per dag.',
     rarityHint: 'Ovanliga svar ger mest poäng.',
     streak_one: '🔥 Svit: {count} dag',
     streak_other: '🔥 Svit: {count} dagar',
@@ -591,7 +602,7 @@ export const sv = {
     shareStreak_one: '{count} dag i rad',
     shareStreak_other: '{count} dagar i rad',
     leaderboard: 'Topplista',
-    tab: { sweden: 'Sverige', friends: 'Vänner' },
+    tab: { friends: 'Vänner' },
     friends: { empty: 'Inga vänner här än. Spela ett rum så dyker de upp.' },
     board: {
       rowA11y: 'Plats {rank}, {name}, {points} poäng',
@@ -643,6 +654,7 @@ export const sv = {
   },
   store: {
     title: 'Butik',
+    noPacksInCountry: 'Kategoripaket finns ännu inte för det här landet. Pro gäller i alla länder.',
     proTitle: 'Kubi Pro',
     proRooms: 'Rum med upp till 50 spelare',
     proCustom: 'Obegränsat med egna kategorier',
@@ -748,6 +760,9 @@ export const sv = {
   },
   settings: {
     language: 'Språk',
+    country: 'Spelar i',
+    countryHelp:
+      'Landet styr bokstäver, kategorier, dagens utmaning och säsonger. Rum från andra länder kan du alltid gå med i.',
     languageSv: 'Svenska',
     languageEn: 'English',
     languageRo: 'Română',

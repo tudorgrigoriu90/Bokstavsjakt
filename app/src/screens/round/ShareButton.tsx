@@ -1,4 +1,4 @@
-import { buildShareText } from '@bokstavsjakt/game-core';
+import { buildShareText, type RoomLanguage } from '@bokstavsjakt/game-core';
 import type { RoomSnapshot } from '@bokstavsjakt/protocol';
 import { useState } from 'react';
 import { Share } from 'react-native';
@@ -20,6 +20,8 @@ export function gameShareText(
   final: RoundResult | null,
   meId: string,
   endedAt: Date,
+  /** The room's language: the date is written in it ("1 dec" / "1 dec."). */
+  lang: RoomLanguage = 'sv',
 ): string {
   const all =
     final && !rounds.some((r) => r.roundNumber === final.roundNumber)
@@ -34,7 +36,7 @@ export function gameShareText(
     r.categories.map((c) => c.answers.find((a) => a.userId === meId)?.points ?? 0),
   );
   const total = final?.players.find((p) => p.userId === meId)?.total;
-  return buildShareText({ date: endedAt, letter: letters, points, total }, 'sv');
+  return buildShareText({ date: endedAt, letter: letters, points, total }, lang);
 }
 
 export interface ShareButtonProps {
@@ -53,7 +55,13 @@ export function ShareButton({ snapshot, now = () => new Date() }: ShareButtonPro
   const share = async () => {
     const history = useGameHistory.getState();
     const rounds = history.roomId === snapshot.room.id ? history.rounds : [];
-    const message = gameShareText(rounds, latestResult(snapshot), snapshot.me.userId, now());
+    const message = gameShareText(
+      rounds,
+      latestResult(snapshot),
+      snapshot.me.userId,
+      now(),
+      snapshot.room.settings.language,
+    );
     setBusy(true);
     try {
       await Share.share({ message });

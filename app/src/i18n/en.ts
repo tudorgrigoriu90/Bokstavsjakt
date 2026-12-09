@@ -417,6 +417,7 @@ export const en: Dictionary = {
   },
   createRoom: {
     title: 'Create room',
+    country: 'Country',
     settingsTitle: 'Room settings',
     categories: 'Categories ({count})',
     change: 'Change',
@@ -492,13 +493,23 @@ export const en: Dictionary = {
       body_other: '{count} seasonal categories, free for everyone until {to}.',
     },
   },
+  country: {
+    name: { sv: 'Sweden', ro: 'Romania' },
+    title: 'Choose country',
+    body: 'Letters, categories, the daily challenge and seasons follow the country. The app language stays the same.',
+    current: 'Selected',
+    switchA11y: 'Country: {country}. Change country',
+    nowPlaying: "You're now playing in {country}!",
+    noticeBody: 'The daily challenge, seasons and new rooms follow the country.',
+    noticeHint: 'Tap to close',
+  },
   onboarding: {
     skip: 'Skip',
     next: 'Next',
     start: 'Get started',
     page: 'Page {n} of {total}',
     languages:
-      'Kubi is available in Swedish and Romanian, with more languages on the way. Change language in Settings.',
+      'Play in Sweden or Romania – with more countries on the way. Switch country with the flag on Home and language in Settings.',
     language: {
       title: 'Choose your language',
       body: 'You can change it any time in Settings.',
@@ -565,7 +576,7 @@ export const en: Dictionary = {
   },
   daily: {
     title: 'Daily challenge',
-    intro: 'The same letter and {count} categories for everyone in Sweden. One try per day.',
+    intro: 'The same letter and {count} categories for everyone in {country}. One try per day.',
     rarityHint: 'Rare answers score the most.',
     streak_one: '🔥 Streak: {count} day',
     streak_other: '🔥 Streak: {count} days',
@@ -587,7 +598,7 @@ export const en: Dictionary = {
     shareStreak_one: '{count} day in a row',
     shareStreak_other: '{count} days in a row',
     leaderboard: 'Leaderboard',
-    tab: { sweden: 'Sweden', friends: 'Friends' },
+    tab: { friends: 'Friends' },
     friends: { empty: "No friends here yet. Play a room and they'll appear." },
     board: {
       rowA11y: 'Rank {rank}, {name}, {points} points',
@@ -639,6 +650,8 @@ export const en: Dictionary = {
   },
   store: {
     title: 'Shop',
+    noPacksInCountry:
+      'Category packs are not available for this country yet. Pro works in every country.',
     proTitle: 'Kubi Pro',
     proRooms: 'Rooms with up to 50 players',
     proCustom: 'Unlimited custom categories',
@@ -744,6 +757,9 @@ export const en: Dictionary = {
   },
   settings: {
     language: 'Language',
+    country: 'Playing in',
+    countryHelp:
+      'The country sets the letters, categories, daily challenge and seasons. You can always join rooms from other countries.',
     languageSv: 'Svenska',
     languageEn: 'English',
     languageRo: 'Română',

@@ -1,6 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { act } from '@testing-library/react-native';
+
 import {
+  defaultGameLanguage,
   DEFAULT_SETTINGS,
   pickSettings,
   SELECTABLE_LANGUAGES,
@@ -70,5 +73,21 @@ describe('settings store', () => {
     await useSettings.persist.rehydrate();
     expect(useSettings.getState()).toMatchObject({ language: 'sv', sound: false });
     useSettings.setState(DEFAULT_SETTINGS);
+  });
+
+  it('has a game country that defaults from the UI language (BJ-358)', async () => {
+    expect(DEFAULT_SETTINGS.gameLanguage).toBe('sv');
+    expect(defaultGameLanguage('ro')).toBe('ro');
+    expect(defaultGameLanguage('sv')).toBe('sv');
+    expect(defaultGameLanguage('en')).toBe('sv');
+    // A stored state from before BJ-358 gets the country of its UI language.
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({ state: { language: 'ro' }, version: 0 }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState().gameLanguage).toBe('ro');
+    act(() => useSettings.getState().setGameLanguage('sv'));
+    expect(useSettings.getState().gameLanguage).toBe('sv');
   });
 });

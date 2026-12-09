@@ -7,6 +7,7 @@ import { Ornament, type OrnamentKind } from '../../components/Ornament';
 import { Text } from '../../components/Text';
 import { labelText, useLanguage, useT } from '../../i18n';
 import { useConnectivity } from '../../stores/connectivity';
+import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 
 /** Folk motif per set; Melodifestivalen has none (BJ-206 AC4, PRD §9.2). */
@@ -23,12 +24,12 @@ export function seasonOrnament(set: SeasonalSet): OrnamentKind | null {
 }
 
 export interface SeasonCardProps {
-  /** The instant judged against the Europe/Stockholm windows (tests pass a fixed one). */
+  /** The instant judged against the game country's windows (tests pass a fixed one). */
   now?: Date;
 }
 
 /**
- * Home card for the seasonal sets in season (FR-064, BJ-206): free for everyone until the window
+ * Home card for the game country's seasonal sets in season (FR-064, BJ-206, OQ-70): free for everyone until the window
  * ends, with the set's seasonal skin. Nothing outside every window; Pro hosts find all sets in the
  * category picker all year (FR-121). No purchase prompt.
  */
@@ -37,7 +38,7 @@ export function SeasonCard({ now = new Date() }: SeasonCardProps) {
   const language = useLanguage();
   const { spacing } = useTheme();
   const online = useConnectivity((s) => s.online);
-  const sets = activeSeasonalSets('sv', now);
+  const sets = activeSeasonalSets(useGameLanguage(), now);
   if (sets.length === 0) return null;
   return (
     <View testID="season-card" style={{ gap: spacing.md }}>

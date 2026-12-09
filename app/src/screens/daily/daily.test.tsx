@@ -60,7 +60,9 @@ beforeEach(() => {
   submitted = [];
   serve();
   useDailyDraft.setState({ draft: null });
-  useDailyStatus.setState({ lastPlayedDate: null, streak: 0 });
+  useDailyStatus.setState({
+    byLang: { sv: { lastPlayedDate: null, streak: 0 }, ro: { lastPlayedDate: null, streak: 0 } },
+  });
   trackSpy = jest.spyOn(analytics, 'track');
 });
 afterEach(() => {
@@ -85,12 +87,17 @@ async function play(answers: string[]) {
 
 describe('DailyScreen', () => {
   it('intro: date, letter, the rules and my streak', async () => {
-    useDailyStatus.setState({ lastPlayedDate: '2026-11-30', streak: 4 });
+    useDailyStatus.setState({
+      byLang: {
+        sv: { lastPlayedDate: '2026-11-30', streak: 4 },
+        ro: { lastPlayedDate: null, streak: 0 },
+      },
+    });
     await renderDaily().done;
     expect(await screen.findByText('tisdag 1 december')).toBeOnTheScreen();
     expect(screen.getByLabelText('Bokstaven R')).toBeOnTheScreen();
     expect(
-      screen.getByText('Samma bokstav och 3 kategorier för alla i Sverige. Ett försök per dag.'),
+      screen.getByText('Samma bokstav och 3 kategorier för alla i Sverige 🇸🇪. Ett försök per dag.'),
     ).toBeOnTheScreen();
     expect(screen.getByText('Ovanliga svar ger mest poäng.')).toBeOnTheScreen();
     expect(screen.getByText('🔥 Svit: 4 dagar')).toBeOnTheScreen();
@@ -106,7 +113,12 @@ describe('DailyScreen', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Skicka in' }));
     expect(submitted).toEqual([
-      { date: TODAY, answers: ['Rättvik', 'Rumänien', ''], idempotencyKey: draft?.idempotencyKey },
+      {
+        date: TODAY,
+        answers: ['Rättvik', 'Rumänien', ''],
+        idempotencyKey: draft?.idempotencyKey,
+        lang: 'sv',
+      },
     ]);
     expect(await screen.findByText('R · 14 p · plats 12')).toBeOnTheScreen();
     expect(screen.getByLabelText('Stad, Rättvik, giltigt, 10 poäng, sällsynt')).toBeOnTheScreen();
@@ -115,7 +127,7 @@ describe('DailyScreen', () => {
     expect(screen.getByText('Preliminärt – slutligt vid midnatt.')).toBeOnTheScreen();
     expect(screen.getByText('🔥 Svit: 5 dagar')).toBeOnTheScreen();
     expect(useDailyDraft.getState().draft).toBeNull();
-    expect(useDailyStatus.getState()).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
+    expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
     expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 14 });
   });
 
@@ -139,7 +151,7 @@ describe('DailyScreen', () => {
     ).toBeOnTheScreen();
     expect(screen.getByText('R · 14 p · plats 12')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Starta' })).toBeNull();
-    expect(useDailyStatus.getState()).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
+    expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
   });
 
   it('a result from an earlier day is final and shows no rank when unranked', async () => {
@@ -324,5 +336,48 @@ describe('DailyScreen in English', () => {
     expect(await screen.findByText('Tuesday 1 December')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Start' }));
     expect(screen.getByLabelText('Stad, answer 1 of 3')).toBeOnTheScreen();
+  });
+
+  it("plays the game country's challenge and keeps its own streak and draft (BJ-358)", async () => {
+    useSettings.setState({ gameLanguage: 'ro' });
+    const asked: unknown[] = [];
+    serve({
+      get_daily: (p) => {
+        asked.push(p);
+        return { ...CHALLENGE, letter: 'S' };
+      },
+    });
+    // A Swedish draft of today stays for the Swedish challenge.
+    useDailyDraft.getState().start(TODAY, 3, NOW, 'sv');
+    const swedish = useDailyDraft.getState().draft;
+    await renderDaily().done;
+    expect(
+      await screen.findByText(
+        'Samma bokstav och 3 kategorier för alla i Rumänien 🇷🇴. Ett försök per dag.',
+      ),
+    ).toBeOnTheScreen();
+    expect(asked).toEqual([{ lang: 'ro' }]);
+    expect(useDailyDraft.getState().draft).toBe(swedish);
+    await fireEvent.press(screen.getByRole('button', { name: 'Starta' }));
+    // Ștefan starts with S in Romania: no wrong-letter hint.
+    await fireEvent.changeText(screen.getByLabelText('Stad, svar 1 av 3'), 'Ștefănești');
+    expect(screen.queryByText(/Börjar inte på S/)).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText('Land, svar 2 av 3'), 'Belgia');
+    expect(screen.getByText(/Börjar inte på S/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Skicka in' }));
+    expect(submitted).toEqual([expect.objectContaining({ lang: 'ro' })]);
+    await screen.findByText('R · 14 p · plats 12');
+    expect(useDailyStatus.getState().byLang).toEqual({
+      sv: { lastPlayedDate: null, streak: 0 },
+      ro: { lastPlayedDate: TODAY, streak: 5 },
+    });
+  });
+
+  it("drops a stale draft of the country but shows today's result", async () => {
+    serve({ get_daily: () => ({ ...CHALLENGE, played: true, result: RESULT }) });
+    useDailyDraft.getState().start('2026-11-30', 3, NOW, 'sv');
+    await renderDaily().done;
+    await screen.findByText('Du har spelat idag. Ny utmaning vid midnatt!');
+    expect(useDailyDraft.getState().draft).toBeNull();
   });
 });

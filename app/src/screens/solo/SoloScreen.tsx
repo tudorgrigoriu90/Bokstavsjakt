@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { resolveSoloCategories, scoreSolo, type SoloCategory, type SoloRow } from '@/solo/solo';
+import { useGameLanguage } from '@/stores/settings';
 import { useSolo } from '@/stores/solo';
 
 import { SoloPlayScreen } from './SoloPlayScreen';
@@ -19,6 +20,7 @@ export interface SoloScreenProps {
 
 /** Öva själv flow: setup → play → result, all on the device (FR-074, works offline). */
 export function SoloScreen({ onExit, now }: SoloScreenProps) {
+  const lang = useGameLanguage();
   const [phase, setPhase] = useState<Phase>({ name: 'setup' });
   const [round, setRound] = useState(0);
 
@@ -32,7 +34,7 @@ export function SoloScreen({ onExit, now }: SoloScreenProps) {
         now={now}
         onQuit={() => setPhase({ name: 'setup' })}
         onFinish={(answers) => {
-          const { rows, total } = scoreSolo(phase.letter, phase.categories, answers);
+          const { rows, total } = scoreSolo(phase.letter, phase.categories, answers, lang);
           const newBest = useSolo.getState().recordScore(total);
           setPhase({ name: 'result', letter: phase.letter, rows, total, newBest });
         }}
@@ -61,7 +63,7 @@ export function SoloScreen({ onExit, now }: SoloScreenProps) {
         setPhase({
           name: 'play',
           letter,
-          categories: resolveSoloCategories(categoryIds),
+          categories: resolveSoloCategories(categoryIds, lang),
           seconds,
           round: round + 1,
         });

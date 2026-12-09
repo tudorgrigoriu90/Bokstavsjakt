@@ -44,9 +44,16 @@ describe('settingsFromServer', () => {
     expect(settingsFromServer({ reminderTime: null })).toEqual({});
   });
 
+  it('syncs the game country (BJ-358, OQ-70)', () => {
+    expect(settingsFromServer({ gameLanguage: 'ro' })).toEqual({ gameLanguage: 'ro' });
+    expect(settingsFromServer({ gameLanguage: 'de' })).toEqual({});
+    expect(toServerSettings({ ...DEFAULT_SETTINGS, gameLanguage: 'ro' }).gameLanguage).toBe('ro');
+  });
+
   it('toServerSettings maps to the protocol shape', () => {
     expect(SERVER_DEFAULTS).toEqual({
       uiLanguage: 'sv',
+      gameLanguage: 'sv',
       sound: true,
       music: false,
       haptics: true,

@@ -18,6 +18,7 @@ import {
   soloCategories,
   soloLetterPool,
 } from '@/solo/solo';
+import { useGameLanguage } from '@/stores/settings';
 import { useSolo } from '@/stores/solo';
 import { useTheme } from '@/theme/useTheme';
 
@@ -32,9 +33,12 @@ function CategoryPicker({ onClose }: { onClose: () => void }) {
   const t = useT();
   const language = useLanguage();
   const { colors, spacing } = useTheme();
+  const lang = useGameLanguage();
   const { categoryIds, setCategoryIds } = useSolo();
-  const [draft, setDraft] = useState(() => resolveSoloCategories(categoryIds).map((c) => c.id));
-  const all = useMemo(() => soloCategories(), []);
+  const [draft, setDraft] = useState(() =>
+    resolveSoloCategories(categoryIds, lang).map((c) => c.id),
+  );
+  const all = useMemo(() => soloCategories(lang), [lang]);
   const toggle = (id: string) =>
     setDraft((d) =>
       d.includes(id) ? d.filter((x) => x !== id) : d.length < SOLO_MAX_CATEGORIES ? [...d, id] : d,
@@ -54,7 +58,9 @@ function CategoryPicker({ onClose }: { onClose: () => void }) {
             label={t('common.save')}
             disabled={!valid}
             onPress={() => {
-              setCategoryIds(draft);
+              // Picks for the other country are kept for when the player switches back.
+              const mine = new Set(all.map((c) => c.id));
+              setCategoryIds([...categoryIds.filter((id) => !mine.has(id)), ...draft]);
               onClose();
             }}
           />
@@ -102,8 +108,9 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
   const t = useT();
   const language = useLanguage();
   const { colors, spacing, radius } = useTheme();
+  const lang = useGameLanguage();
   const { categoryIds, seconds, best, setSeconds } = useSolo();
-  const categories = resolveSoloCategories(categoryIds);
+  const categories = resolveSoloCategories(categoryIds, lang);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [mode, setMode] = useState<LetterMode>('random');
   const [picked, setPicked] = useState<string | null>(null);
@@ -116,7 +123,9 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
         <Button
           label={t('solo.start')}
           disabled={!canStart}
-          onPress={() => onStart(mode === 'pick' && picked ? picked : randomSoloLetter())}
+          onPress={() =>
+            onStart(mode === 'pick' && picked ? picked : randomSoloLetter(undefined, lang))
+          }
         />
       }
     >
@@ -151,7 +160,7 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
         <View accessibilityRole="radiogroup" accessibilityLabel={t('solo.pickLetterTitle')}>
           <SectionHeader title={t('solo.pickLetterTitle')} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
-            {soloLetterPool().map((letter) => {
+            {soloLetterPool(lang).map((letter) => {
               const selected = picked === letter;
               return (
                 <Pressable

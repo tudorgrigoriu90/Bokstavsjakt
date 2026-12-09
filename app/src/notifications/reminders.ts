@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { t } from '../i18n';
-import { parseTime, stockholmDate } from '../lib/time';
+import { gameDate, parseTime } from '../lib/time';
 import { useDailyStatus } from '../stores/dailyStatus';
 import { useSettings } from '../stores/settings';
 
@@ -106,13 +106,14 @@ export async function applyReminders(plan: readonly PlannedReminder[]): Promise<
 /** Re-plans from the current stores. */
 export function refreshReminders(now: Date = new Date()): Promise<void> {
   const s = useSettings.getState();
-  const daily = useDailyStatus.getState();
+  // The reminder is about the game country's challenge (OQ-70).
+  const daily = useDailyStatus.getState().byLang[s.gameLanguage];
   return applyReminders(
     planReminders({
       now,
       enabled: s.reminderEnabled,
       time: s.reminderTime,
-      playedToday: daily.lastPlayedDate === stockholmDate(now),
+      playedToday: daily.lastPlayedDate === gameDate(now, s.gameLanguage),
       streak: daily.streak,
     }),
   );
@@ -123,11 +124,16 @@ export function startReminderSync(): () => void {
   let last = '';
   const run = () => {
     const s = useSettings.getState();
-    const d = useDailyStatus.getState();
-    // Language changes the text, so it is part of the key.
-    const key = [s.reminderEnabled, s.reminderTime, s.language, d.lastPlayedDate, d.streak].join(
-      '|',
-    );
+    const d = useDailyStatus.getState().byLang[s.gameLanguage];
+    // Language changes the text and the country the day, so both are part of the key.
+    const key = [
+      s.reminderEnabled,
+      s.reminderTime,
+      s.language,
+      s.gameLanguage,
+      d.lastPlayedDate,
+      d.streak,
+    ].join('|');
     if (key === last) return;
     last = key;
     void refreshReminders();

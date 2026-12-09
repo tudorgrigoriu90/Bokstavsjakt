@@ -11,12 +11,15 @@ import { Text } from '../../components/Text';
 import { TopBar } from '../../components/TopBar';
 import { APP_NAME } from '../../config/brand';
 import { useT } from '../../i18n';
-import { stockholmDate } from '../../lib/time';
+import { gameDate } from '../../lib/time';
 import { useConnectivity } from '../../stores/connectivity';
-import { useDailyStatus } from '../../stores/dailyStatus';
+import { useCountryDaily } from '../../stores/dailyStatus';
 import { useSession } from '../../stores/session';
+import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 import { UpdateBanner } from '../../version/UpdateBanner';
+import { COUNTRY_FLAGS, countryName } from '../country/country';
+import { CountrySwitch } from '../country/CountrySwitch';
 import { RecentRooms } from './RecentRooms';
 import { SeasonCard } from './SeasonCard';
 
@@ -32,8 +35,12 @@ export function HomeScreen() {
   const { spacing, size } = useTheme();
   const online = useConnectivity((s) => s.online);
   const profile = useSession((s) => s.profile);
-  const streak = useDailyStatus((s) => s.streak);
-  const playedToday = useDailyStatus((s) => s.lastPlayedDate === stockholmDate(new Date()));
+  // Home follows the game country (OQ-70): its daily challenge, streak and seasons.
+  const lang = useGameLanguage();
+  const daily = useCountryDaily(lang);
+  const streak = daily.streak;
+  const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
+  const country = countryName(t, lang);
 
   const iconButton = {
     minWidth: size.tap,
@@ -45,6 +52,7 @@ export function HomeScreen() {
   const dailyStatus = playedToday ? t('home.daily.played') : t('home.daily.play');
   const dailyLabel = [
     t('a11y.home.daily', { status: dailyStatus }),
+    country,
     ...(streak > 0 ? [t('a11y.home.streak', { count: streak })] : []),
   ].join('. ');
 
@@ -56,6 +64,7 @@ export function HomeScreen() {
             title={APP_NAME}
             right={
               <View style={{ flexDirection: 'row' }}>
+                <CountrySwitch />
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t('a11y.home.profile')}
@@ -106,7 +115,9 @@ export function HomeScreen() {
           testID="home-daily"
         >
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
-            <Text variant="h3">{t('home.daily.title')}</Text>
+            <Text variant="h3">
+              {t('home.daily.title')} {COUNTRY_FLAGS[lang]}
+            </Text>
             {streak > 0 ? (
               <Text variant="bodyBold" importantForAccessibility="no-hide-descendants">
                 {t('home.daily.streak', { count: streak })}

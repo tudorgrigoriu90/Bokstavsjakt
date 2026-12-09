@@ -54,7 +54,12 @@ function renderProfile(props: Partial<Parameters<typeof ProfileStatsScreen>[0]> 
 beforeEach(() => {
   useSession.setState({ profile: testProfile({ nickname: 'Kim', avatar: 'a01' }) });
   useStatsCache.setState({ stats: null, fetchedAt: null });
-  useDailyStatus.setState({ lastPlayedDate: '2026-11-30', streak: 1 });
+  useDailyStatus.setState({
+    byLang: {
+      sv: { lastPlayedDate: '2026-11-30', streak: 1 },
+      ro: { lastPlayedDate: null, streak: 0 },
+    },
+  });
   serve(STATS);
 });
 afterEach(() => {
@@ -76,10 +81,13 @@ describe('ProfileStatsScreen', () => {
     expect(calls).toBe(1);
   });
 
-  it('keeps the server streak for home and reminders', async () => {
+  it("keeps each country's own streak: the stats show the best over countries (BJ-358)", async () => {
     await renderProfile().done;
     await screen.findByLabelText('4 dagars svit');
-    expect(useDailyStatus.getState()).toMatchObject({ lastPlayedDate: '2026-11-30', streak: 4 });
+    expect(useDailyStatus.getState().byLang.sv).toMatchObject({
+      lastPlayedDate: '2026-11-30',
+      streak: 1,
+    });
   });
 
   it('shows a dash when no letter has been used yet', async () => {

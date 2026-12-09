@@ -35,10 +35,12 @@ import { useEntitlements } from '../../stores/entitlements';
 import { useRoom } from '../../stores/room';
 import { useRoomDraft } from '../../stores/roomDraft';
 import { useAgeConfirmed } from '../../stores/session';
+import { useSettings } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
 import { DownloadAppLink } from '../../pro/DownloadApp';
 import { purchasesAvailable } from '../../pro/upsell';
+import { COUNTRY_FLAGS, countryName } from '../country/country';
 import { ErrorState } from '../errors/ErrorState';
 import { LetterSheet } from './LetterSheet';
 
@@ -112,6 +114,11 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const editing = editRoomId !== undefined;
   // Edit mode starts from the room's settings, once per visit (the picker edits the same draft).
   const [loadedFrom] = useState(() => {
+    // A draft for another country (the player switched since) starts over in the new one.
+    const country = useSettings.getState().gameLanguage;
+    if (!editRoomId && useRoomDraft.getState().settings.language !== country) {
+      useRoomDraft.getState().reset();
+    }
     if (room) {
       useRoomDraft.setState({
         settings: JSON.parse(JSON.stringify(room.room.settings)) as RoomSettings,
@@ -243,6 +250,12 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
         }
       >
         <View style={{ gap: spacing.sm }}>
+          <ListRow
+            testID="room-country"
+            label={t('createRoom.country')}
+            value={`${COUNTRY_FLAGS[settings.language]} ${countryName(t, settings.language)}`}
+            accessibilityLabel={`${t('createRoom.country')}: ${countryName(t, settings.language)}`}
+          />
           <ListRow
             label={t('createRoom.categories', { count: settings.categories.length })}
             value={t('createRoom.change')}

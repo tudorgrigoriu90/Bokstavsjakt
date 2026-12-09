@@ -1,3 +1,4 @@
+import type { RoomLanguage } from '@bokstavsjakt/game-core';
 import { getAvatar } from '@bokstavsjakt/content';
 import type { PlayerView, RoomSnapshot } from '@bokstavsjakt/protocol';
 import { memo, useMemo, useState, type ReactNode } from 'react';
@@ -126,6 +127,7 @@ export function RoundResults({
         <DetailSheet
           result={result}
           dicts={snapshot.room.settings.categories.map((c) => c.dict)}
+          lang={snapshot.room.settings.language}
           userId={detail}
           name={playerName(t, players, detail)}
           onClose={() => setDetail(null)}
@@ -246,6 +248,7 @@ const NOT_CHECKED = new Set(['empty', 'wrong_letter', 'profanity']);
 function DetailSheet({
   result,
   dicts,
+  lang,
   userId,
   name,
   onClose,
@@ -254,6 +257,8 @@ function DetailSheet({
   result: RoundResult;
   /** Word list type per room category index (`settings.categories[i].dict`). */
   dicts: readonly (string | null)[];
+  /** The room's language: its word lists decide "✓ Känt ord". */
+  lang: RoomLanguage;
   userId: string;
   name: string;
   onClose: () => void;
@@ -269,7 +274,7 @@ function DetailSheet({
     const known =
       answer !== null &&
       !NOT_CHECKED.has(answer.reason ?? '') &&
-      isKnownWord(dicts[c.index] ?? null, answer.text);
+      isKnownWord(dicts[c.index] ?? null, answer.text, lang);
     return { name: c.name, answer, known };
   });
   const submitted = rows.some((r) => r.answer !== null);

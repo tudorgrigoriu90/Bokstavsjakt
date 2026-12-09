@@ -1,4 +1,4 @@
-import { MAX_ANSWER_LENGTH, startsWithLetter } from '@bokstavsjakt/game-core';
+import { MAX_ANSWER_LENGTH, startsWithLetter, type RoomLanguage } from '@bokstavsjakt/game-core';
 import { memo, type ComponentRef, type Ref } from 'react';
 import type { TextInput } from 'react-native';
 
@@ -14,6 +14,8 @@ export interface AnswerFieldProps {
   total: number;
   category: string;
   letter: string;
+  /** The room's language: Romanian accepts a letter without its diacritics (OQ-69). */
+  lang?: RoomLanguage;
   editable: boolean;
   inputRef: Ref<ComponentRef<typeof TextInput>>;
   onNext: (index: number) => void;
@@ -30,6 +32,7 @@ export const AnswerField = memo(function AnswerField({
   total,
   category,
   letter,
+  lang = 'sv',
   editable,
   inputRef,
   onNext,
@@ -37,7 +40,7 @@ export const AnswerField = memo(function AnswerField({
   const t = useT();
   const value = useAnswers((s) => s.answers[index] ?? '');
   const setAnswer = useAnswers((s) => s.setAnswer);
-  const wrong = value.trim() !== '' && !startsWithLetter(value, letter, 'sv');
+  const wrong = value.trim() !== '' && !startsWithLetter(value, letter, lang);
   const last = index === total - 1;
   return (
     <TextField

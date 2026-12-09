@@ -424,6 +424,7 @@ export const ro: Dictionary = {
   },
   createRoom: {
     title: 'Creează cameră',
+    country: 'Țara',
     settingsTitle: 'Setările camerei',
     categories: 'Categorii ({count})',
     change: 'Schimbă',
@@ -503,13 +504,23 @@ export const ro: Dictionary = {
       body_other: '{count} categorii de sezon, gratuite pentru toți până pe {to}.',
     },
   },
+  country: {
+    name: { sv: 'Suedia', ro: 'România' },
+    title: 'Alege țara',
+    body: 'Literele, categoriile, provocarea zilei și sezoanele urmează țara. Limba aplicației rămâne aceeași.',
+    current: 'Aleasă',
+    switchA11y: 'Țara: {country}. Schimbă țara',
+    nowPlaying: 'Acum joci în {country}!',
+    noticeBody: 'Provocarea zilei, sezoanele și camerele noi urmează țara.',
+    noticeHint: 'Atinge pentru a închide',
+  },
   onboarding: {
     skip: 'Sari peste',
     next: 'Mai departe',
     start: 'Să începem',
     page: 'Pagina {n} din {total}',
     languages:
-      'Kubi este disponibil în suedeză și română, iar alte limbi sunt pe drum. Schimbă limba din Setări.',
+      'Joacă în Suedia sau în România – și vin și alte țări. Schimbă țara cu steagul de pe ecranul principal și limba din Setări.',
     language: {
       title: 'Alege limba',
       body: 'O poți schimba oricând din Setări.',
@@ -576,7 +587,7 @@ export const ro: Dictionary = {
   },
   daily: {
     title: 'Provocarea zilei',
-    intro: 'Aceeași literă și {count} categorii pentru toți din Suedia. O încercare pe zi.',
+    intro: 'Aceeași literă și {count} categorii pentru toți din {country}. O încercare pe zi.',
     rarityHint: 'Răspunsurile rare aduc cele mai multe puncte.',
     streak_one: '🔥 Serie: {count} zi',
     streak_other: '🔥 Serie: {count} zile',
@@ -598,7 +609,7 @@ export const ro: Dictionary = {
     shareStreak_one: '{count} zi la rând',
     shareStreak_other: '{count} zile la rând',
     leaderboard: 'Clasament',
-    tab: { sweden: 'Suedia', friends: 'Prieteni' },
+    tab: { friends: 'Prieteni' },
     friends: { empty: 'Niciun prieten aici încă. Joacă într-o cameră și vor apărea.' },
     board: {
       rowA11y: 'Locul {rank}, {name}, {points} puncte',
@@ -650,6 +661,8 @@ export const ro: Dictionary = {
   },
   store: {
     title: 'Magazin',
+    noPacksInCountry:
+      'Pachetele de categorii nu sunt încă disponibile pentru această țară. Pro funcționează în toate țările.',
     proTitle: 'Kubi Pro',
     proRooms: 'Camere cu până la 50 de jucători',
     proCustom: 'Categorii proprii nelimitate',
@@ -757,6 +770,9 @@ export const ro: Dictionary = {
   },
   settings: {
     language: 'Limbă',
+    country: 'Joci în',
+    countryHelp:
+      'Țara stabilește literele, categoriile, provocarea zilei și sezoanele. Poți intra oricând în camere din alte țări.',
     languageSv: 'Svenska',
     languageEn: 'English',
     languageRo: 'Română',

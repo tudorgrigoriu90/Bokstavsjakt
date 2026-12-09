@@ -21,7 +21,9 @@ const local = (y: number, mo: number, d: number, h: number, mi = 0) =>
 
 afterEach(() => {
   resetStores();
-  useDailyStatus.setState({ lastPlayedDate: null, streak: 0 });
+  useDailyStatus.setState({
+    byLang: { sv: { lastPlayedDate: null, streak: 0 }, ro: { lastPlayedDate: null, streak: 0 } },
+  });
   jest.clearAllMocks();
 });
 
@@ -147,7 +149,26 @@ describe('refreshReminders / startReminderSync', () => {
   it('uses the Stockholm day to know whether today is played', async () => {
     const now = new Date('2026-12-03T08:00:00Z');
     useSettings.setState({ reminderEnabled: true, reminderTime: '23:59' });
-    useDailyStatus.setState({ lastPlayedDate: '2026-12-03', streak: 2 });
+    useDailyStatus.setState({
+      byLang: {
+        sv: { lastPlayedDate: '2026-12-03', streak: 2 },
+        ro: { lastPlayedDate: null, streak: 0 },
+      },
+    });
+    await refreshReminders(now);
+    expect(N.scheduleNotificationAsync).toHaveBeenCalledTimes(DAYS_AHEAD - 1);
+  });
+
+  it("uses the game country's day and status (BJ-358)", async () => {
+    // 22:30 UTC is already 3 December in Bucharest, still 2 December in Stockholm.
+    const now = new Date('2026-12-02T22:30:00Z');
+    useSettings.setState({ reminderEnabled: true, reminderTime: '23:59', gameLanguage: 'ro' });
+    useDailyStatus.setState({
+      byLang: {
+        sv: { lastPlayedDate: null, streak: 0 },
+        ro: { lastPlayedDate: '2026-12-03', streak: 2 },
+      },
+    });
     await refreshReminders(now);
     expect(N.scheduleNotificationAsync).toHaveBeenCalledTimes(DAYS_AHEAD - 1);
   });
@@ -162,7 +183,7 @@ describe('refreshReminders / startReminderSync', () => {
     expect(N.scheduleNotificationAsync).toHaveBeenCalled();
     useSettings.getState().update({ sound: false }); // unrelated: no re-plan
     expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(2);
-    useDailyStatus.getState().setStatus({ lastPlayedDate: '2026-01-01', streak: 1 });
+    useDailyStatus.getState().setStatus('sv', { lastPlayedDate: '2026-01-01', streak: 1 });
     expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(3);
     useSettings.getState().update({ reminderEnabled: false });
     await new Promise((r) => setTimeout(r, 0));

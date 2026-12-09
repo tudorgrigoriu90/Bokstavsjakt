@@ -1,4 +1,4 @@
-import { startsWithLetter } from '@bokstavsjakt/game-core';
+import { startsWithLetter, type RoomLanguage } from '@bokstavsjakt/game-core';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
@@ -21,6 +21,8 @@ export interface TimedAnswerScreenProps {
   title: string;
   finishLabel: string;
   letter: string;
+  /** The game's language, for the soft wrong-letter hint (OQ-69). */
+  lang?: RoomLanguage;
   fields: readonly AnswerField[];
   /** Total time, for the bar. */
   seconds: number;
@@ -54,6 +56,7 @@ export function TimedAnswerScreen({
   title,
   finishLabel,
   letter,
+  lang = 'sv',
   fields,
   seconds,
   deadline: givenDeadline,
@@ -165,7 +168,7 @@ export function TimedAnswerScreen({
       </View>
       {fields.map((field, i) => {
         const value = answers[i] ?? '';
-        const wrong = value.trim() !== '' && !startsWithLetter(value, letter, 'sv');
+        const wrong = value.trim() !== '' && !startsWithLetter(value, letter, lang);
         return (
           <TextField
             key={field.key}

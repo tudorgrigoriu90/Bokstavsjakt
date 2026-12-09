@@ -40,14 +40,16 @@ describe('DeleteDataDialog', () => {
         throw new Error('Network request failed');
       },
     });
-    useDailyStatus.setState({ streak: 3 });
+    useDailyStatus.setState({
+      byLang: { sv: { lastPlayedDate: null, streak: 3 }, ro: { lastPlayedDate: null, streak: 0 } },
+    });
     const { onDeleted, done } = renderDialog();
     await done;
     await fireEvent.press(screen.getByRole('button', { name: 'Radera allt' }));
     await screen.findByRole('button', { name: 'Radera allt' });
     expect(useToasts.getState().current).toMatchObject({ tone: 'error' });
     expect(onDeleted).not.toHaveBeenCalled();
-    expect(useDailyStatus.getState().streak).toBe(3);
+    expect(useDailyStatus.getState().byLang.sv.streak).toBe(3);
   });
 
   it('can be cancelled', async () => {

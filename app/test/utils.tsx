@@ -10,6 +10,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Profile } from '../src/api/profile';
 import { setSupabaseForTests } from '../src/api/supabase';
+import { useCountryNotice } from '../src/screens/country/country';
 import { useAnalyticsId } from '../src/stores/analyticsId';
 import { useConnectivity } from '../src/stores/connectivity';
 import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
@@ -28,6 +29,7 @@ export function resetStores(): void {
   useAnalyticsId.setState({ id: null });
   useConnectivity.setState({ online: true });
   usePendingInvite.setState({ code: null });
+  useCountryNotice.setState({ shown: null, id: 0 });
   resetSessionForTests();
   resetAppVersionForTests();
 }
