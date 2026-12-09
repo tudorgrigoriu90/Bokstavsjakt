@@ -17,6 +17,7 @@ import { useCountryDaily } from '../../stores/dailyStatus';
 import { useSession } from '../../stores/session';
 import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
+import { useFeatureFlag } from '../../version/appVersion';
 import { UpdateBanner } from '../../version/UpdateBanner';
 import { COUNTRY_FLAGS, countryName } from '../country/country';
 import { CountrySwitch } from '../country/CountrySwitch';
@@ -38,6 +39,8 @@ export function HomeScreen() {
   // Home follows the game country (OQ-70): its daily challenge, streak and seasons.
   const lang = useGameLanguage();
   const daily = useCountryDaily(lang);
+  // Public rooms (BJ-160): hidden until the flag is switched on (D8).
+  const publicRooms = useFeatureFlag('publicRooms');
   const streak = daily.streak;
   const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
   const country = countryName(t, lang);
@@ -140,6 +143,17 @@ export function HomeScreen() {
             onPress={online ? go('/store') : undefined}
           />
         </View>
+        {publicRooms ? (
+          <Card
+            raised
+            onPress={online ? go('/public') : undefined}
+            accessibilityLabel={`${t('publicRooms.entry')}. ${t('publicRooms.entryHint')}`}
+            testID="home-public"
+          >
+            <Text variant="h3">{t('publicRooms.entry')}</Text>
+            <Text color={online ? 'link' : 'textMuted'}>{`${t('publicRooms.entryHint')} ›`}</Text>
+          </Card>
+        ) : null}
         <SeasonCard />
         <RecentRooms />
       </View>

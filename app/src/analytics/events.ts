@@ -13,7 +13,7 @@ export const EVENT_SPECS = {
     categories: 'number',
     hostIsPro: 'boolean',
   },
-  room_joined: { source: ['code', 'link', 'qr'] },
+  room_joined: { source: ['code', 'link', 'qr', 'quick_play', 'public_list'] },
   game_started: { players: 'number', rounds: 'number' },
   round_completed: { roundNumber: 'number', players: 'number' },
   game_completed: { rounds: 'number', players: 'number' },

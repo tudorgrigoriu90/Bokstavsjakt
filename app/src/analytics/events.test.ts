@@ -24,6 +24,7 @@ describe('analytics event list (NFR-OBS-1)', () => {
       validateEvent('room_created', { maxPlayers: 8, rounds: 5, categories: 8, hostIsPro: false }),
     ).toBeNull();
     expect(validateEvent('room_joined', { source: 'qr' })).toBeNull();
+    expect(validateEvent('room_joined', { source: 'quick_play' })).toBeNull();
   });
 
   it.each([
@@ -33,7 +34,7 @@ describe('analytics event list (NFR-OBS-1)', () => {
       'free text for an enum',
       'room_joined',
       { source: 'Kalle' },
-      'source must be one of code/link/qr',
+      'source must be one of code/link/qr/quick_play/public_list',
     ],
     ['missing number', 'daily_completed', {}, 'points must be a number'],
     ['NaN', 'daily_completed', { points: Number.NaN }, 'points must be a number'],

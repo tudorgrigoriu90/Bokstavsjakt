@@ -1,0 +1,85 @@
+{
+  "request": {
+    "valid": [
+      {},
+      {
+        "lang": "sv"
+      }
+    ],
+    "invalid": [
+      {
+        "lang": "xx"
+      },
+      {
+        "lang": "sv",
+        "x": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "rooms": []
+      },
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "playerCount": 3,
+            "maxPlayers": 10,
+            "inGame": false,
+            "rounds": 5,
+            "categoryCount": 6
+          },
+          {
+            "code": "ABCDE2",
+            "playerCount": 3,
+            "maxPlayers": 10,
+            "inGame": true,
+            "rounds": 5,
+            "categoryCount": 6
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "playerCount": -1,
+            "maxPlayers": 10,
+            "inGame": false,
+            "rounds": 5,
+            "categoryCount": 6
+          }
+        ]
+      },
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "playerCount": 3,
+            "maxPlayers": 10,
+            "inGame": false,
+            "rounds": 5,
+            "categoryCount": 6,
+            "hostId": "x"
+          }
+        ]
+      },
+      {
+        "rooms": [
+          {
+            "code": "K7M3PX",
+            "playerCount": 3,
+            "maxPlayers": 10,
+            "rounds": 5,
+            "categoryCount": 6
+          }
+        ]
+      }
+    ]
+  }
+}

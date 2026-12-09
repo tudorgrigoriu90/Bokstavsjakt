@@ -245,6 +245,29 @@ export const RPC = {
       ),
     }),
   },
+  /** Protocol 8 (BJ-160): open public rooms with space, fullest first; flag and 13+ only. */
+  list_public_rooms: {
+    request: z.strictObject({ lang: LangSchema.optional() }),
+    response: z.strictObject({
+      rooms: z
+        .array(
+          z.strictObject({
+            code: RoomCodeSchema,
+            playerCount: NonNegativeIntSchema,
+            maxPlayers: NonNegativeIntSchema,
+            inGame: z.boolean(),
+            rounds: NonNegativeIntSchema,
+            categoryCount: NonNegativeIntSchema,
+          }),
+        )
+        .max(20),
+    }),
+  },
+  /** Protocol 8 (BJ-160): Snabbspel joins the fullest open public room or opens one. */
+  quick_play: {
+    request: z.strictObject({ lang: LangSchema.optional() }),
+    response: RoomSnapshotSchema,
+  },
 } as const;
 
 export type RpcName = keyof typeof RPC;

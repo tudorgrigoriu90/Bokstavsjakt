@@ -29,6 +29,7 @@ import BlockedRoute from '../../app/settings/blocked';
 import SettingsRoute from '../../app/settings/index';
 import LicensesRoute from '../../app/settings/licenses';
 import PassRoute from '../../app/pass';
+import PublicRoute from '../../app/public';
 import SoloRoute from '../../app/solo';
 import StoreRoute from '../../app/store';
 import { useEntitlements } from '../../src/stores/entitlements';
@@ -129,6 +130,7 @@ const ROUTES = {
   'settings/blocked': BlockedRoute,
   'settings/licenses': LicensesRoute,
   pass: PassRoute,
+  public: PublicRoute,
   solo: SoloRoute,
   store: StoreRoute,
 };
@@ -220,6 +222,7 @@ describe('accessibility audit (BJ-315)', () => {
     '/settings/blocked',
     '/settings/licenses',
     '/pass',
+    '/public',
     '/solo',
     '/store',
   ])('%s: every control has a Swedish name and can grow to 200 %%', async (url) => {

@@ -37,6 +37,8 @@ export const ERROR_CODES = [
   'already_played',
   'wrong_day',
   'update_required',
+  'feature_disabled',
+  'age_required',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

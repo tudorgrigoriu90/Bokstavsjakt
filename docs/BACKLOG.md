@@ -824,7 +824,7 @@
 ### BJ-160 · Public rooms list and Snabbspel (behind feature flag)
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-234
 - **Requirements:** FR-029, FR-005
 - **Labels:** backend, app · **Track:** DB+APP

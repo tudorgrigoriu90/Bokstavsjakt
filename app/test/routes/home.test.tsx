@@ -6,6 +6,7 @@ import { useConnectivity } from '../../src/stores/connectivity';
 import { useDailyStatus } from '../../src/stores/dailyStatus';
 import { gameDate, stockholmDate } from '../../src/lib/time';
 import { useSettings } from '../../src/stores/settings';
+import { useAppVersion } from '../../src/version/appVersion';
 import { completeOnboarding, resetStores } from '../utils';
 
 const stub = (name: string) =>
@@ -20,6 +21,7 @@ const routes = {
   daily: stub('daily'),
   solo: stub('solo'),
   store: stub('store'),
+  public: stub('public'),
   profile: stub('profile'),
   'settings/index': stub('settings'),
 };
@@ -96,6 +98,16 @@ describe('Home (BJ-140)', () => {
     expect(screen.getByText('Dagens utmaning laddas när du är online')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Öva själv. Mot klockan' }));
     expect(screen).toHavePathname('/solo');
+  });
+
+  it('shows "Spela med andra" only while the publicRooms flag is on (BJ-160)', async () => {
+    await renderHome();
+    expect(screen.queryByTestId('home-public')).toBeNull();
+    useAppVersion.setState({ flags: { publicRooms: true } });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Spela med andra. Offentliga rum och Snabbspel' }),
+    );
+    expect(screen).toHavePathname('/public');
   });
 
   it('has no offline banner when online', async () => {
