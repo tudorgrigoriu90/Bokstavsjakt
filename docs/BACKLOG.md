@@ -2391,6 +2391,21 @@
 - **Tests (write first):** SQL tests per flag; component tests.
 - **Definition of Done:** §14.7
 
+### BJ-364 · Independent project audit report
+
+- **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** DONE
+- **Depends on:** BJ-316
+- **Requirements:** NFR-SEC-1
+- **Labels:** docs, quality · **Track:** DOCS
+- **Description:** Task: an independent review of architecture, code, product, security, testing and operations at commit `690808c`, so the owner sees what stands between the repository and a release.
+- **Acceptance criteria:**
+  1. `PROJECT_AUDIT_REPORT.md` in the repository root has 20 sections, ratings, four readiness verdicts and a prioritised backlog; every finding is labelled verified, traced by a reviewer, hypothesis or not verifiable.
+  2. The report contains no secret, key value or personal data and passes the secret scan.
+  3. Findings become new stories with the next free keys when they are picked up; the first is BJ-363.
+- **Tests (write first):** None (document); `npm run check:secrets` and Prettier cover the file.
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E20 · Brand: Kubi
