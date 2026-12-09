@@ -18,6 +18,12 @@
         "settings": {
           "uiLanguage": "ro"
         }
+      },
+      {
+        "settings": {
+          "gameLanguage": "ro",
+          "friendsLeaderboard": true
+        }
       }
     ],
     "invalid": [
@@ -45,6 +51,16 @@
       },
       {
         "unexpectedKey": 1
+      },
+      {
+        "settings": {
+          "gameLanguage": "en"
+        }
+      },
+      {
+        "settings": {
+          "friendsLeaderboard": "yes"
+        }
       }
     ]
   },

@@ -203,6 +203,10 @@ export const UiLanguageSchema = z.enum(['sv', 'en', 'ro']);
 
 export const ProfileSettingsSchema = z.strictObject({
   uiLanguage: UiLanguageSchema.optional(),
+  /** Protocol 6 (BJ-354): the game country (room language, daily, seasons); OQ-70. */
+  gameLanguage: LangSchema.optional(),
+  /** Protocol 6 (BJ-349): opt in to the daily friends leaderboard (default off). */
+  friendsLeaderboard: z.boolean().optional(),
   sound: z.boolean().optional(),
   music: z.boolean().optional(),
   haptics: z.boolean().optional(),

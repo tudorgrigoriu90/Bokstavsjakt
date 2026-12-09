@@ -135,6 +135,63 @@
           "lateJoinScore": "zero"
         },
         "password": "hemlig"
+      },
+      {
+        "settings": {
+          "language": "ro",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Z"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.oras",
+              "name": "Oraș",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "klassiker.tara",
+              "name": "Țară",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "klassiker.animal",
+              "name": "Animal",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        }
       }
     ],
     "invalid": [
@@ -1124,6 +1181,63 @@
           "lateJoinScore": "zero"
         },
         "unexpectedKey": 1
+      },
+      {
+        "settings": {
+          "language": "en",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Z"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.oras",
+              "name": "Oraș",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "klassiker.tara",
+              "name": "Țară",
+              "custom": false,
+              "dict": null
+            },
+            {
+              "id": "klassiker.animal",
+              "name": "Animal",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        }
       }
     ]
   },

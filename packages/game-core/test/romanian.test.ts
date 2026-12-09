@@ -7,6 +7,7 @@ import {
   isSameAnswer,
   LANGUAGE_CODES,
   normalize,
+  ROOM_LANGUAGES,
   startsWithLetter,
   validatePool,
 } from '../src';
@@ -28,20 +29,26 @@ describe('Romanian language data (BJ-290)', () => {
     expect(getLanguage('ro').locale).toBe('ro-RO');
   });
 
-  it('has the 31-letter alphabet with Ă Â Î Ș Ț as distinct letters', () => {
+  it('has the 26 base letters: diacritics are optional in Romanian answers (OQ-69)', () => {
     expect(alphabet(lang)).toEqual(vectors.alphabet);
-    expect(alphabet(lang)).toHaveLength(31);
+    expect(alphabet(lang)).toHaveLength(26);
   });
 
-  it('has a default pool without Ă Â Q W X Y', () => {
+  it('has a default pool without K Q W X Y', () => {
     expect(defaultPool(lang)).toEqual(vectors.defaultPool);
-    expect(validatePool(['Ș', 'Ț', 'Î'], lang)).toBeNull();
+    expect(defaultPool(lang)).toHaveLength(21);
+    expect(validatePool(['S', 'T', 'I'], lang)).toBeNull();
+    expect(validatePool(['Ș'], lang)).toBe('invalid_settings');
     expect(validatePool(['Å'], lang)).toBe('invalid_settings');
   });
 
+  it('is a room language (BJ-354)', () => {
+    expect(ROOM_LANGUAGES).toEqual(['sv', 'ro']);
+  });
+
   it('formats share dates with Romanian month names', () => {
-    expect(buildShareText({ date: '2026-12-01', letter: 'Ș', points: [10] }, lang)).toBe(
-      'Kubi 1 dec · Ș · 10 p 🟩',
+    expect(buildShareText({ date: '2026-12-01', letter: 'S', points: [10] }, lang)).toBe(
+      'Kubi 1 dec · S · 10 p 🟩',
     );
   });
 

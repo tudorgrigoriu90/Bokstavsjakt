@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 5` (5: `uiLanguage` accepts `ro`)
+`PROTOCOL_VERSION = 6` (6: Romanian rooms, `gameLanguage` and `friendsLeaderboard` settings)
 
 Version history:
 
@@ -13,6 +13,9 @@ Version history:
 - 3 (BJ-337): `room_status`.
 - 4 (BJ-272): `get_extended_stats` (Pro extended stats); `Stats.extended`, which the server never
   sent, is removed.
+- 5 (BJ-351): `ProfileSettings.uiLanguage` accepts `ro`.
+- 6 (BJ-354): `Lang` adds `ro` (Romanian rooms, OQ-69); `ProfileSettings.gameLanguage` and
+  `friendsLeaderboard`.
 
 ## 1. Conventions
 
@@ -33,7 +36,7 @@ Version history:
 ## 2. Shared shapes
 
 ```ts
-type Lang = 'sv';
+type Lang = 'sv' | 'ro'; // 'ro' since protocol 6 (BJ-354, OQ-69)
 type RoomState =
   | 'LOBBY'
   | 'LETTER_REVEAL'
@@ -158,6 +161,8 @@ interface ReviewGroup {
 interface ProfileSettings {
   // every key optional; unknown keys rejected
   uiLanguage?: 'sv' | 'en' | 'ro';
+  gameLanguage?: Lang; // protocol 6: the game country (OQ-70)
+  friendsLeaderboard?: boolean; // protocol 6: daily friends leaderboard opt-in (BJ-349)
   sound?: boolean;
   music?: boolean;
   haptics?: boolean;

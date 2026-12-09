@@ -2567,6 +2567,115 @@
 
 ---
 
+## BJ-E22 · România: the second market
+
+> Goal: Kubi is fully playable in Romanian. Like switching a course in a language app, the **game country** (Sverige / România) changes the whole context: room language, letters, categories, dictionaries, daily challenge, leaderboards, seasons and packs. The **UI language** (Svenska / Română) is chosen separately on the first screen (BJ-351). Owner request 2026-12-09; rules in OQ-69, OQ-70.
+
+### BJ-354 · Romanian rooms in the core rules and protocol 6
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 3 SP
+- **Status:** DONE
+- **Depends on:** BJ-290, BJ-351
+- **Requirements:** FR-161, FR-162
+- **Labels:** i18n, protocol · **Track:** CORE+DB
+- **Description:** As a Romanian player, I want rooms played in Romanian, so letters and answers follow Romanian rules.
+- **Acceptance criteria:**
+  1. `ROOM_LANGUAGES` is `sv, ro`; the Romanian letter pool is the base Latin letters A–Z without K, Q, W, X, Y (OQ-69).
+  2. Romanian answers compare without diacritics: ă, â → a, î → i, ș/ş → s, ț/ţ → t; Swedish keeps Å, Ä, Ö distinct.
+  3. Protocol 6: `Lang` adds `ro`; `ProfileSettings.gameLanguage` (`sv`/`ro`) and `friendsLeaderboard`.
+  4. The SQL mirror (`languages`, `language_folds`, `bj.normalize`) passes the same vectors for `ro`.
+- **Tests (write first):** Romanian normalisation, first-letter and letter-draw vectors in TS and SQL; protocol snapshot.
+- **Definition of Done:** §14.7
+
+### BJ-355 · Romanian dictionaries (pipeline, bundles, SQL seed)
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-354, BJ-210
+- **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a Romanian player, I want common answers recognised automatically, so validation is fast and fair.
+- **Acceptance criteria:**
+  1. `pipeline/seed/ro` has curated lists and the Wikidata step fetches Romanian labels (CC0) for towns, countries, capitals, counties, rivers, animals, plants, fruit, vegetables, first names, jobs, colours, instruments and sports.
+  2. Bundles `packages/content/dictionaries/ro/*.json` record source, licence, date and count; the size budget holds.
+  3. Romanian categories in the library point at these dictionaries; `supabase/seed/dictionary_entries.sql` includes `ro`.
+- **Tests (write first):** Pipeline tests for Romanian seeds, bundle metadata and parity with the SQL seed.
+- **Definition of Done:** §14.7
+
+### BJ-356 · Romanian rooms on the server
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-354, BJ-355
+- **Requirements:** FR-162, FR-010
+- **Labels:** backend, i18n · **Track:** DB
+- **Description:** As a host, I want to create a room in Romanian, so everyone plays with Romanian categories and rules.
+- **Acceptance criteria:**
+  1. `create_room` and `update_room_settings` accept `language: "ro"` with categories from the Romanian library; Swedish library ids are rejected in a Romanian room and vice versa.
+  2. Answers, duplicates, dictionary hits and the first-letter rule use the room language; chat masks Romanian profanity (a Romanian list, CC0 or self-authored).
+  3. The daily challenge, its leaderboard and streaks are per language (protocol 7: `get_daily`, `submit_daily`, `get_daily_leaderboard` take an optional `lang`, default `sv`); Romanian days start at midnight Europe/Bucharest.
+- **Tests (write first):** SQL tests for a full Romanian round, daily per language and Romanian profanity.
+- **Definition of Done:** §14.7
+
+### BJ-357 · Romanian seasons and packs
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-356
+- **Requirements:** FR-122, FR-123
+- **Labels:** content, monetisation · **Track:** CONTENT+DB
+- **Description:** As a Romanian player, I want seasonal sets that fit Romania, so the calendar feels local.
+- **Acceptance criteria:**
+  1. Romanian seasonal sets (Mărțișor, Paște, 1 Decembrie, Crăciun) with Europe/Bucharest dates; Swedish seasons are not shown in Romania.
+  2. Packs are per country; Romania launches with no paid packs and Pro works in every country (OQ-70).
+- **Tests (write first):** Season date tests per country; pack catalogue per language.
+- **Definition of Done:** §14.7
+
+### BJ-358 · Game country context in the app (Sverige / România)
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-354
+- **Requirements:** FR-162, FR-070
+- **Labels:** app, i18n · **Track:** APP
+- **Description:** As a player, I want to choose where I play, so Home, rooms, the daily challenge, seasons and the store follow that country.
+- **Acceptance criteria:**
+  1. A country switch (flag) on Home and in Settings sets `gameLanguage`; it syncs through the profile.
+  2. After a switch, Kubi spins and stops on the country flag and says "Acum joci în România!" / "Nu spelar du i Rumänien!" in the UI language; with reduced motion the flag simply appears.
+  3. New rooms use the game country; the category picker, daily challenge, leaderboard, season card and store show that country only.
+  4. The first install suggests the country from the UI language; the intro says Kubi is played in several countries.
+- **Tests (write first):** Store, Home, switch-animation (reduced motion) and daily screen tests for both countries.
+- **Definition of Done:** §14.7
+
+### BJ-359 · Joining a room from another country
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-358
+- **Requirements:** FR-162
+- **Labels:** app · **Track:** APP
+- **Description:** As a player, I want to know when a room is in another language, so I am not surprised that my answers are checked in Romanian.
+- **Acceptance criteria:**
+  1. Join, lobby and answering show the room language (flag + name); a room in another language than the game country shows a short notice.
+  2. Romanian answering screens remind that diacritics are optional.
+- **Tests (write first):** Lobby and join tests with a Romanian room.
+- **Definition of Done:** §14.7
+
+### BJ-360 · Romanian web pages and store listing
+
+- **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-358
+- **Requirements:** LEG-1, FR-162
+- **Labels:** docs, legal · **Track:** DOCS
+- **Description:** As a Romanian player, I want the privacy policy and store text in Romanian, so I understand them.
+- **Acceptance criteria:**
+  1. `web/confidentialitate.html` and `web/termeni.html` mirror the Swedish pages; `docs/store/listing-ro.md` within the Play limits.
+- **Tests (write first):** `check-docs` covers the Romanian pages and listing.
+- **Definition of Done:** §14.7
+
+---
+
 ## Phase summary
 
 Keys are listed in a valid build order (each story after all its dependencies; ties by key).

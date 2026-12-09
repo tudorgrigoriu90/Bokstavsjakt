@@ -119,6 +119,18 @@ describe('update_profile (BJ-131)', () => {
     expect(p).toMatchObject({ settings: { uiLanguage: 'ro' } });
   });
 
+  it('stores the game country and the friends leaderboard opt-in (protocol 6, BJ-354)', async () => {
+    const uid = await anonymousUser();
+    const p = await update(uid, { settings: { gameLanguage: 'ro', friendsLeaderboard: true } });
+    expect(p).toMatchObject({ settings: { gameLanguage: 'ro', friendsLeaderboard: true } });
+    await expect(update(uid, { settings: { gameLanguage: 'en' } })).rejects.toMatchObject({
+      message: 'invalid_payload',
+    });
+    await expect(update(uid, { settings: { friendsLeaderboard: 'yes' } })).rejects.toMatchObject({
+      message: 'invalid_payload',
+    });
+  });
+
   it('leaves absent keys unchanged, merges settings and removes keys set to null', async () => {
     const uid = await anonymousUser();
     await update(uid, {

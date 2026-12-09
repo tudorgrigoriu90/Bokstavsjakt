@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
+import ro from '../../packages/game-core/src/languages/ro.json';
 import sv from '../../packages/game-core/src/languages/sv.json';
 
 const VECTORS_DIR = join(__dirname, '..', '..', 'packages', 'game-core', 'test-vectors');
@@ -95,6 +96,15 @@ const RUNNERS: Record<string, Runner> = {
     const i = input as Obj;
     return one('bj.can_press_stop($1, $2, $3)', [i.rule, i.filled, i.total]);
   },
+  // Romanian vectors (BJ-354): one file with normalize, firstLetter and sameAnswer cases.
+  'ro.json': (input, lang) => {
+    const i = input as Obj;
+    if (i.op === 'normalize') return one('bj.normalize($1, $2)', [i.text, lang]);
+    if (i.op === 'firstLetter') {
+      return one('bj.starts_with_letter($1, $2, $3)', [i.answer, i.letter, lang]);
+    }
+    return one('bj.is_same_answer($1, $2, $3)', [i.a, i.b, lang]);
+  },
   'alphabet.json': async (input, lang) => {
     const i = input as Obj;
     if (i.op === 'alphabet') return one('(select alphabet from languages where code = $1)', [lang]);
@@ -131,21 +141,26 @@ describe('shared JSON test vectors (SQL side)', () => {
 });
 
 describe('language data parity', () => {
-  it('languages/language_folds equal packages/game-core/src/languages/sv.json', async () => {
+  it.each([
+    ['sv', sv],
+    ['ro', ro],
+  ] as const)('languages/language_folds equal game-core languages/%s.json', async (code, def) => {
     const [lang] = await db.sql(
-      `select locale, alphabet, default_pool, never_fold, articles from languages where code = 'sv'`,
+      `select locale, alphabet, default_pool, never_fold, articles from languages where code = $1`,
+      [code],
     );
     expect(lang).toEqual({
-      locale: sv.locale,
-      alphabet: sv.alphabet,
-      default_pool: sv.defaultPool,
-      never_fold: sv.neverFold,
-      articles: sv.articles,
+      locale: def.locale,
+      alphabet: def.alphabet,
+      default_pool: def.defaultPool,
+      never_fold: def.neverFold,
+      articles: def.articles,
     });
     const folds = await db.sql<{ src: string; dst: string }>(
-      `select src, dst from language_folds where lang = 'sv'`,
+      `select src, dst from language_folds where lang = $1`,
+      [code],
     );
-    expect(Object.fromEntries(folds.map((f) => [f.src, f.dst]))).toEqual(sv.folding);
+    expect(Object.fromEntries(folds.map((f) => [f.src, f.dst]))).toEqual(def.folding);
   });
 
   it('never folds å, ä, ö', async () => {

@@ -38,10 +38,10 @@ export type LateJoinScore = (typeof LATE_JOIN_SCORES)[number];
 // ---- Model (docs/API.md §2) ------------------------------------------------------------------
 
 /**
- * Languages a room can be played in today (docs/API.md `Lang`). A language's data can exist
+ * Languages a room can be played in (docs/API.md `Lang`; Romanian since protocol 6, BJ-354). Data can exist
  * (LANGUAGE_CODES) before it is playable; adding it here is a protocol change.
  */
-export const ROOM_LANGUAGES = ['sv'] as const;
+export const ROOM_LANGUAGES = ['sv', 'ro'] as const;
 export type RoomLanguage = (typeof ROOM_LANGUAGES)[number];
 
 export interface Category {
