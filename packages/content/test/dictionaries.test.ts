@@ -69,7 +69,7 @@ describe('isKnownWord in Romanian (BJ-355, OQ-69: diacritics optional)', () => {
   });
 });
 
-describe('Romanian first names are modern (BJ-363)', () => {
+describe('Romanian first names are modern (BJ-365)', () => {
   it.each([
     'Nicholas',
     'Nicolas',

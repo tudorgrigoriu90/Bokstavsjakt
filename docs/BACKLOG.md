@@ -2737,7 +2737,7 @@
 - **Tests (write first):** LanguageScreen shows 🇸🇪 and 🇷🇴; Settings shows "🇷🇴 Română".
 - **Definition of Done:** §14.7
 
-### BJ-363 · Modern Romanian first names
+### BJ-365 · Modern Romanian first names
 
 - **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 2 SP
 - **Status:** DONE
