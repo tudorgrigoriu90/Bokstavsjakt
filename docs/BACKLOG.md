@@ -2605,7 +2605,7 @@
 ### BJ-356 · Romanian rooms on the server
 
 - **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-354, BJ-355
 - **Requirements:** FR-162, FR-010
 - **Labels:** backend, i18n · **Track:** DB
@@ -2613,8 +2613,8 @@
 - **Acceptance criteria:**
   1. `create_room` and `update_room_settings` accept `language: "ro"` with categories from the Romanian library; Swedish library ids are rejected in a Romanian room and vice versa.
   2. Answers, duplicates, dictionary hits and the first-letter rule use the room language; chat masks Romanian profanity (a Romanian list, CC0 or self-authored).
-  3. The daily challenge, its leaderboard and streaks are per language (protocol 7: `get_daily`, `submit_daily`, `get_daily_leaderboard` take an optional `lang`, default `sv`); Romanian days start at midnight Europe/Bucharest.
-- **Tests (write first):** SQL tests for a full Romanian round, daily per language and Romanian profanity.
+  3. (Moved to BJ-361: the daily challenge per language.)
+- **Tests (write first):** SQL tests for a full Romanian round, library parity and Romanian profanity (`tests/romanian-rooms.test.ts`).
 - **Definition of Done:** §14.7
 
 ### BJ-357 · Romanian seasons and packs
@@ -2672,6 +2672,21 @@
 - **Acceptance criteria:**
   1. `web/confidentialitate.html` and `web/termeni.html` mirror the Swedish pages; `docs/store/listing-ro.md` within the Play limits.
 - **Tests (write first):** `check-docs` covers the Romanian pages and listing.
+- **Definition of Done:** §14.7
+
+### BJ-361 · Daily challenge per country
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-356
+- **Requirements:** FR-070, FR-071, FR-162
+- **Labels:** backend, i18n · **Track:** DB
+- **Description:** As a Romanian player, I want a Romanian daily challenge with its own leaderboard and streak, so I compete with players in my country.
+- **Acceptance criteria:**
+  1. Daily challenges, answers, stats, leaderboard and streaks are keyed by language; Swedish data stays as it is (`lang = 'sv'`).
+  2. Protocol 7: `get_daily`, `submit_daily` and `get_daily_leaderboard` take an optional `lang` (default `sv`); the Romanian day starts at midnight Europe/Bucharest and uses the Romanian pool, library and dictionaries.
+  3. Stats, export and deletion include both languages.
+- **Tests (write first):** SQL tests for a Romanian day next to a Swedish one (separate letters, leaderboards and streaks, Bucharest midnight); protocol fixtures.
 - **Definition of Done:** §14.7
 
 ---
