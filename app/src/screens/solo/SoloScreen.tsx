@@ -1,9 +1,12 @@
+import type { RandomInt } from '@bokstavsjakt/game-core';
 import { useState } from 'react';
 
+import { makeBots, playAgainstBots, type BotGame } from '@/solo/bots';
 import { resolveSoloCategories, scoreSolo, type SoloCategory, type SoloRow } from '@/solo/solo';
 import { useGameLanguage } from '@/stores/settings';
 import { useSolo } from '@/stores/solo';
 
+import { SoloBotResultScreen } from './SoloBotResultScreen';
 import { SoloPlayScreen } from './SoloPlayScreen';
 import { SoloResultScreen } from './SoloResultScreen';
 import { SoloSetupScreen } from './SoloSetupScreen';
@@ -11,15 +14,18 @@ import { SoloSetupScreen } from './SoloSetupScreen';
 type Phase =
   | { name: 'setup' }
   | { name: 'play'; letter: string; categories: SoloCategory[]; seconds: number; round: number }
-  | { name: 'result'; letter: string; rows: SoloRow[]; total: number; newBest: boolean };
+  | { name: 'result'; letter: string; rows: SoloRow[]; total: number; newBest: boolean }
+  | { name: 'botResult'; game: BotGame };
 
 export interface SoloScreenProps {
   onExit: () => void;
   now?: () => number;
+  /** Random source for the bots' answers (tests pass a fixed one). */
+  rng?: RandomInt;
 }
 
 /** Öva själv flow: setup → play → result, all on the device (FR-074, works offline). */
-export function SoloScreen({ onExit, now }: SoloScreenProps) {
+export function SoloScreen({ onExit, now, rng }: SoloScreenProps) {
   const lang = useGameLanguage();
   const [phase, setPhase] = useState<Phase>({ name: 'setup' });
   const [round, setRound] = useState(0);
@@ -34,10 +40,33 @@ export function SoloScreen({ onExit, now }: SoloScreenProps) {
         now={now}
         onQuit={() => setPhase({ name: 'setup' })}
         onFinish={(answers) => {
+          const { botCount, botLevel } = useSolo.getState();
+          if (botCount > 0) {
+            // Against bots the round is a game, not practice: the personal best is untouched (OQ-74).
+            const game = playAgainstBots({
+              letter: phase.letter,
+              categories: phase.categories,
+              answers,
+              bots: makeBots(botCount, botLevel),
+              lang,
+              rng,
+            });
+            setPhase({ name: 'botResult', game });
+            return;
+          }
           const { rows, total } = scoreSolo(phase.letter, phase.categories, answers, lang);
           const newBest = useSolo.getState().recordScore(total);
           setPhase({ name: 'result', letter: phase.letter, rows, total, newBest });
         }}
+      />
+    );
+  }
+  if (phase.name === 'botResult') {
+    return (
+      <SoloBotResultScreen
+        game={phase.game}
+        onAgain={() => setPhase({ name: 'setup' })}
+        onDone={onExit}
       />
     );
   }

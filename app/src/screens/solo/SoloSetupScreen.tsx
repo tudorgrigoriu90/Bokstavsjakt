@@ -9,6 +9,7 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { labelText, useLanguage, useT } from '@/i18n';
+import { BOT_LEVELS, MAX_BOTS, type BotLevel } from '@/solo/bots';
 import {
   randomSoloLetter,
   resolveSoloCategories,
@@ -109,7 +110,13 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
   const language = useLanguage();
   const { colors, spacing, radius } = useTheme();
   const lang = useGameLanguage();
-  const { categoryIds, seconds, best, setSeconds } = useSolo();
+  const { categoryIds, seconds, best, setSeconds, botCount, botLevel, setBotCount, setBotLevel } =
+    useSolo();
+  const levelLabel: Record<BotLevel, string> = {
+    easy: t('solo.levelEasy'),
+    medium: t('solo.levelMedium'),
+    hard: t('solo.levelHard'),
+  };
   const categories = resolveSoloCategories(categoryIds, lang);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [mode, setMode] = useState<LetterMode>('random');
@@ -188,6 +195,28 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
             })}
           </View>
         </View>
+      ) : null}
+      <SegmentedControl<string>
+        label={t('solo.opponents')}
+        value={String(botCount)}
+        onChange={(v) => setBotCount(Number(v))}
+        options={Array.from({ length: MAX_BOTS + 1 }, (_, n) => ({
+          value: String(n),
+          label: n === 0 ? t('solo.opponentsNone') : String(n),
+        }))}
+      />
+      {botCount > 0 ? (
+        <>
+          <SegmentedControl<BotLevel>
+            label={t('solo.level')}
+            value={botLevel}
+            onChange={setBotLevel}
+            options={BOT_LEVELS.map((level) => ({ value: level, label: levelLabel[level] }))}
+          />
+          <Text variant="caption" color="textMuted">
+            {t('solo.botsNote')}
+          </Text>
+        </>
       ) : null}
       <Text variant="bodyBold">{t('solo.best', { points: best })}</Text>
       {pickerOpen ? <CategoryPicker onClose={() => setPickerOpen(false)} /> : null}

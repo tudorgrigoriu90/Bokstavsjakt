@@ -1351,7 +1351,7 @@
 ### BJ-218 · Bots with difficulty levels
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-216
 - **Requirements:** FR-076
 - **Labels:** app · **Track:** APP

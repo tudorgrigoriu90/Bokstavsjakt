@@ -91,6 +91,36 @@ describe('Öva själv', () => {
     expect(onExit).toHaveBeenCalledTimes(1);
   });
 
+  it('plays against bots with the normal scoring and leaves the best untouched (BJ-218)', async () => {
+    await render(<SoloScreen onExit={jest.fn()} now={now} rng={() => 0} />);
+    expect(screen.queryByRole('radiogroup', { name: 'Svårighet' })).toBeNull();
+    await fireEvent.press(screen.getByRole('radio', { name: '2' }));
+    expect(useSolo.getState().botCount).toBe(2);
+    expect(screen.getByRole('radio', { name: 'Mellan' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Svår' }));
+    expect(useSolo.getState().botLevel).toBe('hard');
+    expect(screen.getByText(/Rekord räknas bara när du övar ensam/)).toBeOnTheScreen();
+    await startWithLetter('K');
+    await fireEvent.changeText(screen.getByLabelText('Stad, svar 1 av 3'), 'Kiruna');
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+
+    expect(screen.getByRole('header', { name: 'Ställning' })).toBeOnTheScreen();
+    expect(screen.getByText(/^Plats \d av 3 · \d+ p$/)).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Plats \d, Du, \d+ poäng$/)).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Plats \d, Pixel, \d+ poäng$/)).toBeOnTheScreen();
+    expect(screen.getByLabelText(/^Plats \d, Volt, \d+ poäng$/)).toBeOnTheScreen();
+    // Both hard bots draw the same word (rng 0), so they share 5 points each where they answer.
+    expect(screen.getAllByLabelText(/^Pixel, .+, 5 poäng$/).length).toBeGreaterThan(0);
+    expect(screen.getByLabelText(/^Du, Kiruna, (5|10) poäng$/)).toBeOnTheScreen();
+    expect(screen.getAllByLabelText('Du, (tomt), 0 poäng')).toHaveLength(2);
+    expect(useSolo.getState().best).toBe(0);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Igen' }));
+    expect(screen.getByRole('radio', { name: '2' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Inga' }));
+    expect(screen.queryByRole('radiogroup', { name: 'Svårighet' })).toBeNull();
+  });
+
   it('ends the round when time runs out, with a warning in the last 10 s', async () => {
     useSolo.setState({ seconds: 60 });
     await render(<SoloScreen onExit={jest.fn()} now={now} />);
