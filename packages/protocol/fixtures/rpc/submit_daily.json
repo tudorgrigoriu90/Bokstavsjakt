@@ -5,6 +5,12 @@
         "date": "2026-12-01",
         "answers": ["Örebro", ""],
         "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a"
+      },
+      {
+        "date": "2026-12-01",
+        "answers": ["Brașov", ""],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+        "lang": "ro"
       }
     ],
     "invalid": [
@@ -22,6 +28,12 @@
         "answers": ["Örebro", ""],
         "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
         "unexpectedKey": 1
+      },
+      {
+        "date": "2026-12-01",
+        "answers": ["Brașov", ""],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f0a-2b3c4d5e6f7a",
+        "lang": "en"
       }
     ]
   },

@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 6` (6: Romanian rooms, `gameLanguage` and `friendsLeaderboard` settings)
+`PROTOCOL_VERSION = 7` (7: the daily challenge per country)
 
 Version history:
 
@@ -16,6 +16,8 @@ Version history:
 - 5 (BJ-351): `ProfileSettings.uiLanguage` accepts `ro`.
 - 6 (BJ-354): `Lang` adds `ro` (Romanian rooms, OQ-69); `ProfileSettings.gameLanguage` and
   `friendsLeaderboard`.
+- 7 (BJ-361): `get_daily`, `submit_daily` and `get_daily_leaderboard` take an optional
+  `lang: Lang` (default `sv`): one daily challenge, leaderboard and streak per country (OQ-70).
 
 ## 1. Conventions
 
@@ -276,9 +278,9 @@ JSON object.
 | `list_category_sets`    | `{}`                                                                 | `{ sets: CategorySet[] }`                                                      | Pro                                                                                                                                                      |
 | `save_category_set`     | `{ id?, name, categories }`                                          | `CategorySet`                                                                  | `pro_required`, `set_limit` (50), `invalid_settings`                                                                                                     |
 | `delete_category_set`   | `{ id }`                                                             | `{ ok: true }`                                                                 |                                                                                                                                                          |
-| `get_daily`             | `{}`                                                                 | `{ date, letter, categories, played, result? }`                                | Europe/Stockholm day                                                                                                                                     |
-| `submit_daily`          | `{ date, answers: string[], idempotencyKey }`                        | `DailyResult`                                                                  | `already_played`, `wrong_day`                                                                                                                            |
-| `get_daily_leaderboard` | `{ date }`                                                           | `{ top: Row[], me: Row \| null, friends: Row[] }`                              |                                                                                                                                                          |
+| `get_daily`             | `{ lang? }`                                                          | `{ date, letter, categories, played, result? }`                                | Europe/Stockholm day                                                                                                                                     |
+| `submit_daily`          | `{ date, answers: string[], idempotencyKey, lang? }`                 | `DailyResult`                                                                  | `already_played`, `wrong_day`                                                                                                                            |
+| `get_daily_leaderboard` | `{ date, lang? }`                                                    | `{ top: Row[], me: Row \| null, friends: Row[] }`                              |                                                                                                                                                          |
 | `get_my_stats`          | `{}`                                                                 | `Stats`                                                                        |                                                                                                                                                          |
 | `get_extended_stats`    | `{}`                                                                 | `ExtendedStats`                                                                | BJ-272, Pro; `pro_required`                                                                                                                              |
 | `export_my_data`        | `{}`                                                                 | JSON of everything stored about the caller                                     | FR-112                                                                                                                                                   |
@@ -529,8 +531,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   1 chat and 1 reaction per 2 s per user (`rate_limited` `{"action": "chat" | "reaction"}`) and
   1 chat-or-reaction event per second per room (`{"action": "room"}`). Rejected calls do not
   count. Profanity in text is masked `****` with the room language's list. `sentAt` is server time.
-- **Daily challenge (BJ-212).** One challenge per Europe/Stockholm day (letter from the sv default
-  pool, 8 library categories with a dictionary and ≥ 3 words on that letter), created by the
+- **Daily challenge (BJ-212, per country since BJ-361).** One challenge per country and local day
+  (`lang` `sv`: Europe/Stockholm, `ro`: Europe/Bucharest; `lang` defaults to `sv`), with a letter
+  from that language's default pool and 8 of its library categories with a dictionary and ≥ 3 words on that letter), created by the
   hourly `bj-daily` job or on the first `get_daily`. `submit_daily`: `answers[i]` is the answer
   for category `i` (at most 8, each ≤ 40 code points, else `invalid_payload`
   `{"field": "answers"}`; a malformed date is `{"field": "date"}`). An answer is valid iff its
@@ -540,11 +543,12 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   and `players` are live during the day and frozen after it ends. The same `idempotencyKey`
   returns the stored result (also after midnight); another attempt is `already_played`; a date
   other than today is `wrong_day`.
-- **Streak (BJ-215).** `streak` (in `DailyResult`, and `Stats.dailyStreak` once BJ-270 lands) counts
-  consecutive Europe/Stockholm days with a daily submission. It stays while the last played day
+- **Streak (BJ-215).** `streak` in `DailyResult` counts consecutive local days with a daily
+  submission in that country; `Stats.dailyStreak` is the caller's best current streak over all
+  countries. It stays while the last played day
   is today or yesterday and reads 0 after a missed day. It is stored per user (`daily_streaks`),
   so it survives the 7-day deletion of daily answers, and it is deleted with the account.
-- **Daily leaderboard (BJ-214).** `get_daily_leaderboard` ranks the day's players by points
+- **Daily leaderboard (BJ-214).** `get_daily_leaderboard` ranks the day's players of that country by points
   (frozen after the day ends, live before) with competition ranking (ties share a rank; equal
   points are listed by submission time). `top` has at most 100 rows; `me` is the caller's row even
   outside the top, or `null` if they did not play. `friends` is empty unless the caller has opted

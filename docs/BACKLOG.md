@@ -2677,7 +2677,7 @@
 ### BJ-361 · Daily challenge per country
 
 - **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-356
 - **Requirements:** FR-070, FR-071, FR-162
 - **Labels:** backend, i18n · **Track:** DB

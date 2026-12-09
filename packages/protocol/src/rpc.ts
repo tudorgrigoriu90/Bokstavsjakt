@@ -10,6 +10,7 @@ import {
   EmptySchema,
   ExtendedStatsSchema,
   IdSchema,
+  LangSchema,
   LeaderboardRowSchema,
   LetterSchema,
   NicknameSchema,
@@ -197,8 +198,9 @@ export const RPC = {
     response: CategorySetSchema,
   },
   delete_category_set: { request: z.strictObject({ id: IdSchema }), response: OkSchema },
+  /** Protocol 7 (BJ-361): `lang` picks the country's challenge (default `sv`). */
   get_daily: {
-    request: EmptySchema,
+    request: z.strictObject({ lang: LangSchema.optional() }),
     response: z.strictObject({
       date: DateSchema,
       letter: LetterSchema,
@@ -212,11 +214,12 @@ export const RPC = {
       date: DateSchema,
       answers: z.array(AnswerTextSchema).max(MAX_CATEGORIES),
       idempotencyKey: IdSchema,
+      lang: LangSchema.optional(),
     }),
     response: DailyResultSchema,
   },
   get_daily_leaderboard: {
-    request: z.strictObject({ date: DateSchema }),
+    request: z.strictObject({ date: DateSchema, lang: LangSchema.optional() }),
     response: z.strictObject({
       top: z.array(LeaderboardRowSchema).max(100),
       me: LeaderboardRowSchema.nullable(),
