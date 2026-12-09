@@ -2521,6 +2521,32 @@
 - **Tests (write first):** `app-config.test.ts` calls the hook as `service_role`.
 - **Definition of Done:** §14.7
 
+### BJ-352 · Admin ban test no longer depends on the wall clock
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-235
+- **Requirements:** NFR-MAINT-3
+- **Labels:** tests · **Track:** DB
+- **Description:** As a developer, I want the SQL suite to pass on any date, so `verify` is not red after 2026-12-08.
+- **Acceptance criteria:**
+  1. `admin.test.ts` unbans at the frozen test clock instead of `now()`.
+- **Tests (write first):** the existing ban test, run after the frozen date.
+- **Definition of Done:** §14.7
+
+### BJ-353 · SonarCloud ignores translation and content tables for duplication
+
+- **Type:** Chore · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-102
+- **Requirements:** NFR-MAINT-6
+- **Labels:** ci · **Track:** DOCS
+- **Description:** As a developer, I want the quality gate to judge code, not translation tables, so adding a language does not fail on "duplication" (PR #1: 23.9 %, all in `app/src/i18n`).
+- **Acceptance criteria:**
+  1. `.sonarcloud.properties` excludes the i18n dictionaries and content data from copy-paste detection.
+- **Tests (write first):** the SonarCloud gate on the next pull request.
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary

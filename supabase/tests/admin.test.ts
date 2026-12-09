@@ -121,7 +121,8 @@ describe('admin.ban_user', () => {
     // Permanent ban, then an accepted appeal.
     await db.sql(`select admin.ban_user($1, 'infinity', 'threats')`, [user]);
     expect((await failure(db, user, 'create_room', { settings: {} })).code).toBe('banned');
-    await db.sql(`select admin.ban_user($1, now(), 'appeal accepted')`, [user]);
+    // Unban at the test clock, not the wall clock: now() drifts past the frozen clock (BJ-352).
+    await db.sql(`select admin.ban_user($1, '2026-12-08T10:00:00Z', 'appeal accepted')`, [user]);
     await expect(db.rpc(user, 'create_room', { settings: {} })).resolves.toBeTruthy();
 
     const log = await db.sql<{ action: string; until: Date | null; reason: string }>(
