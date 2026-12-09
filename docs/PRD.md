@@ -332,7 +332,7 @@ stateDiagram-v2
 ### 7.13 Purchases (E13)
 | ID | Requirement | Priority | Phase |
 |---|---|---|---|
-| FR-120 | A store screen with **Pro** (one-time) and category packs; prices loaded from the store (localised, VAT included). | Must | MVP |
+| FR-120 | A store screen with **Pro** (one-time) and category packs, and from phase 2 the **Kubi Club** subscription (monthly / yearly, ADR 0009) with its renewal price, period and how to cancel shown before purchase; prices loaded from the store (localised, VAT included). | Must | MVP |
 | FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players, unlimited custom categories, saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
 | FR-122 | "Återställ köp" (restore purchases). | Must | MVP |
 | FR-123 | Entitlements are verified **server-side** (store receipt → webhook → `entitlements` table). The server enforces Pro-only room sizes and limits. The client UI only reflects them. | Must | MVP |
@@ -390,12 +390,16 @@ stateDiagram-v2
 | Extended statistics | – | ✅ |
 | Pro badge | – | ✅ (optional) |
 
+**Kubi Club (phase 2, ADR 0009).** An optional subscription for returning daily players, separate from Pro (neither unlocks the other): a monthly themed category pack, daily-challenge leagues per season (Bronze → Diamond), private friend and office leagues, two streak shields a month, extended statistics and a yearly "Wrapped". Club never changes scoring or validation and never raises room limits; free players keep the full game, the daily challenge and its leaderboard.
+
 ### 8.3 Price list (suggested, Director to confirm)
 | Product | Type | Price (SEK, incl. VAT) |
 |---|---|---|
 | **Bokstavsjakt Pro** | Non-consumable | **49 kr** |
 | Category pack (each) | Non-consumable | **19 kr** |
 | **Alla paket** (all current and future packs) | Non-consumable | **79 kr** |
+| **Kubi Club**, monthly (phase 2) | Auto-renewing subscription | **29 kr / month** |
+| **Kubi Club**, yearly (phase 2) | Auto-renewing subscription | **199 kr / year** |
 | School licence (v2) | Yearly, web/invoice | ~495 kr per school (to validate) |
 
 Optional later experiment: a "Pro + Alla paket" bundle at 99 kr.

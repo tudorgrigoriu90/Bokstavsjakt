@@ -19,12 +19,18 @@ const pack = getPacks('sv')[0];
 if (!pack) throw new Error('content has no packs');
 
 let fake: FakePurchases;
-let owned = { pro: false, packs: [] as string[], allPacks: false };
+let owned = {
+  pro: false,
+  packs: [] as string[],
+  allPacks: false,
+  club: false,
+  clubExpiresAt: null,
+};
 let trackSpy: jest.SpyInstance;
 const POLL = { ...ENTITLEMENT_POLL };
 
 beforeEach(() => {
-  owned = { pro: false, packs: [], allPacks: false };
+  owned = { pro: false, packs: [], allPacks: false, club: false, clubExpiresAt: null };
   fake = createFakePurchases({
     products: { pro: '49,00 kr', all_packs: '79,00 kr', [pack.productId]: '19,00 kr' },
   });
@@ -72,7 +78,7 @@ describe('StoreScreen', () => {
   });
 
   it('describes each pack and keeps owned packs without a buy button (BJ-205)', async () => {
-    owned = { pro: true, packs: [], allPacks: false };
+    owned = { pro: true, packs: [], allPacks: false, club: false, clubExpiresAt: null };
     await render(<StoreScreen source="home" onBack={jest.fn()} />);
     expect(await screen.findByText(labelIn(pack.description, 'sv'))).toBeOnTheScreen();
     // Pro alone does not unlock packs (§8.2): the pack can still be bought.
@@ -95,7 +101,7 @@ describe('StoreScreen', () => {
 
   it('buys Pro, refreshes entitlements and thanks the player', async () => {
     await render(<StoreScreen source="home" onBack={jest.fn()} />);
-    owned = { pro: true, packs: [], allPacks: false };
+    owned = { pro: true, packs: [], allPacks: false, club: false, clubExpiresAt: null };
     await fireEvent.press(await screen.findByRole('button', { name: 'Köp Pro för 49,00 kr' }));
     expect(fake.purchased).toEqual(['pro']);
     expect(trackSpy).toHaveBeenCalledWith('purchase_completed', { product: 'pro' });
@@ -134,7 +140,7 @@ describe('StoreScreen', () => {
 
   it('marks a bought pack as owned', async () => {
     await render(<StoreScreen source="home" onBack={jest.fn()} />);
-    owned = { pro: false, packs: [pack.id], allPacks: false };
+    owned = { pro: false, packs: [pack.id], allPacks: false, club: false, clubExpiresAt: null };
     await fireEvent.press(
       await screen.findByRole('button', { name: `Köp ${labelIn(pack.name, 'sv')} för 19,00 kr` }),
     );
@@ -170,7 +176,7 @@ describe('StoreScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Återställ köp' }));
     expect(toast()?.text).toBe('Vi hittade inga köp att återställa.');
     fake.options.restoreFinds = true;
-    owned = { pro: true, packs: [], allPacks: true };
+    owned = { pro: true, packs: [], allPacks: true, club: false, clubExpiresAt: null };
     await fireEvent.press(screen.getByRole('button', { name: 'Återställ köp' }));
     expect(toast()).toMatchObject({ text: 'Köpen är återställda.', tone: 'success' });
     expect(useEntitlements.getState()).toMatchObject({ pro: true, allPacks: true });

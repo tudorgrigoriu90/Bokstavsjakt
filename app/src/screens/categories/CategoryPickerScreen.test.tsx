@@ -31,6 +31,8 @@ async function open(
     pro: opts.pro ?? false,
     packs: opts.packs ?? [],
     allPacks: opts.allPacks ?? false,
+    club: false,
+    clubExpiresAt: null,
     loaded: true,
   });
   if (opts.categories) useRoomDraft.getState().update({ categories: opts.categories });
@@ -350,7 +352,13 @@ describe('Category picker (BJ-201)', () => {
 
   it('reads entitlements when they are not loaded yet', async () => {
     const { rpc } = fakeSupabase({
-      get_entitlements: () => ({ pro: false, packs: ['film_och_tv'], allPacks: false }),
+      get_entitlements: () => ({
+        pro: false,
+        packs: ['film_och_tv'],
+        allPacks: false,
+        club: false,
+        clubExpiresAt: null,
+      }),
     });
     useEntitlements.setState({ loaded: false });
     await render(<CategoryPickerScreen onDone={jest.fn()} onBack={jest.fn()} />);

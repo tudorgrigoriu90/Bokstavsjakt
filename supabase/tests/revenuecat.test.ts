@@ -119,6 +119,23 @@ describe('mapEvent', () => {
     ).toMatchObject({ cancelReason: 'UNSUBSCRIBE' });
   });
 
+  it('maps the Club subscription (BJ-340) with its expiry', () => {
+    const exp = Date.UTC(2027, 0, 1, 10, 0, 0);
+    const e = applied(
+      mapEvent(
+        rcEvent({
+          type: 'RENEWAL',
+          product_id: 'se.bokstavsjakt.club.monthly',
+          entitlement_ids: ['club'],
+          expiration_at_ms: exp,
+        }),
+      ),
+    );
+    expect(e.changes).toEqual([
+      { userId: UID, productId: 'club', active: true, expiresAt: new Date(exp).toISOString() },
+    ]);
+  });
+
   it('TRANSFER moves between uuids, with or without entitlement ids', () => {
     const t = applied(
       mapEvent(

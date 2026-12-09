@@ -338,7 +338,13 @@ describe('Create room (BJ-156)', () => {
 
   it('loads entitlements when they are not known yet', async () => {
     const fake = fakeSupabase({
-      get_entitlements: () => ({ pro: true, packs: [], allPacks: false }),
+      get_entitlements: () => ({
+        pro: true,
+        packs: [],
+        allPacks: false,
+        club: false,
+        clubExpiresAt: null,
+      }),
     });
     useEntitlements.setState({ loaded: false });
     await renderRouter(routes, { initialUrl: '/room/create' });

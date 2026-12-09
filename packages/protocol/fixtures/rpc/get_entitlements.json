@@ -15,24 +15,52 @@
       {
         "pro": true,
         "packs": ["melodifestivalen"],
-        "allPacks": false
+        "allPacks": false,
+        "club": false,
+        "clubExpiresAt": null
+      },
+      {
+        "pro": false,
+        "packs": [],
+        "allPacks": false,
+        "club": true,
+        "clubExpiresAt": "2027-01-01T10:00:00.000Z"
       }
     ],
     "invalid": [
       {
         "pro": true,
         "packs": [""],
-        "allPacks": false
+        "allPacks": false,
+        "club": false,
+        "clubExpiresAt": null
       },
       {
         "pro": true,
-        "allPacks": false
+        "allPacks": false,
+        "club": false,
+        "clubExpiresAt": null
       },
       {
         "pro": true,
         "packs": ["melodifestivalen"],
         "allPacks": false,
-        "unexpectedKey": 1
+        "unexpectedKey": 1,
+        "club": false,
+        "clubExpiresAt": null
+      },
+      {
+        "pro": false,
+        "packs": [],
+        "allPacks": false,
+        "club": true
+      },
+      {
+        "pro": false,
+        "packs": [],
+        "allPacks": false,
+        "club": "yes",
+        "clubExpiresAt": null
       }
     ]
   }

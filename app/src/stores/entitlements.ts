@@ -7,7 +7,13 @@ import { useSession } from './session';
 
 export type Entitlements = RpcResponse<'get_entitlements'>;
 
-export const NO_ENTITLEMENTS: Entitlements = { pro: false, packs: [], allPacks: false };
+export const NO_ENTITLEMENTS: Entitlements = {
+  pro: false,
+  packs: [],
+  allPacks: false,
+  club: false,
+  clubExpiresAt: null,
+};
 
 /**
  * What the server says the player owns (FR-121, FR-123). The UI only reflects this; the server

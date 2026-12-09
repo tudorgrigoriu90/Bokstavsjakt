@@ -75,18 +75,36 @@ const log = (uid: string) =>
 describe('get_entitlements (BJ-260)', () => {
   it('a new user has nothing', async () => {
     const uid = await db.createUser();
-    expect(await ents(uid)).toEqual({ pro: false, packs: [], allPacks: false });
+    expect(await ents(uid)).toEqual({
+      pro: false,
+      packs: [],
+      allPacks: false,
+      club: false,
+      clubExpiresAt: null,
+    });
   });
 
   it('reports Pro, single packs and all_packs (which covers every pack, also later ones)', async () => {
     const uid = await db.createUser();
     await db.grant(uid, 'pro', 'pack_jul');
-    expect(await ents(uid)).toEqual({ pro: true, packs: ['jul'], allPacks: false });
+    expect(await ents(uid)).toEqual({
+      pro: true,
+      packs: ['jul'],
+      allPacks: false,
+      club: false,
+      clubExpiresAt: null,
+    });
     await db.grant(uid, 'all_packs');
     const allIds = async () =>
       (await db.sql<{ ids: string[] }>('select array_agg(id order by id) as ids from packs'))[0]
         ?.ids;
-    expect(await ents(uid)).toEqual({ pro: true, packs: await allIds(), allPacks: true });
+    expect(await ents(uid)).toEqual({
+      pro: true,
+      packs: await allIds(),
+      allPacks: true,
+      club: false,
+      clubExpiresAt: null,
+    });
     await db.sql(`insert into packs (id, name) values ('zz_nytt', 'Nytt paket')`);
     const withNew = (await ents(uid)) as { packs: string[] };
     expect(withNew.packs).toContain('zz_nytt');
@@ -114,7 +132,13 @@ describe('get_entitlements (BJ-260)', () => {
     await db.sql(`update entitlements set expires_at = '2026-12-01T11:59:59Z' where user_id = $1`, [
       uid,
     ]);
-    expect(await ents(uid)).toEqual({ pro: false, packs: [], allPacks: false });
+    expect(await ents(uid)).toEqual({
+      pro: false,
+      packs: [],
+      allPacks: false,
+      club: false,
+      clubExpiresAt: null,
+    });
     db.clock.reset();
   });
 

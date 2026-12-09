@@ -2451,7 +2451,7 @@
 ### BJ-340 · Club model decision: ADR + PRD update (29 kr/month, 199 kr/year; Pro stays one-time)
 
 - **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-301
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** monetisation, docs · **Track:** DOCS

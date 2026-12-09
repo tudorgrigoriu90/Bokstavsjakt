@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 8` (8: public rooms and quick play)
+`PROTOCOL_VERSION = 9` (9: the Club entitlement)
 
 Version history:
 
@@ -20,6 +20,7 @@ Version history:
   `lang: Lang` (default `sv`): one daily challenge, leaderboard and streak per country (OQ-70).
 - 8 (BJ-160): `list_public_rooms` and `quick_play` (behind the `publicRooms` flag); error codes
   `feature_disabled` and `age_required`. Additive, so `app_config.min_version` stays.
+- 9 (BJ-340): `get_entitlements` adds `club` and `clubExpiresAt` (the Club subscription, ADR 0009).
 
 ## 1. Conventions
 
@@ -254,7 +255,7 @@ JSON object.
 | `ensure_profile`        | `{}`                                                                 | `Profile`                                                                       | Creates the profile row for the anonymous user.                                                                                                                                                                        |
 | `update_profile`        | `{ nickname?, avatar?, ageConfirmed?, showProBadge?, settings? }`    | `Profile`                                                                       | `invalid_nickname`, `profanity`, `invalid_avatar`                                                                                                                                                                      |
 | `get_app_config`        | `{ appVersion }`                                                     | `{ minVersion, recommendedVersion, flags, updateRequired, updateRecommended }`  | NFR-REL-6                                                                                                                                                                                                              |
-| `get_entitlements`      | `{}`                                                                 | `{ pro: boolean, packs: string[], allPacks: boolean }`                          | FR-121                                                                                                                                                                                                                 |
+| `get_entitlements`      | `{}`                                                                 | `{ pro, packs: string[], allPacks, club, clubExpiresAt }`                       | FR-121; `club` = the subscription (BJ-340, ADR 0009), active until `clubExpiresAt`                                                                                                                                     |
 | `create_room`           | `{ settings, password? }`                                            | `RoomSnapshot`                                                                  | `pro_required`, `invalid_settings`, `custom_category_limit`, `profanity`, `pack_required`, `rate_limited`, `banned`                                                                                                    |
 | `join_room`             | `{ code, password? }`                                                | `RoomSnapshot`                                                                  | `room_not_found`, `room_closed`, `password_required`, `wrong_password`, `room_full`, `kicked`, `blocked`, `rate_limited`, `banned`                                                                                     |
 | `leave_room`            | `{ roomId }`                                                         | `{ ok: true }`                                                                  |                                                                                                                                                                                                                        |

@@ -16,7 +16,13 @@ afterEach(() => {
   resetStores();
 });
 
-const none = { pro: false, packs: [] as string[], allPacks: false };
+const none = {
+  pro: false,
+  packs: [] as string[],
+  allPacks: false,
+  club: false,
+  clubExpiresAt: null,
+};
 
 describe('ownsProduct', () => {
   it('maps store product ids to server entitlements', () => {

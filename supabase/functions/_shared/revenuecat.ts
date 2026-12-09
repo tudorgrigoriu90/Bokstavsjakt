@@ -9,7 +9,7 @@
  *
  * Identity: the app calls `Purchases.logIn(<Supabase uid>)`, so `app_user_id` is the uid. Events
  * for anonymous RevenueCat ids (no uuid anywhere) are acknowledged and ignored.
- * Products: RevenueCat entitlement identifiers are our product ids (`pro`, `all_packs`,
+ * Products: RevenueCat entitlement identifiers are our product ids (`pro`, `club`, `all_packs`,
  * `pack_<id>`); store product ids may change without a server release.
  */
 
@@ -68,7 +68,7 @@ const GRANT = new Set([
 const REVOKE = new Set(['EXPIRATION', 'REFUND']);
 const HANDLED = new Set([...GRANT, ...REVOKE, 'CANCELLATION', 'TRANSFER']);
 
-const PRODUCT_ID = /^(pro|all_packs|pack_[a-z0-9_]+)$/u;
+const PRODUCT_ID = /^(pro|club|all_packs|pack_[a-z0-9_]+)$/u;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 
 /**

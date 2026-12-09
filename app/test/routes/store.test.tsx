@@ -17,7 +17,15 @@ function Stub() {
 let trackSpy: jest.SpyInstance;
 beforeEach(() => {
   setPurchasesForTests(createFakePurchases());
-  fakeSupabase({ get_entitlements: () => ({ pro: false, packs: [], allPacks: false }) });
+  fakeSupabase({
+    get_entitlements: () => ({
+      pro: false,
+      packs: [],
+      allPacks: false,
+      club: false,
+      clubExpiresAt: null,
+    }),
+  });
   trackSpy = jest.spyOn(analytics, 'track');
 });
 afterEach(() => {

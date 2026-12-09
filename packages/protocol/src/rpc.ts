@@ -80,6 +80,9 @@ export const RPC = {
       pro: z.boolean(),
       packs: z.array(z.string().min(1)),
       allPacks: z.boolean(),
+      /** Protocol 9 (BJ-340): the Club subscription and when the paid period ends. */
+      club: z.boolean(),
+      clubExpiresAt: TimestampSchema.nullable(),
     }),
   },
   create_room: {

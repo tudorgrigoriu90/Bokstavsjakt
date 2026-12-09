@@ -22,7 +22,15 @@ describe('web: no purchases, "Ladda ner appen" instead (BJ-282)', () => {
   beforeEach(() => {
     jest.replaceProperty(Platform, 'OS', 'web');
     openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
-    fakeSupabase({ get_entitlements: () => ({ pro: false, packs: [], allPacks: false }) });
+    fakeSupabase({
+      get_entitlements: () => ({
+        pro: false,
+        packs: [],
+        allPacks: false,
+        club: false,
+        clubExpiresAt: null,
+      }),
+    });
   });
   afterEach(() => {
     jest.restoreAllMocks();
