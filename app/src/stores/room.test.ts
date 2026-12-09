@@ -109,12 +109,81 @@ describe('room store (BJ-159 AC5)', () => {
     expect(openChannel).not.toHaveBeenCalled();
     await rerender({ id: ROOM_ID });
     expect(openChannel).toHaveBeenCalledTimes(1);
+    await flush();
+    const calls = (name: string) => fake.rpc.mock.calls.filter((c) => c[0] === name).length;
+    expect(calls('get_room_snapshot')).toBe(0);
     listener('background');
     listener('active');
     await flush();
-    expect(fake.rpc).toHaveBeenCalledTimes(1);
+    expect(calls('get_room_snapshot')).toBe(1);
     await unmount();
     expect(remove).toHaveBeenCalled();
     expect(ch.close).toHaveBeenCalled();
+  });
+});
+
+describe('room presence (BJ-363)', () => {
+  const beat = (stateVersion: number) => ({ stateVersion, serverNow: BASE_SNAPSHOT.serverNow });
+
+  it('sends heartbeat for the room as soon as it connects', async () => {
+    const fake = fakeSupabase({
+      get_room_snapshot: () => BASE_SNAPSHOT,
+      heartbeat: () => beat(V),
+    });
+    const ch = fakeChannel();
+    const conn = openRoomConnection(ROOM_ID, { openChannel: () => ch as RoomChannel });
+    await flush();
+    expect(fake.rpc).toHaveBeenCalledWith('heartbeat', { p: { roomId: ROOM_ID } });
+    conn.close();
+  });
+
+  it('resyncs when a beat shows a newer version than the stored room', async () => {
+    const fake = fakeSupabase({
+      get_room_snapshot: () => BASE_SNAPSHOT,
+      heartbeat: () => beat(V + 1),
+    });
+    const calls = (name: string) => fake.rpc.mock.calls.filter((c) => c[0] === name).length;
+    const ch = fakeChannel();
+    // No room in the store yet: nothing to compare with.
+    const first = openRoomConnection(ROOM_ID, { openChannel: () => ch as RoomChannel });
+    await flush();
+    expect(calls('get_room_snapshot')).toBe(0);
+    first.close();
+    // Another room's snapshot in the store is not this room's version either.
+    useRoom.getState().receiveSnapshot(testSnapshot({ room: { id: OTHER } }));
+    const second = openRoomConnection(ROOM_ID, { openChannel: () => ch as RoomChannel });
+    await flush();
+    expect(calls('get_room_snapshot')).toBe(0);
+    second.close();
+    useRoom.getState().leave();
+    useRoom.getState().receiveSnapshot(BASE_SNAPSHOT);
+    const third = openRoomConnection(ROOM_ID, { openChannel: () => ch as RoomChannel });
+    await flush();
+    expect(calls('get_room_snapshot')).toBe(1);
+    third.close();
+  });
+
+  it('the hook pauses the beat in the background and beats again on return', async () => {
+    const fake = fakeSupabase({
+      get_room_snapshot: () => BASE_SNAPSHOT,
+      heartbeat: () => beat(V),
+    });
+    const calls = (name: string) => fake.rpc.mock.calls.filter((c) => c[0] === name).length;
+    let listener: (s: AppStateStatus) => void = () => undefined;
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_t, fn) => {
+      listener = fn as (s: AppStateStatus) => void;
+      return { remove: jest.fn() };
+    });
+    const ch = fakeChannel();
+    const { unmount } = await renderHook(() =>
+      useRoomConnection(ROOM_ID, { openChannel: () => ch as RoomChannel }),
+    );
+    await flush();
+    expect(calls('heartbeat')).toBe(1);
+    listener('background');
+    listener('active');
+    await flush();
+    expect(calls('heartbeat')).toBe(2);
+    await unmount();
   });
 });

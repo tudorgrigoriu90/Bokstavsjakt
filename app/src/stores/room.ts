@@ -63,6 +63,11 @@ export function openRoomConnection(
     roomId,
     openChannel: overrides.openChannel ?? supabaseRoomChannel(getSupabase()),
     fetchSnapshot: (id) => callRpc('get_room_snapshot', { roomId: id }),
+    heartbeat: (id) => callRpc('heartbeat', { roomId: id }),
+    knownVersion: () => {
+      const room = useRoom.getState().data?.snapshot.room;
+      return room?.id === roomId ? room.stateVersion : null;
+    },
     onSnapshot: store.receiveSnapshot,
     onEvent: store.receiveEvent,
     onStatus: store.setStatus,
@@ -71,8 +76,9 @@ export function openRoomConnection(
 }
 
 /**
- * Screen hook for the room route: keeps the channel open while mounted and resyncs when the app
- * returns to the foreground (missed messages while backgrounded).
+ * Screen hook for the room route: keeps the channel open and the heartbeat going while mounted.
+ * In the background the beat stops (the server then shows the player as away and, after 5 min,
+ * as gone); back in the foreground it beats at once and resyncs (missed messages).
  */
 export function useRoomConnection(
   roomId: string | null,
@@ -82,7 +88,8 @@ export function useRoomConnection(
     if (!roomId) return;
     const connection = openRoomConnection(roomId, overrides);
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active') connection.resync();
+      if (state === 'active') connection.resume();
+      else connection.pause();
     });
     return () => {
       sub.remove();

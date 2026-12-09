@@ -836,6 +836,23 @@
 - **Tests (write first):** SQL tests for flag, age gate and matchmaking; component tests.
 - **Definition of Done:** §14.7
 
+### BJ-363 · The app sends the presence heartbeat
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-153, BJ-159
+- **Requirements:** FR-025, FR-027, NFR-REL-2
+- **Labels:** realtime, reliability · **Track:** APP
+- **Description:** As a player, I want to stay in my room for the whole game, so a 20-minute game is not closed after five. The server (BJ-153) drops a member it has not heard from for `reconnectSeconds` (300) and moves the host role after `hostTimeoutSeconds` (30), and only `heartbeat` and `join_room` refresh `last_seen_at`. The app never called `heartbeat` (PROJECT_AUDIT_REPORT.md, finding APP-1; found by reading the code, not reproduced on devices).
+- **Acceptance criteria:**
+  1. While a room connection is open and the app is in the foreground, the client calls `heartbeat { roomId }` at once and then every 10 s (docs/API.md §3), whatever the state of the Broadcast channel.
+  2. A `stateVersion` in the answer that is newer than the one the client holds fetches `get_room_snapshot`.
+  3. `not_member`, `room_not_found`, `room_closed`, `kicked`, `banned` and `not_authenticated` end the connection as "gone"; any other failure is retried by the next beat.
+  4. In the background the beat stops; back in the foreground the client beats at once and resyncs (OQ-76).
+  5. Closing the connection cancels the timer; two beats never run at the same time.
+- **Tests (write first):** Unit tests of `connectRoom` with injected timers; store tests through the fake Supabase client that assert the `heartbeat` RPC and its payload. Not covered here: a game on two real devices for longer than five minutes (BJ-303, BJ-335).
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E04 · Round play
