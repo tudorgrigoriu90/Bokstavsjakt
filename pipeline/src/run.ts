@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { validateBundleMeta, type DictionaryType } from '@bokstavsjakt/content';
 import {
+  BUNDLE_LANGS,
   buildBundle,
   checkSizeBudget,
   parseSeedList,
@@ -50,7 +51,7 @@ function readSeedMeta(seedDir: string, lang: string): SourceMeta {
 
 /** Builds every bundle and the SQL seed in memory. Throws on bad data or a blown size budget. */
 export function buildAll(options: BuildOptions): BuildOutput {
-  const { seedDir, lang, inputs = DICT_INPUTS, wikidataDir, budgetBytes } = options;
+  const { seedDir, lang, inputs = DICT_INPUTS[lang], wikidataDir, budgetBytes } = options;
   const seedMeta = readSeedMeta(seedDir, lang);
   const files = new Map<string, string>();
   const bundles: DictionaryBundle[] = [];
@@ -75,7 +76,7 @@ export function buildAll(options: BuildOptions): BuildOutput {
     if (wikiFile && existsSync(wikiFile)) {
       const retrieved = readFileSync(join(dirname(wikiFile), 'retrieved.txt'), 'utf8').trim();
       sources.push({
-        meta: wikidataMeta(retrieved),
+        meta: wikidataMeta(retrieved, lang),
         entries: parseSeedList(readFileSync(wikiFile, 'utf8')),
       });
     }
@@ -85,6 +86,32 @@ export function buildAll(options: BuildOptions): BuildOutput {
     files.set(bundlePath(lang, dict), serializeBundle(result.bundle));
   }
   const compressedBytes = checkSizeBudget([...files.values()], budgetBytes);
+  files.set(SQL_SEED_PATH, renderSql(bundles));
+  return { files, bundles, removed, compressedBytes };
+}
+
+/**
+ * Every shipped language (BJ-355): the bundles of each, one size budget over all of them and one
+ * SQL seed that replaces each language's rows.
+ */
+export function buildAllLanguages(
+  options: Omit<BuildOptions, 'lang' | 'inputs'>,
+  inputsByLang: Readonly<
+    Partial<Record<BundleLang, Readonly<Partial<Record<DictionaryType, readonly string[]>>>>>
+  > = DICT_INPUTS,
+): BuildOutput {
+  const files = new Map<string, string>();
+  const bundles: DictionaryBundle[] = [];
+  const removed: Record<string, readonly string[]> = {};
+  for (const lang of BUNDLE_LANGS) {
+    const inputs = inputsByLang[lang];
+    if (!inputs) continue;
+    const out = buildAll({ ...options, lang, inputs, budgetBytes: Number.MAX_SAFE_INTEGER });
+    for (const [path, content] of out.files) if (path !== SQL_SEED_PATH) files.set(path, content);
+    bundles.push(...out.bundles);
+    for (const [dict, words] of Object.entries(out.removed)) removed[`${lang}/${dict}`] = words;
+  }
+  const compressedBytes = checkSizeBudget([...files.values()], options.budgetBytes);
   files.set(SQL_SEED_PATH, renderSql(bundles));
   return { files, bundles, removed, compressedBytes };
 }

@@ -1,0 +1,111 @@
+# Sporturi.
+Aerobic
+Aikido
+Alergare
+Alpinism
+Arte marțiale
+Aruncarea discului
+Aruncarea suliței
+Atletism
+Automobilism
+Badminton
+Baschet
+Baseball
+Biatlon
+Biliard
+Bob
+Bowling
+Box
+Caiac
+Canoe
+Canotaj
+Capoeira
+Ciclism
+Ciclocros
+Crichet
+Cros
+Crossfit
+Culturism
+Curling
+Dans sportiv
+Darts
+Echitație
+Escaladă
+Fitness
+Formula 1
+Fotbal
+Fotbal american
+Futsal
+Gimnastică
+Golf
+Haltere
+Handbal
+Hipism
+Hochei
+Hochei pe gheață
+Jiu-jitsu
+Judo
+Karate
+Karting
+Kendo
+Kickbox
+Kitesurf
+Kung fu
+Lacrosse
+Lupte
+Maraton
+Motociclism
+Motocros
+Navigație
+Netball
+Oină
+Orientare
+Paintball
+Parapantă
+Parașutism
+Patinaj
+Patinaj artistic
+Patinaj viteză
+Pentatlon
+Pescuit
+Pilates
+Ping-pong
+Polo
+Polo pe apă
+Popice
+Rafting
+Raliu
+Rugby
+Sanie
+Schi
+Schi alpin
+Schi fond
+Scrimă
+Skateboard
+Snowboard
+Softball
+Squash
+Sumo
+Surf
+Săritura în lungime
+Săritura în înălțime
+Sărituri
+Sărituri cu schiurile
+Sărituri în apă
+Taekwondo
+Tenis
+Tenis de masă
+Tir
+Tir cu arcul
+Triatlon
+Velă
+Volei
+Volei pe plajă
+Windsurf
+Yachting
+Yoga
+Zbor cu parapanta
+Înot
+Înot sincron
+Șah
+Ștafetă

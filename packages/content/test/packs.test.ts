@@ -10,6 +10,7 @@ import {
   ownsPack,
   packOfCategory,
   packProductId,
+  labelIn,
 } from '../src';
 
 const packs = getPacks('sv');
@@ -46,9 +47,9 @@ describe('pack catalogue (BJ-205)', () => {
   it('has descriptions and names in sv and en', () => {
     for (const p of packs) {
       for (const lang of ['sv', 'en'] as const) {
-        expect(p.name[lang].length).toBeGreaterThan(2);
-        expect(p.description[lang].length).toBeGreaterThan(20);
-        expect(p.description[lang].length).toBeLessThanOrEqual(120);
+        expect(labelIn(p.name, lang).length).toBeGreaterThan(2);
+        expect(labelIn(p.description, lang).length).toBeGreaterThan(20);
+        expect(labelIn(p.description, lang).length).toBeLessThanOrEqual(120);
       }
     }
   });
@@ -56,8 +57,8 @@ describe('pack catalogue (BJ-205)', () => {
   it('has category names of 2–30 chars, clean, unique across library and packs', () => {
     for (const lang of ['sv', 'en'] as const) {
       const names = [
-        ...getCategoryLibrary('sv').map((c) => c.name[lang]),
-        ...packs.flatMap((p) => p.categories.map((c) => c.name[lang])),
+        ...getCategoryLibrary('sv').map((c) => labelIn(c.name, lang)),
+        ...packs.flatMap((p) => p.categories.map((c) => labelIn(c.name, lang))),
       ];
       const keys = names.map((n) => n.toLocaleLowerCase(lang === 'sv' ? 'sv-SE' : 'en'));
       expect(new Set(keys).size).toBe(keys.length);

@@ -1,9 +1,13 @@
 import { alphabet, normalize } from '@bokstavsjakt/game-core';
 import {
   CATEGORY_THEMES,
+  DEFAULT_CATEGORY_IDS,
   RO_CATEGORY_THEMES,
   RO_DEFAULT_CATEGORY_IDS,
   containsProfanity,
+  defaultCategoryIds,
+  dictionaryTypes,
+  getCategoryLibrary,
   getRomanianCategory,
   getRomanianCategoryLibrary,
 } from '../src';
@@ -69,12 +73,18 @@ describe('Romanian category library (BJ-290)', () => {
     }
   });
 
-  it('is clean, mostly family-safe and has no dictionaries yet', () => {
+  it('is clean, mostly family-safe and links Romanian dictionaries (BJ-355)', () => {
     for (const c of library) {
-      expect(containsProfanity(c.name.ro, 'sv')).toBe(false);
+      expect(containsProfanity(c.name.ro, 'ro')).toBe(false);
       expect(containsProfanity(c.name.en, 'sv')).toBe(false);
-      expect(c.dict).toBeNull();
+      if (c.dict) expect(dictionaryTypes('ro')).toContain(c.dict);
     }
+    expect(library.filter((c) => c.dict).length).toBeGreaterThanOrEqual(25);
+    expect(getCategoryLibrary('ro').map((c) => [c.id, c.name.ro, c.dict])).toEqual(
+      library.map((c) => [c.id, c.name.ro, c.dict]),
+    );
+    expect(defaultCategoryIds('ro')).toEqual(RO_DEFAULT_CATEGORY_IDS);
+    expect(defaultCategoryIds('sv')).toEqual(DEFAULT_CATEGORY_IDS);
     const safe = library.filter((c) => c.familySafe).length;
     expect(safe / library.length).toBeGreaterThan(0.95);
     expect(Object.isFrozen(library)).toBe(true);

@@ -1,0 +1,201 @@
+# Capitale (Wikidata CC0).
+Abu Dhabi
+Accra
+Addis Abeba
+Aden
+Alger
+Amman
+Amsterdam
+Andorra la Vella
+Ankara
+Antananarivo
+Apia
+Asmara
+Astana
+Asunción
+Atena
+Așgabat
+Bagdad
+Baku
+Bamako
+Bandar Seri Begawan
+Bangkok
+Bangui
+Banjul
+Basseterre
+Beijing
+Beirut
+Belgrad
+Belmopan
+Berlin
+Berna
+Bissau
+Bișkek
+Bloemfontein
+Bogotá
+Brasília
+Bratislava
+Brazzaville
+Bridgetown
+Bruxelles
+București
+Budapesta
+Buenos Aires
+Cairo
+Canberra
+Cape Town
+Caracas
+Castries
+Chișinău
+Ciudad de Guatemala
+Ciudad de la Paz
+Ciudad de México
+Ciudad de Panamá
+Colombo
+Conakry
+Copenhaga
+Dacca
+Dakar
+Damasc
+Dili
+Djibouti
+Dodoma
+Doha
+Dublin
+Dușanbe
+Erevan
+Freetown
+Funafuti
+Gaborone
+Georgetown
+Gitega
+Hanoi
+Harare
+Havana
+Helsinki
+Honiara
+Ierusalim
+Ierusalimul de est
+Islamabad
+Jakarta
+Juba
+Kabul
+Kampala
+Kathmandu
+Khartoum
+Kiev
+Kigali
+Kingston
+Kingstown
+Kinshasa
+Kuala Lumpur
+Kuweit
+La Paz
+Libreville
+Lilongwe
+Lima
+Lisabona
+Ljubljana
+Lobamba
+Lomé
+Londra
+Luanda
+Lusaka
+Luxemburg
+Madrid
+Majuro
+Malé
+Managua
+Manama
+Manila
+Maputo
+Maseru
+Mbabane
+Minsk
+Mogadishu
+Monaco
+Monrovia
+Montevideo
+Moroni
+Moscova
+Muscat
+N'Djamena
+Nairobi
+Nassau
+Naypyidaw
+New Delhi
+Ngerulmud
+Niamey
+Nicosia
+Nouakchott
+Nuku'alofa
+Ottawa
+Ouagadougou
+Palikir
+Paramaribo
+Paris
+Phenian
+Phnom Penh
+Podgorița
+Port Louis
+Port Moresby
+Port of Spain
+Port Vila
+Port-au-Prince
+Porto Novo
+Praga
+Praia
+Pretoria
+Priștina
+Quito
+Rabat
+Ramallah
+Reykjavík
+Riad
+Riga
+Roma
+Roseau
+Saint George's
+San José
+San Marino
+San Salvador
+Sana'a
+Santiago de Chile
+Santo Domingo
+Sarajevo
+Seul
+Singapore
+Skopje
+Sofia
+South Tarawa
+Sri Jayewardanapura Kotte
+Stockholm
+Sucre
+Suva
+São Tomé
+Taipei
+Tallinn
+Tașkent
+Tbilisi
+Tegucigalpa
+Teheran
+Thimphu
+Tirana
+Tokyo
+Tripoli
+Tunis
+Ulaanbaatar
+Vaduz
+Valletta
+Varșovia
+Vatican
+Victoria
+Viena
+Vientiane
+Vilnius
+Wellington
+Windhoek
+Yamoussoukro
+Yaoundé
+Yaren
+Zagreb

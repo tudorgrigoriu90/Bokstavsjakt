@@ -36,6 +36,7 @@ const TABLES = [
   'player_category_stats',
   'player_rare_answers',
   'player_stats',
+  'profanity_allow',
   'profanity_terms',
   'profiles',
   'rate_limit_events',

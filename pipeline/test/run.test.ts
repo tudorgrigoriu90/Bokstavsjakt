@@ -1,9 +1,16 @@
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { DICTIONARY_TYPES } from '@bokstavsjakt/content';
+import { DICTIONARY_TYPES, dictionaryTypes } from '@bokstavsjakt/content';
 import { DICT_INPUTS } from '../src/config';
-import { SQL_SEED_PATH, buildAll, bundlePath, staleFiles, writeOutputs } from '../src/run';
+import {
+  SQL_SEED_PATH,
+  buildAll,
+  buildAllLanguages,
+  bundlePath,
+  staleFiles,
+  writeOutputs,
+} from '../src/run';
 
 let dir: string;
 
@@ -92,12 +99,67 @@ describe('buildAll', () => {
   });
 });
 
+describe('buildAllLanguages', () => {
+  beforeEach(() => {
+    mkdirSync(join(dir, 'seed/ro'), { recursive: true });
+    writeFileSync(
+      join(dir, 'seed/ro/sources.json'),
+      JSON.stringify({ source: 'Fixture', licence: 'CC0-1.0', url: null, retrieved: '2026-12-09' }),
+    );
+    writeFileSync(join(dir, 'seed/ro/oras.txt'), 'Brașov\nIași\n');
+  });
+  const byLang = { sv: inputs, ro: { stad: ['oras'] } } as const;
+
+  it('builds every language and one SQL seed that replaces each of them', () => {
+    const out = buildAllLanguages({ seedDir: join(dir, 'seed') }, byLang);
+    expect(out.bundles.map((b) => `${b.lang}/${b.dict}`)).toEqual([
+      'sv/stad',
+      'sv/svensk-ort',
+      'ro/stad',
+    ]);
+    expect(out.bundles[2]?.entries).toEqual(['brasov', 'iasi']);
+    expect([...out.files.keys()]).toEqual([
+      bundlePath('sv', 'stad'),
+      bundlePath('sv', 'svensk-ort'),
+      bundlePath('ro', 'stad'),
+      SQL_SEED_PATH,
+    ]);
+    const sql = out.files.get(SQL_SEED_PATH) ?? '';
+    expect(sql).toContain("delete from public.dictionary_entries where lang = 'ro';");
+    expect(sql).toContain("  ('ro', 'stad', 'brasov'),");
+    expect(out.removed).toEqual({ 'sv/stad': [], 'sv/svensk-ort': [], 'ro/stad': [] });
+  });
+
+  it('skips a language without inputs and checks one budget over all of them', () => {
+    expect(
+      buildAllLanguages({ seedDir: join(dir, 'seed') }, { ro: byLang.ro }).bundles,
+    ).toHaveLength(1);
+    expect(() =>
+      buildAllLanguages({ seedDir: join(dir, 'seed'), budgetBytes: 10 }, byLang),
+    ).toThrow(/budget/);
+  });
+});
+
 describe('shipped dictionaries', () => {
   const repo = join(__dirname, '../..');
-  const out = buildAll({ seedDir: join(repo, 'pipeline/seed'), lang: 'sv' });
+  const out = buildAllLanguages({ seedDir: join(repo, 'pipeline/seed') });
 
-  it('configures a bundle for every dictionary type', () => {
-    expect(Object.keys(DICT_INPUTS).sort()).toEqual([...DICTIONARY_TYPES].sort());
+  it('configures every dictionary type in some language, and what content ships', () => {
+    const all = new Set([...Object.keys(DICT_INPUTS.sv), ...Object.keys(DICT_INPUTS.ro)]);
+    expect([...all].sort()).toEqual([...DICTIONARY_TYPES].sort());
+    expect(Object.keys(DICT_INPUTS.sv).sort()).toEqual(dictionaryTypes('sv').sort());
+    expect(Object.keys(DICT_INPUTS.ro).sort()).toEqual(dictionaryTypes('ro').sort());
+  });
+
+  it('builds one language from its configured inputs by default', () => {
+    const ro = buildAll({ seedDir: join(repo, 'pipeline/seed'), lang: 'ro' });
+    expect(ro.bundles.map((b) => b.dict).sort()).toEqual(dictionaryTypes('ro').sort());
+  });
+
+  it('replaces both languages in the SQL seed', () => {
+    const sql = out.files.get(SQL_SEED_PATH) ?? '';
+    expect(sql).toContain("delete from public.dictionary_entries where lang = 'ro';");
+    expect(sql).toContain("delete from public.dictionary_entries where lang = 'sv';");
   });
 
   it('committed bundles and SQL seed are up to date (run `npm run build -w @bokstavsjakt/pipeline`)', () => {
@@ -109,14 +171,18 @@ describe('shipped dictionaries', () => {
   });
 
   it('have substantial seed lists', () => {
-    const size = (dict: string): number =>
-      out.bundles.find((b) => b.dict === dict)?.entries.length ?? 0;
+    const size = (dict: string, lang = 'sv'): number =>
+      out.bundles.find((b) => b.lang === lang && b.dict === dict)?.entries.length ?? 0;
     expect(size('kommun')).toBe(290);
     expect(size('landskap')).toBe(25);
     expect(size('land')).toBeGreaterThanOrEqual(190);
     expect(size('stad')).toBeGreaterThanOrEqual(500);
     expect(size('fornamn')).toBeGreaterThanOrEqual(400);
     expect(size('grundamne')).toBe(118);
+    expect(size('land', 'ro')).toBeGreaterThanOrEqual(190);
+    expect(size('judet', 'ro')).toBe(42);
+    expect(size('rumansk-ort', 'ro')).toBeGreaterThanOrEqual(300);
+    expect(size('fornamn', 'ro')).toBeGreaterThanOrEqual(250);
     for (const b of out.bundles) expect(b.entries.length).toBeGreaterThanOrEqual(15);
   });
 });

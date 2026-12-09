@@ -10,6 +10,7 @@ import {
   parseProfanityList,
   skeletons,
   termPattern,
+  labelIn,
 } from '../src';
 
 describe('profanity test vectors (shared with SQL)', () => {
@@ -88,19 +89,21 @@ describe('shipped lists', () => {
 
   it('do not flag their own allow-list words', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      for (const word of list.allow) expect(containsProfanity(word, 'sv')).toBe(false);
+      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      for (const word of list.allow) expect(containsProfanity(word, market)).toBe(false);
     }
   });
 
   it('flag every listed term', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      for (const t of list.terms) expect(containsProfanity(t.term, 'sv')).toBe(true);
+      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      for (const t of list.terms) expect(containsProfanity(t.term, market)).toBe(true);
     }
   });
 
   it('pass every built-in category name (BJ-200 AC3)', () => {
     for (const c of getCategoryLibrary('sv')) {
-      expect(containsProfanity(c.name.sv, 'sv')).toBe(false);
+      expect(containsProfanity(labelIn(c.name, 'sv'), 'sv')).toBe(false);
       expect(containsProfanity(c.name.en, 'sv')).toBe(false);
     }
   });
@@ -115,10 +118,18 @@ describe('data/profanity.json export for the DB track', () => {
   it('has patterns that behave like the TS matcher', () => {
     const data = buildProfanityExport();
     expect(data.terms.length).toBe(
-      PROFANITY_LISTS.sv.terms.length + PROFANITY_LISTS.en.terms.length,
+      Object.values(PROFANITY_LISTS).reduce((n, l) => n + l.terms.length, 0),
     );
     const fitta = data.terms.find((t) => t.term === 'fitta');
     expect(fitta).toEqual({ lang: 'sv', term: 'fitta', mode: 'word', pattern: '^f+i+t{2,}a+$' });
     expect(data.allow).toContainEqual({ lang: 'sv', word: 'fittja', skeleton: 'fittja' });
+    expect(data.allow).toContainEqual({ lang: 'ro', word: 'fag', skeleton: 'fag' });
+  });
+
+  it('keeps market lists apart: Romanian allow words do not clear Swedish rooms', () => {
+    expect(containsProfanity('fag', 'ro')).toBe(false);
+    expect(containsProfanity('fag', 'sv')).toBe(true);
+    expect(containsProfanity('pizdă', 'ro')).toBe(true);
+    expect(containsProfanity('pizdă', 'sv')).toBe(false);
   });
 });

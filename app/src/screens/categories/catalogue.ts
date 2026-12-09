@@ -6,7 +6,8 @@ import {
   isSeasonalAvailable,
   ownsPack,
   randomCategories,
-  type Label,
+  type ContentLabel,
+  labelIn,
   type ThemeId,
 } from '@bokstavsjakt/content';
 import { MAX_CATEGORIES, normalize, type Category } from '@bokstavsjakt/game-core';
@@ -16,7 +17,7 @@ import type { Entitlements } from '../../stores/entitlements';
 /** A category the picker can offer: a library, pack or seasonal category. */
 export interface PickerItem {
   id: string;
-  name: Label;
+  name: ContentLabel;
   dict: string | null;
 }
 
@@ -27,8 +28,8 @@ export interface PickerGroup {
   /** `theme:<id>`, `pack:<id>` or `season:<id>`. */
   key: string;
   kind: GroupKind;
-  title: Label;
-  description: Label | null;
+  title: ContentLabel;
+  description: ContentLabel | null;
   items: readonly PickerItem[];
   /** Not usable by this host: pack not owned, or season closed without Pro. */
   locked: boolean;
@@ -116,7 +117,8 @@ export function filterGroups(
             ...g,
             items: g.items.filter(
               (c) =>
-                normalize(c.name.sv, 'sv').includes(q) || normalize(c.name.en, 'sv').includes(q),
+                normalize(labelIn(c.name, 'sv'), 'sv').includes(q) ||
+                normalize(c.name.en, 'sv').includes(q),
             ),
           },
     )
@@ -125,7 +127,7 @@ export function filterGroups(
 
 /** The room category for a library/pack/seasonal item (rooms store the room-language name). */
 export function toRoomCategory(item: PickerItem): Category {
-  return { id: item.id, name: item.name.sv, custom: false, dict: item.dict };
+  return { id: item.id, name: labelIn(item.name, 'sv'), custom: false, dict: item.dict };
 }
 
 /** Every offered item by id, to show the UI-language name of a selected library category. */

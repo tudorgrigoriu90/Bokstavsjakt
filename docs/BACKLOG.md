@@ -2590,7 +2590,7 @@
 ### BJ-355 · Romanian dictionaries (pipeline, bundles, SQL seed)
 
 - **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-354, BJ-210
 - **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
 - **Labels:** content · **Track:** CONTENT

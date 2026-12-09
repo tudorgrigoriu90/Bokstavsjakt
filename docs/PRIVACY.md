@@ -129,6 +129,7 @@ here, so a schema change must update this file.
 | `public.languages`             | —      | content                                                       | —                                                                                   |
 | `public.language_folds`        | —      | content                                                       | —                                                                                   |
 | `public.packs`                 | —      | content                                                       | —                                                                                   |
+| `public.profanity_allow`       | —      | content                                                       | —                                                                                   |
 | `public.profanity_terms`       | —      | content                                                       | —                                                                                   |
 | `public.seasonal_sets`         | —      | content                                                       | —                                                                                   |
 

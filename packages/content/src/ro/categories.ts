@@ -1,13 +1,43 @@
 import type { ThemeId } from '../categories';
+import type { DictionaryType } from '../types';
 
 /** [slug, Romanian name, English name, family-safe (default true)] */
 export type RoRow = readonly [string, string, string, boolean?];
 
+/** Romanian dictionaries behind "✓ Cuvânt cunoscut" per library id (BJ-355). */
+export const RO_DICTS: Readonly<Record<string, DictionaryType>> = {
+  'klassiker.oras': 'stad',
+  'klassiker.tara': 'land',
+  'klassiker.rau-lac': 'vatten',
+  'klassiker.animal': 'djur',
+  'klassiker.planta': 'vaxt',
+  'klassiker.prenume': 'fornamn',
+  'klassiker.meserie': 'yrke',
+  'klassiker.culoare': 'farg',
+  'sverige.oras-romanesc': 'rumansk-ort',
+  'sverige.judet': 'judet',
+  'mat.fruct': 'frukt',
+  'mat.leguma': 'gronsak',
+  'mat.bautura': 'dryck',
+  'mat.condiment': 'krydda',
+  'kultur.instrument': 'instrument',
+  'sport.sport': 'sport',
+  'vardag.haina': 'klader',
+  'vardag.vehicul': 'fordon',
+  'vardag.parte-corp': 'kroppsdel',
+  'natur.pasare': 'fagel',
+  'natur.peste': 'fisk',
+  'natur.insecta': 'insekt',
+  'natur.copac': 'trad',
+  'natur.floare': 'blomma',
+  'natur.ciuperca': 'svamp',
+};
+
 /**
  * The Romanian category library (FR-162, BJ-290). Theme ids are shared with the Swedish library
  * (`sverige` holds the home-country theme, named "România"). Ids are `<theme>.<slug>` and stable.
- * Romanian text uses comma-below ș/ț (U+0219/U+021B), never the cedilla forms (OQ-38). There are
- * no Romanian dictionaries yet, so no category has a "known word" list.
+ * Romanian text uses comma-below ș/ț (U+0219/U+021B), never the cedilla forms (OQ-38). `RO_DICTS`
+ * links categories to the Romanian dictionaries (BJ-355).
  */
 export const RO_ROWS: Readonly<Record<Exclude<ThemeId, 'skola'>, readonly RoRow[]>> = {
   klassiker: [
@@ -106,3 +136,15 @@ export const RO_THEME_NAMES: Readonly<Record<Exclude<ThemeId, 'skola'>, string>>
   natur: 'Natură',
   kluriga: 'Amuzante și dificile',
 };
+
+/** The 8 classic categories a new Romanian room starts with (mirrors PRD §6.2). */
+export const RO_DEFAULT_CATEGORY_IDS: readonly string[] = Object.freeze([
+  'klassiker.oras',
+  'klassiker.tara',
+  'klassiker.rau-lac',
+  'klassiker.animal',
+  'klassiker.planta',
+  'klassiker.prenume',
+  'klassiker.meserie',
+  'klassiker.obiect',
+]);

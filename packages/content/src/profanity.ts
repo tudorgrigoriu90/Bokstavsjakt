@@ -1,5 +1,6 @@
 import { normalize } from '@bokstavsjakt/game-core';
 import enList from '../profanity/en.json';
+import roList from '../profanity/ro.json';
 import svList from '../profanity/sv.json';
 import { validateBundleMeta, type BundleMeta } from './licences';
 import type { ContentLang } from './types';
@@ -12,7 +13,8 @@ import type { ContentLang } from './types';
 
 /** `word`: whole token · `prefix`: token starts with the term · `substring`: anywhere. */
 export type ProfanityMode = 'word' | 'prefix' | 'substring';
-export type ProfanityListLang = 'sv' | 'en';
+export type ProfanityListLang = 'sv' | 'en' | 'ro';
+const LIST_LANGS: readonly ProfanityListLang[] = ['sv', 'en', 'ro'];
 
 export interface ProfanityTerm {
   readonly term: string;
@@ -28,7 +30,10 @@ export interface ProfanityList {
 }
 
 /** Which lists apply to text in a market: Swedes use English profanity too. */
-const MARKET_LISTS: Record<ContentLang, readonly ProfanityListLang[]> = { sv: ['sv', 'en'] };
+const MARKET_LISTS: Record<ContentLang, readonly ProfanityListLang[]> = {
+  sv: ['sv', 'en'],
+  ro: ['ro', 'en'],
+};
 
 const MODES: readonly ProfanityMode[] = ['word', 'prefix', 'substring'];
 
@@ -40,7 +45,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function parseProfanityList(data: unknown): ProfanityList {
   if (!isRecord(data)) throw new Error('profanity list: expected an object');
   const { lang, meta, terms, allow } = data;
-  if (lang !== 'sv' && lang !== 'en') throw new Error('profanity list: lang must be sv or en');
+  if (!LIST_LANGS.includes(lang as ProfanityListLang)) {
+    throw new Error('profanity list: lang must be sv, en or ro');
+  }
   if (!Array.isArray(terms) || !Array.isArray(allow)) {
     throw new Error(`profanity list ${lang}: terms and allow must be arrays`);
   }
@@ -63,7 +70,12 @@ export function parseProfanityList(data: unknown): ProfanityList {
   if (parsedMeta.count !== parsedTerms.length) {
     throw new Error(`profanity list ${lang}: meta.count must equal the number of terms`);
   }
-  return { lang, meta: parsedMeta, terms: parsedTerms, allow: parsedAllow };
+  return {
+    lang: lang as ProfanityListLang,
+    meta: parsedMeta,
+    terms: parsedTerms,
+    allow: parsedAllow,
+  };
 }
 
 const LEET: Readonly<Record<string, string>> = {
@@ -124,6 +136,7 @@ function buildMatcher(lists: readonly ProfanityList[]): Matcher {
 export const PROFANITY_LISTS: Readonly<Record<ProfanityListLang, ProfanityList>> = {
   sv: parseProfanityList(svList),
   en: parseProfanityList(enList),
+  ro: parseProfanityList(roList),
 };
 
 const matchers = new Map<ContentLang, Matcher>();

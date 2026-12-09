@@ -1,10 +1,13 @@
 import type { DictionaryType } from '@bokstavsjakt/content';
+import type { BundleLang } from './bundle';
+
+type Inputs = Readonly<Partial<Record<DictionaryType, readonly string[]>>>;
 
 /**
- * Which seed lists (`seed/<lang>/<name>.txt`) make up each dictionary bundle. Broad types are
+ * Which seed lists (`seed/sv/<name>.txt`) make up each Swedish dictionary bundle. Broad types are
  * unions of narrower ones, so "Stad" accepts Swedish towns and capitals, "Djur" accepts birds.
  */
-export const DICT_INPUTS: Readonly<Record<DictionaryType, readonly string[]>> = {
+const SV_INPUTS: Inputs = {
   stad: ['stad', 'svensk-ort', 'kommun', 'huvudstad'],
   'svensk-ort': ['svensk-ort', 'kommun'],
   land: ['land'],
@@ -52,3 +55,39 @@ export const DICT_INPUTS: Readonly<Record<DictionaryType, readonly string[]>> = 
   'engelskt-yrke': ['engelskt-yrke'],
   'engelskt-kladesplagg': ['engelskt-kladesplagg'],
 };
+
+/**
+ * Romanian bundles (BJ-355) from `seed/ro/<name>.txt`. They reuse the Swedish type ids where the
+ * meaning is the same (`stad` = oraș, `djur` = animal) and add `rumansk-ort` and `judet`.
+ */
+const RO_INPUTS: Inputs = {
+  stad: ['oras-lume', 'rumansk-ort', 'capitala'],
+  'rumansk-ort': ['rumansk-ort'],
+  judet: ['judet'],
+  land: ['tara'],
+  huvudstad: ['capitala'],
+  vatten: ['rau-lac'],
+  djur: ['animal', 'pasare', 'peste', 'insecta'],
+  fagel: ['pasare'],
+  fisk: ['peste'],
+  insekt: ['insecta'],
+  vaxt: ['planta', 'copac', 'floare', 'fruct', 'leguma', 'condiment'],
+  trad: ['copac'],
+  blomma: ['floare'],
+  svamp: ['ciuperca'],
+  frukt: ['fruct'],
+  gronsak: ['leguma'],
+  krydda: ['condiment'],
+  dryck: ['bautura'],
+  fornamn: ['prenume'],
+  yrke: ['meserie'],
+  sport: ['sport'],
+  klader: ['haina'],
+  farg: ['culoare'],
+  instrument: ['instrument'],
+  fordon: ['vehicul'],
+  kroppsdel: ['parte-corp'],
+};
+
+/** Dictionary → seed lists, per language. */
+export const DICT_INPUTS: Readonly<Record<BundleLang, Inputs>> = { sv: SV_INPUTS, ro: RO_INPUTS };

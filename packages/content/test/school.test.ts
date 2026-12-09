@@ -8,6 +8,7 @@ import {
   getSchoolPacks,
   getSeasonalSets,
   isKnownWord,
+  labelIn,
 } from '../src';
 import type { DictionaryType } from '../src';
 
@@ -51,20 +52,20 @@ describe('school-safe packs (BJ-286)', () => {
   it('has clean names and descriptions, unique across every category source', () => {
     for (const lang of ['sv', 'en'] as const) {
       const names = [
-        ...getCategoryLibrary('sv').map((c) => c.name[lang]),
-        ...getPacks('sv').flatMap((p) => p.categories.map((c) => c.name[lang])),
-        ...getSeasonalSets('sv').flatMap((s) => s.categories.map((c) => c.name[lang])),
-        ...school.flatMap((p) => p.categories.map((c) => c.name[lang])),
+        ...getCategoryLibrary('sv').map((c) => labelIn(c.name, lang)),
+        ...getPacks('sv').flatMap((p) => p.categories.map((c) => labelIn(c.name, lang))),
+        ...getSeasonalSets('sv').flatMap((s) => s.categories.map((c) => labelIn(c.name, lang))),
+        ...school.flatMap((p) => p.categories.map((c) => labelIn(c.name, lang))),
       ].map((n) => n.toLocaleLowerCase(lang));
       expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
       for (const p of school) {
-        expect(p.description[lang].length).toBeGreaterThan(20);
-        expect(p.description[lang].length).toBeLessThanOrEqual(120);
-        expect(containsProfanity(p.name[lang], 'sv')).toBe(false);
-        expect(containsProfanity(p.description[lang], 'sv')).toBe(false);
+        expect(labelIn(p.description, lang).length).toBeGreaterThan(20);
+        expect(labelIn(p.description, lang).length).toBeLessThanOrEqual(120);
+        expect(containsProfanity(labelIn(p.name, lang), 'sv')).toBe(false);
+        expect(containsProfanity(labelIn(p.description, lang), 'sv')).toBe(false);
         for (const c of p.categories) {
-          expect(c.name[lang].length).toBeLessThanOrEqual(30);
-          expect(containsProfanity(c.name[lang], 'sv')).toBe(false);
+          expect(labelIn(c.name, lang).length).toBeLessThanOrEqual(30);
+          expect(containsProfanity(labelIn(c.name, lang), 'sv')).toBe(false);
         }
       }
     }

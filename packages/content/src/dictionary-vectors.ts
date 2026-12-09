@@ -1,5 +1,5 @@
-import { getDictionary, isKnownWord } from './dictionaries';
-import { DICTIONARY_TYPES, type DictionaryType } from './types';
+import { dictionaryTypes, getDictionary, isKnownWord } from './dictionaries';
+import type { DictionaryType } from './types';
 
 /**
  * TS ⇄ SQL parity vectors for "✓ Känt ord" (BJ-211 AC3). A deterministic sample of answers as
@@ -44,6 +44,7 @@ export function buildDictionaryVectors(count = 1000, seed = 20261202): Dictionar
   const pick = <T>(items: readonly T[]): T => items[Math.floor(next() * items.length)] as T;
   const out: DictionaryVector[] = [];
   const seen = new Set<string>();
+  const DICTIONARY_TYPES = dictionaryTypes('sv');
   while (out.length < count) {
     const dict = pick(DICTIONARY_TYPES);
     const source = next() < 0.6 ? dict : pick(DICTIONARY_TYPES);

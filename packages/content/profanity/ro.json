@@ -1,0 +1,106 @@
+{
+  "lang": "ro",
+  "meta": {
+    "source": "Kubi project (compact hand-curated list, BJ-355)",
+    "licence": "LicenseRef-Original",
+    "url": null,
+    "retrieved": "2026-12-09",
+    "count": 20
+  },
+  "policy": "Same policy as the Swedish list (OQ-8): blocks slurs and sexual/genital obscenities only; mild expletives are not blocked. Words that are also ordinary Romanian (cioară = crow, țigan as an ethnonym) are not listed. Diacritics fold, so terms are written in base letters. 'fag' (beech) is allowed: the English list would otherwise block it in Romanian rooms.",
+  "terms": [
+    {
+      "term": "pizd",
+      "mode": "prefix"
+    },
+    {
+      "term": "pula",
+      "mode": "word"
+    },
+    {
+      "term": "pule",
+      "mode": "word"
+    },
+    {
+      "term": "pulii",
+      "mode": "word"
+    },
+    {
+      "term": "muie",
+      "mode": "word"
+    },
+    {
+      "term": "muist",
+      "mode": "prefix"
+    },
+    {
+      "term": "fut",
+      "mode": "word"
+    },
+    {
+      "term": "fute",
+      "mode": "word"
+    },
+    {
+      "term": "futu",
+      "mode": "prefix"
+    },
+    {
+      "term": "futai",
+      "mode": "prefix"
+    },
+    {
+      "term": "curva",
+      "mode": "word"
+    },
+    {
+      "term": "curvar",
+      "mode": "prefix"
+    },
+    {
+      "term": "tarfa",
+      "mode": "word"
+    },
+    {
+      "term": "tarfe",
+      "mode": "word"
+    },
+    {
+      "term": "coaie",
+      "mode": "word"
+    },
+    {
+      "term": "coaiele",
+      "mode": "word"
+    },
+    {
+      "term": "poponar",
+      "mode": "prefix"
+    },
+    {
+      "term": "bozgor",
+      "mode": "prefix"
+    },
+    {
+      "term": "jidan",
+      "mode": "prefix"
+    },
+    {
+      "term": "labagiu",
+      "mode": "prefix"
+    }
+  ],
+  "allow": [
+    "futur",
+    "futurism",
+    "futurist",
+    "futurista",
+    "futuristic",
+    "futuristica",
+    "futura",
+    "fag",
+    "fagi",
+    "fagul",
+    "fagilor"
+  ]
+}

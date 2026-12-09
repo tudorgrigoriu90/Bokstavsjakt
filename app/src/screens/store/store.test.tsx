@@ -1,4 +1,4 @@
-import { getPacks } from '@bokstavsjakt/content';
+import { getPacks, labelIn } from '@bokstavsjakt/content';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { analytics } from '@/analytics';
@@ -49,7 +49,7 @@ describe('StoreScreen', () => {
     expect(await screen.findByRole('button', { name: 'Köp Pro för 49,00 kr' })).toBeOnTheScreen();
     expect(screen.getByText('49,00 kr')).toBeOnTheScreen();
     expect(
-      screen.getByRole('button', { name: `Köp ${pack.name.sv} för 19,00 kr` }),
+      screen.getByRole('button', { name: `Köp ${labelIn(pack.name, 'sv')} för 19,00 kr` }),
     ).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Köp Alla paket för 79,00 kr' })).toBeOnTheScreen();
     expect(screen.getByText('Priser inklusive moms.')).toBeOnTheScreen();
@@ -60,10 +60,10 @@ describe('StoreScreen', () => {
   it('describes each pack and keeps owned packs without a buy button (BJ-205)', async () => {
     owned = { pro: true, packs: [], allPacks: false };
     await render(<StoreScreen source="home" onBack={jest.fn()} />);
-    expect(await screen.findByText(pack.description.sv)).toBeOnTheScreen();
+    expect(await screen.findByText(labelIn(pack.description, 'sv'))).toBeOnTheScreen();
     // Pro alone does not unlock packs (§8.2): the pack can still be bought.
     expect(
-      screen.getByRole('button', { name: `Köp ${pack.name.sv} för 19,00 kr` }),
+      screen.getByRole('button', { name: `Köp ${labelIn(pack.name, 'sv')} för 19,00 kr` }),
     ).toBeOnTheScreen();
   });
 
@@ -122,10 +122,10 @@ describe('StoreScreen', () => {
     await render(<StoreScreen source="home" onBack={jest.fn()} />);
     owned = { pro: false, packs: [pack.id], allPacks: false };
     await fireEvent.press(
-      await screen.findByRole('button', { name: `Köp ${pack.name.sv} för 19,00 kr` }),
+      await screen.findByRole('button', { name: `Köp ${labelIn(pack.name, 'sv')} för 19,00 kr` }),
     );
     expect(toast()?.text).toBe('Tack! Köpet är upplåst.');
-    expect(screen.getByLabelText(`${pack.name.sv}, ägs`)).toBeOnTheScreen();
+    expect(screen.getByLabelText(`${labelIn(pack.name, 'sv')}, ägs`)).toBeOnTheScreen();
   });
 
   it.each([

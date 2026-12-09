@@ -1,5 +1,5 @@
 import { SV_SEASON_SOURCES } from './sv/seasons';
-import { deepFreeze, type ContentLang, type DictionaryType, type Label } from './types';
+import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
 
 export interface MonthDay {
   /** 1–12 */
@@ -17,15 +17,15 @@ export interface SeasonalCategory {
   /** `<setId>.<slug>` */
   readonly id: string;
   readonly set: string;
-  readonly name: Label;
+  readonly name: ContentLabel;
   readonly dict: DictionaryType | null;
   readonly familySafe: boolean;
 }
 
 export interface SeasonalSet {
   readonly id: string;
-  readonly name: Label;
-  readonly description: Label;
+  readonly name: ContentLabel;
+  readonly description: ContentLabel;
   readonly window: SeasonWindow;
   /** Seasonal skin hint for the app (BJ-206 AC4): Melodifestivalen has no folk ornaments. */
   readonly folkOrnaments: boolean;
@@ -52,6 +52,8 @@ const CATALOGUES: Record<ContentLang, readonly SeasonalSet[]> = {
       })),
     })),
   ),
+  // Romanian seasons: BJ-357.
+  ro: [],
 };
 
 export function getSeasonalSets(lang: ContentLang): readonly SeasonalSet[] {

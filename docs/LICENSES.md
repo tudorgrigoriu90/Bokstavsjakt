@@ -75,6 +75,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 29
 - **Status:** shipped
 
+### Profanity term list (ro)
+
+- **Id:** `content.profanity.ro`
+- **Licence:** Original work, owned by the Kubi project (`LicenseRef-Original`)
+- **Source:** Kubi project (compact hand-curated list, BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 20
+- **Status:** shipped
+
 ### Profanity term list (sv)
 
 - **Id:** `content.profanity.sv`
@@ -116,6 +126,266 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Status:** shipped
 
 ## Dictionaries
+
+### Dictionary ro/blomma (v5993496df5ad)
+
+- **Id:** `dict.ro.blomma`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 65
+- **Status:** shipped
+
+### Dictionary ro/djur (v5f996ace78cb)
+
+- **Id:** `dict.ro.djur`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 318
+- **Status:** shipped
+
+### Dictionary ro/dryck (v0f5c0ac3b5c1)
+
+- **Id:** `dict.ro.dryck`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 67
+- **Status:** shipped
+
+### Dictionary ro/fagel (v701baeffe036)
+
+- **Id:** `dict.ro.fagel`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 85
+- **Status:** shipped
+
+### Dictionary ro/farg (v3843faa06353)
+
+- **Id:** `dict.ro.farg`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 64
+- **Status:** shipped
+
+### Dictionary ro/fisk (v6d2e4f78dfc4)
+
+- **Id:** `dict.ro.fisk`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 56
+- **Status:** shipped
+
+### Dictionary ro/fordon (vadef24f47500)
+
+- **Id:** `dict.ro.fordon`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 85
+- **Status:** shipped
+
+### Dictionary ro/fornamn (vca836726e640)
+
+- **Id:** `dict.ro.fornamn`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 252
+- **Status:** shipped
+
+### Dictionary ro/frukt (v3995dfe2b5eb)
+
+- **Id:** `dict.ro.frukt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 63
+- **Status:** shipped
+
+### Dictionary ro/gronsak (v6fdb39c175e1)
+
+- **Id:** `dict.ro.gronsak`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 56
+- **Status:** shipped
+
+### Dictionary ro/huvudstad (v7976c194ea99)
+
+- **Id:** `dict.ro.huvudstad`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 200
+- **Status:** shipped
+
+### Dictionary ro/insekt (v6442c2cb0153)
+
+- **Id:** `dict.ro.insekt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 38
+- **Status:** shipped
+
+### Dictionary ro/instrument (vd4508d28f70a)
+
+- **Id:** `dict.ro.instrument`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 68
+- **Status:** shipped
+
+### Dictionary ro/judet (v1619fcf69b80)
+
+- **Id:** `dict.ro.judet`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 42
+- **Status:** shipped
+
+### Dictionary ro/klader (vc86f1750c943)
+
+- **Id:** `dict.ro.klader`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 95
+- **Status:** shipped
+
+### Dictionary ro/kroppsdel (v6af558a77581)
+
+- **Id:** `dict.ro.kroppsdel`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 97
+- **Status:** shipped
+
+### Dictionary ro/krydda (v54bce0a1ad3b)
+
+- **Id:** `dict.ro.krydda`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 49
+- **Status:** shipped
+
+### Dictionary ro/land (v613252b3173e)
+
+- **Id:** `dict.ro.land`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 204
+- **Status:** shipped
+
+### Dictionary ro/rumansk-ort (v922bdf34360f)
+
+- **Id:** `dict.ro.rumansk-ort`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 318
+- **Status:** shipped
+
+### Dictionary ro/sport (vab26ea88f0e5)
+
+- **Id:** `dict.ro.sport`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 110
+- **Status:** shipped
+
+### Dictionary ro/stad (v79d26f8659c1)
+
+- **Id:** `dict.ro.stad`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 638
+- **Status:** shipped
+
+### Dictionary ro/svamp (va2ef6e9c2984)
+
+- **Id:** `dict.ro.svamp`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 29
+- **Status:** shipped
+
+### Dictionary ro/trad (v859f4b5f1c3f)
+
+- **Id:** `dict.ro.trad`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 65
+- **Status:** shipped
+
+### Dictionary ro/vatten (ve612e860c359)
+
+- **Id:** `dict.ro.vatten`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 1186
+- **Status:** shipped
+
+### Dictionary ro/vaxt (v60e790cd291c)
+
+- **Id:** `dict.ro.vaxt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 329
+- **Status:** shipped
+
+### Dictionary ro/yrke (vfa708a56695d)
+
+- **Id:** `dict.ro.yrke`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes from Wikidata, CC0; BJ-355)
+- **URL:** n/a
+- **Retrieved:** 2026-12-09
+- **Items:** 172
+- **Status:** shipped
 
 ### Dictionary sv/bakverk (vd19564bd6c24)
 

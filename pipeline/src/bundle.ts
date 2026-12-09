@@ -15,7 +15,10 @@ export const BUNDLE_FORMAT = 1;
 /** CNT-4 / NFR-PERF-5: all dictionaries together, gzip-compressed as they ship in the AAB. */
 export const SIZE_BUDGET_BYTES = 6 * 1024 * 1024;
 
-export type BundleLang = 'sv';
+export type BundleLang = 'sv' | 'ro';
+
+/** Languages with shipped dictionaries, in build order. */
+export const BUNDLE_LANGS: readonly BundleLang[] = ['sv', 'ro'];
 
 export interface DictionaryBundle {
   readonly format: typeof BUNDLE_FORMAT;

@@ -10,6 +10,7 @@ import {
   isSeasonalAvailable,
   stockholmDate,
   stockholmOffsetMinutes,
+  labelIn,
 } from '../src';
 import type { SeasonalSet } from '../src';
 
@@ -63,22 +64,22 @@ describe('seasonal sets data (BJ-206)', () => {
   it('has clean names and descriptions in sv and en, unique across all categories', () => {
     for (const lang of ['sv', 'en'] as const) {
       const names = [
-        ...getCategoryLibrary('sv').map((c) => c.name[lang]),
-        ...getPacks('sv').flatMap((p) => p.categories.map((c) => c.name[lang])),
-        ...sets.flatMap((s) => s.categories.map((c) => c.name[lang])),
+        ...getCategoryLibrary('sv').map((c) => labelIn(c.name, lang)),
+        ...getPacks('sv').flatMap((p) => p.categories.map((c) => labelIn(c.name, lang))),
+        ...sets.flatMap((s) => s.categories.map((c) => labelIn(c.name, lang))),
       ];
       const lower = names.map((n) => n.toLocaleLowerCase(lang));
       expect(lower.filter((n, i) => lower.indexOf(n) !== i)).toEqual([]);
       for (const s of sets) {
-        expect(s.name[lang].length).toBeGreaterThan(2);
-        expect(s.description[lang].length).toBeGreaterThan(20);
-        expect(s.description[lang].length).toBeLessThanOrEqual(120);
-        expect(containsProfanity(s.name[lang], 'sv')).toBe(false);
-        expect(containsProfanity(s.description[lang], 'sv')).toBe(false);
+        expect(labelIn(s.name, lang).length).toBeGreaterThan(2);
+        expect(labelIn(s.description, lang).length).toBeGreaterThan(20);
+        expect(labelIn(s.description, lang).length).toBeLessThanOrEqual(120);
+        expect(containsProfanity(labelIn(s.name, lang), 'sv')).toBe(false);
+        expect(containsProfanity(labelIn(s.description, lang), 'sv')).toBe(false);
         for (const c of s.categories) {
-          expect(c.name[lang].length).toBeGreaterThanOrEqual(2);
-          expect(c.name[lang].length).toBeLessThanOrEqual(30);
-          expect(containsProfanity(c.name[lang], 'sv')).toBe(false);
+          expect(labelIn(c.name, lang).length).toBeGreaterThanOrEqual(2);
+          expect(labelIn(c.name, lang).length).toBeLessThanOrEqual(30);
+          expect(containsProfanity(labelIn(c.name, lang), 'sv')).toBe(false);
           expect(c.familySafe).toBe(true);
         }
       }

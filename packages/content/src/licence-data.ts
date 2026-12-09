@@ -122,4 +122,5 @@ export const LICENCE_ENTRIES: readonly LicenceEntry[] = [
   ...MANUAL_ENTRIES,
   ...CONTENT_ENTRIES,
   ...dictionaryLicenceEntries('sv'),
+  ...dictionaryLicenceEntries('ro'),
 ];

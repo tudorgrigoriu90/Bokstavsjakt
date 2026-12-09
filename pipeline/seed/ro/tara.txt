@@ -1,0 +1,205 @@
+# Țări (state suverane, denumiri românești; Wikidata CC0 + completări).
+Afganistan
+Africa de Sud
+Albania
+Algeria
+America
+Andorra
+Anglia
+Antigua și Barbuda
+Arabia Saudită
+Argentina
+Armenia
+Australia
+Austria
+Azerbaidjan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgia
+Belize
+Benin
+Bhutan
+Bolivia
+Bosnia și Herțegovina
+Botswana
+Brazilia
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cambodgia
+Camerun
+Canada
+Capul Verde
+Cehia
+Chile
+China
+Ciad
+Cipru
+Coasta de Fildeș
+Columbia
+Comore
+Coreea de Nord
+Coreea de Sud
+Costa Rica
+Croația
+Cuba
+Djibouti
+Dominica
+Ecuador
+Egipt
+El Salvador
+Elveția
+Emiratele Arabe Unite
+Eritreea
+Estonia
+Eswatini
+Etiopia
+Fiji
+Filipine
+Finlanda
+Franța
+Gabon
+Gambia
+Georgia
+Germania
+Ghana
+Grecia
+Grenada
+Guatemala
+Guineea
+Guineea Ecuatorială
+Guineea-Bissau
+Guyana
+Haiti
+Honduras
+India
+Indonezia
+Insulele Marshall
+Insulele Solomon
+Iordania
+Irak
+Iran
+Irlanda
+Islanda
+Israel
+Italia
+Jamaica
+Japonia
+Kazahstan
+Kenya
+Kiribati
+Kosovo
+Kuweit
+Kârgâzstan
+Laos
+Lesotho
+Letonia
+Liban
+Liberia
+Libia
+Liechtenstein
+Lituania
+Luxemburg
+Macedonia de Nord
+Madagascar
+Malaezia
+Malawi
+Maldive
+Mali
+Malta
+Maroc
+Mauritania
+Mauritius
+Mexic
+Moldova
+Monaco
+Mongolia
+Mozambic
+Muntenegru
+Myanmar
+Namibia
+Nauru
+Nepal
+Nicaragua
+Niger
+Nigeria
+Norvegia
+Noua Zeelandă
+Olanda
+Oman
+Pakistan
+Palau
+Palestina
+Panama
+Papua Noua Guinee
+Paraguay
+Peru
+Polonia
+Portugalia
+Qatar
+Regatul Danemarcei
+Regatul Unit
+Regatul Țărilor de Jos
+Republica Centrafricană
+Republica Congo
+Republica Democratică Congo
+Republica Dominicană
+Republica Moldova
+România
+Rusia
+Rwanda
+Saint Kitts și Nevis
+Samoa
+San Marino
+Scoția
+Senegal
+Serbia
+Seychelles
+Sfânta Lucia
+Sfântul Vincențiu și Grenadinele
+Sierra Leone
+Singapore
+Siria
+Slovacia
+Slovenia
+Somalia
+Spania
+Sri Lanka
+Statele Federate ale Microneziei
+Statele Unite
+Statele Unite ale Americii
+SUA
+Sudan
+Sudanul de Sud
+Suedia
+Surinam
+São Tomé și Príncipe
+Tadjikistan
+Taiwan
+Tanzania
+Thailanda
+Timorul de Est
+Togo
+Tonga
+Trinidad și Tobago
+Tunisia
+Turcia
+Turkmenistan
+Tuvalu
+Ucraina
+Uganda
+Ungaria
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican
+Venezuela
+Vietnam
+Yemen
+Zambia
+Zimbabwe
+Țara Galilor

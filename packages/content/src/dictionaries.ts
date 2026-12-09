@@ -1,5 +1,6 @@
 import { normalize } from '@bokstavsjakt/game-core';
 import { validateBundleMeta, type BundleMeta, type LicenceEntry } from './licences';
+import { RO_DICTIONARIES } from './ro/dictionaries';
 import { SV_DICTIONARIES } from './sv/dictionaries';
 import { DICTIONARY_TYPES, type ContentLang, type DictionaryType } from './types';
 
@@ -16,9 +17,15 @@ export interface DictionaryBundle {
   readonly entries: readonly string[];
 }
 
-const RAW: Readonly<Record<ContentLang, Readonly<Record<DictionaryType, unknown>>>> = {
+const RAW: Readonly<Record<ContentLang, Readonly<Partial<Record<DictionaryType, unknown>>>>> = {
   sv: SV_DICTIONARIES,
+  ro: RO_DICTIONARIES,
 };
+
+/** The dictionary types a language ships, in `DICTIONARY_TYPES` order (BJ-355). */
+export function dictionaryTypes(lang: ContentLang): DictionaryType[] {
+  return DICTIONARY_TYPES.filter((dict) => RAW[lang][dict] !== undefined);
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -76,7 +83,7 @@ export function isKnownWord(lang: ContentLang, dict: DictionaryType, answer: str
 
 /** Licence entries for every shipped dictionary bundle (feeds docs/LICENSES.md, BJ-121). */
 export function dictionaryLicenceEntries(lang: ContentLang): LicenceEntry[] {
-  return DICTIONARY_TYPES.map((dict) => {
+  return dictionaryTypes(lang).map((dict) => {
     const { meta, version } = getDictionary(lang, dict);
     return {
       id: `dict.${lang}.${dict}`,

@@ -1,4 +1,4 @@
-import { containsProfanity } from '@bokstavsjakt/content';
+import { containsProfanity, labelIn } from '@bokstavsjakt/content';
 import {
   categoryNameKey,
   FREE_CUSTOM_CATEGORY_LIMIT,
@@ -51,7 +51,7 @@ export function checkCustomName(
     return { ok: false, problem: 'duplicate' };
   }
   for (const group of groups) {
-    const item = group.items.find((i) => categoryNameKey(i.name.sv, 'sv') === key);
+    const item = group.items.find((i) => categoryNameKey(labelIn(i.name, 'sv'), 'sv') === key);
     // A selected library category has the same name, so it was caught as a duplicate above.
     if (item) return { ok: false, problem: 'library', item, locked: group.locked };
   }

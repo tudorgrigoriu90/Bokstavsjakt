@@ -49,7 +49,7 @@ import engelsktKladesplagg from '../../dictionaries/sv/engelskt-kladesplagg.json
 import type { DictionaryType } from '../types';
 
 /** Raw bundle JSON per dictionary type (validated by `../dictionaries.ts`). */
-export const SV_DICTIONARIES: Readonly<Record<DictionaryType, unknown>> = {
+export const SV_DICTIONARIES: Readonly<Partial<Record<DictionaryType, unknown>>> = {
   stad,
   'svensk-ort': svenskOrt,
   land,

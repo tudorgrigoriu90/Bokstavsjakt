@@ -1,4 +1,8 @@
-import { RO_CATEGORY_THEMES, getRomanianCategoryLibrary, type Label } from '@bokstavsjakt/content';
+import {
+  RO_CATEGORY_THEMES,
+  getRomanianCategoryLibrary,
+  type ContentLabel,
+} from '@bokstavsjakt/content';
 
 import type { Language } from '../stores/settings';
 
@@ -18,13 +22,15 @@ const RO_BY_EN: ReadonlyMap<string, string> = new Map([
 ]);
 
 /**
- * The text of a content label (`{ sv, en }`: categories, avatars, seasons, packs) in the UI
- * language. Content has no Romanian labels yet (OQ-46), so Romanian uses the Romanian library
- * name when one has the same English name, and English otherwise (BJ-351).
+ * The text of a content label (categories, avatars, seasons, packs) in the UI language. A label
+ * without that language falls back to English; Romanian first tries the Romanian library name
+ * with the same English name (BJ-351), so Swedish content still reads naturally in Romanian.
  */
-export function labelText(label: Label, language: Language): string {
-  if (language !== 'ro') return label[language];
-  return RO_BY_EN.get(key(label.en)) ?? label.en;
+export function labelText(label: ContentLabel, language: Language): string {
+  const own = label[language];
+  if (own !== undefined) return own;
+  if (language === 'ro') return RO_BY_EN.get(key(label.en)) ?? label.en;
+  return label.en;
 }
 
 /** BCP 47 locale for dates and numbers in the UI language. */

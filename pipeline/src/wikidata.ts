@@ -1,5 +1,5 @@
 import type { DictionaryType } from '@bokstavsjakt/content';
-import type { SourceMeta } from './bundle';
+import type { BundleLang, SourceMeta } from './bundle';
 
 /**
  * Optional Wikidata step (OQ-4). Runs only from the manual "Dictionaries" GitHub Actions workflow,
@@ -8,20 +8,30 @@ import type { SourceMeta } from './bundle';
  */
 export const WIKIDATA_ENDPOINT = 'https://query.wikidata.org/sparql';
 
-/** Instance-of classes whose Swedish labels feed a dictionary. */
-export const WIKIDATA_CLASSES: Readonly<Partial<Record<DictionaryType, string>>> = {
-  kommun: 'Q127448', // municipality of Sweden
-  'svensk-ort': 'Q12813115', // urban area in Sweden (tätort)
-  land: 'Q6256', // country
-  grundamne: 'Q11344', // chemical element
-  sprak: 'Q34770', // language (limited by sitelinks below)
+/** Per language: instance-of classes whose labels in that language feed a dictionary. */
+export const WIKIDATA_CLASSES: Readonly<
+  Record<BundleLang, Readonly<Partial<Record<DictionaryType, readonly string[]>>>>
+> = {
+  sv: {
+    kommun: ['Q127448'], // municipality of Sweden
+    'svensk-ort': ['Q12813115'], // urban area in Sweden (tätort)
+    land: ['Q6256'], // country
+    grundamne: ['Q11344'], // chemical element
+    sprak: ['Q34770'], // language (limited by sitelinks below)
+  },
+  ro: {
+    'rumansk-ort': ['Q640364', 'Q16858213'], // municipality of Romania, town in Romania
+    judet: ['Q1776764'], // county of Romania
+    land: ['Q6256'], // country
+  },
 };
 
-/** SPARQL for Swedish labels of items that are instances of `qid`, popular ones only. */
-export function wikidataQuery(qid: string, lang = 'sv', minSitelinks = 5): string {
+/** SPARQL for labels in `lang` of items that are instances of any of `qids`, popular ones only. */
+export function wikidataQuery(qids: readonly string[], lang = 'sv', minSitelinks = 5): string {
   return [
     'SELECT DISTINCT ?label WHERE {',
-    `  ?item wdt:P31 wd:${qid}; rdfs:label ?label; wikibase:sitelinks ?links.`,
+    `  VALUES ?class { ${qids.map((q) => `wd:${q}`).join(' ')} }`,
+    '  ?item wdt:P31 ?class; rdfs:label ?label; wikibase:sitelinks ?links.',
     `  FILTER(LANG(?label) = "${lang}" && ?links >= ${minSitelinks})`,
     '}',
   ].join('\n');
@@ -45,11 +55,11 @@ export type FetchLike = (
 export async function fetchWikidataLabels(
   dict: DictionaryType,
   fetchImpl: FetchLike,
-  lang = 'sv',
+  lang: BundleLang = 'sv',
 ): Promise<string[]> {
-  const qid = WIKIDATA_CLASSES[dict];
-  if (!qid) throw new Error(`no Wikidata class configured for ${dict}`);
-  const url = `${WIKIDATA_ENDPOINT}?format=json&query=${encodeURIComponent(wikidataQuery(qid, lang))}`;
+  const qids = WIKIDATA_CLASSES[lang][dict];
+  if (!qids) throw new Error(`no Wikidata class configured for ${lang}/${dict}`);
+  const url = `${WIKIDATA_ENDPOINT}?format=json&query=${encodeURIComponent(wikidataQuery(qids, lang))}`;
   const res = await fetchImpl(url, {
     headers: {
       Accept: 'application/sparql-results+json',
@@ -60,9 +70,11 @@ export async function fetchWikidataLabels(
   return parseSparqlLabels(await res.json()).sort();
 }
 
-export function wikidataMeta(retrieved: string): SourceMeta {
+const LANG_NAMES: Readonly<Record<BundleLang, string>> = { sv: 'Swedish', ro: 'Romanian' };
+
+export function wikidataMeta(retrieved: string, lang: BundleLang = 'sv'): SourceMeta {
   return {
-    source: 'Wikidata (Swedish labels via SPARQL)',
+    source: `Wikidata (${LANG_NAMES[lang]} labels via SPARQL)`,
     licence: 'CC0-1.0',
     url: 'https://www.wikidata.org',
     retrieved,

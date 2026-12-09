@@ -11,8 +11,11 @@ export {
 } from './licences';
 export { LICENCE_ENTRIES } from './licence-data';
 export {
+  CONTENT_LANGS,
   DICTIONARY_TYPES,
   isDictionaryType,
+  labelIn,
+  type ContentLabel,
   type ContentLang,
   type DictionaryType,
   type Label,
@@ -20,6 +23,7 @@ export {
 export {
   CATEGORY_THEMES,
   DEFAULT_CATEGORY_IDS,
+  defaultCategoryIds,
   getCategory,
   getCategoryLibrary,
   randomCategories,
@@ -70,6 +74,7 @@ export {
 export {
   DICTIONARY_FORMAT,
   dictionaryLicenceEntries,
+  dictionaryTypes,
   getDictionary,
   isKnownWord,
   parseDictionaryBundle,

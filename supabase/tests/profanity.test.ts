@@ -27,11 +27,16 @@ describe('profanity data parity with packages/content (BJ-230)', () => {
     expect(rows).toEqual(expected);
   });
 
-  it('the allow-list holds the content allow skeletons', async () => {
-    const [row] = await db.sql<{ v: string[] }>(
-      `select value as v from app_config where key = 'profanity_allow'`,
+  it('the allow-list holds the content allow skeletons per list language', async () => {
+    const rows = await db.sql<{ lang: string; skeleton: string }>(
+      'select lang, skeleton from profanity_allow order by lang collate "C", skeleton collate "C"',
     );
-    expect(row?.v).toEqual(exported.allow.map((a) => a.skeleton));
+    const expected = exported.allow
+      .map(({ lang, skeleton }) => ({ lang, skeleton }))
+      .sort((a, b) =>
+        a.lang < b.lang ? -1 : a.lang > b.lang ? 1 : a.skeleton < b.skeleton ? -1 : 1,
+      );
+    expect(rows).toEqual(expected);
   });
 
   it('terms must be skeletons (letters only)', async () => {
@@ -77,5 +82,21 @@ describe('profanity test vectors (shared with packages/content)', () => {
       `select bj.is_profane('fitta', 'ro') as sv_term, bj.is_profane('fuck', 'ro') as en_term`,
     );
     expect(r).toEqual({ sv_term: false, en_term: true });
+  });
+
+  it('the Romanian market flags Romanian terms with or without diacritics (BJ-355)', async () => {
+    const [r] = await db.sql(
+      `select bj.is_profane('Ce pizdă!', 'ro') as ro, bj.is_profane('ce pizda', 'ro') as plain,
+              bj.is_profane('pizdă', 'sv') as in_sv, bj.mask_profanity('o țărfă aici', 'ro') as masked`,
+    );
+    expect(r).toEqual({ ro: true, plain: true, in_sv: false, masked: 'o **** aici' });
+  });
+
+  it('allow words clear only their own market (fag = beech in Romanian)', async () => {
+    const [r] = await db.sql(
+      `select bj.is_profane('fag', 'ro') as ro, bj.is_profane('fag', 'sv') as sv,
+              bj.is_profane('futurist', 'ro') as futurist, bj.is_profane('Fittja', 'ro') as fittja`,
+    );
+    expect(r).toEqual({ ro: false, sv: true, futurist: false, fittja: false });
   });
 });

@@ -1,5 +1,5 @@
 import { SV_PACK_SOURCES } from './sv/packs';
-import { deepFreeze, type ContentLang, type DictionaryType, type Label } from './types';
+import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
 
 /** Store product ids (RevenueCat / Play Billing, PRD §8.3). Pro alone never unlocks packs (§8.2). */
 export const PRO_PRODUCT_ID = 'pro';
@@ -10,7 +10,7 @@ export interface PackCategory {
   /** `<packId>.<slug>` (docs/API.md §6). */
   readonly id: string;
   readonly pack: string;
-  readonly name: Label;
+  readonly name: ContentLabel;
   readonly dict: DictionaryType | null;
   readonly familySafe: boolean;
 }
@@ -20,8 +20,8 @@ export interface CategoryPack {
   readonly id: string;
   /** Store product id: `pack_<id>`; entitlement `pack_<id>` or `all_packs` unlocks it. */
   readonly productId: string;
-  readonly name: Label;
-  readonly description: Label;
+  readonly name: ContentLabel;
+  readonly description: ContentLabel;
   readonly categories: readonly PackCategory[];
 }
 
@@ -45,6 +45,8 @@ const CATALOGUES: Record<ContentLang, readonly CategoryPack[]> = {
       })),
     })),
   ),
+  // No Romanian packs at launch; Pro works in every country (OQ-70).
+  ro: [],
 };
 
 export function getPacks(lang: ContentLang): readonly CategoryPack[] {

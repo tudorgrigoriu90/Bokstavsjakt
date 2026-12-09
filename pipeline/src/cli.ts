@@ -6,7 +6,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DictionaryType } from '@bokstavsjakt/content';
-import { buildAll, staleFiles, writeOutputs } from './run';
+import { BUNDLE_LANGS } from './bundle';
+import { buildAllLanguages, staleFiles, writeOutputs } from './run';
 import { WIKIDATA_CLASSES, fetchWikidataLabels } from './wikidata';
 
 const root = join(__dirname, '../..');
@@ -16,21 +17,22 @@ const args = process.argv.slice(2);
 
 async function main(): Promise<void> {
   if (args[0] === 'fetch-wikidata') {
-    const dir = join(wikidataDir, 'sv');
-    mkdirSync(dir, { recursive: true });
-    for (const dict of Object.keys(WIKIDATA_CLASSES) as DictionaryType[]) {
-      const labels = await fetchWikidataLabels(dict, fetch);
-      writeFileSync(join(dir, `${dict}.txt`), labels.join('\n') + '\n');
-      process.stdout.write(`wikidata ${dict}: ${labels.length} labels\n`);
+    for (const lang of BUNDLE_LANGS) {
+      const dir = join(wikidataDir, lang);
+      mkdirSync(dir, { recursive: true });
+      for (const dict of Object.keys(WIKIDATA_CLASSES[lang]) as DictionaryType[]) {
+        const labels = await fetchWikidataLabels(dict, fetch, lang);
+        writeFileSync(join(dir, `${dict}.txt`), labels.join('\n') + '\n');
+        process.stdout.write(`wikidata ${lang}/${dict}: ${labels.length} labels\n`);
+      }
+      writeFileSync(join(dir, 'retrieved.txt'), new Date().toISOString().slice(0, 10) + '\n');
     }
-    writeFileSync(join(dir, 'retrieved.txt'), new Date().toISOString().slice(0, 10) + '\n');
     return;
   }
   if (args[0] !== 'build')
     throw new Error('usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata');
-  const out = buildAll({
+  const out = buildAllLanguages({
     seedDir,
-    lang: 'sv',
     ...(args.includes('--with-wikidata') ? { wikidataDir } : {}),
   });
   for (const [dict, words] of Object.entries(out.removed)) {

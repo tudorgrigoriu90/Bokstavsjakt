@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DICTIONARY_TYPES, getDictionary, isKnownWord } from '@bokstavsjakt/content';
+import { CONTENT_LANGS, dictionaryTypes, getDictionary, isKnownWord } from '@bokstavsjakt/content';
 import type { DictionaryType } from '@bokstavsjakt/content';
 import vectors from '../../packages/content/test-vectors/dictionary-lookup.json';
 import { openTestDb } from './helpers/testdb';
@@ -65,15 +65,50 @@ describe('dictionary lookup parity, TS ↔ SQL (BJ-211, OQ-65)', () => {
     expect(got).toHaveLength(cases.length);
   });
 
-  it('dictionary_entries holds exactly the bundle entries, in code-point order', async () => {
-    const rows = await db.sql<{ dict: string; entries: string[] }>(
-      `select dict, array_agg(normalized order by normalized collate "C") as entries
-         from dictionary_entries where lang = 'sv'
-        group by dict order by dict collate "C"`,
-    );
-    const expected = [...DICTIONARY_TYPES]
-      .sort()
-      .map((dict) => ({ dict, entries: [...getDictionary('sv', dict).entries] }));
-    expect(rows).toEqual(expected);
+  it.each(CONTENT_LANGS)(
+    'dictionary_entries holds exactly the %s bundle entries, in code-point order',
+    async (lang) => {
+      const rows = await db.sql<{ dict: string; entries: string[] }>(
+        `select dict, array_agg(normalized order by normalized collate "C") as entries
+           from dictionary_entries where lang = $1
+          group by dict order by dict collate "C"`,
+        [lang],
+      );
+      const expected = [...dictionaryTypes(lang)]
+        .sort()
+        .map((dict) => ({ dict, entries: [...getDictionary(lang, dict).entries] }));
+      expect(rows).toEqual(expected);
+    },
+  );
+});
+
+describe('Romanian lookup parity, TS ↔ SQL (BJ-355, OQ-69)', () => {
+  // Diacritics are optional in Romanian answers: "Brașov", "Brasov" and "BRAŞOV" (cedilla) match.
+  const spelled: Case[] = [
+    { dict: 'rumansk-ort', answer: 'Brașov', known: true },
+    { dict: 'rumansk-ort', answer: 'brasov', known: true },
+    { dict: 'rumansk-ort', answer: 'BRAŞOV', known: true },
+    { dict: 'judet', answer: 'Timiș', known: true },
+    { dict: 'judet', answer: 'Vâlcea', known: true },
+    { dict: 'judet', answer: 'valcea', known: true },
+    { dict: 'land', answer: 'Suedia', known: true },
+    { dict: 'land', answer: 'Sverige', known: false },
+    { dict: 'stad', answer: 'Zzqx', known: false },
+  ];
+  // A sample of every shipped Romanian list, as the bundle stores it.
+  const sampled: Case[] = dictionaryTypes('ro').flatMap((dict) =>
+    getDictionary('ro', dict)
+      .entries.filter((_, i) => i % 25 === 0)
+      .map((answer) => ({ dict, answer, known: true })),
+  );
+  const cases = [...spelled, ...sampled];
+
+  it('the cases agree with content isKnownWord', () => {
+    expect(cases.filter((c) => isKnownWord('ro', c.dict, c.answer) !== c.known)).toEqual([]);
+  });
+
+  it('SQL gives the same result for every case', async () => {
+    const got = await sqlKnown('ro', cases);
+    expect(cases.filter((c, i) => got[i] !== c.known)).toEqual([]);
   });
 });

@@ -9,6 +9,8 @@ import {
   isDictionaryType,
   randomCategories,
   type Category,
+  dictionaryTypes,
+  labelIn,
 } from '../src';
 
 const library = getCategoryLibrary('sv');
@@ -53,7 +55,7 @@ describe('Swedish category library (BJ-200)', () => {
   it.each(['sv', 'en'] as const)('has %s names of 2–30 characters, trimmed, unique', (lang) => {
     const seen = new Set<string>();
     for (const c of library) {
-      const name = c.name[lang];
+      const name = labelIn(c.name, lang);
       expect(name.trim()).toBe(name);
       expect(name).not.toMatch(/\s{2}/);
       expect([...name].length).toBeGreaterThanOrEqual(2);
@@ -76,7 +78,7 @@ describe('Swedish category library (BJ-200)', () => {
       ...getPacks('sv').flatMap((p) => p.categories.map((c) => c.dict)),
       ...getSchoolPacks('sv').flatMap((p) => p.categories.map((c) => c.dict)),
     ]);
-    for (const dict of DICTIONARY_TYPES) expect(used.has(dict)).toBe(true);
+    for (const dict of dictionaryTypes('sv')) expect(used.has(dict)).toBe(true);
   });
 
   it('has mostly family-safe categories', () => {
@@ -168,5 +170,13 @@ describe('randomCategories', () => {
   it('rejects an rng outside [0, 1)', () => {
     expect(() => randomCategories(2, () => 1)).toThrow(RangeError);
     expect(() => randomCategories(2, () => -0.1)).toThrow(RangeError);
+  });
+});
+
+describe('labelIn', () => {
+  it('reads the label in a language and falls back to English when it is missing', () => {
+    expect(labelIn({ en: 'Beech', sv: 'Bok', ro: 'Fag' }, 'ro')).toBe('Fag');
+    expect(labelIn({ en: 'Beech', ro: 'Fag' }, 'sv')).toBe('Beech');
+    expect(labelIn({ en: 'Beech' }, 'en')).toBe('Beech');
   });
 });

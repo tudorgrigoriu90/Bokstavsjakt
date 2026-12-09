@@ -1,11 +1,11 @@
 import { SV_SCHOOL_PACK_SOURCES } from './sv/school';
-import { deepFreeze, type ContentLang, type DictionaryType, type Label } from './types';
+import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
 
 export interface SchoolCategory {
   /** `<packId>.<slug>` */
   readonly id: string;
   readonly pack: string;
-  readonly name: Label;
+  readonly name: ContentLabel;
   /** Always set: school packs only use categories with a curated dictionary (BJ-286 AC3). */
   readonly dict: DictionaryType;
   readonly familySafe: true;
@@ -13,8 +13,8 @@ export interface SchoolCategory {
 
 export interface SchoolPack {
   readonly id: string;
-  readonly name: Label;
-  readonly description: Label;
+  readonly name: ContentLabel;
+  readonly description: ContentLabel;
   readonly categories: readonly SchoolCategory[];
 }
 
@@ -33,6 +33,7 @@ const CATALOGUES: Record<ContentLang, readonly SchoolPack[]> = {
       })),
     })),
   ),
+  ro: [],
 };
 
 /** School-safe packs (FR-151): geografi, NO, SO and engelska ord. */

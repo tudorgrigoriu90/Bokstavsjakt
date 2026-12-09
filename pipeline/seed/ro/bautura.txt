@@ -1,0 +1,69 @@
+# Băuturi.
+Absint
+Afinată
+Americano
+Apă
+Apă minerală
+Ayran
+Bere
+Bitter
+Boza
+Bragă
+Brandy
+Cafea
+Cappuccino
+Ceai
+Ceai negru
+Ceai verde
+Cidru
+Ciocolată caldă
+Coca-Cola
+Cocteil
+Cognac
+Compot
+Coniac
+Energizant
+Espresso
+Fanta
+Frappe
+Frappé
+Gin
+Gin tonic
+Horincă
+Iaurt de băut
+Kefir
+Kombucha
+Lapte
+Lapte bătut
+Latte
+Lichior
+Limonadă
+Macchiato
+Martini
+Milkshake
+Mocaccino
+Mojito
+Must
+Pepsi
+Prosecco
+Pălincă
+Rachiu
+Rom
+Sake
+Sana
+Sangria
+Sirop
+Smoothie
+Socată
+Sprite
+Spritz
+Suc
+Suc de portocale
+Tequila
+Vin
+Vin fiert
+Vișinată
+Vodcă
+Whisky
+Șampanie
+Țuică

@@ -1,6 +1,8 @@
 import { CATEGORY_THEMES, type ThemeId } from './categories';
-import { RO_ROWS, RO_THEME_NAMES } from './ro/categories';
-import { deepFreeze } from './types';
+import { RO_DEFAULT_CATEGORY_IDS, RO_DICTS, RO_ROWS, RO_THEME_NAMES } from './ro/categories';
+import { deepFreeze, type DictionaryType } from './types';
+
+export { RO_DEFAULT_CATEGORY_IDS };
 
 /** Romanian and English label. */
 export interface RoLabel {
@@ -13,8 +15,8 @@ export interface RomanianCategory {
   readonly id: string;
   readonly theme: ThemeId;
   readonly name: RoLabel;
-  /** No Romanian dictionaries yet (OQ-46). */
-  readonly dict: null;
+  /** Romanian dictionary (BJ-355), or null for open categories. */
+  readonly dict: DictionaryType | null;
   readonly familySafe: boolean;
 }
 
@@ -39,28 +41,16 @@ const LIBRARY: readonly RomanianCategory[] = deepFreeze(
       id: `${theme}.${slug}`,
       theme,
       name: { ro, en },
-      dict: null,
+      dict: RO_DICTS[`${theme}.${slug}`] ?? null,
       familySafe,
     })),
   ),
 );
 
-/** The 8 classic categories a new Romanian room starts with (mirrors PRD §6.2). */
-export const RO_DEFAULT_CATEGORY_IDS: readonly string[] = Object.freeze([
-  'klassiker.oras',
-  'klassiker.tara',
-  'klassiker.rau-lac',
-  'klassiker.animal',
-  'klassiker.planta',
-  'klassiker.prenume',
-  'klassiker.meserie',
-  'klassiker.obiect',
-]);
-
 /**
- * The Romanian category library (BJ-290). Kept beside the Swedish `getCategoryLibrary` rather
- * than widening `ContentLang`, because packs, seasons and dictionaries are Swedish-only for now
- * and rooms stay `sv` until the Romanian launch (OQ-38, OQ-46).
+ * The Romanian category library with Romanian and English names (BJ-290). The same categories are
+ * `getCategoryLibrary('ro')` (BJ-355); this view keeps `name.ro` non-optional for the app's
+ * label lookup.
  */
 export function getRomanianCategoryLibrary(): readonly RomanianCategory[] {
   return LIBRARY;

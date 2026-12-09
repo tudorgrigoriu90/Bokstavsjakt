@@ -10,10 +10,17 @@ import {
 
 describe('wikidataQuery', () => {
   it('asks for Swedish labels of popular instances of a class', () => {
-    const q = wikidataQuery('Q127448');
-    expect(q).toContain('wdt:P31 wd:Q127448');
+    const q = wikidataQuery(['Q127448']);
+    expect(q).toContain('VALUES ?class { wd:Q127448 }');
+    expect(q).toContain('wdt:P31 ?class');
     expect(q).toContain('LANG(?label) = "sv"');
     expect(q).toContain('?links >= 5');
+  });
+
+  it('asks for Romanian labels of several classes at once (BJ-355)', () => {
+    const q = wikidataQuery(['Q640364', 'Q16858213'], 'ro');
+    expect(q).toContain('VALUES ?class { wd:Q640364 wd:Q16858213 }');
+    expect(q).toContain('LANG(?label) = "ro"');
   });
 });
 
@@ -61,13 +68,17 @@ describe('fetchWikidataLabels (no network: injected fetch)', () => {
     const bad: FetchLike = async () => ({ ok: false, status: 503, json: async () => ({}) });
     await expect(fetchWikidataLabels('kommun', bad)).rejects.toThrow(/HTTP 503/);
     await expect(fetchWikidataLabels('farg', ok)).rejects.toThrow(/no Wikidata class/);
+    await expect(fetchWikidataLabels('kommun', ok, 'ro')).rejects.toThrow(/ro\/kommun/);
   });
 
   it('only configures classes for known CC0 sources', () => {
-    expect(Object.keys(WIKIDATA_CLASSES).length).toBeGreaterThan(0);
+    expect(Object.keys(WIKIDATA_CLASSES.sv).length).toBeGreaterThan(0);
+    expect(Object.keys(WIKIDATA_CLASSES.ro).sort()).toEqual(['judet', 'land', 'rumansk-ort']);
     expect(wikidataMeta('2026-12-02')).toMatchObject({
+      source: 'Wikidata (Swedish labels via SPARQL)',
       licence: 'CC0-1.0',
       retrieved: '2026-12-02',
     });
+    expect(wikidataMeta('2026-12-09', 'ro').source).toBe('Wikidata (Romanian labels via SPARQL)');
   });
 });

@@ -1,7 +1,9 @@
 import {
+  CONTENT_LANGS,
   DICTIONARY_FORMAT,
   DICTIONARY_TYPES,
   dictionaryLicenceEntries,
+  dictionaryTypes,
   LICENCE_ENTRIES,
   containsProfanity,
   getDictionary,
@@ -9,31 +11,61 @@ import {
   parseDictionaryBundle,
 } from '../src';
 
+const SHIPPED = CONTENT_LANGS.flatMap((lang) =>
+  dictionaryTypes(lang).map((d) => [lang, d] as const),
+);
+
 describe('bundled dictionaries', () => {
-  it.each(DICTIONARY_TYPES.map((d) => [d]))('sv/%s loads, is sorted, unique and clean', (dict) => {
-    const b = getDictionary('sv', dict);
+  it.each(SHIPPED)('%s/%s loads, is sorted, unique and clean', (lang, dict) => {
+    const b = getDictionary(lang, dict);
     expect(b.meta.count).toBe(b.entries.length);
     expect(b.entries.length).toBeGreaterThan(0);
     const sorted = [...b.entries].sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
     expect(b.entries).toEqual(sorted);
     expect(new Set(b.entries).size).toBe(b.entries.length);
-    for (const e of b.entries) expect(containsProfanity(e, 'sv')).toBe(false);
+    for (const e of b.entries) expect(containsProfanity(e, lang)).toBe(false);
   });
 
   it('records a CC0 licence for every bundle and lists it in the licence data', () => {
-    for (const dict of DICTIONARY_TYPES) {
-      expect(getDictionary('sv', dict).meta.licence).toBe('CC0-1.0');
-      expect(LICENCE_ENTRIES.find((e) => e.id === `dict.sv.${dict}`)?.kind).toBe('dictionary');
+    for (const [lang, dict] of SHIPPED) {
+      expect(getDictionary(lang, dict).meta.licence).toBe('CC0-1.0');
+      expect(LICENCE_ENTRIES.find((e) => e.id === `dict.${lang}.${dict}`)?.kind).toBe('dictionary');
     }
   });
 
-  it('exposes the format and one licence entry per type', () => {
+  it('ships every type in some language: Swedish all but the Romanian-only ones', () => {
     expect(DICTIONARY_FORMAT).toBe(1);
-    expect(dictionaryLicenceEntries('sv')).toHaveLength(DICTIONARY_TYPES.length);
+    expect(new Set(SHIPPED.map(([, d]) => d))).toEqual(new Set(DICTIONARY_TYPES));
+    expect(dictionaryTypes('sv')).not.toContain('judet');
+    expect(dictionaryTypes('ro')).toEqual(expect.arrayContaining(['stad', 'judet', 'rumansk-ort']));
+    expect(dictionaryLicenceEntries('ro')).toHaveLength(dictionaryTypes('ro').length);
+  });
+
+  it('throws for a dictionary a language does not ship', () => {
+    expect(() => getDictionary('sv', 'judet')).toThrow(/expected an object/);
   });
 
   it('caches parsed bundles', () => {
     expect(getDictionary('sv', 'land')).toBe(getDictionary('sv', 'land'));
+  });
+});
+
+describe('isKnownWord in Romanian (BJ-355, OQ-69: diacritics optional)', () => {
+  it.each([
+    ['stad', 'Brașov', true],
+    ['stad', 'brasov', true],
+    ['stad', 'Iași', true],
+    ['stad', 'Paris', true],
+    ['rumansk-ort', 'Timișoara', true],
+    ['judet', 'Maramureș', true],
+    ['land', 'Suedia', true],
+    ['land', 'Atlantida', false],
+    ['djur', 'o vulpe', true],
+    ['djur', 'urs', true],
+    ['fornamn', 'Ștefan', true],
+    ['trad', 'fag', true],
+  ] as const)('%s: %s → %s', (dict, answer, known) => {
+    expect(isKnownWord('ro', dict, answer)).toBe(known);
   });
 });
 

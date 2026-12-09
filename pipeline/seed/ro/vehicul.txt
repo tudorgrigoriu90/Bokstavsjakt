@@ -1,0 +1,87 @@
+# Vehicule și mijloace de transport.
+Ambulanță
+Autobuz
+Autocar
+Autospecială
+Autoturism
+Avion
+Balon
+Barcă
+Basculantă
+Betonieră
+Bicicletă
+Bicicletă electrică
+Buldozer
+Caiac
+Caleașcă
+Camion
+Camionetă
+Canoe
+Catamaran
+Cisternă
+Combină
+Crucișător
+Căruță
+Dirijabil
+Duba
+Dubă
+Elicopter
+Excavator
+Feribot
+Fregată
+Funicular
+Furgon
+Galeră
+Gondolă
+Hidroavion
+Hoverboard
+Iaht
+Jeep
+Jet ski
+Limuzină
+Locomotivă
+Mașină
+Mașină de poliție
+Mașină de pompieri
+Metrou
+Microbuz
+Monoraliu
+Motocicletă
+Motocultor
+Motoretă
+Navetă spațială
+Navă
+Pirogă
+Planor
+Plută
+Portavion
+Rachetă
+Remorcă
+Ricșă
+Rulotă
+Sanie
+Satelit
+Scuter
+Segway
+Skateboard
+Snowmobil
+Spărgător de gheață
+Submarin
+Tanc
+Taxi
+Telecabină
+Telescaun
+Teleschi
+Tir
+Tractor
+Tramvai
+Tren
+Tren de mare viteză
+Troleibuz
+Trotinetă
+Trotinetă electrică
+Vagon
+Vapor
+Velier
+Șalupă
+Șlep

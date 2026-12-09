@@ -402,6 +402,126 @@
       "term": "blowjob",
       "mode": "prefix",
       "pattern": "^b+l+o+w+j+o+b+"
+    },
+    {
+      "lang": "ro",
+      "term": "pizd",
+      "mode": "prefix",
+      "pattern": "^p+i+z+d+"
+    },
+    {
+      "lang": "ro",
+      "term": "pula",
+      "mode": "word",
+      "pattern": "^p+u+l+a+$"
+    },
+    {
+      "lang": "ro",
+      "term": "pule",
+      "mode": "word",
+      "pattern": "^p+u+l+e+$"
+    },
+    {
+      "lang": "ro",
+      "term": "pulii",
+      "mode": "word",
+      "pattern": "^p+u+l+i{2,}$"
+    },
+    {
+      "lang": "ro",
+      "term": "muie",
+      "mode": "word",
+      "pattern": "^m+u+i+e+$"
+    },
+    {
+      "lang": "ro",
+      "term": "muist",
+      "mode": "prefix",
+      "pattern": "^m+u+i+s+t+"
+    },
+    {
+      "lang": "ro",
+      "term": "fut",
+      "mode": "word",
+      "pattern": "^f+u+t+$"
+    },
+    {
+      "lang": "ro",
+      "term": "fute",
+      "mode": "word",
+      "pattern": "^f+u+t+e+$"
+    },
+    {
+      "lang": "ro",
+      "term": "futu",
+      "mode": "prefix",
+      "pattern": "^f+u+t+u+"
+    },
+    {
+      "lang": "ro",
+      "term": "futai",
+      "mode": "prefix",
+      "pattern": "^f+u+t+a+i+"
+    },
+    {
+      "lang": "ro",
+      "term": "curva",
+      "mode": "word",
+      "pattern": "^c+u+r+v+a+$"
+    },
+    {
+      "lang": "ro",
+      "term": "curvar",
+      "mode": "prefix",
+      "pattern": "^c+u+r+v+a+r+"
+    },
+    {
+      "lang": "ro",
+      "term": "tarfa",
+      "mode": "word",
+      "pattern": "^t+a+r+f+a+$"
+    },
+    {
+      "lang": "ro",
+      "term": "tarfe",
+      "mode": "word",
+      "pattern": "^t+a+r+f+e+$"
+    },
+    {
+      "lang": "ro",
+      "term": "coaie",
+      "mode": "word",
+      "pattern": "^c+o+a+i+e+$"
+    },
+    {
+      "lang": "ro",
+      "term": "coaiele",
+      "mode": "word",
+      "pattern": "^c+o+a+i+e+l+e+$"
+    },
+    {
+      "lang": "ro",
+      "term": "poponar",
+      "mode": "prefix",
+      "pattern": "^p+o+p+o+n+a+r+"
+    },
+    {
+      "lang": "ro",
+      "term": "bozgor",
+      "mode": "prefix",
+      "pattern": "^b+o+z+g+o+r+"
+    },
+    {
+      "lang": "ro",
+      "term": "jidan",
+      "mode": "prefix",
+      "pattern": "^j+i+d+a+n+"
+    },
+    {
+      "lang": "ro",
+      "term": "labagiu",
+      "mode": "prefix",
+      "pattern": "^l+a+b+a+g+i+u+"
     }
   ],
   "allow": [
@@ -454,6 +574,61 @@
       "lang": "en",
       "word": "sniggering",
       "skeleton": "sniggering"
+    },
+    {
+      "lang": "ro",
+      "word": "futur",
+      "skeleton": "futur"
+    },
+    {
+      "lang": "ro",
+      "word": "futurism",
+      "skeleton": "futurism"
+    },
+    {
+      "lang": "ro",
+      "word": "futurist",
+      "skeleton": "futurist"
+    },
+    {
+      "lang": "ro",
+      "word": "futurista",
+      "skeleton": "futurista"
+    },
+    {
+      "lang": "ro",
+      "word": "futuristic",
+      "skeleton": "futuristic"
+    },
+    {
+      "lang": "ro",
+      "word": "futuristica",
+      "skeleton": "futuristica"
+    },
+    {
+      "lang": "ro",
+      "word": "futura",
+      "skeleton": "futura"
+    },
+    {
+      "lang": "ro",
+      "word": "fag",
+      "skeleton": "fag"
+    },
+    {
+      "lang": "ro",
+      "word": "fagi",
+      "skeleton": "fagi"
+    },
+    {
+      "lang": "ro",
+      "word": "fagul",
+      "skeleton": "fagul"
+    },
+    {
+      "lang": "ro",
+      "word": "fagilor",
+      "skeleton": "fagilor"
     }
   ]
 }
