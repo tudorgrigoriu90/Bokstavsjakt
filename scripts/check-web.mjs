@@ -81,22 +81,27 @@ function walk(dir, out = []) {
   return out;
 }
 
+/** Pages and files the site must have: legal pages in sv, en and ro (BJ-360). */
+export const REQUIRED_PAGES = [
+  'web/index.html',
+  'web/integritet.html',
+  'web/privacy.html',
+  'web/confidentialitate.html',
+  'web/villkor.html',
+  'web/terms.html',
+  'web/termeni.html',
+  'web/r/index.html',
+  'web/404.html',
+  'web/.nojekyll',
+  'web/.well-known/assetlinks.json',
+];
+
 /** Checks every page in web/ plus the files Pages and App Links need. */
 export function checkSite(root) {
   const web = join(root, 'web');
   const exists = (p) => existsSync(join(root, p)) && statSync(join(root, p)).isFile();
   const problems = [];
-  for (const required of [
-    'web/index.html',
-    'web/integritet.html',
-    'web/privacy.html',
-    'web/villkor.html',
-    'web/terms.html',
-    'web/r/index.html',
-    'web/404.html',
-    'web/.nojekyll',
-    'web/.well-known/assetlinks.json',
-  ]) {
+  for (const required of REQUIRED_PAGES) {
     if (!exists(required)) problems.push(`missing ${required}`);
   }
   if (!existsSync(web)) return problems;

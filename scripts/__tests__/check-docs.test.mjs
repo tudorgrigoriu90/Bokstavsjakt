@@ -233,6 +233,19 @@ test('checkListing requires the no-ads claim, support e-mail and policy link, an
   assert.match(checkListing('# nothing').join('\n'), /missing "## Titel"/);
 });
 
+const listingRo = (title, short, full) =>
+  `# L\n\n## Titlu\n\n\`\`\`text\n${title}\n\`\`\`\n\n## Descriere scurtă\n\n\`\`\`text\n${short}\n\`\`\`\n\n## Descriere completă\n\n\`\`\`text\n${full}\n\`\`\`\n`;
+
+test('checkListing checks the Romanian listing with its own headings and phrases (BJ-360)', () => {
+  const ok = 'Fără reclame. https://x/confidentialitate info@nytta-ai.se';
+  assert.deepEqual(checkListing(listingRo('Kubi', 'Joc de cuvinte', ok), 'ro'), []);
+  const problems = checkListing(listingRo('Ț'.repeat(31), 'S', 'Nimic'), 'ro').join('\n');
+  assert.match(problems, /Titlu" is 31 characters \(max 30\)/);
+  assert.match(problems, /fără reclame/);
+  assert.match(problems, /confidentialitate/);
+  assert.match(checkListing(listing('T', 'S', FULL), 'ro').join('\n'), /missing "## Titlu"/);
+});
+
 test('checkLegalPage flags launch placeholders and personal identity numbers (BJ-348)', () => {
   assert.deepEqual(checkLegalPage('web/a.html', '<p>Tudor Grigoriu, Växjö. 2026-12-06</p>'), []);
   const p = checkLegalPage(

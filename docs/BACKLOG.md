@@ -2664,7 +2664,7 @@
 ### BJ-360 · Romanian web pages and store listing
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-358
 - **Requirements:** LEG-1, FR-162
 - **Labels:** docs, legal · **Track:** DOCS

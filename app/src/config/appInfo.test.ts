@@ -19,6 +19,8 @@ describe('readAppInfo', () => {
     expect(info.contactEmail).toBe('hej@example.se');
     expect(info.privacyUrl('sv')).toBe('https://example.github.io/Bokstavsjakt/integritet');
     expect(info.privacyUrl('en')).toBe('https://example.github.io/Bokstavsjakt/privacy');
+    expect(info.privacyUrl('ro')).toBe('https://example.github.io/Bokstavsjakt/confidentialitate');
+    expect(info.termsUrl('ro')).toBe('https://example.github.io/Bokstavsjakt/termeni');
     expect(info.inviteUrl('KX7P2M')).toBe('https://example.github.io/Bokstavsjakt/r/KX7P2M');
     expect(info.pagesHost).toBe('example.github.io');
     expect(info.termsUrl('sv')).toBe('https://example.github.io/Bokstavsjakt/villkor');

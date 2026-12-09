@@ -2,7 +2,7 @@
 
 LEG-1, LEG-2, NFR-PRIV-1…5, BJ-317. This is the controller's **record of processing activities**
 (GDPR art. 30) and the privacy review checklist for each release. The public policy is
-`web/integritet.html` (sv) / `web/privacy.html` (en); both must say the same as this file.
+`web/integritet.html` (sv) / `web/privacy.html` (en) / `web/confidentialitate.html` (ro); all must say the same as this file.
 
 - **Controller:** Tudor Grigoriu, sole trader (enskild firma), Växjö, Sweden. The personal identity
   number (the sole trader's organisation number) and the street address are deliberately not

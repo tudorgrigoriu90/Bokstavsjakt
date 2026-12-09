@@ -2,7 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { checkHtml, internalLinks, inlineScriptHashes } from '../check-web.mjs';
+import {
+  checkHtml,
+  checkSite,
+  internalLinks,
+  inlineScriptHashes,
+  REQUIRED_PAGES,
+} from '../check-web.mjs';
+import { fileURLToPath } from 'node:url';
 import {
   codeFromLocation,
   isMobileUserAgent,
@@ -122,4 +129,12 @@ test('isMobileUserAgent: phones and tablets try the app, desktops go to the brow
   assert.equal(isMobileUserAgent(iphone), true);
   assert.equal(isMobileUserAgent(desktop), false);
   assert.equal(isMobileUserAgent(undefined), false);
+});
+
+test('the site has the legal pages in Swedish, English and Romanian, and they pass (BJ-360)', () => {
+  for (const page of ['web/confidentialitate.html', 'web/termeni.html']) {
+    assert.ok(REQUIRED_PAGES.includes(page), page);
+  }
+  const root = fileURLToPath(new URL('../..', import.meta.url));
+  assert.deepEqual(checkSite(root), []);
 });

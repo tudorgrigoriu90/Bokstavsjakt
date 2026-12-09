@@ -233,7 +233,19 @@ export function checkQaChecklist(text) {
 }
 
 // ── Store listing (BJ-302, PRD §4, §1.1, FR-095) ─────────────────────────────────────────
-const LISTING_LIMITS = { Titel: 30, 'Kort beskrivning': 80, 'Fullständig beskrivning': 4000 };
+/** Play listing headings, length limits and required phrases per language (BJ-302, BJ-360). */
+const LISTINGS = {
+  sv: {
+    limits: { Titel: 30, 'Kort beskrivning': 80, 'Fullständig beskrivning': 4000 },
+    full: 'Fullständig beskrivning',
+    phrases: ['inga reklamavbrott', 'info@nytta-ai.se', '/integritet'],
+  },
+  ro: {
+    limits: { Titlu: 30, 'Descriere scurtă': 80, 'Descriere completă': 4000 },
+    full: 'Descriere completă',
+    phrases: ['fără reclame', 'info@nytta-ai.se', '/confidentialitate'],
+  },
+};
 
 /** Text of the ```text block under each "## <heading>" of the listing file. */
 export function listingSections(text) {
@@ -244,19 +256,20 @@ export function listingSections(text) {
   return out;
 }
 
-/** @param {string} text docs/store/listing-sv.md */
-export function checkListing(text) {
+/** @param {string} text docs/store/listing-<lang>.md @param {'sv' | 'ro'} [lang] */
+export function checkListing(text, lang = 'sv') {
   const problems = [];
+  const rules = LISTINGS[lang];
   const sections = listingSections(text);
-  for (const [name, max] of Object.entries(LISTING_LIMITS)) {
+  for (const [name, max] of Object.entries(rules.limits)) {
     const body = sections[name];
     if (body === undefined) problems.push(`listing: missing "## ${name}" with a text block`);
     else if ([...body].length > max) {
       problems.push(`listing: "${name}" is ${[...body].length} characters (max ${max})`);
     }
   }
-  const full = sections['Fullständig beskrivning'] ?? '';
-  for (const phrase of ['inga reklamavbrott', 'info@nytta-ai.se', '/integritet']) {
+  const full = sections[rules.full] ?? '';
+  for (const phrase of rules.phrases) {
     if (!full.toLowerCase().includes(phrase)) problems.push(`listing: full text lacks "${phrase}"`);
   }
   for (const n of findCompetitorNames(text)) problems.push(`listing: mentions "${n}"`);
@@ -339,8 +352,10 @@ export function checkRepo(root) {
   problems.push(...checkRequiredDocs(read('README.md'), REQUIRED_DOCS, exists));
   if (exists('docs/QA-CHECKLIST.md'))
     problems.push(...checkQaChecklist(read('docs/QA-CHECKLIST.md')));
-  if (exists('docs/store/listing-sv.md')) {
-    problems.push(...checkListing(read('docs/store/listing-sv.md')));
+  for (const lang of /** @type {const} */ (['sv', 'ro'])) {
+    const file = `docs/store/listing-${lang}.md`;
+    if (exists(file)) problems.push(...checkListing(read(file), lang));
+    else problems.push(`missing ${file}`);
   }
   for (const f of listFiles(join(root, 'web'), /\.html$/)) {
     problems.push(...checkLegalPage(`web/${f}`, read(`web/${f}`)));
