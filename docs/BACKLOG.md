@@ -2537,7 +2537,7 @@
 ### BJ-353 · SonarCloud ignores translation and content tables for duplication
 
 - **Type:** Chore · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-102
 - **Requirements:** NFR-MAINT-6
 - **Labels:** ci · **Track:** DOCS
