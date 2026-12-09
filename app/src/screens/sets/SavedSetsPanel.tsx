@@ -16,7 +16,7 @@ import { Dialog } from '@/components/Dialog';
 import { Text } from '@/components/Text';
 import { TextField } from '@/components/TextField';
 import { showToast } from '@/components/Toast';
-import { errorMessage, useLanguage, useT, type Translate } from '@/i18n';
+import { errorMessage, localeOf, useLanguage, useT, type Translate } from '@/i18n';
 import { LimitNote } from '@/pro/LimitNote';
 import { useEntitlements } from '@/stores/entitlements';
 import { useTheme } from '@/theme/useTheme';
@@ -138,7 +138,7 @@ export function SavedSetsPanel({ current, hasUnsavedChanges, onUse }: SavedSetsP
   };
 
   const formatDate = (iso: string) =>
-    new Date(iso).toLocaleDateString(language === 'sv' ? 'sv-SE' : 'en-GB', {
+    new Date(iso).toLocaleDateString(localeOf(language), {
       day: 'numeric',
       month: 'short',
       timeZone: 'Europe/Stockholm',

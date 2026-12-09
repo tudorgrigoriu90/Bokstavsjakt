@@ -89,6 +89,14 @@ describe('startSettingsSync', () => {
     stop();
   });
 
+  it('applies a stored Romanian UI language (BJ-351)', () => {
+    ready({ uiLanguage: 'ro' });
+    const stop = startSettingsSync({ push: jest.fn().mockResolvedValue(undefined) });
+    expect(useSettings.getState().language).toBe('ro');
+    stop();
+    useSettings.setState({ language: 'sv' });
+  });
+
   it('does not upload before the session is ready and swallows failures', async () => {
     const push = jest.fn().mockRejectedValue(new Error('offline'));
     const stop = startSettingsSync({ push, debounceMs: 10 });

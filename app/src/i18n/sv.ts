@@ -501,6 +501,13 @@ export const sv = {
     next: 'Nästa',
     start: 'Kom igång',
     page: 'Sida {n} av {total}',
+    languages:
+      'Kubi finns på svenska och rumänska, och fler språk är på väg. Byt språk i Inställningar.',
+    language: {
+      title: 'Välj språk',
+      body: 'Du kan byta när du vill i Inställningar.',
+      continue: 'Fortsätt',
+    },
     card1: {
       title: 'En bokstav. Åtta kategorier.',
       body: 'Skriv ett ord per kategori som börjar på bokstaven – snabbt!',
@@ -743,6 +750,7 @@ export const sv = {
     language: 'Språk',
     languageSv: 'Svenska',
     languageEn: 'English',
+    languageRo: 'Română',
     title: 'Inställningar',
     sectionProfile: 'Profil',
     sectionData: 'Din data',

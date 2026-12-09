@@ -23,7 +23,7 @@ const routes = (index = stub('home')) => ({
   index,
   'r/[code]': InviteRoute,
   'room/[id]/index': stub('room'),
-  'onboarding/index': stub('onboarding'),
+  'onboarding/language': stub('onboarding'),
 });
 
 let trackSpy: jest.SpyInstance;

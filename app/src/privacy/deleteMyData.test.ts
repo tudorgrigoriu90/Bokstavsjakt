@@ -17,7 +17,7 @@ import { deleteMyDataEverywhere, wipeLocalData } from './deleteMyData';
 
 function fillDevice() {
   useSettings.setState({ language: 'en', analyticsConsent: true, reminderEnabled: true });
-  useOnboarding.setState({ done: { intro: true, profile: true } });
+  useOnboarding.setState({ done: { language: true, intro: true, profile: true } });
   useAnalyticsId.setState({ id: 'abc' });
   useDailyStatus.setState({ lastPlayedDate: '2026-12-01', streak: 3 });
   useDailyDraft.setState({

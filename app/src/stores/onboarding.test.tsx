@@ -17,7 +17,10 @@ import { useAnalyticsId } from './analyticsId';
 afterEach(resetStores);
 
 describe('onboarding store', () => {
-  it('starts with the intro and is complete once every step is done', () => {
+  it('starts with the language, then the intro, and is complete once every step is done', () => {
+    expect(nextOnboardingStep(useOnboarding.getState())).toBe('language');
+    expect(nextOnboardingRoute(useOnboarding.getState())).toBe('/onboarding/language');
+    useOnboarding.getState().complete('language');
     expect(nextOnboardingStep(useOnboarding.getState())).toBe('intro');
     expect(nextOnboardingRoute(useOnboarding.getState())).toBe('/onboarding');
     useOnboarding.getState().complete('intro');
@@ -28,7 +31,7 @@ describe('onboarding store', () => {
   });
 
   it('asks for analytics consent only after a confirmed age of 13+ (BJ-136)', () => {
-    useOnboarding.setState({ done: { intro: true, profile: true, age: true } });
+    useOnboarding.setState({ done: { language: true, intro: true, profile: true, age: true } });
     expect(nextOnboardingStep(useOnboarding.getState())).toBeNull();
     expect(nextOnboardingStep(useOnboarding.getState(), { ageConfirmed: false })).toBeNull();
     expect(nextOnboardingRoute(useOnboarding.getState(), { ageConfirmed: true })).toBe(

@@ -4,8 +4,10 @@ appId: se.bokstavsjakt.app
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: 'Hoppa över'
+    visible: 'Välj språk'
     timeout: 30000
+- tapOn: 'Svenska'
+- tapOn: 'Fortsätt'
 - tapOn: 'Hoppa över'
 - tapOn:
     id: 'nickname'

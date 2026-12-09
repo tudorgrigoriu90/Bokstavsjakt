@@ -5,7 +5,7 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
-import { useLanguage, useT } from '@/i18n';
+import { labelText, useLanguage, useT } from '@/i18n';
 import type { SoloRow } from '@/solo/solo';
 import { useTheme } from '@/theme/useTheme';
 
@@ -56,7 +56,7 @@ export function SoloResultScreen({
         </Text>
       ) : null}
       {rows.map((row) => {
-        const category = row.category.name[language];
+        const category = labelText(row.category.name, language);
         const answer = row.answer || t('solo.emptyAnswer');
         return (
           <View

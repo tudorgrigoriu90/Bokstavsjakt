@@ -10,7 +10,7 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { TopBar } from '@/components/TopBar';
-import { useLanguage, useT, type TKey } from '@/i18n';
+import { labelText, useLanguage, useT, type TKey } from '@/i18n';
 import { openAppDownload } from '@/pro/DownloadApp';
 import { purchasesAvailable } from '@/pro/upsell';
 import { getPurchases } from '@/purchases';
@@ -153,8 +153,8 @@ function AppStore({ onBack, source }: StoreScreenProps) {
   const packRows = [
     ...packs.map((p) => ({
       productId: p.productId,
-      name: p.name[language],
-      description: p.description[language],
+      name: labelText(p.name, language),
+      description: labelText(p.description, language),
       owned: ownsPack(p.id, entitlements),
     })),
     {

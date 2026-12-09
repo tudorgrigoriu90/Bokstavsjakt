@@ -44,8 +44,16 @@ describe('settings store', () => {
     useSettings.setState(DEFAULT_SETTINGS);
   });
 
-  it('keeps English hidden: only Swedish can be chosen until another game language ships', () => {
-    expect(SELECTABLE_LANGUAGES).toEqual(['sv']);
+  it('offers Svenska and Română (BJ-351)', () => {
+    expect(SELECTABLE_LANGUAGES).toEqual(['sv', 'ro']);
+    useSettings.getState().setLanguage('ro');
+    expect(useSettings.getState().language).toBe('ro');
+    useSettings.getState().update({ language: 'sv' });
+    expect(useSettings.getState().language).toBe('sv');
+    useSettings.setState(DEFAULT_SETTINGS);
+  });
+
+  it('keeps English hidden (OQ-61)', () => {
     useSettings.getState().setLanguage('en');
     expect(useSettings.getState().language).toBe('sv');
     // A server copy (profiles.settings) or an old device may still say English.

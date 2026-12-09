@@ -95,6 +95,12 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
           {t(card.title)}
         </Text>
         <Text center>{t(card.body)}</Text>
+        {index === 0 ? (
+          // More languages are available (BJ-351); the choice was made on the screen before.
+          <Text center variant="caption" color="textMuted">
+            {t('onboarding.languages')}
+          </Text>
+        ) : null}
       </Animated.View>
       <View
         accessible

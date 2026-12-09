@@ -54,7 +54,7 @@ describe('settings routes', () => {
     });
     completeOnboarding();
     await renderRouter(
-      { ...routes, index: IndexRoute, 'onboarding/index': () => <Text>första start</Text> },
+      { ...routes, index: IndexRoute, 'onboarding/language': () => <Text>första start</Text> },
       { initialUrl: '/' },
     );
     await act(() => router.push('/settings'));

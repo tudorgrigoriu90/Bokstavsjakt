@@ -7,11 +7,17 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { Text } from '@/components/Text';
 import { ToggleRow } from '@/components/ToggleRow';
 import { TopBar } from '@/components/TopBar';
-import { useT } from '@/i18n';
+import { LANGUAGE_NAMES, useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { requestNotificationPermission } from '@/notifications/reminders';
-import { useSettings, type ChatDefault, type ThemePreference } from '@/stores/settings';
+import {
+  SELECTABLE_LANGUAGES,
+  useSettings,
+  type ChatDefault,
+  type Language,
+  type ThemePreference,
+} from '@/stores/settings';
 
 import { ProBadgeToggle } from './ProBadgeToggle';
 import { getAppInfo } from '@/config/appInfo';
@@ -104,6 +110,13 @@ export function SettingsScreen({
       />
 
       <SectionHeader title={t('settings.sectionGame')} />
+      {/* Menus only: rooms are still played in Swedish (OQ-38, BJ-351). */}
+      <SegmentedControl<Language>
+        label={t('settings.language')}
+        value={s.language}
+        onChange={s.setLanguage}
+        options={SELECTABLE_LANGUAGES.map((value) => ({ value, label: t(LANGUAGE_NAMES[value]) }))}
+      />
       <ToggleRow
         label={t('settings.sound')}
         value={s.sound}

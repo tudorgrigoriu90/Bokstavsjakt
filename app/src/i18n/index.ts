@@ -3,12 +3,13 @@ import { useMemo } from 'react';
 import type { ApiErrorCode } from '../api/errors';
 import { useSettings, type Language } from '../stores/settings';
 import { en } from './en';
+import { ro } from './ro';
 import { sv } from './sv';
 import type { Dictionary, Params, PluralKey, TKey } from './types';
 
 export type { PluralKey, TKey } from './types';
 
-export const dictionaries: Record<Language, Dictionary> = { sv, en };
+export const dictionaries: Record<Language, Dictionary> = { sv, en, ro };
 
 export interface Translate {
   (key: TKey, params?: Params): string;
@@ -32,7 +33,7 @@ export function interpolate(text: string, params?: Params): string {
   );
 }
 
-/** Swedish and English both use one/other. */
+/** sv/en use one/other; ro has one/few/other but its `_other` texts read well for both. */
 export function pluralForm(count: number): 'one' | 'other' {
   return Math.abs(count) === 1 ? 'one' : 'other';
 }
@@ -77,3 +78,12 @@ export function errorMessage(tr: Translate, code: ApiErrorCode, params?: Params)
 export function useLanguage(): Language {
   return useSettings((s) => s.language);
 }
+
+export { labelText, localeOf } from './label';
+
+/** Each language is named in itself (an autonym), so it reads the same in every UI language. */
+export const LANGUAGE_NAMES: Record<Language, TKey> = {
+  sv: 'settings.languageSv',
+  en: 'settings.languageEn',
+  ro: 'settings.languageRo',
+};

@@ -1,7 +1,7 @@
 import { AVATARS } from '@bokstavsjakt/content';
 import { Pressable, View } from 'react-native';
 
-import { useLanguage, useT } from '../i18n';
+import { labelText, useLanguage, useT } from '../i18n';
 import { useTheme } from '../theme/useTheme';
 import { Avatar } from './Avatar';
 import { Text } from './Text';
@@ -32,7 +32,7 @@ export function AvatarPicker({ value, onChange }: AvatarPickerProps) {
         const selected = avatar.id === value;
         const label = t('onboarding.profile.avatarItem', {
           n: i + 1,
-          description: avatar.label[language],
+          description: labelText(avatar.label, language),
         });
         return (
           <Pressable

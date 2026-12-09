@@ -4,7 +4,8 @@ import { Ornament } from '../../components/Ornament';
 import { StateScreen, type StateAction } from '../../components/StateScreen';
 import { getAppInfo } from '../../config/appInfo';
 import { PLAY_STORE_URL } from '../../config/brand';
-import { useLanguage, useT } from '../../i18n';
+import { localeOf, useLanguage, useT } from '../../i18n';
+import type { Language } from '../../stores/settings';
 import { openExternal } from '../../lib/openExternal';
 import { openAppDownload } from '../../pro/DownloadApp';
 import { purchasesAvailable } from '../../pro/upsell';
@@ -63,11 +64,11 @@ export interface ErrorStateProps {
   testID?: string;
 }
 
-function formatUntil(iso: string | undefined, language: string): string | null {
+function formatUntil(iso: string | undefined, language: Language): string | null {
   if (!iso) return null;
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString(language === 'sv' ? 'sv-SE' : 'en-GB', {
+  return date.toLocaleDateString(localeOf(language), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

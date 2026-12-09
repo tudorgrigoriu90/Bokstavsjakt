@@ -199,7 +199,7 @@ export const ReviewGroupSchema = z.strictObject({
 
 // ---- Profile, sets, daily, stats (docs/API.md §2, added in BJ-113) ----------------------------
 
-export const UiLanguageSchema = z.enum(['sv', 'en']);
+export const UiLanguageSchema = z.enum(['sv', 'en', 'ro']);
 
 export const ProfileSettingsSchema = z.strictObject({
   uiLanguage: UiLanguageSchema.optional(),

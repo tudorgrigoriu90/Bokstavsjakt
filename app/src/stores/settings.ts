@@ -3,14 +3,14 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type Language = 'sv' | 'en';
+export type Language = 'sv' | 'en' | 'ro';
 
 /**
- * Languages players can pick in Settings. English UI texts exist, but rooms are played in Swedish
- * only (letters Å Ä Ö, Swedish dictionaries), so offering English would change the menus but not
- * the game. It stays hidden until English rooms ship; add 'en' here to show it again.
+ * Languages players can pick on the first screen and in Settings (BJ-351): Svenska and Română.
+ * English UI texts exist but stay hidden (OQ-61); add 'en' here to show them again. Rooms are
+ * still played in Swedish for every UI language (OQ-38).
  */
-export const SELECTABLE_LANGUAGES: readonly Language[] = ['sv'];
+export const SELECTABLE_LANGUAGES: readonly Language[] = ['sv', 'ro'];
 
 function selectable(language: Language): Language {
   return SELECTABLE_LANGUAGES.includes(language) ? language : 'sv';

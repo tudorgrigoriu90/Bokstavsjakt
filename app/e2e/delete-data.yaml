@@ -11,6 +11,5 @@ tags:
 - tapOn: 'Radera mina data'
 - tapOn: 'Radera allt'
 - extendedWaitUntil:
-    visible: 'Hoppa över'
+    visible: 'Välj språk'
     timeout: 20000
-- assertVisible: 'En bokstav. Åtta kategorier.'

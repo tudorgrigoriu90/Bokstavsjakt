@@ -13,6 +13,7 @@ import { Text } from '@/components/Text';
 import { TextField } from '@/components/TextField';
 import { showToast } from '@/components/Toast';
 import { errorMessage, useLanguage, useT, type Translate } from '@/i18n';
+import type { Language } from '@/stores/settings';
 import type { ChatEntry } from '@/realtime/roomReducer';
 import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
@@ -44,11 +45,11 @@ function useHiddenUsers(): [ReadonlySet<string>, (userId: string) => void] {
   return [hidden, add];
 }
 
-function messageText(entry: ChatEntry, language: 'sv' | 'en' | string, t: Translate): string {
+function messageText(entry: ChatEntry, language: Language, t: Translate): string {
   if (entry.text !== null) return entry.text;
   const phrase = entry.phraseId ? getQuickPhrase(entry.phraseId) : undefined;
   if (!phrase) return t('chat.unknownPhrase');
-  return language === 'en' ? phrase.text.en : phrase.text.sv;
+  return phrase.text[language];
 }
 
 export interface ChatPanelProps {
@@ -191,7 +192,7 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
             <Button
               key={p.id}
               variant="tertiary"
-              label={language === 'en' ? p.text.en : p.text.sv}
+              label={p.text[language]}
               onPress={() => {
                 setPicker(false);
                 void send({ phraseId: p.id });
