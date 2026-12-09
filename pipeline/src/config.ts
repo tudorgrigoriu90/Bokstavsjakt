@@ -79,7 +79,7 @@ const RO_INPUTS: Inputs = {
   gronsak: ['leguma'],
   krydda: ['condiment'],
   dryck: ['bautura'],
-  fornamn: ['prenume'],
+  fornamn: ['prenume', 'prenume-wikidata'],
   yrke: ['meserie'],
   sport: ['sport'],
   klader: ['haina'],

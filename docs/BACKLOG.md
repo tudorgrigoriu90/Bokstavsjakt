@@ -2737,6 +2737,20 @@
 - **Tests (write first):** LanguageScreen shows 🇸🇪 and 🇷🇴; Settings shows "🇷🇴 Română".
 - **Definition of Done:** §14.7
 
+### BJ-363 · Modern Romanian first names
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-355
+- **Requirements:** CNT-2
+- **Labels:** content, dictionary · **Track:** CONTENT
+- **Description:** As a Romanian player, I want today's first names (Nicholas, Ianis, Sofia, Amelia …) to count as known words, so the "Prenume" category is fair to children and young parents.
+- **Acceptance criteria:**
+  1. The `ro/fornamn` dictionary merges the curated list, names given to children in Romania and Moldova in recent years, and the given names of people from Romania and Moldova born from 1985 in Wikidata (CC0).
+  2. The query and retrieval date are recorded in the seed file; the bundle source names Wikidata; the app bundles and the SQL seed are regenerated.
+- **Tests (write first):** content test: Nicholas, Ianis, Rareș, Sofia, Amelia and other modern names are known; the list has more than 800 names.
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary

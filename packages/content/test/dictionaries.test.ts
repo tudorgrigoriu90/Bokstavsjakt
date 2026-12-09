@@ -69,6 +69,36 @@ describe('isKnownWord in Romanian (BJ-355, OQ-69: diacritics optional)', () => {
   });
 });
 
+describe('Romanian first names are modern (BJ-363)', () => {
+  it.each([
+    'Nicholas',
+    'Nicolas',
+    'Ianis',
+    'Rareș',
+    'Darius',
+    'Matei',
+    'David',
+    'Luca',
+    'Mark',
+    'Noah',
+    'Sofia',
+    'Amelia',
+    'Eva',
+    'Daria',
+    'Alexia',
+    'Antonia',
+    'Ilinca',
+    'Maria',
+    'Andrei',
+  ])('knows %s', (name) => {
+    expect(isKnownWord('ro', 'fornamn', name)).toBe(true);
+  });
+
+  it('is much larger than the first hand-made list', () => {
+    expect(getDictionary('ro', 'fornamn').entries.length).toBeGreaterThan(800);
+  });
+});
+
 describe('isKnownWord', () => {
   it.each([
     ['stad', 'Malmö', true],
