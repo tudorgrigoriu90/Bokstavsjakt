@@ -53,6 +53,8 @@ export function Answering({
   }, [start, roomId, roundId, total]);
 
   const idle = useAnswers((s) => s.status === 'idle');
+  // Sent while the round still runs: only leaving the app does that (BJ-366).
+  const sentOnLeave = useAnswers((s) => s.status === 'sent') && snapshot.room.state === 'ANSWERING';
   const canEdit = editable && idle;
   const t = useT();
   const online = useConnectivity((s) => s.online);
@@ -93,6 +95,7 @@ export function Answering({
             onLow={() => void haptic('warning')}
           />
           {online ? null : <Banner text={t('answering.offline')} testID="offline" />}
+          {sentOnLeave ? <Banner text={t('answering.sentOnLeave')} testID="sent-on-leave" /> : null}
           {snapshot.room.settings.language === 'ro' ? (
             <Text variant="caption" color="textMuted" center testID="diacritics-hint">
               {t('country.diacritics')}

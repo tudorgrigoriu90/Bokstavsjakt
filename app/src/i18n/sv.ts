@@ -75,6 +75,7 @@ export const sv = {
     wrongLetter: 'Börjar inte på {letter}',
     next: 'Nästa',
     offline: 'Ingen anslutning – dina svar sparas på telefonen.',
+    sentOnLeave: 'Du lämnade appen, så dina svar skickades in.',
   },
   stop: {
     title: 'STOPP!',

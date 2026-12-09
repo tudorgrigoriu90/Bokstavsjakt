@@ -972,6 +972,23 @@
 - **Tests (write first):** Component tests with fake timers.
 - **Definition of Done:** §14.7
 
+### BJ-366 · Answers are not lost when the app leaves the foreground
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** DONE
+- **Depends on:** BJ-175
+- **Requirements:** FR-033, FR-035, NFR-REL-1
+- **Labels:** round, reliability · **Track:** APP
+- **Description:** As a player, I want my answers to count when a call, a notification or another tab takes me away at the end of a round, so I do not score zero for a round I played. The app sent the answers from one timer, armed only once it had seen the grace period begin; a phone stops timers in the background, so on return the round was in validation and `submit_answers` answered `too_late` (PROJECT_AUDIT_REPORT.md, finding APP-2; found by reading the code, not reproduced on devices).
+- **Acceptance criteria:**
+  1. In the grace period, an app that is in the background sends the answers at once instead of waiting for the timer.
+  2. While answering, a phone app that goes to the background sends a sheet with at least one answer at once. The server takes one submission per round, so the sheet is locked, and a banner tells the returning player why. An empty sheet is not sent and stays open (OQ-79).
+  3. On the web, a hidden tab does not send while answering; it sends at once when the round ends (the connection stays open there).
+  4. iOS "inactive" (a banner, the control centre) does not send.
+  5. The timer is armed from the round deadline while answering too, so the answers are sent before the grace ends even when the client never saw the round end.
+- **Tests (write first):** Component tests of the round screen with a faked `AppState`, `Platform` and timers. Not covered here: leaving the room screen with the back button during a round, the silent `too_late` (finding APP-3), server-side updates until the grace end (audit A6), and real devices (BJ-303, BJ-335).
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E05 · Validation

@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 import { initRoom } from '@/realtime/roomReducer';
 import { useAnswers } from '@/stores/answers';
@@ -219,5 +220,160 @@ describe('RoundScreen answer submission (BJ-175)', () => {
     await advance(5000);
     expect(useAnswers.getState().status).toBe('sent');
     expect(submits(fake.rpc)).toHaveLength(0);
+  });
+});
+
+describe('RoundScreen answers when the app leaves the foreground (BJ-366)', () => {
+  const deadlineAt = new Date(NOW + 60_000).toISOString();
+  const answering = () =>
+    stateSnapshot('ANSWERING', {
+      serverNow: new Date(NOW).toISOString(),
+      room: { deadlineAt },
+      round: { deadlineAt, graceUntil: null, stoppedBy: null },
+    });
+  const collecting = () =>
+    stateSnapshot('COLLECTING', {
+      serverNow: new Date(NOW).toISOString(),
+      room: { stateVersion: 13 },
+      round: { deadlineAt, graceUntil: new Date(NOW + 3000).toISOString(), stoppedBy: null },
+    });
+
+  let listeners: ((s: AppStateStatus) => void)[] = [];
+  const remove = jest.fn();
+  const appState = async (s: AppStateStatus) => {
+    await act(async () => {
+      for (const fn of listeners) fn(s);
+    });
+  };
+  const type = async (text: string) => {
+    await act(async () => {
+      fireEvent.changeText(screen.getByLabelText('Stad, svar 1 av 4'), text);
+    });
+  };
+
+  beforeEach(() => {
+    listeners = [];
+    remove.mockClear();
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, fn) => {
+      listeners.push(fn as (s: AppStateStatus) => void);
+      return { remove };
+    });
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('on a phone, sends what is written as soon as the app goes to the background', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(answering(), NOW)} />);
+    await type('Örebro');
+    expect(screen.queryByTestId('sent-on-leave')).toBeNull();
+    await appState('background');
+    await advance(0);
+    expect(submits(fake.rpc)).toHaveLength(1);
+    expect(submits(fake.rpc)[0]?.[1].p.answers).toEqual(['Örebro', '', '', '']);
+    await appState('active');
+    expect(useAnswers.getState().status).toBe('sent');
+    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(false);
+    expect(screen.getByTestId('sent-on-leave')).toBeTruthy();
+    // Nothing more is sent at the deadline.
+    await advance(70_000);
+    expect(submits(fake.rpc)).toHaveLength(1);
+  });
+
+  it('keeps an empty sheet open, so a player who comes back can still write', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(answering(), NOW)} />);
+    await appState('background');
+    await advance(1000);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    await appState('active');
+    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(true);
+    await type('Örebro');
+    expect(useAnswers.getState().answers[0]).toBe('Örebro');
+  });
+
+  it('does not send on a short interruption (iOS "inactive")', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(answering(), NOW)} />);
+    await type('Örebro');
+    await appState('inactive');
+    await advance(1000);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(true);
+  });
+
+  it('in the grace period, sends at once instead of waiting for a timer', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(collecting(), NOW)} />);
+    await advance(100);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    await appState('background');
+    await advance(0);
+    expect(submits(fake.rpc)).toHaveLength(1);
+  });
+
+  it('in a hidden browser tab, waits for the round to end and then sends at once', async () => {
+    jest.replaceProperty(Platform, 'OS', 'web');
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(answering(), NOW)} />);
+    await type('Örebro');
+    await appState('background');
+    await advance(1000);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    await appState('active');
+    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(true);
+    await appState('background');
+    await screen.rerender(<RoundScreen data={initRoom(collecting(), NOW)} />);
+    await advance(0);
+    expect(submits(fake.rpc)).toHaveLength(1);
+    expect(submits(fake.rpc)[0]?.[1].p.answers).toEqual(['Örebro', '', '', '']);
+  });
+
+  it('sends before the grace ends even when the end of the round was never announced', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    await render(<RoundScreen data={initRoom(answering(), NOW)} />);
+    await type('Örebro');
+    await advance(60_000 + 3000 - SUBMIT_MARGIN_MS - 10);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    await advance(20);
+    expect(submits(fake.rpc)).toHaveLength(1);
+  });
+
+  it('without a deadline, waits while answering and sends at once in the grace period', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    const open = stateSnapshot('ANSWERING', { round: { deadlineAt: null, graceUntil: null } });
+    const view = await render(<RoundScreen data={initRoom(open, NOW)} />);
+    await advance(120_000);
+    expect(submits(fake.rpc)).toHaveLength(0);
+    const closing = stateSnapshot('COLLECTING', {
+      room: { stateVersion: 13, deadlineAt: null },
+      round: { deadlineAt: null, graceUntil: null },
+    });
+    await view.rerender(<RoundScreen data={initRoom(closing, NOW)} />);
+    await advance(0);
+    expect(submits(fake.rpc)).toHaveLength(1);
+  });
+
+  it('knows it is in the background when the screen opens there', async () => {
+    // The React Native Jest mock has a function here, so it cannot be replaced the Jest way.
+    const original = Object.getOwnPropertyDescriptor(AppState, 'currentState');
+    Object.defineProperty(AppState, 'currentState', { value: 'background', configurable: true });
+    try {
+      const fake = fakeSupabase({ submit_answers: () => ACK });
+      await render(<RoundScreen data={initRoom(collecting(), NOW)} />);
+      await advance(0);
+      expect(submits(fake.rpc)).toHaveLength(1);
+    } finally {
+      if (original) Object.defineProperty(AppState, 'currentState', original);
+    }
+  });
+
+  it('stops listening when the screen goes away', async () => {
+    fakeSupabase({});
+    const view = await render(<RoundScreen data={initRoom(answering(), NOW)} />);
+    expect(listeners.length).toBeGreaterThan(0);
+    await view.unmount();
+    expect(remove).toHaveBeenCalledTimes(listeners.length);
   });
 });

@@ -69,6 +69,7 @@ export const en: Dictionary = {
     wrongLetter: "Doesn't start with {letter}",
     next: 'Next',
     offline: 'No connection – your answers are saved on your phone.',
+    sentOnLeave: 'You left the app, so your answers were sent in.',
   },
   stop: {
     title: 'STOP!',

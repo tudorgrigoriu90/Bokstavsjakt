@@ -74,6 +74,7 @@ export const ro: Dictionary = {
     wrongLetter: 'Nu începe cu {letter}',
     next: 'Mai departe',
     offline: 'Fără conexiune – răspunsurile tale sunt salvate pe telefon.',
+    sentOnLeave: 'Ai ieșit din aplicație, așa că răspunsurile tale au fost trimise.',
   },
   results: {
     title: 'Runda {number} din {total} – rezultate',
