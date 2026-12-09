@@ -25,6 +25,11 @@ export function shiftTime(value: string, delta: number, fallback = '18:00'): str
 /** Each game country's time zone (`public.languages.time_zone` on the server, OQ-70). */
 const TIME_ZONES = { sv: 'Europe/Stockholm', ro: 'Europe/Bucharest' } as const;
 
+/** The game country's time zone, for times shown to the player. */
+export function timeZoneOf(lang: keyof typeof TIME_ZONES): string {
+  return TIME_ZONES[lang];
+}
+
 /** A country's daily-challenge day (YYYY-MM-DD) for an instant (docs/API.md). */
 export function gameDate(now: Date, lang: keyof typeof TIME_ZONES): string {
   // sv-SE formats dates as YYYY-MM-DD.

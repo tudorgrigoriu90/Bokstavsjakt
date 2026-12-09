@@ -17,8 +17,10 @@ import { errorMessage, useT } from '@/i18n';
 import { canShowUpsell, purchasesAvailable } from '@/pro/upsell';
 import { ProBadgeToggle } from '@/screens/settings/ProBadgeToggle';
 import { useConnectivity } from '@/stores/connectivity';
+import { timeZoneOf } from '@/lib/time';
 import { useEntitlements } from '@/stores/entitlements';
 import { useSession } from '@/stores/session';
+import { useSettings } from '@/stores/settings';
 import { useStatsCache } from '@/stores/statsCache';
 import { useTheme } from '@/theme/useTheme';
 
@@ -30,12 +32,12 @@ export interface ProfileStatsScreenProps {
   now?: () => number;
 }
 
-/** HH:MM in Europe/Stockholm, the time zone of the daily challenge and the rest of the game. */
+/** HH:MM in the game country's time zone, like its daily challenge (OQ-70). */
 function clock(ms: number): string {
   return new Intl.DateTimeFormat('sv-SE', {
     hour: '2-digit',
     minute: '2-digit',
-    timeZone: 'Europe/Stockholm',
+    timeZone: timeZoneOf(useSettings.getState().gameLanguage),
   }).format(new Date(ms));
 }
 

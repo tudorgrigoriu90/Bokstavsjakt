@@ -5,7 +5,8 @@ import { StateScreen, type StateAction } from '../../components/StateScreen';
 import { getAppInfo } from '../../config/appInfo';
 import { PLAY_STORE_URL } from '../../config/brand';
 import { localeOf, useLanguage, useT } from '../../i18n';
-import type { Language } from '../../stores/settings';
+import { useSettings, type Language } from '../../stores/settings';
+import { timeZoneOf } from '../../lib/time';
 import { openExternal } from '../../lib/openExternal';
 import { openAppDownload } from '../../pro/DownloadApp';
 import { purchasesAvailable } from '../../pro/upsell';
@@ -72,7 +73,7 @@ function formatUntil(iso: string | undefined, language: Language): string | null
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-    timeZone: 'Europe/Stockholm',
+    timeZone: timeZoneOf(useSettings.getState().gameLanguage),
   });
 }
 
