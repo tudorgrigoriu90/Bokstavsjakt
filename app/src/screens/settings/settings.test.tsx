@@ -44,6 +44,8 @@ describe('SettingsScreen', () => {
   it('switches between Svenska and Română at once, English stays hidden (BJ-351)', async () => {
     await renderSettings().done;
     expect(screen.queryByRole('radio', { name: 'English' })).toBeNull();
+    // Each language carries its flag (BJ-362).
+    expect(screen.getByText('🇷🇴 Română')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('radio', { name: 'Română' }));
     expect(useSettings.getState().language).toBe('ro');
     expect(await screen.findByRole('header', { name: 'Setări' })).toBeOnTheScreen();

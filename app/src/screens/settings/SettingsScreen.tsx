@@ -7,7 +7,7 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { Text } from '@/components/Text';
 import { ToggleRow } from '@/components/ToggleRow';
 import { TopBar } from '@/components/TopBar';
-import { LANGUAGE_NAMES, useT } from '@/i18n';
+import { LANGUAGE_FLAGS, LANGUAGE_NAMES, useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { requestNotificationPermission } from '@/notifications/reminders';
@@ -117,7 +117,11 @@ export function SettingsScreen({
         label={t('settings.language')}
         value={s.language}
         onChange={s.setLanguage}
-        options={SELECTABLE_LANGUAGES.map((value) => ({ value, label: t(LANGUAGE_NAMES[value]) }))}
+        options={SELECTABLE_LANGUAGES.map((value) => ({
+          value,
+          label: t(LANGUAGE_NAMES[value]),
+          icon: LANGUAGE_FLAGS[value],
+        }))}
       />
       <SegmentedControl<GameLanguage>
         label={t('settings.country')}

@@ -6,6 +6,8 @@ import { Text } from './Text';
 export interface SegmentOption<T extends string> {
   value: T;
   label: string;
+  /** A short visual mark before the label (e.g. a flag); hidden from screen readers. */
+  icon?: string;
   /** Shown but not selectable (e.g. Fritext for under-13 hosts). */
   disabled?: boolean;
 }
@@ -82,6 +84,7 @@ export function SegmentedControl<T extends string>({
                 variant={selected ? 'bodyBold' : 'body'}
                 color={option.disabled ? 'disabledText' : 'text'}
               >
+                {option.icon ? `${option.icon} ` : ''}
                 {option.label}
               </Text>
             </Pressable>

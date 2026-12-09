@@ -2691,6 +2691,23 @@
 
 ---
 
+### BJ-362 · Language picker in English with flags
+
+- **Type:** Story · **Priority:** High · **Phase:** v2 · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-351
+- **Requirements:** FR-001
+- **Labels:** i18n, onboarding · **Track:** APP
+- **Description:** As a new player who reads neither Swedish nor Romanian, I want the first language screen in English with a flag beside each language, so I can find mine.
+- **Acceptance criteria:**
+  1. The first-launch language screen (title, help text, Continue) is always in English; the rest of the app follows the choice at once.
+  2. Each option shows its flag, its own name (Svenska, Română) and its name in English; screen readers hear "Svenska, Swedish".
+  3. The language choice in Settings shows the flag beside each language.
+- **Tests (write first):** LanguageScreen stays in English after picking Română and shows the flags; Settings shows "🇷🇴 Română"; the first-launch route test continues in English.
+- **Definition of Done:** §14.7
+
+---
+
 ## Phase summary
 
 Keys are listed in a valid build order (each story after all its dependencies; ties by key).

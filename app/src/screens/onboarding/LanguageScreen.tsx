@@ -1,11 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { Kubi } from '../../components/Kubi';
 import { Screen } from '../../components/Screen';
 import { Text } from '../../components/Text';
-import { LANGUAGE_NAMES, useLanguage, useT } from '../../i18n';
+import {
+  LANGUAGE_FLAGS,
+  LANGUAGE_NAMES,
+  LANGUAGE_NAMES_LOCAL,
+  makeT,
+  useLanguage,
+} from '../../i18n';
 import { deviceLanguage } from '../../lib/deviceLanguage';
 import {
   defaultGameLanguage,
@@ -22,9 +28,12 @@ export interface LanguageScreenProps {
 }
 
 /**
- * The very first screen (BJ-351): pick Svenska or Română before the intro. The choice applies at
- * once, so the screen itself switches language, and it can be changed later in Settings.
+ * The very first screen (BJ-351): pick Svenska or Română before the intro. The screen itself is in
+ * English with a flag beside each language (BJ-362), so a player who reads neither Swedish nor
+ * Romanian can still find theirs. The choice applies to the rest of the app at once and can be
+ * changed later in Settings.
  */
+
 /** On the first screen the game country follows the language (OQ-70); it can be changed later. */
 function pick(language: Language): void {
   const settings = useSettings.getState();
@@ -33,7 +42,7 @@ function pick(language: Language): void {
 }
 
 export function LanguageScreen({ onDone, suggested = deviceLanguage() }: LanguageScreenProps) {
-  const t = useT();
+  const t = useMemo(() => makeT('en'), []);
   const language = useLanguage();
   const { colors, spacing, radius, shape } = useTheme();
 
@@ -62,20 +71,28 @@ export function LanguageScreen({ onDone, suggested = deviceLanguage() }: Languag
                 key={option}
                 testID={`language-${option}`}
                 accessibilityRole="radio"
-                accessibilityLabel={t(LANGUAGE_NAMES[option])}
+                accessibilityLabel={`${t(LANGUAGE_NAMES[option])}, ${t(LANGUAGE_NAMES_LOCAL[option])}`}
                 accessibilityState={{ checked: selected, selected }}
                 onPress={() => pick(option)}
                 style={{
                   minHeight: shape.minTouch + spacing.md,
                   paddingHorizontal: spacing.lg,
-                  justifyContent: 'center',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: spacing.md,
                   borderRadius: radius.md,
                   borderWidth: selected ? 3 : 1,
                   borderColor: colors.outline,
                   backgroundColor: selected ? colors.surface : colors.surfaceAlt,
                 }}
               >
-                <Text variant="h3">{t(LANGUAGE_NAMES[option])}</Text>
+                <Text variant="h2" importantForAccessibility="no" accessibilityElementsHidden>
+                  {LANGUAGE_FLAGS[option]}
+                </Text>
+                <View style={{ flex: 1 }}>
+                  <Text variant="h3">{t(LANGUAGE_NAMES[option])}</Text>
+                  <Text color="textMuted">{t(LANGUAGE_NAMES_LOCAL[option])}</Text>
+                </View>
               </Pressable>
             );
           })}
