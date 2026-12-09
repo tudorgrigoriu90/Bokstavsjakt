@@ -1,6 +1,6 @@
 import type { DictionaryType } from '../types';
 
-/** [slug, Swedish name, English name, dictionary type] */
+/** [slug, local name (Swedish or Romanian), English name, dictionary type] */
 export type SeasonRow = readonly [string, string, string, DictionaryType | null];
 
 export interface SeasonSource {

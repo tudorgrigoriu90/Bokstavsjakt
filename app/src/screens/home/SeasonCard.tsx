@@ -13,6 +13,7 @@ import { useTheme } from '../../theme/useTheme';
 const MOTIFS: Readonly<Record<string, OrnamentKind>> = {
   sasong_midsommar: 'wreath',
   sasong_jul: 'straw-star',
+  sezon_craciun: 'straw-star',
 };
 
 /** The seasonal skin of a set: its ornament, or null for a neutral (no folk ornament) set. */

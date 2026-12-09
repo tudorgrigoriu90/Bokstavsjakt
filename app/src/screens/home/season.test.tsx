@@ -26,6 +26,13 @@ describe('seasonal skins (BJ-206 AC4)', () => {
     // A future folk-style set without its own motif falls back to the flower.
     expect(seasonOrnament({ ...set('sasong_jul'), id: 'sasong_paask' })).toBe('flower');
   });
+
+  it('gives Crăciun the straw star and the other Romanian seasons the flower (BJ-357)', () => {
+    const ro = (id: string) => getSeasonalSet('ro', id) as SeasonalSet;
+    expect(seasonOrnament(ro('sezon_craciun'))).toBe('straw-star');
+    expect(seasonOrnament(ro('sezon_martisor'))).toBe('flower');
+    expect(seasonOrnament(ro('sezon_1decembrie'))).toBe('flower');
+  });
 });
 
 describe('SeasonCard (BJ-206)', () => {

@@ -98,6 +98,7 @@ export {
   isSeasonActive,
   isSeasonalAvailable,
   stockholmDate,
+  localDate,
   stockholmOffsetMinutes,
   type MonthDay,
   type SeasonWindow,

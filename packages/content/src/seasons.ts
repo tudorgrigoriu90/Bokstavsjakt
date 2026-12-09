@@ -1,4 +1,5 @@
-import { SV_SEASON_SOURCES } from './sv/seasons';
+import { RO_SEASON_SOURCES } from './ro/seasons';
+import { SV_SEASON_SOURCES, type SeasonSource } from './sv/seasons';
 import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
 
 export interface MonthDay {
@@ -7,7 +8,7 @@ export interface MonthDay {
   readonly day: number;
 }
 
-/** Inclusive Europe/Stockholm calendar dates; `to` before `from` wraps over the new year. */
+/** Inclusive local calendar dates of the set's country; `to` before `from` wraps over the new year. */
 export interface SeasonWindow {
   readonly from: MonthDay;
   readonly to: MonthDay;
@@ -24,6 +25,8 @@ export interface SeasonalCategory {
 
 export interface SeasonalSet {
   readonly id: string;
+  /** The country (game language) whose calendar and catalogue the set belongs to (BJ-357). */
+  readonly lang: ContentLang;
   readonly name: ContentLabel;
   readonly description: ContentLabel;
   readonly window: SeasonWindow;
@@ -32,28 +35,32 @@ export interface SeasonalSet {
   readonly categories: readonly SeasonalCategory[];
 }
 
-const CATALOGUES: Record<ContentLang, readonly SeasonalSet[]> = {
-  sv: deepFreeze(
-    SV_SEASON_SOURCES.map((src) => ({
+function buildSets(lang: ContentLang, sources: readonly SeasonSource[]): readonly SeasonalSet[] {
+  return deepFreeze(
+    sources.map((src) => ({
       id: src.id,
-      name: { sv: src.name[0], en: src.name[1] },
-      description: { sv: src.description[0], en: src.description[1] },
+      lang,
+      name: { [lang]: src.name[0], en: src.name[1] },
+      description: { [lang]: src.description[0], en: src.description[1] },
       window: {
         from: { month: src.from[0], day: src.from[1] },
         to: { month: src.to[0], day: src.to[1] },
       },
       folkOrnaments: src.folkOrnaments,
-      categories: src.rows.map(([slug, sv, en, dict]) => ({
+      categories: src.rows.map(([slug, local, en, dict]) => ({
         id: `${src.id}.${slug}`,
         set: src.id,
-        name: { sv, en },
+        name: { [lang]: local, en },
         dict,
         familySafe: true,
       })),
     })),
-  ),
-  // Romanian seasons: BJ-357.
-  ro: [],
+  );
+}
+
+const CATALOGUES: Record<ContentLang, readonly SeasonalSet[]> = {
+  sv: buildSets('sv', SV_SEASON_SOURCES),
+  ro: buildSets('ro', RO_SEASON_SOURCES),
 };
 
 export function getSeasonalSets(lang: ContentLang): readonly SeasonalSet[] {
@@ -83,9 +90,20 @@ export function stockholmOffsetMinutes(date: Date): number {
   return t >= start && t < end ? 120 : 60;
 }
 
-/** The Europe/Stockholm calendar date of an instant. */
-export function stockholmDate(date: Date): { year: number; month: number; day: number } {
-  const local = new Date(date.getTime() + stockholmOffsetMinutes(date) * 60_000);
+/**
+ * UTC offset in minutes of a country's time zone: Europe/Bucharest (EET/EEST) is always one hour
+ * ahead of Europe/Stockholm, since both switch at the same EU instants.
+ */
+function offsetMinutes(date: Date, lang: ContentLang): number {
+  return stockholmOffsetMinutes(date) + (lang === 'ro' ? 60 : 0);
+}
+
+/** The calendar date of an instant in the country of `lang` (sv Stockholm, ro Bucharest). */
+export function localDate(
+  date: Date,
+  lang: ContentLang,
+): { year: number; month: number; day: number } {
+  const local = new Date(date.getTime() + offsetMinutes(date, lang) * 60_000);
   return {
     year: local.getUTCFullYear(),
     month: local.getUTCMonth() + 1,
@@ -93,11 +111,16 @@ export function stockholmDate(date: Date): { year: number; month: number; day: n
   };
 }
 
+/** The Europe/Stockholm calendar date of an instant. */
+export function stockholmDate(date: Date): { year: number; month: number; day: number } {
+  return localDate(date, 'sv');
+}
+
 const ordinal = (md: MonthDay): number => md.month * 100 + md.day;
 
-/** True when the Stockholm date of `date` lies inside the set's window (BJ-206 AC1). */
+/** True when the local date of `date` in the set's country lies inside its window (BJ-206 AC1). */
 export function isSeasonActive(set: SeasonalSet, date: Date): boolean {
-  const { month, day } = stockholmDate(date);
+  const { month, day } = localDate(date, set.lang);
   const today = ordinal({ month, day });
   const from = ordinal(set.window.from);
   const to = ordinal(set.window.to);

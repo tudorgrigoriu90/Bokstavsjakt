@@ -2620,7 +2620,7 @@
 ### BJ-357 · Romanian seasons and packs
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v2 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-356
 - **Requirements:** FR-122, FR-123
 - **Labels:** content, monetisation · **Track:** CONTENT+DB

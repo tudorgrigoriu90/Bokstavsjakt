@@ -11,6 +11,8 @@ import {
   stockholmDate,
   stockholmOffsetMinutes,
   labelIn,
+  localDate,
+  dictionaryTypes,
 } from '../src';
 import type { SeasonalSet } from '../src';
 
@@ -192,5 +194,99 @@ describe('isSeasonalAvailable (AC2: in season, or permanently for Pro)', () => {
       'sasong_mello',
     ]);
     expect(activeSeasonalSets('sv', at('2026-09-01T12:00:00Z'))).toEqual([]);
+  });
+});
+
+describe('Romanian seasonal sets (BJ-357)', () => {
+  const ro = getSeasonalSets('ro');
+  const roSet = (id: string): SeasonalSet => {
+    const s = getSeasonalSet('ro', id);
+    if (!s) throw new Error(`missing set ${id}`);
+    return s;
+  };
+
+  it('has Mărțișor, Paște, 1 Decembrie and Crăciun with Bucharest windows', () => {
+    expect(ro.map((s) => [s.id, labelIn(s.name, 'ro'), s.window])).toEqual([
+      ['sezon_martisor', 'Mărțișor', { from: { month: 3, day: 1 }, to: { month: 3, day: 31 } }],
+      ['sezon_paste', 'Paște', { from: { month: 4, day: 1 }, to: { month: 5, day: 10 } }],
+      [
+        'sezon_1decembrie',
+        '1 Decembrie',
+        { from: { month: 11, day: 20 }, to: { month: 12, day: 5 } },
+      ],
+      ['sezon_craciun', 'Crăciun', { from: { month: 12, day: 6 }, to: { month: 1, day: 7 } }],
+    ]);
+    for (const s of ro) expect(s.lang).toBe('ro');
+    for (const s of sets) expect(s.lang).toBe('sv');
+  });
+
+  it('has 8–12 clean categories with Romanian and English names, unique in the Romanian catalogue', () => {
+    const svIds = new Set(sets.map((s) => s.id));
+    for (const lang of ['ro', 'en'] as const) {
+      const names = [
+        ...getCategoryLibrary('ro').map((c) => labelIn(c.name, lang)),
+        ...ro.flatMap((s) => s.categories.map((c) => labelIn(c.name, lang))),
+      ];
+      const lower = names.map((n) => n.toLocaleLowerCase(lang));
+      expect(lower.filter((n, i) => lower.indexOf(n) !== i)).toEqual([]);
+    }
+    for (const s of ro) {
+      expect(svIds.has(s.id)).toBe(false);
+      expect(s.id).toMatch(/^[a-z0-9_]+$/);
+      expect(s.categories.length).toBeGreaterThanOrEqual(8);
+      expect(s.categories.length).toBeLessThanOrEqual(12);
+      expect(s.name.ro).toBeDefined();
+      expect(labelIn(s.description, 'ro').length).toBeGreaterThan(20);
+      expect(labelIn(s.description, 'ro').length).toBeLessThanOrEqual(120);
+      expect(containsProfanity(labelIn(s.description, 'ro'), 'ro')).toBe(false);
+      for (const c of s.categories) {
+        expect(c.id).toMatch(new RegExp(`^${s.id}\\.[a-z0-9]+(?:-[a-z0-9]+)*$`));
+        expect(c.name.ro).toBeDefined();
+        expect(labelIn(c.name, 'ro').length).toBeLessThanOrEqual(30);
+        expect(containsProfanity(labelIn(c.name, 'ro'), 'ro')).toBe(false);
+        if (c.dict !== null) expect(dictionaryTypes('ro')).toContain(c.dict);
+      }
+    }
+  });
+
+  it('follows the Bucharest calendar, one hour ahead of Stockholm all year', () => {
+    const martisor = roSet('sezon_martisor');
+    // 28 Feb 22:30 UTC = 23:30 Stockholm (still February), 00:30 Bucharest (1 March).
+    expect(isSeasonActive(martisor, at('2026-02-28T22:30:00Z'))).toBe(true);
+    expect(isSeasonActive(martisor, at('2026-02-28T21:59:59Z'))).toBe(false);
+    expect(localDate(at('2026-06-30T21:00:00Z'), 'ro')).toEqual({ year: 2026, month: 7, day: 1 });
+    expect(localDate(at('2026-06-30T21:00:00Z'), 'sv')).toEqual({ year: 2026, month: 6, day: 30 });
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Bucharest',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    });
+    for (let t = Date.UTC(2025, 0, 1); t < Date.UTC(2029, 0, 1); t += 3_600_000) {
+      const d = new Date(t);
+      const { year, month, day } = localDate(d, 'ro');
+      const ours = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      if (ours !== fmt.format(d))
+        throw new Error(`${d.toISOString()}: ${ours} != ${fmt.format(d)}`);
+    }
+  });
+
+  it("wraps Crăciun over the new year and lists only the country's sets", () => {
+    const craciun = roSet('sezon_craciun');
+    expect(isSeasonActive(craciun, at('2027-01-07T12:00:00Z'))).toBe(true);
+    expect(isSeasonActive(craciun, at('2027-01-08T12:00:00Z'))).toBe(false);
+    expect(activeSeasonalSets('ro', at('2026-12-24T12:00:00Z')).map((s) => s.id)).toEqual([
+      'sezon_craciun',
+    ]);
+    expect(activeSeasonalSets('sv', at('2026-12-24T12:00:00Z')).map((s) => s.id)).toEqual([
+      'sasong_jul',
+    ]);
+  });
+});
+
+describe('packs per country (BJ-357 AC2, OQ-70)', () => {
+  it('Romania launches with no paid packs', () => {
+    expect(getPacks('ro')).toEqual([]);
+    expect(getPacks('sv').length).toBeGreaterThan(0);
   });
 });

@@ -1,4 +1,10 @@
-import { DEFAULT_CATEGORY_IDS, getSeasonalSets, isSeasonActive } from '@bokstavsjakt/content';
+import {
+  DEFAULT_CATEGORY_IDS,
+  defaultCategoryIds,
+  getSeasonalSets,
+  isSeasonActive,
+  labelIn,
+} from '@bokstavsjakt/content';
 import { failure } from './helpers/errors';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
@@ -27,27 +33,35 @@ const base = DEFAULT_CATEGORY_IDS.slice(0, 3).map(lib);
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 describe('seed parity with packages/content', () => {
-  it('seasonal categories', async () => {
+  it.each(['sv', 'ro'] as const)('seasonal categories (%s)', async (lang) => {
     const rows = await db.sql(
       `select id, name, dict, season_id from category_library
-        where lang = 'sv' and season_id is not null order by id collate "C"`,
+        where lang = $1 and season_id is not null order by id collate "C"`,
+      [lang],
     );
-    const expected = getSeasonalSets('sv')
+    const expected = getSeasonalSets(lang)
       .flatMap((s) =>
-        s.categories.map((c) => ({ id: c.id, name: c.name.sv, dict: c.dict, season_id: s.id })),
+        s.categories.map((c) => ({
+          id: c.id,
+          name: labelIn(c.name, lang),
+          dict: c.dict,
+          season_id: s.id,
+        })),
       )
       .sort(byId);
     expect(rows).toEqual(expected);
   });
 
-  it('season windows', async () => {
+  it('season windows and countries', async () => {
     const rows = await db.sql(
-      'select id, from_month, from_day, to_month, to_day from seasonal_sets order by id collate "C"',
+      `select id, lang, from_month, from_day, to_month, to_day from seasonal_sets
+        order by id collate "C"`,
     );
     expect(rows).toEqual(
-      getSeasonalSets('sv')
+      [...getSeasonalSets('sv'), ...getSeasonalSets('ro')]
         .map((s) => ({
           id: s.id,
+          lang: s.lang,
           from_month: s.window.from.month,
           from_day: s.window.from.day,
           to_month: s.window.to.month,
@@ -55,6 +69,54 @@ describe('seed parity with packages/content', () => {
         }))
         .sort(byId),
     );
+  });
+});
+
+describe('Romanian seasons (BJ-357)', () => {
+  const active = async (set: string, at: string) =>
+    (await db.sql<{ a: boolean }>('select bj.season_active($1, $2) as a', [set, at]))[0]?.a;
+
+  it('follow the Bucharest calendar like the content rule', async () => {
+    // Midnight Bucharest = 22:00 UTC in winter (EET), 21:00 UTC in summer (EEST).
+    const cases: [string, string, boolean][] = [
+      ['sezon_martisor', '2026-02-28T21:59:59Z', false],
+      ['sezon_martisor', '2026-02-28T22:00:00Z', true],
+      ['sezon_martisor', '2026-03-31T20:59:59Z', true],
+      ['sezon_martisor', '2026-03-31T21:00:00Z', false],
+      ['sezon_craciun', '2027-01-07T21:59:59Z', true],
+      ['sezon_craciun', '2027-01-07T22:00:00Z', false],
+    ];
+    for (const [id, at, expected] of cases) {
+      const set = getSeasonalSets('ro').find((s) => s.id === id);
+      expect(isSeasonActive(set as NonNullable<typeof set>, new Date(at))).toBe(expected);
+      expect([id, at, await active(id, at)]).toEqual([id, at, expected]);
+    }
+  });
+
+  it('a Romanian room may use a Romanian seasonal category in season only (free host)', async () => {
+    const roBase = defaultCategoryIds('ro').slice(0, 3).map(lib);
+    const cat = getSeasonalSets('ro').find((s) => s.id === 'sezon_craciun')?.categories[0]
+      ?.id as string;
+    const uid = await db.createUser();
+    db.clock.set('2026-12-20T12:00:00Z');
+    const s = await db.rpc<Snap>(uid, 'create_room', {
+      settings: { language: 'ro', categories: [...roBase, lib(cat)] },
+    });
+    expect(s.room.settings.categories[3]?.name).toBe('Colind sau cântec de iarnă');
+    db.clock.set('2026-08-20T12:00:00Z');
+    expect(
+      await db.rpcError(uid, 'create_room', {
+        settings: { language: 'ro', categories: [...roBase, lib(cat)] },
+      }),
+    ).toMatchObject({ code: 'pro_required', detail: '{"field": "categories.3"}' });
+    db.clock.reset();
+  });
+
+  it('Romania has no paid pack categories (OQ-70)', async () => {
+    const rows = await db.sql(
+      `select id from category_library where lang = 'ro' and pack_id is not null`,
+    );
+    expect(rows).toEqual([]);
   });
 });
 
