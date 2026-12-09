@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Text } from 'react-native';
 
+import PassRoute from '../../app/pass';
 import SoloRoute from '../../app/solo';
 import { SOLO_DEFAULTS, useSolo } from '../../src/stores/solo';
 
@@ -18,6 +19,18 @@ describe('/solo', () => {
     expect(screen.getByRole('header', { name: 'Öva själv' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     expect(screen).toHavePathname('/');
+  });
+
+  it('opens pass-and-play from the solo setup and goes back (BJ-219)', async () => {
+    await renderRouter({ index: Home, solo: SoloRoute, pass: PassRoute }, { initialUrl: '/' });
+    await act(() => router.push('/solo'));
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Flera spelare på en telefon: skicka runt' }),
+    );
+    expect(screen).toHavePathname('/pass');
+    expect(screen.getByRole('header', { name: 'Skicka runt' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
+    expect(screen).toHavePathname('/solo');
   });
 });
 

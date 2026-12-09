@@ -1366,7 +1366,7 @@
 ### BJ-219 · Pass-and-play
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-216
 - **Requirements:** FR-077
 - **Labels:** app · **Track:** APP

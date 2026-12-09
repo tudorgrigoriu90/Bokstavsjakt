@@ -1,12 +1,13 @@
 import type { RandomInt } from '@bokstavsjakt/game-core';
 import { useState } from 'react';
 
+import { useT } from '@/i18n';
 import { makeBots, playAgainstBots, type BotGame } from '@/solo/bots';
 import { resolveSoloCategories, scoreSolo, type SoloCategory, type SoloRow } from '@/solo/solo';
 import { useGameLanguage } from '@/stores/settings';
 import { useSolo } from '@/stores/solo';
 
-import { SoloBotResultScreen } from './SoloBotResultScreen';
+import { LocalGameResultScreen } from './LocalGameResultScreen';
 import { SoloPlayScreen } from './SoloPlayScreen';
 import { SoloResultScreen } from './SoloResultScreen';
 import { SoloSetupScreen } from './SoloSetupScreen';
@@ -19,14 +20,17 @@ type Phase =
 
 export interface SoloScreenProps {
   onExit: () => void;
+  /** Opens pass-and-play (BJ-219). */
+  onPassAndPlay?: () => void;
   now?: () => number;
   /** Random source for the bots' answers (tests pass a fixed one). */
   rng?: RandomInt;
 }
 
 /** Öva själv flow: setup → play → result, all on the device (FR-074, works offline). */
-export function SoloScreen({ onExit, now, rng }: SoloScreenProps) {
+export function SoloScreen({ onExit, onPassAndPlay, now, rng }: SoloScreenProps) {
   const lang = useGameLanguage();
+  const t = useT();
   const [phase, setPhase] = useState<Phase>({ name: 'setup' });
   const [round, setRound] = useState(0);
 
@@ -63,8 +67,13 @@ export function SoloScreen({ onExit, now, rng }: SoloScreenProps) {
   }
   if (phase.name === 'botResult') {
     return (
-      <SoloBotResultScreen
+      <LocalGameResultScreen
         game={phase.game}
+        summary={t('solo.placeSummary', {
+          rank: phase.game.me.rank,
+          count: phase.game.players.length,
+          points: phase.game.me.total,
+        })}
         onAgain={() => setPhase({ name: 'setup' })}
         onDone={onExit}
       />
@@ -86,6 +95,7 @@ export function SoloScreen({ onExit, now, rng }: SoloScreenProps) {
   return (
     <SoloSetupScreen
       onBack={onExit}
+      onPassAndPlay={onPassAndPlay}
       onStart={(letter) => {
         const { categoryIds, seconds } = useSolo.getState();
         setRound(round + 1);

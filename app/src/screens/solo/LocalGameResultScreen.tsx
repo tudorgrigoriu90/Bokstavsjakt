@@ -6,22 +6,31 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { labelText, useLanguage, useT } from '@/i18n';
-import type { BotGame } from '@/solo/bots';
+import type { LocalGame } from '@/solo/localGame';
 import { useTheme } from '@/theme/useTheme';
 
-export interface SoloBotResultScreenProps {
-  game: BotGame;
+export interface LocalGameResultScreenProps {
+  game: LocalGame;
+  /** The headline, e.g. "Plats 2 av 4 · 25 p" or "Anna vinner!". */
+  summary: string;
   onAgain: () => void;
   onDone: () => void;
 }
 
-/** Result of a solo round against bots (BJ-218): standings, then every answer per category. */
-export function SoloBotResultScreen({ game, onAgain, onDone }: SoloBotResultScreenProps) {
+/**
+ * Result of a game on one device — against bots (BJ-218) or pass-and-play (BJ-219): standings,
+ * then every answer per category.
+ */
+export function LocalGameResultScreen({
+  game,
+  summary,
+  onAgain,
+  onDone,
+}: LocalGameResultScreenProps) {
   const t = useT();
   const language = useLanguage();
   const { colors, spacing } = useTheme();
   const nameOf = (name: string | null) => name ?? t('solo.you');
-  const { me } = game;
   const row = {
     minHeight: 48,
     flexDirection: 'row' as const,
@@ -47,7 +56,7 @@ export function SoloBotResultScreen({ game, onAgain, onDone }: SoloBotResultScre
       }
     >
       <Text variant="h2" center>
-        {t('solo.placeSummary', { rank: me.rank, count: game.players.length, points: me.total })}
+        {summary}
       </Text>
       <SectionHeader title={t('solo.standings')} />
       {game.players.map((p) => (

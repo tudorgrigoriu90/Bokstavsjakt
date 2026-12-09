@@ -701,6 +701,24 @@ export const ro: Dictionary = {
     placeSummary: 'Locul {rank} din {count} · {points} p',
     answerA11y: '{name}, {answer}, {points} puncte',
   },
+  pass: {
+    title: 'Dă mai departe',
+    entry: 'Mai mulți pe un telefon',
+    entryHint: 'Dă mai departe',
+    entryA11y: 'Mai mulți jucători pe un telefon: dă mai departe',
+    intro:
+      'Jucați pe rând pe acest telefon, cu aceeași literă, categorii și timp. Nimic nu se trimite la server.',
+    players: 'Număr de jucători',
+    playerLabel: 'Jucătorul {index}',
+    defaultName: 'Jucătorul {index}',
+    categoriesHint: 'Categoriile le alegi în Exersează singur.',
+    turnOf: '{name} ({index} din {count})',
+    handoverTitle: 'Dă telefonul lui {name}',
+    handoverBody: 'Ceilalți: nu vă uitați! Răspunsurile anterioare sunt ascunse.',
+    handoverStart: 'Sunt {name} – începe',
+    winner: '{name} câștigă!',
+    tie: 'Victorie la egalitate: {names}',
+  },
   store: {
     title: 'Magazin',
     noPacksInCountry:

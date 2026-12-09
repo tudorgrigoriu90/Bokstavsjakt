@@ -1,13 +1,7 @@
 import { getDictionary, isDictionaryType, type ContentLang } from '@bokstavsjakt/content';
-import {
-  rankPlayers,
-  sanitizeAnswer,
-  scoreCategory,
-  startsWithLetter,
-  type RandomInt,
-} from '@bokstavsjakt/game-core';
+import { startsWithLetter, type RandomInt } from '@bokstavsjakt/game-core';
 
-import { isKnownWord } from '../dictionary/knownWord';
+import { scoreLocalGame, type LocalGame, type LocalGamePlayer } from './localGame';
 import { mathRandomInt, type SoloCategory } from './solo';
 
 /**
@@ -90,24 +84,9 @@ export function botAnswer(
   return pool[rng(pool.length)] ?? '';
 }
 
-export interface BotGamePlayer {
-  /** 'me' for the player, else the bot's id. */
-  id: string;
-  name: string | null;
-  answers: string[];
-  valid: boolean[];
-  points: number[];
-  total: number;
-  rank: number;
-}
-
-export interface BotGame {
-  letter: string;
-  categories: SoloCategory[];
-  /** In rank order (ties keep the player first). */
-  players: BotGamePlayer[];
+export interface BotGame extends LocalGame {
   /** The player's own row. */
-  me: BotGamePlayer;
+  me: LocalGamePlayer;
 }
 
 export interface PlayAgainstBotsInput {
@@ -135,41 +114,20 @@ export function playAgainstBots({
   rng = mathRandomInt,
   answer = (bot, _i, category) => botAnswer(category, letter, bot.level, rng, lang),
 }: PlayAgainstBotsInput): BotGame {
-  const sheets = [
-    { id: 'me', name: null as string | null, raw: categories.map((_, i) => answers[i] ?? '') },
-    ...bots.map((bot) => ({
-      id: bot.id,
-      name: bot.name,
-      raw: categories.map((c, i) => answer(bot, i, c)),
-    })),
-  ].map(({ raw, ...s }) => ({
-    ...s,
-    answers: raw.map((a) => sanitizeAnswer(a)),
-    valid: [] as boolean[],
-    points: [] as number[],
-  }));
-  categories.forEach((category, ci) => {
-    const cells = sheets.map((s) => {
-      const text = s.answers[ci] ?? '';
-      const valid =
-        text !== '' &&
-        startsWithLetter(text, letter, lang) &&
-        isKnownWord(category.dict, text, lang);
-      s.valid.push(valid);
-      return { text, valid };
-    });
-    const { points } = scoreCategory(cells, { soleSurvivorBonus: false }, lang);
-    sheets.forEach((s, si) => s.points.push(points[si] ?? 0));
+  const game = scoreLocalGame({
+    letter,
+    categories,
+    lang,
+    sheets: [
+      { id: 'me', name: null, answers },
+      ...bots.map((bot) => ({
+        id: bot.id,
+        name: bot.name,
+        answers: categories.map((c, i) => answer(bot, i, c)),
+      })),
+    ],
   });
-  const byId = new Map(sheets.map((s) => [s.id, s]));
-  const players: BotGamePlayer[] = [];
-  for (const r of rankPlayers(
-    sheets.map((s) => ({ userId: s.id, total: s.points.reduce((a, b) => a + b, 0) })),
-  )) {
-    const sheet = byId.get(r.userId);
-    if (sheet) players.push({ ...sheet, total: r.total, rank: r.rank });
-  }
-  const me = players.find((p) => p.id === 'me');
+  const me = game.players.find((p) => p.id === 'me');
   if (!me) throw new Error('player missing from the ranking');
-  return { letter, categories: [...categories], players, me };
+  return { ...game, me };
 }

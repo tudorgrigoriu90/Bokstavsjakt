@@ -692,6 +692,24 @@ export const en: Dictionary = {
     placeSummary: 'Place {rank} of {count} · {points} pts',
     answerA11y: '{name}, {answer}, {points} points',
   },
+  pass: {
+    title: 'Pass and play',
+    entry: 'Several players, one phone',
+    entryHint: 'Pass it on',
+    entryA11y: 'Several players on one phone: pass and play',
+    intro:
+      'Take turns on this phone with the same letter, categories and time. Nothing is sent to the server.',
+    players: 'Number of players',
+    playerLabel: 'Player {index}',
+    defaultName: 'Player {index}',
+    categoriesHint: 'Choose the categories in Practise solo.',
+    turnOf: '{name} ({index} of {count})',
+    handoverTitle: 'Hand the phone to {name}',
+    handoverBody: 'Everyone else: look away! Earlier answers are hidden.',
+    handoverStart: "I'm {name} – start",
+    winner: '{name} wins!',
+    tie: 'Shared win: {names}',
+  },
   store: {
     title: 'Shop',
     noPacksInCountry:

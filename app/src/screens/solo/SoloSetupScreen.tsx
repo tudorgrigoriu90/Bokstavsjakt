@@ -26,6 +26,7 @@ import { useTheme } from '@/theme/useTheme';
 export interface SoloSetupScreenProps {
   onBack: () => void;
   onStart: (letter: string) => void;
+  onPassAndPlay?: () => void;
 }
 
 type LetterMode = 'random' | 'pick';
@@ -105,7 +106,7 @@ function CategoryPicker({ onClose }: { onClose: () => void }) {
 }
 
 /** Öva själv setup (docs/design/14-solo-practice.md): categories, time, letter, best score. */
-export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
+export function SoloSetupScreen({ onBack, onStart, onPassAndPlay }: SoloSetupScreenProps) {
   const t = useT();
   const language = useLanguage();
   const { colors, spacing, radius } = useTheme();
@@ -219,6 +220,14 @@ export function SoloSetupScreen({ onBack, onStart }: SoloSetupScreenProps) {
         </>
       ) : null}
       <Text variant="bodyBold">{t('solo.best', { points: best })}</Text>
+      {onPassAndPlay ? (
+        <ListRow
+          label={t('pass.entry')}
+          value={t('pass.entryHint')}
+          accessibilityLabel={t('pass.entryA11y')}
+          onPress={onPassAndPlay}
+        />
+      ) : null}
       {pickerOpen ? <CategoryPicker onClose={() => setPickerOpen(false)} /> : null}
     </Screen>
   );
