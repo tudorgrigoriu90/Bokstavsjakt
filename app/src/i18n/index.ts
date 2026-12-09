@@ -90,10 +90,3 @@ export const LANGUAGE_NAMES: Record<Language, TKey> = {
 
 /** A flag beside each language, so a player who reads neither finds theirs (BJ-362). */
 export const LANGUAGE_FLAGS: Record<Language, string> = { sv: '🇸🇪', en: '🇬🇧', ro: '🇷🇴' };
-
-/** The language's name in the UI language ("Romanian", "rumänska"); shown under the autonym. */
-export const LANGUAGE_NAMES_LOCAL: Record<Language, TKey> = {
-  sv: 'settings.languageNameSv',
-  en: 'settings.languageNameEn',
-  ro: 'settings.languageNameRo',
-};

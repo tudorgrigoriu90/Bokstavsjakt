@@ -27,8 +27,8 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
     fakeSupabase({ update_profile: (p) => testProfile(p as object) });
     await renderRouter(routes, { initialUrl: '/' });
     // The language comes first (BJ-351).
-    expect(await screen.findByRole('header', { name: 'Choose your language' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    expect(await screen.findByRole('header', { name: 'Välj språk' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Fortsätt' }));
     expect(
       await screen.findByRole('header', { name: 'En bokstav. Åtta kategorier.' }),
     ).toBeOnTheScreen();
@@ -64,8 +64,8 @@ describe('first launch routing (BJ-133, BJ-134)', () => {
   it('a fresh install in Romanian shows the intro and the next steps in Romanian (BJ-351)', async () => {
     fakeSupabase({ update_profile: (p) => testProfile(p as object) });
     await renderRouter(routes, { initialUrl: '/' });
-    await fireEvent.press(await screen.findByRole('radio', { name: 'Română, Romanian' }));
-    await fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Română' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuă' }));
     expect(
       await screen.findByRole('header', { name: 'O literă. Opt categorii.' }),
     ).toBeOnTheScreen();
