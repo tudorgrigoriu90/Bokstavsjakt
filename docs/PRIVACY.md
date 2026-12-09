@@ -90,48 +90,49 @@ or another job function; every row with a user id also goes with "Radera mina da
 `supabase/tests/privacy.test.ts` fails if a table, a retention rule or an export key is missing
 here, so a schema change must update this file.
 
-| Table                          | Record | Deleted by                                                    | Export                                                                              |
-| ------------------------------ | ------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `auth.users`                   | P1     | account deletion only                                         | `profile` (user id)                                                                 |
-| `public.profiles`              | P2     | account deletion only                                         | `profile`                                                                           |
-| `public.category_sets`         | P2     | the player, account deletion                                  | `categorySets`                                                                      |
-| `public.rooms`                 | P3     | `rooms` (24 h after the game); the sweep closes idle rooms    | — (game content, shown in the app while it exists)                                  |
-| `public.room_players`          | P3     | with the room                                                 | — (game content)                                                                    |
-| `public.rounds`                | P3     | with the room                                                 | — (game content)                                                                    |
-| `public.answers`               | P3     | with the room                                                 | — (game content)                                                                    |
-| `public.answer_reports`        | P3     | with the room                                                 | — (game content)                                                                    |
-| `public.review_done`           | P3     | with the room                                                 | — (game content)                                                                    |
-| `public.round_submissions`     | P3     | with the room                                                 | — (game content)                                                                    |
-| `public.idempotency_keys`      | P3     | `idempotencyKeys` (48 h), `orphans`                           | — (request replay protection, 48 h)                                                 |
-| `public.stats_games`           | —      | `statsGames` (48 h); room ids only                            | —                                                                                   |
-| `public.player_stats`          | P5     | account deletion only                                         | `stats`                                                                             |
-| `public.daily_streaks`         | P5     | account deletion only                                         | `stats` (daily streak)                                                              |
-| `public.player_category_stats` | P5     | account deletion only                                         | `extendedStats`                                                                     |
-| `public.player_rare_answers`   | P5     | account deletion only (at most 20 per player)                 | `extendedStats`                                                                     |
-| `public.head_to_head`          | P5     | account deletion of either player                             | `extendedStats`                                                                     |
-| `public.answer_frequency`      | —      | kept (answer counts without user ids)                         | —                                                                                   |
-| `public.daily_answers`         | P6     | `dailyAnswers` (7 days)                                       | `dailyAnswers`                                                                      |
-| `public.daily_challenges`      | —      | kept (letter and categories of the day)                       | —                                                                                   |
-| `public.daily_stats`           | —      | kept (answer counts without user ids)                         | —                                                                                   |
-| `public.co_players`            | P7     | `coPlayers` (30 days), opt-out                                | `coPlayers`                                                                         |
-| `public.entitlements`          | P8     | account deletion only                                         | `entitlements`                                                                      |
-| `public.entitlement_log`       | P8     | `orphans` (after the account is gone)                         | `entitlementLog`                                                                    |
-| `public.entitlement_events`    | —      | kept (store event ids and counts for idempotency, no user id) | —                                                                                   |
-| `public.moderation_reports`    | P9     | `reports` (90 days)                                           | `reportsAuthored` (reports about the player are left out: they reveal the reporter) |
-| `public.blocks`                | P9     | the player, account deletion                                  | `blocks`                                                                            |
-| `public.rate_limit_events`     | P9     | `rateLimitEvents` (48 h), `orphans`                           | — (abuse protection, 48 h)                                                          |
-| `admin.actions`                | P9     | account deletion only                                         | — (a running mute or ban is on `profile`; moderators' notes stay internal, OQ-66)   |
-| `public.usage_active_users`    | P14    | `bj.usage_job` (months before the previous one)               | `activeMonths`                                                                      |
-| `public.usage_daily`           | —      | kept (daily counts)                                           | —                                                                                   |
-| `public.app_config`            | —      | configuration                                                 | —                                                                                   |
-| `public.category_library`      | —      | content                                                       | —                                                                                   |
-| `public.dictionary_entries`    | —      | content                                                       | —                                                                                   |
-| `public.languages`             | —      | content                                                       | —                                                                                   |
-| `public.language_folds`        | —      | content                                                       | —                                                                                   |
-| `public.packs`                 | —      | content                                                       | —                                                                                   |
-| `public.profanity_allow`       | —      | content                                                       | —                                                                                   |
-| `public.profanity_terms`       | —      | content                                                       | —                                                                                   |
-| `public.seasonal_sets`         | —      | content                                                       | —                                                                                   |
+| Table                          | Record | Deleted by                                                                               | Export                                                                              |
+| ------------------------------ | ------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `auth.users`                   | P1     | account deletion only                                                                    | `profile` (user id)                                                                 |
+| `public.profiles`              | P2     | account deletion only                                                                    | `profile`                                                                           |
+| `public.category_sets`         | P2     | the player, account deletion                                                             | `categorySets`                                                                      |
+| `public.rooms`                 | P3     | `rooms` (24 h after the game); the sweep closes idle rooms                               | — (game content, shown in the app while it exists)                                  |
+| `public.room_players`          | P3     | with the room                                                                            | — (game content)                                                                    |
+| `public.rounds`                | P3     | with the room                                                                            | — (game content)                                                                    |
+| `public.answers`               | P3     | with the room                                                                            | — (game content)                                                                    |
+| `public.answer_reports`        | P3     | with the room                                                                            | — (game content)                                                                    |
+| `public.review_done`           | P3     | with the room                                                                            | — (game content)                                                                    |
+| `public.round_submissions`     | P3     | with the room                                                                            | — (game content)                                                                    |
+| `public.idempotency_keys`      | P3     | `idempotencyKeys` (48 h), `orphans`                                                      | — (request replay protection, 48 h)                                                 |
+| `public.stats_games`           | —      | `statsGames` (48 h); room ids only                                                       | —                                                                                   |
+| `public.player_stats`          | P5     | account deletion only                                                                    | `stats`                                                                             |
+| `public.daily_streaks`         | P5     | account deletion only                                                                    | `stats` (daily streak)                                                              |
+| `public.player_category_stats` | P5     | account deletion only                                                                    | `extendedStats`                                                                     |
+| `public.player_rare_answers`   | P5     | account deletion only (at most 20 per player)                                            | `extendedStats`                                                                     |
+| `public.head_to_head`          | P5     | account deletion of either player                                                        | `extendedStats`                                                                     |
+| `public.answer_frequency`      | —      | kept (answer counts without user ids)                                                    | —                                                                                   |
+| `public.daily_answers`         | P6     | `dailyAnswers` (7 days)                                                                  | `dailyAnswers`                                                                      |
+| `public.daily_challenges`      | —      | kept (letter and categories of the day)                                                  | —                                                                                   |
+| `public.daily_stats`           | —      | kept (answer counts without user ids)                                                    | —                                                                                   |
+| `public.co_players`            | P7     | `coPlayers` (30 days), opt-out                                                           | `coPlayers`                                                                         |
+| `public.entitlements`          | P8     | account deletion only                                                                    | `entitlements`                                                                      |
+| `public.entitlement_log`       | P8     | `orphans` (after the account is gone)                                                    | `entitlementLog`                                                                    |
+| `public.entitlement_events`    | —      | kept (store event ids and counts for idempotency, no user id)                            | —                                                                                   |
+| `public.moderation_reports`    | P9     | `reports` (90 days)                                                                      | `reportsAuthored` (reports about the player are left out: they reveal the reporter) |
+| `public.blocks`                | P9     | the player, account deletion                                                             | `blocks`                                                                            |
+| `public.rate_limit_events`     | P9     | `rateLimitEvents` (48 h), `orphans`                                                      | — (abuse protection, 48 h)                                                          |
+| `public.request_counts`        | P9     | `bj.prune_request_counts` (hourly, windows older than 2 days); cascades with the account | — (abuse protection: request counts per minute/hour/day, no content)                |
+| `admin.actions`                | P9     | account deletion only                                                                    | — (a running mute or ban is on `profile`; moderators' notes stay internal, OQ-66)   |
+| `public.usage_active_users`    | P14    | `bj.usage_job` (months before the previous one)                                          | `activeMonths`                                                                      |
+| `public.usage_daily`           | —      | kept (daily counts)                                                                      | —                                                                                   |
+| `public.app_config`            | —      | configuration                                                                            | —                                                                                   |
+| `public.category_library`      | —      | content                                                                                  | —                                                                                   |
+| `public.dictionary_entries`    | —      | content                                                                                  | —                                                                                   |
+| `public.languages`             | —      | content                                                                                  | —                                                                                   |
+| `public.language_folds`        | —      | content                                                                                  | —                                                                                   |
+| `public.packs`                 | —      | content                                                                                  | —                                                                                   |
+| `public.profanity_allow`       | —      | content                                                                                  | —                                                                                   |
+| `public.profanity_terms`       | —      | content                                                                                  | —                                                                                   |
+| `public.seasonal_sets`         | —      | content                                                                                  | —                                                                                   |
 
 ## Data-subject rights (FR-111, FR-112, NFR-PRIV-5)
 

@@ -2227,7 +2227,7 @@
 ### BJ-345 · Per-user request budget for RPCs without their own rate limit
 
 - **Type:** Story · **Priority:** Medium · **Phase:** v1.1 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-316
 - **Requirements:** NFR-SEC-5
 - **Labels:** security, backend · **Track:** DB
@@ -2235,7 +2235,7 @@
 - **Acceptance criteria:**
   1. `bj.pre_request` (or a shared helper) counts requests per user and RPC group in a sliding window from `app_config.limits`, and answers `rate_limited { action: "requests" }` above it; normal play (heartbeat every 10 s, a full round) stays far below it.
   2. `update_profile`, `set_block`, `save_category_set`, `delete_category_set` and `export_my_data` get explicit per-user limits.
-  3. The Director confirms the anonymous sign-in limit per IP in Supabase Auth and records whether CAPTCHA is enabled.
+  3. The Director confirms the anonymous sign-in limit per IP in Supabase Auth and records whether CAPTCHA is enabled (Director check, OQ-72).
 - **Tests (write first):** SQL tests with the test clock for each limit, and a load-test check that a full game stays under the budget.
 - **Definition of Done:** §14.7
 

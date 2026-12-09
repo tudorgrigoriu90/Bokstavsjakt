@@ -314,6 +314,14 @@ Message budget (NFR-PERF-4, BJ-312, [CAPACITY.md](CAPACITY.md)):
 - `chat` and `reaction` together are capped at 1 event per second per room, in addition to the
   per-user limits; `send_chat` / `send_reaction` beyond the room cap fail with `rate_limited`.
 
+Request budget (BJ-345, NFR-SEC-5): before every API request of a signed-in user, the server
+counts it in `app_config.limits`: at most `requestsPerMinute` (60) per RPC and
+`requestsPerMinuteTotal` (240) in total in a sliding minute, else `rate_limited`
+`{"action": "requests"}`; RPCs listed in `rpcLimits` (`update_profile` 120 / h, `set_block`,
+`save_category_set`, `delete_category_set` 60 / h, `export_my_data` 10 / day) also have their own
+limit, else `rate_limited` `{"action": "<rpc name>"}`. Read-only requests, the service role and
+`get_app_config` are not counted. Normal play (a heartbeat every 10 s, a round) is far below it.
+
 Versioning: the server bumps `stateVersion` only on state transitions / lobby changes
 (`state_changed`) and on player joins/leaves (`player_joined`, `player_left`). Every other event
 (`stop_pressed`, `review_progress`, `chat`, `reaction`) is sent at the current version.

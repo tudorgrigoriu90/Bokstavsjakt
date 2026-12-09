@@ -40,6 +40,7 @@ const TABLES = [
   'profanity_terms',
   'profiles',
   'rate_limit_events',
+  'request_counts',
   'review_done',
   'room_players',
   'rooms',
