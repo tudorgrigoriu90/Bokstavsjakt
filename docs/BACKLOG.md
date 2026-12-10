@@ -2971,7 +2971,7 @@
 ### BJ-380 · A refunded Club purchase takes back the Club drops
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-341
 - **Requirements:** FR-120
 - **Labels:** audit (REV-2) · **Track:** DB
