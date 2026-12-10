@@ -12,6 +12,7 @@ export const ERROR_CODES = [
   'invalid_avatar',
   'profanity',
   'pro_required',
+  'club_required',
   'pack_required',
   'custom_category_limit',
   'set_limit',

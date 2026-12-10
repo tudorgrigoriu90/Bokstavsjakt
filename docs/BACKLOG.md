@@ -2496,7 +2496,7 @@
 ### BJ-342 · Club: daily-challenge leagues and seasons (Bronze → Diamond)
 
 - **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-340, BJ-214
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** monetisation, daily · **Track:** DB+APP

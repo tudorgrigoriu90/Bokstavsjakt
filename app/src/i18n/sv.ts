@@ -198,6 +198,7 @@ export const sv = {
     invalid_avatar: 'Välj en av figurerna.',
     profanity: 'Det ordet går inte att använda. Välj ett annat.',
     pro_required: 'Det här kräver Pro.',
+    club_required: 'Ligorna ingår i Kubi Club.',
     pack_required: 'Den här kategorin ingår i ett paket.',
     custom_category_limit: 'Du kan ha 3 egna kategorier per rum.',
     set_limit: 'Du har redan 50 sparade listor.',
@@ -648,6 +649,25 @@ export const sv = {
     },
     alreadyPlayed: 'Du har spelat idag. Ny utmaning vid midnatt!',
     unsent: 'Svaren är sparade på telefonen. Försök igen när du är online.',
+  },
+  league: {
+    title: 'Liga',
+    open: 'Min liga',
+    tier: {
+      bronze: 'Bronsligan',
+      silver: 'Silverligan',
+      gold: 'Guldligan',
+      platinum: 'Platinaligan',
+      diamond: 'Diamantligan',
+    },
+    endsOn: 'Säsongen slutar {date}.',
+    promote: 'Topp {count} går upp en liga när säsongen slutar.',
+    relegate: 'De sista {count} går ner en liga när säsongen slutar.',
+    last: {
+      promoted: 'Förra säsongen: du gick upp från {tier}.',
+      stayed: 'Förra säsongen: du stannade i {tier}.',
+      relegated: 'Förra säsongen: du gick ner från {tier}.',
+    },
   },
   notifications: {
     channel: 'Påminnelser',

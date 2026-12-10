@@ -271,6 +271,26 @@ export const RPC = {
     request: z.strictObject({ lang: LangSchema.optional() }),
     response: RoomSnapshotSchema,
   },
+  /** Protocol 10 (BJ-342): the caller's Club league this season; `club_required` otherwise. */
+  get_league: {
+    request: z.strictObject({ lang: LangSchema.optional() }),
+    response: z.strictObject({
+      season: z.string().regex(/^\d{4}-\d{2}$/u),
+      endsAt: TimestampSchema,
+      tier: z.enum(['bronze', 'silver', 'gold', 'platinum', 'diamond']),
+      table: z.array(LeaderboardRowSchema).max(50),
+      me: LeaderboardRowSchema,
+      promote: NonNegativeIntSchema,
+      relegate: NonNegativeIntSchema,
+      last: z
+        .strictObject({
+          season: z.string().regex(/^\d{4}-\d{2}$/u),
+          tier: z.enum(['bronze', 'silver', 'gold', 'platinum', 'diamond']),
+          outcome: z.enum(['promoted', 'stayed', 'relegated']),
+        })
+        .nullable(),
+    }),
+  },
 } as const;
 
 export type RpcName = keyof typeof RPC;

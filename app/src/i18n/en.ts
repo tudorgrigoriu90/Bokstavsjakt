@@ -195,6 +195,7 @@ export const en: Dictionary = {
     invalid_avatar: 'Pick one of the avatars.',
     profanity: "That word can't be used. Pick another one.",
     pro_required: 'This needs Pro.',
+    club_required: 'Leagues are part of Kubi Club.',
     pack_required: 'This category is part of a pack.',
     custom_category_limit: 'You can have 3 custom categories per room.',
     set_limit: 'You already have 50 saved sets.',
@@ -646,6 +647,25 @@ export const en: Dictionary = {
     },
     alreadyPlayed: "You've played today. New challenge at midnight!",
     unsent: "Your answers are saved on your phone. Try again when you're online.",
+  },
+  league: {
+    title: 'League',
+    open: 'My league',
+    tier: {
+      bronze: 'Bronze league',
+      silver: 'Silver league',
+      gold: 'Gold league',
+      platinum: 'Platinum league',
+      diamond: 'Diamond league',
+    },
+    endsOn: 'The season ends {date}.',
+    promote: 'The top {count} move up a league when the season ends.',
+    relegate: 'The last {count} move down a league when the season ends.',
+    last: {
+      promoted: 'Last season: you moved up from the {tier}.',
+      stayed: 'Last season: you stayed in the {tier}.',
+      relegated: 'Last season: you moved down from the {tier}.',
+    },
   },
   notifications: {
     channel: 'Reminders',

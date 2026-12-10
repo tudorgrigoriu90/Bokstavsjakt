@@ -286,6 +286,7 @@ export const ro: Dictionary = {
     invalid_avatar: 'Alege unul dintre avatare.',
     profanity: 'Cuvântul acesta nu poate fi folosit. Alege altul.',
     pro_required: 'Pentru asta ai nevoie de Pro.',
+    club_required: 'Ligile fac parte din Kubi Club.',
     pack_required: 'Categoria aceasta face parte dintr-un pachet.',
     custom_category_limit: 'Poți avea 3 categorii proprii pe cameră.',
     set_limit: 'Ai deja 50 de liste salvate.',
@@ -655,6 +656,25 @@ export const ro: Dictionary = {
     },
     alreadyPlayed: 'Ai jucat azi. Provocare nouă la miezul nopții!',
     unsent: 'Răspunsurile sunt salvate pe telefon. Încearcă din nou când ești online.',
+  },
+  league: {
+    title: 'Ligă',
+    open: 'Liga mea',
+    tier: {
+      bronze: 'Liga de bronz',
+      silver: 'Liga de argint',
+      gold: 'Liga de aur',
+      platinum: 'Liga de platină',
+      diamond: 'Liga de diamant',
+    },
+    endsOn: 'Sezonul se termină pe {date}.',
+    promote: 'Primii {count} urcă o ligă la finalul sezonului.',
+    relegate: 'Ultimii {count} coboară o ligă la finalul sezonului.',
+    last: {
+      promoted: 'Sezonul trecut: ai urcat din {tier}.',
+      stayed: 'Sezonul trecut: ai rămas în {tier}.',
+      relegated: 'Sezonul trecut: ai coborât din {tier}.',
+    },
   },
   notifications: {
     channel: 'Mementouri',

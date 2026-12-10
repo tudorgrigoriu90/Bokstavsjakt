@@ -1,4 +1,5 @@
 import { getAvatar } from '@bokstavsjakt/content';
+import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, View } from 'react-native';
 
@@ -12,6 +13,7 @@ import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { errorMessage, useT } from '@/i18n';
 import { gameDate } from '@/lib/time';
+import { useEntitlements } from '@/stores/entitlements';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
@@ -30,7 +32,16 @@ type Load =
 
 type Tab = 'country' | 'friends';
 
-function Row({ r, mine, pinned = false }: { r: LeaderboardRow; mine: boolean; pinned?: boolean }) {
+/** One leaderboard row: rank, avatar, nickname and points (shared with the Club league). */
+export function Row({
+  r,
+  mine,
+  pinned = false,
+}: {
+  r: LeaderboardRow;
+  mine: boolean;
+  pinned?: boolean;
+}) {
   const t = useT();
   const { spacing, colors } = useTheme();
   const name = mine ? t('daily.board.you', { name: r.nickname }) : r.nickname;
@@ -80,6 +91,7 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
   const [lang] = useState(() => useSettings.getState().gameLanguage);
   const friendsOn = useSettings((s) => s.friendsLeaderboard);
   const [date] = useState(() => gameDate(new Date(now()), lang));
+  const club = useEntitlements((s) => s.club);
 
   const fetchBoard = useCallback(() => {
     getDailyLeaderboard(date, lang).then(
@@ -140,6 +152,13 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
           { value: 'friends', label: t('daily.tab.friends') },
         ]}
       />
+      {club ? (
+        <Button
+          variant="secondary"
+          label={t('league.open')}
+          onPress={() => router.push('/daily/league')}
+        />
+      ) : null}
       {body}
     </Screen>
   );
