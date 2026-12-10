@@ -22,6 +22,7 @@ const TABLES = [
   'co_players',
   'daily_answers',
   'daily_challenges',
+  'daily_starts',
   'daily_stats',
   'daily_streak_shields',
   'daily_streaks',

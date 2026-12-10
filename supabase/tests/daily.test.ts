@@ -64,7 +64,7 @@ afterEach(() => {
   db.clock.reset();
 });
 
-const getDaily = (uid: string) => db.rpc<Daily>(uid, 'get_daily', {});
+const getDaily = (uid: string) => db.rpc<Daily>(uid, 'get_daily', { start: true });
 const submit = (uid: string, date: string, answers: string[], idempotencyKey = randomUUID()) =>
   db.rpc<DailyResult>(uid, 'submit_daily', { date, answers, idempotencyKey });
 
@@ -119,7 +119,8 @@ describe('daily challenge generation (BJ-212)', () => {
 
 describe('submit_daily (BJ-212)', () => {
   it('scores valid dictionary answers; one attempt per user and day', async () => {
-    db.clock.set('2026-11-03T08:00:00Z');
+    // A day no earlier test's job has already finalised (that job prepared 3 Nov as "tomorrow").
+    db.clock.set('2026-11-26T08:00:00Z');
     const uid = await db.createUser();
     const { date } = await getDaily(uid);
     const key = randomUUID();
@@ -128,18 +129,26 @@ describe('submit_daily (BJ-212)', () => {
       date,
       letter: 'B',
       answers: [
-        { text: 'Bxa', valid: true, points: 4 },
-        { text: 'bxb', valid: true, points: 4 },
+        // Points, total and rank stay hidden until the day is final (BJ-405).
+        { text: 'Bxa', valid: true, points: 0 },
+        { text: 'bxb', valid: true, points: 0 },
         { text: 'Axa', valid: false, points: 0 }, // in a dictionary, but the wrong letter
         { text: '', valid: false, points: 0 },
-        { text: '  BXC ', valid: true, points: 4 }, // normalised like the game
+        { text: '  BXC ', valid: true, points: 0 }, // normalised like the game
         { text: 'Bxz', valid: false, points: 0 },
       ],
-      total: 12,
-      rank: 1,
+      total: 0,
+      rank: null,
       players: 1,
       streak: expect.any(Number) as number,
+      final: false,
     });
+    const [scored] = await db.sql<{ r: DailyResult }>('select bj.daily_scored($1::date, $2) as r', [
+      date,
+      uid,
+    ]);
+    expect(scored?.r.answers.map((a) => a.points)).toEqual([4, 4, 0, 0, 4, 0]);
+    expect(scored?.r).toMatchObject({ total: 12, rank: 1 });
     // Same key again: the same result (retry), not an error.
     expect(await submit(uid, date, ['other'], key)).toEqual(r);
     // A new attempt → already_played.
@@ -168,22 +177,33 @@ describe('submit_daily (BJ-212)', () => {
     const { date } = await getDaily(users[0] ?? '');
     // Category 0: 'bxa' by 1 player (5 %), 'bxb' by 4 (20 %), 'bxc' by 5 (25 %), rest empty.
     const answerOf = (i: number) => (i === 0 ? 'bxa' : i <= 4 ? 'bxb' : i <= 9 ? 'bxc' : '');
-    for (const [i, u] of users.entries()) await submit(u, date, [answerOf(i)]);
-    const points = async (i: number) => (await getDaily(users[i] ?? '')).result?.answers[0]?.points;
+    for (const [i, u] of users.entries()) {
+      await getDaily(u); // Start (BJ-405)
+      await submit(u, date, [answerOf(i)]);
+    }
+    // The live score finalisation freezes (players only see it once the day is final, BJ-405).
+    const scored = async (i: number) =>
+      (
+        await db.sql<{ r: DailyResult }>('select bj.daily_scored($1::date, $2) as r', [
+          date,
+          users[i],
+        ])
+      )[0]?.r;
+    const points = async (i: number) => (await scored(i))?.answers[0]?.points;
     expect(await points(0)).toBe(7);
     expect(await points(1)).toBe(7);
     expect(await points(5)).toBe(4);
     expect(await points(10)).toBe(0);
     // A 21st player makes 'bxa' rarer than 5 %.
     const late = await db.createUser();
+    await getDaily(late);
     await submit(late, date, ['']);
     expect(await points(0)).toBe(10);
-    const r0 = (await getDaily(users[0] ?? '')).result;
-    expect(r0).toMatchObject({ total: 10, rank: 1, players: 21 });
+    expect(await scored(0)).toMatchObject({ total: 10, rank: 1, players: 21 });
     // Ties share a rank (competition ranking): the four 'bxb' players are 2nd.
-    expect((await getDaily(users[1] ?? '')).result).toMatchObject({ total: 7, rank: 2 });
-    expect((await getDaily(users[5] ?? '')).result).toMatchObject({ total: 4, rank: 6 });
-    expect((await getDaily(users[12] ?? '')).result).toMatchObject({ total: 0, rank: 11 });
+    expect(await scored(1)).toMatchObject({ total: 7, rank: 2 });
+    expect(await scored(5)).toMatchObject({ total: 4, rank: 6 });
+    expect(await scored(12)).toMatchObject({ total: 0, rank: 11 });
   });
 
   it('results are frozen at day end', async () => {

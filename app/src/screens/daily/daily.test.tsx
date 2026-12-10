@@ -37,19 +37,32 @@ const RESULT: DailyResult = {
   rank: 12,
   players: 340,
   streak: 5,
+  final: true,
+};
+/** What submit_daily answers during the day: no points, total or rank yet (BJ-405). */
+const PENDING: DailyResult = {
+  ...RESULT,
+  answers: RESULT.answers.map((a) => ({ ...a, points: 0 })),
+  total: 0,
+  rank: null,
+  final: false,
 };
 
 let clock: number;
 const now = () => clock;
 let submitted: unknown[];
+let started: unknown[];
 let trackSpy: jest.SpyInstance;
 
 function serve(overrides: Record<string, (p: unknown) => unknown> = {}) {
   fakeSupabase({
-    get_daily: () => CHALLENGE,
+    get_daily: (p) => {
+      started.push(p);
+      return CHALLENGE;
+    },
     submit_daily: (p) => {
       submitted.push(p);
-      return RESULT;
+      return PENDING;
     },
     ...overrides,
   });
@@ -58,6 +71,7 @@ function serve(overrides: Record<string, (p: unknown) => unknown> = {}) {
 beforeEach(() => {
   clock = NOW;
   submitted = [];
+  started = [];
   serve();
   useDailyDraft.setState({ draft: null });
   useDailyStatus.setState({
@@ -120,15 +134,19 @@ describe('DailyScreen', () => {
         lang: 'sv',
       },
     ]);
-    expect(await screen.findByText('R · 14 p · plats 12')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Stad, Rättvik, giltigt, 10 poäng, sällsynt')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Land, Rumänien, giltigt, 4 poäng, vanligt')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Djur, Rxq, ogiltigt, 0 poäng, okänt ord')).toBeOnTheScreen();
-    expect(screen.getByText('Preliminärt – slutligt vid midnatt.')).toBeOnTheScreen();
+    // Pressing Start told the server when the 90 s began (BJ-405).
+    expect(started).toContainEqual({ lang: 'sv', start: true });
+    // During the day only validity shows; points and rank come at midnight (BJ-405).
+    expect(await screen.findByText('R · 2 av 3 giltiga')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Stad, Rättvik, giltigt')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Djur, Rxq, ogiltigt, okänt ord')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Poängen och hur ovanliga svaren är visas vid midnatt, när dagen är slut.'),
+    ).toBeOnTheScreen();
     expect(screen.getByText('🔥 Svit: 5 dagar')).toBeOnTheScreen();
     expect(useDailyDraft.getState().draft).toBeNull();
     expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
-    expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 14 });
+    expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 0 });
   });
 
   it('submits automatically when the 90 s run out', async () => {
@@ -159,7 +177,10 @@ describe('DailyScreen', () => {
     serve({ get_daily: () => ({ ...CHALLENGE, played: true, result: old }) });
     await renderDaily().done;
     expect(await screen.findByText('R · 14 p')).toBeOnTheScreen();
-    expect(screen.queryByText('Preliminärt – slutligt vid midnatt.')).toBeNull();
+    expect(screen.getByLabelText('Stad, Rättvik, giltigt, 10 poäng, sällsynt')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Land, Rumänien, giltigt, 4 poäng, vanligt')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Djur, Rxq, ogiltigt, 0 poäng, okänt ord')).toBeOnTheScreen();
+    expect(screen.queryByText(/visas vid midnatt/)).toBeNull();
   });
 
   it('resumes a started attempt with its answers and clock', async () => {
@@ -268,6 +289,49 @@ describe('DailyScreen', () => {
     expect(onOpenLeaderboard).toHaveBeenCalled();
   });
 
+  it('shares only the valid count before the day is final', async () => {
+    const share = jest
+      .spyOn(Share, 'share')
+      .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+    serve({ get_daily: () => ({ ...CHALLENGE, played: true, result: PENDING }) });
+    await renderDaily().done;
+    await fireEvent.press(await screen.findByRole('button', { name: 'Dela' }));
+    expect(share).toHaveBeenCalledWith({
+      message: 'Kubi · Dagens utmaning 2026-12-01\nR · 2 av 3 giltiga\n🔥 5 dagar i rad',
+    });
+  });
+
+  it('Start stays on the intro when the server cannot record it', async () => {
+    serve({
+      get_daily: (p) => {
+        if ((p as { start?: boolean }).start) throw rpcFailure('network');
+        return CHALLENGE;
+      },
+    });
+    await renderDaily().done;
+    await fireEvent.press(await screen.findByRole('button', { name: 'Starta' }));
+    expect(screen.getByRole('button', { name: 'Starta' })).toBeOnTheScreen();
+    expect(useDailyDraft.getState().draft).toBeNull();
+    expect(useToasts.getState().current).not.toBeNull();
+  });
+
+  it('too_late (sent after the time ran out) explains and shows the day again', async () => {
+    serve({
+      submit_daily: () => {
+        throw rpcFailure('too_late');
+      },
+    });
+    await renderDaily().done;
+    await play(['Rom']);
+    await fireEvent.press(screen.getByRole('button', { name: 'Skicka in' }));
+    await waitFor(() =>
+      expect(useToasts.getState().current?.text).toBe(
+        'Tiden tog slut innan svaren kom fram. Försök igen i morgon.',
+      ),
+    );
+    expect(useDailyDraft.getState().draft).toBeNull();
+  });
+
   it('back from the intro and from play leaves; the draft survives', async () => {
     const { props, done } = renderDaily();
     await done;
@@ -297,7 +361,6 @@ describe('DailyResults rows', () => {
           total: 7,
         }}
         categories={['Djur']}
-        provisional={false}
         alreadyPlayed={false}
         onBack={jest.fn()}
       />,
@@ -366,7 +429,7 @@ describe('DailyScreen in English', () => {
     expect(screen.getByText(/Börjar inte på S/)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Skicka in' }));
     expect(submitted).toEqual([expect.objectContaining({ lang: 'ro' })]);
-    await screen.findByText('R · 14 p · plats 12');
+    await screen.findByText('R · 2 av 3 giltiga');
     expect(useDailyStatus.getState().byLang).toEqual({
       sv: { lastPlayedDate: null, streak: 0 },
       ro: { lastPlayedDate: TODAY, streak: 5 },

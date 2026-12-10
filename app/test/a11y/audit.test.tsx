@@ -149,6 +149,7 @@ function serve(room = stateSnapshot('LOBBY', { round: null })) {
       top: [{ rank: 1, userId: OTHER, nickname: 'Ugglan', avatar: 'a01', points: 30 }],
       me: null,
       friends: [],
+      final: true,
     }),
     get_my_stats: () => ({
       gamesPlayed: 3,

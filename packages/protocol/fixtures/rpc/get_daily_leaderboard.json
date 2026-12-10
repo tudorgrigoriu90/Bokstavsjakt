@@ -34,7 +34,8 @@
           }
         ],
         "me": null,
-        "friends": []
+        "friends": [],
+        "final": true
       },
       {
         "top": [],
@@ -53,7 +54,8 @@
             "avatar": "dalahast",
             "points": 62
           }
-        ]
+        ],
+        "final": true
       }
     ],
     "invalid": [

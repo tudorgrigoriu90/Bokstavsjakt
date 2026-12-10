@@ -8,15 +8,17 @@ export type DailyResult = RpcResponse<'submit_daily'>;
 
 /**
  * Today's letter and categories in a game country (its own local day, OQ-70), plus my result if
- * I already played there.
+ * I already played there. `start` records that the 90 s begin now (BJ-405): a submission more
+ * than 100 s later is refused with `too_late`.
  */
-export function getDaily(lang: RoomLanguage = 'sv'): Promise<DailyChallenge> {
-  return callRpc('get_daily', { lang });
+export function getDaily(lang: RoomLanguage = 'sv', start = false): Promise<DailyChallenge> {
+  return callRpc('get_daily', start ? { lang, start } : { lang });
 }
 
 /**
  * One attempt per day (FR-070). The same idempotencyKey returns the stored result, also after
- * midnight, so an offline retry is safe. Errors: `already_played`, `wrong_day`.
+ * midnight, so an offline retry is safe. Errors: `already_played`, `wrong_day`, `too_late`,
+ * `wrong_state` (never started).
  */
 export function submitDaily(req: RpcRequest<'submit_daily'>): Promise<DailyResult> {
   return callRpc('submit_daily', req);

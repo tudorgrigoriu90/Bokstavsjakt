@@ -3368,7 +3368,7 @@
 ### BJ-405 · The daily challenge cannot be farmed
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-071
 - **Labels:** audit (SEC-5, APP-13, C10) · **Track:** DB

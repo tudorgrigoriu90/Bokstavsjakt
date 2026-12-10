@@ -1,0 +1,125 @@
+import { randomUUID } from 'node:crypto';
+import { failure } from './helpers/errors';
+import { openTestDb } from './helpers/testdb';
+import type { TestDb } from './helpers/testdb';
+
+// BJ-405 · the daily challenge cannot be farmed: rarity hidden until final, a time limit from Start.
+
+let db: TestDb;
+beforeAll(async () => {
+  db = await openTestDb();
+  const rows = await db.sql<{ dict: string }>(
+    `select dict from (select distinct dict from category_library
+      where lang = 'sv' and dict is not null and pack_id is null and season_id is null) x
+      order by dict collate "C" limit 9`,
+  );
+  for (const { dict } of rows) {
+    await db.sql(
+      `insert into dictionary_entries (lang, dict, normalized)
+       values ('sv', $1, 'bxa'), ('sv', $1, 'bxb'), ('sv', $1, 'bxc')`,
+      [dict],
+    );
+  }
+});
+afterAll(async () => {
+  await db.close();
+});
+afterEach(() => db.clock.reset());
+
+interface Result {
+  answers: { text: string; valid: boolean; points: number }[];
+  total: number;
+  rank: number | null;
+  final: boolean;
+}
+interface Board {
+  top: unknown[];
+  me: unknown;
+  friends: unknown[];
+  final: boolean;
+}
+
+const start = (uid: string) => db.rpc<{ date: string }>(uid, 'get_daily', { start: true });
+const submit = (uid: string, date: string, answers = ['bxa', 'bxq']) =>
+  db.rpc<Result>(uid, 'submit_daily', { date, answers, idempotencyKey: randomUUID() });
+
+describe('daily challenge fairness (BJ-405)', () => {
+  it('hides points, total and rank until the day is final', async () => {
+    db.clock.set('2026-11-12T10:00:00Z');
+    const a = await db.createUser();
+    const { date } = await start(a);
+    const r = await submit(a, date);
+    expect(r).toMatchObject({ total: 0, rank: null, final: false });
+    expect(r.answers).toEqual([
+      { text: 'bxa', valid: true, points: 0 },
+      { text: 'bxq', valid: false, points: 0 },
+    ]);
+    const b = await db.createUser();
+    expect(await db.rpc<Board>(b, 'get_daily_leaderboard', { date })).toEqual({
+      top: [],
+      me: null,
+      friends: [],
+      final: false,
+    });
+    db.clock.set('2026-11-13T10:00:00Z');
+    await db.sql('select bj.daily_job()');
+    const after = await db.rpc<{ result: Result }>(a, 'get_daily', {});
+    expect(after.result).toBeUndefined(); // a new day
+    const board = await db.rpc<Board>(b, 'get_daily_leaderboard', { date });
+    expect(board.final).toBe(true);
+    expect(board.top).toHaveLength(1);
+    const [frozen] = await db.sql<{ r: Result }>('select bj.daily_result($1, $2) as r', [date, a]);
+    expect(frozen?.r).toMatchObject({ total: 4, rank: 1, final: true });
+  });
+
+  it('records the start only when asked, and only once', async () => {
+    db.clock.set('2026-11-14T10:00:00Z');
+    const uid = await db.createUser();
+    await db.rpc(uid, 'get_daily', {});
+    expect(await db.sql('select 1 from daily_starts where user_id = $1', [uid])).toHaveLength(0);
+    const { date } = await start(uid);
+    db.clock.set('2026-11-14T10:00:50Z');
+    await start(uid);
+    const [row] = await db.sql<{ s: Date }>(
+      'select started_at as s from daily_starts where user_id = $1',
+      [uid],
+    );
+    expect(row?.s.toISOString()).toBe('2026-11-14T10:00:00.000Z');
+    expect(date).toBe('2026-11-14');
+  });
+
+  it('refuses a submission without a start, and one more than 90 + 10 s after it', async () => {
+    db.clock.set('2026-11-15T10:00:00Z');
+    const lazy = await db.createUser();
+    const { date } = await db.rpc<{ date: string }>(lazy, 'get_daily', {});
+    expect(
+      await failure(db, lazy, 'submit_daily', { date, answers: [], idempotencyKey: randomUUID() }),
+    ).toEqual({ code: 'wrong_state', detail: null });
+
+    const slow = await db.createUser();
+    await start(slow);
+    db.clock.set('2026-11-15T10:01:40Z'); // exactly 100 s: still accepted
+    expect((await submit(slow, date)).final).toBe(false);
+
+    const slower = await db.createUser();
+    db.clock.set('2026-11-15T10:00:00Z');
+    await start(slower);
+    db.clock.set('2026-11-15T10:01:40.001Z');
+    expect(
+      await failure(db, slower, 'submit_daily', {
+        date,
+        answers: [],
+        idempotencyKey: randomUUID(),
+      }),
+    ).toEqual({ code: 'too_late', detail: null });
+  });
+
+  it('old starts are dropped by the daily job after 7 days', async () => {
+    db.clock.set('2026-11-16T10:00:00Z');
+    const uid = await db.createUser();
+    await start(uid);
+    db.clock.set('2026-11-23T10:00:01Z');
+    await db.sql('select bj.daily_job()');
+    expect(await db.sql('select 1 from daily_starts where user_id = $1', [uid])).toHaveLength(0);
+  });
+});

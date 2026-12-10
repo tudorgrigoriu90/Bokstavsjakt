@@ -125,8 +125,10 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
     const { board } = load;
     const rows = tab === 'country' ? board.top : board.friends;
     const listed = rows.some((r) => r.userId === myId);
-    const empty =
-      tab === 'country'
+    // Today's board stays empty until midnight, so nobody learns which answers are rare (BJ-405).
+    const empty = !board.final
+      ? t('daily.board.pending')
+      : tab === 'country'
         ? t('daily.board.empty')
         : t(friendsOn ? 'daily.friends.empty' : 'daily.friends.off');
     body = (

@@ -12,8 +12,6 @@ export interface DailyResultsProps {
   result: DailyResult;
   /** Category names in play order. */
   categories: readonly string[];
-  /** Before midnight the points may still change (FR-071). */
-  provisional: boolean;
   /** Opened again on a day already played (BJ-213 AC3). */
   alreadyPlayed: boolean;
   onBack: () => void;
@@ -28,6 +26,11 @@ function rarityKey(points: number): 'daily.rarity.rare' | 'daily.rarity.common' 
 }
 
 export function summaryText(t: Translate, r: DailyResult, withPlayers = false): string {
+  // Before the day is final only validity is known (BJ-405).
+  if (!r.final) {
+    const valid = r.answers.filter((a) => a.valid).length;
+    return t('daily.pendingSummary', { letter: r.letter, valid, count: r.answers.length });
+  }
   if (r.rank === null) return t('daily.summaryNoRank', { letter: r.letter, points: r.total });
   return withPlayers
     ? t('daily.shareSummary', {
@@ -39,11 +42,13 @@ export function summaryText(t: Translate, r: DailyResult, withPlayers = false): 
     : t('daily.summary', { letter: r.letter, points: r.total, rank: r.rank });
 }
 
-/** Dagens resultat (docs/design/13): per-answer validity and rarity points, share, leaderboard. */
+/**
+ * Dagens resultat (docs/design/13): per-answer validity and rarity points, share, leaderboard.
+ * Until the day is final only validity shows (BJ-405).
+ */
 export function DailyResults({
   result,
   categories,
-  provisional,
   alreadyPlayed,
   onBack,
   onOpenLeaderboard,
@@ -88,7 +93,7 @@ export function DailyResults({
       {result.answers.map((a, i) => {
         const category = categories[i] ?? '';
         const answer = a.text.trim() === '' ? t('daily.empty') : a.text;
-        const rarity = a.valid ? rarityKey(a.points) : null;
+        const rarity = a.valid && result.final ? rarityKey(a.points) : null;
         const note = rarity
           ? t(rarity)
           : !a.valid && a.text.trim() !== ''
@@ -98,7 +103,7 @@ export function DailyResults({
           category,
           answer,
           t(a.valid ? 'daily.valid' : 'daily.invalid'),
-          t('daily.pointsA11y', { points: a.points }),
+          ...(result.final ? [t('daily.pointsA11y', { points: a.points })] : []),
           ...(note ? [note] : []),
         ].join(', ');
         return (
@@ -124,7 +129,9 @@ export function DailyResults({
             <Text color={a.valid ? 'success' : 'dangerText'}>
               {a.valid ? '✓' : '✕' /* i18n-ignore: validity glyph */}
             </Text>
-            <Text style={{ minWidth: 40 }}>{t('common.points', { count: a.points })}</Text>
+            {result.final ? (
+              <Text style={{ minWidth: 40 }}>{t('common.points', { count: a.points })}</Text>
+            ) : null}
             {note ? (
               <Text variant="caption" color="textMuted">
                 {note}
@@ -133,11 +140,11 @@ export function DailyResults({
           </View>
         );
       })}
-      {provisional ? (
+      {result.final ? null : (
         <Text variant="caption" color="textMuted">
-          {t('daily.provisional')}
+          {t('daily.pending')}
         </Text>
-      ) : null}
+      )}
     </Screen>
   );
 }

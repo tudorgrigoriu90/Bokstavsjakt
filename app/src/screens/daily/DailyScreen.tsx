@@ -11,7 +11,6 @@ import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { TopBar } from '@/components/TopBar';
 import { errorMessage, localeOf, useLanguage, useT } from '@/i18n';
-import { gameDate } from '@/lib/time';
 import { DAILY_SECONDS, isDraftFor, useDailyDraft, type DailyDraft } from '@/stores/dailyDraft';
 import { useDailyStatus } from '@/stores/dailyStatus';
 import { useSettings } from '@/stores/settings';
@@ -90,6 +89,21 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
     load();
   };
 
+  /** Start: the server records when the 90 s began (BJ-405), then the local clock runs. */
+  const begin = async (challenge: DailyChallenge) => {
+    try {
+      await getDaily(lang, true);
+    } catch (err) {
+      showToast(errorMessage(t, toApiError(err).code), 'error');
+      return;
+    }
+    const draft = useDailyDraft
+      .getState()
+      .start(challenge.date, challenge.categories.length, now(), lang);
+    track('daily_started', {});
+    setPhase({ name: 'play', challenge, draft, submitting: false });
+  };
+
   const submit = async (challenge: DailyChallenge, answers?: string[]) => {
     if (answers) useDailyDraft.getState().setAnswers(answers);
     const draft = useDailyDraft.getState().draft;
@@ -110,6 +124,10 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
       const { code } = toApiError(err);
       if (code === 'already_played') {
         useDailyDraft.getState().clear();
+        reload();
+      } else if (code === 'too_late' || code === 'wrong_state') {
+        useDailyDraft.getState().clear();
+        showToast(t('daily.timeUp'), 'info');
         reload();
       } else if (code === 'wrong_day') {
         useDailyDraft.getState().clear();
@@ -148,7 +166,6 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
       <DailyResults
         result={phase.result}
         categories={phase.challenge.categories.map((c) => c.name)}
-        provisional={phase.result.date === gameDate(new Date(now()), lang)}
         alreadyPlayed={phase.alreadyPlayed}
         onBack={onBack}
         onOpenLeaderboard={onOpenLeaderboard}
@@ -167,18 +184,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
     return (
       <Screen
         header={header}
-        footer={
-          <Button
-            label={t('daily.start')}
-            onPress={() => {
-              const draft = useDailyDraft
-                .getState()
-                .start(challenge.date, challenge.categories.length, now(), lang);
-              track('daily_started', {});
-              setPhase({ name: 'play', challenge, draft, submitting: false });
-            }}
-          />
-        }
+        footer={<Button label={t('daily.start')} onPress={() => void begin(challenge)} />}
       >
         <View style={{ alignItems: 'center', gap: spacing.md }}>
           <Text color="textMuted">{dateLabel}</Text>

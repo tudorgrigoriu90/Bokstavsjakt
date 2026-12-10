@@ -17,14 +17,16 @@ describe('daily API (BJ-361)', () => {
         })),
         played: false,
       }),
-      get_daily_leaderboard: () => ({ top: [], me: null, friends: [] }),
+      get_daily_leaderboard: () => ({ top: [], me: null, friends: [], final: true }),
     });
     await getDaily();
     await getDaily('ro');
+    await getDaily('ro', true);
     await getDailyLeaderboard('2026-12-09');
     expect(rpc.mock.calls.map((c) => c.slice(0, 2))).toEqual([
       ['get_daily', { p: { lang: 'sv' } }],
       ['get_daily', { p: { lang: 'ro' } }],
+      ['get_daily', { p: { lang: 'ro', start: true } }],
       ['get_daily_leaderboard', { p: { date: '2026-12-09', lang: 'sv' } }],
     ]);
   });

@@ -41,7 +41,7 @@ function serve(leagues: unknown[], extra: Record<string, (p: unknown) => unknown
     join_private_league: log('join_private_league', () => OFFICE),
     create_private_league: log('create_private_league', () => ({ ...OFFICE, name: 'Familjen' })),
     leave_private_league: log('leave_private_league', () => ({ ok: true })),
-    get_daily_leaderboard: () => ({ top: [], me: null, friends: [] }),
+    get_daily_leaderboard: () => ({ top: [], me: null, friends: [], final: true }),
     ...extra,
   });
 }

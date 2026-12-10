@@ -35,7 +35,7 @@ interface Daily {
 /** Plays the daily challenge at `now` and returns the streak in the result. */
 async function play(uid: string, now: string): Promise<number | undefined> {
   db.clock.set(now);
-  const { date } = await db.rpc<Daily>(uid, 'get_daily', {});
+  const { date } = await db.rpc<Daily>(uid, 'get_daily', { start: true });
   const r = await db.rpc<{ streak: number }>(uid, 'submit_daily', {
     date,
     answers: ['bxa'],

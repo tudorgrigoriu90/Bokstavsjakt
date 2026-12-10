@@ -238,7 +238,8 @@ export const RPC = {
   delete_category_set: { request: z.strictObject({ id: IdSchema }), response: OkSchema },
   /** Protocol 7 (BJ-361): `lang` picks the country's challenge (default `sv`). */
   get_daily: {
-    request: z.strictObject({ lang: LangSchema.optional() }),
+    /** `start: true` records when the player pressed Start (BJ-405, protocol 20). */
+    request: z.strictObject({ lang: LangSchema.optional(), start: z.boolean().optional() }),
     response: z.strictObject({
       date: DateSchema,
       letter: LetterSchema,
@@ -262,6 +263,8 @@ export const RPC = {
       top: z.array(LeaderboardRowSchema).max(100),
       me: LeaderboardRowSchema.nullable(),
       friends: z.array(LeaderboardRowSchema),
+      /** Protocol 20 (BJ-405): false (and empty) until the day is final. */
+      final: z.boolean(),
     }),
   },
   get_my_stats: { request: EmptySchema, response: StatsSchema },

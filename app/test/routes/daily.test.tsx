@@ -51,9 +51,10 @@ describe('/daily', () => {
           rank: null,
           players: 1,
           streak: 1,
+          final: true,
         },
       }),
-      get_daily_leaderboard: () => ({ top: [], me: null, friends: [] }),
+      get_daily_leaderboard: () => ({ top: [], me: null, friends: [], final: true }),
     });
     await renderRouter(routes, { initialUrl: '/' });
     await act(() => router.push('/daily'));

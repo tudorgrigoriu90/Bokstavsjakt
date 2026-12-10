@@ -257,7 +257,7 @@ export const CategorySetSchema = z.strictObject({
 export const DailyResultSchema = z.strictObject({
   date: DateSchema,
   letter: LetterSchema,
-  /** The caller's own answers with their rarity points (10 / 7 / 4 / 0, FR-071). */
+  /** The caller's own answers with their rarity points (10 / 7 / 4 / 0, FR-071; 0 until final). */
   answers: z.array(
     z.strictObject({
       text: z.string(),
@@ -269,6 +269,11 @@ export const DailyResultSchema = z.strictObject({
   rank: z.int().min(1).nullable(),
   players: NonNegativeIntSchema,
   streak: NonNegativeIntSchema,
+  /**
+   * Protocol 20 (BJ-405): false until the day is final; points, total and rank are then 0 / 0 /
+   * null so nobody learns which answers are rare during the day.
+   */
+  final: z.boolean(),
 });
 
 export const LeaderboardRowSchema = z.strictObject({

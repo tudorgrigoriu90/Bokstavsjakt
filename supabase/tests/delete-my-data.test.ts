@@ -103,7 +103,7 @@ async function seedEverything(me: string, other: string) {
        unnest(array['bxa', 'bxb', 'bxc']) w
      on conflict do nothing`,
   );
-  const { date } = await db.rpc<{ date: string }>(me, 'get_daily', {});
+  const { date } = await db.rpc<{ date: string }>(me, 'get_daily', { start: true });
   await db.rpc(me, 'submit_daily', { date, answers: ['bxa'], idempotencyKey: randomUUID() });
   return { roomId };
 }

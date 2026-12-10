@@ -67,7 +67,7 @@ describe('export_my_data (BJ-252, FR-112)', () => {
     );
     await db.sql(`insert into usage_active_users (month, user_id) values ('2026-11-01', $1)`, [me]);
     db.clock.set('2026-11-20T12:00:00Z');
-    const { date } = await db.rpc<{ date: string }>(me, 'get_daily', {});
+    const { date } = await db.rpc<{ date: string }>(me, 'get_daily', { start: true });
     await db.rpc(me, 'submit_daily', { date, answers: ['bxa'], idempotencyKey: randomUUID() });
 
     const x = await db.rpc<Export>(me, 'export_my_data', {});
@@ -113,7 +113,7 @@ describe('export_my_data (BJ-252, FR-112)', () => {
   it('daily answers older than 7 days are not exported', async () => {
     const me = await db.createUser();
     db.clock.set('2026-11-01T12:00:00Z');
-    const { date } = await db.rpc<{ date: string }>(me, 'get_daily', {});
+    const { date } = await db.rpc<{ date: string }>(me, 'get_daily', { start: true });
     await db.rpc(me, 'submit_daily', { date, answers: ['bxa'], idempotencyKey: randomUUID() });
     db.clock.set('2026-11-08T12:00:00Z');
     expect((await db.rpc<Export>(me, 'export_my_data', {})).dailyAnswers).toHaveLength(1);

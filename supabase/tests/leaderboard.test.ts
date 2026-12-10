@@ -38,14 +38,19 @@ interface Board {
   top: Row[];
   me: Row | null;
   friends: Row[];
+  final: boolean;
 }
 
 async function play(uid: string, answers: string[]) {
-  const { date } = await db.rpc<{ date: string }>(uid, 'get_daily', {});
+  const { date } = await db.rpc<{ date: string }>(uid, 'get_daily', { start: true });
   await db.rpc(uid, 'submit_daily', { date, answers, idempotencyKey: randomUUID() });
   return date;
 }
-const board = (uid: string, date: string) => db.rpc<Board>(uid, 'get_daily_leaderboard', { date });
+/** The board of a finished day (BJ-405: nothing is shown before the day is final). */
+async function board(uid: string, date: string) {
+  await db.sql(`select bj.finalize_daily($1::date, 'sv')`, [date]);
+  return db.rpc<Board>(uid, 'get_daily_leaderboard', { date });
+}
 /** The opt-in setting, through update_profile like the app (BJ-349); null removes the key. */
 const optIn = (uid: string, on: boolean | null = true) =>
   db.rpc(uid, 'update_profile', { settings: { friendsLeaderboard: on } });
@@ -100,7 +105,7 @@ describe('get_daily_leaderboard: top and own rank (BJ-214)', () => {
     await db.sql('select bj.daily_job()');
     await db.sql(`update daily_stats set count = 1000 where date = $1`, [date]);
     expect((await board(a, date)).me).toMatchObject({ rank: 1, points: 4 });
-    expect(await board(a, '2020-01-01')).toEqual({ top: [], me: null, friends: [] });
+    expect(await board(a, '2020-01-01')).toEqual({ top: [], me: null, friends: [], final: false });
   });
 
   it.each([

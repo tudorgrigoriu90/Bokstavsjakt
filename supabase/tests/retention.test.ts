@@ -78,7 +78,7 @@ describe('retention jobs (BJ-310, NFR-PRIV-3)', () => {
     const dates: string[] = [];
     for (const day of ['2026-12-12T12:00:00Z', '2026-12-13T12:00:00Z']) {
       db.clock.set(day);
-      const { date } = await db.rpc<{ date: string }>(me, 'get_daily', {});
+      const { date } = await db.rpc<{ date: string }>(me, 'get_daily', { start: true });
       await db.rpc(me, 'submit_daily', { date, answers: ['bxa'], idempotencyKey: randomUUID() });
       dates.push(date);
     }

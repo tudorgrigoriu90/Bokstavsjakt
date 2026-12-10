@@ -57,7 +57,8 @@
         "total": 7,
         "rank": 120,
         "players": 3400,
-        "streak": 4
+        "streak": 4,
+        "final": true
       },
       {
         "date": "2026-12-01",
@@ -77,7 +78,8 @@
         "total": 7,
         "rank": null,
         "players": 3400,
-        "streak": 4
+        "streak": 4,
+        "final": true
       }
     ],
     "invalid": [

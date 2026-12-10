@@ -58,16 +58,22 @@ afterAll(async () => {
 afterEach(() => db.clock.reset());
 
 const getDaily = (uid: string, lang?: string) =>
-  db.rpc<Daily>(uid, 'get_daily', lang ? { lang } : {});
-const submit = (uid: string, date: string, answers: string[], lang?: string) =>
-  db.rpc<DailyResult>(uid, 'submit_daily', {
+  db.rpc<Daily>(uid, 'get_daily', lang ? { lang, start: true } : { start: true });
+/** Presses Start (BJ-405), then submits. */
+async function submit(uid: string, date: string, answers: string[], lang?: string) {
+  await getDaily(uid, lang);
+  return db.rpc<DailyResult>(uid, 'submit_daily', {
     date,
     answers,
     idempotencyKey: randomUUID(),
     ...(lang ? { lang } : {}),
   });
-const board = (uid: string, date: string, lang?: string) =>
-  db.rpc<Board>(uid, 'get_daily_leaderboard', { date, ...(lang ? { lang } : {}) });
+}
+/** The board of a finished day (nothing is shown before the day is final, BJ-405). */
+async function board(uid: string, date: string, lang?: string) {
+  await db.sql('select bj.finalize_daily($1::date, $2)', [date, lang ?? 'sv']);
+  return db.rpc<Board>(uid, 'get_daily_leaderboard', { date, ...(lang ? { lang } : {}) });
+}
 
 describe('daily challenge per country (BJ-361)', () => {
   it('gives Sweden and Romania separate challenges from their own library and pool', async () => {
@@ -179,14 +185,13 @@ describe('daily challenge per country (BJ-361)', () => {
     db.clock.set('2026-11-28T10:00:00Z');
     const uid = await db.createUser();
     await submit(uid, '2026-11-28', ['Cxa'], 'ro');
-    const out = await db.rpc<{ dailyAnswers: { lang: string; result: { total: number } }[] }>(
-      uid,
-      'export_my_data',
-      {},
-    );
+    const out = await db.rpc<{
+      dailyAnswers: { lang: string; result: { total: number; final: boolean } }[];
+    }>(uid, 'export_my_data', {});
     expect(out.dailyAnswers).toHaveLength(1);
     expect(out.dailyAnswers[0]?.lang).toBe('ro');
-    expect(out.dailyAnswers[0]?.result.total).toBe(4);
+    // The day is not final yet: the export shows no points (BJ-405).
+    expect(out.dailyAnswers[0]?.result).toMatchObject({ total: 0, final: false });
   });
 });
 
