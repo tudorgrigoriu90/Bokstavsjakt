@@ -1,3 +1,4 @@
+import { meet } from './helpers/meet';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
 
@@ -15,8 +16,9 @@ afterEach(() => {
 const T0 = Date.parse('2026-12-01T10:00:00Z');
 const at = (seconds: number) => db.clock.set(new Date(T0 + seconds * 1000));
 
-const report = (uid: string, targetId: string) =>
-  db.rpc(uid, 'report_player', { targetId, reason: 'chat' });
+/** Reports from someone the target shared a room with (BJ-389). */
+const report = async (uid: string, targetId: string) =>
+  db.rpc(uid, 'report_player', { targetId, roomId: await meet(db, targetId, uid), reason: 'chat' });
 const mutedUntil = async (uid: string) =>
   (
     await db.sql<{ m: Date | null }>('select chat_muted_until as m from profiles where id = $1', [
@@ -116,5 +118,41 @@ describe('auto chat-mute (BJ-233, FR-093)', () => {
     ]);
     for (const u of [a, b, c]) await report(u, target);
     expect(await mutedUntil(target)).toEqual(new Date('2026-12-31T00:00:00Z'));
+  });
+});
+
+describe('only reports from players who shared a room count (BJ-389)', () => {
+  it('three accounts that never met the target cannot mute them', async () => {
+    const [target, a, b, c] = await users(4);
+    at(0);
+    for (const u of [a, b, c])
+      await db.rpc(u, 'report_player', { targetId: target, reason: 'chat' });
+    expect(await mutedUntil(target)).toBeNull();
+    expect(await statuses(target)).toEqual(['open', 'open', 'open']);
+  });
+
+  it('a room the reporter and target did not share is refused', async () => {
+    const [target, a, b] = await users(3);
+    at(0);
+    const theirs = await meet(db, b, target);
+    expect(
+      (await db.rpcError(a, 'report_player', { targetId: target, roomId: theirs, reason: 'chat' }))
+        .code,
+    ).toBe('invalid_payload');
+  });
+
+  it('a shared room older than 7 days no longer counts', async () => {
+    const [target, a, b, c] = await users(4);
+    at(0);
+    const old = await meet(db, target, a, b, c);
+    await db.sql('update room_players set left_at = bj.now() where room_id = $1', [old]);
+    at(8 * 24 * 3600);
+    expect(
+      (await db.rpcError(a, 'report_player', { targetId: target, roomId: old, reason: 'chat' }))
+        .code,
+    ).toBe('invalid_payload');
+    for (const u of [a, b, c])
+      await db.rpc(u, 'report_player', { targetId: target, reason: 'chat' });
+    expect(await mutedUntil(target)).toBeNull();
   });
 });

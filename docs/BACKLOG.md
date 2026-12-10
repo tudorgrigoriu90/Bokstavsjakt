@@ -3099,7 +3099,7 @@
 ### BJ-389 · Player reports need a shared room
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-091
 - **Labels:** audit (SEC-2) · **Track:** DB

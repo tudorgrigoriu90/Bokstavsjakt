@@ -1,4 +1,5 @@
 import { failure } from './helpers/errors';
+import { meet } from './helpers/meet';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
 
@@ -162,7 +163,10 @@ describe('admin.resolve_report', () => {
     const target = await db.createUser();
     const reporters = await Promise.all([1, 2, 3].map(() => db.createUser()));
     db.clock.set('2026-12-01T10:00:00Z');
-    for (const r of reporters) await report(r, target);
+    const roomId = await meet(db, target, ...reporters);
+    for (const r of reporters) {
+      await db.rpc(r, 'report_player', { targetId: target, roomId, reason: 'chat' });
+    }
     expect((await profile(target))?.m).toEqual(new Date('2026-12-02T10:00:00Z'));
     const ids = (await openReports(target)).map((r) => r.id);
     expect(ids).toHaveLength(3);

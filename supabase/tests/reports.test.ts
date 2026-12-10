@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { failure } from './helpers/errors';
+import { meet } from './helpers/meet';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
 
@@ -33,8 +34,8 @@ describe('report_player (BJ-231)', () => {
   it('stores reason, snapshot, room, time, reporter and target', async () => {
     const me = await db.createUser();
     const target = await db.createUser();
-    const roomId = randomUUID();
     db.clock.set('2026-12-02T18:30:00Z');
+    const roomId = await meet(db, target, me);
     expect(
       await report(me, { targetId: target, roomId, reason: 'chat', snapshot: 'du är dum' }),
     ).toEqual({ ok: true });
