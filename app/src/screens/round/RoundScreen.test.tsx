@@ -81,6 +81,39 @@ describe('RoundScreen results and game over', () => {
 });
 
 describe('RoundScreen auto-advance', () => {
+  it('a guest waits a random 300–1500 ms after the host and skips if the room moved on', async () => {
+    const spy = jest.spyOn(Math, 'random').mockReturnValue(0.5); // 300 + 0.5 × 1200 = 900 ms
+    const next = stateSnapshot('ANSWERING', { room: { stateVersion: 13 } });
+    const fake = fakeSupabase({ advance_room: () => next });
+    const guest = (v: number) =>
+      initRoom(
+        stateSnapshot('LETTER_REVEAL', {
+          serverNow: new Date(NOW).toISOString(),
+          room: { stateVersion: v, deadlineAt: new Date(NOW + 3000).toISOString() },
+          me: { isHost: false },
+        }),
+        NOW,
+      );
+    const view = await render(<RoundScreen data={guest(12)} />);
+    await advance(3000 + ADVANCE_SLACK_MS + 890);
+    expect(fake.rpc).not.toHaveBeenCalled();
+    await advance(20);
+    expect(fake.rpc).toHaveBeenCalledTimes(1);
+    // The host's transition arrives first: the guest's pending call is dropped.
+    fake.rpc.mockClear();
+    const later = guest(20);
+    await view.rerender(<RoundScreen data={later} />); // deadline already passed: 1200 ms left
+    await advance(1000);
+    await view.rerender(
+      <RoundScreen
+        data={initRoom(stateSnapshot('ANSWERING', { room: { stateVersion: 21 } }), NOW)}
+      />,
+    );
+    await advance(5000);
+    expect(fake.rpc.mock.calls.filter(([n]) => n === 'advance_room')).toHaveLength(0);
+    spy.mockRestore();
+  });
+
   it('asks the server once the deadline has passed, then follows the new snapshot', async () => {
     const next = stateSnapshot('ANSWERING', { room: { stateVersion: 13 } });
     const fake = fakeSupabase({ advance_room: () => next });

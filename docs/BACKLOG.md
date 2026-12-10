@@ -3327,7 +3327,7 @@
 ### BJ-402 · No thundering herd at deadlines
 
 - **Type:** Story · **Priority:** Low · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-PERF-1
 - **Labels:** audit (APP-10, APP-11, F3, F4) · **Track:** APP

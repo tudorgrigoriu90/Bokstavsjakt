@@ -24,23 +24,34 @@ export interface RoomScreenProps {
 export function RoomScreen({ roomId }: RoomScreenProps) {
   const t = useT();
   useRoomConnection(roomId);
-  const data = useRoom((s) => s.data);
+  // Only the fields this router renders (BJ-402): a new snapshot re-renders the game screen, not
+  // the router and its connection hook.
+  const kicked = useRoom((s) => s.data?.kicked === true);
+  const shownId = useRoom((s) => s.data?.snapshot.room.id ?? null);
+  const state = useRoom((s) => s.data?.snapshot.room.state ?? null);
+  const code = useRoom((s) => s.data?.snapshot.room.code ?? null);
   const status = useRoom((s) => s.status);
   const error = useRoom((s) => s.error);
-  const closedCode = data?.snapshot.room.state === 'CLOSED' ? data.snapshot.room.code : null;
+  const closedCode = state === 'CLOSED' ? code : null;
   useEffect(() => {
     if (closedCode) useRecentRooms.getState().forget(closedCode);
   }, [closedCode]);
-  if (data?.kicked) return <ErrorState code="kicked" params={{ inPlay: true }} />;
+  if (kicked) return <ErrorState code="kicked" params={{ inPlay: true }} />;
   if (status === 'gone') return <ErrorState code={error ?? 'unknown'} params={{ inPlay: true }} />;
-  if (!data || data.snapshot.room.id !== roomId)
-    return <StateScreen title={t('common.connecting')} />;
+  if (shownId === null || shownId !== roomId) return <StateScreen title={t('common.connecting')} />;
   if (closedCode) return <ErrorState code="room_closed" params={{ inPlay: true }} />;
+  return <RoomBody reconnecting={status === 'reconnecting'} />;
+}
+
+/** The lobby or the game, re-rendered with every snapshot. */
+function RoomBody({ reconnecting }: { reconnecting: boolean }) {
+  const data = useRoom((s) => s.data);
+  if (!data) return null;
   if (data.snapshot.room.state === 'LOBBY')
-    return <LobbyScreen data={data} reconnecting={status === 'reconnecting'} />;
+    return <LobbyScreen data={data} reconnecting={reconnecting} />;
   return (
     <GameMenuProvider roomId={data.snapshot.room.id}>
-      <RoundScreen data={data} reconnecting={status === 'reconnecting'} />
+      <RoundScreen data={data} reconnecting={reconnecting} />
     </GameMenuProvider>
   );
 }
