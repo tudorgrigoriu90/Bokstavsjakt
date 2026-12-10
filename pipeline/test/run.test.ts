@@ -185,4 +185,26 @@ describe('shipped dictionaries', () => {
     expect(size('fornamn', 'ro')).toBeGreaterThanOrEqual(250);
     for (const b of out.bundles) expect(b.entries.length).toBeGreaterThanOrEqual(15);
   });
+
+  it('a list with its own <name>.meta.json uses that provenance (BJ-414)', () => {
+    writeFileSync(join(dir, 'seed/sv/esco.txt'), 'Ombud\n');
+    writeFileSync(
+      join(dir, 'seed/sv/esco.meta.json'),
+      JSON.stringify({
+        source: 'ESCO',
+        licence: 'CC-BY-4.0',
+        url: 'https://esco.ec.europa.eu',
+        retrieved: '2026-12-10',
+      }),
+    );
+    const out = buildAll({
+      seedDir: join(dir, 'seed'),
+      lang: 'sv',
+      inputs: { stad: ['stad', 'esco'] },
+    });
+    const meta = out.bundles[0]?.meta;
+    expect(meta?.licence).toBe('CC-BY-4.0');
+    expect(meta?.source).toBe('Fixture; ESCO');
+    expect(meta?.retrieved).toBe('2026-12-10');
+  });
 });

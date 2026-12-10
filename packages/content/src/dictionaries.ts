@@ -1,5 +1,11 @@
 import { normalize } from '@bokstavsjakt/game-core';
-import { validateBundleMeta, type BundleMeta, type LicenceEntry } from './licences';
+import {
+  licenceLabel,
+  needsObligations,
+  validateBundleMeta,
+  type BundleMeta,
+  type LicenceEntry,
+} from './licences';
 import { RO_DICTIONARIES } from './ro/dictionaries';
 import { SV_DICTIONARIES } from './sv/dictionaries';
 import { DICTIONARY_TYPES, type ContentLang, type DictionaryType } from './types';
@@ -82,6 +88,10 @@ export function isKnownWord(lang: ContentLang, dict: DictionaryType, answer: str
 }
 
 /** Licence entries for every shipped dictionary bundle (feeds docs/LICENSES.md, BJ-121). */
+/** The credit an attribution licence asks for, shown on the licence screen (BJ-414). */
+const attribution = (meta: BundleMeta): string =>
+  `Credit: ${[meta.source, meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(meta.licence)}. Changed: entries filtered (length, profanity) and normalised for matching.`;
+
 export function dictionaryLicenceEntries(lang: ContentLang): LicenceEntry[] {
   return dictionaryTypes(lang).map((dict) => {
     const { meta, version } = getDictionary(lang, dict);
@@ -90,6 +100,7 @@ export function dictionaryLicenceEntries(lang: ContentLang): LicenceEntry[] {
       kind: 'dictionary',
       title: `Dictionary ${lang}/${dict} (v${version})`,
       ...meta,
+      ...(needsObligations(meta.licence) ? { obligations: attribution(meta) } : {}),
       status: 'shipped',
     };
   });

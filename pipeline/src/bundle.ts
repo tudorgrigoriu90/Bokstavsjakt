@@ -50,11 +50,16 @@ export function parseSeedList(text: string): string[] {
 const byCodePoint = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 function mergeMeta(sources: readonly SourceList[], where: string): SourceMeta {
-  const licences = [...new Set(sources.map((s) => s.meta.licence))];
+  // CC0 material may be shipped under any licence, so it joins an attribution licence (BJ-414).
+  const all = [...new Set(sources.map((s) => s.meta.licence))];
+  const licences = all.length > 1 ? all.filter((l) => l !== 'CC0-1.0') : all;
   if (licences.length !== 1) {
     throw new LicenceError(`${where}: inputs must share one licence, got ${licences.join(', ')}`);
   }
-  const urls = [...new Set(sources.map((s) => s.meta.url))];
+  // The URL credits the licensed source (a CC0 part needs no link).
+  const urls = [
+    ...new Set(sources.filter((s) => s.meta.licence === licences[0]).map((s) => s.meta.url)),
+  ];
   return {
     source: [...new Set(sources.map((s) => s.meta.source))].join('; '),
     licence: licences[0] as BundleMeta['licence'],

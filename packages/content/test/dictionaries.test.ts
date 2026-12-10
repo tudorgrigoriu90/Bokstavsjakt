@@ -26,9 +26,10 @@ describe('bundled dictionaries', () => {
     for (const e of b.entries) expect(containsProfanity(e, lang)).toBe(false);
   });
 
-  it('records a CC0 licence for every bundle and lists it in the licence data', () => {
+  it('records a CC0 licence for every bundle (ro/yrke: CC BY, ESCO) and lists it in the licence data', () => {
     for (const [lang, dict] of SHIPPED) {
-      expect(getDictionary(lang, dict).meta.licence).toBe('CC0-1.0');
+      const expected = lang === 'ro' && dict === 'yrke' ? 'CC-BY-4.0' : 'CC0-1.0'; // ESCO, BJ-414
+      expect(getDictionary(lang, dict).meta.licence).toBe(expected);
       expect(LICENCE_ENTRIES.find((e) => e.id === `dict.${lang}.${dict}`)?.kind).toBe('dictionary');
     }
   });
@@ -39,6 +40,14 @@ describe('bundled dictionaries', () => {
     expect(dictionaryTypes('sv')).not.toContain('judet');
     expect(dictionaryTypes('ro')).toEqual(expect.arrayContaining(['stad', 'judet', 'rumansk-ort']));
     expect(dictionaryLicenceEntries('ro')).toHaveLength(dictionaryTypes('ro').length);
+    // BJ-414: an attribution licence states how the credit is given.
+    const yrke = dictionaryLicenceEntries('ro').find((e) => e.id === 'dict.ro.yrke');
+    expect(yrke?.licence).toBe('CC-BY-4.0');
+    expect(yrke?.url).toBe('https://esco.ec.europa.eu');
+    expect(yrke?.obligations).toMatch(/ESCO.*European Union.*CC BY 4\.0.*filtered/s);
+    for (const e of dictionaryLicenceEntries('sv')) {
+      if (e.licence === 'CC0-1.0') expect(e.obligations).toBeUndefined();
+    }
   });
 
   it('throws for a dictionary a language does not ship', () => {

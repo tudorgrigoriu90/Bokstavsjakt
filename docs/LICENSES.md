@@ -377,15 +377,16 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 329
 - **Status:** shipped
 
-### Dictionary ro/yrke (v80feab68ec4f)
+### Dictionary ro/yrke (vf69b3065ef02)
 
 - **Id:** `dict.ro.yrke`
-- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
-- **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 522
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); ESCO (European Skills, Competences, Qualifications and Occupations) v1.2, Romanian occupation labels, © European Union; BJ-414
+- **URL:** https://esco.ec.europa.eu
+- **Retrieved:** 2026-12-10
+- **Items:** 8075
 - **Status:** shipped
+- **Obligations:** Credit: Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); ESCO (European Skills, Competences, Qualifications and Occupations) v1.2, Romanian occupation labels, © European Union; BJ-414, https://esco.ec.europa.eu, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
 
 ### Dictionary sv/bakverk (vd19564bd6c24)
 

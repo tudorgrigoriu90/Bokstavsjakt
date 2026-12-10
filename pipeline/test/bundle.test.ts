@@ -82,10 +82,24 @@ describe('buildBundle', () => {
     expect(same.bundle.meta.url).toBe('https://example.org');
   });
 
+  it('CC0 inputs join an attribution licence, which the bundle then carries (BJ-414)', () => {
+    const { bundle } = buildBundle('sv', 'land', [
+      { meta, entries: ['a'] },
+      {
+        meta: { ...meta, source: 'ESCO', licence: 'CC-BY-4.0', url: 'https://esco.ec.europa.eu' },
+        entries: ['b'],
+      },
+    ]);
+    expect(bundle.meta.licence).toBe('CC-BY-4.0');
+    // The attribution URL is the attributed source's, not dropped for the CC0 part.
+    expect(bundle.meta.url).toBe('https://esco.ec.europa.eu');
+    expect(bundle.meta.source).toContain('ESCO');
+  });
+
   it('refuses mixed licences, no inputs, empty output and bad metadata', () => {
     expect(() =>
       buildBundle('sv', 'land', [
-        { meta, entries: ['a'] },
+        { meta: { ...meta, licence: 'CC-BY-SA-4.0' }, entries: ['a'] },
         { meta: { ...meta, licence: 'CC-BY-4.0' }, entries: ['b'] },
       ]),
     ).toThrow(/one licence/);

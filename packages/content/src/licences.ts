@@ -33,6 +33,10 @@ const LICENCE_LABELS: Record<LicenceId, string> = {
 /** Licences whose terms require attribution or share-alike text next to the item. */
 const NEEDS_OBLIGATIONS: readonly LicenceId[] = ['CC-BY-4.0', 'CC-BY-SA-4.0'];
 
+export const needsObligations = (licence: LicenceId): boolean =>
+  NEEDS_OBLIGATIONS.includes(licence);
+export const licenceLabel = (licence: LicenceId): string => LICENCE_LABELS[licence];
+
 /** Metadata every content bundle carries (CNT-3). */
 export interface BundleMeta {
   source: string;

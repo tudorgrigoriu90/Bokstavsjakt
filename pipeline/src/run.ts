@@ -40,13 +40,23 @@ export interface BuildOutput {
   readonly compressedBytes: number;
 }
 
-function readSeedMeta(seedDir: string, lang: string): SourceMeta {
-  const raw: unknown = JSON.parse(readFileSync(join(seedDir, lang, 'sources.json'), 'utf8'));
+function readMeta(seedDir: string, lang: string, file: string): SourceMeta {
+  const raw: unknown = JSON.parse(readFileSync(join(seedDir, lang, file), 'utf8'));
   const { count: _count, ...meta } = validateBundleMeta(
     { ...(raw as object), count: 0 },
-    `seed/${lang}/sources.json`,
+    `seed/${lang}/${file}`,
   );
   return meta;
+}
+
+const readSeedMeta = (seedDir: string, lang: string): SourceMeta =>
+  readMeta(seedDir, lang, 'sources.json');
+
+/** A list with its own `<name>.meta.json` (another source or licence, BJ-414) uses that. */
+function listMeta(seedDir: string, lang: string, name: string, fallback: SourceMeta): SourceMeta {
+  return existsSync(join(seedDir, lang, `${name}.meta.json`))
+    ? readMeta(seedDir, lang, `${name}.meta.json`)
+    : fallback;
 }
 
 /** Builds every bundle and the SQL seed in memory. Throws on bad data or a blown size budget. */
@@ -69,7 +79,7 @@ export function buildAll(options: BuildOptions): BuildOutput {
   const dicts = (Object.keys(inputs) as DictionaryType[]).sort();
   for (const dict of dicts) {
     const sources: SourceList[] = (inputs[dict] as readonly string[]).map((name) => ({
-      meta: seedMeta,
+      meta: listMeta(seedDir, lang, name, seedMeta),
       entries: seed(name),
     }));
     const wikiFile = wikidataDir ? join(wikidataDir, lang, `${dict}.txt`) : null;

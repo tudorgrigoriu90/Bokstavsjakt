@@ -2844,6 +2844,21 @@
 - **Tests (write first):** pipeline test for the title filter.
 - **Definition of Done:** §14.7
 
+### BJ-414 · Romanian occupations from ESCO (official EU classification)
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-412
+- **Requirements:** FR-041
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a Romanian player, I want every common occupation accepted, while the official COR file (BJ-413) cannot be fetched. ESCO is the EU classification that COR follows (ISCO-08) and has Romanian labels for its ~3,000 occupations under CC BY 4.0.
+- **Acceptance criteria:**
+  1. `pipeline/seed/ro/esco-meserie.txt` holds the Romanian preferred and alternative ESCO labels (both gender forms, at most 4 words and 40 characters) with its own `esco-meserie.meta.json` (source, CC BY 4.0, retrieval date).
+  2. The pipeline lets a list carry its own provenance, and CC0 lists join an attribution licence; `ro/yrke` ships as CC BY 4.0 with ESCO named in docs/LICENSES.md.
+  3. Live `dictionary_entries` (ro, yrke) updated.
+- **Tests (write first):** pipeline tests for the per-list meta and the licence merge.
+- **Definition of Done:** §14.7
+
 ## BJ-E23 · Audit remediation
 
 > Goal: close the findings of `PROJECT_AUDIT_REPORT.md` (2026-12-09, reviewed 2026-12-10). Owner decisions of 2026-12-10 are recorded in the report and in `docs/OPEN-QUESTIONS.md`. **Feature freeze** until the P0 stories here are DONE and a real game has been played on two phones (`CLAUDE.md`). Director tasks: `docs/OWNER-TASKS.md`.
