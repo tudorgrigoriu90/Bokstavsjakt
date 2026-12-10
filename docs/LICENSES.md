@@ -377,14 +377,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 329
 - **Status:** shipped
 
-### Dictionary ro/yrke (vfa708a56695d)
+### Dictionary ro/yrke (v80feab68ec4f)
 
 - **Id:** `dict.ro.yrke`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 172
+- **Items:** 522
 - **Status:** shipped
 
 ### Dictionary sv/bakverk (vd19564bd6c24)

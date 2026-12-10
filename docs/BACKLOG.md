@@ -2816,6 +2816,34 @@
 
 ---
 
+### BJ-412 · More Romanian occupations, modelled on COR
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-355
+- **Requirements:** FR-041
+- **Labels:** content, owner request 2026-12-10 · **Track:** CONTENT
+- **Description:** As a Romanian player, I want common occupations such as "oier" to be known answers for Meserie, following the Romanian Classification of Occupations (COR).
+- **Acceptance criteria:**
+  1. `pipeline/seed/ro/meserie.txt` holds the everyday one-word occupations of COR (traditional crafts, farming, medicine, trades, arts, sport, transport, services), including "oier".
+  2. Bundles and `supabase/seed/dictionary_entries.sql` are rebuilt; the live database matches.
+- **Tests (write first):** the pipeline `--check` and dictionary parity tests.
+- **Definition of Done:** §14.7
+
+### BJ-413 · Import the full official COR list
+
+- **Type:** Story · **Priority:** Low · **Phase:** Later · **Estimate:** 2 SP
+- **Status:** BLOCKED (the official file on mmuncii.ro was unreachable from the build container on 2026-12-10)
+- **Depends on:** BJ-412
+- **Requirements:** FR-041
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As the owner, I want the dictionary checked against the full official COR list (Ministry of Labour, "lista alfabetică a ocupațiilor COR"), so no common occupation is missing.
+- **Acceptance criteria:**
+  1. The official alphabetical COR list (an official text, not protected by copyright under Law 8/1996 art. 9) is stored under `pipeline/sources/` with its retrieval date.
+  2. A pipeline step keeps the one- and two-word titles a player would write and merges them into `meserie`.
+- **Tests (write first):** pipeline test for the title filter.
+- **Definition of Done:** §14.7
+
 ## BJ-E23 · Audit remediation
 
 > Goal: close the findings of `PROJECT_AUDIT_REPORT.md` (2026-12-09, reviewed 2026-12-10). Owner decisions of 2026-12-10 are recorded in the report and in `docs/OPEN-QUESTIONS.md`. **Feature freeze** until the P0 stories here are DONE and a real game has been played on two phones (`CLAUDE.md`). Director tasks: `docs/OWNER-TASKS.md`.
