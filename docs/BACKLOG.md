@@ -3169,7 +3169,7 @@
 ### BJ-392 · Retention closes the storage gaps
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-SEC-5, LEG-1
 - **Labels:** audit (SEC-4, DB-8) · **Track:** DB

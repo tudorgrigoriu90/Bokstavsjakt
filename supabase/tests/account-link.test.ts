@@ -46,6 +46,8 @@ describe('account linking (BJ-137)', () => {
         where p.pronamespace in ('public'::regnamespace, 'bj'::regnamespace)
           and p.prosrc ilike '%is_anonymous%'`,
     );
-    expect(rows).toEqual([]);
+    // The one exception: retention deletes idle anonymous accounts (BJ-392); a linked account
+    // can be recovered on a new phone, an anonymous one never again.
+    expect(rows).toEqual([{ f: 'bj.retention_job()' }]);
   });
 });

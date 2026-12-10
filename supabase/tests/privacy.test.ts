@@ -48,11 +48,12 @@ function recordIds(): string[] {
 }
 
 describe('PRIVACY.md matches the schema (BJ-317, LEG-1)', () => {
-  it('lists every table of public, admin and auth.users exactly once', async () => {
+  it('lists every table of public, admin, auth.users and cron.job_run_details exactly once', async () => {
     const tables = await db.sql<{ t: string }>(
       `select table_schema || '.' || table_name as t from information_schema.tables
         where table_type = 'BASE TABLE'
-          and (table_schema in ('public', 'admin') or (table_schema = 'auth' and table_name = 'users'))
+          and (table_schema in ('public', 'admin') or (table_schema = 'auth' and table_name = 'users')
+               or (table_schema = 'cron' and table_name = 'job_run_details'))
         order by 1`,
     );
     const documented = whereTheDataLives().map((r) => r.table);

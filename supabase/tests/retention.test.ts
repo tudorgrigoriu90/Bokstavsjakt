@@ -161,9 +161,107 @@ describe('retention jobs (BJ-310, NFR-PRIV-3)', () => {
       rateLimitEvents: 0,
       idempotencyKeys: 0,
       orphans: 0,
+      anonymousUsers: 0,
+      cronRuns: 0,
+      answerFrequency: 0,
     });
     expect(
       await db.sql(`select schedule, command from cron.job where jobname = 'bj-retention'`),
     ).toEqual([{ schedule: '17 3 * * *', command: 'select bj.retention_job()' }]);
+  });
+
+  it('anonymous accounts inactive for 180 days without purchases are deleted (BJ-392)', async () => {
+    const stale = await db.createUser();
+    const active = await db.createUser();
+    const buyer = await db.createUser();
+    const logged = await db.createUser();
+    const member = await db.createUser();
+    for (const u of [stale, active, buyer, logged, member]) {
+      await db.sql('update auth.users set created_at = $2 where id = $1', [u, ago(24 * 400)]);
+      await db.sql('update profiles set last_active_at = $2 where id = $1', [u, ago(24 * 181)]);
+    }
+    await db.sql('update profiles set last_active_at = $2 where id = $1', [active, ago(24 * 179)]);
+    await db.sql(
+      `insert into entitlements (user_id, product_id, active) values ($1, 'pro', false)`,
+      [buyer],
+    );
+    await db.sql(
+      `insert into entitlement_log (user_id, product_id, event_type, active)
+       values ($1, 'pro', 'INITIAL_PURCHASE', true)`,
+      [logged],
+    );
+    // A signed-in (not anonymous) account is never removed by this rule.
+    await db.sql('update auth.users set is_anonymous = false where id = $1', [member]);
+    db.clock.set(new Date(NOW));
+    expect((await runJob())?.anonymousUsers).toBe(1);
+    const left = await db.sql<{ id: string }>('select id from auth.users where id = any($1)', [
+      [stale, active, buyer, logged, member],
+    ]);
+    expect(left.map((r) => r.id).sort()).toEqual([active, buyer, logged, member].sort());
+    expect(await exists('select 1 from profiles where id = $1', [stale])).toBe(false);
+  });
+
+  it('a request of a signed-in user refreshes last_active_at at most once a day (BJ-392)', async () => {
+    const me = await db.createUser();
+    await db.sql('update profiles set last_active_at = $2 where id = $1', [me, ago(24 * 100)]);
+    db.clock.set(new Date(NOW));
+    const hit = () =>
+      db.asUser(me, async (q) => {
+        await q(`select set_config('request.path', '/rpc/heartbeat', true),
+                        set_config('request.method', 'POST', true)`);
+        await q('select bj.pre_request()');
+      });
+    await hit();
+    const seen = async () =>
+      (await db.sql<{ t: Date }>('select last_active_at as t from profiles where id = $1', [me]))[0]
+        ?.t;
+    expect((await seen())?.toISOString()).toBe(new Date(NOW).toISOString());
+    db.clock.set(new Date(NOW + 3600_000));
+    await hit();
+    expect((await seen())?.toISOString()).toBe(new Date(NOW).toISOString());
+  });
+
+  it('answers seen once leave answer_frequency after 30 days (BJ-392)', async () => {
+    await db.sql(
+      `insert into answer_frequency (category_id, normalized, count, first_seen_at) values
+         ('ret_cat', 'once_old', 1, $1), ('ret_cat', 'twice_old', 2, $1), ('ret_cat', 'once_new', 1, $2)`,
+      [ago(24 * 31), ago(24 * 29)],
+    );
+    db.clock.set(new Date(NOW));
+    expect((await runJob())?.answerFrequency).toBe(1);
+    const rows = await db.sql<{ normalized: string }>(
+      `select normalized from answer_frequency where category_id = 'ret_cat' order by 1`,
+    );
+    expect(rows.map((r) => r.normalized)).toEqual(['once_new', 'twice_old']);
+  });
+
+  it('minute request counters go after an hour; longer windows stay two days (BJ-392)', async () => {
+    const me = await db.createUser();
+    await db.sql(
+      `insert into request_counts (user_id, bucket, window_start, n) values
+         ($1, 'all', $2, 1), ($1, 'rpc:heartbeat', $2, 1), ($1, 'own:export_my_data', $2, 1),
+         ($1, 'all', $3, 1)`,
+      [me, ago(2), ago(0.5)],
+    );
+    db.clock.set(new Date(NOW));
+    expect(await db.sql('select bj.prune_request_counts() as n')).toEqual([{ n: 2 }]);
+    const rows = await db.sql<{ bucket: string }>(
+      'select bucket from request_counts where user_id = $1 order by 1',
+      [me],
+    );
+    expect(rows.map((r) => r.bucket)).toEqual(['all', 'own:export_my_data']);
+  });
+
+  it('pg_cron run history older than 7 days is pruned (BJ-392)', async () => {
+    await db.sql(
+      `insert into cron.job_run_details (jobid, command, status, start_time, end_time) values
+         (1, 'old', 'succeeded', $1, $1), (1, 'new', 'succeeded', $2, $2)`,
+      [ago(24 * 8), ago(24 * 6)],
+    );
+    db.clock.set(new Date(NOW));
+    expect((await runJob())?.cronRuns).toBe(1);
+    expect(
+      await db.sql(`select command from cron.job_run_details where command in ('old', 'new')`),
+    ).toEqual([{ command: 'new' }]);
   });
 });
