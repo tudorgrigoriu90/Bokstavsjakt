@@ -24,6 +24,7 @@ import { useRoom } from '../../stores/room';
 import { useTheme } from '../../theme/useTheme';
 import { ChatPanel } from '../chat/ChatPanel';
 import { RoomCountry } from '../country/RoomCountry';
+import { InviteFriends } from '../friends/InviteFriends';
 import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
 import { InviteCard } from './InviteCard';
 import { COMPACT_ROW_HEIGHT, PlayerRow, ROW_HEIGHT } from './PlayerRow';
@@ -181,6 +182,7 @@ export function LobbyScreen({ data, reconnecting = false }: LobbyScreenProps) {
   const header = (
     <View style={{ gap: spacing.md, paddingBottom: spacing.sm }}>
       <InviteCard code={room.code} alone={alone} />
+      <InviteFriends roomId={room.id} />
       {isHost ? (
         <Pressable
           accessibilityRole="button"

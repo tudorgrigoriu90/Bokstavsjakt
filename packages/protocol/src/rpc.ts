@@ -62,6 +62,13 @@ const PrivateLeagueSchema = z.strictObject({
   table: z.array(LeaderboardRowSchema).max(50),
 });
 
+/** Another player as the friends list shows them (BJ-223). */
+const PersonShape = {
+  userId: IdSchema,
+  nickname: z.string().nullable(),
+  avatar: AvatarIdSchema.nullable(),
+};
+
 export const RPC = {
   ensure_profile: { request: EmptySchema, response: ProfileSchema },
   update_profile: {
@@ -335,6 +342,55 @@ export const RPC = {
         .array(z.strictObject({ text: z.string(), category: z.string(), letter: LetterSchema }))
         .max(3),
     }),
+  },
+  /** Protocol 13 (BJ-223): friends, open requests and co-players of the last 30 days. */
+  get_friends: {
+    request: EmptySchema,
+    response: z.strictObject({
+      friends: z.array(z.strictObject({ ...PersonShape, since: TimestampSchema })).max(100),
+      incoming: z.array(z.strictObject({ ...PersonShape, createdAt: TimestampSchema })).max(100),
+      outgoing: z.array(z.strictObject({ ...PersonShape, createdAt: TimestampSchema })).max(100),
+      suggestions: z
+        .array(z.strictObject({ ...PersonShape, lastPlayedAt: TimestampSchema }))
+        .max(20),
+    }),
+  },
+  /** Protocol 13 (BJ-223): only to a recent co-player; a request both ways is accepted at once. */
+  send_friend_request: {
+    request: z.strictObject({ userId: IdSchema }),
+    response: z.strictObject({ status: z.enum(['pending', 'accepted']) }),
+  },
+  respond_friend_request: {
+    request: z.strictObject({ userId: IdSchema, accept: z.boolean() }),
+    response: OkSchema,
+  },
+  /** Protocol 13 (BJ-223): ends a friendship or cancels my own request; idempotent. */
+  remove_friend: {
+    request: z.strictObject({ userId: IdSchema }),
+    response: OkSchema,
+  },
+  /** Protocol 13 (BJ-223): invite a friend to a room I sit in. */
+  invite_friend: {
+    request: z.strictObject({ ...RoomRef, userId: IdSchema }),
+    response: OkSchema,
+  },
+  /** Protocol 13 (BJ-223): invites from friends of the last hour to rooms I am not in. */
+  get_room_invites: {
+    request: EmptySchema,
+    response: z.strictObject({
+      invites: z.array(
+        z.strictObject({
+          ...RoomRef,
+          code: RoomCodeSchema,
+          ...PersonShape,
+          createdAt: TimestampSchema,
+        }),
+      ),
+    }),
+  },
+  dismiss_room_invite: {
+    request: z.strictObject({ ...RoomRef, userId: IdSchema }),
+    response: OkSchema,
   },
 } as const;
 

@@ -43,6 +43,8 @@ export const ERROR_CODES = [
   'league_not_found',
   'league_full',
   'league_limit',
+  'friend_not_allowed',
+  'friend_limit',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

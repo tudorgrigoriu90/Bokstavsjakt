@@ -99,7 +99,8 @@ describe('Invite deep links (BJ-141)', () => {
     completeOnboarding();
     await renderRouter(routes(Home), { initialUrl: '/?code=NOPE' });
     expect(await screen.findByRole('header', { name: 'Kubi' })).toBeOnTheScreen();
-    expect(rpc).not.toHaveBeenCalled();
+    // Home only checks for invites from friends (BJ-223); no room is joined.
+    expect(rpc.mock.calls.map(([name]) => name)).not.toContain('join_room');
   });
 
   it('shows the room-not-found state for an invalid code without calling the server', async () => {

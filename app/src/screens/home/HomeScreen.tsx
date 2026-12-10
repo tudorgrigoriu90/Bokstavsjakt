@@ -21,6 +21,7 @@ import { useFeatureFlag } from '../../version/appVersion';
 import { UpdateBanner } from '../../version/UpdateBanner';
 import { COUNTRY_FLAGS, countryName } from '../country/country';
 import { CountrySwitch } from '../country/CountrySwitch';
+import { FriendInvites } from '../friends/FriendInvites';
 import { RecentRooms } from './RecentRooms';
 import { SeasonCard } from './SeasonCard';
 
@@ -154,6 +155,16 @@ export function HomeScreen() {
             <Text color={online ? 'link' : 'textMuted'}>{`${t('publicRooms.entryHint')} ›`}</Text>
           </Card>
         ) : null}
+        <FriendInvites />
+        <Card
+          raised
+          onPress={online ? go('/friends') : undefined}
+          accessibilityLabel={`${t('friends.entry')}. ${t('friends.entryHint')}`}
+          testID="home-friends"
+        >
+          <Text variant="h3">{t('friends.entry')}</Text>
+          <Text color={online ? 'link' : 'textMuted'}>{`${t('friends.entryHint')} ›`}</Text>
+        </Card>
         <SeasonCard />
         <RecentRooms />
       </View>

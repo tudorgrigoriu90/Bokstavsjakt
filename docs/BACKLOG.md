@@ -1469,7 +1469,7 @@
 ### BJ-223 · Friends list with invite notifications
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-214, BJ-232
 - **Requirements:** FR-084
 - **Labels:** backend, app · **Track:** DB+APP

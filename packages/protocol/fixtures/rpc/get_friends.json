@@ -1,0 +1,62 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "x": 1
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "friends": [
+          {
+            "userId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "nickname": "Alva",
+            "avatar": "fox",
+            "since": "2026-12-10T12:00:00.000Z"
+          }
+        ],
+        "incoming": [
+          {
+            "userId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "nickname": "Alva",
+            "avatar": "fox",
+            "createdAt": "2026-12-10T12:00:00.000Z"
+          }
+        ],
+        "outgoing": [],
+        "suggestions": [
+          {
+            "userId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "nickname": null,
+            "avatar": null,
+            "lastPlayedAt": "2026-12-10T12:00:00.000Z"
+          }
+        ]
+      },
+      {
+        "friends": [],
+        "incoming": [],
+        "outgoing": [],
+        "suggestions": []
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "friends": [
+          {
+            "userId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "nickname": "Alva",
+            "avatar": "fox"
+          }
+        ],
+        "incoming": [],
+        "outgoing": [],
+        "suggestions": []
+      }
+    ]
+  }
+}

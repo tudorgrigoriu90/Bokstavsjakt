@@ -1,0 +1,44 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "roomId": "c1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e"
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "invites": [
+          {
+            "roomId": "c1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "code": "ABCDEF",
+            "createdAt": "2026-12-10T12:00:00.000Z",
+            "userId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "nickname": "Alva",
+            "avatar": "fox"
+          }
+        ]
+      },
+      {
+        "invites": []
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "invites": [
+          {
+            "roomId": "c1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "code": "abc",
+            "createdAt": "2026-12-10T12:00:00.000Z",
+            "userId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+            "nickname": "Alva",
+            "avatar": "fox"
+          }
+        ]
+      }
+    ]
+  }
+}
