@@ -2,6 +2,15 @@ import type { LanguageDefinition, LanguageInput } from './languages';
 import { resolveLanguage } from './languages';
 
 const COMBINING_MARKS = /[̀-ͯ]/gu;
+/**
+ * Invisible format and control characters (BJ-385), mirrored exactly by SQL `bj.normalize`.
+ * Whitespace controls (tab, line breaks, U+0085) are not here: they collapse to one space.
+ */
+const INVISIBLE = new RegExp(
+  '[\\u0000-\\u0008\\u000E-\\u001F\\u007F-\\u0084\\u0086-\\u009F\\u00AD\\u0600-\\u0605\\u061C\\u06DD' +
+    '\\u070F\\u180E\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\u2066-\\u206F\\uFEFF\\uFFF9-\\uFFFB]',
+  'gu',
+);
 const WHITESPACE_RUN = /\s+/gu;
 const EDGE_NON_ALNUM = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 
@@ -22,13 +31,13 @@ function tidy(text: string): string {
  * form is only used for duplicate matching, the first-letter rule and dictionary lookups.
  *
  * Steps (pinned by `test-vectors/normalize.json`, mirrored by SQL in BJ-116):
- * NFC → locale lower-case → fold (language map, then strip U+0300–U+036F) → collapse whitespace
+ * NFC → drop invisible characters → locale lower-case → fold (language map, then strip U+0300–U+036F) → collapse whitespace
  * and trim → strip leading/trailing non-letters/digits → remove one leading article when a word
  * follows it, then tidy once more.
  */
 export function normalize(text: string, lang: LanguageInput): string {
   const def = resolveLanguage(lang);
-  const lowered = text.normalize('NFC').toLocaleLowerCase(def.locale);
+  const lowered = text.normalize('NFC').replace(INVISIBLE, '').toLocaleLowerCase(def.locale);
   const tidied = tidy(fold(lowered, def));
   const space = tidied.indexOf(' ');
   // `tidied` ends in a letter or digit, so whatever follows the article is never empty.

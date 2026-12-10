@@ -281,6 +281,22 @@
         "b": "Örebro"
       },
       "expected": true
+    },
+    {
+      "name": "BJ-385: Oslo / Os<ZWSP>lo same",
+      "input": {
+        "a": "Oslo",
+        "b": "Os\u200blo"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-385: Malmö / Mal<soft hyphen>mö same",
+      "input": {
+        "a": "Malmö",
+        "b": "Mal\u00admö"
+      },
+      "expected": true
     }
   ]
 }

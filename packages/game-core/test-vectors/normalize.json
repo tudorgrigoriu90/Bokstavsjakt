@@ -1,15 +1,47 @@
 {
-  "description": "normalize(text, language) for comparison only (PRD §6.5, BJ-105). Algorithm: 1) Unicode NFC, 2) lower-case with the language locale, 3) fold each code point through the language folding map, then drop any remaining combining mark U+0300–U+036F, 4) collapse every whitespace run to one space and trim, 5) strip leading and trailing characters that are not letters or digits (Unicode L/N), 6) if the text is '<article> <rest>' for one of the language's articles, keep only <rest> and repeat steps 4–5 once. Never-fold letters (sv: å ä ö) are absent from the folding map.",
+  "description": "normalize(text, language) for comparison only (PRD §6.5, BJ-105). Algorithm: 1) Unicode NFC, then remove invisible format and control characters (BJ-385: U+0001–0008, U+000E–001F, U+007F–0084, U+0086–009F, U+00AD, U+0600–0605, U+061C, U+06DD, U+070F, U+180E, U+200B–200F, U+202A–202E, U+2060–2064, U+2066–206F, U+FEFF, U+FFF9–FFFB; whitespace controls stay and collapse in step 4), 2) lower-case with the language locale, 3) fold each code point through the language folding map, then drop any remaining combining mark U+0300–U+036F, 4) collapse every whitespace run to one space and trim, 5) strip leading and trailing characters that are not letters or digits (Unicode L/N), 6) if the text is '<article> <rest>' for one of the language's articles, keep only <rest> and repeat steps 4–5 once. Never-fold letters (sv: å ä ö) are absent from the folding map.",
   "language": "sv",
   "cases": [
-    { "name": "upper-case Å is lower-cased, not folded", "input": "ÅSA", "expected": "åsa" },
-    { "name": "plain lower-casing", "input": "Göteborg", "expected": "göteborg" },
-    { "name": "Ö keeps its dots", "input": "Malmö", "expected": "malmö" },
-    { "name": "Ål stays ål", "input": "Ål", "expected": "ål" },
-    { "name": "Ä stays ä", "input": "ÄLG", "expected": "älg" },
-    { "name": "decomposed å (a + ring) composes and stays å", "input": "åmål", "expected": "åmål" },
-    { "name": "decomposed ö composes and stays ö", "input": "Örebro", "expected": "örebro" },
-    { "name": "trim surrounding spaces", "input": "  Lund  ", "expected": "lund" },
+    {
+      "name": "upper-case Å is lower-cased, not folded",
+      "input": "ÅSA",
+      "expected": "åsa"
+    },
+    {
+      "name": "plain lower-casing",
+      "input": "Göteborg",
+      "expected": "göteborg"
+    },
+    {
+      "name": "Ö keeps its dots",
+      "input": "Malmö",
+      "expected": "malmö"
+    },
+    {
+      "name": "Ål stays ål",
+      "input": "Ål",
+      "expected": "ål"
+    },
+    {
+      "name": "Ä stays ä",
+      "input": "ÄLG",
+      "expected": "älg"
+    },
+    {
+      "name": "decomposed å (a + ring) composes and stays å",
+      "input": "åmål",
+      "expected": "åmål"
+    },
+    {
+      "name": "decomposed ö composes and stays ö",
+      "input": "Örebro",
+      "expected": "örebro"
+    },
+    {
+      "name": "trim surrounding spaces",
+      "input": "  Lund  ",
+      "expected": "lund"
+    },
     {
       "name": "collapse internal whitespace",
       "input": "Los    Angeles",
@@ -25,42 +57,195 @@
       "input": " ¡Malmö!! ",
       "expected": "malmö"
     },
-    { "name": "strip quotes", "input": "\"Kiruna\"", "expected": "kiruna" },
-    { "name": "strip trailing period and emoji", "input": "Visby. 🎉", "expected": "visby" },
+    {
+      "name": "strip quotes",
+      "input": "\"Kiruna\"",
+      "expected": "kiruna"
+    },
+    {
+      "name": "strip trailing period and emoji",
+      "input": "Visby. 🎉",
+      "expected": "visby"
+    },
     {
       "name": "keep internal punctuation",
       "input": "St. Petersburg",
       "expected": "st. petersburg"
     },
-    { "name": "keep internal hyphen", "input": "Rock-n-roll", "expected": "rock-n-roll" },
-    { "name": "keep digits", "input": "7-Eleven", "expected": "7-eleven" },
-    { "name": "é folds to e", "input": "Café", "expected": "cafe" },
-    { "name": "è folds to e", "input": "Crème", "expected": "creme" },
-    { "name": "ü folds to u", "input": "München", "expected": "munchen" },
-    { "name": "ø folds to ö", "input": "Tromsø", "expected": "tromsö" },
-    { "name": "æ folds to ä", "input": "Ærø", "expected": "ärö" },
-    { "name": "ñ folds to n", "input": "España", "expected": "espana" },
-    { "name": "ç folds to c", "input": "Façade", "expected": "facade" },
-    { "name": "ß folds to ss", "input": "Straße", "expected": "strasse" },
-    { "name": "ł folds to l", "input": "Łódź", "expected": "lodz" },
-    { "name": "stray combining mark is dropped", "input": "q̃uiz", "expected": "quiz" },
-    { "name": "leading article en is removed", "input": "en älg", "expected": "älg" },
-    { "name": "leading article ett is removed", "input": "Ett äpple", "expected": "äpple" },
-    { "name": "leading article the is removed", "input": "The Beatles", "expected": "beatles" },
+    {
+      "name": "keep internal hyphen",
+      "input": "Rock-n-roll",
+      "expected": "rock-n-roll"
+    },
+    {
+      "name": "keep digits",
+      "input": "7-Eleven",
+      "expected": "7-eleven"
+    },
+    {
+      "name": "é folds to e",
+      "input": "Café",
+      "expected": "cafe"
+    },
+    {
+      "name": "è folds to e",
+      "input": "Crème",
+      "expected": "creme"
+    },
+    {
+      "name": "ü folds to u",
+      "input": "München",
+      "expected": "munchen"
+    },
+    {
+      "name": "ø folds to ö",
+      "input": "Tromsø",
+      "expected": "tromsö"
+    },
+    {
+      "name": "æ folds to ä",
+      "input": "Ærø",
+      "expected": "ärö"
+    },
+    {
+      "name": "ñ folds to n",
+      "input": "España",
+      "expected": "espana"
+    },
+    {
+      "name": "ç folds to c",
+      "input": "Façade",
+      "expected": "facade"
+    },
+    {
+      "name": "ß folds to ss",
+      "input": "Straße",
+      "expected": "strasse"
+    },
+    {
+      "name": "ł folds to l",
+      "input": "Łódź",
+      "expected": "lodz"
+    },
+    {
+      "name": "stray combining mark is dropped",
+      "input": "q̃uiz",
+      "expected": "quiz"
+    },
+    {
+      "name": "leading article en is removed",
+      "input": "en älg",
+      "expected": "älg"
+    },
+    {
+      "name": "leading article ett is removed",
+      "input": "Ett äpple",
+      "expected": "äpple"
+    },
+    {
+      "name": "leading article the is removed",
+      "input": "The Beatles",
+      "expected": "beatles"
+    },
     {
       "name": "article removal re-strips punctuation",
       "input": "the 'Smiths'",
       "expected": "smiths"
     },
-    { "name": "only one article is removed", "input": "en ett", "expected": "ett" },
-    { "name": "word starting with en is unchanged", "input": "Enköping", "expected": "enköping" },
-    { "name": "word starting with ett is unchanged", "input": "Ettan", "expected": "ettan" },
-    { "name": "article alone is kept", "input": "En", "expected": "en" },
-    { "name": "article followed by punctuation only is kept", "input": "en !", "expected": "en" },
-    { "name": "article inside the text is kept", "input": "Peter en", "expected": "peter en" },
-    { "name": "non-article short word kept", "input": "an apple", "expected": "an apple" },
-    { "name": "empty string", "input": "", "expected": "" },
-    { "name": "whitespace only", "input": "   ", "expected": "" },
-    { "name": "punctuation only", "input": "?!.", "expected": "" }
+    {
+      "name": "only one article is removed",
+      "input": "en ett",
+      "expected": "ett"
+    },
+    {
+      "name": "word starting with en is unchanged",
+      "input": "Enköping",
+      "expected": "enköping"
+    },
+    {
+      "name": "word starting with ett is unchanged",
+      "input": "Ettan",
+      "expected": "ettan"
+    },
+    {
+      "name": "article alone is kept",
+      "input": "En",
+      "expected": "en"
+    },
+    {
+      "name": "article followed by punctuation only is kept",
+      "input": "en !",
+      "expected": "en"
+    },
+    {
+      "name": "article inside the text is kept",
+      "input": "Peter en",
+      "expected": "peter en"
+    },
+    {
+      "name": "non-article short word kept",
+      "input": "an apple",
+      "expected": "an apple"
+    },
+    {
+      "name": "empty string",
+      "input": "",
+      "expected": ""
+    },
+    {
+      "name": "whitespace only",
+      "input": "   ",
+      "expected": ""
+    },
+    {
+      "name": "punctuation only",
+      "input": "?!.",
+      "expected": ""
+    },
+    {
+      "name": "BJ-385: zero-width space is removed",
+      "input": "Os\u200blo",
+      "expected": "oslo"
+    },
+    {
+      "name": "BJ-385: zero-width joiner is removed",
+      "input": "Os\u200dlo",
+      "expected": "oslo"
+    },
+    {
+      "name": "BJ-385: soft hyphen is removed",
+      "input": "Os\u00adlo",
+      "expected": "oslo"
+    },
+    {
+      "name": "BJ-385: word joiner and BOM are removed",
+      "input": "\ufeffOs\u2060lo",
+      "expected": "oslo"
+    },
+    {
+      "name": "BJ-385: bidi override is removed",
+      "input": "\u202eOslo\u202c",
+      "expected": "oslo"
+    },
+    {
+      "name": "BJ-385: a control character is removed",
+      "input": "Os\u0007lo",
+      "expected": "oslo"
+    },
+    {
+      "name": "BJ-385: a tab is still a space",
+      "input": "New\tYork",
+      "expected": "new york"
+    },
+    {
+      "name": "BJ-385: invisible next to a space does not double it",
+      "input": "New \u200bYork",
+      "expected": "new york"
+    },
+    {
+      "name": "BJ-385: invisible-only answer is empty",
+      "input": "\u200b\u200d\u00ad",
+      "expected": ""
+    }
   ]
 }

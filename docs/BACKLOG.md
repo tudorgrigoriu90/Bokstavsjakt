@@ -3043,7 +3043,7 @@
 ### BJ-385 · Invisible characters cannot dodge duplicate detection
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-042
 - **Labels:** audit (CORE-2) · **Track:** CORE+DB
