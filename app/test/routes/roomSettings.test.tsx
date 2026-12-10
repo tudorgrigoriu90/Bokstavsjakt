@@ -49,6 +49,21 @@ afterEach(() => {
 });
 
 describe('Room settings edit (BJ-158)', () => {
+  it('offers no password in a public room (BJ-383)', async () => {
+    const base = lobby();
+    fakeSupabase({});
+    await open({ ...base, room: { ...base.room, isPublic: true } });
+    await screen.findByRole('header', { name: 'Rummets inställningar' });
+    expect(screen.queryByRole('switch', { name: 'Lösenord' })).toBeNull();
+  });
+
+  it('offers the password in a private room', async () => {
+    fakeSupabase({});
+    await open(lobby());
+    await screen.findByRole('header', { name: 'Rummets inställningar' });
+    expect(screen.getByRole('switch', { name: 'Lösenord' })).toBeOnTheScreen();
+  });
+
   it('loads the room settings and saves them with update_room_settings', async () => {
     const base = lobby();
     const saved = { ...base, room: { ...base.room, stateVersion: base.room.stateVersion + 1 } };

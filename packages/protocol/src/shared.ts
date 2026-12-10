@@ -169,6 +169,8 @@ const RoomInfoSchema = z.strictObject({
   totalRounds: z.int().min(MIN_ROUNDS).max(MAX_ROUNDS),
   deadlineAt: TimestampSchema.nullable(),
   hostIsPro: z.boolean(),
+  /** Protocol 16 (BJ-383): a public room (Snabbspel). Optional: older servers do not send it. */
+  isPublic: z.boolean().optional(),
 });
 
 export const RoomSnapshotSchema = z.strictObject({

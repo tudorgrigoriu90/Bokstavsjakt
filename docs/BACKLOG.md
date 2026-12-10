@@ -3015,7 +3015,7 @@
 ### BJ-383 · Players can see that a room is public
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-160
 - **Requirements:** FR-150
 - **Labels:** audit (REV-8) · **Track:** DB+APP+CORE

@@ -99,6 +99,17 @@ describe('Lobby (BJ-158)', () => {
     expect(screen.getByRole('button', { name: 'Starta' })).toBeEnabled();
   });
 
+  it('labels a public room (BJ-383) and says nothing for a private one', async () => {
+    const base = lobby();
+    await open({ ...base, room: { ...base.room, isPublic: true } });
+    expect(screen.getByText('Offentligt rum')).toBeOnTheScreen();
+  });
+
+  it('shows no public label for a private room', async () => {
+    await open(lobby());
+    expect(screen.queryByText('Offentligt rum')).toBeNull();
+  });
+
   it('starts the game for the host', async () => {
     const started = stateSnapshot('LETTER_REVEAL', { room: { stateVersion: 99 } });
     const { rpc } = await open(lobby(), { start_game: () => started });

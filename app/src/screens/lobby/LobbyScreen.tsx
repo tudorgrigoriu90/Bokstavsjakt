@@ -196,6 +196,7 @@ export function LobbyScreen({ data, reconnecting = false }: LobbyScreenProps) {
         <Text color="textMuted">{summary}</Text>
       )}
       <RoomCountry language={room.settings.language} />
+      {room.isPublic === true ? <Text color="textMuted">{t('lobby.public')}</Text> : null}
       <Text variant="h3" accessibilityRole="header">
         {t('lobby.players', { count: players.length, max: room.settings.maxPlayers })}
       </Text>

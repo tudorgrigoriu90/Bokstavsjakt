@@ -374,6 +374,7 @@ export const en: Dictionary = {
   },
   lobby: {
     title: 'Room',
+    public: 'Public room',
     shareHint: 'Share the code or the link',
     share: 'Share',
     shareMessage: 'Play Kubi with me! Code {code}: {url}',

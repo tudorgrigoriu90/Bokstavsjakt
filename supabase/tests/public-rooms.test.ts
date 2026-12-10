@@ -89,6 +89,7 @@ describe('Snabbspel matchmaking (BJ-160 AC3)', () => {
       [snap.room.id],
     );
     expect(row).toEqual([{ is_public: true, password_hash: null }]);
+    expect((snap as unknown as { room: { isPublic: boolean } }).room.isPublic).toBe(true); // BJ-383
   });
 
   it('joins the fullest open public room with space, in the same language', async () => {

@@ -134,7 +134,9 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const ent = useEntitlements();
   const adult = useAgeConfirmed();
   // Free text can be switched off for everyone without a release (BJ-331); the server agrees.
-  const freeChat = useFeatureFlag('freeTextChat');
+  // A public room (BJ-383) never has a password or free chat: the server refuses both there.
+  const isPublic = loadedFrom?.room.isPublic === true;
+  const freeChat = useFeatureFlag('freeTextChat') && !isPublic;
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [lettersOpen, setLettersOpen] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -380,38 +382,44 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
             value={settings.lateJoinScore}
             onChange={(lateJoinScore) => update({ lateJoinScore })}
           />
-          <ToggleRow
-            label={t('createRoom.password')}
-            value={draft.passwordOn}
-            onChange={(passwordOn) => {
-              draft.setPassword({ passwordOn });
-              setErrors({});
-            }}
-          />
-          {draft.passwordOn ? (
-            <View style={{ gap: spacing.xs }}>
-              <TextField
+          {isPublic ? null : (
+            <>
+              <ToggleRow
                 label={t('createRoom.password')}
-                value={draft.password}
-                onChangeText={(password) => {
-                  draft.setPassword({ password });
+                value={draft.passwordOn}
+                onChange={(passwordOn) => {
+                  draft.setPassword({ passwordOn });
                   setErrors({});
                 }}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoCorrect={false}
-                maxLength={12}
-                hint={t('createRoom.passwordHelp')}
-                testID="password-field"
               />
-              <Button
-                variant="link"
-                label={showPassword ? t('createRoom.hidePassword') : t('createRoom.showPassword')}
-                onPress={() => setShowPassword((v) => !v)}
-              />
-              {fieldError('password')}
-            </View>
-          ) : null}
+              {draft.passwordOn ? (
+                <View style={{ gap: spacing.xs }}>
+                  <TextField
+                    label={t('createRoom.password')}
+                    value={draft.password}
+                    onChangeText={(password) => {
+                      draft.setPassword({ password });
+                      setErrors({});
+                    }}
+                    secureTextEntry={!showPassword}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    maxLength={12}
+                    hint={t('createRoom.passwordHelp')}
+                    testID="password-field"
+                  />
+                  <Button
+                    variant="link"
+                    label={
+                      showPassword ? t('createRoom.hidePassword') : t('createRoom.showPassword')
+                    }
+                    onPress={() => setShowPassword((v) => !v)}
+                  />
+                  {fieldError('password')}
+                </View>
+              ) : null}
+            </>
+          )}
           {fieldError('form')}
         </View>
       </Screen>

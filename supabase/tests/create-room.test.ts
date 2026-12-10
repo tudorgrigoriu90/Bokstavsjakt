@@ -27,6 +27,7 @@ interface Snapshot {
     totalRounds: number;
     deadlineAt: string | null;
     hostIsPro: boolean;
+    isPublic: boolean;
   };
   players: Record<string, unknown>[];
   round: unknown;
@@ -61,6 +62,7 @@ describe('create_room', () => {
       totalRounds: 5,
       deadlineAt: null,
       hostIsPro: false,
+      isPublic: false,
     });
     expect(s.room.settings).toEqual({
       language: 'sv',

@@ -377,6 +377,7 @@ export const sv = {
   },
   lobby: {
     title: 'Rummet',
+    public: 'Offentligt rum',
     shareHint: 'Dela koden eller länken',
     share: 'Dela',
     shareMessage: 'Spela Kubi med mig! Kod {code}: {url}',

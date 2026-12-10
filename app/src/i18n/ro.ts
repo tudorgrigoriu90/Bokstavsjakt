@@ -210,6 +210,7 @@ export const ro: Dictionary = {
   },
   lobby: {
     title: 'Camera',
+    public: 'Cameră publică',
     shareHint: 'Trimite codul sau linkul',
     share: 'Distribuie',
     shareMessage: 'Joacă Kubi cu mine! Cod {code}: {url}',

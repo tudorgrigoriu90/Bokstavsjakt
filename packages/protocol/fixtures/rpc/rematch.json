@@ -96,7 +96,8 @@
           "currentRound": 0,
           "totalRounds": 5,
           "deadlineAt": null,
-          "hostIsPro": false
+          "hostIsPro": false,
+          "isPublic": false
         },
         "players": [
           {
@@ -211,7 +212,8 @@
           "currentRound": 2,
           "totalRounds": 5,
           "deadlineAt": "2026-12-01T18:01:30.000+00:00",
-          "hostIsPro": false
+          "hostIsPro": false,
+          "isPublic": false
         },
         "players": [
           {
@@ -362,7 +364,8 @@
           "currentRound": 2,
           "totalRounds": 5,
           "deadlineAt": "2026-12-01T18:01:30.000+00:00",
-          "hostIsPro": false
+          "hostIsPro": false,
+          "isPublic": false
         },
         "players": [
           {
@@ -507,7 +510,8 @@
           "currentRound": 2,
           "totalRounds": 5,
           "deadlineAt": "2026-12-01T18:01:30.000+00:00",
-          "hostIsPro": false
+          "hostIsPro": false,
+          "isPublic": false
         },
         "players": [
           {
@@ -658,7 +662,8 @@
           "currentRound": 0,
           "totalRounds": 5,
           "deadlineAt": null,
-          "hostIsPro": false
+          "hostIsPro": false,
+          "isPublic": false
         },
         "players": [
           {

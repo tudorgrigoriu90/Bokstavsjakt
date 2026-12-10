@@ -10,16 +10,16 @@ describe('safeParseTolerant (BJ-379)', () => {
     const data = snapshotFixture();
     const room = data.room as Record<string, unknown>;
     data.futureField = 1;
-    room.isPublic = true;
+    room.somethingNew = true;
     (room.settings as Record<string, unknown>).newSetting = 'x';
     const strict = RPC.get_room_snapshot.response.safeParse(data);
     expect(strict.success).toBe(false);
     const r = safeParseTolerant(RPC.get_room_snapshot.response, data);
     expect(r.success).toBe(true);
     expect(r.success && 'futureField' in r.data).toBe(false);
-    expect(r.success && 'isPublic' in r.data.room).toBe(false);
+    expect(r.success && 'somethingNew' in r.data.room).toBe(false);
     // The input is not changed.
-    expect(room.isPublic).toBe(true);
+    expect(room.somethingNew).toBe(true);
   });
 
   it('still fails when a required key is missing, even with unknown keys around', () => {

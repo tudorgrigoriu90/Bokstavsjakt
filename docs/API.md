@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 15` (15: report taps stored at once)
+`PROTOCOL_VERSION = 16` (16: `RoomInfo.isPublic`)
 
 Version history:
 
@@ -38,6 +38,8 @@ Version history:
   `friend_limit`; `export_my_data` adds `friends` and `roomInvites`.
 - 14 (BJ-241): `set_push_token` (opt-in invite pushes); `export_my_data` adds `pushToken`.
 - 15 (BJ-375): `set_report` (each report tap is stored at once; "Klar" only says done).
+- 16 (BJ-383): `RoomInfo.isPublic` (optional for older servers): the lobby labels a public room
+  and hides the password and free-chat settings the server refuses there.
 
 ## 1. Conventions
 
@@ -141,6 +143,7 @@ interface RoomSnapshot {
     totalRounds: number;
     deadlineAt: string | null;
     hostIsPro: boolean;
+    isPublic?: boolean; // protocol 16 (BJ-383): a public room (Snabbspel)
   };
   players: PlayerView[];
   round: RoundView | null;
