@@ -3313,7 +3313,7 @@
 ### BJ-401 · Review groups are computed once per category
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-PERF-1
 - **Labels:** audit (DB-9, F2) · **Track:** DB

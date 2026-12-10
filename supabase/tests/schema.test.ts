@@ -52,6 +52,7 @@ const TABLES = [
   'rate_limit_events',
   'request_counts',
   'review_done',
+  'review_group_cache',
   'room_invites',
   'room_players',
   'rooms',
