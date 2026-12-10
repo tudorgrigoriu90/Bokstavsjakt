@@ -3029,7 +3029,7 @@
 ### BJ-384 · Turning consent off is never undone by the server copy
 
 - **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-006, NFR-PRIV-2
 - **Labels:** audit (APP-6) · **Track:** APP

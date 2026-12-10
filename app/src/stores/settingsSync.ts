@@ -17,6 +17,9 @@ export type ServerSettings = NonNullable<RpcRequest<'update_profile'>['settings'
  *   locally; otherwise the local settings are uploaded.
  * - Every later change is uploaded via `update_profile`, debounced. Failures are silent and
  *   retried with the next change or the next app start: settings always work locally.
+ * - BJ-384 (GDPR): a local change not yet uploaded (`unsyncedChanges`) wins over the server copy
+ *   at the next start, and the server copy never raises analytics consent from off or unanswered
+ *   to on.
  * - Stored server JSON is validated field by field; malformed fields are ignored.
  */
 export function toServerSettings(s: SettingsData): ServerSettings {
@@ -69,10 +72,19 @@ export function startSettingsSync({
 }: SettingsSyncOptions = {}): () => void {
   let timer: ReturnType<typeof setTimeout> | null = null;
   let applyingServer = false;
+  /** Bumped on every local change, so an upload only clears the flag if nothing changed since. */
+  let changes = 0;
 
   const upload = () => {
     if (useSession.getState().status !== 'ready') return;
-    push(toServerSettings(useSettings.getState())).catch(() => undefined);
+    const sent = changes;
+    push(toServerSettings(useSettings.getState()))
+      .then(() => {
+        if (sent === changes && useSettings.getState().unsyncedChanges) {
+          useSettings.setState({ unsyncedChanges: false });
+        }
+      })
+      .catch(() => undefined);
   };
   const schedule = () => {
     if (timer) clearTimeout(timer);
@@ -85,7 +97,13 @@ export function startSettingsSync({
   const onReady = () => {
     const server = useSession.getState().profile?.settings ?? {};
     const fromServer = settingsFromServer(server);
-    if (Object.keys(fromServer).length > 0) {
+    const local = useSettings.getState();
+    if (fromServer.analyticsConsent === true && local.analyticsConsent !== true) {
+      delete fromServer.analyticsConsent;
+    }
+    if (local.unsyncedChanges) {
+      upload();
+    } else if (Object.keys(fromServer).length > 0) {
       applyingServer = true;
       useSettings.getState().update(fromServer);
       applyingServer = false;
@@ -98,8 +116,15 @@ export function startSettingsSync({
   const unsubSession = useSession.subscribe((state, prev) => {
     if (state.status === 'ready' && prev.status !== 'ready') onReady();
   });
-  const unsubSettings = useSettings.subscribe(() => {
-    if (!applyingServer) schedule();
+  const unsubSettings = useSettings.subscribe((state, prev) => {
+    if (applyingServer) return;
+    const changed = (Object.keys(prev) as (keyof typeof prev)[]).some(
+      (key) => key !== 'unsyncedChanges' && state[key] !== prev[key],
+    );
+    if (!changed) return;
+    changes += 1;
+    if (!state.unsyncedChanges) useSettings.setState({ unsyncedChanges: true });
+    schedule();
   });
 
   return () => {

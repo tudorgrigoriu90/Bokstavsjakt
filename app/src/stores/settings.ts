@@ -56,6 +56,11 @@ export interface SettingsData {
    * this device), never synced to the server copy.
    */
   invitePush: boolean;
+  /**
+   * A local change not yet uploaded to the server copy (BJ-384): it wins over the server copy at
+   * the next start, so a withdrawn consent is never undone by a failed upload.
+   */
+  unsyncedChanges: boolean;
 }
 
 /**
@@ -86,6 +91,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   analyticsConsent: null,
   friendsLeaderboard: false,
   invitePush: false,
+  unsyncedChanges: false,
 };
 
 const DATA_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof SettingsData)[];

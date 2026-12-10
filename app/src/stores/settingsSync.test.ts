@@ -136,3 +136,72 @@ describe('startSettingsSync', () => {
     stop();
   });
 });
+
+describe('consent is never undone by the server copy (BJ-384)', () => {
+  it('a stored server "yes" never raises local consent from off or unanswered', () => {
+    useSettings.setState({ analyticsConsent: false });
+    ready({ analyticsConsent: true, sound: false });
+    const stop = startSettingsSync({ push: jest.fn().mockResolvedValue(undefined) });
+    expect(useSettings.getState()).toMatchObject({ analyticsConsent: false, sound: false });
+    stop();
+    resetStores();
+    ready({ analyticsConsent: true });
+    const stop2 = startSettingsSync({ push: jest.fn().mockResolvedValue(undefined) });
+    expect(useSettings.getState().analyticsConsent).toBeNull();
+    stop2();
+  });
+
+  it('a stored server "no" still lowers local consent', () => {
+    useSettings.setState({ analyticsConsent: true });
+    ready({ analyticsConsent: false });
+    const stop = startSettingsSync({ push: jest.fn().mockResolvedValue(undefined) });
+    expect(useSettings.getState().analyticsConsent).toBe(false);
+    stop();
+  });
+
+  it('consent off, upload fails, restart: the local change wins and is uploaded', async () => {
+    useSettings.setState({ analyticsConsent: true });
+    useSession.setState({ status: 'ready', profile: testProfile({ settings: {} }) });
+    const failing = jest.fn().mockRejectedValue(new Error('offline'));
+    const stop = startSettingsSync({ push: failing, debounceMs: 10 });
+    failing.mockClear();
+    useSettings.getState().update({ analyticsConsent: false, sound: false });
+    jest.advanceTimersByTime(10);
+    await act(() => Promise.resolve());
+    expect(failing).toHaveBeenCalledTimes(1);
+    stop();
+    expect(useSettings.getState().unsyncedChanges).toBe(true);
+
+    // Next start: the server still has the old copy, the device kept the unsent change.
+    useSession.setState({ status: 'loading' });
+    const push = jest.fn().mockResolvedValue(undefined);
+    const stop2 = startSettingsSync({ push, debounceMs: 10 });
+    await act(() => ready({ analyticsConsent: true, sound: true }));
+    expect(useSettings.getState()).toMatchObject({ analyticsConsent: false, sound: false });
+    expect(push).toHaveBeenCalledWith(
+      expect.objectContaining({ analyticsConsent: false, sound: false }),
+    );
+    await act(() => Promise.resolve());
+    expect(useSettings.getState().unsyncedChanges).toBe(false);
+    stop2();
+  });
+
+  it('a change made while an upload is in flight stays unsynced', async () => {
+    let finish: () => void = () => undefined;
+    const push = jest.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    useSession.setState({ status: 'ready', profile: testProfile({ settings: {} }) });
+    const stop = startSettingsSync({ push, debounceMs: 10 });
+    useSettings.getState().update({ sound: false });
+    jest.advanceTimersByTime(10);
+    useSettings.getState().update({ music: true });
+    finish();
+    await act(() => Promise.resolve());
+    expect(useSettings.getState().unsyncedChanges).toBe(true);
+    stop();
+  });
+});
