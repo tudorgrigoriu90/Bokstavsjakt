@@ -3000,7 +3000,7 @@
 ### BJ-382 · Snabbspel cannot be captured by a host who never starts
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-160
 - **Requirements:** FR-150
 - **Labels:** audit (REV-5) · **Track:** DB
