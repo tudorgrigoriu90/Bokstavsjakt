@@ -61,13 +61,14 @@ export function resetAccountStores(): void {
  */
 export async function wipeLocalData(): Promise<void> {
   for (const reset of PLAYER_STORES) reset();
+  // Idle first, so the auth watcher (BJ-398) does not sign straight in again on SIGNED_OUT.
+  resetSession();
   try {
     // The auth user is already gone on the server; this only forgets the token on the phone.
     await getSupabase().auth.signOut({ scope: 'local' });
   } catch {
     // AsyncStorage.clear() below removes the token anyway.
   }
-  resetSession();
   await AsyncStorage.clear();
 }
 

@@ -99,6 +99,24 @@ export function useAgeConfirmed(): boolean {
   return useSession(isAgeConfirmed);
 }
 
+/**
+ * BJ-398: a session that dies while the app runs (token revoked, refresh failed: Supabase then
+ * emits SIGNED_OUT) is replaced by a new sign-in and the profile is loaded again, instead of
+ * every later call failing with not_authenticated. A deliberate reset (`resetSession`, used by
+ * "Radera mina data" before it signs out) leaves the store idle, so it is not undone here.
+ * Returns the unsubscribe function.
+ */
+export function watchAuth(): () => void {
+  const { data } = getSupabase().auth.onAuthStateChange((event) => {
+    if (event !== 'SIGNED_OUT') return;
+    const { status } = useSession.getState();
+    if (status === 'idle') return;
+    resetSession();
+    void useSession.getState().bootstrap();
+  });
+  return () => data.subscription.unsubscribe();
+}
+
 /** Forgets the signed-in player (after "Radera mina data"); the next bootstrap signs in anew. */
 export function resetSession(): void {
   clearRetry();

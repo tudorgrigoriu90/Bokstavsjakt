@@ -65,7 +65,10 @@ export interface FakeSupabase {
     linkIdentity: jest.Mock;
     signInWithOAuth: jest.Mock;
     exchangeCodeForSession: jest.Mock;
+    onAuthStateChange: jest.Mock;
   };
+  /** Emits an auth event to the `onAuthStateChange` listeners (BJ-398). */
+  emitAuth: (event: string, session?: { user: { id: string } } | null) => void;
 }
 
 export const TEST_USER_ID = '00000000-0000-4000-8000-000000000001';
@@ -99,7 +102,12 @@ export function fakeSupabase(
     }
   });
   const user = { id: TEST_USER_ID };
+  const listeners = new Set<(event: string, session: unknown) => void>();
   const auth = {
+    onAuthStateChange: jest.fn((fn: (event: string, session: unknown) => void) => {
+      listeners.add(fn);
+      return { data: { subscription: { unsubscribe: () => listeners.delete(fn) } } };
+    }),
     getSession: jest.fn(async () => ({
       data: { session: opts.session ? { user } : null },
       error: null,
@@ -121,5 +129,8 @@ export function fakeSupabase(
   };
   const client = { rpc, auth } as unknown as SupabaseClient;
   setSupabaseForTests(client);
-  return { client, rpc, auth };
+  const emitAuth = (event: string, session: { user: { id: string } } | null = null) => {
+    for (const fn of [...listeners]) fn(event, session);
+  };
+  return { client, rpc, auth, emitAuth };
 }

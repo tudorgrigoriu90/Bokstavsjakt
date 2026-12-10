@@ -3254,7 +3254,7 @@
 ### BJ-398 · A dead session is noticed and recovered
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-003
 - **Labels:** audit (APP-12) · **Track:** APP

@@ -1,6 +1,6 @@
 import { fakeSupabase, resetStores, rpcFailure, testProfile, TEST_USER_ID } from '../../test/utils';
 import { backoffDelay } from '../lib/backoff';
-import { useSession } from './session';
+import { resetSession, useSession, watchAuth } from './session';
 
 afterEach(() => {
   resetStores();
@@ -103,6 +103,42 @@ describe('session bootstrap (BJ-130)', () => {
   it('setProfile replaces the profile', () => {
     useSession.getState().setProfile(testProfile({ nickname: 'Åsa' }));
     expect(useSession.getState().profile?.nickname).toBe('Åsa');
+  });
+});
+
+describe('dead session (BJ-398)', () => {
+  const flush = () => new Promise((r) => setImmediate(r));
+
+  it('signs in again and reloads the profile when the session is lost', async () => {
+    const fake = fakeSupabase({ ensure_profile: () => testProfile({ nickname: 'Ny' }) });
+    await useSession.getState().bootstrap();
+    const stop = watchAuth();
+    fake.emitAuth('TOKEN_REFRESHED', { user: { id: TEST_USER_ID } });
+    await flush();
+    expect(fake.auth.signInAnonymously).toHaveBeenCalledTimes(1);
+    // A revoked token or a failed refresh ends in SIGNED_OUT.
+    fake.emitAuth('SIGNED_OUT');
+    await flush();
+    await flush();
+    expect(fake.auth.signInAnonymously).toHaveBeenCalledTimes(2);
+    expect(fake.rpc.mock.calls.filter((c) => c[0] === 'ensure_profile')).toHaveLength(2);
+    expect(useSession.getState()).toMatchObject({ status: 'ready', profile: { nickname: 'Ny' } });
+    stop();
+    fake.emitAuth('SIGNED_OUT');
+    await flush();
+    expect(fake.auth.signInAnonymously).toHaveBeenCalledTimes(2);
+  });
+
+  it('a deliberate reset (delete my data) is not undone', async () => {
+    const fake = fakeSupabase({ ensure_profile: () => testProfile() });
+    await useSession.getState().bootstrap();
+    const stop = watchAuth();
+    resetSession();
+    fake.emitAuth('SIGNED_OUT');
+    await flush();
+    expect(fake.auth.signInAnonymously).toHaveBeenCalledTimes(1);
+    expect(useSession.getState().status).toBe('idle');
+    stop();
   });
 });
 

@@ -7,7 +7,7 @@ import { APP_NAME } from '../../config/brand';
 import { useT } from '../../i18n';
 import { SoloScreen } from '../solo/SoloScreen';
 import { useStoresHydrated } from '../../stores/hydration';
-import { useSession } from '../../stores/session';
+import { useSession, watchAuth } from '../../stores/session';
 import { useTheme } from '../../theme/useTheme';
 
 /**
@@ -27,6 +27,8 @@ export function SessionGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (useSession.getState().status === 'idle') void bootstrap();
   }, [bootstrap]);
+  // A session that dies later is replaced (BJ-398).
+  useEffect(() => watchAuth(), []);
 
   if (status === 'ready' && hydrated) return <>{children}</>;
   if (status === 'offline' && solo) return <SoloScreen onExit={() => setSolo(false)} />;
