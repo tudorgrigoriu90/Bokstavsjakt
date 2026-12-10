@@ -8,7 +8,7 @@
 1. Work **one story per push**, in dependency order (see the [Phase summary](#phase-summary), which lists keys in an order where every story comes after its dependencies). A story is _Ready_ when its dependencies are DONE, its criteria are testable, a wireframe exists for UI stories (BJ-122) and no licence/cost question is open (PRD §14.6).
 2. **Tests first** (PRD §14.1): turn each acceptance criterion into a failing test, then implement. The "Tests (write first)" line says where those tests live.
 3. The commit subject starts with the key (`BJ-150: …`). The same push sets the story's **Status** (`TODO → DONE`, or `BLOCKED (reason)`).
-4. New work gets the next free key (currently **BJ-411**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
+4. New work gets the next free key (currently **BJ-412**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
 5. Error codes in criteria are the exact strings of `docs/API.md` §5 (e.g. `pro_required`, `room_full`, `wrong_password`, `rate_limited`, `invalid_settings`, `not_host`, `too_late`, `custom_category_limit`, `set_limit`, `pack_required`).
 6. **Definition of Done** for every story is PRD §14.7 (all criteria true and tested, coverage thresholds hold, docs updated, no warnings, no secrets, cost invariant, backlog updated, clean tree) plus the §14.13 invariants.
 
@@ -52,7 +52,7 @@
 | [BJ-E17](#bj-e17--localisation)                                | Localisation                                  | v2            | 1       | 5   | FR-161, FR-162                                                                                                                 |
 | [BJ-E18](#bj-e18--release-and-store)                           | Release and store                             | MVP           | 9       | 11  | FR-095, FR-140, FR-160                                                                                                         |
 | [BJ-E19](#bj-e19--quality-and-nfr-verification)                | Quality and NFR verification                  | MVP           | 15      | 28  | FR-025, FR-029, FR-080                                                                                                         |
-| [BJ-E23](#bj-e23--audit-remediation)                           | Audit remediation                             | MVP           | 41      | 84  | FR-033, FR-041, NFR-REL-1                                                                                                      |
+| [BJ-E23](#bj-e23--audit-remediation)                           | Audit remediation                             | MVP           | 42      | 86  | FR-033, FR-041, NFR-REL-1                                                                                                      |
 
 ---
 
@@ -3409,6 +3409,22 @@
   5. `ownsProduct('club')` reads the club entitlement.
   6. The `/public` accessibility audit runs with the flag on; the kicked-player test really kicks.
 - **Tests (write first):** One test per item.
+- **Definition of Done:** §14.7
+
+### BJ-411 · Invite links ready for our own domain, with a domain test
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-141
+- **Requirements:** FR-011
+- **Labels:** audit (PROD-2, OQ-91) · **Track:** ORCH
+- **Description:** As the owner, I want everything ready for the domain I will buy before production (decision 2026-12-10), so switching is one command, and production readiness includes the domain and a test of it.
+- **Acceptance criteria:**
+  1. `node scripts/link-domain.mjs --set <domain>` moves the Android intent filter (`/r`, autoVerify), iOS associated domain, `extra.pagesDomain` / `pagesBaseUrl` and `web/CNAME` to the domain; the Pages workflow builds the web game for `/play` when `web/CNAME` exists.
+  2. `npm run verify` checks that these settings agree (`check:links`).
+  3. `npm run check:domain` tests the live domain: `assetlinks.json` as JSON without redirect with the package and a real SHA-256 fingerprint, and the join fallback, privacy pages and web game answer.
+  4. `docs/RELEASE.md` makes the own domain and a passing domain test a production-readiness check; `docs/runbooks/own-domain.md` lists the owner's steps.
+- **Tests (write first):** `scripts/__tests__/link-domain.test.mjs` (config, switch, consistency, live test with a fake fetch).
 - **Definition of Done:** §14.7
 
 ---

@@ -6,15 +6,15 @@ it unblocks. Code work is in `docs/BACKLOG.md` (epic BJ-E23); decisions are in
 
 ## Before the first closed test
 
-| #   | Task                                                                                                                   | Why / unblocks                                                                                  |
-| --- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1   | Play a full game on two real phones (Android + Android or web) and note anything odd.                                  | PROD-1 / G2: no device has run a full game yet.                                                 |
-| 2   | Decide the invite-link domain: free GitHub user site (`<user>.github.io`) or a bought domain.                          | OQ-91 / PROD-2: links open the app on Android only with `assetlinks.json` on a site we control. |
-| 3   | Add the GitHub Actions secrets (Supabase URL, service key, access token, keystore).                                    | BJ-124, OPS-5, H2: CI deploys, monitoring jobs and migrations need them.                        |
-| 4   | Create Sentry and PostHog projects (EU) and add their public keys, or decide to launch without them.                   | Crash reports and analytics; both stay off under 13 (OQ-87).                                    |
-| 5   | Confirm the Expo push service as a processor, add the EAS `projectId`, then deploy `push-sender` and set `pushSender`. | OQ-84: friend-invite pushes.                                                                    |
-| 6   | Read the Swedish copy once and mark what sounds wrong.                                                                 | BJ-330.                                                                                         |
-| 7   | Recruit closed testers (Play needs 12 for 14 days for new personal accounts).                                          | BJ-303.                                                                                         |
+| #   | Task                                                                                                                            | Why / unblocks                                                                                 |
+| --- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 1   | Play a full game on two real phones (Android + Android or web) and note anything odd.                                           | PROD-1 / G2: no device has run a full game yet.                                                |
+| 2   | Buy the domain before production, point it at GitHub Pages and fill in the Play signing fingerprint; the domain test must pass. | OQ-91 decided: own domain. Steps in `docs/runbooks/own-domain.md`; `docs/RELEASE.md` check 16. |
+| 3   | Add the GitHub Actions secrets (Supabase URL, service key, access token, keystore).                                             | BJ-124, OPS-5, H2: CI deploys, monitoring jobs and migrations need them.                       |
+| 4   | Create Sentry and PostHog projects (EU) and add their public keys, or decide to launch without them.                            | Crash reports and analytics; both stay off under 13 (OQ-87).                                   |
+| 5   | Confirm the Expo push service as a processor, add the EAS `projectId`, then deploy `push-sender` and set `pushSender`.          | OQ-84: friend-invite pushes.                                                                   |
+| 6   | Read the Swedish copy once and mark what sounds wrong.                                                                          | BJ-330.                                                                                        |
+| 7   | Recruit closed testers (Play needs 12 for 14 days for new personal accounts).                                                   | BJ-303.                                                                                        |
 
 ## Before the store release
 

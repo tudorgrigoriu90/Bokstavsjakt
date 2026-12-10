@@ -43,7 +43,8 @@ jobs:
       - name: Build the browser game (Expo web) for /play/
         working-directory: app
         env:
-          EXPO_WEB_BASE_URL: /${{ github.event.repository.name }}/play
+          # Own domain (web/CNAME, BJ-411): the site is at the root, so the game is at /play.
+          EXPO_WEB_BASE_URL: ${{ hashFiles('web/CNAME') != '' && '/play' || format('/{0}/play', github.event.repository.name) }}
           EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL || 'https://pumdkeykuzzxyunorqhf.supabase.co' }}
           EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_TuA6T7T4vyYh3DONR7HL-g_oTOapIW3' }}
         run: npx expo export --platform web --output-dir ../_site/play

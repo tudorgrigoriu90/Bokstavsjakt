@@ -33,7 +33,9 @@
     "check:web": "node scripts/check-web.mjs",
     "check:cost": "node scripts/check-cost.mjs",
     "check:privacy": "node scripts/check-privacy.mjs",
-    "check:android": "node scripts/check-android-build.mjs"
+    "check:android": "node scripts/check-android-build.mjs",
+    "check:links": "node scripts/link-domain.mjs",
+    "check:domain": "node scripts/link-domain.mjs --live"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
