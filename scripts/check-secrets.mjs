@@ -66,7 +66,7 @@ function lineKinds(line) {
 export function scanText(file, text) {
   if (text.includes('\0')) return []; // binary
   return text
-    .split('\n')
+    .split(/\r?\n/)
     .flatMap((line, i) => lineKinds(line).map((k) => `${file}:${i + 1}  ${k}`));
 }
 
@@ -101,7 +101,7 @@ export function parseHistory(log) {
     if (pending) findings.add(pending);
     pending = null;
   };
-  for (const text of log.split('\n')) {
+  for (const text of log.split(/\r?\n/)) {
     if (text.startsWith('commit ')) {
       flush();
       commit = text.slice(7, 17);
@@ -128,7 +128,7 @@ export function parseHistory(log) {
 export function parseAllowList(text) {
   return new Set(
     text
-      .split('\n')
+      .split(/\r?\n/)
       .map((line) => /^([^#].*?)\s+#\s*\S/.exec(line)?.[1]?.trim())
       .filter(Boolean),
   );

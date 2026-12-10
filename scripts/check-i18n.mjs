@@ -5,6 +5,7 @@
 //   * string literals in user-facing props (title, label, placeholder, accessibilityLabel, …)
 // Escape hatch for non-copy (e.g. a brand glyph): `// i18n-ignore` on the line.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
+import { toPosix } from './lib/paths.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -30,7 +31,7 @@ function walk(dir, out = []) {
     const p = join(dir, name);
     if (name === 'node_modules' || name === '__tests__' || name.startsWith('.')) continue;
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.tsx$/.test(name) && !/\.test\.tsx$/.test(name)) out.push(p);
+    else if (/\.tsx$/.test(name) && !/\.test\.tsx$/.test(name)) out.push(toPosix(p));
   }
   return out;
 }
@@ -38,7 +39,7 @@ function walk(dir, out = []) {
 /** Returns "file:line  what" problems for one TSX source. */
 export function findHardcoded(file, text) {
   const problems = [];
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const report = (node, what) => {
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));

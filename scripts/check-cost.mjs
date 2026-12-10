@@ -3,6 +3,7 @@
 // package.json depends on an ad SDK, a paid/LLM API client or a tracking SDK we decided against.
 // Every service we do use must be listed in docs/COSTS.md. Exits 1 on problems.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { toPosix } from './lib/paths.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,7 +76,7 @@ export function checkRepo(root) {
   for (const dir of ['packages', '.']) {
     const base = join(root, dir);
     for (const name of readdirSync(base)) {
-      const p = join(dir, name, 'package.json');
+      const p = toPosix(join(dir, name, 'package.json'));
       if (name !== 'node_modules' && existsSync(join(root, p))) files.push(p);
     }
   }

@@ -3212,7 +3212,7 @@
 ### BJ-395 · The quality gate runs on Windows
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-MAINT-1
 - **Labels:** audit (MAINT-1, H5) · **Track:** ORCH

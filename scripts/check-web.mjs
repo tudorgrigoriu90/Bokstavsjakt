@@ -5,6 +5,7 @@
 // images or trackers); inline scripts must be allowed by a CSP sha256 hash. Exits 1 on problems.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { toPosix } from './lib/paths.mjs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -106,7 +107,7 @@ export function checkSite(root) {
   }
   if (!existsSync(web)) return problems;
   for (const abs of walk(web)) {
-    const file = relative(root, abs).split('\\').join('/');
+    const file = toPosix(relative(root, abs));
     if (file.endsWith('.html'))
       problems.push(...checkHtml(file, readFileSync(abs, 'utf8'), exists));
     if (file.endsWith('.css') && /url\(\s*['"]?(?:https?:)?\/\//.test(readFileSync(abs, 'utf8'))) {

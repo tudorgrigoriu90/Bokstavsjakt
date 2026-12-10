@@ -1,0 +1,20 @@
+# BJ-395: LF everywhere, also in a Windows checkout, so prettier --check, the check scripts and
+# the tests see the same bytes as CI.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.gz binary
+*.zip binary
+*.aab binary
+*.apk binary
+*.jar binary
+*.keystore binary

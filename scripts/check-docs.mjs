@@ -12,7 +12,7 @@ const ADR_HEADINGS = ['## Context', '## Decision', '## Consequences', '## Altern
 /** @param {string} name file name, e.g. "0001-stack.md" @param {string} text */
 export function checkAdr(name, text) {
   const problems = [];
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   const isTemplate = name === '0000-template.md';
   if (!/^# ADR /.test(lines[0] ?? '')) problems.push(`${name}: first line must be "# ADR NNNN: …"`);
   for (const h of ADR_HEADINGS) {
@@ -32,7 +32,7 @@ export function checkAdr(name, text) {
   }
   const alt = text.split('## Alternatives')[1] ?? '';
   const rows = alt
-    .split('\n')
+    .split(/\r?\n/)
     .filter((l) => l.startsWith('|'))
     .slice(2); // header + separator
   if (rows.length < 1) problems.push(`${name}: list at least one rejected alternative`);
@@ -61,7 +61,7 @@ const IN_GAME_SCREENS = new Set(['07', '08', '09', '10', '11', '12']);
 /** @param {string} name e.g. "08-answering.md" @param {string} text */
 export function checkWireframe(name, text) {
   const problems = [];
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   for (const s of WIREFRAME_SECTIONS) {
     if (!lines.includes(s)) problems.push(`${name}: missing section "${s}"`);
   }

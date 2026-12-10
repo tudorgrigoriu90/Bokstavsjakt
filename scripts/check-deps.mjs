@@ -2,6 +2,7 @@
 // NFR-MAINT-5: every production dependency of every workspace is registered in
 // docs/DEPENDENCIES.md (one table row per package with licence, size and reason).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { toPosix } from './lib/paths.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +30,7 @@ export function workspaceDirs(root, patterns) {
     if (ws.endsWith('/*')) {
       const base = ws.slice(0, -2);
       if (!existsSync(join(root, base))) continue;
-      for (const name of readdirSync(join(root, base))) dirs.push(join(base, name));
+      for (const name of readdirSync(join(root, base))) dirs.push(toPosix(join(base, name)));
     } else {
       dirs.push(ws);
     }

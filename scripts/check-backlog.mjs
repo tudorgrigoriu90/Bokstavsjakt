@@ -37,7 +37,7 @@ export function parseStories(backlog) {
 export function parseMatrix(backlog) {
   const section = backlog.split(/^## Traceability matrix/m)[1] ?? '';
   const matrix = new Map();
-  for (const line of section.split('\n')) {
+  for (const line of section.split(/\r?\n/)) {
     const cells = line.split('|').map((c) => c.trim());
     const id = cells[1];
     if (!id || !REQ_ID.test(id)) continue;
