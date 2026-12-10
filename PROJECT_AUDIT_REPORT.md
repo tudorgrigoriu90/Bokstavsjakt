@@ -6,7 +6,7 @@
 | Commit audited  | `690808c` on `main` (195 commits, 2026-12-01 to 2026-12-09)                        |
 | Type            | Independent, read-only assessment. No source file was changed.                     |
 | Audit artefacts | This file only. `node_modules/` was installed locally to run the checks (ignored). |
-| Last updated    | 2026-12-10: "Remediation status" added. The audit text itself is unchanged.        |
+| Last updated    | 2026-12-10: "Remediation status" and "Review of work after the audit" added.       |
 
 ## How to read the evidence labels
 
@@ -27,14 +27,17 @@ project was never contacted.
 ## Remediation status (updated 2026-12-10)
 
 The sections below describe commit `690808c` and have not been rewritten. Since the audit, two
-of the eleven release blockers have been worked on at the owner's request. Both fixes are tested
-at unit or component level only. Neither has been tried on a device, the SQL test suite was not
-run (no local Postgres), and the CI result on GitHub was not checked. **The ratings and the four
+of the eleven release blockers and two findings from the later review (REV-1, REV-3) have been
+worked on at the owner's request. All four fixes are tested at unit or component level only. None
+has been tried on a device, the SQL test suite was not run (no local Postgres), and the CI result
+on GitHub was not checked. **The ratings and the four
 readiness verdicts are therefore unchanged.**
 
 | Finding | Status                | Story  | Commit    | What changed                                                                                                                                                                                                                                             | Still open                                                                                                                                                                          |
 | ------- | --------------------- | ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | APP-1   | Fixed, not yet proven | BJ-363 | `599ebd2` | The app calls `heartbeat` when it connects to a room and every 10 s after that, independent of the realtime channel. A newer room version in the answer triggers a resync. The beat stops in the background and restarts at once on return (OQ-76).      | A game on two phones longer than five minutes. The integration test against the SQL harness (recommendation G1) was not written.                                                    |
+| REV-3   | Fixed                 | BJ-367 | `f512c85` | Locked Club drops are hidden in the category picker unless the client flag `club` is on (default off). Owned drops still show.                                                                                                                           | Turn the flag on in `app_config.flags` when Club is on sale.                                                                                                                        |
+| REV-1   | Partly fixed          | BJ-369 | `8ad36b2` | The app accepts a `get_entitlements` answer from a database without the Club migration and reads it as "not in Club". No schema change.                                                                                                                  | Older builds against a database with the migration: server change, see the review section.                                                                                          |
 | APP-2   | Partly fixed          | BJ-366 | `53dad8a` | Answers are sent at once when the app is in the background during the grace period. On a phone, leaving while answering sends a sheet with at least one answer and locks it, with a banner (OQ-79). The send timer is armed from the round deadline too. | Leaving the room screen with the back button still loses the answers. The early send is final until the server accepts updates (recommendation A6). The retry backoff is unchanged. |
 
 Two decisions were taken for the owner as safe defaults and are open for review:
@@ -47,9 +50,106 @@ Two decisions were taken for the owner as safe defaults and are open for review:
 Not started: APP-3 (the loss is silent), DB-1 / APP-8, APP-5, OPS-14, OPS-4, OPS-3, PROD-1,
 PROD-2, PROD-3 and OPS-16, and every finding outside the release blockers.
 
-Since the audit, `main` has also received feature work from other sessions (public rooms, the
-Club subscription with protocol 9, monthly Club drops, Romanian first names). None of it was
-audited, and it goes against the feature freeze this report recommends in section 20.
+Since the audit, `main` has also received feature work from another session. Five of those
+commits were reviewed on 2026-12-10; the result is the next section. The feature work goes
+against the feature freeze this report recommends in section 20.
+
+---
+
+## Review of work after the audit (2026-12-10)
+
+**Scope.** Five commits by the implementation session: `8e5e6b8` and `3e3c5ec` (Romanian first
+names), `a7933d8` (BJ-160, public rooms and Snabbspel), `56ad95b` (BJ-340, Club entitlement,
+protocol 9) and `080801b` (BJ-341, monthly Club drops). Three reviewers read the database, the
+app and protocol, and the content and docs. The labels are those of this report: **V** means I
+re-read the code myself, **R** means a reviewer traced it and I did not. Nothing was run against
+a database.
+
+**Not reviewed.** BJ-137, BJ-218 and BJ-219 (pushed between the audit and the review), and
+BJ-342, BJ-343, BJ-344 and BJ-368 (pushed during it: leagues, private leagues, streak shields and
+Wrapped, protocols 10 to 12).
+
+### High severity
+
+| ID    | Finding                                                                                                                                                                                                                                                                                                                                                                                                                                              | Label | Status                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------ |
+| REV-1 | `get_entitlements` breaks across versions. Protocol 9 made `club` and `clubExpiresAt` required, and the client rejects any answer that does not match exactly. A new client against a database without the Club migration fails the call, and so does an older client against a database with it. The store swallows the error, so a Pro owner silently gets the free limits. No version gate can catch it: every build reports app version `0.1.0`. | V     | Client side fixed in `8ad36b2` (BJ-369). Server side open: see "Database work" item 1.                 |
+| REV-2 | A refunded Club purchase leaves permanent free packs. `bj.claim_club_drops` writes each live drop as `pack_<id>` with no expiry. A refund (`REFUND`, or `CANCELLATION` with `CUSTOMER_SUPPORT`) switches off `club` only, so `bj.owned_packs` keeps returning the drops.                                                                                                                                                                             | V     | Open, database only: see "Database work" item 2.                                                       |
+| REV-3 | Club was shown to every Swedish player. The live drop appeared as a locked group in the category picker with the note "Ingår i Kubi Club", with no feature flag. Club cannot be bought (BJ-301 is open), the backlog says it is not in the current release, and the published terms say "no subscription".                                                                                                                                           | V     | Fixed in `f512c85` (BJ-367): a client flag `club`, default off. The other session reused it in BJ-368. |
+
+Both fixes have component or unit tests only. Neither was tried in a browser or on a device.
+
+### Database work for the database session
+
+No migration was written for these, by the owner's decision. Each item says what to change and
+what a test must prove.
+
+1. **REV-1, older clients.** Builds older than protocol 9 reject the two new keys in the
+   `get_entitlements` answer. Options, in order of preference:
+   - Send `club` and `clubExpiresAt` only to a client that states its protocol. This needs a new
+     request header (for example `x-protocol-version`), sent by the client and read in
+     `public.get_entitlements` the way `bj.pre_request` reads `x-app-version`. Check on the web
+     build first that the gateway accepts the new header. The app accepts both answer shapes
+     since BJ-369, so the server may fall back to the old shape when the header is missing.
+   - Or raise `app.json` `version` and `app_config.versions.minVersion` together, so older
+     builds get `update_required` instead of a silent failure.
+   - Test: an answer without the header has exactly `pro`, `packs`, `allPacks`; with protocol 9
+     or later it has all five keys.
+   - The same pattern is likely in protocol 12 (`shieldsLeft`, optional, added to an existing
+     answer). Not reviewed (H).
+2. **REV-2, refunds.** In `bj.apply_entitlement_event` (or `bj.set_entitlement`), when `club` is
+   revoked by a refund, set `active = false` on that user's `source = 'club'` pack rows. A normal
+   `EXPIRATION` must keep them. `bj.claim_club_drops` uses `on conflict do nothing`, so it must
+   also reactivate such rows for a member who subscribes again.
+   - Tests: refund after a claim, then `create_room` with a drop category is refused; normal
+     expiry keeps the drops; refund then a new purchase gives them back; the job run twice
+     changes nothing.
+3. **REV-4, back catalogue.** Decide the rule first (see below), then bound the claim in
+   `bj.claim_club_drops` by the start of the membership.
+
+### Medium severity
+
+| ID     | Finding                                                                                                                                                                                                                                                                                | Label | What should be done                                                                                                                     |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| REV-4  | One month of Club keeps the whole back catalogue. The claim inserts every drop whose month has started, with no "member since" bound, as permanent rows. ADR 0009 says members keep "the packs released while they were members". "Alla paket" owners also get every live drop.        | V     | Owner decides the rule; then fix the claim or amend the ADR. Add a test for a late joiner.                                              |
+| REV-5  | One host who never starts captures all Snabbspel traffic in a language. `quick_play` always picks the fullest public lobby, only the host can start, a lobby stays open while people keep joining, and a player who leaves is sent straight back.                                      | V     | Exclude rooms the caller left recently; auto-start or rotate a full or stale lobby; try the next room before opening a new one.         |
+| REV-6  | Blocks only work against the host. `bj.public_rooms_for` and `join_room_inner` check the host only, so a blocked player sitting as a non-host is matched with the person who blocked them. Partly a recorded decision (OQ-77).                                                         | V     | For public rooms, check blocks against every seated member, in both directions. Test both.                                              |
+| REV-7  | The purchase webhook ignores subscription extensions and billing grace periods (`SUBSCRIPTION_EXTENDED`, `BILLING_ISSUE`), and `bj.has_club` has no slack after `expires_at`. A paying member can lapse between expiry and the renewal event. ADR 0009 says RevenueCat handles this.   | R     | Check the event semantics in the RevenueCat documentation; handle the events or add a short grace to `bj.has_club`.                     |
+| REV-8  | A client cannot tell that a room is public. The host of a Snabbspel room is offered a password and free chat, which the server refuses with a generic error. Someone who joins by a shared code gets no sign that strangers can be matched in.                                         | R     | Add `isPublic` to the room snapshot (a protocol change); hide the two settings and mark the lobby.                                      |
+| REV-9  | Romanian first names: the Wikidata list was pasted in, not produced by the documented pipeline, and only one of its two queries is recorded. It has no minimum bearer count, so entries such as "Júnior", "Collins" and "Lee" pass as first names. 83 hand-added names have no source. | R     | Run it through the pipeline with a recorded query and a minimum count; record the source of the hand-added names in `docs/LICENSES.md`. |
+| REV-10 | Documents contradict the Club work. PRD §2 and goal G4 still promise one-time pricing only; extended statistics is sold in both Pro and Club; FR-124 does not allow the Home card ADR 0009 plans. BJ-340 and BJ-341 are DONE while their dependency BJ-301 is TODO and names no Club.  | R     | Update the PRD and BJ-301 before Club goes on sale, or record the differences as open questions.                                        |
+| REV-11 | Club drops are Swedish only by structure: `club_drops.month` is unique and drop ids carry no language, so a Romanian drop for the same month cannot be added. Nothing exists after January 2027, and each drop needs a release and a migration.                                        | R     | Decide whether Romania gets drops; if so, key drops by month and language before more are written.                                      |
+| REV-12 | Half of the paid drop categories relabel free ones on the same word list ("Varm dryck" and "Dryck", "Barrträd" and "Träd"). A broad list also makes the "known word" badge wrong: "Barrträd" accepts oak. Existing packs do the same.                                                  | R     | Owner call on value for money; give narrow categories their own lists or no list.                                                       |
+| REV-13 | Test gaps. The `/public` accessibility audit runs with the flag off, so it audits an empty screen. A public-rooms test is titled as covering kicked players and never kicks anyone. No test covers a banned caller, a refund, or a client one protocol version behind.                 | R     | Add the missing cases with the fixes above.                                                                                             |
+
+### Low severity
+
+All R.
+
+- **`quick_play` races.** Losing the last seat opens a new room instead of trying the next one;
+  two callers with no open room each create one and never merge.
+- **Room budget.** `quick_play` counts against the join budget only, so it can open about 30
+  public rooms an hour past the room-creation limit of 10.
+- **Free text in "phrases only" rooms.** A public-room host can still add up to three custom
+  category names, which strangers see (profanity-filtered only).
+- **Reserved names.** New drop names block custom categories with the same name, including the
+  January drop a month before it is live.
+- **Banned player on `/public`.** The message shows the raw placeholder "{until}".
+- **Home card.** Shown to profiles that said "not 13+", and it leads to a dead end.
+- **`ownsProduct('club')`.** Falls through to the pack check, so it will misreport the first Club
+  purchase poll.
+- **Stale documents.** `docs/API.md` does not say that `get_entitlements` now writes;
+  `docs/PRIVACY.md` does not mention strangers in public rooms or subscription expiry data; the
+  backlog's phase summary and traceability rows are out of date; `docs/COSTS.md` still says
+  "one-time Pro and packs".
+
+### What held up
+
+- The public room list returns a room code, counts and settings only: no nicknames or user ids.
+- The age gate and the `publicRooms` flag are enforced by a trigger on every seat.
+- No entitlement is granted from client state, and the webhook RPC stays service-role only.
+- The monthly job is idempotent and correct for Swedish midnight.
+- The first-names bundle and the SQL seed hold the same 927 entries.
 
 ---
 
