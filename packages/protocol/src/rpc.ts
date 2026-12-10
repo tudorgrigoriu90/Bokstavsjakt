@@ -392,6 +392,17 @@ export const RPC = {
     request: z.strictObject({ ...RoomRef, userId: IdSchema }),
     response: OkSchema,
   },
+  /** Protocol 14 (BJ-241): opt in to invite pushes with an Expo push token; null opts out. */
+  set_push_token: {
+    request: z.strictObject({
+      token: z
+        .string()
+        .regex(/^(Exponent|Expo)PushToken\[[A-Za-z0-9_-]{1,200}\]$/u)
+        .nullable(),
+      lang: z.enum(['sv', 'en', 'ro']).optional(),
+    }),
+    response: OkSchema,
+  },
 } as const;
 
 export type RpcName = keyof typeof RPC;

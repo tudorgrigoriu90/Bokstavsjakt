@@ -1608,7 +1608,7 @@
 ### BJ-241 · Room invite push from a friend
 
 - **Type:** Story · **Priority:** Low · **Phase:** v2 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-223
 - **Requirements:** FR-101
 - **Labels:** backend, app · **Track:** DB+APP

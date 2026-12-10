@@ -743,6 +743,7 @@ export const ro: Dictionary = {
     invited: 'Invitat',
   },
   notifications: {
+    invitesChannel: 'Invitații de la prieteni',
     channel: 'Mementouri',
     title: 'Provocarea zilei',
     daily: 'Provocarea de azi te așteaptă! Litera e pregătită.',
@@ -969,6 +970,11 @@ export const ro: Dictionary = {
     chatPhrases: 'Fraze rapide',
     chatFree: 'Chat liber',
     under13: 'Chatul liber este oprit pentru profilul tău.',
+    invitePush: 'Invitații de la prieteni',
+    invitePushHelp: 'O notificare când un prieten te invită într-o cameră.',
+    invitePushUnavailable:
+      'Notificările de la prieteni nu funcționează în această versiune a aplicației.',
+    invitePushFailed: 'Notificările nu au putut fi pornite. Încearcă din nou.',
     dailyReminder: 'Provocarea zilei',
     reminderTime: 'Ora',
     notificationsOff: 'Notificările sunt oprite pentru aplicație în setările telefonului.',

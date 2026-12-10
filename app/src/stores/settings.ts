@@ -51,6 +51,11 @@ export interface SettingsData {
   analyticsConsent: boolean | null;
   /** Friends list on the daily leaderboard (FR-072, BJ-349): opt-in, so off by default. */
   friendsLeaderboard: boolean;
+  /**
+   * Room invite pushes from friends (FR-101, BJ-241): opt-in, device-local (the token belongs to
+   * this device), never synced to the server copy.
+   */
+  invitePush: boolean;
 }
 
 /**
@@ -80,6 +85,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   reminderTime: '18:00',
   analyticsConsent: null,
   friendsLeaderboard: false,
+  invitePush: false,
 };
 
 const DATA_KEYS = Object.keys(DEFAULT_SETTINGS) as (keyof SettingsData)[];

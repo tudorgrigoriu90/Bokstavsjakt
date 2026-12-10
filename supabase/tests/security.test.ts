@@ -28,7 +28,7 @@ afterAll(async () => {
 });
 
 /** Public RPCs that only the service role may call (bj.service_rpcs). */
-const SERVICE_ONLY = ['apply_entitlement_event'];
+const SERVICE_ONLY = ['apply_entitlement_event', 'claim_push_outbox', 'drop_push_token'];
 
 /** Tables a signed-in user may read, each through a row policy (see schema.test.ts). */
 const READABLE = [

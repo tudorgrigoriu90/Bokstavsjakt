@@ -1,0 +1,35 @@
+{
+  "request": {
+    "valid": [
+      {
+        "token": "ExponentPushToken[abcdefghij0123456789]",
+        "lang": "ro"
+      },
+      {
+        "token": null
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "token": "hello"
+      },
+      {
+        "token": "ExponentPushToken[]"
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "ok": true
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "ok": false
+      }
+    ]
+  }
+}

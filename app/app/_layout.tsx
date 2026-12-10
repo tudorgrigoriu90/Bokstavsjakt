@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
@@ -10,6 +10,7 @@ import { ToastHost } from '@/components/Toast';
 import { CountryNoticeHost } from '@/screens/country/CountryNotice';
 import { sentrySdk, startCrashReporting } from '@/crash';
 import { SessionGate } from '@/screens/session/SessionGate';
+import { startInvitePushListener } from '@/notifications/invitePush';
 import { startReminderSync } from '@/notifications/reminders';
 import { startConnectivityWatch } from '@/stores/connectivity';
 import { startRecentRoomsSync } from '@/stores/recentRooms';
@@ -29,6 +30,12 @@ export default function RootLayout() {
   useEffect(() => startSettingsSync(), []);
   // Local daily reminders, re-planned from Settings and the daily status (FR-100).
   useEffect(() => startReminderSync(), []);
+  // A tapped invite push from a friend opens the join flow (FR-101, BJ-241).
+  useEffect(
+    () =>
+      startInvitePushListener((code) => router.push({ pathname: '/r/[code]', params: { code } })),
+    [],
+  );
   // Offline banners (BJ-140); reachability is probed against our own backend.
   useEffect(() => startConnectivityWatch(process.env.EXPO_PUBLIC_SUPABASE_URL), []);
   // Store purchases are tied to the Supabase uid for the webhook (ADR-0003).

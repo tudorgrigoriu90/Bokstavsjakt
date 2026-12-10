@@ -10,6 +10,7 @@ import { TopBar } from '@/components/TopBar';
 import { LANGUAGE_FLAGS, LANGUAGE_NAMES, useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
+import { disableInvitePush, enableInvitePush } from '@/notifications/invitePush';
 import { requestNotificationPermission } from '@/notifications/reminders';
 import {
   SELECTABLE_LANGUAGES,
@@ -66,6 +67,7 @@ export function SettingsScreen({
   const reducedMotion = useReducedMotion();
   const [timeOpen, setTimeOpen] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
+  const [pushNote, setPushNote] = useState<string | null>(null);
 
   // Opt-in (FR-100): the OS permission is asked only when the player turns the reminder on.
   const toggleReminder = async (on: boolean) => {
@@ -76,6 +78,28 @@ export function SettingsScreen({
     const granted = await requestNotificationPermission();
     setPermissionDenied(!granted);
     if (granted) s.update({ reminderEnabled: true });
+  };
+
+  // Opt-in (FR-101, BJ-241): the push token reaches the server only after the player turns it on.
+  const toggleInvitePush = async (on: boolean) => {
+    setPushNote(null);
+    if (!on) {
+      if (await disableInvitePush()) s.update({ invitePush: false });
+      else setPushNote(t('settings.invitePushFailed'));
+      return;
+    }
+    const result = await enableInvitePush(s.language);
+    if (result === 'ok') {
+      s.update({ invitePush: true });
+      return;
+    }
+    setPushNote(
+      result === 'denied'
+        ? t('settings.notificationsOff')
+        : result === 'unavailable'
+          ? t('settings.invitePushUnavailable')
+          : t('settings.invitePushFailed'),
+    );
   };
 
   const chatOptions: { value: ChatDefault; label: string }[] = [
@@ -211,6 +235,19 @@ export function SettingsScreen({
         onPress={() => setTimeOpen(true)}
         disabled={!s.reminderEnabled}
       />
+      <ToggleRow
+        label={t('settings.invitePush')}
+        value={s.invitePush}
+        onChange={(on) => void toggleInvitePush(on)}
+      />
+      <Text variant="caption" color="textMuted">
+        {t('settings.invitePushHelp')}
+      </Text>
+      {pushNote ? (
+        <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">
+          {pushNote}
+        </Text>
+      ) : null}
 
       <SectionHeader title={t('settings.sectionPrivacy')} />
       <ToggleRow

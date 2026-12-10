@@ -734,6 +734,7 @@ export const en: Dictionary = {
     invited: 'Invited',
   },
   notifications: {
+    invitesChannel: 'Invites from friends',
     channel: 'Reminders',
     title: 'Daily challenge',
     daily: "Today's challenge is waiting! The letter is ready.",
@@ -958,6 +959,10 @@ export const en: Dictionary = {
     chatPhrases: 'Quick phrases',
     chatFree: 'Free chat',
     under13: 'Free chat is off for your profile.',
+    invitePush: 'Invites from friends',
+    invitePushHelp: 'A notification when a friend invites you to a room.',
+    invitePushUnavailable: 'Friend notifications do not work in this version of the app.',
+    invitePushFailed: 'Could not turn notifications on. Try again.',
     dailyReminder: 'Daily challenge',
     reminderTime: 'Time',
     notificationsOff: "Notifications are off for the app in your phone's settings.",

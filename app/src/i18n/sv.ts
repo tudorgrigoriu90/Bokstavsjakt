@@ -736,6 +736,7 @@ export const sv = {
     invited: 'Inbjuden',
   },
   notifications: {
+    invitesChannel: 'Inbjudningar från vänner',
     channel: 'Påminnelser',
     title: 'Dagens utmaning',
     daily: 'Dagens utmaning väntar! Bokstaven är redo.',
@@ -958,6 +959,10 @@ export const sv = {
     chatPhrases: 'Snabbfraser',
     chatFree: 'Fri chatt',
     under13: 'Fri chatt är avstängd för din profil.',
+    invitePush: 'Inbjudningar från vänner',
+    invitePushHelp: 'En notis när en vän bjuder in dig till ett rum.',
+    invitePushUnavailable: 'Notiser från vänner fungerar inte i den här versionen av appen.',
+    invitePushFailed: 'Det gick inte att slå på notiserna. Försök igen.',
     dailyReminder: 'Dagens utmaning',
     reminderTime: 'Tid',
     notificationsOff: 'Notiser är avstängda för appen i telefonens inställningar.',

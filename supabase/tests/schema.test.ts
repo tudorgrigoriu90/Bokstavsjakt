@@ -47,6 +47,8 @@ const TABLES = [
   'profanity_allow',
   'profanity_terms',
   'profiles',
+  'push_outbox',
+  'push_tokens',
   'rate_limit_events',
   'request_counts',
   'review_done',
