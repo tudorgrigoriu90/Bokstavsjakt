@@ -2867,7 +2867,7 @@
 ### BJ-373 · A closed room shows "Rummet är stängt", not a spinner
 
 - **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-029
 - **Labels:** audit (APP-5) · **Track:** APP

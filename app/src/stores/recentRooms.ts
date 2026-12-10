@@ -24,6 +24,8 @@ export interface RecentRoomsState {
   record: (room: RecentRoom) => void;
   /** Stores a `room_status` answer: closed rooms are removed for good (AC2). */
   applyStatus: (open: string[], closed: string[], at: number) => void;
+  /** Drops a room I saw close (BJ-373). */
+  forget: (code: string) => void;
 }
 
 export const RECENT_ROOMS_STORAGE_KEY = 'bj.recentRooms.v1';
@@ -44,6 +46,7 @@ export const useRecentRooms = create<RecentRoomsState>()(
           open,
           checkedAt: at,
         }),
+      forget: (code) => set({ rooms: get().rooms.filter((r) => r.code !== code) }),
     }),
     {
       name: RECENT_ROOMS_STORAGE_KEY,

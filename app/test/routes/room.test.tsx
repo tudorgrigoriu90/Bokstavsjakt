@@ -1,6 +1,7 @@
 import { act, renderRouter, screen } from 'expo-router/testing-library';
 
 import RoomRoute from '../../app/room/[id]/index';
+import { useRecentRooms } from '../../src/stores/recentRooms';
 import { useRoom } from '../../src/stores/room';
 import { installRoomChannel, publicSnapshot, roomEvent, ROOM_ID, ME, stateSnapshot } from '../room';
 import { fakeSupabase, resetStores, rpcFailure } from '../utils';
@@ -54,4 +55,19 @@ describe('room route (/room/[id])', () => {
     );
     expect(await screen.findByText('Du har tagits bort från rummet')).toBeOnTheScreen();
   });
+
+  it.each(['LOBBY', 'ANSWERING', 'VALIDATING'] as const)(
+    'a CLOSED snapshot during %s shows "Rummet är stängt" and forgets the room (BJ-373)',
+    async (phase) => {
+      const before = stateSnapshot(phase, { room: { stateVersion: 3 } });
+      useRecentRooms.setState({
+        rooms: [{ code: before.room.code, hostName: 'Värd', at: 1 }],
+      });
+      const { channel } = await open({ get_room_snapshot: () => before });
+      const closed = stateSnapshot('CLOSED', { room: { stateVersion: 4 } });
+      await act(async () => channel.emit(roomEvent('state_changed', 4, publicSnapshot(closed))));
+      expect(await screen.findByText('Rummet är stängt')).toBeOnTheScreen();
+      expect(useRecentRooms.getState().rooms).toEqual([]);
+    },
+  );
 });
