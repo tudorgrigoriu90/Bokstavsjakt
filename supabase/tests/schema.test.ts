@@ -23,6 +23,7 @@ const TABLES = [
   'daily_answers',
   'daily_challenges',
   'daily_stats',
+  'daily_streak_shields',
   'daily_streaks',
   'dictionary_entries',
   'entitlement_events',

@@ -273,6 +273,8 @@ export const StatsSchema = z.strictObject({
   bestRound: NonNegativeIntSchema,
   mostUsedLetter: LetterSchema.nullable(),
   dailyStreak: NonNegativeIntSchema,
+  /** Protocol 12 (BJ-344): Club streak shields left this month; null without Club. */
+  shieldsLeft: z.int().min(0).max(2).nullable().optional(),
 });
 
 /** Protocol 4 (BJ-272, FR-131): Pro extended stats, `get_extended_stats`. */

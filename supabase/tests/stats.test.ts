@@ -79,6 +79,7 @@ describe('stats at game end (BJ-270)', () => {
       bestRound: 0,
       mostUsedLetter: null,
       dailyStreak: 0,
+      shieldsLeft: null, // no Club (BJ-344)
     });
   });
 

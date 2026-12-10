@@ -1,0 +1,106 @@
+{
+  "request": {
+    "valid": [{}],
+    "invalid": [
+      {
+        "year": 2026
+      }
+    ]
+  },
+  "response": {
+    "valid": [
+      {
+        "year": 2027,
+        "daysPlayed": 143,
+        "dailyPoints": 5210,
+        "bestDailyRank": 2,
+        "longestStreak": 31,
+        "shieldsUsed": 4,
+        "bestLeague": "gold",
+        "rareAnswers": [
+          {
+            "text": "Blåhake",
+            "category": "Fågel",
+            "letter": "B"
+          }
+        ]
+      },
+      {
+        "year": 2027,
+        "daysPlayed": 143,
+        "dailyPoints": 5210,
+        "bestDailyRank": null,
+        "longestStreak": 31,
+        "shieldsUsed": 4,
+        "bestLeague": null,
+        "rareAnswers": []
+      }
+    ],
+    "invalid": [
+      {
+        "year": 2027,
+        "daysPlayed": 143,
+        "dailyPoints": 5210,
+        "bestDailyRank": 2,
+        "longestStreak": 31,
+        "shieldsUsed": 4,
+        "bestLeague": "wood",
+        "rareAnswers": [
+          {
+            "text": "Blåhake",
+            "category": "Fågel",
+            "letter": "B"
+          }
+        ]
+      },
+      {
+        "year": 2020,
+        "daysPlayed": 143,
+        "dailyPoints": 5210,
+        "bestDailyRank": 2,
+        "longestStreak": 31,
+        "shieldsUsed": 4,
+        "bestLeague": "gold",
+        "rareAnswers": [
+          {
+            "text": "Blåhake",
+            "category": "Fågel",
+            "letter": "B"
+          }
+        ]
+      },
+      {
+        "year": 2027,
+        "daysPlayed": 143,
+        "dailyPoints": 5210,
+        "bestDailyRank": 2,
+        "longestStreak": 31,
+        "shieldsUsed": 4,
+        "bestLeague": "gold",
+        "rareAnswers": [
+          {
+            "text": "X",
+            "category": "Y",
+            "letter": "B",
+            "nickname": "Kim"
+          }
+        ]
+      },
+      {
+        "daysPlayed": 143,
+        "dailyPoints": 5210,
+        "bestDailyRank": 2,
+        "longestStreak": 31,
+        "shieldsUsed": 4,
+        "bestLeague": "gold",
+        "rareAnswers": [
+          {
+            "text": "Blåhake",
+            "category": "Fågel",
+            "letter": "B"
+          }
+        ]
+      }
+    ]
+  }
+}

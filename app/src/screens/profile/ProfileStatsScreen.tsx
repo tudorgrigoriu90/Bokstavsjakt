@@ -29,6 +29,8 @@ export interface ProfileStatsScreenProps {
   onEdit: () => void;
   /** "Utökad statistik" (FR-131, BJ-272). */
   onExtended: () => void;
+  /** Opens the Club Wrapped (BJ-344); the row shows for members in December and January. */
+  onWrapped?: () => void;
   now?: () => number;
 }
 
@@ -60,12 +62,16 @@ export function ProfileStatsScreen({
   onBack,
   onEdit,
   onExtended,
+  onWrapped,
   now = Date.now,
 }: ProfileStatsScreenProps) {
   const t = useT();
   const { spacing } = useTheme();
   const profile = useSession((s) => s.profile);
   const pro = useEntitlements((s) => s.pro);
+  const club = useEntitlements((s) => s.club);
+  const [month] = useState(() => new Date(now()).getUTCMonth() + 1);
+  const wrappedOpen = club && onWrapped !== undefined && (month === 12 || month === 1);
   const online = useConnectivity((s) => s.online);
   const cached = useStatsCache((s) => s.stats);
   const fetchedAt = useStatsCache((s) => s.fetchedAt);
@@ -118,6 +124,9 @@ export function ProfileStatsScreen({
             <Tile value={String(stats.dailyStreak)} label={t('profile.stat.streak')} />
           </View>
         )}
+        {stats.shieldsLeft !== null && stats.shieldsLeft !== undefined ? (
+          <Text color="textMuted">{t('profile.shieldsLeft', { left: stats.shieldsLeft })}</Text>
+        ) : null}
       </View>
     );
   } else if (error || !online) {
@@ -159,7 +168,8 @@ export function ProfileStatsScreen({
       <ListRow label={t('profile.edit')} onPress={onEdit} />
       {body}
       <ListRow label={t('profile.extended')} onPress={onExtended} />
-      {!pro && canShowUpsell({ screen: 'profile' }) ? (
+      {wrappedOpen ? <ListRow label={t('profile.wrapped')} onPress={onWrapped} /> : null}
+      {!pro && !club && canShowUpsell({ screen: 'profile' }) ? (
         <Text variant="caption" color="textMuted">
           {purchasesAvailable() ? t('upsell.extendedStats') : t('upsell.web')}
         </Text>

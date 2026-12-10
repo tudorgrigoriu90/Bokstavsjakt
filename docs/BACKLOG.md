@@ -2524,7 +2524,7 @@
 ### BJ-344 · Club: streak shield, extended stats and the yearly "Wrapped"
 
 - **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-340, BJ-272
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** monetisation, stats · **Track:** DB+APP

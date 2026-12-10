@@ -8,6 +8,7 @@ export default function ProfileRoute() {
       onBack={() => router.back()}
       onEdit={() => router.push('/profile/edit')}
       onExtended={() => router.push('/profile/stats')}
+      onWrapped={() => router.push('/profile/wrapped')}
     />
   );
 }

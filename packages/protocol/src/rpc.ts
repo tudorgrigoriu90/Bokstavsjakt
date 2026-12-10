@@ -320,6 +320,22 @@ export const RPC = {
     request: EmptySchema,
     response: z.strictObject({ leagues: z.array(PrivateLeagueSchema).max(10) }),
   },
+  /** Protocol 12 (BJ-344): the Club member's own year, 1 Dec – 31 Jan (`wrong_state` otherwise). */
+  get_wrapped: {
+    request: EmptySchema,
+    response: z.strictObject({
+      year: z.int().min(2026),
+      daysPlayed: NonNegativeIntSchema,
+      dailyPoints: NonNegativeIntSchema,
+      bestDailyRank: z.int().min(1).nullable(),
+      longestStreak: NonNegativeIntSchema,
+      shieldsUsed: NonNegativeIntSchema,
+      bestLeague: z.enum(['bronze', 'silver', 'gold', 'platinum', 'diamond']).nullable(),
+      rareAnswers: z
+        .array(z.strictObject({ text: z.string(), category: z.string(), letter: LetterSchema }))
+        .max(3),
+    }),
+  },
 } as const;
 
 export type RpcName = keyof typeof RPC;
