@@ -16,7 +16,8 @@
 export interface WebhookRequest {
   method: string;
   authorization: string | null;
-  body: string;
+  /** Read only once the secret matched (BJ-393): an unauthenticated caller costs no body read. */
+  readBody: () => Promise<string>;
 }
 
 export interface WebhookResponse {
@@ -54,8 +55,11 @@ export interface WebhookDeps {
   /** REVENUECAT_WEBHOOK_SECRET; the endpoint refuses everything while it is unset. */
   secret: string | undefined;
   apply: ApplyEvent;
-  /** Ignore SANDBOX events (REVENUECAT_REJECT_SANDBOX=true). Default: accept (closed testing). */
-  rejectSandbox?: boolean;
+  /**
+   * Apply SANDBOX (test) purchases (REVENUECAT_ALLOW_SANDBOX=true, for closed testing only).
+   * Default: ignored, so a test purchase never grants Pro in production (BJ-393).
+   */
+  allowSandbox?: boolean;
 }
 
 const GRANT = new Set([
@@ -116,7 +120,7 @@ export type MapResult =
   { kind: 'apply'; event: EntitlementEvent } | { kind: 'ignore'; reason: string };
 
 /** Maps a parsed webhook body to entitlement changes. Throws `Error('bad_event')` on malformed input. */
-export function mapEvent(body: unknown, opts: { rejectSandbox?: boolean } = {}): MapResult {
+export function mapEvent(body: unknown, opts: { allowSandbox?: boolean } = {}): MapResult {
   if (!isRecord(body) || !isRecord(body.event)) throw new Error('bad_event');
   const e = body.event;
   const eventAt = msToIso(e.event_timestamp_ms);
@@ -124,7 +128,7 @@ export function mapEvent(body: unknown, opts: { rejectSandbox?: boolean } = {}):
     throw new Error('bad_event');
   }
   if (!HANDLED.has(e.type)) return { kind: 'ignore', reason: 'event_type' };
-  if (opts.rejectSandbox && e.environment === 'SANDBOX')
+  if (!opts.allowSandbox && e.environment === 'SANDBOX')
     return { kind: 'ignore', reason: 'sandbox' };
 
   const productIds = stringList(e.entitlement_ids).filter((id) => PRODUCT_ID.test(id));
@@ -194,7 +198,9 @@ export async function handleWebhook(
   }
   let mapped: MapResult;
   try {
-    mapped = mapEvent(JSON.parse(req.body) as unknown, { rejectSandbox: deps.rejectSandbox });
+    mapped = mapEvent(JSON.parse(await req.readBody()) as unknown, {
+      allowSandbox: deps.allowSandbox,
+    });
   } catch {
     return { status: 400, body: { error: 'bad_event' } };
   }

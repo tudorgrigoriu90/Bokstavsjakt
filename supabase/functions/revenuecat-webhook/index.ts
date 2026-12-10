@@ -1,7 +1,7 @@
 // Supabase Edge Function (Deno): RevenueCat → entitlements (BJ-260). Thin wiring only; the logic
 // and its tests live in ../_shared/revenuecat.ts. Deploy with `--no-verify-jwt` (RevenueCat sends
 // our shared secret, not a Supabase JWT). Secrets: REVENUECAT_WEBHOOK_SECRET (required),
-// REVENUECAT_REJECT_SANDBOX (optional "true"); SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are
+// REVENUECAT_ALLOW_SANDBOX (optional "true", closed testing only); SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are
 // provided by Supabase.
 import { handleWebhook, restApply } from '../_shared/revenuecat.ts';
 
@@ -15,11 +15,11 @@ Deno.serve(async (req: Request): Promise<Response> => {
     {
       method: req.method,
       authorization: req.headers.get('authorization'),
-      body: await req.text(),
+      readBody: () => req.text(),
     },
     {
       secret: Deno.env.get('REVENUECAT_WEBHOOK_SECRET'),
-      rejectSandbox: Deno.env.get('REVENUECAT_REJECT_SANDBOX') === 'true',
+      allowSandbox: Deno.env.get('REVENUECAT_ALLOW_SANDBOX') === 'true',
       apply: restApply(
         Deno.env.get('SUPABASE_URL') ?? '',
         Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',

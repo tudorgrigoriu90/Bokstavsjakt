@@ -114,4 +114,5 @@ Deno functions stay thin: `functions/<name>/index.ts` only wires `Deno.env`, `fe
 100 % by Jest (`tests/revenuecat.test.ts`). Deploy the RevenueCat webhook with
 `supabase functions deploy revenuecat-webhook --no-verify-jwt` and set
 `supabase secrets set REVENUECAT_WEBHOOK_SECRET=…` (the same value as RevenueCat's Authorization
-header). Optional: `REVENUECAT_REJECT_SANDBOX=true`.
+header). Sandbox (test) purchases are ignored unless `REVENUECAT_ALLOW_SANDBOX=true` (closed testing only;
+never in production, BJ-393).

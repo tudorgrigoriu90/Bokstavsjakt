@@ -180,11 +180,15 @@ describe('mapEvent', () => {
       kind: 'ignore',
       reason: 'no_entitlement',
     });
-    expect(mapEvent(rcEvent({ environment: 'SANDBOX' }), { rejectSandbox: true })).toEqual({
+    // BJ-393: sandbox purchases are refused unless explicitly allowed.
+    expect(mapEvent(rcEvent({ environment: 'SANDBOX' }))).toEqual({
       kind: 'ignore',
       reason: 'sandbox',
     });
-    expect(mapEvent(rcEvent({ environment: 'SANDBOX' })).kind).toBe('apply');
+    expect(mapEvent(rcEvent({ environment: 'SANDBOX' }), { allowSandbox: true }).kind).toBe(
+      'apply',
+    );
+    expect(mapEvent(rcEvent({ environment: 'PRODUCTION' })).kind).toBe('apply');
   });
 
   it('keeps unknown payload fields out (no PII)', () => {
@@ -225,7 +229,7 @@ describe('handleWebhook', () => {
   const post = (body: unknown, authorization: string | null = `Bearer ${SECRET}`) => ({
     method: 'POST',
     authorization,
-    body: typeof body === 'string' ? body : JSON.stringify(body),
+    readBody: () => Promise.resolve(typeof body === 'string' ? body : JSON.stringify(body)),
   });
 
   it('applies a valid event', async () => {
@@ -275,12 +279,35 @@ describe('handleWebhook', () => {
       await handleWebhook(post(rcEvent({ type: 'TEST' })), { secret: SECRET, apply: ok }),
     ).toEqual({ status: 200, body: { ignored: 'event_type' } });
     expect(
+      await handleWebhook(post(rcEvent({ environment: 'SANDBOX' })), { secret: SECRET, apply: ok }),
+    ).toEqual({ status: 200, body: { ignored: 'sandbox' } });
+    expect(
       await handleWebhook(post(rcEvent({ environment: 'SANDBOX' })), {
         secret: SECRET,
         apply: ok,
-        rejectSandbox: true,
+        allowSandbox: true,
       }),
-    ).toEqual({ status: 200, body: { ignored: 'sandbox' } });
+    ).toEqual({ status: 200, body: { ok: true, duplicate: false, applied: 1 } });
+  });
+
+  it('reads the body only after the secret matched (BJ-393)', async () => {
+    const readBody = jest.fn(() => Promise.resolve(JSON.stringify(rcEvent())));
+    expect(
+      await handleWebhook(
+        { method: 'POST', authorization: 'Bearer wrong', readBody },
+        { secret: SECRET, apply: ok },
+      ),
+    ).toEqual({ status: 401, body: { error: 'unauthorized' } });
+    expect(readBody).not.toHaveBeenCalled();
+    expect(
+      (
+        await handleWebhook(
+          { method: 'POST', authorization: `Bearer ${SECRET}`, readBody },
+          { secret: SECRET, apply: ok },
+        )
+      ).status,
+    ).toBe(200);
+    expect(readBody).toHaveBeenCalledTimes(1);
   });
 
   it('500 when applying fails, so RevenueCat retries', async () => {

@@ -3184,7 +3184,7 @@
 ### BJ-393 · Sandbox purchases are refused unless allowed
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-120
 - **Labels:** audit (SEC-6) · **Track:** DB
