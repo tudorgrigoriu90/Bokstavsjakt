@@ -2986,7 +2986,7 @@
 ### BJ-381 · Public rooms respect blocks against every seated player
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-160
 - **Requirements:** FR-092
 - **Labels:** audit (REV-6) · **Track:** DB
