@@ -314,6 +314,10 @@ export const sv = {
     noHits: 'Ingen kategori matchar ”{query}”.',
     addAsCustom: 'Lägg till som egen',
     pack: { locked: 'Paket', owned: 'Ägs', ownedA11y: '{name}, ägs' },
+    club: {
+      badge: 'Club',
+      locked: 'Ingår i Kubi Club: ett nytt kategoripaket den 1:a varje månad.',
+    },
     lockedSelected: 'Låst för dig just nu: {names}.',
     removeLocked: 'Ta bort låsta',
     season: 'Säsong',

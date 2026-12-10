@@ -48,6 +48,34 @@ describe('pickerGroups', () => {
     expect(locked({ ...FREE, allPacks: true })).toEqual([]);
   });
 
+  it('shows live Club drops after the packs, locked unless owned (BJ-341)', () => {
+    const drops = (e: typeof FREE, d: Date) =>
+      pickerGroups(e, d)
+        .filter((g) => g.kind === 'club')
+        .map((g) => [g.key, g.locked]);
+    // Not before its month: the January drop is hidden in December.
+    expect(drops(FREE, IN_DECEMBER)).toEqual([['club:club_2026_12', true]]);
+    expect(drops(FREE, new Date('2027-01-05T12:00:00Z'))).toEqual([
+      ['club:club_2026_12', true],
+      ['club:club_2027_01', true],
+    ]);
+    expect(drops(FREE, IN_MAY)).toEqual([]);
+    // get_entitlements lists the drops a member owns; Pro alone unlocks none.
+    expect(drops({ ...FREE, packs: ['club_2026_12'] }, IN_DECEMBER)).toEqual([
+      ['club:club_2026_12', false],
+    ]);
+    expect(drops({ ...FREE, pro: true }, IN_DECEMBER)).toEqual([['club:club_2026_12', true]]);
+    const kinds = pickerGroups(FREE, IN_DECEMBER).map((g) => g.kind);
+    expect(kinds.indexOf('club')).toBeGreaterThan(kinds.lastIndexOf('pack'));
+    expect(kinds.indexOf('season')).toBeGreaterThan(kinds.lastIndexOf('club'));
+    expect(pickerGroups(FREE, IN_DECEMBER, false, 'ro').some((g) => g.kind === 'club')).toBe(false);
+  });
+
+  it('the Paket filter includes the Club drops', () => {
+    const keys = filterGroups(pickerGroups(FREE, IN_DECEMBER), '', 'packs').map((g) => g.kind);
+    expect(new Set(keys)).toEqual(new Set(['pack', 'club']));
+  });
+
   it('opens a seasonal set in its window, and always for Pro', () => {
     const jul = (e: typeof FREE, d: Date) =>
       pickerGroups(e, d).find((g) => g.key === 'season:sasong_jul');
@@ -67,7 +95,9 @@ describe('filterGroups', () => {
 
   it('filters by theme, packs and seasons', () => {
     expect(filterGroups(groups, '', 'natur').map((g) => g.key)).toEqual(['theme:natur']);
-    expect(filterGroups(groups, '', 'packs').every((g) => g.kind === 'pack')).toBe(true);
+    expect(
+      filterGroups(groups, '', 'packs').every((g) => g.kind === 'pack' || g.kind === 'club'),
+    ).toBe(true);
     expect(filterGroups(groups, '', 'seasons').every((g) => g.kind === 'season')).toBe(true);
   });
 

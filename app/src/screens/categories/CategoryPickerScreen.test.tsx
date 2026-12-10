@@ -23,6 +23,7 @@ async function open(
     pro?: boolean;
     packs?: string[];
     allPacks?: boolean;
+    club?: boolean;
     categories?: Category[];
     now?: () => Date;
   } = {},
@@ -31,8 +32,8 @@ async function open(
     pro: opts.pro ?? false,
     packs: opts.packs ?? [],
     allPacks: opts.allPacks ?? false,
-    club: false,
-    clubExpiresAt: null,
+    club: opts.club ?? false,
+    clubExpiresAt: opts.club ? '2027-01-10T00:00:00.000Z' : null,
     loaded: true,
   });
   if (opts.categories) useRoomDraft.getState().update({ categories: opts.categories });
@@ -209,6 +210,30 @@ describe('Category picker (BJ-201)', () => {
     await fireEvent.press(within(sheet).getByRole('link', { name: 'Läs mer' }));
     expect(push).toHaveBeenCalledWith({ pathname: '/store', params: { from: 'limit' } });
     expect(screen.queryByTestId('locked-sheet')).toBeNull();
+  });
+
+  it('previews the monthly Club drop for non-members (BJ-341)', async () => {
+    await open();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
+    await fireEvent.changeText(screen.getByTestId('category-search'), 'Mysplagg');
+    expect(screen.queryByRole('checkbox', { name: 'Mysplagg' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Vintermys, låst. Visa mer' }));
+    const sheet = screen.getByTestId('locked-sheet');
+    expect(within(sheet).getByText('Mysplagg')).toBeOnTheScreen();
+    expect(
+      within(sheet).getByText('Ingår i Kubi Club: ett nytt kategoripaket den 1:a varje månad.'),
+    ).toBeOnTheScreen();
+    expect(within(sheet).queryByRole('link', { name: 'Läs mer' })).toBeNull();
+  });
+
+  it('lets a Club member pick the drop', async () => {
+    await open({ club: true, packs: ['club_2026_12'] });
+    await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
+    await fireEvent.changeText(screen.getByTestId('category-search'), 'Varm dryck');
+    expect(screen.getByRole('header', { name: 'Vintermys, ägs' })).toBeOnTheScreen();
+    await fireEvent.press(box('Varm dryck'));
+    await fireEvent.press(doneButton());
+    expect(useRoomDraft.getState().settings.categories.at(-1)?.id).toBe('club_2026_12.varm-dryck');
   });
 
   it('lets an owner pick pack categories', async () => {

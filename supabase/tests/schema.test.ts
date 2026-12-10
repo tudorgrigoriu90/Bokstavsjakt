@@ -18,6 +18,7 @@ const TABLES = [
   'blocks',
   'category_library',
   'category_sets',
+  'club_drops',
   'co_players',
   'daily_answers',
   'daily_challenges',
@@ -430,7 +431,8 @@ describe('internal helpers', () => {
        on conflict (id) do nothing`,
     );
     const [all] = await db.sql<{ ids: string[] }>(
-      'select array_agg(id order by id) as ids from packs',
+      `select array_agg(id order by id) as ids from packs
+        where id not in (select pack_id from club_drops) or bj.club_drop_live(id, now())`,
     );
     const read = async () =>
       (await db.sql(`select bj.has_pro($1) as pro, bj.owned_packs($1) as packs`, [uid]))[0];

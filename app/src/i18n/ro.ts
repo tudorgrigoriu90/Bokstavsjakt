@@ -402,6 +402,10 @@ export const ro: Dictionary = {
     noHits: 'Nicio categorie nu se potrivește cu „{query}”.',
     addAsCustom: 'Adaug-o ca proprie',
     pack: { locked: 'Pachet', owned: 'Deținut', ownedA11y: '{name}, deținut' },
+    club: {
+      badge: 'Club',
+      locked: 'Inclus în Kubi Club: un pachet nou de categorii pe 1 ale fiecărei luni.',
+    },
     lockedSelected: 'Blocate pentru tine acum: {names}.',
     removeLocked: 'Elimină-le pe cele blocate',
     season: 'Sezonieră',

@@ -204,9 +204,15 @@ export function CategoryPickerScreen({
 
   const groupHeader = (g: PickerGroup) => {
     const badge =
-      g.kind === 'pack' ? (
+      g.kind === 'pack' || g.kind === 'club' ? (
         <Badge
-          label={g.locked ? t('categories.pack.locked') : t('categories.pack.owned')}
+          label={
+            !g.locked
+              ? t('categories.pack.owned')
+              : g.kind === 'club'
+                ? t('categories.club.badge')
+                : t('categories.pack.locked')
+          }
           variant={g.locked ? 'count' : 'known'}
         />
       ) : g.kind === 'season' ? (
@@ -239,7 +245,9 @@ export function CategoryPickerScreen({
           accessibilityRole="header"
           accessible
           accessibilityLabel={
-            g.kind === 'pack' ? t('categories.pack.ownedA11y', { name: title }) : title
+            g.kind === 'pack' || g.kind === 'club'
+              ? t('categories.pack.ownedA11y', { name: title })
+              : title
           }
         >
           {row}
@@ -469,6 +477,9 @@ export function CategoryPickerScreen({
           <Text color="textMuted">
             {lockedGroup.items.map((i) => labelText(i.name, language)).join(' · ')}
           </Text>
+        ) : null}
+        {lockedGroup?.kind === 'club' ? (
+          <Text color="textMuted">{t('categories.club.locked')}</Text>
         ) : null}
         {lockedGroup?.kind === 'pack' ? (
           <LimitNote limit="pack" where={{ screen: 'categoryPicker' }} onReadMore={openStore} />

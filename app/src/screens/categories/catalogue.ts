@@ -4,6 +4,7 @@ import {
   getPacks,
   getSeasonalSets,
   isSeasonalAvailable,
+  liveClubDrops,
   ownsPack,
   randomCategories,
   type ContentLabel,
@@ -22,17 +23,17 @@ export interface PickerItem {
   dict: string | null;
 }
 
-export type GroupKind = 'theme' | 'pack' | 'season';
+export type GroupKind = 'theme' | 'pack' | 'club' | 'season';
 
-/** One section of the library list (a theme, a pack or a seasonal set). */
+/** One section of the library list (a theme, a pack, a monthly Club drop or a seasonal set). */
 export interface PickerGroup {
-  /** `theme:<id>`, `pack:<id>` or `season:<id>`. */
+  /** `theme:<id>`, `pack:<id>`, `club:<id>` or `season:<id>`. */
   key: string;
   kind: GroupKind;
   title: ContentLabel;
   description: ContentLabel | null;
   items: readonly PickerItem[];
-  /** Not usable by this host: pack not owned, or season closed without Pro. */
+  /** Not usable by this host: pack or Club drop not owned, or season closed without Pro. */
   locked: boolean;
   /** Seasonal window as "d/m" strings, for the locked note. */
   window: { from: string; to: string } | null;
@@ -61,7 +62,8 @@ const dm = (md: { month: number; day: number }) => `${md.day}/${md.month}`;
 
 /**
  * The library as the picker shows it (FR-060, FR-063, FR-064): MVP themes, then the category
- * packs (locked unless owned, Pro alone unlocks none), then the seasonal sets (open in season,
+ * packs (locked unless owned, Pro alone unlocks none), then the live Club drops (BJ-341), then
+ * the seasonal sets (open in season,
  * always for Pro). Lock state only mirrors `get_entitlements`; the server enforces it.
  */
 export function pickerGroups(
@@ -91,6 +93,16 @@ export function pickerGroups(
     locked: !ownsPack(p.id, entitlements),
     window: null,
   }));
+  // Monthly Club drops (BJ-341): only once live; owned ones come in `packs` from get_entitlements.
+  const drops: PickerGroup[] = liveClubDrops(lang, now).map((d) => ({
+    key: `club:${d.id}`,
+    kind: 'club',
+    title: d.name,
+    description: d.description,
+    items: d.categories,
+    locked: !ownsPack(d.id, entitlements),
+    window: null,
+  }));
   const seasons: PickerGroup[] = getSeasonalSets(lang).map((s) => ({
     key: `season:${s.id}`,
     kind: 'season',
@@ -100,12 +112,12 @@ export function pickerGroups(
     locked: !seasonalOverride && !isSeasonalAvailable(s, now, entitlements),
     window: { from: dm(s.window.from), to: dm(s.window.to) },
   }));
-  return [...themes, ...packs, ...seasons];
+  return [...themes, ...packs, ...drops, ...seasons];
 }
 
 function matchesFilter(group: PickerGroup, filter: GroupFilter): boolean {
   if (filter === null) return true;
-  if (filter === 'packs') return group.kind === 'pack';
+  if (filter === 'packs') return group.kind === 'pack' || group.kind === 'club';
   if (filter === 'seasons') return group.kind === 'season';
   return group.key === `theme:${filter}`;
 }

@@ -27,7 +27,11 @@ const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id 
 
 describe('seed parity with packages/content', () => {
   it('packs', async () => {
-    const rows = await db.sql('select id, name from packs order by id collate "C"');
+    // Monthly Club drops are packs too, with their own parity test (club-drops.test.ts).
+    const rows = await db.sql(
+      `select id, name from packs where id not in (select pack_id from club_drops)
+        order by id collate "C"`,
+    );
     expect(rows).toEqual(
       getPacks('sv')
         .map((p) => ({ id: p.id, name: p.name.sv }))
@@ -38,7 +42,8 @@ describe('seed parity with packages/content', () => {
   it('pack categories', async () => {
     const rows = await db.sql(
       `select id, name, dict, pack_id from category_library
-        where lang = 'sv' and pack_id is not null order by id collate "C"`,
+        where lang = 'sv' and pack_id is not null
+          and pack_id not in (select pack_id from club_drops) order by id collate "C"`,
     );
     const expected = getPacks('sv')
       .flatMap((p) =>

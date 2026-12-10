@@ -115,6 +115,7 @@ export {
   synthesizeSound,
   type SoundEffectId,
 } from './sounds';
+export { getClubDrop, getClubDrops, isClubDropLive, liveClubDrops, type ClubDrop } from './club';
 export { getSchoolPack, getSchoolPacks, type SchoolCategory, type SchoolPack } from './school';
 export {
   RO_CATEGORY_THEMES,

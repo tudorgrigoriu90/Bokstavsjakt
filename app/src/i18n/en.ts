@@ -311,6 +311,10 @@ export const en: Dictionary = {
     noHits: 'No category matches “{query}”.',
     addAsCustom: 'Add as custom',
     pack: { locked: 'Pack', owned: 'Owned', ownedA11y: '{name}, owned' },
+    club: {
+      badge: 'Club',
+      locked: 'Included in Kubi Club: a new category pack on the 1st of every month.',
+    },
     lockedSelected: 'Locked for you right now: {names}.',
     removeLocked: 'Remove locked',
     season: 'Seasonal',

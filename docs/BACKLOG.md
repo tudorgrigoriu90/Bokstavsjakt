@@ -2465,7 +2465,7 @@
 ### BJ-341 · Club: monthly themed category drop
 
 - **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-340
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** monetisation, content · **Track:** CONTENT+DB+APP

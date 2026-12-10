@@ -96,8 +96,13 @@ describe('get_entitlements (BJ-260)', () => {
     });
     await db.grant(uid, 'all_packs');
     const allIds = async () =>
-      (await db.sql<{ ids: string[] }>('select array_agg(id order by id) as ids from packs'))[0]
-        ?.ids;
+      (
+        await db.sql<{ ids: string[] }>(
+          // Monthly Club drops count once live (BJ-341).
+          `select array_agg(id order by id) as ids from packs
+            where id not in (select pack_id from club_drops) or bj.club_drop_live(id, now())`,
+        )
+      )[0]?.ids;
     expect(await ents(uid)).toEqual({
       pro: true,
       packs: await allIds(),
