@@ -166,7 +166,12 @@ describe('submit_answers', () => {
     const { host, guests, roomId, roundId } = await answering();
     const g = guests[0] as string;
     at(20);
-    await db.rpc(host, 'press_stop', { roomId, roundId, filledCount: 8 });
+    await db.rpc(host, 'press_stop', {
+      roomId,
+      roundId,
+      answers: Array.from({ length: 8 }, () => 'Bil'),
+      idempotencyKey: randomUUID(),
+    });
     at(24);
     expect((await submit(g, roomId, roundId, ['Bil'])).accepted).toBe(true);
     at(24.1);
@@ -241,14 +246,19 @@ describe('submit_answers', () => {
     expect(await readAs(g)).toHaveLength(8);
   });
 
-  it('a stopper whose answers do not meet the STOPP rule is recorded (OQ-42)', async () => {
+  it('a stopper who replaces the sheet with one below the STOPP rule is recorded (OQ-42, BJ-390)', async () => {
     const { host, guests, roomId, roundId } = await answering();
     const g = guests[0] as string;
     at(20);
-    await db.rpc(host, 'press_stop', { roomId, roundId, filledCount: 8 });
+    await db.rpc(host, 'press_stop', {
+      roomId,
+      roundId,
+      answers: Array.from({ length: 8 }, () => 'Bil'),
+      idempotencyKey: randomUUID(),
+    });
     await submit(g, roomId, roundId, ['Bil']);
     expect(await db.sql('select stop_claim_ok from rounds where id = $1', [roundId])).toEqual([
-      { stop_claim_ok: null },
+      { stop_claim_ok: true },
     ]);
     await submit(host, roomId, roundId, ['Bil', 'Belgien']);
     expect(await db.sql('select stop_claim_ok from rounds where id = $1', [roundId])).toEqual([
@@ -260,7 +270,8 @@ describe('submit_answers', () => {
     await db.rpc(fair.host, 'press_stop', {
       roomId: fair.roomId,
       roundId: fair.roundId,
-      filledCount: 8,
+      answers: Array.from({ length: 8 }, () => 'Bil'),
+      idempotencyKey: randomUUID(),
     });
     await submit(
       fair.host,

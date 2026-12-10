@@ -105,7 +105,12 @@ describe('Answering (BJ-174)', () => {
     expect(stop()).toBeEnabled();
     await fireEvent.press(stop());
     expect(fake.rpc).toHaveBeenCalledWith('press_stop', {
-      p: { roomId: ROOM_ID, roundId: ROUND_ID, filledCount: 4 },
+      p: {
+        roomId: ROOM_ID,
+        roundId: ROUND_ID,
+        answers: ['Ö', 'Ö', 'Ö', 'Ölglass'],
+        idempotencyKey: useAnswers.getState().idempotencyKey,
+      },
     });
     expect(useRoom.getState().data?.snapshot.room.state).toBe('COLLECTING');
     expect(onStopped).toHaveBeenCalled();

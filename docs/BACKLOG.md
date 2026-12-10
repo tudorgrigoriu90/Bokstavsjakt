@@ -3141,7 +3141,7 @@
 ### BJ-390 · STOPP checks the real filled count
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-376
 - **Requirements:** FR-034, NFR-SEC-2
 - **Labels:** audit (SEC-3) · **Track:** DB+APP

@@ -90,9 +90,16 @@ describe('late join (FR-026)', () => {
         })
       ).code,
     ).toBe('wrong_state');
-    expect((await db.rpcError(late, 'press_stop', { roomId, roundId, filledCount: 0 })).code).toBe(
-      'wrong_state',
-    );
+    expect(
+      (
+        await db.rpcError(late, 'press_stop', {
+          roomId,
+          roundId,
+          answers: [],
+          idempotencyKey: randomUUID(),
+        })
+      ).code,
+    ).toBe('wrong_state');
     await tick(63, host, roomId);
     const v = await tick(66, host, roomId);
     expect(v.room.state).toBe('VALIDATING');

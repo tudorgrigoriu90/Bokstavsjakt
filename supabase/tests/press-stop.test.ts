@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
 
@@ -47,12 +48,75 @@ async function answering(settings: object = {}, n = 3) {
   return { host, guests, roomId, roundId, code };
 }
 
-const press = (uid: string, roomId: string, roundId: string, filledCount: number) =>
-  db.rpc<Snap>(uid, 'press_stop', { roomId, roundId, filledCount });
-const pressError = (uid: string, roomId: string, roundId: string, filledCount: number) =>
-  db.rpcError(uid, 'press_stop', { roomId, roundId, filledCount });
+/** STOPP with the stopper's sheet: `filled` non-empty answers (BJ-390). */
+const sheet = (filled: number) => Array.from({ length: filled }, () => 'Bil');
+const press = (uid: string, roomId: string, roundId: string, filled: number) =>
+  db.rpc<Snap>(uid, 'press_stop', {
+    roomId,
+    roundId,
+    answers: sheet(filled),
+    idempotencyKey: randomUUID(),
+  });
+const pressError = (uid: string, roomId: string, roundId: string, filled: number) =>
+  db.rpcError(uid, 'press_stop', {
+    roomId,
+    roundId,
+    answers: sheet(filled),
+    idempotencyKey: randomUUID(),
+  });
 
 describe('press_stop', () => {
+  it("counts the stopper's real answers, not a claim (BJ-390)", async () => {
+    const { host, roomId, roundId } = await answering();
+    at(20);
+    // An old client's bare claim is refused, whatever it says.
+    expect((await db.rpcError(host, 'press_stop', { roomId, roundId, filledCount: 8 })).code).toBe(
+      'stop_not_allowed',
+    );
+    // Eight answers of which two are blank (or only invisible characters) count as six.
+    const blanks = [...sheet(6), '', '\u200b'];
+    expect(
+      (
+        await db.rpcError(host, 'press_stop', {
+          roomId,
+          roundId,
+          answers: blanks,
+          idempotencyKey: randomUUID(),
+          filledCount: 8,
+        })
+      ).code,
+    ).toBe('stop_not_allowed');
+    // The refused STOPP stored nothing.
+    expect(await db.sql('select 1 from round_submissions where round_id = $1', [roundId])).toEqual(
+      [],
+    );
+    const key = randomUUID();
+    const s = await db.rpc<Snap>(host, 'press_stop', {
+      roomId,
+      roundId,
+      answers: sheet(8),
+      idempotencyKey: key,
+    });
+    expect(s.room.state).toBe('COLLECTING');
+    expect(
+      await db.sql(
+        'select r.stop_claim_ok, s.filled_count, s.idempotency_key from rounds r join round_submissions s on s.round_id = r.id where r.id = $1',
+        [roundId],
+      ),
+    ).toEqual([{ stop_claim_ok: true, filled_count: 8, idempotency_key: key }]);
+    // The follow-up submit with the same key is a no-op.
+    expect(
+      (
+        await db.rpc<{ accepted: boolean }>(host, 'submit_answers', {
+          roomId,
+          roundId,
+          answers: sheet(8),
+          idempotencyKey: key,
+        })
+      ).accepted,
+    ).toBe(true);
+  });
+
   it('all_filled: every category filled; deadline = now, COLLECTING, stop_pressed with grace', async () => {
     const { host, guests, roomId, roundId } = await answering();
     const g = guests[0] as string;
@@ -164,12 +228,16 @@ describe('press_stop', () => {
   it('rejects bad payloads and non-members', async () => {
     const { host, roomId, roundId } = await answering();
     expect((await pressError(host, roomId, roundId, 9)).code).toBe('invalid_payload');
-    expect((await pressError(host, roomId, roundId, -1)).code).toBe('invalid_payload');
-    expect((await db.rpcError(host, 'press_stop', { roomId, roundId })).code).toBe(
-      'invalid_payload',
-    );
+    expect((await db.rpcError(host, 'press_stop', { roomId })).code).toBe('invalid_payload');
     expect(
-      (await db.rpcError(host, 'press_stop', { roomId, roundId, filledCount: 1.5 })).code,
+      (
+        await db.rpcError(host, 'press_stop', {
+          roomId,
+          roundId,
+          answers: 'Bil',
+          idempotencyKey: randomUUID(),
+        })
+      ).code,
     ).toBe('invalid_payload');
     expect((await pressError(await db.createUser(), roomId, roundId, 8)).code).toBe('not_member');
   });

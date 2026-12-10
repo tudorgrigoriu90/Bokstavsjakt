@@ -139,7 +139,12 @@ export const RPC = {
     response: RoomSnapshotSchema,
   },
   press_stop: {
-    request: z.strictObject({ ...RoundRef, filledCount: NonNegativeIntSchema.max(MAX_CATEGORIES) }),
+    // BJ-390: STOPP carries the stopper's sheet; the server counts the filled fields itself.
+    request: z.strictObject({
+      ...RoundRef,
+      answers: z.array(AnswerTextSchema).max(MAX_CATEGORIES),
+      idempotencyKey: IdSchema,
+    }),
     response: RoomSnapshotSchema,
   },
   submit_answers: {

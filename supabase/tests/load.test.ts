@@ -70,7 +70,12 @@ describe('50-player round (BJ-314)', () => {
     // The host fills every category and presses STOPP; everyone's answers arrive in the grace.
     at(30);
     const stop = Date.now();
-    await db.rpc(host, 'press_stop', { roomId, roundId, filledCount: CATEGORIES });
+    await db.rpc(host, 'press_stop', {
+      roomId,
+      roundId,
+      answers: Array.from({ length: CATEGORIES }, () => 'Bil'),
+      idempotencyKey: randomUUID(),
+    });
     const stopMs = Date.now() - stop;
     at(31);
     const submitted = await everyone(clients, (uid, i) =>

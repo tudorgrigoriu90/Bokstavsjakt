@@ -4,24 +4,32 @@
       {
         "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
         "roundId": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f",
-        "filledCount": 8
+        "answers": ["Bil", "Belgien", "", "Banan"],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f1a-2b3c4d5e6f7a"
       }
     ],
     "invalid": [
       {
         "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
-        "roundId": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f"
+        "roundId": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f",
+        "filledCount": 8
       },
       {
         "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
         "roundId": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f",
-        "filledCount": 16
+        "answers": ["Bil"]
       },
       {
         "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
         "roundId": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f",
-        "filledCount": 8,
-        "unexpectedKey": 1
+        "answers": ["B", "B", "B", "B", "B", "B", "B", "B", "B", "B", "B", "B", "B", "B", "B", "B"],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f1a-2b3c4d5e6f7a"
+      },
+      {
+        "roomId": "b1c2d3e4-f5a6-4b7c-8d9e-0f1a2b3c4d5e",
+        "roundId": "c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f",
+        "answers": ["ÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖÖ"],
+        "idempotencyKey": "d3e4f5a6-b7c8-4d9e-8f1a-2b3c4d5e6f7a"
       }
     ]
   },

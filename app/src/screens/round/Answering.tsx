@@ -150,13 +150,16 @@ function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
 
   const press = async () => {
     const round = snapshot.round;
-    if (!round) return;
+    // BJ-390: STOPP carries the sheet (same key as the follow-up submit, which is then a no-op).
+    const { answers, idempotencyKey } = useAnswers.getState();
+    if (!round || !idempotencyKey) return;
     setBusy(true);
     try {
       const next = await callRpc('press_stop', {
         roomId: snapshot.room.id,
         roundId: round.id,
-        filledCount: filled,
+        answers,
+        idempotencyKey,
       });
       useRoom.getState().receiveSnapshot(next);
       void haptic('impact');
