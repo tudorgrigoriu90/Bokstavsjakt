@@ -13,6 +13,7 @@ import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
 
 import { GameHeader } from './GameHeader';
+import { LostSubmission } from './LostSubmission';
 import { OutcomeFlash } from './OutcomeFlash';
 import { ReviewCard, type ReviewGroup } from './ReviewCard';
 
@@ -223,6 +224,7 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
         </>
       }
     >
+      <LostSubmission roundId={round?.id} />
       {index > 0 && roundId ? (
         <OutcomeFlash
           key={screenKey}

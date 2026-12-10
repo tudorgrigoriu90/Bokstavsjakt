@@ -19,6 +19,7 @@ import { remainingMs } from '@/realtime/clock';
 import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
 
+import { LostSubmission } from './LostSubmission';
 import { GameHeader } from './GameHeader';
 import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
 import { reportSnapshot } from '../moderation/snapshot';
@@ -106,6 +107,7 @@ export function RoundResults({
         </>
       }
     >
+      <LostSubmission roundId={snapshot.round?.id} />
       <Header />
       <FlatList
         testID="results-list"

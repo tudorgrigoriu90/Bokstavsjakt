@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import { useToasts } from '@/components/Toast';
+import { useAnswers } from '@/stores/answers';
 import { useRoom } from '@/stores/room';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -216,5 +217,16 @@ describe('RoundResults (BJ-190)', () => {
     const noRound = stateSnapshot('ROUND_RESULTS', { results: [], round: null });
     await render(<RoundResults snapshot={noRound} clockOffsetMs={0} />);
     expect(screen.getByRole('header', { name: 'Omgång 2 av 5 – resultat' })).toBeOnTheScreen();
+  });
+});
+
+describe('lost submission (BJ-374, APP-3)', () => {
+  it('says when my answers could not be sent', async () => {
+    const snap = results();
+    useAnswers.setState({ roomId: ROOM_ID, roundId: snap.round?.id ?? null, status: 'failed' });
+    await render(<RoundResults snapshot={snap} clockOffsetMs={0} />);
+    expect(
+      screen.getByText('Dina svar kunde inte skickas (ingen anslutning) och räknas inte.'),
+    ).toBeOnTheScreen();
   });
 });

@@ -70,6 +70,8 @@ export const en: Dictionary = {
     next: 'Next',
     offline: 'No connection – your answers are saved on your phone.',
     sentOnLeave: 'You left the app, so your answers were sent in.',
+    lostLate: 'Your answers arrived too late and do not count this round.',
+    lostFailed: 'Your answers could not be sent (no connection) and do not count.',
   },
   stop: {
     title: 'STOP!',

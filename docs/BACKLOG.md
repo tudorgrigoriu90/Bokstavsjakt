@@ -2881,7 +2881,7 @@
 ### BJ-374 · The player sees when their answers did not arrive
 
 - **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-033, NFR-REL-1
 - **Labels:** audit (APP-3) · **Track:** APP

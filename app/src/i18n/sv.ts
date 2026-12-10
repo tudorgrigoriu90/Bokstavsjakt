@@ -76,6 +76,8 @@ export const sv = {
     next: 'Nästa',
     offline: 'Ingen anslutning – dina svar sparas på telefonen.',
     sentOnLeave: 'Du lämnade appen, så dina svar skickades in.',
+    lostLate: 'Dina svar kom fram för sent och räknas inte i den här omgången.',
+    lostFailed: 'Dina svar kunde inte skickas (ingen anslutning) och räknas inte.',
   },
   stop: {
     title: 'STOPP!',

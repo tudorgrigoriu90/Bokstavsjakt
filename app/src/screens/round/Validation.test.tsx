@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { useToasts } from '@/components/Toast';
+import { useAnswers } from '@/stores/answers';
 import { useRoom } from '@/stores/room';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -391,5 +392,22 @@ describe('host override (BJ-184)', () => {
     expect(screen.getByRole('button', { name: 'Godkänn Ölstad' })).not.toBeSelected();
     expect(screen.queryByText('Värden godkände')).toBeNull();
     expect(useToasts.getState().current?.text).toBe('Spelet har redan gått vidare.');
+  });
+});
+
+describe('lost submission (BJ-374, APP-3)', () => {
+  it('says when my answers arrived too late', async () => {
+    const snap = validating();
+    useAnswers.setState({ roomId: ROOM_ID, roundId: snap.round?.id ?? null, status: 'too_late' });
+    await show({}, snap);
+    expect(
+      screen.getByText('Dina svar kom fram för sent och räknas inte i den här omgången.'),
+    ).toBeOnTheScreen();
+  });
+
+  it('says nothing for a submission of another round', async () => {
+    useAnswers.setState({ roomId: ROOM_ID, roundId: 'other', status: 'failed' });
+    await show();
+    expect(screen.queryByTestId('lost-submission')).toBeNull();
   });
 });

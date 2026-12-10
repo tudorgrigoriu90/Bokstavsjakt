@@ -75,6 +75,8 @@ export const ro: Dictionary = {
     next: 'Mai departe',
     offline: 'Fără conexiune – răspunsurile tale sunt salvate pe telefon.',
     sentOnLeave: 'Ai ieșit din aplicație, așa că răspunsurile tale au fost trimise.',
+    lostLate: 'Răspunsurile tale au ajuns prea târziu și nu contează în această rundă.',
+    lostFailed: 'Răspunsurile tale nu au putut fi trimise (fără conexiune) și nu contează.',
   },
   results: {
     title: 'Runda {number} din {total} – rezultate',
