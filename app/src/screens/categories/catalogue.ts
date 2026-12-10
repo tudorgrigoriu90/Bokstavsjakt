@@ -115,6 +115,14 @@ export function pickerGroups(
   return [...themes, ...packs, ...drops, ...seasons];
 }
 
+/**
+ * The groups without locked Club drops. Used while the `club` flag is off: Club cannot be bought
+ * yet, so a non-member is not shown what it contains. A drop the player owns stays.
+ */
+export function withoutClubPreviews(groups: readonly PickerGroup[]): PickerGroup[] {
+  return groups.filter((g) => g.kind !== 'club' || !g.locked);
+}
+
 function matchesFilter(group: PickerGroup, filter: GroupFilter): boolean {
   if (filter === null) return true;
   if (filter === 'packs') return group.kind === 'pack' || group.kind === 'club';

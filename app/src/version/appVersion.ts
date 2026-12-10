@@ -69,6 +69,8 @@ export const FLAG_DEFAULTS = {
   seasonalOverride: false,
   // Off until the Google provider is set up in Supabase Auth (BJ-137, OQ-73).
   googleLinking: false,
+  // Off until Club can be bought (BJ-301): hides the locked monthly drops in the picker.
+  club: false,
 } as const;
 
 export type FeatureFlag = keyof typeof FLAG_DEFAULTS;

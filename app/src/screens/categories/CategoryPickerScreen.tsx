@@ -31,6 +31,7 @@ import {
   pickerGroups,
   shuffleSelection,
   toRoomCategory,
+  withoutClubPreviews,
   type GroupFilter,
   type PickerGroup,
   type PickerItem,
@@ -107,9 +108,11 @@ export function CategoryPickerScreen({
   );
   const index = useMemo(() => itemIndex(groups), [groups]);
   const locked = useMemo(() => lockedIds(groups), [groups]);
+  // Lock state is judged on every group; only the list hides the Club previews.
+  const clubPreview = useFeatureFlag('club');
   const visible = useMemo(
-    () => filterGroups(groups, query, filter, lang),
-    [groups, query, filter, lang],
+    () => filterGroups(clubPreview ? groups : withoutClubPreviews(groups), query, filter, lang),
+    [groups, clubPreview, query, filter, lang],
   );
   const selectedIds = new Set(selected.map((c) => c.id));
   const count = selected.length;

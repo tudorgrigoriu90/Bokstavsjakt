@@ -212,7 +212,28 @@ describe('Category picker (BJ-201)', () => {
     expect(screen.queryByTestId('locked-sheet')).toBeNull();
   });
 
-  it('previews the monthly Club drop for non-members (BJ-341)', async () => {
+  it('hides the Club drop from non-members while the club flag is off (BJ-367)', async () => {
+    await open();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
+    await fireEvent.changeText(screen.getByTestId('category-search'), 'Mysplagg');
+    expect(screen.queryByRole('button', { name: 'Vintermys, låst. Visa mer' })).toBeNull();
+    expect(screen.queryByText('Vintermys')).toBeNull();
+    expect(screen.queryByText('Kubi Club')).toBeNull();
+  });
+
+  it('still flags a selected Club category the host does not own while the flag is off', async () => {
+    const drop: Category = {
+      id: 'club_2026_12.varm-dryck',
+      name: 'Varm dryck',
+      custom: false,
+      dict: null,
+    };
+    await open({ categories: [...DEFAULT_CATEGORIES, drop] });
+    expect(screen.getByText('Låst för dig just nu: Varm dryck.')).toBeOnTheScreen();
+  });
+
+  it('previews the monthly Club drop for non-members once the club flag is on (BJ-341)', async () => {
+    useAppVersion.setState({ flags: { club: true } });
     await open();
     await fireEvent.press(screen.getByRole('radio', { name: 'Paket' }));
     await fireEvent.changeText(screen.getByTestId('category-search'), 'Mysplagg');

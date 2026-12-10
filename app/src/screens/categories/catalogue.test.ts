@@ -8,6 +8,7 @@ import {
   pickerGroups,
   shuffleSelection,
   toRoomCategory,
+  withoutClubPreviews,
 } from './catalogue';
 
 const FREE = { pro: false, packs: [] as string[], allPacks: false };
@@ -69,6 +70,17 @@ describe('pickerGroups', () => {
     expect(kinds.indexOf('club')).toBeGreaterThan(kinds.lastIndexOf('pack'));
     expect(kinds.indexOf('season')).toBeGreaterThan(kinds.lastIndexOf('club'));
     expect(pickerGroups(FREE, IN_DECEMBER, false, 'ro').some((g) => g.kind === 'club')).toBe(false);
+  });
+
+  it('withoutClubPreviews drops locked Club groups only (BJ-367)', () => {
+    const keys = (e: typeof FREE) =>
+      withoutClubPreviews(pickerGroups(e, IN_DECEMBER))
+        .filter((g) => g.kind === 'club')
+        .map((g) => g.key);
+    expect(keys(FREE)).toEqual([]);
+    expect(keys({ ...FREE, packs: ['club_2026_12'] })).toEqual(['club:club_2026_12']);
+    const all = pickerGroups(FREE, IN_DECEMBER);
+    expect(withoutClubPreviews(all)).toHaveLength(all.length - 1);
   });
 
   it('the Paket filter includes the Club drops', () => {

@@ -2614,6 +2614,22 @@
 - **Tests (write first):** the SonarCloud gate on the next pull request.
 - **Definition of Done:** §14.7
 
+### BJ-367 · Club previews stay hidden until Club can be bought
+
+- **Type:** Bug · **Priority:** High · **Phase:** v2 · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-341
+- **Requirements:** FR-124
+- **Labels:** club, store · **Track:** APP
+- **Description:** As the owner, I want nothing in the app to advertise Kubi Club before it exists as a product, so players are not shown a locked pack they cannot buy and the published terms ("no subscription") stay true. BJ-341 showed the live monthly drop as a locked group in the category picker to every Swedish player, with the note "Ingår i Kubi Club", although Club is not in the current release (epic note, owner decision 2026-12-05) and its store set-up is open (BJ-301). Found by the review of BJ-341.
+- **Acceptance criteria:**
+  1. A client flag `club` (default off, read from `get_app_config` like the other flags) decides whether locked Club drops are listed in the category picker.
+  2. With the flag off, a player who does not own a drop sees no Club group, badge or note; a player who owns one still sees and can pick it.
+  3. A selected drop category the host does not own is still reported as locked (BJ-205), flag on or off.
+  4. No database change: a missing flag counts as off.
+- **Tests (write first):** Component tests of the picker with the flag off and on; a unit test of the group filter.
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E22 · România: the second market

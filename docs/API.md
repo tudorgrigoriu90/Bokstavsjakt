@@ -629,7 +629,10 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   which falls back to the default for a missing key or a non-boolean value:
   - `freeTextChat` off: free text cannot be chosen, and open rooms drop to phrases (BJ-220).
   - `seasonalOverride` on: every seasonal set is free (BJ-206).
-  - `publicRooms`: nothing reads it until public rooms ship (v2, FR-029).
+  - `publicRooms` on: the public rooms list and Snabbspel are open (BJ-160).
+  - `club` (client only, default `false`, BJ-367): on, the category picker previews the monthly
+    Club drops to non-members. Keep it off until Club can be bought (BJ-301). The server does not
+    read it: who may use a drop is decided by the entitlements alone.
 
   Clients get every boolean flag from `get_app_config`. Flags are changed with SQL in the
   dashboard and take effect at once, with no release.
