@@ -114,7 +114,9 @@ describe('Lobby (BJ-158)', () => {
     const started = stateSnapshot('LETTER_REVEAL', { room: { stateVersion: 99 } });
     const { rpc } = await open(lobby(), { start_game: () => started });
     await fireEvent.press(screen.getByRole('button', { name: 'Starta' }));
-    expect(rpc).toHaveBeenCalledWith('start_game', { p: { roomId: lobby().room.id } });
+    expect(rpc).toHaveBeenCalledWith('start_game', {
+      p: { roomId: lobby().room.id, expectedVersion: lobby().room.stateVersion },
+    });
     expect(useRoom.getState().data?.snapshot.room.state).toBe('LETTER_REVEAL');
   });
 

@@ -191,7 +191,7 @@ describe('submit_daily (BJ-212)', () => {
     const a = await db.createUser();
     const { date } = await getDaily(a);
     await submit(a, date, ['bxd']);
-    db.clock.set('2026-11-06T23:00:01Z'); // 00:00:01 on 7 Nov in Stockholm
+    db.clock.set('2026-11-06T23:01:01Z'); // 00:01:01 on 7 Nov in Stockholm (after the 60 s grace)
     await db.sql('select bj.daily_job()');
     const [row] = await db.sql<{ f: Date | null; score: number | null }>(
       `select c.finalized_at as f, a.score from daily_challenges c

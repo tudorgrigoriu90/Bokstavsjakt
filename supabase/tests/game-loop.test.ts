@@ -54,8 +54,12 @@ async function lobby(settings: object = {}, n = 3) {
   return { host, guests, roomId: s.room.id };
 }
 
-const advance = (uid: string, roomId: string, extra: object = {}) =>
-  db.rpc<Snap>(uid, 'advance_room', { roomId, ...extra });
+const version = async (roomId: string) =>
+  (await db.sql<{ v: number }>('select state_version as v from rooms where id = $1', [roomId]))[0]
+    ?.v;
+/** As the app does: with the version it shows (host powers need it, BJ-400). */
+const advance = async (uid: string, roomId: string, extra: object = {}) =>
+  db.rpc<Snap>(uid, 'advance_room', { roomId, expectedVersion: await version(roomId), ...extra });
 
 /** Keeps everyone connected (so presence checks never interfere) and advances at time t. */
 async function advanceAt(t: number, uid: string, roomId: string) {

@@ -14,7 +14,7 @@ export interface LetterDraw {
 
 /**
  * Draws a letter uniformly from `pool − used` (PRD §6.1). No letter repeats within a game until
- * the pool is exhausted; then `used` starts over. Duplicate pool entries and used letters outside
+ * the pool is exhausted; then `used` starts over, never with the letter drawn last. Duplicate pool entries and used letters outside
  * the pool are ignored. An empty pool is `invalid_settings`.
  */
 export function drawLetter(
@@ -27,8 +27,10 @@ export function drawLetter(
   let usedInPool = [...new Set(used)].filter((l) => letters.includes(l));
   let available = letters.filter((l) => !usedInPool.includes(l));
   if (available.length === 0) {
+    // The pool starts over, but not with the letter just played (BJ-400).
+    const last = used.at(-1);
     usedInPool = [];
-    available = letters;
+    available = letters.length > 1 ? letters.filter((l) => l !== last) : letters;
   }
   const index = rng(available.length);
   if (!Number.isInteger(index) || index < 0 || index >= available.length) {
@@ -38,7 +40,7 @@ export function drawLetter(
   return {
     letter,
     used: [...usedInPool, letter],
-    remaining: available.filter((l) => l !== letter),
+    remaining: letters.filter((l) => l !== letter && !usedInPool.includes(l)),
   };
 }
 

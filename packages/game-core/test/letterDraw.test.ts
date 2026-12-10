@@ -46,6 +46,7 @@ describe('drawLetter', () => {
 
     const next = drawLetter(pool, used, rng);
     expect(next.used).toEqual([next.letter]);
+    expect(next.letter).not.toBe(used.at(-1));
     expect(next.remaining).toHaveLength(pool.length - 1);
   });
 
@@ -57,12 +58,17 @@ describe('drawLetter', () => {
     });
   });
 
-  it('restarts when used covers the whole pool', () => {
-    expect(drawLetter(['A', 'B'], ['B', 'A'], fixed(1))).toEqual({
+  it('restarts when used covers the whole pool, never with the letter just played (BJ-400)', () => {
+    expect(drawLetter(['A', 'B'], ['B', 'A'], fixed(0))).toEqual({
       letter: 'B',
       used: ['B'],
       remaining: ['A'],
     });
+    for (let i = 0; i < 2; i++) {
+      expect(drawLetter(['A', 'B', 'C'], ['A', 'C', 'B'], fixed(i)).letter).not.toBe('B');
+    }
+    // A one-letter pool can only repeat.
+    expect(drawLetter(['A'], ['A'], fixed(0)).letter).toBe('A');
   });
 
   it('is deterministic with a seeded rng', () => {

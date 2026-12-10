@@ -51,6 +51,8 @@ export interface TransitionContext {
   categoryCount: number;
   /** Every eligible reviewer pressed "Klar" for the current category. */
   allReviewersDone: boolean;
+  /** End of the answer grace stored on the round (ISO-8601); deadlineAt + 3 s when absent. */
+  graceUntil?: string | null;
 }
 
 /**
@@ -107,7 +109,11 @@ export function nextState(
     case 'ANSWERING/timeout':
       return reached(ctx.deadlineAt, now) ? go('COLLECTING') : fail('not_due');
     case 'COLLECTING/collect_done':
-      return reached(ctx.deadlineAt, now, GRACE_PERIOD_MS)
+      return (
+        ctx.graceUntil
+          ? reached(ctx.graceUntil, now)
+          : reached(ctx.deadlineAt, now, GRACE_PERIOD_MS)
+      )
         ? go('VALIDATING', undefined, 0)
         : fail('not_due');
     case 'VALIDATING/review_advance': {

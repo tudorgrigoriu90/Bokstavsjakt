@@ -1,5 +1,5 @@
 {
-  "description": "nextState(state, event, ctx) (PRD §6.9, BJ-111). Every state × event pair is listed; pairs not in the diagram return { ok: false, error: 'wrong_state' }. Guards: start needs byHost (not_host) and playerCount ≥ 2 (not_enough_players); rematch needs byHost (not_host). Time guards return error 'not_due' (internal, not an API code: the server returns the snapshot unchanged): reveal_done and timeout need now ≥ deadlineAt; collect_done needs now ≥ deadlineAt + 3000 ms; review_advance needs allReviewersDone, or now ≥ deadlineAt, or (deadlineAt null and byHost); results_done needs byHost or now ≥ deadlineAt; close needs playerCount = 0, or now − lastActivityAt ≥ 30 min, or byHost. A null deadlineAt is never reached. Success returns stateVersion + 1, currentRound (1 on start, +1 on the next LETTER_REVEAL, 0 on rematch, else unchanged) and reviewCategoryIndex (0 on entering VALIDATING, +1 on the next category, null otherwise).",
+  "description": "nextState(state, event, ctx) (PRD §6.9, BJ-111). Every state × event pair is listed; pairs not in the diagram return { ok: false, error: 'wrong_state' }. Guards: start needs byHost (not_host) and playerCount ≥ 2 (not_enough_players); rematch needs byHost (not_host). Time guards return error 'not_due' (internal, not an API code: the server returns the snapshot unchanged): reveal_done and timeout need now ≥ deadlineAt; collect_done needs now ≥ graceUntil when given, else now ≥ deadlineAt + 3000 ms; review_advance needs allReviewersDone, or now ≥ deadlineAt, or (deadlineAt null and byHost); results_done needs byHost or now ≥ deadlineAt; close needs playerCount = 0, or now − lastActivityAt ≥ 30 min, or byHost. A null deadlineAt is never reached. Success returns stateVersion + 1, currentRound (1 on start, +1 on the next LETTER_REVEAL, 0 on rematch, else unchanged) and reviewCategoryIndex (0 on entering VALIDATING, +1 on the next category, null otherwise).",
   "cases": [
     {
       "name": "LOBBY/start is allowed",
@@ -777,6 +777,59 @@
           "reviewCategoryIndex": 3,
           "categoryCount": 8,
           "allReviewersDone": true
+        }
+      },
+      "expected": {
+        "ok": true,
+        "state": "VALIDATING",
+        "stateVersion": 8,
+        "currentRound": 2,
+        "reviewCategoryIndex": 0
+      }
+    },
+    {
+      "name": "COLLECTING/collect_done waits for a stored graceUntil",
+      "input": {
+        "state": "COLLECTING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true,
+          "graceUntil": "2026-12-01T18:00:05.000Z"
+        }
+      },
+      "expected": {
+        "ok": false,
+        "error": "not_due"
+      }
+    },
+    {
+      "name": "COLLECTING/collect_done is allowed at a stored graceUntil",
+      "input": {
+        "state": "COLLECTING",
+        "event": "collect_done",
+        "ctx": {
+          "stateVersion": 7,
+          "now": "2026-12-01T18:00:00.000Z",
+          "byHost": true,
+          "playerCount": 4,
+          "deadlineAt": "2026-12-01T17:59:00.000Z",
+          "lastActivityAt": "2026-12-01T17:00:00.000Z",
+          "currentRound": 2,
+          "totalRounds": 5,
+          "reviewCategoryIndex": 3,
+          "categoryCount": 8,
+          "allReviewersDone": true,
+          "graceUntil": "2026-12-01T18:00:00.000Z"
         }
       },
       "expected": {

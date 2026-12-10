@@ -104,7 +104,9 @@ export function LobbyScreen({ data, reconnecting = false }: LobbyScreenProps) {
   };
 
   const start = () =>
-    void run(async () => receive(await callRpc('start_game', { roomId: room.id })));
+    void run(async () =>
+      receive(await callRpc('start_game', { roomId: room.id, expectedVersion: room.stateVersion })),
+    );
 
   const confirmAction = async () => {
     const c = confirm;

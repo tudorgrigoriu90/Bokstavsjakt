@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 18` (18: STOPP carries the answers)
+`PROTOCOL_VERSION = 19` (19: start_game takes expectedVersion)
 
 Version history:
 
@@ -44,6 +44,12 @@ Version history:
   not 32 UTF-16 units, so an emoji nickname with a suffix always parses.
 - 18 (BJ-390): `press_stop` takes `{ roomId, roundId, answers, idempotencyKey }` instead of a
   claimed `filledCount`; the server stores the sheet and counts the filled fields itself.
+- 19 (BJ-400): `start_game` takes an optional `expectedVersion`, and `advance_room` acts with host
+  powers only when it carries `expectedVersion` (a repeated tap never skips two screens). The
+  COLLECTING guard reads the grace stored on the round; a restarted letter pool never repeats the
+  last letter; leaving or being kicked during VALIDATING re-checks "everyone is done";
+  `submit_daily` accepts the previous day for 60 s after local midnight; wrong room passwords are
+  also capped per room for all players together (`limits.roomPasswordFailures`, 30 per window).
 
 ## 1. Conventions
 
@@ -293,7 +299,7 @@ JSON object.
 | `kick_player`            | `{ roomId, userId, ban }`                                            | `RoomSnapshot`                                                                                              | `ban` = 10 min ban from the room. `not_host`, `cannot_kick_self`                                                                                                                                                                                                                                                                                                                                 |
 | `transfer_host`          | `{ roomId, userId }`                                                 | `RoomSnapshot`                                                                                              | `not_host`, `not_member`                                                                                                                                                                                                                                                                                                                                                                         |
 | `close_room`             | `{ roomId }`                                                         | `{ ok: true }`                                                                                              | `not_host`                                                                                                                                                                                                                                                                                                                                                                                       |
-| `start_game`             | `{ roomId }`                                                         | `RoomSnapshot`                                                                                              | `not_host`, `not_enough_players` (< 2), `wrong_state`                                                                                                                                                                                                                                                                                                                                            |
+| `start_game`             | `{ roomId, expectedVersion? }`                                       | `RoomSnapshot`                                                                                              | `not_host`, `not_enough_players` (< 2), `wrong_state`                                                                                                                                                                                                                                                                                                                                            |
 | `advance_room`           | `{ roomId, expectedVersion? }`                                       | `RoomSnapshot`                                                                                              | Anyone may call; the server checks deadlines / all-done conditions.                                                                                                                                                                                                                                                                                                                              |
 | `press_stop`             | `{ roomId, roundId, answers, idempotencyKey }`                       | `RoomSnapshot`                                                                                              | `stop_not_allowed` (rule not met or `time_only`), `wrong_state`. The answers are stored as by `submit_answers` (same key = no-op) and the server counts the filled fields; a call without answers is `stop_not_allowed`.                                                                                                                                                                         |
 | `submit_answers`         | `{ roomId, roundId, answers: string[], idempotencyKey }`             | `{ accepted: boolean, receivedAt }`                                                                         | One per player per round; resubmits with the same key are no-ops. `too_late` after deadline + 3 s grace.                                                                                                                                                                                                                                                                                         |

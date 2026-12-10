@@ -3282,7 +3282,7 @@
 ### BJ-400 · Low-severity game-loop corrections
 
 - **Type:** Bug · **Priority:** Low · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-033, FR-034
 - **Labels:** audit (DB-12..18, CORE-12, SEC-8, SEC-10) · **Track:** DB

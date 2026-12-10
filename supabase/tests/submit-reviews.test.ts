@@ -76,7 +76,11 @@ async function validating(n: number, answers: string[] = [], settings: object = 
 async function tick(t: number, uid: string, roomId: string) {
   at(t);
   await db.sql('update room_players set last_seen_at = $2 where room_id = $1', [roomId, iso(t)]);
-  return db.rpc<Snap>(uid, 'advance_room', { roomId });
+  const [r] = await db.sql<{ v: number }>('select state_version as v from rooms where id = $1', [
+    roomId,
+  ]);
+  // As the app does: with the version it shows (host powers need it, BJ-400).
+  return db.rpc<Snap>(uid, 'advance_room', { roomId, expectedVersion: r?.v });
 }
 
 const review = (
@@ -261,7 +265,11 @@ describe('submit_reviews', () => {
     // Before VALIDATING.
     const early = await validating(2);
     await db.sql("update rooms set state = 'COLLECTING' where id = $1", [early.roomId]);
-    await db.sql("update rounds set state = 'COLLECTING' where id = $1", [early.roundId]);
+    // Back in COLLECTING with its answer grace still running (BJ-400: the guard reads it).
+    await db.sql(
+      "update rounds set state = 'COLLECTING', grace_until = bj.now() + interval '1 hour' where id = $1",
+      [early.roundId],
+    );
     expect(
       (
         await reviewError(early.players[0] as string, {

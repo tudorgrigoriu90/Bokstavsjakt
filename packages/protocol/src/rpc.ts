@@ -133,7 +133,10 @@ export const RPC = {
     response: RoomSnapshotSchema,
   },
   close_room: { request: z.strictObject(RoomRef), response: OkSchema },
-  start_game: { request: z.strictObject(RoomRef), response: RoomSnapshotSchema },
+  start_game: {
+    request: z.strictObject({ ...RoomRef, expectedVersion: NonNegativeIntSchema.optional() }),
+    response: RoomSnapshotSchema,
+  },
   advance_room: {
     request: z.strictObject({ ...RoomRef, expectedVersion: NonNegativeIntSchema.optional() }),
     response: RoomSnapshotSchema,
