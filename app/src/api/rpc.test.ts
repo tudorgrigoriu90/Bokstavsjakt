@@ -47,6 +47,44 @@ describe('callRpc', () => {
     });
   });
 
+  it('accepts get_entitlements from a server without the Club migration (BJ-369)', async () => {
+    // Protocol 8 answer: the web client is deployed before migrations are applied by hand.
+    fakeSupabase({
+      get_entitlements: () => ({ pro: true, packs: ['film_och_tv'], allPacks: false }),
+    });
+    await expect(callRpc('get_entitlements', {})).resolves.toEqual({
+      pro: true,
+      packs: ['film_och_tv'],
+      allPacks: false,
+      club: false,
+      clubExpiresAt: null,
+    });
+  });
+
+  it('keeps the Club fields a current server sends', async () => {
+    const current = {
+      pro: false,
+      packs: [],
+      allPacks: false,
+      club: true,
+      clubExpiresAt: '2027-01-01T10:00:00.000Z',
+    };
+    fakeSupabase({ get_entitlements: () => current });
+    await expect(callRpc('get_entitlements', {})).resolves.toEqual(current);
+  });
+
+  it.each([
+    ['an unknown key', { pro: true, packs: [], allPacks: false, secret: 1 }],
+    ['a missing old field', { pro: true, allPacks: false }],
+    ['no object', null],
+    ['a list', [{ pro: true, packs: [], allPacks: false }]],
+  ])('still rejects a get_entitlements answer with %s', async (_what, answer) => {
+    fakeSupabase({ get_entitlements: () => answer });
+    await expect(callRpc('get_entitlements', {})).rejects.toMatchObject({
+      code: 'invalid_response',
+    });
+  });
+
   it('maps thrown network failures', async () => {
     const fake = fakeSupabase();
     fake.rpc.mockRejectedValueOnce(new TypeError('Network request failed'));

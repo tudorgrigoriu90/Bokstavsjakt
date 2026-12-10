@@ -87,6 +87,19 @@ describe('waitForEntitlement', () => {
   });
 });
 
+describe('refresh', () => {
+  it('reads what a Pro owner has from a server without the Club migration (BJ-369)', async () => {
+    fakeSupabase({ get_entitlements: () => ({ pro: true, packs: [], allPacks: false }) });
+    await expect(useEntitlements.getState().refresh()).resolves.toMatchObject({ pro: true });
+    expect(useEntitlements.getState()).toMatchObject({
+      pro: true,
+      club: false,
+      clubExpiresAt: null,
+      loaded: true,
+    });
+  });
+});
+
 describe('startEntitlementsSync', () => {
   it('reads get_entitlements whenever a player is signed in', async () => {
     let calls = 0;

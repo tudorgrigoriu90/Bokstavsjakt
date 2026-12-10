@@ -2644,6 +2644,21 @@
 - **Tests (write first):** Component tests of the daily leaderboard with the flag off, the flag on and as a Club member.
 - **Definition of Done:** §14.7
 
+### BJ-369 · The app reads entitlements from a database without the Club migration
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-340
+- **Requirements:** FR-121, FR-123, NFR-REL-6
+- **Labels:** protocol, store · **Track:** APP
+- **Description:** As a Pro owner, I want the app to know what I own whichever order the app and the database were updated in, so I am not silently put back on the free limits. Protocol 9 (BJ-340) made `club` and `clubExpiresAt` required in the `get_entitlements` answer, and the client rejects any answer that does not match exactly. The web client is deployed on every push while migrations are applied by hand, so a new client that meets a database without the Club migration fails every `get_entitlements` call; the store swallows the error and reports "owns nothing". Found by the review of BJ-340.
+- **Acceptance criteria:**
+  1. `callRpc('get_entitlements')` accepts the protocol 8 answer (`pro`, `packs`, `allPacks`) and returns it with `club: false` and `clubExpiresAt: null`.
+  2. Fields the server does send are never overwritten, and an answer with an unknown key, a missing older field or a non-object is still `invalid_response` (NFR-SEC-9).
+  3. No schema change, so no `PROTOCOL_VERSION` bump and no migration.
+- **Tests (write first):** Unit tests of `callRpc` and of the entitlements store with the older answer. Not covered here: a build older than protocol 9 against a database that has the migration, which needs a server change (see `PROJECT_AUDIT_REPORT.md`, "Review of work after the audit").
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E22 · România: the second market

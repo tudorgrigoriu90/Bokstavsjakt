@@ -21,6 +21,10 @@ Version history:
 - 8 (BJ-160): `list_public_rooms` and `quick_play` (behind the `publicRooms` flag); error codes
   `feature_disabled` and `age_required`. Additive, so `app_config.min_version` stays.
 - 9 (BJ-340): `get_entitlements` adds `club` and `clubExpiresAt` (the Club subscription, ADR 0009).
+  Not additive for a strict client: both fields are required. The app accepts the protocol 8
+  answer as well and reads it as "not in Club" (BJ-369), so it may be deployed before the
+  migration. A build older than protocol 9 rejects the new answer; the server-side fix is open
+  (`PROJECT_AUDIT_REPORT.md`, "Review of work after the audit").
 - 10 (BJ-342): `get_league` (Club leagues per season, Bronze → Diamond); error code
   `club_required`; `export_my_data` adds `leagues` and `leagueHistory`.
 - 11 (BJ-343): `create_private_league`, `join_private_league`, `leave_private_league`,

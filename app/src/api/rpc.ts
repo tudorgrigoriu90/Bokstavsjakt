@@ -18,6 +18,23 @@ function serverError(raw: unknown): ApiError {
   return err;
 }
 
+type Fields = Record<string, unknown>;
+
+/**
+ * Answers from a server that is one contract version behind. The web client is deployed on every
+ * push, while migrations are applied by hand afterwards, so for a while a new client talks to an
+ * older database. Each entry adds the fields that server does not send yet, before the strict
+ * parse; what the server does send always wins. Delete an entry once its migration runs everywhere.
+ */
+const OLDER_SERVER: Readonly<Partial<Record<RpcName, (answer: Fields) => Fields>>> = {
+  // Before protocol 9 (BJ-340, 20261210110000_bj_club_entitlement.sql) there was no Club.
+  get_entitlements: (answer) => ({ club: false, clubExpiresAt: null, ...answer }),
+};
+
+function isFields(data: unknown): data is Fields {
+  return typeof data === 'object' && data !== null && !Array.isArray(data);
+}
+
 /**
  * Calls `fn(p jsonb)` as `supabase.rpc(name, { p })` (docs/API.md §1). The payload and the answer
  * are validated with the `@bokstavsjakt/protocol` schema for that RPC (strict: unknown keys fail,
@@ -37,7 +54,9 @@ export async function callRpc<N extends RpcName>(
     throw toApiError(err);
   }
   if (response.error) throw serverError(response.error);
-  const parsed = schemas.response.safeParse(response.data);
+  const upgrade = OLDER_SERVER[name];
+  const answer = upgrade && isFields(response.data) ? upgrade(response.data) : response.data;
+  const parsed = schemas.response.safeParse(answer);
   if (!parsed.success) throw new ApiError('invalid_response', `${name}: ${parsed.error.message}`);
   return parsed.data as RpcResponse<N>;
 }
