@@ -2911,7 +2911,7 @@
 ### BJ-376 · The server accepts answer updates until the grace ends
 
 - **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-366
 - **Requirements:** FR-033, NFR-REL-1
 - **Labels:** audit (APP-2, APP-4, A6) · **Track:** DB+APP

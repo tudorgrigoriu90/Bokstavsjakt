@@ -466,16 +466,18 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   role moves to a player without Pro or the pack (OQ-19), the room keeps its categories: updates that
   leave `categories` unchanged are accepted, changes to them follow the new host's limits.
 - **Answers.** `submit_answers` is accepted from ANSWERING until `round.graceUntil` (after STOPP or
-  timeout) or else `round.deadlineAt` + 3 s, inclusive (`too_late` after; `wrong_state` before the
-  round started, for another room's round or for a player not taking part in it). Each answer may
+  timeout) or else `round.deadlineAt` + 3 s, plus `room_timing.submitSlackSeconds` (default 1 s,
+  BJ-376) while the round is still ANSWERING or COLLECTING (`too_late` after; `wrong_state` before
+  the round started, for another room's round or for a player not taking part in it). Each answer may
   be at most 40 code points and there may be no more answers than categories (`invalid_payload`);
   missing trailing answers are empty. Stored per category: the sanitised text (server only), the
   masked `display_text`, the normalised form and `auto_invalid_reason` (`empty`, then `profanity`,
-  then `wrong_letter`). The first submission wins: the same `idempotencyKey` again (also after the
-  grace) returns `{ accepted: true }` with the original `receivedAt`; any other key returns
-  `{ accepted: false }` with it. Others' answers are readable (only `display_text`, via RLS) from
-  VALIDATING on. When the stopper submits, `rounds.stop_claim_ok` records whether the answers meet
-  the STOPP rule (OQ-42; no penalty yet).
+  then `wrong_letter`). The last submission wins (BJ-376): a new `idempotencyKey` replaces the
+  earlier answers while the round is open; the same key again (also after the grace) returns
+  `{ accepted: true }` with its `receivedAt`; after the grace any other key returns
+  `{ accepted: false }` with the kept submission's time. Others' answers are readable (only
+  `display_text`, via RLS) from VALIDATING on. When the stopper submits, `rounds.stop_claim_ok`
+  records whether the answers meet the STOPP rule (OQ-42; no penalty yet).
 - **Saved category sets (BJ-203).** `save_category_set` needs Pro (`pro_required` with
   `{"field": "categorySets"}`), also to update; `list_category_sets` (newest edit first) and
   `delete_category_set` (idempotent) always work, so sets survive a refund (OQ-18). Name: trimmed,

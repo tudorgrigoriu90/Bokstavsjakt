@@ -54,6 +54,8 @@ export interface AnswersState {
   answers: string[];
   idempotencyKey: string | null;
   status: SubmitStatus;
+  /** The sheet was sent on leaving the app and opened again on return (BJ-376). */
+  reopened: boolean;
   /** Opens the round's answer sheet and restores a saved draft; no-op for the same round. */
   start: (roomId: string, roundId: string, count: number) => Promise<void>;
   setAnswer: (index: number, value: string) => void;
@@ -61,6 +63,11 @@ export interface AnswersState {
   submit: () => Promise<SubmitStatus>;
   /** The server already has this round's answers (`me.submitted`). */
   markSent: () => void;
+  /**
+   * BJ-376: opens a sheet sent on leaving the app again while the round runs. The next send uses a
+   * new idempotency key, and the server replaces the earlier answers until the grace ends.
+   */
+  reopen: () => void;
   reset: () => void;
 }
 
@@ -70,6 +77,7 @@ const empty = {
   answers: [] as string[],
   idempotencyKey: null,
   status: 'idle' as SubmitStatus,
+  reopened: false,
 };
 
 /** Bumped by every new round / reset; a running delivery loop stops when it changes. */
@@ -170,6 +178,7 @@ export const useAnswers = create<AnswersState>()((set, get) => {
         answers: Array.from({ length: count }, () => ''),
         idempotencyKey: randomId(),
         status: 'idle',
+        reopened: false,
       });
       ready = (async () => {
         const draft = await readDraft(key);
@@ -205,6 +214,13 @@ export const useAnswers = create<AnswersState>()((set, get) => {
       generation += 1;
       inflight = null;
       finish('sent', generation);
+    },
+    reopen: () => {
+      if (get().status !== 'sent') return;
+      generation += 1;
+      inflight = null;
+      set({ status: 'idle', idempotencyKey: randomId(), reopened: true });
+      persist();
     },
     reset: () => {
       generation += 1;

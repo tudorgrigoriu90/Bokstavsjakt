@@ -128,17 +128,37 @@ describe('submit_answers', () => {
     });
   });
 
-  it('accepted until deadline + 3 s (grace boundary 2.9 / 3.0 / 3.1 s)', async () => {
+  it('accepted until deadline + 3 s + 1 s slack while still collecting (BJ-376: 3.9 / 4.0 / 4.1 s)', async () => {
     const { host, guests, roomId, roundId } = await answering();
     const [g1, g2] = guests as [string, string];
-    at(95.9);
+    at(96.9);
     expect((await submit(host, roomId, roundId, ['Bil'])).accepted).toBe(true);
-    at(96);
+    at(97);
     expect((await submit(g1, roomId, roundId, ['Bil'])).accepted).toBe(true);
-    at(96.1);
+    at(97.1);
     expect(
       (await submitError(g2, { roomId, roundId, answers: ['Bil'], idempotencyKey: randomUUID() }))
         .code,
+    ).toBe('too_late');
+  });
+
+  it('the slack never reopens a round that already moved to VALIDATING (BJ-376)', async () => {
+    const { host, guests, roomId } = await answering();
+    const round = await db.sql<{ id: string }>('select id from rounds where room_id = $1', [
+      roomId,
+    ]);
+    const roundId = (round[0] as { id: string }).id;
+    expect((await advanceAt(96, host, roomId)).room.state).toBe('VALIDATING');
+    at(96.5);
+    expect(
+      (
+        await submitError(guests[0] as string, {
+          roomId,
+          roundId,
+          answers: ['Bil'],
+          idempotencyKey: randomUUID(),
+        })
+      ).code,
     ).toBe('too_late');
   });
 
@@ -147,9 +167,9 @@ describe('submit_answers', () => {
     const g = guests[0] as string;
     at(20);
     await db.rpc(host, 'press_stop', { roomId, roundId, filledCount: 8 });
-    at(23);
+    at(24);
     expect((await submit(g, roomId, roundId, ['Bil'])).accepted).toBe(true);
-    at(23.1);
+    at(24.1);
     expect(
       (
         await submitError(guests[1] as string, {
@@ -162,7 +182,7 @@ describe('submit_answers', () => {
     ).toBe('too_late');
   });
 
-  it('idempotent: the same key is a no-op, another key is not accepted; first answers kept', async () => {
+  it('idempotent: the same key is a no-op; another key replaces the answers until the grace ends (BJ-376)', async () => {
     const { host, roomId, roundId } = await answering();
     const key = randomUUID();
     at(10);
@@ -175,23 +195,32 @@ describe('submit_answers', () => {
       accepted: true,
       receivedAt: iso(10),
     });
-    expect(await submit(host, roomId, roundId, ['Båt'], randomUUID())).toEqual({
-      accepted: false,
-      receivedAt: iso(10),
+    const later = randomUUID();
+    at(12);
+    expect(await submit(host, roomId, roundId, ['Båt', 'Banan'], later)).toEqual({
+      accepted: true,
+      receivedAt: iso(12),
     });
-    // A retry of the accepted request after the grace still answers the same.
+    expect((await stored(roundId, host)).map((r) => r.text).slice(0, 2)).toEqual(['Båt', 'Banan']);
+    expect(await stored(roundId, host)).toHaveLength(8);
+    // After the grace: the last accepted key still answers the same, another key does not count.
     at(200);
-    expect((await submit(host, roomId, roundId, ['Bil'], key)).accepted).toBe(true);
-    expect((await stored(roundId, host))[0]?.text).toBe('Bil');
+    expect((await submit(host, roomId, roundId, ['Båt', 'Banan'], later)).accepted).toBe(true);
+    expect(await submit(host, roomId, roundId, ['Bil'], randomUUID())).toEqual({
+      accepted: false,
+      receivedAt: iso(12),
+    });
+    expect((await stored(roundId, host))[0]?.text).toBe('Båt');
   });
 
-  it('racing submissions of one player: exactly one is accepted', async () => {
+  it('racing submissions of one player: one complete sheet is kept (the last one wins)', async () => {
     const { host, roomId, roundId } = await answering();
-    const results = await Promise.all(
+    await Promise.all(
       ['Bil', 'Båt', 'Buss', 'Berg'].map((a) => submit(host, roomId, roundId, [a])),
     );
-    expect(results.filter((r) => r.accepted)).toHaveLength(1);
-    expect(await stored(roundId, host)).toHaveLength(8);
+    const rows = await stored(roundId, host);
+    expect(rows).toHaveLength(8);
+    expect(['Bil', 'Båt', 'Buss', 'Berg']).toContain(rows[0]?.text);
   });
 
   it('others cannot read answers before VALIDATING; then only display_text', async () => {

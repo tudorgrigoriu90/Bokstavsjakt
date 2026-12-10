@@ -272,13 +272,33 @@ describe('RoundScreen answers when the app leaves the foreground (BJ-366)', () =
     await advance(0);
     expect(submits(fake.rpc)).toHaveLength(1);
     expect(submits(fake.rpc)[0]?.[1].p.answers).toEqual(['Örebro', '', '', '']);
-    await appState('active');
     expect(useAnswers.getState().status).toBe('sent');
-    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(false);
-    expect(screen.getByTestId('sent-on-leave')).toBeTruthy();
-    // Nothing more is sent at the deadline.
+    // BJ-376: back in the app while the round runs, the sheet opens again; the next send uses a
+    // new key and the server replaces the earlier answers.
+    await appState('active');
+    expect(screen.queryByTestId('sent-on-leave')).toBeNull();
+    expect(screen.getByLabelText('Stad, svar 1 av 4').props.editable).toBe(true);
+    await type('Oslo');
     await advance(70_000);
-    expect(submits(fake.rpc)).toHaveLength(1);
+    expect(submits(fake.rpc)).toHaveLength(2);
+    const [first, second] = submits(fake.rpc).map(([, a]) => a.p);
+    expect(second?.answers).toEqual(['Oslo', '', '', '']);
+    expect(second?.idempotencyKey).not.toBe(first?.idempotencyKey);
+  });
+
+  it('stays locked when the server already marked the sheet as submitted and nothing was sent from here', async () => {
+    const fake = fakeSupabase({ submit_answers: () => ACK });
+    const done = stateSnapshot('ANSWERING', {
+      serverNow: new Date(NOW).toISOString(),
+      room: { deadlineAt },
+      round: { deadlineAt, graceUntil: null, stoppedBy: null },
+      me: { submitted: true },
+    });
+    await render(<RoundScreen data={initRoom(done, NOW)} />);
+    await appState('background');
+    await appState('active');
+    await advance(70_000);
+    expect(submits(fake.rpc)).toHaveLength(0);
   });
 
   it('keeps an empty sheet open, so a player who comes back can still write', async () => {

@@ -1,6 +1,6 @@
 import { GRACE_PERIOD_MS } from '@bokstavsjakt/game-core';
 import type { RoomSnapshot } from '@bokstavsjakt/protocol';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import { remainingMs } from '@/realtime/clock';
@@ -34,8 +34,9 @@ function useInForeground(): boolean {
  * No lost answers when the app is not in front (BJ-366, PRD §18). A phone stops timers in the
  * background, and the server takes one submission per round, so:
  * - in the grace period the answers go out at once instead of waiting for the timer;
- * - while answering, a phone sends what is written at once (it is final: the sheet locks). An
- *   empty sheet is left open. A hidden browser tab keeps its connection, so there the answers go
+ * - while answering, a phone sends what is written at once. Back in the app while the round still
+ *   runs, the sheet opens again and the next send replaces it (BJ-376). An empty sheet is left
+ *   open. A hidden browser tab keeps its connection, so there the answers go
  *   out when the round ends (OQ-79).
  * The timer is armed from the round deadline while answering too, so answers still arrive when
  * the "round is over" message was missed.
@@ -48,6 +49,9 @@ export function useAnswerSubmission(snapshot: RoomSnapshot, clockOffsetMs: numbe
   const submitted = snapshot.me.submitted;
   const inRound = ROUND_STATES.has(state);
   const inFront = useInForeground();
+  const reopened = useAnswers((s) => s.reopened && s.roundId === roundId);
+  /** The round this device sent on leaving the app (BJ-366), to reopen on return (BJ-376). */
+  const sentOnLeave = useRef<string | null>(null);
   const afterGrace = (deadlineAt: string | null | undefined) =>
     deadlineAt ? new Date(Date.parse(deadlineAt) + GRACE_PERIOD_MS).toISOString() : null;
   const graceUntil =
@@ -68,7 +72,14 @@ export function useAnswerSubmission(snapshot: RoomSnapshot, clockOffsetMs: numbe
   }, [submitted, roundId]);
 
   useEffect(() => {
-    if (!roundId || submitted) return;
+    if (!inFront || state !== 'ANSWERING' || !roundId || sentOnLeave.current !== roundId) return;
+    sentOnLeave.current = null;
+    const s = useAnswers.getState();
+    if (s.roundId === roundId) s.reopen();
+  }, [inFront, state, roundId]);
+
+  useEffect(() => {
+    if (!roundId || (submitted && !reopened)) return;
     if (state === 'VALIDATING') {
       void useAnswers.getState().submit();
       return;
@@ -78,6 +89,7 @@ export function useAnswerSubmission(snapshot: RoomSnapshot, clockOffsetMs: numbe
       const leavingLocksIn =
         Platform.OS !== 'web' && filledCount(useAnswers.getState().answers) > 0;
       if (state === 'COLLECTING' || leavingLocksIn) {
+        if (state === 'ANSWERING') sentOnLeave.current = roundId;
         void useAnswers.getState().submit();
         return;
       }
@@ -90,5 +102,5 @@ export function useAnswerSubmission(snapshot: RoomSnapshot, clockOffsetMs: numbe
       Math.max(0, (left ?? 0) - SUBMIT_MARGIN_MS),
     );
     return () => clearTimeout(id);
-  }, [state, roundId, submitted, graceUntil, clockOffsetMs, inFront]);
+  }, [state, roundId, submitted, reopened, graceUntil, clockOffsetMs, inFront]);
 }

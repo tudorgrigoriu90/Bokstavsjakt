@@ -142,6 +142,23 @@ describe('answers store (BJ-175)', () => {
     expect(await AsyncStorage.getItem(KEY)).toBeNull();
   });
 
+  it('reopen (BJ-376): only a sent sheet opens again, with a new key and a saved draft', async () => {
+    await store().start(ROOM_ID, ROUND, 1);
+    const first = store().idempotencyKey;
+    store().reopen();
+    expect(store()).toMatchObject({ status: 'idle', reopened: false, idempotencyKey: first });
+    store().setAnswer(0, 'Ö');
+    store().markSent();
+    store().reopen();
+    expect(store().status).toBe('idle');
+    expect(store().reopened).toBe(true);
+    expect(store().idempotencyKey).not.toBe(first);
+    await jest.advanceTimersByTimeAsync(0);
+    expect(await saved()).toEqual({ answers: ['Ö'], idempotencyKey: store().idempotencyKey });
+    await store().start(ROOM_ID, OTHER_ROUND, 1);
+    expect(store().reopened).toBe(false);
+  });
+
   it('keeps what was typed while the draft loaded and ignores broken drafts', async () => {
     await AsyncStorage.setItem(KEY, JSON.stringify({ answers: ['A', 'B'], idempotencyKey: 'k' }));
     const loading = store().start(ROOM_ID, ROUND, 3);
