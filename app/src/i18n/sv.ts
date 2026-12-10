@@ -152,6 +152,17 @@ export const sv = {
     },
     didNotSubmit: 'Inga svar kom fram den här omgången.',
   },
+  game: {
+    menu: 'Spelmeny',
+    menuTitle: 'Meny',
+    leave: 'Lämna spelet',
+    leaveTitle: 'Lämna spelet?',
+    leaveBody: 'Dina ifyllda svar skickas in och du lämnar rummet.',
+    leaveConfirm: 'Lämna',
+    rules: 'Regler',
+    rulesBody:
+      'Skriv ett ord per kategori som börjar på rundans bokstav. Tryck STOPP när du är klar, eller vänta tills tiden är ute. Sedan granskar ni varandras svar: unika svar ger 10 poäng, samma svar som någon annan 5.',
+  },
   gameOver: {
     title: 'Slutresultat',
     winner: '{name} vann!',

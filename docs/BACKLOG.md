@@ -2926,7 +2926,7 @@
 ### BJ-377 · Leaving a game cleanly: in-game menu and the Android back button
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-376
 - **Requirements:** FR-029
 - **Labels:** audit (APP-2, APP-9, E1) · **Track:** APP

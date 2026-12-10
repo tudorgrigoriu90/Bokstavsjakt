@@ -140,6 +140,17 @@ export const ro: Dictionary = {
       more: 'încă {count}',
     },
   },
+  game: {
+    menu: 'Meniul jocului',
+    menuTitle: 'Meniu',
+    leave: 'Ieși din joc',
+    leaveTitle: 'Ieși din joc?',
+    leaveBody: 'Răspunsurile scrise se trimit și ieși din cameră.',
+    leaveConfirm: 'Ieși',
+    rules: 'Reguli',
+    rulesBody:
+      'Scrie câte un cuvânt pe categorie care începe cu litera rundei. Apasă STOPP când ai terminat sau așteaptă să expire timpul. Apoi verificați răspunsurile celorlalți: răspunsurile unice primesc 10 puncte, același răspuns ca altcineva 5.',
+  },
   gameOver: {
     title: 'Rezultatul final',
     winner: '{name} a câștigat!',

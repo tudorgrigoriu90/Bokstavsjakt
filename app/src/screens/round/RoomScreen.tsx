@@ -8,6 +8,7 @@ import { useRoom, useRoomConnection } from '@/stores/room';
 
 import { LobbyScreen } from '@/screens/lobby/LobbyScreen';
 
+import { GameMenuProvider } from './GameMenu';
 import { RoundScreen } from './RoundScreen';
 
 export interface RoomScreenProps {
@@ -37,5 +38,9 @@ export function RoomScreen({ roomId }: RoomScreenProps) {
   if (closedCode) return <ErrorState code="room_closed" params={{ inPlay: true }} />;
   if (data.snapshot.room.state === 'LOBBY')
     return <LobbyScreen data={data} reconnecting={status === 'reconnecting'} />;
-  return <RoundScreen data={data} reconnecting={status === 'reconnecting'} />;
+  return (
+    <GameMenuProvider roomId={data.snapshot.room.id}>
+      <RoundScreen data={data} reconnecting={status === 'reconnecting'} />
+    </GameMenuProvider>
+  );
 }

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { AccessibilityInfo, View } from 'react-native';
+import { useContext, useEffect, useRef } from 'react';
+import { AccessibilityInfo, Pressable, View } from 'react-native';
 
 import { Banner } from '@/components/Banner';
 import { LetterTile } from '@/components/LetterTile';
@@ -9,6 +9,7 @@ import { useT } from '@/i18n';
 import { remainingMs } from '@/realtime/clock';
 import { useTheme } from '@/theme/useTheme';
 
+import { GameMenuContext } from './GameMenu';
 import { formatClock, LOW_SECONDS, TimerBar } from './TimerBar';
 import { useNow } from './useNow';
 
@@ -43,7 +44,8 @@ export function GameHeader({
   onLow,
 }: GameHeaderProps) {
   const t = useT();
-  const { spacing } = useTheme();
+  const { spacing, size } = useTheme();
+  const openMenu = useContext(GameMenuContext);
   const now = useNow();
   const left = remainingMs(deadlineAt, clockOffsetMs, now);
   const low = left !== null && left <= LOW_SECONDS * 1000;
@@ -71,17 +73,36 @@ export function GameHeader({
         compact
         title={title}
         right={
-          left === null ? null : (
-            <Text
-              variant="h2"
-              color="onSecondary"
-              testID="time-left"
-              accessibilityLabel={t('a11y.timeLeft', { seconds: Math.ceil(left / 1000) })}
-              style={{ paddingHorizontal: spacing.sm, fontWeight: low ? '800' : undefined }}
-            >
-              {formatClock(left)}
-            </Text>
-          )
+          <>
+            {left === null ? null : (
+              <Text
+                variant="h2"
+                color="onSecondary"
+                testID="time-left"
+                accessibilityLabel={t('a11y.timeLeft', { seconds: Math.ceil(left / 1000) })}
+                style={{ paddingHorizontal: spacing.sm, fontWeight: low ? '800' : undefined }}
+              >
+                {formatClock(left)}
+              </Text>
+            )}
+            {openMenu ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('game.menu')}
+                onPress={openMenu}
+                style={{
+                  minWidth: size.tap,
+                  minHeight: size.tap,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text variant="h2" color="onSecondary" importantForAccessibility="no">
+                  {'⋮' /* i18n-ignore: menu glyph */}
+                </Text>
+              </Pressable>
+            ) : null}
+          </>
         }
       />
       {reconnecting ? <Banner text={t('state.reconnecting')} testID="reconnecting" /> : null}

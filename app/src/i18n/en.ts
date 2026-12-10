@@ -149,6 +149,17 @@ export const en: Dictionary = {
     },
     didNotSubmit: 'No answers arrived this round.',
   },
+  game: {
+    menu: 'Game menu',
+    menuTitle: 'Menu',
+    leave: 'Leave the game',
+    leaveTitle: 'Leave the game?',
+    leaveBody: 'Your written answers are sent in and you leave the room.',
+    leaveConfirm: 'Leave',
+    rules: 'Rules',
+    rulesBody:
+      'Write one word per category starting with the round letter. Press STOPP when you are done, or wait for the time to run out. Then you review each other’s answers: unique answers score 10 points, the same answer as someone else 5.',
+  },
   gameOver: {
     title: 'Final results',
     winner: '{name} won!',
