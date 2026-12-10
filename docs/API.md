@@ -369,6 +369,11 @@ counts it in `app_config.limits`: at most `requestsPerMinute` (60) per RPC and
 `save_category_set`, `delete_category_set` 60 / h, `export_my_data` 10 / day) also have their own
 limit, else `rate_limited` `{"action": "<rpc name>"}`. Read-only requests, the service role and
 `get_app_config` are not counted. Normal play (a heartbeat every 10 s, a round) is far below it.
+RPCs must be called with POST: a GET or HEAD to `/rpc/*` (other than `get_app_config`) is
+`invalid_payload` `{"field": "method"}` (BJ-391). Failing calls count too: a count-min sketch of
+sequences (not rolled back with the request) allows `requestsPerMinuteSketch` (300) requests per
+user between the per-minute marks of the `bj-request-sketch-mark` cron job, else `rate_limited`
+`{"action": "requests"}`; with no mark in the last 3 minutes the sketch is skipped.
 
 Versioning: the server bumps `stateVersion` only on state transitions / lobby changes
 (`state_changed`) and on player joins/leaves (`player_joined`, `player_left`). Every other event

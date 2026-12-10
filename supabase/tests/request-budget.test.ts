@@ -17,15 +17,23 @@ const T0 = Date.parse('2026-12-09T12:00:30Z');
 const at = (s: number) => db.clock.set(new Date(T0 + s * 1000));
 
 /** One API request as PostgREST runs it: the pre-request hook for `path`, as user `uid`. */
-async function request(uid: string, path: string, readOnly = false): Promise<unknown> {
+async function request(
+  uid: string,
+  path: string,
+  readOnly = false,
+  opts: { method?: string; fail?: boolean } = {},
+): Promise<unknown> {
   try {
     await db.asUser(uid, async (q) => {
       if (readOnly) await q('set transaction read only');
       await q(
-        `select set_config('request.headers', '{}', true), set_config('request.path', $1, true)`,
-        [path],
+        `select set_config('request.headers', '{}', true), set_config('request.path', $1, true),
+                set_config('request.method', $2, true)`,
+        [path, opts.method ?? 'POST'],
       );
       await q('select bj.pre_request()');
+      // The RPC itself fails: PostgREST rolls the whole request back.
+      if (opts.fail) await q(`select 1 / 0`);
     });
     return null;
   } catch (error) {
@@ -138,5 +146,48 @@ describe('request budget (BJ-345)', () => {
     );
     await db.sql('delete from auth.users where id = $1', [me]);
     expect(await db.sql('select 1 from request_counts where user_id = $1', [me])).toHaveLength(0);
+  });
+
+  it('refuses RPCs called with GET, which would run read-only and uncounted (BJ-391)', async () => {
+    const me = await db.createUser();
+    at(0);
+    expect(await request(me, '/rpc/get_my_stats', true, { method: 'GET' })).toEqual({
+      code: 'invalid_payload',
+      detail: { field: 'method' },
+    });
+    // Table reads with GET and get_app_config stay open.
+    expect(await request(me, '/profiles', true, { method: 'GET' })).toBeNull();
+    expect(await request(me, '/rpc/get_app_config', true, { method: 'GET' })).toBeNull();
+  });
+
+  it('failing calls are counted although the request rolls back (BJ-391)', async () => {
+    const me = await db.createUser();
+    const other = await db.createUser();
+    at(0);
+    await db.sql('select bj.mark_request_sketch()');
+    const results: unknown[] = [];
+    for (let i = 0; i < 301; i++) {
+      results.push(await request(me, `/rpc/r${i % 7}`, false, { fail: true }));
+    }
+    expect(
+      results.slice(0, 300).every((r) => (r as { code: string }).code === 'division by zero'),
+    ).toBe(true);
+    expect(results[300]).toEqual(limited('requests'));
+    // Nothing of it reached the transactional counters.
+    expect(await db.sql('select 1 from request_counts where user_id = $1', [me])).toEqual([]);
+    expect(await request(other, '/rpc/get_my_stats')).toBeNull();
+    // The next minute's mark starts a new window.
+    at(60);
+    await db.sql('select bj.mark_request_sketch()');
+    expect(await request(me, '/rpc/get_my_stats')).toBeNull();
+  });
+
+  it('a stale mark (scheduler down) does not lock everyone out (BJ-391)', async () => {
+    const me = await db.createUser();
+    at(0);
+    await db.sql('select bj.mark_request_sketch()');
+    at(600);
+    for (let i = 0; i < 400; i++) await request(me, `/rpc/x${i % 9}`, false, { fail: true });
+    expect(await request(me, '/rpc/get_my_stats')).toBeNull();
   });
 });

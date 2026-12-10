@@ -3155,7 +3155,7 @@
 ### BJ-391 · The request budget cannot be bypassed
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-SEC-4
 - **Labels:** audit (SEC-1) · **Track:** DB
