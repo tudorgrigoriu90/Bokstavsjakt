@@ -47,8 +47,8 @@ test('main reads both views, writes the job summary and skips without secrets', 
     'https://x/rest/v1/usage_vs_limits?select=*',
   ]);
   assert.match(readFileSync(file, 'utf8'), /Open rooms/);
-  assert.equal(await main({}, fetchImpl, log), 0);
-  assert.ok(out.some((m) => /skipped/.test(m)));
+  assert.equal(await main({}, fetchImpl, log), 1); // BJ-404: no silent green run
+  assert.ok(out.some((m) => /::error::.*SUPABASE_SERVICE_ROLE_KEY/.test(m)));
   const failing = async () => ({ ok: false, status: 500, json: async () => [] });
   await assert.rejects(main(env, failing, log), /HTTP 500/);
 });

@@ -45,8 +45,11 @@ export async function main(env = process.env, fetchImpl = fetch, log = console) 
   const url = env['SUPABASE_URL'];
   const key = env['SUPABASE_SERVICE_ROLE_KEY'];
   if (!url || !key) {
-    log.warn('::warning::check-usage: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set; skipped');
-    return 0;
+    // BJ-404: a monitoring job without its secrets must go red, not pass silently.
+    log.error(
+      '::error::check-usage: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set (repository secrets); nothing was checked',
+    );
+    return 1;
   }
   const rows = await fetchUsage(url, key, fetchImpl);
   const summary = formatSummary(rows);

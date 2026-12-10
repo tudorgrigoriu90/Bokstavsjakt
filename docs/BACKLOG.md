@@ -3355,7 +3355,7 @@
 ### BJ-404 · Monitoring jobs fail loudly without their secrets
 
 - **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-OBS-3
 - **Labels:** audit (OPS-5, H3) · **Track:** ORCH

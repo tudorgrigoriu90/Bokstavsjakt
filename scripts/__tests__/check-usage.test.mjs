@@ -46,11 +46,11 @@ test('fetchUsage calls the view with the service key and fails on HTTP errors', 
   await assert.rejects(fetchUsage('https://x', 'k', fakeFetch([], 401)), /HTTP 401/);
 });
 
-test('main exits 1 at ≥ threshold, 0 below it, and skips without secrets', async () => {
+test('main exits 1 at ≥ threshold, 0 below it, and fails loudly without secrets', async () => {
   const env = { SUPABASE_URL: 'https://x', SUPABASE_SERVICE_ROLE_KEY: 'k' };
   assert.equal(await main(env, fakeFetch(rows), quiet), 1);
   assert.equal(await main(env, fakeFetch([rows[1]]), quiet), 0);
-  assert.equal(await main({}, fakeFetch(rows), quiet), 0);
+  assert.equal(await main({}, fakeFetch(rows), quiet), 1); // BJ-404: no silent green run
   assert.ok(logged.some((m) => /db_size at 70\.0 %/.test(m)));
-  assert.ok(logged.some((m) => /skipped/.test(m)));
+  assert.ok(logged.some((m) => /::error::.*SUPABASE_SERVICE_ROLE_KEY/.test(m)));
 });

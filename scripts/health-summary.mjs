@@ -54,10 +54,11 @@ export async function main(env = process.env, fetchImpl = fetch, log = console, 
   const url = env['SUPABASE_URL'];
   const key = env['SUPABASE_SERVICE_ROLE_KEY'];
   if (!url || !key) {
-    log.warn(
-      '::warning::health-summary: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set; skipped',
+    // BJ-404: a monitoring job without its secrets must go red, not pass silently.
+    log.error(
+      '::error::health-summary: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set (repository secrets); nothing was checked',
     );
-    return 0;
+    return 1;
   }
   const [health, usage] = await Promise.all([
     get(url, key, 'health_summary', fetchImpl),

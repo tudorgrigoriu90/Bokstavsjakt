@@ -739,7 +739,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   Rooms, games and rounds are counted live. The view `usage_vs_limits` (service role only)
   compares the latest values with `app_config.free_tier` and sets `alert` at ≥ `alertPercent`
   (70). `.github/workflows/usage.yml` runs `scripts/check-usage.mjs` daily and fails (GitHub
-  e-mails the owner) on any alert.
+  e-mails the owner) on any alert. Both monitoring jobs also fail when the repository secrets
+  `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` are missing, so an unconfigured job never shows
+  green (BJ-404).
 
 - **Weekly health summary (BJ-320).** The view `health_summary` (service role only, counts only)
   returns:
