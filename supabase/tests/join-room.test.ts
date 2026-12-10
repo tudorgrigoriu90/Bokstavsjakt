@@ -123,6 +123,19 @@ describe('join_room', () => {
     expect(names).toEqual(['Kim', 'kim#2', 'Kim#3']);
   });
 
+  it('a 16-emoji nickname with its "#2" suffix fits the protocol (BJ-387)', async () => {
+    const { code } = await newRoom();
+    const emoji = '😀'.repeat(16);
+    await join(await db.createUser({ nickname: emoji }), code);
+    const s = await join(await db.createUser({ nickname: emoji }), code);
+    expect(s.players.at(-1)?.nickname).toBe(`${emoji}#2`);
+    await expect(
+      db.sql(`update room_players set nickname = repeat('x', 21) where nickname = $1`, [
+        `${emoji}#2`,
+      ]),
+    ).rejects.toThrow(/room_players_nickname_length/u);
+  });
+
   it('kicked with a ban → kicked until it expires', async () => {
     const { roomId, code } = await newRoom();
     const uid = await db.createUser();

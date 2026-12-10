@@ -3071,7 +3071,7 @@
 ### BJ-387 · A nickname with its "#2" suffix always fits the protocol
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-002
 - **Labels:** audit (CORE-5) · **Track:** CORE+DB

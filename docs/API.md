@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 16` (16: `RoomInfo.isPublic`)
+`PROTOCOL_VERSION = 17` (17: room nicknames bounded in code points)
 
 Version history:
 
@@ -40,6 +40,8 @@ Version history:
 - 15 (BJ-375): `set_report` (each report tap is stored at once; "Klar" only says done).
 - 16 (BJ-383): `RoomInfo.isPublic` (optional for older servers): the lobby labels a public room
   and hides the password and free-chat settings the server refuses there.
+- 17 (BJ-387): `PlayerView.nickname` is at most 20 code points (16 + a "#2"…"#50" suffix),
+  not 32 UTF-16 units, so an emoji nickname with a suffix always parses.
 
 ## 1. Conventions
 

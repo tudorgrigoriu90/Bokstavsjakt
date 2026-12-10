@@ -55,6 +55,17 @@ export const PasswordSchema = z.string().refine((p) => isValidPassword(p), '4–
 export const NicknameSchema = z
   .string()
   .refine((s) => s === s.trim() && [...s].length >= 2 && [...s].length <= 16, '2–16 characters');
+/**
+ * A nickname in a room (BJ-387): the profile nickname (≤ 16) plus a "#2"…"#50" suffix when taken,
+ * bounded in code points (an emoji is one code point but two UTF-16 units). Mirrored by the
+ * `room_players` check in SQL.
+ */
+export const ROOM_NICKNAME_MAX = 20;
+export const RoomNicknameSchema = z
+  .string()
+  .min(1)
+  .max(ROOM_NICKNAME_MAX * 2)
+  .refine((s) => [...s].length <= ROOM_NICKNAME_MAX, `at most ${ROOM_NICKNAME_MAX} characters`);
 /** Avatar id from the content set (BJ-131): lower-case slug. */
 export const AvatarIdSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{0,31}$/u);
 
@@ -93,7 +104,7 @@ export const RoomSettingsSchema = z.strictObject({
 
 export const PlayerViewSchema = z.strictObject({
   userId: IdSchema,
-  nickname: z.string().min(1).max(32),
+  nickname: RoomNicknameSchema,
   avatar: z.string().min(1).max(32),
   isHost: z.boolean(),
   showProBadge: z.boolean(),
