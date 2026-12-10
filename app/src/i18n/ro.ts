@@ -314,6 +314,9 @@ export const ro: Dictionary = {
     update_required: 'Actualizează aplicația ca să joci în continuare.',
     feature_disabled: 'Această funcție nu este încă deschisă.',
     age_required: 'Camerele publice sunt doar pentru jucătorii de 13 ani sau mai mari.',
+    league_not_found: 'Nicio ligă nu are acest cod.',
+    league_full: 'Liga este plină (50 de jucători).',
+    league_limit: 'Poți fi în cel mult 10 ligi.',
     network: 'Fără conexiune. Încercăm din nou…',
     invalid_response: 'Ceva n-a mers. Încearcă din nou.',
     unknown: 'Ceva n-a mers. Încearcă din nou.',
@@ -658,6 +661,7 @@ export const ro: Dictionary = {
     unsent: 'Răspunsurile sunt salvate pe telefon. Încearcă din nou când ești online.',
   },
   league: {
+    private: 'Ligi cu prietenii',
     title: 'Ligă',
     open: 'Liga mea',
     tier: {
@@ -675,6 +679,18 @@ export const ro: Dictionary = {
       stayed: 'Sezonul trecut: ai rămas în {tier}.',
       relegated: 'Sezonul trecut: ai coborât din {tier}.',
     },
+  },
+  privateLeagues: {
+    title: 'Ligi cu prietenii',
+    empty: 'Nu ești încă în nicio ligă.',
+    code: 'Cod de invitație: {code}',
+    week: 'Săptămâna de luni, {date}',
+    leave: 'Ieși',
+    leaveA11y: 'Ieși din {name}',
+    codeLabel: 'Cod de invitație',
+    join: 'Intră',
+    nameLabel: 'Numele ligii',
+    create: 'Creează liga',
   },
   notifications: {
     channel: 'Mementouri',

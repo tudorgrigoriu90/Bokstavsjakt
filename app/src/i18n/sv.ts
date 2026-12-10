@@ -226,6 +226,9 @@ export const sv = {
     update_required: 'Uppdatera appen för att fortsätta spela.',
     feature_disabled: 'Den här funktionen är inte öppen ännu.',
     age_required: 'Offentliga rum är bara för dig som är 13 år eller äldre.',
+    league_not_found: 'Ingen liga har den koden.',
+    league_full: 'Ligan är full (50 spelare).',
+    league_limit: 'Du kan vara med i högst 10 ligor.',
     network: 'Ingen anslutning. Vi försöker igen…',
     invalid_response: 'Något gick fel. Försök igen.',
     unknown: 'Något gick fel. Försök igen.',
@@ -651,6 +654,7 @@ export const sv = {
     unsent: 'Svaren är sparade på telefonen. Försök igen när du är online.',
   },
   league: {
+    private: 'Ligor med vänner',
     title: 'Liga',
     open: 'Min liga',
     tier: {
@@ -668,6 +672,18 @@ export const sv = {
       stayed: 'Förra säsongen: du stannade i {tier}.',
       relegated: 'Förra säsongen: du gick ner från {tier}.',
     },
+  },
+  privateLeagues: {
+    title: 'Ligor med vänner',
+    empty: 'Du är inte med i någon liga än.',
+    code: 'Inbjudningskod: {code}',
+    week: 'Veckan från måndag {date}',
+    leave: 'Lämna',
+    leaveA11y: 'Lämna {name}',
+    codeLabel: 'Inbjudningskod',
+    join: 'Gå med',
+    nameLabel: 'Ligans namn',
+    create: 'Skapa liga',
   },
   notifications: {
     channel: 'Påminnelser',

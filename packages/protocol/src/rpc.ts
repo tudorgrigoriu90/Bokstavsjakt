@@ -52,6 +52,16 @@ const SendChatRequest = z
  * Every RPC of docs/API.md §3: `request` validates the payload `p`, `response` the returned JSON.
  * All objects are strict, so unknown keys fail (`invalid_payload`).
  */
+/** A private league as its members see it (BJ-343): this week's table, Monday first. */
+const PrivateLeagueSchema = z.strictObject({
+  id: IdSchema,
+  code: z.string().regex(/^[A-HJ-NP-Z2-9]{6}$/u),
+  name: z.string().min(2).max(24),
+  lang: LangSchema,
+  week: DateSchema,
+  table: z.array(LeaderboardRowSchema).max(50),
+});
+
 export const RPC = {
   ensure_profile: { request: EmptySchema, response: ProfileSchema },
   update_profile: {
@@ -290,6 +300,25 @@ export const RPC = {
         })
         .nullable(),
     }),
+  },
+  /** Protocol 11 (BJ-343): a Club member's friend or office league with an invite code. */
+  create_private_league: {
+    request: z.strictObject({ name: z.string().min(1).max(64), lang: LangSchema.optional() }),
+    response: PrivateLeagueSchema,
+  },
+  /** Protocol 11 (BJ-343): anyone joins with the code; idempotent. */
+  join_private_league: {
+    request: z.strictObject({ code: z.string().min(1).max(12) }),
+    response: PrivateLeagueSchema,
+  },
+  leave_private_league: {
+    request: z.strictObject({ leagueId: IdSchema }),
+    response: OkSchema,
+  },
+  /** Protocol 11 (BJ-343): my private leagues with this week's table. */
+  get_private_leagues: {
+    request: EmptySchema,
+    response: z.strictObject({ leagues: z.array(PrivateLeagueSchema).max(10) }),
   },
 } as const;
 

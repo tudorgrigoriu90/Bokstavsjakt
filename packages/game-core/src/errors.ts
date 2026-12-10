@@ -40,6 +40,9 @@ export const ERROR_CODES = [
   'update_required',
   'feature_disabled',
   'age_required',
+  'league_not_found',
+  'league_full',
+  'league_limit',
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];

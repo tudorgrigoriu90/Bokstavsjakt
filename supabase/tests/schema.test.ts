@@ -40,6 +40,8 @@ const TABLES = [
   'player_category_stats',
   'player_rare_answers',
   'player_stats',
+  'private_league_members',
+  'private_leagues',
   'profanity_allow',
   'profanity_terms',
   'profiles',

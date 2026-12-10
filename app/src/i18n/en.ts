@@ -223,6 +223,9 @@ export const en: Dictionary = {
     update_required: 'Update the app to keep playing.',
     feature_disabled: 'This feature is not open yet.',
     age_required: 'Public rooms are only for players aged 13 or older.',
+    league_not_found: 'No league has that code.',
+    league_full: 'The league is full (50 players).',
+    league_limit: 'You can be in at most 10 leagues.',
     network: 'No connection. Retrying…',
     invalid_response: 'Something went wrong. Try again.',
     unknown: 'Something went wrong. Try again.',
@@ -649,6 +652,7 @@ export const en: Dictionary = {
     unsent: "Your answers are saved on your phone. Try again when you're online.",
   },
   league: {
+    private: 'Leagues with friends',
     title: 'League',
     open: 'My league',
     tier: {
@@ -666,6 +670,18 @@ export const en: Dictionary = {
       stayed: 'Last season: you stayed in the {tier}.',
       relegated: 'Last season: you moved down from the {tier}.',
     },
+  },
+  privateLeagues: {
+    title: 'Leagues with friends',
+    empty: 'You are not in a league yet.',
+    code: 'Invite code: {code}',
+    week: 'Week from Monday {date}',
+    leave: 'Leave',
+    leaveA11y: 'Leave {name}',
+    codeLabel: 'Invite code',
+    join: 'Join',
+    nameLabel: 'League name',
+    create: 'Create league',
   },
   notifications: {
     channel: 'Reminders',

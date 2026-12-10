@@ -159,6 +159,11 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
           onPress={() => router.push('/daily/league')}
         />
       ) : null}
+      <Button
+        variant="tertiary"
+        label={t('league.private')}
+        onPress={() => router.push('/daily/private')}
+      />
       {body}
     </Screen>
   );

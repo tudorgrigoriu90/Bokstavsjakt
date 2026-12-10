@@ -2510,7 +2510,7 @@
 ### BJ-343 · Club: private friend and office leagues
 
 - **Type:** Story · **Priority:** Medium · **Phase:** 2 · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-342
 - **Requirements:** — (owner decision, docs/OPEN-QUESTIONS.md OQ-62)
 - **Labels:** monetisation, social · **Track:** DB+APP

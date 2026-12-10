@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 10` (10: Club leagues)
+`PROTOCOL_VERSION = 11` (11: private leagues)
 
 Version history:
 
@@ -23,6 +23,9 @@ Version history:
 - 9 (BJ-340): `get_entitlements` adds `club` and `clubExpiresAt` (the Club subscription, ADR 0009).
 - 10 (BJ-342): `get_league` (Club leagues per season, Bronze → Diamond); error code
   `club_required`; `export_my_data` adds `leagues` and `leagueHistory`.
+- 11 (BJ-343): `create_private_league`, `join_private_league`, `leave_private_league`,
+  `get_private_leagues`; error codes `league_not_found`, `league_full`, `league_limit`;
+  `export_my_data` adds `privateLeagues`.
 
 ## 1. Conventions
 
@@ -294,6 +297,10 @@ JSON object.
 | `list_public_rooms`     | `{ lang? }`                                                          | `{ rooms: { code, playerCount, maxPlayers, inGame, rounds, categoryCount }[] }` | BJ-160, protocol 8. Open public rooms with space in the language, fullest first (≤ 20). `feature_disabled` (flag `publicRooms` off), `age_required` (no 13+ confirmation)                                              |
 | `quick_play`            | `{ lang? }`                                                          | `RoomSnapshot`                                                                  | BJ-160, protocol 8. Snabbspel: joins the fullest open public room with space, else opens a public room (default settings, phrases-only, no password). `feature_disabled`, `age_required`, `rate_limited` (join budget) |
 | `get_league`            | `{ lang? }`                                                          | `{ season, endsAt, tier, table: Row[] ≤ 50, me: Row, promote, relegate, last }` | BJ-342, protocol 10. The caller's Club league this season (a calendar month in the game country); joins Bronze on first use. `club_required` without an active Club                                                    |
+| `create_private_league` | `{ name, lang? }`                                                    | `PrivateLeague`                                                                 | BJ-343, protocol 11. Club only (`club_required`); name 2–24 characters after trimming (`invalid_payload`), `profanity`, `banned`, `league_limit` (10 per player)                                                       |
+| `join_private_league`   | `{ code }`                                                           | `PrivateLeague`                                                                 | BJ-343. Anyone; case-insensitive, idempotent. `league_not_found`, `blocked` (a block either way with any member), `banned`, `league_full` (50), `league_limit`                                                         |
+| `leave_private_league`  | `{ leagueId }`                                                       | `{ ok: true }`                                                                  | BJ-343. `not_member`; the last member out deletes the league                                                                                                                                                           |
+| `get_private_leagues`   | `{}`                                                                 | `{ leagues: PrivateLeague[] }`                                                  | BJ-343. `PrivateLeague = { id, code, name, lang, week, table: Row[] }`: daily points Monday–Sunday in the league's country; members the caller blocked are hidden                                                      |
 
 ## 4. Realtime (Supabase Broadcast)
 
@@ -707,6 +714,7 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
     free-tier usage check (BJ-317)
   - `leagues`: `{lang, tier}[]`, the caller's Club league tier per country (BJ-342)
   - `leagueHistory`: `{lang, season, tier, points, rank, outcome}[]`, one row per closed season
+  - `privateLeagues`: `{name, code, lang, createdByMe, joinedAt}[]` (BJ-343)
 
   Every list is `[]` when there is nothing to export. Reports _about_ the caller are left out
   because they would identify the reporter; a running mute or ban is visible on `profile`.
