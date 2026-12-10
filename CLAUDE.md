@@ -16,6 +16,12 @@ Read `docs/PRD.md` (intent) and `docs/BACKLOG.md` (what to build, in order) befo
   in the commit body.
 - Never commit secrets. Only public keys (Supabase publishable key) may appear in client config.
 
+## Feature freeze (owner decision 2026-12-10)
+
+Until the P0 stories of epic **BJ-E23 · Audit remediation** are DONE and a real game has been
+played on two phones, only BJ-E23 stories are built. New feature requests go to the backlog as
+TODO. Free-text chat and school packs stay hidden until the owner turns them on (OQ-86).
+
 ## Pushing when several agents work in parallel
 
 Every agent works on its **own** local branch (`git checkout -B <track>-work origin/main`, e.g.

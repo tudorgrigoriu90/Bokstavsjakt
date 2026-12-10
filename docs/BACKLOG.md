@@ -8,7 +8,7 @@
 1. Work **one story per push**, in dependency order (see the [Phase summary](#phase-summary), which lists keys in an order where every story comes after its dependencies). A story is _Ready_ when its dependencies are DONE, its criteria are testable, a wireframe exists for UI stories (BJ-122) and no licence/cost question is open (PRD §14.6).
 2. **Tests first** (PRD §14.1): turn each acceptance criterion into a failing test, then implement. The "Tests (write first)" line says where those tests live.
 3. The commit subject starts with the key (`BJ-150: …`). The same push sets the story's **Status** (`TODO → DONE`, or `BLOCKED (reason)`).
-4. New work gets the next free key (currently **BJ-336**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
+4. New work gets the next free key (currently **BJ-411**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
 5. Error codes in criteria are the exact strings of `docs/API.md` §5 (e.g. `pro_required`, `room_full`, `wrong_password`, `rate_limited`, `invalid_settings`, `not_host`, `too_late`, `custom_category_limit`, `set_limit`, `pack_required`).
 6. **Definition of Done** for every story is PRD §14.7 (all criteria true and tested, coverage thresholds hold, docs updated, no warnings, no secrets, cost invariant, backlog updated, clean tree) plus the §14.13 invariants.
 
@@ -52,6 +52,7 @@
 | [BJ-E17](#bj-e17--localisation)                                | Localisation                                  | v2            | 1       | 5   | FR-161, FR-162                                                                                                                 |
 | [BJ-E18](#bj-e18--release-and-store)                           | Release and store                             | MVP           | 9       | 11  | FR-095, FR-140, FR-160                                                                                                         |
 | [BJ-E19](#bj-e19--quality-and-nfr-verification)                | Quality and NFR verification                  | MVP           | 15      | 28  | FR-025, FR-029, FR-080                                                                                                         |
+| [BJ-E23](#bj-e23--audit-remediation)                           | Audit remediation                             | MVP           | 41      | 84  | FR-033, FR-041, NFR-REL-1                                                                                                      |
 
 ---
 
@@ -1261,7 +1262,7 @@
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
 - **Status:** DONE
 - **Depends on:** BJ-121, BJ-230
-- **Requirements:** CNT-1, CNT-3, CNT-4, CNT-5, NFR-PERF-5, LEG-5
+- **Requirements:** CNT-2, CNT-4, CNT-5, NFR-PERF-5, LEG-5
 - **Labels:** content, pipeline · **Track:** CONTENT
 - **Description:** As the content owner, I want a reproducible dictionary pipeline, so "Känt ord" and the daily challenge rest on licensed data (CNT-1).
 - **Acceptance criteria:**
@@ -2811,6 +2812,603 @@
   1. The `ro/fornamn` dictionary merges the curated list, names given to children in Romania and Moldova in recent years, and the given names of people from Romania and Moldova born from 1985 in Wikidata (CC0).
   2. The query and retrieval date are recorded in the seed file; the bundle source names Wikidata; the app bundles and the SQL seed are regenerated.
 - **Tests (write first):** content test: Nicholas, Ianis, Rareș, Sofia, Amelia and other modern names are known; the list has more than 800 names.
+- **Definition of Done:** §14.7
+
+---
+
+## BJ-E23 · Audit remediation
+
+> Goal: close the findings of `PROJECT_AUDIT_REPORT.md` (2026-12-09, reviewed 2026-12-10). Owner decisions of 2026-12-10 are recorded in the report and in `docs/OPEN-QUESTIONS.md`. **Feature freeze** until the P0 stories here are DONE and a real game has been played on two phones (`CLAUDE.md`). Director tasks: `docs/OWNER-TASKS.md`.
+
+### BJ-370 · Audit remediation plan, owner decisions and owner task list
+
+- **Type:** Task · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-364
+- **Requirements:** NFR-MAINT-1
+- **Labels:** audit (§20) · **Track:** DOCS
+- **Description:** As the owner, I want every open finding of `PROJECT_AUDIT_REPORT.md` turned into a story, my decisions of 2026-12-10 recorded, and the tasks only I can do listed in one place, so remediation can run one story per push.
+- **Acceptance criteria:**
+  1. Each open finding has a story in this epic or is named in an existing story.
+  2. The owner decisions are in the audit report, `docs/OPEN-QUESTIONS.md` and `CLAUDE.md` (feature freeze).
+  3. `docs/OWNER-TASKS.md` lists the Director tasks with the story or finding they unblock.
+- **Tests (write first):** `npm run check:backlog` and `check:docs` pass.
+- **Definition of Done:** §14.7
+
+### BJ-371 · Free-text chat and school packs hidden until the owner turns them on
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-370
+- **Requirements:** FR-082, LEG-2
+- **Labels:** audit (D1) · **Track:** DB+APP
+- **Description:** As the owner, I want free-text chat and the school packs hidden at launch (decision 2026-12-10), so that moderation and age questions are settled before they ship. Free-text chat stays off until the owner decides otherwise.
+- **Acceptance criteria:**
+  1. The `freeTextChat` flag defaults to off on the server and in the app; existing rooms with free chat fall back to phrases.
+  2. A new flag `schoolPacks` (default off) hides the school categories in the picker and the server refuses them in new rooms while it is off.
+  3. Turning a flag on in `app_config.flags` brings the feature back without an app update.
+- **Tests (write first):** SQL tests for both flags; component tests of the chat-mode picker and the category picker.
+- **Definition of Done:** §14.7
+
+### BJ-372 · The host keeps the role for 90 seconds in the background
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** BJ-363
+- **Requirements:** FR-027
+- **Labels:** audit (OQ-76) · **Track:** DB
+- **Description:** As a host, I want a short call or a message not to cost me the host role. Owner decision 2026-12-10: `hostTimeoutSeconds` goes from 30 to 90.
+- **Acceptance criteria:**
+  1. `app_config.room_timing.hostTimeoutSeconds` is 90; the code default is 90.
+  2. A host unseen for 89 s keeps the role; at 91 s it passes on.
+- **Tests (write first):** SQL presence tests at 89 s and 91 s.
+- **Definition of Done:** §14.7
+
+### BJ-373 · A closed room shows "Rummet är stängt", not a spinner
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-029
+- **Labels:** audit (APP-5) · **Track:** APP
+- **Description:** As a guest, I want to be told when the host closes the room or it closes for inactivity, instead of an endless loading screen.
+- **Acceptance criteria:**
+  1. `CLOSED` renders the room-closed state with a button to Home, from any phase.
+  2. The recent-rooms list forgets the room.
+- **Tests (write first):** Component test: a `CLOSED` snapshot during ANSWERING, VALIDATING and LOBBY.
+- **Definition of Done:** §14.7
+
+### BJ-374 · The player sees when their answers did not arrive
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-033, NFR-REL-1
+- **Labels:** audit (APP-3) · **Track:** APP
+- **Description:** As a player, I want a clear message when my answers for a round were not received (late or failed), so a zero is never a mystery.
+- **Acceptance criteria:**
+  1. A `too_late` or failed submission shows a banner in validation and in the round results.
+  2. The banner names the reason (late or network).
+- **Tests (write first):** Component tests of Validation and RoundResults with each status.
+- **Definition of Done:** §14.7
+
+### BJ-375 · Reports are saved at every tap, not only on "Klar"
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-040, FR-041
+- **Labels:** audit (DB-1, APP-8) · **Track:** DB+APP+CORE
+- **Description:** As a reviewer, I want every answer I mark as wrong to count even if the timer runs out before I press "Klar". Owner decision 2026-12-10: each tap is sent at once; "Klar" only says I am done.
+- **Acceptance criteria:**
+  1. A report toggle is sent to the server at once and stored for the open category; undoing it removes it.
+  2. When the timer closes the category, stored reports count whether or not the player pressed "Klar".
+  3. "Klar" still advances early when every eligible player is done.
+  4. Retries are idempotent; the protocol version is bumped.
+- **Tests (write first):** SQL: reports stored without done count at the timer; toggle off removes; component test of Validation sending each tap.
+- **Definition of Done:** §14.7
+
+### BJ-376 · The server accepts answer updates until the grace ends
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-366
+- **Requirements:** FR-033, NFR-REL-1
+- **Labels:** audit (APP-2, APP-4, A6) · **Track:** DB+APP
+- **Description:** As a player, I want an early send (app in the background, OQ-79) not to lock my sheet, and a little server-side slack so latency does not cost me the round.
+- **Acceptance criteria:**
+  1. `submit_answers` replaces the earlier submission until `grace_until`; the last one before the grace counts.
+  2. The sheet unlocks again when the player returns while the round is still open.
+  3. The grace check adds one second of server-side slack (configurable).
+- **Tests (write first):** SQL: two submissions, the second counts; a submission inside the slack is accepted, after it `too_late`; app test: returning from background unlocks the sheet.
+- **Definition of Done:** §14.7
+
+### BJ-377 · Leaving a game cleanly: in-game menu and the Android back button
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-376
+- **Requirements:** FR-029
+- **Labels:** audit (APP-2, APP-9, E1) · **Track:** APP
+- **Description:** As a player, I want to leave a game on purpose (menu or back button, with a confirmation), with my answers flushed and the server told, instead of being trapped or leaving silently.
+- **Acceptance criteria:**
+  1. An in-game menu offers Leave, Rules and Report.
+  2. Android back asks for confirmation; confirming flushes the draft and calls `leave_room`.
+  3. Removing the room route flushes the draft.
+- **Tests (write first):** Component tests of the menu, the back handler and route removal.
+- **Definition of Done:** §14.7
+
+### BJ-378 · Typo tolerance merges only swapped letters and Å/Ä/Ö
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-042
+- **Labels:** audit (CORE-1) · **Track:** CORE+DB
+- **Description:** As a player, I want different correct answers ("Island" and "Irland") to stay different. Owner decision 2026-12-10: only adjacent transpositions and Å/Ä/Ö-versus-A/O are treated as the same answer.
+- **Acceptance criteria:**
+  1. "Lnud" matches "Lund"; "Malmo" matches "Malmö".
+  2. "Island"/"Irland", "Lärare"/"Läkare", "Martin"/"Martina" stay distinct.
+  3. TypeScript and SQL agree on every vector; PRD §6.5 is updated.
+- **Tests (write first):** New shared vectors run in game-core and in `rules.test.ts`.
+- **Definition of Done:** §14.7
+
+### BJ-379 · The app tolerates new server fields and events
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-REL-6, NFR-SEC-9
+- **Labels:** audit (ARCH-1, CORE-4, REV-1) · **Track:** APP+CORE
+- **Description:** As an installed app, I want an additive server change (a new key, a new event type, a new enum value I never show) not to break me, so the server can evolve without a forced update. This also closes REV-1 for builds older than protocol 9 going forward.
+- **Acceptance criteria:**
+  1. Responses and events drop unknown keys instead of failing; requests stay strict.
+  2. Unknown event types are ignored.
+  3. A missing required key is still `invalid_response`.
+- **Tests (write first):** Protocol and app tests with an extra key, an unknown event and a missing key.
+- **Definition of Done:** §14.7
+
+### BJ-380 · A refunded Club purchase takes back the Club drops
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-341
+- **Requirements:** FR-120
+- **Labels:** audit (REV-2) · **Track:** DB
+- **Description:** As the owner, I want a refund to switch off the packs a Club membership claimed, while a normal expiry keeps them (ADR 0009).
+- **Acceptance criteria:**
+  1. A refund (`REFUND`, or `CANCELLATION` with `CUSTOMER_SUPPORT`) sets the member's `source = 'club'` pack rows inactive.
+  2. `EXPIRATION` keeps them.
+  3. A new purchase reactivates them; the job run twice changes nothing.
+- **Tests (write first):** SQL: refund after a claim, then a drop category is refused in `create_room`; expiry keeps; refund then purchase restores.
+- **Definition of Done:** §14.7
+
+### BJ-381 · Public rooms respect blocks against every seated player
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-160
+- **Requirements:** FR-092
+- **Labels:** audit (REV-6) · **Track:** DB
+- **Description:** As a player who blocked someone, I want never to be matched with them in a public room, whoever is host.
+- **Acceptance criteria:**
+  1. `quick_play` and the public list skip rooms where any seated member blocked me or I blocked them.
+  2. Joining a public room by code checks the same.
+- **Tests (write first):** SQL: blocked non-host member in both directions.
+- **Definition of Done:** §14.7
+
+### BJ-382 · Snabbspel cannot be captured by a host who never starts
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-160
+- **Requirements:** FR-150
+- **Labels:** audit (REV-5) · **Track:** DB
+- **Description:** As a player, I want Snabbspel to find a room that will actually start.
+- **Acceptance criteria:**
+  1. Rooms I left in the last 10 minutes are skipped.
+  2. A full lobby or one waiting more than 3 minutes is not offered.
+  3. Losing the last seat tries the next room before a new one is created; `quick_play` also counts against the room-creation limit.
+- **Tests (write first):** SQL tests for each rule.
+- **Definition of Done:** §14.7
+
+### BJ-383 · Players can see that a room is public
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-160
+- **Requirements:** FR-150
+- **Labels:** audit (REV-8) · **Track:** DB+APP+CORE
+- **Description:** As a host or guest, I want to know a room is public, and the host should not be offered settings the server refuses there.
+- **Acceptance criteria:**
+  1. The room snapshot has `isPublic` (protocol bump).
+  2. The lobby shows a "Offentligt rum" label; password and free chat are hidden for a public room.
+- **Tests (write first):** Protocol fixture; SQL snapshot test; component test of the lobby and settings.
+- **Definition of Done:** §14.7
+
+### BJ-384 · Turning consent off is never undone by the server copy
+
+- **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-006, NFR-PRIV-2
+- **Labels:** audit (APP-6) · **Track:** APP
+- **Description:** As a player who withdrew analytics consent, I want it to stay withdrawn even if the upload failed or I closed the app at once (GDPR).
+- **Acceptance criteria:**
+  1. Server settings never raise `analyticsConsent` from false or null to true.
+  2. A local change not yet uploaded wins over the server copy at the next start.
+- **Tests (write first):** Unit test: consent off, upload fails, restart, consent stays off.
+- **Definition of Done:** §14.7
+
+### BJ-385 · Invisible characters cannot dodge duplicate detection
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-042
+- **Labels:** audit (CORE-2) · **Track:** CORE+DB
+- **Description:** As a player, I want "Oslo" and "Os\u200blo" to be the same answer.
+- **Acceptance criteria:**
+  1. Format and control characters are removed from answers in TypeScript and SQL.
+  2. Vectors cover zero-width space, joiner and soft hyphen.
+- **Tests (write first):** Shared vectors.
+- **Definition of Done:** §14.7
+
+### BJ-386 · The first-letter rule accepts the answer with its article
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-041
+- **Labels:** audit (CORE-3) · **Track:** CORE+DB
+- **Description:** As a player, I want "The Who" to be valid for T: article removal is for comparison only (PRD §6.5).
+- **Acceptance criteria:**
+  1. The round letter may match the answer with or without the leading article.
+  2. Comparison still ignores the article.
+- **Tests (write first):** Vectors for "The Who", "En man som heter Ove", "O noapte furtunoasă".
+- **Definition of Done:** §14.7
+
+### BJ-387 · A nickname with its "#2" suffix always fits the protocol
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-002
+- **Labels:** audit (CORE-5) · **Track:** CORE+DB
+- **Description:** As a player, I want an emoji nickname not to break everyone's room snapshot.
+- **Acceptance criteria:**
+  1. Player nicknames are bounded in code points, suffix included, on both sides.
+  2. A 16-emoji nickname with "#2" parses.
+- **Tests (write first):** Protocol and SQL tests.
+- **Definition of Done:** §14.7
+
+### BJ-388 · Only connected players count as reviewers
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-363
+- **Requirements:** FR-041
+- **Labels:** audit (DB-2) · **Track:** DB
+- **Description:** As a reviewer, I want a player whose app died not to block or tie the vote.
+- **Acceptance criteria:**
+  1. Eligibility and early advance use players seen within `hostTimeoutSeconds`.
+  2. A three-player room with one dead app can invalidate with one report.
+- **Tests (write first):** SQL test with one stale player.
+- **Definition of Done:** §14.7
+
+### BJ-389 · Player reports need a shared room
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-091
+- **Labels:** audit (SEC-2) · **Track:** DB
+- **Description:** As a player, I want three throwaway accounts not to be able to mute me.
+- **Acceptance criteria:**
+  1. `report_player` requires that reporter and target shared a room in the last 7 days, and the room id must be that room.
+  2. Reports that fail the check do not count towards auto-mute.
+- **Tests (write first):** SQL: three never-met accounts report X, no mute.
+- **Definition of Done:** §14.7
+
+### BJ-390 · STOPP checks the real filled count
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-376
+- **Requirements:** FR-034, NFR-SEC-2
+- **Labels:** audit (SEC-3) · **Track:** DB+APP
+- **Description:** As a player, I want a modified client not to end every round at once.
+- **Acceptance criteria:**
+  1. `press_stop` carries the answers (submit and stop in one call) and the server counts them.
+  2. A claim without answers is `stop_not_allowed`.
+- **Tests (write first):** SQL and app tests.
+- **Definition of Done:** §14.7
+
+### BJ-391 · The request budget cannot be bypassed
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-SEC-4
+- **Labels:** audit (SEC-1) · **Track:** DB
+- **Description:** As the owner, I want every RPC call counted, including reads and failures.
+- **Acceptance criteria:**
+  1. GET calls to RPCs are refused by the pre-request hook.
+  2. A failing call is still counted (counted outside the request's rollback, or by a gateway rule).
+- **Tests (write first):** SQL tests with the hook in the same transaction, including a failing RPC.
+- **Definition of Done:** §14.7
+
+### BJ-392 · Retention closes the storage gaps
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-SEC-5, LEG-1
+- **Labels:** audit (SEC-4, DB-8) · **Track:** DB
+- **Description:** As the owner, I want the free-tier storage not to fill with stale data.
+- **Acceptance criteria:**
+  1. Anonymous users inactive 180 days without purchases are deleted.
+  2. `cron.job_run_details` older than 7 days and minute request counters older than 1 hour are pruned.
+  3. `answer_frequency` keeps only answers seen at least twice after 30 days.
+- **Tests (write first):** Retention SQL tests.
+- **Definition of Done:** §14.7
+
+### BJ-393 · Sandbox purchases are refused unless allowed
+
+- **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-120
+- **Labels:** audit (SEC-6) · **Track:** DB
+- **Description:** As the owner, I want test purchases not to grant Pro in production.
+- **Acceptance criteria:**
+  1. The webhook rejects sandbox events unless `REVENUECAT_ALLOW_SANDBOX=true`.
+  2. The secret is checked before the body is read.
+- **Tests (write first):** Unit tests of the webhook logic.
+- **Definition of Done:** §14.7
+
+### BJ-394 · Every commit on main gets a CI verdict and the web build waits for it
+
+- **Type:** Task · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-MAINT-1
+- **Labels:** audit (OPS-1, OPS-2, H4) · **Track:** ORCH
+- **Description:** As the owner, I want no unverified commit to reach the web game.
+- **Acceptance criteria:**
+  1. CI on `main` does not cancel superseded runs.
+  2. The Pages deployment runs only after a successful CI run of the same commit.
+- **Tests (write first):** Workflow review; check-script test if one exists.
+- **Definition of Done:** §14.7
+
+### BJ-395 · The quality gate runs on Windows
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-MAINT-1
+- **Labels:** audit (MAINT-1, H5) · **Track:** ORCH
+- **Description:** As the owner on Windows, I want `npm run verify` to pass on my machine.
+- **Acceptance criteria:**
+  1. `.gitattributes` with `* text=auto eol=lf`.
+  2. Check scripts and their tests use `path.posix` or normalise separators.
+- **Tests (write first):** Check-script tests with Windows-style paths.
+- **Definition of Done:** §14.7
+
+### BJ-396 · Checks fail closed
+
+- **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-SEC-9
+- **Labels:** audit (OPS-8, OPS-10) · **Track:** ORCH
+- **Description:** As the owner, I want a broken audit or scan to fail instead of looking clean.
+- **Acceptance criteria:**
+  1. The audit gate fails when the report is missing or has no metadata.
+  2. The secret scanner knows database URLs, keystore passwords and connection strings; an allow comment needs a reason.
+- **Tests (write first):** Unit tests with sample strings and an empty audit report.
+- **Definition of Done:** §14.7
+
+### BJ-397 · The room store ignores snapshots of another room
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-029
+- **Labels:** audit (APP-7) · **Track:** APP
+- **Description:** As a player, I want opening a second room never to mix the two.
+- **Acceptance criteria:**
+  1. Snapshots and events for a room other than the current one are dropped.
+  2. Leaving the route resets the store.
+- **Tests (write first):** Store tests.
+- **Definition of Done:** §14.7
+
+### BJ-398 · A dead session is noticed and recovered
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-003
+- **Labels:** audit (APP-12) · **Track:** APP
+- **Description:** As a player, I want a revoked or expired token to lead to a new sign-in, not to every call failing.
+- **Acceptance criteria:**
+  1. The app listens to `onAuthStateChange`; on sign-out or a refresh failure it signs in again and refreshes the profile.
+- **Tests (write first):** Session store tests.
+- **Definition of Done:** §14.7
+
+### BJ-399 · Safeguards for players under 13
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-371
+- **Requirements:** LEG-2, FR-006
+- **Labels:** audit (OPS-16) · **Track:** APP+DB
+- **Description:** As a parent, I want a child under 13 to play without free text and without telemetry. Owner decision 2026-12-10: the under-13 path stays, free-text chat is off.
+- **Acceptance criteria:**
+  1. Analytics and crash reporting can never be turned on for an under-13 profile.
+  2. Under 13 cannot enter public rooms (already enforced; tested) and never sees free text from others (chat, custom category names in public rooms).
+  3. The store listing and privacy policy describe the under-13 path consistently.
+- **Tests (write first):** App and SQL tests; doc check.
+- **Definition of Done:** §14.7
+
+### BJ-400 · Low-severity game-loop corrections
+
+- **Type:** Bug · **Priority:** Low · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-033, FR-034
+- **Labels:** audit (DB-12..18, CORE-12, SEC-8, SEC-10) · **Track:** DB
+- **Description:** As a player, I want the rare edge cases of the round loop to behave.
+- **Acceptance criteria:**
+  1. `submit_answers` re-checks the state after the lock; deadlines use `clock_timestamp()` after the lock.
+  2. `expectedVersion` is required for host transitions.
+  3. Leaving or kicking re-checks "all done"; the daily challenge has 60 s of grace at midnight; an event for a missing profile is retried.
+  4. The letter after an exhausted pool differs from the last one; the state guard reads the stored grace; a per-room password failure cap and bcrypt cost 10.
+- **Tests (write first):** One SQL test per item, written first.
+- **Definition of Done:** §14.7
+
+### BJ-401 · Review groups are computed once per category
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-PERF-1
+- **Labels:** audit (DB-9, F2) · **Track:** DB
+- **Description:** As a large room, I want the review screen not to recompute all pairs per player.
+- **Acceptance criteria:**
+  1. Duplicate groups are stored when the category opens; `get_review` reads them.
+  2. Pairs with a length difference above 1 are skipped.
+- **Tests (write first):** SQL test with 50 players and long answers under a time bound.
+- **Definition of Done:** §14.7
+
+### BJ-402 · No thundering herd at deadlines
+
+- **Type:** Story · **Priority:** Low · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-PERF-1
+- **Labels:** audit (APP-10, APP-11, F3, F4) · **Track:** APP
+- **Description:** As the backend, I want `advance_room` not to be called by 50 clients in the same millisecond.
+- **Acceptance criteria:**
+  1. The host calls first; others wait a random 300–1500 ms and skip if a newer version arrived.
+  2. `RoomScreen` selects only the fields it renders.
+- **Tests (write first):** App tests with fake timers.
+- **Definition of Done:** §14.7
+
+### BJ-403 · Client-against-harness integration test of a full game
+
+- **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-363
+- **Requirements:** NFR-REL-1
+- **Labels:** audit (G1) · **Track:** APP+DB
+- **Description:** As the team, I want one test that runs the real app stores and connection code against the SQL harness for a full game, with the clock past 300 s, so contract breaks like APP-1 are caught.
+- **Acceptance criteria:**
+  1. A test drives two clients through create, join, rounds, review and results against Postgres.
+  2. It fails if the heartbeat is removed.
+- **Tests (write first):** The test itself.
+- **Definition of Done:** §14.7
+
+### BJ-404 · Monitoring jobs fail loudly without their secrets
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-OBS-3
+- **Labels:** audit (OPS-5, H3) · **Track:** ORCH
+- **Description:** As the owner, I want the keep-alive, usage alert and health jobs to fail visibly when their secrets are missing.
+- **Acceptance criteria:**
+  1. Each scheduled workflow exits non-zero with a clear message when a required secret is unset.
+- **Tests (write first):** Workflow review.
+- **Definition of Done:** §14.7
+
+### BJ-405 · The daily challenge cannot be farmed
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** FR-071
+- **Labels:** audit (SEC-5, APP-13, C10) · **Track:** DB
+- **Description:** As a daily player, I want a fair leaderboard.
+- **Acceptance criteria:**
+  1. Rarity is hidden until the day is final.
+  2. `get_daily` records a start time; a submission more than 90 s + 10 s after it is refused.
+- **Tests (write first):** SQL tests.
+- **Definition of Done:** §14.7
+
+### BJ-406 · Club stays active through billing retries
+
+- **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-340
+- **Requirements:** FR-120
+- **Labels:** audit (REV-7) · **Track:** DB
+- **Description:** As a paying member, I want no lapse between expiry and the renewal event.
+- **Acceptance criteria:**
+  1. `bj.has_club` allows 24 h after `expires_at`.
+  2. `SUBSCRIPTION_EXTENDED` and `BILLING_ISSUE` are handled as RevenueCat documents.
+- **Tests (write first):** SQL and webhook unit tests.
+- **Definition of Done:** §14.7
+
+### BJ-407 · Documents match the product again
+
+- **Type:** Task · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-370
+- **Requirements:** NFR-MAINT-1
+- **Labels:** audit (MAINT-3, MAINT-4, REV-10, §13.5, D8) · **Track:** DOCS
+- **Description:** As a newcomer, I want the PRD, security review, cost plan, API and privacy documents to describe what exists.
+- **Acceptance criteria:**
+  1. PRD: Club, Romania and web as built, owner decisions of 2026-12-10, review rule after BJ-375.
+  2. `SECURITY-REVIEW.md` covers all migrations; S3 status corrected.
+  3. `COSTS.md` lists SonarCloud and the mail domain with verification dates; `API.md` says `get_entitlements` writes; `PRIVACY.md` covers strangers in public rooms and the web client.
+  4. Backlog header and phase summary are current; references to workflows that do not exist are removed.
+- **Tests (write first):** `check:docs`, `check:privacy`.
+- **Definition of Done:** §14.7
+
+### BJ-408 · Romanian first names through the pipeline
+
+- **Type:** Task · **Priority:** Low · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-365
+- **Requirements:** CNT-2
+- **Labels:** audit (REV-9) · **Track:** CONTENT
+- **Description:** As the owner, I want the Romanian first names reproducible with a recorded query and a minimum bearer count.
+- **Acceptance criteria:**
+  1. Both Wikidata queries are recorded; a minimum count drops "Júnior", "Collins", "Lee".
+  2. The hand-added names have a recorded source in `docs/LICENSES.md`.
+- **Tests (write first):** Content tests.
+- **Definition of Done:** §14.7
+
+### BJ-409 · Sweep commits per room
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** —
+- **Requirements:** NFR-REL-2
+- **Labels:** audit (DB-3, B3) · **Track:** DB
+- **Description:** As the backend, I want the minute sweep not to lock every open room in one transaction.
+- **Acceptance criteria:**
+  1. The sweep is a procedure committing per due room with `skip locked`.
+- **Tests (write first):** SQL concurrency test with two connections.
+- **Definition of Done:** §14.7
+
+### BJ-410 · Public rooms and Club: low-severity batch
+
+- **Type:** Bug · **Priority:** Low · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-160
+- **Requirements:** FR-150
+- **Labels:** audit (REV low list, REV-13) · **Track:** DB+APP
+- **Description:** As a player, I want the small public-room and Club defects fixed.
+- **Acceptance criteria:**
+  1. A banned player sees the real date, not "{until}".
+  2. The Home public-rooms card is hidden for under-13 profiles.
+  3. Custom category names are refused in public rooms (phrases only).
+  4. Reserved drop names block custom categories only once the drop is live.
+  5. `ownsProduct('club')` reads the club entitlement.
+  6. The `/public` accessibility audit runs with the flag on; the kicked-player test really kicks.
+- **Tests (write first):** One test per item.
 - **Definition of Done:** §14.7
 
 ---

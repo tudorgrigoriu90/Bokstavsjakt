@@ -56,6 +56,29 @@ against the feature freeze this report recommends in section 20.
 
 ---
 
+## Owner decisions (2026-12-10)
+
+Recorded at the owner's request "so we know in future". Each decision is also an `OPEN-QUESTIONS.md`
+row; the work it creates is a story in epic BJ-E23 (`docs/BACKLOG.md`). Tasks only the owner can do
+are in `docs/OWNER-TASKS.md`.
+
+| Topic                       | Decision                                                                                                                                                                                                                     | Where              |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Feature freeze (§20)        | **Yes.** Only audit fixes until the P0 stories of BJ-E23 are DONE and a real game has been played on two phones.                                                                                                             | OQ-85, `CLAUDE.md` |
+| Launch scope (§11)          | Hide only **free-text chat** and the **school packs**. Free-text chat stays off until the owner decides it ships. Romania, the daily challenge, packs, Club, public rooms and friends stay.                                  | OQ-86, BJ-371      |
+| Under 13 (OPS-16)           | **Keep** the under-13 path, since free-text chat is off. Conditions: telemetry always off under 13, no public rooms under 13, no free text from strangers; the owner checks the Google Play Families policy and GDPR art. 8. | OQ-87, BJ-399      |
+| Review reports (DB-1)       | **Each tap is sent at once** and counts when the timer closes; "Klar" only signals done.                                                                                                                                     | OQ-88, BJ-375      |
+| Host timeout (OQ-76)        | **90 s** instead of 30 s.                                                                                                                                                                                                    | OQ-76, BJ-372      |
+| Typo tolerance (CORE-1)     | Only adjacent transpositions and Å/Ä/Ö ↔ A/O.                                                                                                                                                                                | OQ-89, BJ-378      |
+| Backups (OPS-4)             | **Later**; documented only.                                                                                                                                                                                                  | OQ-90, owner tasks |
+| Invite-link domain (PROD-2) | Not decided yet.                                                                                                                                                                                                             | OQ-91, owner tasks |
+
+Every open finding of this report maps to a story BJ-370 – BJ-410. Findings left out on purpose:
+SEC-11 (ban tombstone, needs a legal opinion first) and REV-4 (back catalogue rule, owner later);
+both are owner tasks.
+
+---
+
 ## Review of work after the audit (2026-12-10)
 
 **Scope.** Five commits by the implementation session: `8e5e6b8` and `3e3c5ec` (Romanian first
