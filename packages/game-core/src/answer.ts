@@ -1,6 +1,6 @@
 import type { LanguageInput } from './languages';
 import { resolveLanguage } from './languages';
-import { normalize } from './normalize';
+import { normalize, normalizeKeepingArticle } from './normalize';
 
 /** Maximum answer length in code points (PRD §6.4). Inputs cap here; the schema rejects more. */
 export const MAX_ANSWER_LENGTH = 40;
@@ -26,14 +26,17 @@ export function isAnswerLengthValid(text: string): boolean {
 }
 
 /**
- * First-letter rule (PRD §6.4): the normalised answer must begin with the round letter. Å, Ä and
- * Ö are distinct letters, so "Ål" is valid for Å and not for A. The letter may be given in either
- * case.
+ * First-letter rule (PRD §6.4): the normalised answer must begin with the round letter, with or
+ * without its leading article (BJ-386: "The Who" is valid for T and W). Å, Ä and Ö are distinct
+ * letters, so "Ål" is valid for Å and not for A. The letter may be given in either case.
  */
 export function startsWithLetter(answer: string, letter: string, lang: LanguageInput): boolean {
   const def = resolveLanguage(lang);
-  const first = [...normalize(answer, def)][0];
-  return first !== undefined && first === letter.normalize('NFC').toLocaleLowerCase(def.locale);
+  const wanted = letter.normalize('NFC').toLocaleLowerCase(def.locale);
+  return (
+    [...normalize(answer, def)][0] === wanted ||
+    [...normalizeKeepingArticle(answer, def)][0] === wanted
+  );
 }
 
 /**

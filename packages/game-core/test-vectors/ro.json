@@ -378,6 +378,42 @@
         "b": "Timișaora"
       },
       "expected": true
+    },
+    {
+      "name": "BJ-386: O noapte furtunoasă is valid for O",
+      "input": {
+        "op": "firstLetter",
+        "answer": "O noapte furtunoasă",
+        "letter": "O"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-386: O noapte furtunoasă is valid for N",
+      "input": {
+        "op": "firstLetter",
+        "answer": "O noapte furtunoasă",
+        "letter": "N"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-386: O noapte furtunoasă is not valid for F",
+      "input": {
+        "op": "firstLetter",
+        "answer": "O noapte furtunoasă",
+        "letter": "F"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-386: comparison still ignores the article",
+      "input": {
+        "op": "sameAnswer",
+        "a": "O casă",
+        "b": "casă"
+      },
+      "expected": true
     }
   ]
 }

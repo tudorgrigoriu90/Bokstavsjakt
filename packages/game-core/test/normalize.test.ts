@@ -1,6 +1,6 @@
 import vectors from '../test-vectors/normalize.json';
 import fixture from './fixtures/language-xx.json';
-import { normalize, parseLanguageDefinition } from '../src';
+import { normalize, normalizeKeepingArticle, parseLanguageDefinition } from '../src';
 
 describe('normalize vectors', () => {
   const lang = vectors.language as 'sv';
@@ -35,5 +35,13 @@ describe('normalize properties', () => {
     expect(normalize('Le Café', xx)).toBe('cafe');
     expect(normalize('en älg', xx)).toBe('en älg');
     expect(normalize('Ďas', xx)).toBe('ďas');
+  });
+});
+
+describe('normalizeKeepingArticle (BJ-386)', () => {
+  it('is normalize without the article step', () => {
+    expect(normalizeKeepingArticle('  The  Who! ', 'sv')).toBe('the who');
+    expect(normalize('  The  Who! ', 'sv')).toBe('who');
+    expect(normalizeKeepingArticle('Os​lo', 'sv')).toBe('oslo');
   });
 });

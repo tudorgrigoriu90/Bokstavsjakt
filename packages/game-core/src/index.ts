@@ -6,7 +6,7 @@ export type { ErrorCode } from './errors';
 export { LANGUAGE_CODES, getLanguage, parseLanguageDefinition, resolveLanguage } from './languages';
 export type { LanguageCode, LanguageDefinition, LanguageInput } from './languages';
 export { alphabet, defaultPool, validatePool } from './alphabet';
-export { normalize } from './normalize';
+export { normalize, normalizeKeepingArticle } from './normalize';
 export { groupDuplicates, isSameAnswer, isToleratedTypo, TYPO_TOLERANCE_MIN_LENGTH } from './match';
 export type { DuplicateGroup } from './match';
 export {

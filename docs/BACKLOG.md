@@ -3057,7 +3057,7 @@
 ### BJ-386 · The first-letter rule accepts the answer with its article
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-041
 - **Labels:** audit (CORE-3) · **Track:** CORE+DB

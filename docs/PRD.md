@@ -161,7 +161,8 @@ This section is the **single source of truth** for game logic. All rules are imp
 1. Unicode NFC, then lower-case (sv-SE locale).
 2. Trim, collapse internal whitespace, remove leading and trailing punctuation.
 3. Fold **non-Swedish** diacritics: é→e, è→e, ü→u, ø→ö, æ→ä, and so on. **Never** fold å, ä or ö.
-4. Remove a leading article for comparison only ("en", "ett", "the").
+4. Remove a leading article for comparison only ("en", "ett", "the"). The first-letter rule
+   accepts the round letter with or without the article ("The Who" is valid for T and W, BJ-386).
 5. Duplicate matching: two valid answers in the same category are the **same** if their normalised forms are equal, **or** (if both have ≥ 6 characters) they differ by exactly one tolerated typo: one pair of adjacent letters swapped, or one Å/Ä/Ö typed as A/O (owner decision 2026-12-10, OQ-89, BJ-378; other single edits such as "Island" / "Irland" stay different). Examples:
    - "Göteborg" / "Goteborg" → **same**. Normalisation keeps them different (ö is never folded), but the typo tolerance merges them (8 characters, ö typed as o).
    - "Ål" / "Al" → **different**. Short words get no typo tolerance, and they also start with different letters.

@@ -27,6 +27,16 @@ function tidy(text: string): string {
 }
 
 /**
+ * `normalize` without the article step (BJ-386): the first-letter rule accepts the round letter
+ * on the answer with or without its leading article.
+ */
+export function normalizeKeepingArticle(text: string, lang: LanguageInput): string {
+  const def = resolveLanguage(lang);
+  const lowered = text.normalize('NFC').replace(INVISIBLE, '').toLocaleLowerCase(def.locale);
+  return tidy(fold(lowered, def));
+}
+
+/**
  * Comparison form of an answer (PRD §6.5). The original text is always what is displayed; this
  * form is only used for duplicate matching, the first-letter rule and dictionary lookups.
  *
@@ -37,8 +47,7 @@ function tidy(text: string): string {
  */
 export function normalize(text: string, lang: LanguageInput): string {
   const def = resolveLanguage(lang);
-  const lowered = text.normalize('NFC').replace(INVISIBLE, '').toLocaleLowerCase(def.locale);
-  const tidied = tidy(fold(lowered, def));
+  const tidied = normalizeKeepingArticle(text, lang);
   const space = tidied.indexOf(' ');
   // `tidied` ends in a letter or digit, so whatever follows the article is never empty.
   if (space !== -1 && def.articles.includes(tidied.slice(0, space))) {

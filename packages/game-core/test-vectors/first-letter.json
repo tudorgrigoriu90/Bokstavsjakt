@@ -1,5 +1,5 @@
 {
-  "description": "startsWithLetter(answer, letter, language) (PRD §6.4, BJ-107). The answer is normalised (§6.5, including article removal) and its first code point is compared with the lower-cased round letter. Å, Ä and Ö are never A or O; folded foreign letters (ø→ö, æ→ä, ü→u, é→e) count as their folded letter. Empty answers start with no letter.",
+  "description": "startsWithLetter(answer, letter, language) (PRD §6.4, BJ-107). The answer is normalised (§6.5) and its first code point is compared with the lower-cased round letter; BJ-386: the letter may match the answer with or without its leading article (article removal is for comparison only), so 'The Who' is valid for T and W. Å, Ä and Ö are never A or O; folded foreign letters (ø→ö, æ→ä, ü→u, é→e) count as their folded letter. Empty answers start with no letter.",
   "language": "sv",
   "cases": [
     {
@@ -547,12 +547,12 @@
       "expected": true
     },
     {
-      "name": "Ett äpple is not valid for E",
+      "name": "Ett äpple is valid for E too (with its article, BJ-386)",
       "input": {
         "answer": "Ett äpple",
         "letter": "E"
       },
-      "expected": false
+      "expected": true
     },
     {
       "name": "en älg is valid for Ä",
@@ -705,6 +705,54 @@
         "letter": "A"
       },
       "expected": false
+    },
+    {
+      "name": "BJ-386: The Who is valid for T",
+      "input": {
+        "answer": "The Who",
+        "letter": "T"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-386: The Who is valid for W",
+      "input": {
+        "answer": "The Who",
+        "letter": "W"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-386: En man som heter Ove is valid for E",
+      "input": {
+        "answer": "En man som heter Ove",
+        "letter": "E"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-386: En man som heter Ove is valid for M",
+      "input": {
+        "answer": "En man som heter Ove",
+        "letter": "M"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-386: En man som heter Ove is not valid for S",
+      "input": {
+        "answer": "En man som heter Ove",
+        "letter": "S"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-386: an article alone is still valid for its letter",
+      "input": {
+        "answer": "En",
+        "letter": "E"
+      },
+      "expected": true
     }
   ]
 }
