@@ -2941,13 +2941,13 @@
 ### BJ-378 · Typo tolerance merges only swapped letters and Å/Ä/Ö
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-042
 - **Labels:** audit (CORE-1) · **Track:** CORE+DB
 - **Description:** As a player, I want different correct answers ("Island" and "Irland") to stay different. Owner decision 2026-12-10: only adjacent transpositions and Å/Ä/Ö-versus-A/O are treated as the same answer.
 - **Acceptance criteria:**
-  1. "Lnud" matches "Lund"; "Malmo" matches "Malmö".
+  1. "Stockhlom" matches "Stockholm"; "Orebro" matches "Örebro" (both forms still ≥ 6 code points, so "Malmo" / "Malmö" stays different as in PRD §6.5).
   2. "Island"/"Irland", "Lärare"/"Läkare", "Martin"/"Martina" stay distinct.
   3. TypeScript and SQL agree on every vector; PRD §6.5 is updated.
 - **Tests (write first):** New shared vectors run in game-core and in `rules.test.ts`.

@@ -344,13 +344,13 @@
       "expected": true
     },
     {
-      "name": "Timișoara typo, same",
+      "name": "Timișoara with a letter missing is a different answer (BJ-378)",
       "input": {
         "op": "sameAnswer",
         "a": "Timișoara",
         "b": "Timișora"
       },
-      "expected": true
+      "expected": false
     },
     {
       "name": "un măr and Mar are the same",
@@ -369,6 +369,15 @@
         "b": "Arad"
       },
       "expected": false
+    },
+    {
+      "name": "Timișoara with two letters swapped, same (BJ-378)",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Timișoara",
+        "b": "Timișaora"
+      },
+      "expected": true
     }
   ]
 }

@@ -4,118 +4,283 @@
   "cases": [
     {
       "name": "PRD: Göteborg / Goteborg same (typo tolerance, 8 chars)",
-      "input": { "a": "Göteborg", "b": "Goteborg" },
+      "input": {
+        "a": "Göteborg",
+        "b": "Goteborg"
+      },
       "expected": true
     },
     {
       "name": "PRD: Ål / Al different (short, different letter)",
-      "input": { "a": "Ål", "b": "Al" },
+      "input": {
+        "a": "Ål",
+        "b": "Al"
+      },
       "expected": false
     },
     {
       "name": "PRD: Malmö / Malmo different (5 chars)",
-      "input": { "a": "Malmö", "b": "Malmo" },
+      "input": {
+        "a": "Malmö",
+        "b": "Malmo"
+      },
       "expected": false
     },
     {
       "name": "Stockhlom / Stockholm same (transposition)",
-      "input": { "a": "Stockhlom", "b": "Stockholm" },
+      "input": {
+        "a": "Stockhlom",
+        "b": "Stockholm"
+      },
       "expected": true
     },
     {
       "name": "distance 2 is different",
-      "input": { "a": "Stockholm", "b": "Stokholn" },
+      "input": {
+        "a": "Stockholm",
+        "b": "Stokholn"
+      },
       "expected": false
     },
     {
       "name": "case and spaces only",
-      "input": { "a": " göteborg ", "b": "GÖTEBORG" },
+      "input": {
+        "a": " göteborg ",
+        "b": "GÖTEBORG"
+      },
       "expected": true
     },
-    { "name": "article ignored", "input": { "a": "en älg", "b": "Älg" }, "expected": true },
+    {
+      "name": "article ignored",
+      "input": {
+        "a": "en älg",
+        "b": "Älg"
+      },
+      "expected": true
+    },
     {
       "name": "folded diacritic equal (short word)",
-      "input": { "a": "Café", "b": "cafe" },
+      "input": {
+        "a": "Café",
+        "b": "cafe"
+      },
       "expected": true
     },
-    { "name": "short exact match", "input": { "a": "Ö", "b": "ö" }, "expected": true },
+    {
+      "name": "short exact match",
+      "input": {
+        "a": "Ö",
+        "b": "ö"
+      },
+      "expected": true
+    },
     {
       "name": "short words differ by one",
-      "input": { "a": "Lund", "b": "Lunda" },
+      "input": {
+        "a": "Lund",
+        "b": "Lunda"
+      },
       "expected": false
     },
     {
       "name": "5 and 6 chars: no tolerance",
-      "input": { "a": "Sala", "b": "Salaa" },
+      "input": {
+        "a": "Sala",
+        "b": "Salaa"
+      },
       "expected": false
     },
     {
-      "name": "both exactly 6 chars, one substitution",
-      "input": { "a": "Kalmar", "b": "Kalmer" },
-      "expected": true
+      "name": "both exactly 6 chars, one substitution (BJ-378: only swaps and Å/Ä/Ö)",
+      "input": {
+        "a": "Kalmar",
+        "b": "Kalmer"
+      },
+      "expected": false
     },
     {
-      "name": "6 and 7 chars, one insertion",
-      "input": { "a": "Kalmar", "b": "Kalmaar" },
-      "expected": true
+      "name": "6 and 7 chars, one insertion (BJ-378: only swaps and Å/Ä/Ö)",
+      "input": {
+        "a": "Kalmar",
+        "b": "Kalmaar"
+      },
+      "expected": false
     },
     {
       "name": "5 vs 6 chars with one insertion is different",
-      "input": { "a": "Borås", "b": "Boråss" },
+      "input": {
+        "a": "Borås",
+        "b": "Boråss"
+      },
       "expected": false
     },
     {
-      "name": "one deletion in long word",
-      "input": { "a": "Helsingborg", "b": "Helsinborg" },
-      "expected": true
+      "name": "one deletion in long word (BJ-378: only swaps and Å/Ä/Ö)",
+      "input": {
+        "a": "Helsingborg",
+        "b": "Helsinborg"
+      },
+      "expected": false
     },
     {
       "name": "two transpositions different",
-      "input": { "a": "Uppsala", "b": "pUpsaal" },
+      "input": {
+        "a": "Uppsala",
+        "b": "pUpsaal"
+      },
       "expected": false
     },
     {
       "name": "OSA: ca / abc style is distance 3, not 2",
-      "input": { "a": "abcdefca", "b": "abcdefabc" },
+      "input": {
+        "a": "abcdefca",
+        "b": "abcdefabc"
+      },
       "expected": false
     },
     {
       "name": "å vs a counts as one edit (long word)",
-      "input": { "a": "Västerås", "b": "Västeras" },
+      "input": {
+        "a": "Västerås",
+        "b": "Västeras"
+      },
       "expected": true
     },
     {
       "name": "ä vs a counts as one edit, short word different",
-      "input": { "a": "Älg", "b": "Alg" },
+      "input": {
+        "a": "Älg",
+        "b": "Alg"
+      },
       "expected": false
     },
     {
       "name": "Örebro / Orebro same (6 chars, 1 edit)",
-      "input": { "a": "Örebro", "b": "Orebro" },
+      "input": {
+        "a": "Örebro",
+        "b": "Orebro"
+      },
       "expected": true
     },
-    { "name": "punctuation ignored", "input": { "a": "Malmö!", "b": "malmö" }, "expected": true },
+    {
+      "name": "punctuation ignored",
+      "input": {
+        "a": "Malmö!",
+        "b": "malmö"
+      },
+      "expected": true
+    },
     {
       "name": "empty vs empty is not the same answer",
-      "input": { "a": "", "b": "" },
+      "input": {
+        "a": "",
+        "b": ""
+      },
       "expected": false
     },
-    { "name": "punctuation-only vs empty", "input": { "a": "?", "b": "" }, "expected": false },
-    { "name": "empty vs word", "input": { "a": "", "b": "Lund" }, "expected": false },
     {
-      "name": "multi-word long answers one edit",
-      "input": { "a": "New York", "b": "New Yorkk" },
-      "expected": true
+      "name": "punctuation-only vs empty",
+      "input": {
+        "a": "?",
+        "b": ""
+      },
+      "expected": false
     },
     {
-      "name": "space counts as a character",
-      "input": { "a": "Newyork", "b": "New york" },
-      "expected": true
+      "name": "empty vs word",
+      "input": {
+        "a": "",
+        "b": "Lund"
+      },
+      "expected": false
+    },
+    {
+      "name": "multi-word long answers one edit (BJ-378: only swaps and Å/Ä/Ö)",
+      "input": {
+        "a": "New York",
+        "b": "New Yorkk"
+      },
+      "expected": false
+    },
+    {
+      "name": "space counts as a character (BJ-378: only swaps and Å/Ä/Ö)",
+      "input": {
+        "a": "Newyork",
+        "b": "New york"
+      },
+      "expected": false
     },
     {
       "name": "completely different",
-      "input": { "a": "Stockholm", "b": "Sundsvall" },
+      "input": {
+        "a": "Stockholm",
+        "b": "Sundsvall"
+      },
       "expected": false
+    },
+    {
+      "name": "BJ-378: different countries stay different",
+      "input": {
+        "a": "Island",
+        "b": "Irland"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-378: different jobs stay different",
+      "input": {
+        "a": "Lärare",
+        "b": "Läkare"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-378: a longer name stays different",
+      "input": {
+        "a": "Martin",
+        "b": "Martina"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-378: adjacent swap in the middle",
+      "input": {
+        "a": "Stockholm",
+        "b": "Stokcholm"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-378: ä vs a in a long word",
+      "input": {
+        "a": "Mälaren",
+        "b": "Malaren"
+      },
+      "expected": true
+    },
+    {
+      "name": "BJ-378: ä vs e is a real substitution",
+      "input": {
+        "a": "Mälaren",
+        "b": "Melaren"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-378: å/a and a swap together are two edits",
+      "input": {
+        "a": "Västerås",
+        "b": "Västreas"
+      },
+      "expected": false
+    },
+    {
+      "name": "BJ-378: o vs ö the other way round",
+      "input": {
+        "a": "Orebro",
+        "b": "Örebro"
+      },
+      "expected": true
     }
   ]
 }

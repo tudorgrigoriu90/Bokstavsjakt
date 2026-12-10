@@ -168,12 +168,14 @@ describe('language data parity', () => {
   });
 });
 
-describe('osa distance and scoring', () => {
-  it('osa_distance handles empty strings and transpositions', async () => {
-    expect(await one(`bj.osa_distance('', 'abc')`, [])).toBe(3);
-    expect(await one(`bj.osa_distance('abc', '')`, [])).toBe(3);
-    expect(await one(`bj.osa_distance('göteborg', 'götebrog')`, [])).toBe(1);
-    expect(await one(`bj.osa_distance('ca', 'abc')`, [])).toBe(3);
+describe('typo rule and scoring', () => {
+  it('tolerated_typo: one adjacent swap or one Å/Ä/Ö typed as A/O (BJ-378)', async () => {
+    expect(await one(`bj.tolerated_typo('', 'abc')`, [])).toBe(false);
+    expect(await one(`bj.tolerated_typo('göteborg', 'götebrog')`, [])).toBe(true);
+    expect(await one(`bj.tolerated_typo('göteborg', 'goteborg')`, [])).toBe(true);
+    expect(await one(`bj.tolerated_typo('island', 'irland')`, [])).toBe(false);
+    expect(await one(`bj.tolerated_typo('abcd', 'badc')`, [])).toBe(false);
+    expect(await one(`bj.tolerated_typo('abcd', 'bcda')`, [])).toBe(false);
   });
 
   it('scores 10 unique, 5 shared, 0 invalid in one pass (PRD §6.7)', async () => {

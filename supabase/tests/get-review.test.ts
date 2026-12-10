@@ -133,10 +133,10 @@ describe('get_review', () => {
     expect(await review(p1, roomId, round.id, 3)).toEqual({ categoryIndex: 3, groups: [] });
   });
 
-  it('near-identical long answers group by edit distance; invalid ones never mix with valid', async () => {
+  it('near-identical long answers group by a tolerated typo (BJ-378); invalid ones never mix with valid', async () => {
     const { players, roomId, round } = await answering(4);
     const [p0, p1, p2, p3] = players as [string, string, string, string];
-    await submitCat0(roomId, round.id, players, ['Bergsjön', 'Bergsjö', 'Bergsjön', 'Ergsjön']);
+    await submitCat0(roomId, round.id, players, ['Bergsjön', 'Bergsjon', 'Bregsjön', 'Ergsjön']);
     await toValidating(p0, roomId);
     const r = await review(p0, roomId, round.id);
     expect(r.groups.map((g) => [g.key, g.userIds, g.autoInvalid])).toEqual([

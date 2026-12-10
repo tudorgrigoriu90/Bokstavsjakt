@@ -2,69 +2,141 @@
   "description": "groupDuplicates(answers, language) (BJ-106, OQ-26). Input: the answers of one category in a fixed order (e.g. by join time). Empty answers (normalised form '') belong to no group. Groups are the connected components of isSameAnswer, so a chain A~B, B~C puts A, B and C in one group even when A and C do not match. Members are input indices in ascending order; groups are ordered by their first member; key is the normalised form of the first member.",
   "language": "sv",
   "cases": [
-    { "name": "no answers", "input": [], "expected": [] },
+    {
+      "name": "no answers",
+      "input": [],
+      "expected": []
+    },
     {
       "name": "all unique",
       "input": ["Lund", "Luleå", "Lidköping"],
       "expected": [
-        { "key": "lund", "members": [0] },
-        { "key": "luleå", "members": [1] },
-        { "key": "lidköping", "members": [2] }
+        {
+          "key": "lund",
+          "members": [0]
+        },
+        {
+          "key": "luleå",
+          "members": [1]
+        },
+        {
+          "key": "lidköping",
+          "members": [2]
+        }
       ]
     },
     {
       "name": "exact duplicates after normalisation",
       "input": ["Malmö", "Lund", " malmö! "],
       "expected": [
-        { "key": "malmö", "members": [0, 2] },
-        { "key": "lund", "members": [1] }
+        {
+          "key": "malmö",
+          "members": [0, 2]
+        },
+        {
+          "key": "lund",
+          "members": [1]
+        }
       ]
     },
     {
       "name": "three identical answers form one group",
       "input": ["Kiruna", "kiruna", "KIRUNA"],
-      "expected": [{ "key": "kiruna", "members": [0, 1, 2] }]
+      "expected": [
+        {
+          "key": "kiruna",
+          "members": [0, 1, 2]
+        }
+      ]
     },
     {
       "name": "Malmö and Malmo stay separate",
       "input": ["Malmö", "Malmo"],
       "expected": [
-        { "key": "malmö", "members": [0] },
-        { "key": "malmo", "members": [1] }
+        {
+          "key": "malmö",
+          "members": [0]
+        },
+        {
+          "key": "malmo",
+          "members": [1]
+        }
       ]
     },
     {
       "name": "Göteborg typo joins the group",
       "input": ["Goteborg", "Göteborg", "Gävle"],
       "expected": [
-        { "key": "goteborg", "members": [0, 1] },
-        { "key": "gävle", "members": [2] }
+        {
+          "key": "goteborg",
+          "members": [0, 1]
+        },
+        {
+          "key": "gävle",
+          "members": [2]
+        }
       ]
     },
     {
-      "name": "chain A~B~C forms one group although A and C differ by 2",
-      "input": ["Stockholm", "Stockholmm", "Stockholmmm"],
-      "expected": [{ "key": "stockholm", "members": [0, 1, 2] }]
+      "name": "chain A~B~C forms one group although A and C differ by 2 (ö/o, then a swap)",
+      "input": ["Göteborg", "Goteborg", "Gtoeborg"],
+      "expected": [
+        {
+          "key": "göteborg",
+          "members": [0, 1, 2]
+        }
+      ]
     },
     {
       "name": "chain linked through a later member",
-      "input": ["Stockholmmm", "Sala", "Stockholm", "Stockholmm"],
+      "input": ["Gtoeborg", "Sala", "Göteborg", "Goteborg"],
       "expected": [
-        { "key": "stockholmmm", "members": [0, 2, 3] },
-        { "key": "sala", "members": [1] }
+        {
+          "key": "gtoeborg",
+          "members": [0, 2, 3]
+        },
+        {
+          "key": "sala",
+          "members": [1]
+        }
       ]
     },
     {
       "name": "empty answers are skipped",
       "input": ["", "Umeå", "   ", "umeå"],
-      "expected": [{ "key": "umeå", "members": [1, 3] }]
+      "expected": [
+        {
+          "key": "umeå",
+          "members": [1, 3]
+        }
+      ]
     },
     {
       "name": "article does not split a group",
       "input": ["en älg", "Älg", "Ett äpple"],
       "expected": [
-        { "key": "älg", "members": [0, 1] },
-        { "key": "äpple", "members": [2] }
+        {
+          "key": "älg",
+          "members": [0, 1]
+        },
+        {
+          "key": "äpple",
+          "members": [2]
+        }
+      ]
+    },
+    {
+      "name": "BJ-378: Island and Irland are two groups",
+      "input": ["Island", "Irland", "island"],
+      "expected": [
+        {
+          "key": "island",
+          "members": [0, 2]
+        },
+        {
+          "key": "irland",
+          "members": [1]
+        }
       ]
     }
   ]

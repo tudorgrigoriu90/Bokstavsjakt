@@ -8,15 +8,27 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Örebro", "valid": true },
-          { "text": "Östersund", "valid": true }
+          {
+            "text": "Örebro",
+            "valid": true
+          },
+          {
+            "text": "Östersund",
+            "valid": true
+          }
         ]
       },
       "expected": {
         "points": [10, 10],
         "groups": [
-          { "key": "örebro", "members": [0] },
-          { "key": "östersund", "members": [1] }
+          {
+            "key": "örebro",
+            "members": [0]
+          },
+          {
+            "key": "östersund",
+            "members": [1]
+          }
         ]
       }
     },
@@ -26,16 +38,31 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Malmö", "valid": true },
-          { "text": "Mora", "valid": true },
-          { "text": "malmö", "valid": true }
+          {
+            "text": "Malmö",
+            "valid": true
+          },
+          {
+            "text": "Mora",
+            "valid": true
+          },
+          {
+            "text": "malmö",
+            "valid": true
+          }
         ]
       },
       "expected": {
         "points": [5, 10, 5],
         "groups": [
-          { "key": "malmö", "members": [0, 2] },
-          { "key": "mora", "members": [1] }
+          {
+            "key": "malmö",
+            "members": [0, 2]
+          },
+          {
+            "key": "mora",
+            "members": [1]
+          }
         ]
       }
     },
@@ -45,11 +72,25 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Göteborg", "valid": true },
-          { "text": "Goteborg", "valid": true }
+          {
+            "text": "Göteborg",
+            "valid": true
+          },
+          {
+            "text": "Goteborg",
+            "valid": true
+          }
         ]
       },
-      "expected": { "points": [5, 5], "groups": [{ "key": "göteborg", "members": [0, 1] }] }
+      "expected": {
+        "points": [5, 5],
+        "groups": [
+          {
+            "key": "göteborg",
+            "members": [0, 1]
+          }
+        ]
+      }
     },
     {
       "name": "Malmö and Malmo are both unique",
@@ -57,16 +98,31 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Malmö", "valid": true },
-          { "text": "Malmo", "valid": false },
-          { "text": "Mjölby", "valid": true }
+          {
+            "text": "Malmö",
+            "valid": true
+          },
+          {
+            "text": "Malmo",
+            "valid": false
+          },
+          {
+            "text": "Mjölby",
+            "valid": true
+          }
         ]
       },
       "expected": {
         "points": [10, 0, 10],
         "groups": [
-          { "key": "malmö", "members": [0] },
-          { "key": "mjölby", "members": [2] }
+          {
+            "key": "malmö",
+            "members": [0]
+          },
+          {
+            "key": "mjölby",
+            "members": [2]
+          }
         ]
       }
     },
@@ -76,16 +132,31 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Ölstad", "valid": true },
-          { "text": "Ölstad", "valid": false },
-          { "text": "Örebro", "valid": true }
+          {
+            "text": "Ölstad",
+            "valid": true
+          },
+          {
+            "text": "Ölstad",
+            "valid": false
+          },
+          {
+            "text": "Örebro",
+            "valid": true
+          }
         ]
       },
       "expected": {
         "points": [10, 0, 10],
         "groups": [
-          { "key": "ölstad", "members": [0] },
-          { "key": "örebro", "members": [2] }
+          {
+            "key": "ölstad",
+            "members": [0]
+          },
+          {
+            "key": "örebro",
+            "members": [2]
+          }
         ]
       }
     },
@@ -95,20 +166,47 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Örebro", "valid": true },
-          { "text": "Ölstad", "valid": false },
-          { "text": "Östhammar", "valid": true },
-          { "text": "Ödeshög", "valid": true },
-          { "text": "Ösmo", "valid": true }
+          {
+            "text": "Örebro",
+            "valid": true
+          },
+          {
+            "text": "Ölstad",
+            "valid": false
+          },
+          {
+            "text": "Östhammar",
+            "valid": true
+          },
+          {
+            "text": "Ödeshög",
+            "valid": true
+          },
+          {
+            "text": "Ösmo",
+            "valid": true
+          }
         ]
       },
       "expected": {
         "points": [10, 0, 10, 10, 10],
         "groups": [
-          { "key": "örebro", "members": [0] },
-          { "key": "östhammar", "members": [2] },
-          { "key": "ödeshög", "members": [3] },
-          { "key": "ösmo", "members": [4] }
+          {
+            "key": "örebro",
+            "members": [0]
+          },
+          {
+            "key": "östhammar",
+            "members": [2]
+          },
+          {
+            "key": "ödeshög",
+            "members": [3]
+          },
+          {
+            "key": "ösmo",
+            "members": [4]
+          }
         ]
       }
     },
@@ -118,12 +216,29 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "", "valid": false },
-          { "text": "Lund", "valid": true },
-          { "text": "", "valid": false }
+          {
+            "text": "",
+            "valid": false
+          },
+          {
+            "text": "Lund",
+            "valid": true
+          },
+          {
+            "text": "",
+            "valid": false
+          }
         ]
       },
-      "expected": { "points": [0, 10, 0], "groups": [{ "key": "lund", "members": [1] }] }
+      "expected": {
+        "points": [0, 10, 0],
+        "groups": [
+          {
+            "key": "lund",
+            "members": [1]
+          }
+        ]
+      }
     },
     {
       "name": "sole survivor scores 15 when the bonus is on",
@@ -131,12 +246,29 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": true,
         "answers": [
-          { "text": "", "valid": false },
-          { "text": "Lund", "valid": true },
-          { "text": "Kalmar", "valid": false }
+          {
+            "text": "",
+            "valid": false
+          },
+          {
+            "text": "Lund",
+            "valid": true
+          },
+          {
+            "text": "Kalmar",
+            "valid": false
+          }
         ]
       },
-      "expected": { "points": [0, 15, 0], "groups": [{ "key": "lund", "members": [1] }] }
+      "expected": {
+        "points": [0, 15, 0],
+        "groups": [
+          {
+            "key": "lund",
+            "members": [1]
+          }
+        ]
+      }
     },
     {
       "name": "sole survivor scores 10 when the bonus is off",
@@ -144,11 +276,25 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "", "valid": false },
-          { "text": "Lund", "valid": true }
+          {
+            "text": "",
+            "valid": false
+          },
+          {
+            "text": "Lund",
+            "valid": true
+          }
         ]
       },
-      "expected": { "points": [0, 10], "groups": [{ "key": "lund", "members": [1] }] }
+      "expected": {
+        "points": [0, 10],
+        "groups": [
+          {
+            "key": "lund",
+            "members": [1]
+          }
+        ]
+      }
     },
     {
       "name": "bonus on but two valid answers: no 15",
@@ -156,15 +302,27 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": true,
         "answers": [
-          { "text": "Lund", "valid": true },
-          { "text": "Luleå", "valid": true }
+          {
+            "text": "Lund",
+            "valid": true
+          },
+          {
+            "text": "Luleå",
+            "valid": true
+          }
         ]
       },
       "expected": {
         "points": [10, 10],
         "groups": [
-          { "key": "lund", "members": [0] },
-          { "key": "luleå", "members": [1] }
+          {
+            "key": "lund",
+            "members": [0]
+          },
+          {
+            "key": "luleå",
+            "members": [1]
+          }
         ]
       }
     },
@@ -174,39 +332,88 @@
         "op": "scoreCategory",
         "soleSurvivorBonus": true,
         "answers": [
-          { "text": "Lund", "valid": true },
-          { "text": "lund", "valid": true },
-          { "text": "Lima", "valid": false }
+          {
+            "text": "Lund",
+            "valid": true
+          },
+          {
+            "text": "lund",
+            "valid": true
+          },
+          {
+            "text": "Lima",
+            "valid": false
+          }
         ]
       },
-      "expected": { "points": [5, 5, 0], "groups": [{ "key": "lund", "members": [0, 1] }] }
+      "expected": {
+        "points": [5, 5, 0],
+        "groups": [
+          {
+            "key": "lund",
+            "members": [0, 1]
+          }
+        ]
+      }
     },
     {
-      "name": "chain A~B~C is one shared group (OQ-26)",
+      "name": "chain A~B~C is one shared group (OQ-26; ö/o, then a swap, BJ-378)",
       "input": {
         "op": "scoreCategory",
         "soleSurvivorBonus": false,
         "answers": [
-          { "text": "Stockholm", "valid": true },
-          { "text": "Stockholmm", "valid": true },
-          { "text": "Stockholmmm", "valid": true }
+          {
+            "text": "Göteborg",
+            "valid": true
+          },
+          {
+            "text": "Goteborg",
+            "valid": true
+          },
+          {
+            "text": "Gtoeborg",
+            "valid": true
+          }
         ]
       },
-      "expected": { "points": [5, 5, 5], "groups": [{ "key": "stockholm", "members": [0, 1, 2] }] }
+      "expected": {
+        "points": [5, 5, 5],
+        "groups": [
+          {
+            "key": "göteborg",
+            "members": [0, 1, 2]
+          }
+        ]
+      }
     },
     {
       "name": "valid flag on a blank answer still scores 0",
       "input": {
         "op": "scoreCategory",
         "soleSurvivorBonus": true,
-        "answers": [{ "text": "  ", "valid": true }]
+        "answers": [
+          {
+            "text": "  ",
+            "valid": true
+          }
+        ]
       },
-      "expected": { "points": [0], "groups": [] }
+      "expected": {
+        "points": [0],
+        "groups": []
+      }
     },
     {
       "name": "no answers",
-      "input": { "op": "scoreCategory", "soleSurvivorBonus": false, "answers": [] },
-      "expected": { "points": [], "groups": [] }
+      "input": {
+        "op": "scoreCategory",
+        "soleSurvivorBonus": false,
+        "answers": []
+      },
+      "expected": {
+        "points": [],
+        "groups": []
+      }
     },
     {
       "name": "round total sums categories per player",
@@ -220,21 +427,49 @@
       },
       "expected": [15, 20, 25]
     },
-    { "name": "totals of no rows", "input": { "op": "totals", "rows": [] }, "expected": [] },
+    {
+      "name": "totals of no rows",
+      "input": {
+        "op": "totals",
+        "rows": []
+      },
+      "expected": []
+    },
     {
       "name": "ties share a place (50, 50, 40 → 1, 1, 3)",
       "input": {
         "op": "rank",
         "players": [
-          { "userId": "a", "total": 50 },
-          { "userId": "b", "total": 40 },
-          { "userId": "c", "total": 50 }
+          {
+            "userId": "a",
+            "total": 50
+          },
+          {
+            "userId": "b",
+            "total": 40
+          },
+          {
+            "userId": "c",
+            "total": 50
+          }
         ]
       },
       "expected": [
-        { "userId": "a", "total": 50, "rank": 1 },
-        { "userId": "c", "total": 50, "rank": 1 },
-        { "userId": "b", "total": 40, "rank": 3 }
+        {
+          "userId": "a",
+          "total": 50,
+          "rank": 1
+        },
+        {
+          "userId": "c",
+          "total": 50,
+          "rank": 1
+        },
+        {
+          "userId": "b",
+          "total": 40,
+          "rank": 3
+        }
       ]
     },
     {
@@ -242,13 +477,27 @@
       "input": {
         "op": "rank",
         "players": [
-          { "userId": "a", "total": 0 },
-          { "userId": "b", "total": 0 }
+          {
+            "userId": "a",
+            "total": 0
+          },
+          {
+            "userId": "b",
+            "total": 0
+          }
         ]
       },
       "expected": [
-        { "userId": "a", "total": 0, "rank": 1 },
-        { "userId": "b", "total": 0, "rank": 1 }
+        {
+          "userId": "a",
+          "total": 0,
+          "rank": 1
+        },
+        {
+          "userId": "b",
+          "total": 0,
+          "rank": 1
+        }
       ]
     },
     {
@@ -256,19 +505,54 @@
       "input": {
         "op": "rank",
         "players": [
-          { "userId": "d", "total": 60 },
-          { "userId": "c", "total": 70 },
-          { "userId": "a", "total": 90 },
-          { "userId": "b", "total": 70 }
+          {
+            "userId": "d",
+            "total": 60
+          },
+          {
+            "userId": "c",
+            "total": 70
+          },
+          {
+            "userId": "a",
+            "total": 90
+          },
+          {
+            "userId": "b",
+            "total": 70
+          }
         ]
       },
       "expected": [
-        { "userId": "a", "total": 90, "rank": 1 },
-        { "userId": "c", "total": 70, "rank": 2 },
-        { "userId": "b", "total": 70, "rank": 2 },
-        { "userId": "d", "total": 60, "rank": 4 }
+        {
+          "userId": "a",
+          "total": 90,
+          "rank": 1
+        },
+        {
+          "userId": "c",
+          "total": 70,
+          "rank": 2
+        },
+        {
+          "userId": "b",
+          "total": 70,
+          "rank": 2
+        },
+        {
+          "userId": "d",
+          "total": 60,
+          "rank": 4
+        }
       ]
     },
-    { "name": "no players", "input": { "op": "rank", "players": [] }, "expected": [] }
+    {
+      "name": "no players",
+      "input": {
+        "op": "rank",
+        "players": []
+      },
+      "expected": []
+    }
   ]
 }

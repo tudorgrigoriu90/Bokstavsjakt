@@ -1,12 +1,6 @@
 import grouping from '../test-vectors/grouping.json';
 import sameAnswer from '../test-vectors/same-answer.json';
-import {
-  groupDuplicates,
-  isSameAnswer,
-  osaDistance,
-  TYPO_TOLERANCE_MAX_DISTANCE,
-  TYPO_TOLERANCE_MIN_LENGTH,
-} from '../src';
+import { groupDuplicates, isSameAnswer, isToleratedTypo, TYPO_TOLERANCE_MIN_LENGTH } from '../src';
 
 describe('same-answer vectors', () => {
   const lang = sameAnswer.language as 'sv';
@@ -30,32 +24,34 @@ describe('grouping vectors', () => {
   );
 });
 
-describe('osaDistance', () => {
-  it.each<[string, string, number]>([
-    ['', '', 0],
-    ['', 'abc', 3],
-    ['abc', '', 3],
-    ['abc', 'abc', 0],
-    ['abc', 'abd', 1],
-    ['abc', 'acb', 1],
-    ['abc', 'ab', 1],
-    ['ab', 'ba', 1],
-    ['ca', 'abc', 3], // OSA (restricted) distance; unrestricted Damerau-Levenshtein would be 2
-    ['kitten', 'sitting', 3],
-    ['göteborg', 'goteborg', 1],
-  ])('%s → %s = %d', (a, b, d) => {
-    expect(osaDistance(a, b)).toBe(d);
-    expect(osaDistance(b, a)).toBe(d);
+describe('isToleratedTypo (BJ-378)', () => {
+  it.each<[string, string, boolean]>([
+    ['abcd', 'abcd', false], // equal is not a typo (handled before)
+    ['abcd', 'bacd', true],
+    ['abcd', 'abdc', true],
+    ['abcd', 'acbd', true],
+    ['abcd', 'badc', false], // two swaps
+    ['abcd', 'abce', false], // other substitution
+    ['abcd', 'abc', false], // deletion
+    ['göteborg', 'goteborg', true],
+    ['västerås', 'västeras', true],
+    ['mälaren', 'malaren', true],
+    ['mälaren', 'melaren', false],
+    ['åsa', 'äsa', false], // å vs ä is not a dropped ring or dots
+    ['abc', 'cab', false],
+  ])('%s / %s → %s', (a, b, same) => {
+    expect(isToleratedTypo(a, b)).toBe(same);
+    expect(isToleratedTypo(b, a)).toBe(same);
   });
 
   it('counts code points, not UTF-16 units', () => {
-    expect(osaDistance('a😀b', 'a😁b')).toBe(1);
+    expect(isToleratedTypo('a😀b', 'a😁b')).toBe(false);
+    expect(isToleratedTypo('a😀b', 'ab😀')).toBe(true);
   });
 });
 
 describe('typo tolerance constant', () => {
-  it('is 6 characters and distance 1 (PRD §6.5)', () => {
+  it('is 6 characters (PRD §6.5)', () => {
     expect(TYPO_TOLERANCE_MIN_LENGTH).toBe(6);
-    expect(TYPO_TOLERANCE_MAX_DISTANCE).toBe(1);
   });
 });
