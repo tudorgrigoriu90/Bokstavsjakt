@@ -3085,7 +3085,7 @@
 ### BJ-388 · Only connected players count as reviewers
 
 - **Type:** Bug · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-363
 - **Requirements:** FR-041
 - **Labels:** audit (DB-2) · **Track:** DB

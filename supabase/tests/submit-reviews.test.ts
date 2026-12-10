@@ -212,6 +212,11 @@ describe('submit_reviews', () => {
     const { players, roomId, roundId } = await validating(3, ['Bil'], { reviewTimer: 0 });
     const [host, g1] = players as [string, string];
     at(500);
+    // Everyone is still connected (BJ-388: unseen players do not count as reviewers).
+    await db.sql('update room_players set last_seen_at = $2 where room_id = $1', [
+      roomId,
+      iso(500),
+    ]);
     await review(g1, roomId, roundId);
     // A guest's advance is not due (game-core nextState: not_due), the snapshot is unchanged.
     expect((await tick(500, g1, roomId)).round?.reviewCategoryIndex).toBe(0);
@@ -266,5 +271,29 @@ describe('submit_reviews', () => {
         })
       ).code,
     ).toBe('wrong_state');
+  });
+});
+
+describe('only connected players count as reviewers (BJ-388)', () => {
+  it('a dead app neither blocks the early close nor ties the vote', async () => {
+    const { players, roomId, roundId } = await validating(3, ['Boden', 'Borås', 'Bollnäs']);
+    const [a, b, dead] = players as [string, string, string];
+    // The third player's app died at t = 0 (more than hostTimeoutSeconds = 90 ago at t = 100).
+    at(100);
+    await db.sql('update room_players set last_seen_at = $2 where room_id = $1', [
+      roomId,
+      iso(100),
+    ]);
+    await db.sql('update room_players set last_seen_at = $2 where user_id = $1', [dead, iso(0)]);
+    expect(await review(a, roomId, roundId, [b])).toEqual({ doneCount: 1, eligible: 2 });
+    const done = await review(b, roomId, roundId, []);
+    expect(done).toEqual({ doneCount: 2, eligible: 2 });
+    // The screen closed early; one report of two live reviewers (b's own answer excluded)
+    // invalidates b's answer: 1 report of 1 eligible.
+    const rows = await db.sql<{ is_valid: boolean }>(
+      'select is_valid from answers where round_id = $1 and category_index = 0 and user_id = $2',
+      [roundId, b],
+    );
+    expect(rows).toEqual([{ is_valid: false }]);
   });
 });
