@@ -69,6 +69,7 @@ test('i18n check accepts translated text, emoji and ignored lines', () => {
 
 test('audit gate blocks unaccepted high/critical advisories only', () => {
   const report = {
+    metadata: { vulnerabilities: { high: 1, critical: 1 } },
     vulnerabilities: {
       a: { severity: 'high' },
       b: { severity: 'moderate' },
@@ -81,7 +82,51 @@ test('audit gate blocks unaccepted high/critical advisories only', () => {
     { package: 'c', reason: 'old', expires: '2026-01-01' },
   ];
   assert.deepEqual(blockingAdvisories(report, accepted, '2026-12-01'), ['c (critical)']);
-  assert.deepEqual(blockingAdvisories({}, [], '2026-12-01'), []);
+  assert.deepEqual(blockingAdvisories({ metadata: { vulnerabilities: {} } }, [], '2026-12-01'), []);
+});
+
+test('audit gate fails closed on a missing or empty report (BJ-396)', () => {
+  const broken = ['npm audit gave no report (metadata missing)'];
+  assert.deepEqual(blockingAdvisories({}, [], '2026-12-01'), broken);
+  assert.deepEqual(blockingAdvisories(null, [], '2026-12-01'), broken);
+  assert.deepEqual(blockingAdvisories({ error: { code: 'ENOAUDIT' } }, [], '2026-12-01'), broken);
+});
+
+test('secret scan knows connection strings and keystore passwords (BJ-396)', () => {
+  const at = (s) => s.replace('#AT#', '@');
+  assert.equal(
+    scanText('a', at('DATABASE_URL=postgres://app:s3cretPassw0rd#AT#host.example.com:5432/db'))
+      .length,
+    1,
+  );
+  assert.equal(
+    scanText(
+      'a',
+      at('url: "postgresql://postgres.abcd:LongPass123#AT#aws-0-eu.pooler.supabase.com/postgres"'),
+    ).length,
+    1,
+  );
+  // Local test databases with the well-known default are fine.
+  assert.deepEqual(scanText('a', at('postgres://postgres:postgres#AT#localhost:5432/x')), []);
+  assert.equal(scanText('a', 'store' + 'Password "hunter2hunter2"').length, 1);
+  assert.equal(scanText('a', 'KEYSTORE_' + "PASSWORD='correcthorsebattery'").length, 1);
+  assert.deepEqual(
+    scanText('a', 'KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}'),
+    [],
+  );
+  assert.equal(scanText('a', 'Server=db;User Id=sa;Pass' + 'word=Sup3rS3cret!;').length, 1);
+  assert.equal(
+    scanText('a', 'DefaultEndpointsProtocol=https;AccountName=x;Account' + 'Key=' + 'A'.repeat(40))
+      .length,
+    1,
+  );
+});
+
+test('an allow marker needs a reason (BJ-396)', () => {
+  const planted = 'sb_' + 'secret_abcdefghijkl';
+  assert.equal(scanText('a', `${planted} // secret-scan:allow`).length, 1);
+  assert.equal(scanText('a', `${planted} // secret-scan:allow   `).length, 1);
+  assert.deepEqual(scanText('a', `${planted} // secret-scan:allow test fixture`), []);
 });
 
 test('dependency register requires every production dependency', () => {

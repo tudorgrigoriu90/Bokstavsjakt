@@ -7,6 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 /** Names (with severity) of high/critical advisories not covered by a valid acceptance. */
 export function blockingAdvisories(report, accepted, today) {
+  // Fail closed (BJ-396): a run that produced no real report (network error, npm error JSON)
+  // must not look clean.
+  if (!report || typeof report !== 'object' || !report.metadata?.vulnerabilities) {
+    return ['npm audit gave no report (metadata missing)'];
+  }
   const blocking = [];
   for (const [name, v] of Object.entries(report.vulnerabilities ?? {})) {
     if (!['high', 'critical'].includes(v.severity)) continue;
@@ -25,7 +30,13 @@ function main() {
     raw = e.stdout?.toString() ?? '{}'; // npm audit exits non-zero when it finds anything
   }
   const today = new Date().toISOString().slice(0, 10);
-  const blocking = blockingAdvisories(JSON.parse(raw || '{}'), accepted.accepted, today);
+  let report;
+  try {
+    report = JSON.parse(raw || 'null');
+  } catch {
+    report = null;
+  }
+  const blocking = blockingAdvisories(report, accepted.accepted, today);
   if (blocking.length) {
     console.error('Unaccepted high/critical advisories:\n  ' + blocking.join('\n  '));
     console.error('Fix them, or add an entry with a reason and expiry to audit-accepted.json.');

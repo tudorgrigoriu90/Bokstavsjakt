@@ -21,6 +21,17 @@ const PATTERNS = [
   ['Supabase access token', /\bsbp_[a-f0-9]{40}\b/],
   ['Sentry auth token', /\bsntry[su]_[A-Za-z0-9_+/=-]{20,}/],
   ['PostHog personal API key', /\bphx_[A-Za-z0-9]{30,}/],
+  // Connection strings with a password (BJ-396). The local test default postgres:postgres is fine.
+  [
+    'database URL with a password',
+    /\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp):\/\/[^\s:@/'"]+:(?!postgres@)[^\s@/'"]{3,}@/,
+  ],
+  ['connection string password', /\b(?:Password|Pwd)=[^;\s'"]{6,}/],
+  ['storage account key', /\bAccountKey=[A-Za-z0-9+/=]{20,}/],
+  [
+    'keystore password',
+    /\b(?:storePassword|keyPassword|KEYSTORE_PASSWORD|KEY_PASSWORD)\b\s*[=:]?\s*['"][^'"$\s]{6,}['"]|\b(?:KEYSTORE_PASSWORD|KEY_PASSWORD)\s*=\s*[^\s$'"{][^\s]{5,}/,
+  ],
   // A literal value assigned to one of our secret names (env files, YAML, code). References such
   // as ${{ secrets.X }}, placeholders (<…>, …) and empty values do not match.
   [
@@ -53,7 +64,8 @@ function jwtRole(payload) {
 
 /** The kinds of secret one line looks like (none for an opted-out line). */
 function lineKinds(line) {
-  if (line.includes('secret-scan:allow')) return [];
+  // The marker needs a reason after it (BJ-396): a bare marker does not silence the scan.
+  if (/secret-scan:allow\s+\S/.test(line)) return [];
   const kinds = PATTERNS.filter(([, re]) => re.test(line)).map(([name]) => name);
   for (const m of line.matchAll(JWT)) {
     const role = jwtRole(m[1]);

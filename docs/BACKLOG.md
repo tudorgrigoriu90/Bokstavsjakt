@@ -3226,7 +3226,7 @@
 ### BJ-396 · Checks fail closed
 
 - **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-SEC-9
 - **Labels:** audit (OPS-8, OPS-10) · **Track:** ORCH
