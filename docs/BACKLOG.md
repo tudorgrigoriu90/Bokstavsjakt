@@ -3198,7 +3198,7 @@
 ### BJ-394 · Every commit on main gets a CI verdict and the web build waits for it
 
 - **Type:** Task · **Priority:** Highest · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-MAINT-1
 - **Labels:** audit (OPS-1, OPS-2, H4) · **Track:** ORCH

@@ -5,9 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Every commit on main gets its own verdict (BJ-394): runs on main are never cancelled, only
+# superseded runs of other refs (manual dispatches) are.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.sha || 'latest' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read

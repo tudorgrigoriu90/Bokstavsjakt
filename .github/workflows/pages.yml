@@ -3,15 +3,13 @@ name: Pages
 # Publishes web/ (privacy policy, terms, join-link fallback, assetlinks.json) to GitHub Pages
 # (BJ-120, NFR-PRIV-4), plus the browser version of the game under /play/ (Expo web export). The Director must enable Pages once: Settings → Pages → Source:
 # "GitHub Actions" (see docs/OPEN-QUESTIONS.md).
+# BJ-394: published only after CI succeeded on main, from the commit CI verified (not whatever
+# main points to by then). A manual dispatch publishes the selected ref.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-    paths:
-      - 'web/**'
-      - 'app/**'
-      - 'packages/**'
-      - 'package-lock.json'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +23,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -32,6 +31,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
