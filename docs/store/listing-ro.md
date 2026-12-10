@@ -54,6 +54,7 @@ CORECT ȘI SIGUR
 • Fără reclame, niciodată.
 • Fără cutii cu recompense și fără monedă de joc. Pro este o cumpărătură unică.
 • Filtru pentru cuvinte nepotrivite, raportare și blocare. Chat liber doar de la 13 ani.
+• Sub 13 ani: fără camere publice, doar fraze rapide în chat și niciodată statistici sau rapoarte de erori.
 • Fără cont, fără e-mail, fără număr de telefon. Îți poți exporta și șterge datele oricând.
 
 PRO (CUMPĂRĂTURĂ UNICĂ)

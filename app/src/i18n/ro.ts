@@ -1001,6 +1001,7 @@ export const ro: Dictionary = {
     minutesLater: 'Cu un sfert de oră mai târziu',
     analytics: 'Statistici anonime',
     analyticsHelp: 'Ne ajută să îmbunătățim aplicația. Nu se trimit răspunsuri sau porecle.',
+    analyticsUnder13: 'Statisticile anonime și rapoartele de erori sunt mereu oprite sub 13 ani.',
     friendsLeaderboard: 'Prieteni în clasamentul zilei',
     friendsLeaderboardHelp:
       'Compară-te cu cei cu care ai jucat în ultimele 30 de zile. Apar doar jucătorii care au activat și ei opțiunea. Dacă o dezactivezi, ești eliminat din listele lor.',

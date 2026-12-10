@@ -54,6 +54,7 @@ SCHYSST OCH TRYGGT
 • Inga reklamavbrott. Inga annonser, aldrig.
 • Inga lootboxar och ingen spelvaluta. Pro är ett engångsköp.
 • Filter mot olämpliga ord, rapportera och blockera spelare. Fri chatt bara för dig som är 13 år eller äldre.
+• Under 13 år: inga offentliga rum, bara snabbfraser i chatten och aldrig statistik eller felrapporter.
 • Inget konto, ingen e-post, inget telefonnummer. Du kan exportera och radera din data när du vill.
 
 PRO (ENGÅNGSKÖP)

@@ -3267,7 +3267,7 @@
 ### BJ-399 · Safeguards for players under 13
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-371
 - **Requirements:** LEG-2, FR-006
 - **Labels:** audit (OPS-16) · **Track:** APP+DB

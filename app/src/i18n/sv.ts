@@ -989,6 +989,7 @@ export const sv = {
     minutesLater: 'En kvart senare',
     analytics: 'Anonym statistik',
     analyticsHelp: 'Hjälper oss förbättra appen. Inga svar eller smeknamn skickas.',
+    analyticsUnder13: 'Anonym statistik och felrapporter är alltid avstängda under 13 år.',
     friendsLeaderboard: 'Vänlista i dagens utmaning',
     friendsLeaderboardHelp:
       'Jämför dig med dem du har spelat med de senaste 30 dagarna. Bara spelare som också har slagit på det syns. Stänger du av tas du bort ur deras listor.',

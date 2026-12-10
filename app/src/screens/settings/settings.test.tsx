@@ -3,11 +3,12 @@ import * as Notifications from 'expo-notifications';
 import { AccessibilityInfo, Linking } from 'react-native';
 
 import { useToasts } from '@/components/Toast';
+import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useCountryNotice } from '../country/country';
 import { resetAppVersionForTests, useAppVersion } from '@/version/appVersion';
 
-import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
+import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../../../test/utils';
 import { BlockedScreen } from './BlockedScreen';
 import { SettingsScreen, type SettingsScreenProps } from './SettingsScreen';
 
@@ -191,6 +192,7 @@ describe('SettingsScreen', () => {
   });
 
   it('gives and withdraws analytics consent', async () => {
+    useSession.setState({ profile: testProfile({ ageConfirmed: true }) });
     await renderSettings().done;
     const consent = screen.getByRole('switch', { name: 'Anonym statistik' });
     expect(consent).not.toBeChecked();
@@ -198,6 +200,15 @@ describe('SettingsScreen', () => {
     expect(useSettings.getState().analyticsConsent).toBe(true);
     await fireEvent(consent, 'valueChange', false);
     expect(useSettings.getState().analyticsConsent).toBe(false);
+  });
+
+  it('under 13 the statistics switch is replaced by a note (BJ-399)', async () => {
+    useSession.setState({ profile: testProfile({ ageConfirmed: false }) });
+    await renderSettings().done;
+    expect(screen.queryByRole('switch', { name: 'Anonym statistik' })).toBeNull();
+    expect(
+      screen.getByText('Anonym statistik och felrapporter är alltid avstängda under 13 år.'),
+    ).toBeOnTheScreen();
   });
 
   it('navigates to blocked players, about, profile, export and delete', async () => {

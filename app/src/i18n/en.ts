@@ -989,6 +989,7 @@ export const en: Dictionary = {
     minutesLater: 'Fifteen minutes later',
     analytics: 'Anonymous statistics',
     analyticsHelp: 'Helps us improve the app. No answers or nicknames are sent.',
+    analyticsUnder13: 'Anonymous statistics and crash reports are always off under 13.',
     friendsLeaderboard: 'Friends on the daily leaderboard',
     friendsLeaderboardHelp:
       'Compare yourself with people you have played with in the last 30 days. Only players who also turned this on are shown. Turning it off removes you from their lists.',

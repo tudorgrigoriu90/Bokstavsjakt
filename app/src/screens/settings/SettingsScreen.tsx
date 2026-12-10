@@ -26,6 +26,7 @@ import { ProBadgeToggle } from './ProBadgeToggle';
 import { getAppInfo } from '@/config/appInfo';
 import { openExternal } from '@/lib/openExternal';
 import { useFeatureFlag } from '@/version/appVersion';
+import { useAgeConfirmed } from '@/stores/session';
 import { GoogleAccountSection } from '@/account/GoogleAccountSection';
 
 import { ReminderTimeDialog } from './ReminderTimeDialog';
@@ -64,6 +65,7 @@ export function SettingsScreen({
   // Store UGC policies want the support address reachable from Settings (FR-095, BJ-235).
   const contactEmail = getAppInfo().contactEmail;
   const s = useSettings();
+  const adult = useAgeConfirmed();
   const reducedMotion = useReducedMotion();
   const [timeOpen, setTimeOpen] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
@@ -250,12 +252,19 @@ export function SettingsScreen({
       ) : null}
 
       <SectionHeader title={t('settings.sectionPrivacy')} />
-      <ToggleRow
-        label={t('settings.analytics')}
-        help={t('settings.analyticsHelp')}
-        value={s.analyticsConsent === true}
-        onChange={(analyticsConsent) => s.update({ analyticsConsent })}
-      />
+      {adult ? (
+        <ToggleRow
+          label={t('settings.analytics')}
+          help={t('settings.analyticsHelp')}
+          value={s.analyticsConsent === true}
+          onChange={(analyticsConsent) => s.update({ analyticsConsent })}
+        />
+      ) : (
+        // BJ-399: never on under 13; the server stores false whatever is sent.
+        <Text variant="caption" color="textMuted" testID="analytics-under13">
+          {t('settings.analyticsUnder13')}
+        </Text>
+      )}
       <ToggleRow
         label={t('settings.friendsLeaderboard')}
         help={t('settings.friendsLeaderboardHelp')}

@@ -2,9 +2,10 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react-n
 
 import { useToasts } from '@/components/Toast';
 import { useRoom } from '@/stores/room';
+import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 
-import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
+import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../../../test/utils';
 import { ME, OTHER, ROOM_ID, roomEvent, stateSnapshot } from '../../../test/room';
 import { ChatPanel } from './ChatPanel';
 import { ReactionBar } from './ReactionBar';
@@ -35,7 +36,9 @@ function say(userId: string, body: { text?: string; phraseId?: string }, at = 0)
 async function show(
   mode: 'off' | 'phrases' | 'free' = 'phrases',
   handlers: Record<string, (p: unknown) => unknown> = {},
+  ageConfirmed = true,
 ) {
+  useSession.setState({ profile: testProfile({ ageConfirmed }) });
   const fake = fakeSupabase({
     list_blocks: () => ({ blocks: [{ userId: BLOCKED, nickname: 'Troll', kind: 'mute' }] }),
     send_chat: () => ({ ok: true }),
@@ -56,6 +59,16 @@ afterEach(() => {
 });
 
 describe('ChatPanel (BJ-222)', () => {
+  it('under 13: no free text from others and no text field, quick phrases only (BJ-399)', async () => {
+    await show('free', {}, false);
+    await act(async () => {
+      say(OTHER, { text: 'hemlig fritext' }, 1);
+    });
+    expect(screen.queryByText('hemlig fritext', { exact: false })).toBeNull();
+    expect(screen.queryByLabelText('Skriv ett meddelande')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Snabbfraser' })).toBeOnTheScreen();
+  });
+
   it('shows messages, hides muted/blocked users and sends quick phrases', async () => {
     const fake = await show();
     expect(screen.getByText('Inga meddelanden än.')).toBeOnTheScreen();

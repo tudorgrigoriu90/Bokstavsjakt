@@ -10,7 +10,9 @@ LEG-1, LEG-2, NFR-PRIV-1…5, BJ-317. This is the controller's **record of proce
 - **Data protection officer:** not required (no large-scale processing of special categories, no
   systematic monitoring).
 - **Data subjects:** players aged 13+ (and under-13 players who state their age; their profile
-  gets free chat and public rooms disabled, FR-005). No profiling of minors, no ads (LEG-2).
+  gets free chat and public rooms disabled and sees only quick phrases from others, FR-005;
+  analytics and crash reporting can never be switched on, BJ-399). No profiling of minors, no
+  ads (LEG-2).
 - **Last reviewed:** 2026-12-06 (BJ-317) — repeat at every release (`docs/RELEASE.md`, row 9).
 
 ## Data minimisation (NFR-PRIV-1)

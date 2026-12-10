@@ -17,6 +17,7 @@ import type { Language } from '@/stores/settings';
 import type { ChatEntry } from '@/realtime/roomReducer';
 import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
+import { useAgeConfirmed } from '@/stores/session';
 
 import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
 import { reportSnapshot } from '../moderation/snapshot';
@@ -81,7 +82,12 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
     [snapshot.players],
   );
   const nameOf = (userId: string) => names.get(userId) ?? t('review.formerPlayer');
-  const lines = (chat ?? []).filter((m) => !hidden.has(m.userId)).slice(-maxLines);
+  // BJ-399: under 13 never sees free text, only quick phrases (the server also turns free chat
+  // off when such a player is seated; this covers lines already in flight).
+  const adult = useAgeConfirmed();
+  const lines = (chat ?? [])
+    .filter((m) => !hidden.has(m.userId) && (adult || m.text === null))
+    .slice(-maxLines);
 
   if (mode === 'off') {
     return (
@@ -163,7 +169,7 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
           })
         )}
       </View>
-      {mode === 'free' ? (
+      {mode === 'free' && adult ? (
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
           <View style={{ flex: 1 }}>
             <TextField
