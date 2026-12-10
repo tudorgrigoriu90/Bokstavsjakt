@@ -17,6 +17,7 @@ import { useEntitlements } from '@/stores/entitlements';
 import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
+import { useFeatureFlag } from '@/version/appVersion';
 
 import { countryName } from '../country/country';
 
@@ -92,6 +93,8 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
   const friendsOn = useSettings((s) => s.friendsLeaderboard);
   const [date] = useState(() => gameDate(new Date(now()), lang));
   const club = useEntitlements((s) => s.club);
+  // Friend leagues are a Club feature: no entry before Club can be bought (BJ-368).
+  const clubOnSale = useFeatureFlag('club');
 
   const fetchBoard = useCallback(() => {
     getDailyLeaderboard(date, lang).then(
@@ -159,11 +162,13 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
           onPress={() => router.push('/daily/league')}
         />
       ) : null}
-      <Button
-        variant="tertiary"
-        label={t('league.private')}
-        onPress={() => router.push('/daily/private')}
-      />
+      {club || clubOnSale ? (
+        <Button
+          variant="tertiary"
+          label={t('league.private')}
+          onPress={() => router.push('/daily/private')}
+        />
+      ) : null}
       {body}
     </Screen>
   );

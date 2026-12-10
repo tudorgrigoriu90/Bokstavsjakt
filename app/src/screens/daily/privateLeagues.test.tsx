@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import { router } from 'expo-router';
 
 import { useEntitlements } from '@/stores/entitlements';
+import { useAppVersion } from '@/version/appVersion';
 import { useSession } from '@/stores/session';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -47,6 +48,7 @@ function serve(leagues: unknown[], extra: Record<string, (p: unknown) => unknown
 
 beforeEach(() => {
   useSession.setState({ userId: ME });
+  useEntitlements.setState({ club: false, clubExpiresAt: null });
   serve([OFFICE]);
 });
 afterEach(() => resetStores());
@@ -102,10 +104,23 @@ describe('PrivateLeaguesScreen (BJ-343)', () => {
     expect(screen.queryByTestId(`league-${OFFICE.id}`)).toBeNull();
   });
 
-  it('is reachable from the daily leaderboard for everyone', async () => {
+  it('is hidden from the daily leaderboard while Club is not on sale (BJ-368)', async () => {
+    await render(<DailyLeaderboardScreen onBack={jest.fn()} />);
+    await screen.findByText('Ingen har spelat än idag.');
+    expect(screen.queryByRole('button', { name: 'Ligor med vänner' })).toBeNull();
+  });
+
+  it('is reachable from the daily leaderboard once the club flag is on', async () => {
+    useAppVersion.setState({ flags: { club: true } });
     const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
     await render(<DailyLeaderboardScreen onBack={jest.fn()} />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Ligor med vänner' }));
     expect(push).toHaveBeenCalledWith('/daily/private');
+  });
+
+  it('a Club member always sees it', async () => {
+    useEntitlements.setState({ club: true, clubExpiresAt: '2099-01-01T00:00:00.000Z' });
+    await render(<DailyLeaderboardScreen onBack={jest.fn()} />);
+    expect(await screen.findByRole('button', { name: 'Ligor med vänner' })).toBeOnTheScreen();
   });
 });

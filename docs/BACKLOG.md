@@ -2630,6 +2630,20 @@
 - **Tests (write first):** Component tests of the picker with the flag off and on; a unit test of the group filter.
 - **Definition of Done:** §14.7
 
+### BJ-368 · The friend-league entry stays hidden until Club can be bought
+
+- **Type:** Bug · **Priority:** High · **Phase:** v2 · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-343, BJ-367
+- **Requirements:** FR-124
+- **Labels:** club, daily · **Track:** APP
+- **Description:** As the owner, I want the "Ligor med vänner" button to appear only once Club exists as a product, as for the Club drops in BJ-367. BJ-343 showed it on the daily leaderboard to every player, but only a Club member can create a league, so before Club is on sale the screen could only ever be empty.
+- **Acceptance criteria:**
+  1. The button shows for Club members, or for everyone when the `club` flag is on (default off).
+  2. The server is unchanged: joining with a code still works for anyone once a league exists.
+- **Tests (write first):** Component tests of the daily leaderboard with the flag off, the flag on and as a Club member.
+- **Definition of Done:** §14.7
+
 ---
 
 ## BJ-E22 · România: the second market
