@@ -6,6 +6,7 @@
 | Commit audited  | `690808c` on `main` (195 commits, 2026-12-01 to 2026-12-09)                        |
 | Type            | Independent, read-only assessment. No source file was changed.                     |
 | Audit artefacts | This file only. `node_modules/` was installed locally to run the checks (ignored). |
+| Last updated    | 2026-12-10: "Remediation status" added. The audit text itself is unchanged.        |
 
 ## How to read the evidence labels
 
@@ -20,6 +21,35 @@ Every finding carries one of these labels. They matter: do not treat an R or H i
 
 Nothing in this report was reproduced on a phone or against the live backend. The live Supabase
 project was never contacted.
+
+---
+
+## Remediation status (updated 2026-12-10)
+
+The sections below describe commit `690808c` and have not been rewritten. Since the audit, two
+of the eleven release blockers have been worked on at the owner's request. Both fixes are tested
+at unit or component level only. Neither has been tried on a device, the SQL test suite was not
+run (no local Postgres), and the CI result on GitHub was not checked. **The ratings and the four
+readiness verdicts are therefore unchanged.**
+
+| Finding | Status                | Story  | Commit    | What changed                                                                                                                                                                                                                                             | Still open                                                                                                                                                                          |
+| ------- | --------------------- | ------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| APP-1   | Fixed, not yet proven | BJ-363 | `599ebd2` | The app calls `heartbeat` when it connects to a room and every 10 s after that, independent of the realtime channel. A newer room version in the answer triggers a resync. The beat stops in the background and restarts at once on return (OQ-76).      | A game on two phones longer than five minutes. The integration test against the SQL harness (recommendation G1) was not written.                                                    |
+| APP-2   | Partly fixed          | BJ-366 | `53dad8a` | Answers are sent at once when the app is in the background during the grace period. On a phone, leaving while answering sends a sheet with at least one answer and locks it, with a banner (OQ-79). The send timer is armed from the round deadline too. | Leaving the room screen with the back button still loses the answers. The early send is final until the server accepts updates (recommendation A6). The retry backoff is unchanged. |
+
+Two decisions were taken for the owner as safe defaults and are open for review:
+
+- **OQ-76.** A host who leaves the app, or hides the browser tab, for more than 30 s loses the
+  host role, because the heartbeat stops in the background.
+- **OQ-79.** On a phone, switching apps while answering hands in the sheet for that round. This
+  sends before the round ends, which FR-033 does not foresee.
+
+Not started: APP-3 (the loss is silent), DB-1 / APP-8, APP-5, OPS-14, OPS-4, OPS-3, PROD-1,
+PROD-2, PROD-3 and OPS-16, and every finding outside the release blockers.
+
+Since the audit, `main` has also received feature work from other sessions (public rooms, the
+Club subscription with protocol 9, monthly Club drops, Romanian first names). None of it was
+audited, and it goes against the feature freeze this report recommends in section 20.
 
 ---
 
@@ -308,6 +338,8 @@ Severity scale: CRITICAL, HIGH, MEDIUM, LOW.
   hides the symptom without a release, at the cost of disabling disconnect detection.
 - **Verify.** Play one game longer than five minutes on two devices. Add an integration test that
   drives the real client code against the SQL harness with the clock advanced past 300 s.
+- **Status (2026-12-10).** Fixed in `599ebd2` (BJ-363); unit tests only, not yet proven on
+  devices. See "Remediation status".
 
 #### APP-2 · HIGH · V · Answers are lost when the app is not in the foreground at the deadline
 
@@ -324,6 +356,8 @@ Severity scale: CRITICAL, HIGH, MEDIUM, LOW.
 - **Fix.** Flush the draft when the app leaves the foreground and when the route is removed; arm
   the timer from the round deadline during `ANSWERING` too; let the server accept an upsert until
   grace so an early flush is not final.
+- **Status (2026-12-10).** Partly fixed in `53dad8a` (BJ-366): background flush and the deadline
+  timer are in; route removal and the server upsert are not. See "Remediation status".
 
 #### APP-3 · HIGH · R · The loss is silent
 
@@ -1052,6 +1086,10 @@ Supabase limit means upgrading rather than degrading.
 | 9   | PROD-2       | Invite links cannot open the app; certificate fingerprint is a placeholder.                | V     |
 | 10  | PROD-3       | Name, trademark, package id, domain, legal address, prices and store set-up are all open.  | V     |
 | 11  | OPS-16       | Age positioning contradicts itself across the app, the listing and the content.            | R     |
+
+Update 2026-12-10: blocker 1 has a fix that is not yet proven on devices, and blocker 2 is partly
+fixed (APP-2 in part, APP-3 not at all). Both stay on this list until a real game confirms them.
+See "Remediation status" at the top.
 
 ### 16.2 Risk register
 
