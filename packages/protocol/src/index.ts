@@ -63,6 +63,7 @@ export {
   parseRealtimeEvent,
   parseRpcRequest,
   parseRpcResponse,
+  safeParseTolerant,
   ProtocolError,
   toErrorCode,
 } from './parse';

@@ -1,4 +1,9 @@
-import { RealtimeEventSchema, type RealtimeEvent, type RoomSnapshot } from '@bokstavsjakt/protocol';
+import {
+  RealtimeEventSchema,
+  safeParseTolerant,
+  type RealtimeEvent,
+  type RoomSnapshot,
+} from '@bokstavsjakt/protocol';
 
 import { toApiError, type ApiErrorCode } from '../api/errors';
 import { backoffDelay } from '../lib/backoff';
@@ -182,7 +187,7 @@ export function connectRoom(deps: RoomConnectionDeps): RoomConnection {
     ch.subscribe(
       (data) => {
         if (gen !== generation || closed) return;
-        const parsed = RealtimeEventSchema.safeParse(data);
+        const parsed = safeParseTolerant(RealtimeEventSchema, data);
         if (!parsed.success) {
           deps.onInvalid?.(data);
           return;

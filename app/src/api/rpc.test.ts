@@ -40,8 +40,10 @@ describe('callRpc', () => {
     expect(err).toMatchObject({ code: 'room_full', detail: '{"max":10}' });
   });
 
-  it('rejects a response that breaks the schema', async () => {
+  it('drops keys a newer server adds (BJ-379) but rejects a broken answer', async () => {
     fakeSupabase({ leave_room: () => ({ ok: true, secret: 1 }) });
+    await expect(callRpc('leave_room', { roomId: ROOM })).resolves.toEqual({ ok: true });
+    fakeSupabase({ leave_room: () => ({ ok: 'yes' }) });
     await expect(callRpc('leave_room', { roomId: ROOM })).rejects.toMatchObject({
       code: 'invalid_response',
     });
@@ -61,6 +63,16 @@ describe('callRpc', () => {
     });
   });
 
+  it('tolerates an unknown key in an older-server answer too (BJ-379)', async () => {
+    fakeSupabase({
+      get_entitlements: () => ({ pro: true, packs: [], allPacks: false, secret: 1 }),
+    });
+    await expect(callRpc('get_entitlements', {})).resolves.toMatchObject({
+      pro: true,
+      club: false,
+    });
+  });
+
   it('keeps the Club fields a current server sends', async () => {
     const current = {
       pro: false,
@@ -74,7 +86,6 @@ describe('callRpc', () => {
   });
 
   it.each([
-    ['an unknown key', { pro: true, packs: [], allPacks: false, secret: 1 }],
     ['a missing old field', { pro: true, allPacks: false }],
     ['no object', null],
     ['a list', [{ pro: true, packs: [], allPacks: false }]],

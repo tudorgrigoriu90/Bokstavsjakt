@@ -47,6 +47,10 @@ Version history:
 - Payload keys are camelCase. **Unknown keys are rejected** on both sides (`invalid_payload`):
   the client validates with the zod schema before sending; the server checks keys and types
   again (NFR-SEC-9).
+- **Answers and Realtime events are read tolerantly (BJ-379):** the app drops keys it does not
+  know in an RPC answer or event (`safeParseTolerant` in `packages/protocol`), so an additive
+  server change never breaks an installed app. A missing key, a wrong type or an unknown event
+  `type` is still `invalid_response` / a dropped event.
 - Errors: `raise exception '<code>' using errcode = 'P0001', detail = '<json or text>'`. The client
   reads `error.message` as the code. Codes are listed in §5.
 - Times are ISO-8601 UTC strings. Every snapshot carries `serverNow` so the client can compute

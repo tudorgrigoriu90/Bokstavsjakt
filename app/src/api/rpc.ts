@@ -1,4 +1,10 @@
-import { RPC, type RpcName, type RpcRequest, type RpcResponse } from '@bokstavsjakt/protocol';
+import {
+  RPC,
+  safeParseTolerant,
+  type RpcName,
+  type RpcRequest,
+  type RpcResponse,
+} from '@bokstavsjakt/protocol';
 
 import { ApiError, toApiError, type ApiErrorCode } from './errors';
 import { getSupabase } from './supabase';
@@ -37,8 +43,9 @@ function isFields(data: unknown): data is Fields {
 
 /**
  * Calls `fn(p jsonb)` as `supabase.rpc(name, { p })` (docs/API.md §1). The payload and the answer
- * are validated with the `@bokstavsjakt/protocol` schema for that RPC (strict: unknown keys fail,
- * NFR-SEC-9); every failure becomes an `ApiError` with a typed code.
+ * are validated with the `@bokstavsjakt/protocol` schema for that RPC: the payload strictly
+ * (NFR-SEC-9), the answer tolerantly (unknown keys a newer server adds are dropped, BJ-379); every
+ * failure becomes an `ApiError` with a typed code.
  */
 export async function callRpc<N extends RpcName>(
   name: N,
@@ -56,7 +63,7 @@ export async function callRpc<N extends RpcName>(
   if (response.error) throw serverError(response.error);
   const upgrade = OLDER_SERVER[name];
   const answer = upgrade && isFields(response.data) ? upgrade(response.data) : response.data;
-  const parsed = schemas.response.safeParse(answer);
+  const parsed = safeParseTolerant(schemas.response, answer);
   if (!parsed.success) throw new ApiError('invalid_response', `${name}: ${parsed.error.message}`);
   return parsed.data as RpcResponse<N>;
 }

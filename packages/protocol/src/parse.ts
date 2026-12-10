@@ -39,6 +39,45 @@ export function parseRealtimeEvent(data: unknown): RealtimeEvent {
   return parseWith(RealtimeEventSchema, data, 'realtime event');
 }
 
+type Path = readonly PropertyKey[];
+
+/**
+ * A copy of `value` without `keys` on the object found at `path` (arrays and objects copied).
+ * `path` comes from a zod issue, so every step along it is an object or an array.
+ */
+function withoutKeys(value: unknown, path: Path, keys: readonly string[]): unknown {
+  const [head, ...rest] = path;
+  if (Array.isArray(value)) {
+    return value.map((item, i) => (i === head ? withoutKeys(item, rest, keys) : item));
+  }
+  const record = value as Record<PropertyKey, unknown>;
+  if (head === undefined) {
+    return Object.fromEntries(Object.entries(record).filter(([key]) => !keys.includes(key)));
+  }
+  return { ...record, [head]: withoutKeys(record[head], rest, keys) };
+}
+
+/**
+ * Parses data the server sent (BJ-379, audit ARCH-1 / CORE-4 / REV-1): keys this client does not
+ * know are dropped instead of failing, so an additive server change never breaks an installed app.
+ * Anything else that does not match (a missing key, a wrong type, an unknown event type) still
+ * fails. Requests stay strict (`parseRpcRequest`, NFR-SEC-9).
+ */
+export function safeParseTolerant<S extends z.ZodType>(
+  schema: S,
+  data: unknown,
+): z.ZodSafeParseResult<z.output<S>> {
+  const first = schema.safeParse(data);
+  if (first.success) return first;
+  const issues = first.error.issues;
+  if (!issues.every((i) => i.code === 'unrecognized_keys')) return first;
+  let stripped = data;
+  for (const issue of issues) {
+    stripped = withoutKeys(stripped, issue.path, (issue as { keys: string[] }).keys);
+  }
+  return schema.safeParse(stripped);
+}
+
 /** Reads an API error code from a Supabase error message; unknown text maps to null. */
 export function toErrorCode(message: unknown): ErrorCode | null {
   const result = ErrorCodeSchema.safeParse(message);

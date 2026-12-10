@@ -91,10 +91,13 @@ describe('connectRoom (BJ-159)', () => {
     const ev = roomEvent('reaction', 12, { userId: OTHER, emoji: '🎉' });
     s.last().onMessage(ev);
     expect(s.deps.onEvent).toHaveBeenCalledWith(ev);
+    // BJ-379: a key a newer server adds is dropped, not a reason to lose the event.
     s.last().onMessage({ ...ev, extra: 1 });
+    expect(s.deps.onEvent).toHaveBeenLastCalledWith(ev);
     s.last().onMessage({ type: 'chat', roomId: ROOM_ID, stateVersion: 12, payload: { text: 'x' } });
+    s.last().onMessage({ ...ev, type: 'confetti' });
     s.last().onMessage('garbage');
-    expect(s.deps.onEvent).toHaveBeenCalledTimes(1);
+    expect(s.deps.onEvent).toHaveBeenCalledTimes(2);
     expect(s.deps.onInvalid).toHaveBeenCalledTimes(3);
   });
 

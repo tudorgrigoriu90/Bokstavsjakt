@@ -2956,7 +2956,7 @@
 ### BJ-379 · The app tolerates new server fields and events
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-REL-6, NFR-SEC-9
 - **Labels:** audit (ARCH-1, CORE-4, REV-1) · **Track:** APP+CORE
