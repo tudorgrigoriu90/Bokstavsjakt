@@ -2895,7 +2895,7 @@
 ### BJ-375 · Reports are saved at every tap, not only on "Klar"
 
 - **Type:** Bug · **Priority:** Highest · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-040, FR-041
 - **Labels:** audit (DB-1, APP-8) · **Track:** DB+APP+CORE

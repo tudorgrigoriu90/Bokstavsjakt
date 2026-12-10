@@ -58,6 +58,7 @@ async function show(
 ) {
   const fake = fakeSupabase({
     get_review: () => ({ categoryIndex: 0, groups: GROUPS }),
+    set_report: () => ({ ok: true }),
     ...handlers,
   });
   const view = await render(<Validation snapshot={snapshot} clockOffsetMs={0} />);
@@ -119,6 +120,39 @@ describe('Validation (BJ-183)', () => {
     expect(screen.getByText('2/3 klara')).toBeOnTheScreen();
     expect(toggle('Ölstad')).toBeDisabled();
     expect(screen.queryByRole('button', { name: 'Klar' })).toBeNull();
+  });
+
+  it('sends every tap at once with set_report (BJ-375)', async () => {
+    const { fake } = await show();
+    const taps = () => fake.rpc.mock.calls.filter(([n]) => n === 'set_report');
+    await fireEvent.press(toggle('Ölstad'));
+    await fireEvent.press(toggle('Ölstad'));
+    const p = { roomId: ROOM_ID, roundId: ROUND_ID, categoryIndex: 0, userId: OTHER };
+    expect(taps()).toEqual([
+      ['set_report', { p: { ...p, reported: true } }],
+      ['set_report', { p: { ...p, reported: false } }],
+    ]);
+  });
+
+  it('undoes a tap the server refused and says why (BJ-375)', async () => {
+    await show({
+      set_report: () => {
+        throw rpcFailure('wrong_state');
+      },
+    });
+    await fireEvent.press(toggle('Ölstad'));
+    expect(toggle('Ölstad')).not.toBeChecked();
+    expect(useToasts.getState().current).not.toBeNull();
+  });
+
+  it('a refused tap on a category that just closed is ignored (BJ-375)', async () => {
+    await show({
+      set_report: () => {
+        throw rpcFailure('too_late');
+      },
+    });
+    await fireEvent.press(toggle('Ölstad'));
+    expect(useToasts.getState().current).toBeNull();
   });
 
   it('takes the coalesced counter from review_progress (jumps, never back)', async () => {

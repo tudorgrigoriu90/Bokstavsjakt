@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 14` (14: room invite pushes)
+`PROTOCOL_VERSION = 15` (15: report taps stored at once)
 
 Version history:
 
@@ -37,6 +37,7 @@ Version history:
   `invite_friend`, `get_room_invites`, `dismiss_room_invite`; error codes `friend_not_allowed`,
   `friend_limit`; `export_my_data` adds `friends` and `roomInvites`.
 - 14 (BJ-241): `set_push_token` (opt-in invite pushes); `export_my_data` adds `pushToken`.
+- 15 (BJ-375): `set_report` (each report tap is stored at once; "Klar" only says done).
 
 ## 1. Conventions
 
@@ -287,6 +288,7 @@ JSON object.
 | `submit_answers`         | `{ roomId, roundId, answers: string[], idempotencyKey }`             | `{ accepted: boolean, receivedAt }`                                                                         | One per player per round; resubmits with the same key are no-ops. `too_late` after deadline + 3 s grace.                                                                                                                                                                                           |
 | `get_review`             | `{ roomId, roundId, categoryIndex }`                                 | `{ categoryIndex, groups: ReviewGroup[] }`                                                                  | Only from VALIDATING on; `answers_hidden` before. `outcome` set per group once the category closed (BJ-336).                                                                                                                                                                                       |
 | `submit_reviews`         | `{ roomId, roundId, categoryIndex, reportedUserIds: string[] }`      | `{ doneCount, eligible }`                                                                                   | One per player per category ("Klar"); own answer ignored.                                                                                                                                                                                                                                          |
+| `set_report`             | `{ roomId, roundId, categoryIndex, userId, reported: boolean }`      | `OkResponse`                                                                                                | BJ-375, protocol 15. One report tap for the open category, stored (or removed) at once and counted when the category closes, whether or not the reviewer presses "Klar". Own, empty and auto-invalid answers → `invalid_payload`; a closed category → `too_late`.                                  |
 | `host_override`          | `{ roomId, roundId, categoryIndex, userId, valid: boolean \| null }` | `{ ok: true }`                                                                                              | BJ-184; VALIDATING only. `override_disabled`, `not_host`, `wrong_state`; own/empty/auto-invalid answer → `invalid_payload {field: userId}`                                                                                                                                                         |
 | `rematch`                | `{ roomId }`                                                         | `RoomSnapshot`                                                                                              | GAME_OVER → LOBBY, scores reset. `not_host`                                                                                                                                                                                                                                                        |
 | `send_chat`              | `{ roomId, text? , phraseId? }` (exactly one)                        | `{ ok: true }`                                                                                              | Ephemeral broadcast only. `chat_off`, `phrases_only`, `chat_muted`, `rate_limited` (1 / 2 s), `wrong_state` (answering), `profanity` → masked, not error                                                                                                                                           |
@@ -507,6 +509,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   always for Pro hosts; otherwise `pro_required` with `{"field": "categories.<i>"}`. The
   `flags.seasonalOverride` flag opens every season. A room keeps seasonal categories it already
   has when the season ends (updates that leave `categories` unchanged are accepted).
+- **Report taps (BJ-375).** Since protocol 15 the app sends each tap with `set_report`; the
+  reports stored when the category closes count, whether or not the reviewer pressed "Klar".
+  `reportedUserIds` of `submit_reviews` is still accepted (older apps).
 - **Klar.** `submit_reviews` first applies due transitions (an expired review timer closes the
   screen). A screen already closed, or a finished round, is `too_late` (returned as a committed
   error so the close persists); a later screen, another state or a player not taking part in the

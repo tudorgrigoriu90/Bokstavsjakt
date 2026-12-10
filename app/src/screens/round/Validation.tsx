@@ -80,7 +80,10 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
   }, [roomId, roundId, index, screenKey, attempt]);
 
   const current = review?.key === screenKey ? review : null;
-  const myReports = reported.key === screenKey ? reported.groups : new Set<string>();
+  const myReports = useMemo(
+    () => (reported.key === screenKey ? reported.groups : new Set<string>()),
+    [reported, screenKey],
+  );
   const iAmDone = snapshot.me.reviewDoneForCurrent || done?.key === screenKey;
   const doneCount = Math.max(round?.reviewDoneCount ?? 0, done?.key === screenKey ? done.count : 0);
   const eligible = round?.eligibleReviewers ?? 0;
@@ -89,15 +92,45 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
     () => new Map(snapshot.players.map((p) => [p.userId, p])),
     [snapshot.players],
   );
-  const onToggle = useCallback(
-    (groupKey: string) =>
+  const flip = useCallback(
+    (groupKey: string, on: boolean) =>
       setReported((prev) => {
         const groups = new Set(prev.key === screenKey ? prev.groups : []);
-        if (groups.has(groupKey)) groups.delete(groupKey);
-        else groups.add(groupKey);
+        if (on) groups.add(groupKey);
+        else groups.delete(groupKey);
         return { key: screenKey, groups };
       }),
     [screenKey],
+  );
+  // BJ-375 (audit DB-1, OQ-88): every tap is stored on the server at once, so it counts even if
+  // the timer closes the category before "Klar". A refused tap is undone; a closed one is moot.
+  const reviewGroups = current?.groups;
+  const onToggle = useCallback(
+    (groupKey: string) => {
+      const on = !myReports.has(groupKey);
+      flip(groupKey, on);
+      const me = snapshot.me.userId;
+      const userIds = reviewGroups?.find((g) => g.key === groupKey)?.userIds ?? [];
+      Promise.all(
+        userIds
+          .filter((userId) => userId !== me)
+          .map((userId) =>
+            callRpc('set_report', {
+              roomId,
+              roundId,
+              categoryIndex: index,
+              userId,
+              reported: on,
+            }),
+          ),
+      ).catch((err: unknown) => {
+        const code = codeOf(err);
+        if (code === 'too_late') return;
+        flip(groupKey, !on);
+        showToast(errorMessage(t, code), 'error');
+      });
+    },
+    [myReports, flip, snapshot.me.userId, reviewGroups, roomId, roundId, index, t],
   );
 
   const myDecisions = useMemo(

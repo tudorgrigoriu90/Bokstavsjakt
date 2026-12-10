@@ -165,6 +165,16 @@ export const RPC = {
     }),
     response: z.strictObject({ doneCount: NonNegativeIntSchema, eligible: NonNegativeIntSchema }),
   },
+  /** BJ-375: one report tap, stored at once (protocol 15). */
+  set_report: {
+    request: z.strictObject({
+      ...RoundRef,
+      categoryIndex: CategoryIndexSchema,
+      userId: IdSchema,
+      reported: z.boolean(),
+    }),
+    response: OkSchema,
+  },
   host_override: {
     request: z.strictObject({
       ...RoundRef,

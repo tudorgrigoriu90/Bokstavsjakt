@@ -1,0 +1,27 @@
+{
+  "request": {
+    "valid": [
+      {
+        "roomId": "0f8fad5b-d9cb-469f-a165-70867728950e",
+        "roundId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "categoryIndex": 0,
+        "userId": "9b2b6f0e-1f2a-4c3b-8d4e-5f6a7b8c9d0e",
+        "reported": true
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "roomId": "0f8fad5b-d9cb-469f-a165-70867728950e",
+        "roundId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "categoryIndex": 0,
+        "userId": "9b2b6f0e-1f2a-4c3b-8d4e-5f6a7b8c9d0e",
+        "reported": "yes"
+      }
+    ]
+  },
+  "response": {
+    "valid": [{ "ok": true }],
+    "invalid": [{}, { "ok": false }]
+  }
+}
