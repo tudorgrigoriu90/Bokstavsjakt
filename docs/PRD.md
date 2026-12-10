@@ -244,7 +244,7 @@ stateDiagram-v2
 | FR-022 | **Join** by code, link or QR code (the app shows the QR code in the lobby). Password-protected rooms ask for the password. | Must | MVP |
 | FR-023 | The lobby shows players (avatar, nickname, host crown, Pro badge if any), settings summary, an invite/share button, and a "Starta" button (host only, ≥ 2 players). | Must | MVP |
 | FR-024 | **Host controls:** change settings in the lobby, kick a player (with an optional 10-minute ban from that room), transfer host, close the room. | Must | MVP |
-| FR-025 | **Host migration:** if the host disconnects for > 30 s, the longest-present player becomes host automatically. | Must | MVP |
+| FR-025 | **Host migration:** if the host disconnects for > 90 s (owner decision 2026-12-10, OQ-76), the longest-present player becomes host automatically. | Must | MVP |
 | FR-026 | **Late join:** a player may join mid-game. They enter at the next LETTER_REVEAL with 0 points (or the current lowest score, if the host chooses that setting). | Should | MVP |
 | FR-027 | **Reconnect:** a player who drops (network, app in background) can rejoin within 5 min and keeps their score and answers. | Must | MVP |
 | FR-028 | A room with a Pro host can hold up to 50 players. Other players in the room need no Pro. | Must | MVP |

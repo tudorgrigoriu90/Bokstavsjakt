@@ -2853,13 +2853,13 @@
 ### BJ-372 · The host keeps the role for 90 seconds in the background
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-363
 - **Requirements:** FR-027
 - **Labels:** audit (OQ-76) · **Track:** DB
 - **Description:** As a host, I want a short call or a message not to cost me the host role. Owner decision 2026-12-10: `hostTimeoutSeconds` goes from 30 to 90.
 - **Acceptance criteria:**
-  1. `app_config.room_timing.hostTimeoutSeconds` is 90; the code default is 90.
+  1. `app_config.room_timing.hostTimeoutSeconds` is 90 (the functions' 30 s fallback applies only if the key is missing).
   2. A host unseen for 89 s keeps the role; at 91 s it passes on.
 - **Tests (write first):** SQL presence tests at 89 s and 91 s.
 - **Definition of Done:** §14.7

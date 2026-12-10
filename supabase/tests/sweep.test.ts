@@ -120,15 +120,15 @@ describe('bj.sweep_rooms (pg_cron every minute)', () => {
     expect((await room(roomId))?.state).toBe('CLOSED');
   });
 
-  it('applies presence: host migration after 30 s, timeouts after 5 min, then closes', async () => {
+  it('applies presence: host migration after 90 s (BJ-372), timeouts after 5 min, then closes', async () => {
     const { host, guests, roomId } = await lobby();
-    at(31);
+    at(91);
     await db.sql('update room_players set last_seen_at = $3 where room_id = $1 and user_id <> $2', [
       roomId,
       host,
-      iso(31),
+      iso(91),
     ]);
-    expect(await sweep(31)).toBe(1);
+    expect(await sweep(91)).toBe(1);
     expect(guests).toContain((await room(roomId))?.host_id);
     // Nobody heard from for 5 minutes: everyone times out and the room closes.
     expect(await sweep(400)).toBe(1);

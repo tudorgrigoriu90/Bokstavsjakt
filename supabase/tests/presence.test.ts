@@ -47,9 +47,9 @@ describe('heartbeat', () => {
       serverNow: '2026-12-02T10:00:20.000Z',
     });
     expect(await db.broadcasts()).toEqual([]);
-    at(45);
+    at(100);
     const s = await snap(b, roomId);
-    // B beat at 20 s (connected), A and C were last seen at 0–2 s (> 30 s ago).
+    // B beat at 20 s (connected), A and C were last seen at 0–2 s (> 90 s ago, BJ-372).
     expect(s.players.map((p) => p.isConnected)).toEqual([false, true, false]);
   });
 
@@ -65,17 +65,17 @@ describe('heartbeat', () => {
 });
 
 describe('host migration (FR-025)', () => {
-  it('at 29 s nothing changes; after 30 s the longest-present connected player becomes host', async () => {
+  it('at 89 s nothing changes; after 90 s (BJ-372) the longest-present connected player becomes host', async () => {
     const { a, b, c, roomId } = await room();
-    at(29);
+    at(89);
     await beat(c, roomId);
     await beat(b, roomId);
     await db.clearBroadcasts();
-    at(30); // host A last seen at 0 s: exactly 30 s is still not "more than 30 s"
+    at(90); // host A last seen at 0 s: exactly 90 s is still not "more than 90 s"
     await beat(c, roomId);
     expect((await snap(c, roomId)).room.hostId).toBe(a);
     expect(await db.broadcasts()).toEqual([]);
-    at(31);
+    at(91);
     await beat(c, roomId);
     const s = await snap(c, roomId);
     expect(s.room.hostId).toBe(b); // B joined before C
@@ -86,7 +86,7 @@ describe('host migration (FR-025)', () => {
 
   it('skips players who are not connected either; keeps the host if nobody is', async () => {
     const { a, c, roomId } = await room();
-    at(40);
+    at(100);
     await beat(c, roomId); // B silent since 1 s
     expect((await snap(c, roomId)).room.hostId).toBe(c);
     // Everyone silent: the sweep keeps the host until someone is back.
@@ -157,7 +157,7 @@ describe('leave_room', () => {
 
   it('the host leaves: the crown moves at once (connected player first, else anyone)', async () => {
     const { a, b, c, roomId } = await room();
-    at(40);
+    at(100);
     await beat(c, roomId);
     await db.rpc(a, 'leave_room', { roomId });
     expect((await snap(c, roomId)).room.hostId).toBe(c); // B is not connected
