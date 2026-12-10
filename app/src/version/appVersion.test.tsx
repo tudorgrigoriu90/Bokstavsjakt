@@ -127,11 +127,12 @@ describe('useFeatureFlag (BJ-331)', () => {
 
   it('uses the defaults until the server answers, then the server flags', async () => {
     await render(<Flags />);
-    expect(screen.getByText('false true')).toBeOnTheScreen();
+    // Free-text chat is off by default at launch (BJ-371).
+    expect(screen.getByText('false false')).toBeOnTheScreen();
     await act(async () =>
-      useAppVersion.setState({ flags: { publicRooms: true, freeTextChat: false } }),
+      useAppVersion.setState({ flags: { publicRooms: true, freeTextChat: true } }),
     );
-    expect(screen.getByText('true false')).toBeOnTheScreen();
+    expect(screen.getByText('true true')).toBeOnTheScreen();
   });
 });
 

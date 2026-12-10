@@ -65,7 +65,10 @@ export function startAppVersionCheck(): () => void {
  */
 export const FLAG_DEFAULTS = {
   publicRooms: false,
-  freeTextChat: true,
+  // Off at launch until the owner decides (BJ-371, OQ-86); the server has the same default.
+  freeTextChat: false,
+  // School packs hidden at launch (BJ-371, OQ-86).
+  schoolPacks: false,
   seasonalOverride: false,
   // Off until the Google provider is set up in Supabase Auth (BJ-137, OQ-73).
   googleLinking: false,

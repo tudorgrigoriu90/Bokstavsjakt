@@ -1,3 +1,4 @@
+import { useAppVersion } from '../../src/version/appVersion';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import * as Sharing from 'expo-sharing';
@@ -104,6 +105,7 @@ describe('settings routes', () => {
   });
 
   it('offers free chat when the profile confirmed 13+', async () => {
+    useAppVersion.setState({ flags: { freeTextChat: true } }); // off by default since BJ-371
     useSession.setState({ profile: testProfile({ ageConfirmed: true }) });
     await renderRouter(routes, { initialUrl: '/settings' });
     expect(screen.getByRole('radio', { name: 'Fri chatt' })).toBeOnTheScreen();

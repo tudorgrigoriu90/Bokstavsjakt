@@ -20,17 +20,22 @@ const flag = async (name: string, dflt: boolean) =>
 describe('feature flags in app_config (BJ-331, §14.11)', () => {
   afterEach(async () => {
     await db.sql(
-      `update app_config set value = '{"freeTextChat": true, "publicRooms": false, "seasonalOverride": false}'
+      `update app_config set value = '{"freeTextChat": false, "publicRooms": false, "schoolPacks": false, "seasonalOverride": false}'
         where key = 'flags'`,
     );
   });
 
-  it('defaults: publicRooms off, freeTextChat on, seasonalOverride off; clients read them', async () => {
+  it('defaults: publicRooms off, freeTextChat off (BJ-371), schoolPacks off, seasonalOverride off; clients read them', async () => {
     const me = await db.createUser();
     const c = await db.rpc<{ flags: Record<string, boolean> }>(me, 'get_app_config', {
       appVersion: '1.0.0',
     });
-    expect(c.flags).toEqual({ freeTextChat: true, publicRooms: false, seasonalOverride: false });
+    expect(c.flags).toEqual({
+      freeTextChat: false,
+      publicRooms: false,
+      schoolPacks: false,
+      seasonalOverride: false,
+    });
     await setFlag('publicRooms', true);
     expect(
       (
@@ -56,6 +61,10 @@ describe('feature flags in app_config (BJ-331, §14.11)', () => {
 
   it('server functions follow the flags: free text chat and the seasonal override', async () => {
     const uid = await db.createUser();
+    expect((await db.sql<{ v: boolean }>('select bj.free_text_chat_enabled() as v'))[0]?.v).toBe(
+      false,
+    );
+    await setFlag('freeTextChat', true);
     expect((await db.sql<{ v: boolean }>('select bj.free_text_chat_enabled() as v'))[0]?.v).toBe(
       true,
     );

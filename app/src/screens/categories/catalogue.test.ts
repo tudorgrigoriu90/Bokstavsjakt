@@ -38,6 +38,15 @@ describe('pickerGroups', () => {
     expect(kinds.indexOf('season')).toBeGreaterThan(kinds.lastIndexOf('pack'));
   });
 
+  it('shows the Skola theme only when the schoolPacks flag is on (BJ-371)', () => {
+    const groups = pickerGroups(FREE, IN_DECEMBER, false, 'sv', true);
+    const skola = groups.find((g) => g.key === 'theme:skola');
+    expect(skola?.items.length).toBeGreaterThan(0);
+    expect(groups.map((g) => g.kind).lastIndexOf('theme')).toBe(
+      groups.findIndex((g) => g.key === 'theme:skola'),
+    );
+  });
+
   it('locks packs unless owned; Pro alone unlocks none, Alla paket unlocks all', () => {
     const locked = (e: typeof FREE) =>
       pickerGroups(e, IN_DECEMBER)

@@ -644,10 +644,13 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   `/rpc/get_app_config`. A request without the header, or with a malformed one, is let through
   (OQ-56).
 - **Feature flags (BJ-331).** `app_config.flags` holds `publicRooms` (default `false`),
-  `freeTextChat` (default `true`) and `seasonalOverride` (default `false`). The backlog's snake_case
+  `freeTextChat` (default `false` since BJ-371, owner decision OQ-86), `schoolPacks` (default
+  `false`, BJ-371) and `seasonalOverride` (default `false`). The backlog's snake_case
   names map to these camelCase keys. The server reads them only through `bj.flag(name, default)`,
   which falls back to the default for a missing key or a non-boolean value:
   - `freeTextChat` off: free text cannot be chosen, and open rooms drop to phrases (BJ-220).
+  - `schoolPacks` off: `skola.*` library categories are refused in new or changed settings with
+    `invalid_settings { field: "categories.N" }`, and the app hides the Skola theme (BJ-371).
   - `seasonalOverride` on: every seasonal set is free (BJ-206).
   - `publicRooms` on: the public rooms list and Snabbspel are open (BJ-160).
   - `club` (client only, default `false`, BJ-367): on, the category picker previews the monthly

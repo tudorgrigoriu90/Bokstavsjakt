@@ -64,7 +64,12 @@ describe('get_app_config (BJ-304, NFR-REL-6)', () => {
     expect(await at('1.10.0')).toEqual({
       minVersion: '1.2.0',
       recommendedVersion: '1.10.0',
-      flags: { freeTextChat: true, publicRooms: false, seasonalOverride: false },
+      flags: {
+        freeTextChat: false,
+        publicRooms: false,
+        schoolPacks: false,
+        seasonalOverride: false,
+      },
       updateRequired: false,
       updateRecommended: false,
     });

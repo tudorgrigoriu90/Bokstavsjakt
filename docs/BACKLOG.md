@@ -2838,7 +2838,7 @@
 ### BJ-371 · Free-text chat and school packs hidden until the owner turns them on
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-370
 - **Requirements:** FR-082, LEG-2
 - **Labels:** audit (D1) · **Track:** DB+APP

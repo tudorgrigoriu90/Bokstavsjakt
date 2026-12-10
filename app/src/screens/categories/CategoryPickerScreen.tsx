@@ -102,9 +102,10 @@ export function CategoryPickerScreen({
   // Seasonal windows are judged once per visit.
   const [today] = useState(now);
   const seasonalOverride = useFeatureFlag('seasonalOverride');
+  const schoolPacks = useFeatureFlag('schoolPacks');
   const groups = useMemo(
-    () => pickerGroups({ pro, packs, allPacks }, today, seasonalOverride, lang),
-    [pro, packs, allPacks, today, seasonalOverride, lang],
+    () => pickerGroups({ pro, packs, allPacks }, today, seasonalOverride, lang, schoolPacks),
+    [pro, packs, allPacks, today, seasonalOverride, lang, schoolPacks],
   );
   const index = useMemo(() => itemIndex(groups), [groups]);
   const locked = useMemo(() => lockedIds(groups), [groups]);

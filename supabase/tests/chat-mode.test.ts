@@ -5,6 +5,10 @@ import type { TestDb } from './helpers/testdb';
 let db: TestDb;
 beforeAll(async () => {
   db = await openTestDb();
+  // Free-text chat is off at launch (BJ-371); these tests cover it as if the owner turned it on.
+  await db.sql(
+    `update app_config set value = jsonb_set(value, '{freeTextChat}', 'true') where key = 'flags'`,
+  );
 });
 afterAll(async () => {
   await db.close();

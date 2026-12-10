@@ -112,6 +112,7 @@ describe('SettingsScreen', () => {
   });
 
   it('offers free chat as chat default only from 13 years', async () => {
+    useAppVersion.setState({ flags: { freeTextChat: true } }); // off by default since BJ-371
     const { done } = renderSettings();
     await done;
     await fireEvent.press(screen.getByRole('radio', { name: 'Fri chatt' }));

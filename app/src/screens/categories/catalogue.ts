@@ -73,9 +73,14 @@ export function pickerGroups(
   seasonalOverride = false,
   /** The room's language: each country has its own library, packs and seasons (OQ-70). */
   lang: ContentLang = 'sv',
+  /** `flags.schoolPacks` (BJ-371): the Skola theme is hidden at launch (OQ-86). */
+  schoolPacks = false,
 ): PickerGroup[] {
   const library = getCategoryLibrary(lang);
-  const themes: PickerGroup[] = CATEGORY_THEMES.filter((t) => t.phase === 'mvp').map((t) => ({
+  const shown = CATEGORY_THEMES.filter(
+    (t) => t.phase === 'mvp' || (schoolPacks && t.id === 'skola'),
+  );
+  const themes: PickerGroup[] = shown.map((t) => ({
     key: `theme:${t.id}`,
     kind: 'theme',
     title: themeTitle(t.id, t.name, lang),
