@@ -30,16 +30,26 @@ export interface RoomStoreState {
   receiveEvent: (event: RealtimeEvent) => boolean;
   setStatus: (status: ConnectionStatus, error?: ApiErrorCode) => void;
   leave: () => void;
+  /**
+   * The room route that is open (BJ-397). While set, snapshots of any other room are dropped; a
+   * different room starts from an empty store. Routes of the same room count as holders.
+   */
+  roomId: string | null;
+  holders: number;
+  enter: (roomId: string) => void;
+  /** The route of `roomId` closed: the last holder resets the store. */
+  exit: (roomId: string) => void;
 }
 
 const now = () => Date.now();
 
+const EMPTY = { data: null, status: 'idle', error: null, roomId: null, holders: 0 } as const;
+
 export const useRoom = create<RoomStoreState>()((set, get) => ({
-  data: null,
-  status: 'idle',
-  error: null,
+  ...EMPTY,
   receiveSnapshot: (snapshot) => {
-    const { data } = get();
+    const { data, roomId } = get();
+    if (roomId && snapshot.room.id !== roomId) return;
     set({ data: data ? applySnapshot(data, snapshot, now()) : initRoom(snapshot, now()) });
   },
   receiveEvent: (event) => {
@@ -50,8 +60,31 @@ export const useRoom = create<RoomStoreState>()((set, get) => ({
     return result.resync;
   },
   setStatus: (status, error) => set({ status, error: error ?? null }),
-  leave: () => set({ data: null, status: 'idle', error: null }),
+  leave: () => set(EMPTY),
+  enter: (roomId) => {
+    const s = get();
+    if (s.roomId === roomId) {
+      set({ holders: s.holders + 1 });
+      return;
+    }
+    const keep = s.data?.snapshot.room.id === roomId;
+    set({ ...(keep ? {} : EMPTY), roomId, holders: 1 });
+  },
+  exit: (roomId) => {
+    const s = get();
+    if (s.roomId !== roomId) return;
+    if (s.holders > 1) set({ holders: s.holders - 1 });
+    else set(EMPTY);
+  },
 }));
+
+/** Callbacks of a connection apply only while its room is the open one (or none is). */
+const forRoom =
+  <A extends unknown[], R>(roomId: string, fn: (...args: A) => R, otherwise: R) =>
+  (...args: A): R => {
+    const open = useRoom.getState().roomId;
+    return open === null || open === roomId ? fn(...args) : otherwise;
+  };
 
 /** Connects the store to `room:<roomId>`; dependencies are injectable for tests. */
 export function openRoomConnection(
@@ -68,9 +101,9 @@ export function openRoomConnection(
       const room = useRoom.getState().data?.snapshot.room;
       return room?.id === roomId ? room.stateVersion : null;
     },
-    onSnapshot: store.receiveSnapshot,
-    onEvent: store.receiveEvent,
-    onStatus: store.setStatus,
+    onSnapshot: forRoom(roomId, store.receiveSnapshot, undefined),
+    onEvent: forRoom(roomId, store.receiveEvent, false),
+    onStatus: forRoom(roomId, store.setStatus, undefined),
     ...overrides,
   });
 }
@@ -86,6 +119,7 @@ export function useRoomConnection(
 ): void {
   useEffect(() => {
     if (!roomId) return;
+    useRoom.getState().enter(roomId);
     const connection = openRoomConnection(roomId, overrides);
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') connection.resume();
@@ -94,6 +128,7 @@ export function useRoomConnection(
     return () => {
       sub.remove();
       connection.close();
+      useRoom.getState().exit(roomId);
     };
     // `overrides` is test-only and stable per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps

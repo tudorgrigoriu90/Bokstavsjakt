@@ -3240,7 +3240,7 @@
 ### BJ-397 · The room store ignores snapshots of another room
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** FR-029
 - **Labels:** audit (APP-7) · **Track:** APP

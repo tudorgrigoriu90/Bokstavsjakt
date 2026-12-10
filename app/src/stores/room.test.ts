@@ -122,6 +122,56 @@ describe('room store (BJ-159 AC5)', () => {
   });
 });
 
+describe('one room at a time (BJ-397)', () => {
+  const SECOND = 'bbbbbbbb-0000-4000-8000-000000000000';
+  const second = () => testSnapshot({ room: { id: SECOND } });
+
+  it('drops snapshots of another room while a room route is open', () => {
+    const store = useRoom.getState();
+    store.enter(ROOM_ID);
+    store.receiveSnapshot(BASE_SNAPSHOT);
+    store.receiveSnapshot(second());
+    expect(useRoom.getState().data?.snapshot.room.id).toBe(ROOM_ID);
+  });
+
+  it('a connection of a room that is no longer open applies nothing', async () => {
+    fakeSupabase({ get_room_snapshot: () => BASE_SNAPSHOT });
+    const old = fakeChannel();
+    const conn = openRoomConnection(ROOM_ID, { openChannel: () => old as RoomChannel });
+    useRoom.getState().enter(SECOND);
+    useRoom.getState().receiveSnapshot(second());
+    old.onStatus('SUBSCRIBED');
+    await flush();
+    old.onMessage(roomEvent('reaction', V, { userId: OTHER, emoji: '👍' }));
+    expect(useRoom.getState().data?.snapshot.room.id).toBe(SECOND);
+    expect(useRoom.getState().data?.reactions).toHaveLength(0);
+    conn.close();
+  });
+
+  it('entering another room starts from an empty store', () => {
+    useRoom.getState().enter(ROOM_ID);
+    useRoom.getState().receiveSnapshot(BASE_SNAPSHOT);
+    useRoom.getState().enter(SECOND);
+    expect(useRoom.getState()).toMatchObject({ data: null, status: 'idle', roomId: SECOND });
+  });
+
+  it('leaving the route resets the store once the last holder leaves', async () => {
+    fakeSupabase({ get_room_snapshot: () => BASE_SNAPSHOT });
+    jest.spyOn(AppState, 'addEventListener').mockImplementation(() => ({ remove: jest.fn() }));
+    const openChannel = () => fakeChannel() as RoomChannel;
+    const a = await renderHook(() => useRoomConnection(ROOM_ID, { openChannel }));
+    const b = await renderHook(() => useRoomConnection(ROOM_ID, { openChannel }));
+    useRoom.getState().receiveSnapshot(BASE_SNAPSHOT);
+    await b.unmount();
+    expect(useRoom.getState().data?.snapshot.room.id).toBe(ROOM_ID);
+    await a.unmount();
+    expect(useRoom.getState()).toMatchObject({ data: null, status: 'idle', roomId: null });
+    // Without an open room route (create / join), any room's snapshot is taken.
+    useRoom.getState().receiveSnapshot(second());
+    expect(useRoom.getState().data?.snapshot.room.id).toBe(SECOND);
+  });
+});
+
 describe('room presence (BJ-363)', () => {
   const beat = (stateVersion: number) => ({ stateVersion, serverNow: BASE_SNAPSHOT.serverNow });
 
