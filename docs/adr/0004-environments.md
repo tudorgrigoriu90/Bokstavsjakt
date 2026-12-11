@@ -16,8 +16,10 @@ $0 invariant. Risky features (free-text chat, public rooms) must be switchable w
 
 - **local:** plain Postgres 16 with schema shims for SQL tests (ADR-0006); the app runs against a
   fake RPC layer in unit tests.
-- **prod:** **one** free Supabase project. Migrations are applied by a manual-dispatch GitHub
-  Actions workflow with Director secrets.
+- **prod:** **one** free Supabase project. Migrations are applied in file-name order from
+  `supabase/migrations` by an operator: the SQL editor or the Supabase management API (as built,
+  BJ-407: there is no migration workflow in `.github/workflows`, because it would need the database
+  password or an access token as a CI secret).
 - **No staging project by default.** Pre-release checks run in prod behind **`app_config` feature
   flags** (the `flags` jsonb returned by `get_app_config`), in rooms created by tester accounts.
   A second free project is used as `staging` **only if** the Director confirms a free project slot
@@ -32,7 +34,7 @@ $0 invariant. Risky features (free-text chat, public rooms) must be switchable w
   contract), because there is no staging buffer.
 - Flags are read on app start and on reconnect, so switching a feature off takes effect within one
   session, not instantly.
-- Reversible: adding a staging project later only adds a workflow target.
+- Reversible: adding a staging project later only adds a second target for the same migrations.
 
 ## Alternatives
 

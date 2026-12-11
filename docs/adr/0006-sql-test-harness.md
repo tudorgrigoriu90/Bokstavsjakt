@@ -24,14 +24,17 @@ vectors. The Supabase local stack needs Docker, which is not available in the bu
     can assert broadcasts (count, topic, payload).
   - `cron`: a `cron.schedule()` that records jobs; tests call the job function directly.
 - The migrations themselves are applied unchanged; the shims are created first, only in tests.
-- A **smoke test against the real project** (apply migrations, call a few RPCs) runs in a
-  manual-dispatch CI job with Director secrets before each release.
+- A **smoke test against the real project** runs by hand before each release (as built, BJ-407:
+  no CI workflow): after the migrations, call `get_app_config`, `ensure_profile` and
+  `create_room` with a test user and check `bj.protocol_version()` and `cron.job`
+  (`docs/RELEASE.md` row 4). `supabase/tests/client-game.test.ts` (BJ-403) also plays a full
+  game through the app's own realtime client against the shims.
 
 ## Consequences
 
 - Fast, Docker-free tests that exercise real Postgres semantics (RLS, transactions, `pgcrypto`).
 - Shims can drift from Supabase's real behaviour (for example the `realtime.send` signature); the
-  release smoke test is the guard, and the shims follow the Supabase documentation closely.
+  manual release smoke test is the guard, and the shims follow the Supabase documentation closely.
 - Only extensions available on both sides may be used (for example `pgcrypto`); anything
   Supabase-only needs a shim and a note here.
 

@@ -24,12 +24,28 @@ months a player was active (for the free-tier usage check, about two months).
 
 **Never collected:** e-mail, phone number, contacts, precise or coarse location, advertising id,
 device identifiers beyond what the OS gives the store, IP addresses (not stored by our code),
-push tokens (reminders are local, ADR-0005), chat history (broadcast only, FR-083).
+push tokens unless the player turns invite pushes on (P16; reminders are local, ADR-0005),
+chat history (broadcast only, FR-083).
 
 **Search links (BJ-417).** In the review each answer has a "Search on Google" link. Nothing is
 sent until the player taps it; then the browser opens a Google search for the category and the
 answer in a new tab, outside the app. The app sends Google no id, nickname or room data, and
 masked (profanity) answers have no link.
+
+**Strangers in public rooms (BJ-160, BJ-381, BJ-399).** In a public room the other players are
+people the player does not know. They see what members of any room see (nickname, avatar, Pro
+badge, answers after each round); no extra data is shared. Blocks apply against every seated
+player, players under 13 cannot enter, and strangers' custom category names are refused
+(BJ-410).
+
+**Club subscription expiry (BJ-340, BJ-406).** For a Club subscriber `entitlements` stores the
+expiry time from the store (and the billing-retry grace), so Club ends on time. It is part of P8,
+exported with the data and deleted with the account.
+
+**Web client (BJ-282).** The web version calls the same RPCs and stores the same server data. On
+the device the browser's local storage holds the Supabase session, settings and the daily draft
+(the same keys the app keeps in its storage); no cookies, no trackers. The web pages say this in
+the paragraph at the end of section 5 of the policy.
 
 `scripts/check-privacy.mjs` (verify step "Privacy schema") fails if any migration in
 `supabase/migrations` declares a column named like e-mail, phone, address, location/latitude/

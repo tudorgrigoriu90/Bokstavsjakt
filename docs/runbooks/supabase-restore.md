@@ -32,7 +32,7 @@ Symptoms: every RPC fails, the CI usage check fails, the dashboard shows the pro
    ship an app update.
 4. Verify:
    - Re-run the CI usage check (Actions → the usage workflow → "Run workflow") — it must pass.
-   - Run the release smoke test workflow (ADR-0006) — `get_app_config`, `ensure_profile`,
+   - Run the manual release smoke test (ADR-0006) — `get_app_config`, `ensure_profile`,
      `create_room` against the real project.
    - In SQL editor: `select * from cron.job;` — the scheduled jobs (room sweep every minute,
      daily challenge creation, retention, usage) are listed and `cron.job_run_details` shows new
@@ -60,8 +60,8 @@ the store and are **restored by RevenueCat** ("Återställ köp" + the webhook r
 1. Create a new free project in an **EU region** (the privacy policy says data is stored in the
    EU).
 2. Enable anonymous sign-ins (Authentication → Providers) and the `pg_cron` extension.
-3. Apply all migrations with the manual migration workflow (ADR-0004), pointing the secrets at
-   the new project.
+3. Apply all migrations in `supabase/migrations` in file-name order (SQL editor or management
+   API, ADR-0004) to the new project, then `supabase/seed/dictionary_entries.sql`.
 4. Set Edge Function secrets (RevenueCat webhook secret) and deploy the functions; update the
    RevenueCat webhook URL.
 5. Update CI secrets and the app config (URL + publishable key), build and release an app update

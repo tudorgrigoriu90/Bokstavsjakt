@@ -5,12 +5,12 @@
 | Field | Value |
 |---|---|
 | Document | Product Requirements Document (PRD) |
-| Version | 1.1 (draft for build) |
-| Date | 2026-12-01 |
+| Version | 1.2 (as built, before launch) |
+| Date | 2026-12-11 |
 | Owner / Director | Product owner (human): business decisions, accounts, store submission, legal sign-off |
 | Builder | Claude Code: all build work (code, schema, content pipeline, tests, docs) |
-| Status | Ready for backlog creation |
-| Working title | **Bokstavsjakt** ("the letter hunt"). Final name is an open decision, see §19. |
+| Status | Built; feature freeze for audit fixes (§1.2) |
+| Working title | **Bokstavsjakt** ("the letter hunt"). Display name **Kubi** since 2026-12-05 (OQ-62); internal ids keep `bokstavsjakt` until the trademark check (BJ-300). |
 
 ---
 
@@ -49,6 +49,37 @@ The *genre and mechanics* (a letter, categories, a stop button, peer review) are
 - original name, original visual design, original avatar set, original copy
 - store listings must not mention competitor names (also an app-store policy risk)
 
+
+### 1.2 What was built, and owner decisions (v1.2, 2026-12-11)
+
+This PRD was written before the build. Where the build or the owner changed the plan, this section
+is the current intent and wins over older text below.
+
+- **Brand:** the app is shown as **Kubi** (mascot: Kubi the letter cube). Internal ids still say
+  Bokstavsjakt (OQ-62).
+- **Romania is built, not v2:** Romanian UI, Romanian rooms (ă, â, î, ș, ț are letters of their
+  own, like Å/Ä/Ö), Romanian dictionaries and category library, a daily challenge per country, and
+  Romanian web pages (BJ-351 to BJ-361). FR-162 is MVP.
+- **Web is built:** the same app runs in the browser (Expo web, BJ-282) next to the Android app;
+  iOS is not built (owner, D2).
+- **Public rooms, Snabbspel, bots, pass-and-play, friends and invites are built** behind flags;
+  pass-and-play is also reachable from Home (BJ-418). D8 and FR-077 are therefore MVP.
+- **Kubi Club** (subscription, ADR 0009) is built next to one-time Pro and packs (§8.2, §8.3).
+  G4 now reads: one-time Pro, optional packs and an optional Club subscription; never ads.
+  Extended statistics come with Pro **or** Club. Club is offered in the store screen and next to
+  the Club features (leagues, Wrapped), never during a round, validation or the podium (FR-124).
+  Club is behind the `club` flag until its store products exist, and stays active for 24 h of
+  billing retry (BJ-406).
+- **Owner decisions of 2026-12-10** (audit, `PROJECT_AUDIT_REPORT.md`): feature freeze for audit
+  fixes until a real game has been played on two phones (OQ-85); free-text chat and the school
+  packs are hidden at launch (OQ-86); the under-13 path stays, with telemetry off, no public rooms
+  and no free text from strangers (OQ-87); each review tap is sent at once (OQ-88, §6.6); host
+  timeout 90 s (OQ-76); typo tolerance only for swapped neighbours and Å/Ä/Ö ↔ A/O (OQ-89);
+  backups later (OQ-90); invite links get an own domain, not bought yet (OQ-91).
+- **Decisions of 2026-12-11:** the daily leaderboard is live during the day and final at midnight
+  (BJ-415, OQ-94); a fourth STOPP rule *Först klar* (BJ-416, §6.3); each answer in the review has a
+  Google search link that opens in a new tab (BJ-417); pass-and-play on Home (BJ-418).
+
 ---
 
 ## 2. Goals, non-goals and success metrics
@@ -57,12 +88,12 @@ The *genre and mechanics* (a letter, categories, a stop button, peer review) are
 - **G1:** Ship an Android MVP in Swedish that a group of friends can play together within 60 seconds of installing.
 - **G2:** Be the highest-rated categories game in the Swedish Google Play store (target ≥ 4.5★).
 - **G3:** Run at **≈ $0/month** infrastructure cost until revenue covers any upgrade (see §16).
-- **G4:** Reach sustainable revenue through a one-time **Pro** unlock and optional category packs. No ads.
+- **G4:** Reach sustainable revenue through a one-time **Pro** unlock, optional category packs and the optional **Kubi Club** subscription (§1.2, §8.2). No ads.
 - **G5:** Build the codebase so new languages (Romanian, Norwegian, Danish, Finnish-Swedish) are content additions, not rewrites.
 
 ### 2.2 Non-goals (MVP)
 - No ads, no loot boxes, no paid currency, no gambling or real-money stakes.
-- No public matchmaking with strangers in MVP (phase 2, after moderation is proven).
+- Public matchmaking with strangers ships behind the `publicRooms` flag; the owner turns it on (§1.2).
 - No iOS at MVP launch, unless the Director decides otherwise (§19). The code must stay iOS-ready.
 - No AI or LLM features at runtime (they cost per call).
 
@@ -146,7 +177,9 @@ This section is the **single source of truth** for game logic. All rules are imp
 - **STOPP rule options:**
   - *Alla fält ifyllda* (default): a player can press STOPP only when all categories are filled.
   - *Halva fälten*: at least half the categories must be filled.
+  - *Först klar* (BJ-416): at least one category filled; the first player to press STOPP ends the round for everyone, so speed counts.
   - *Endast tid*: no STOPP button; the round ends when the timer runs out.
+- The client sends its answers with STOPP and the server counts the filled ones (BJ-390); a STOPP that breaks the rule is refused.
 - When STOPP is pressed (or time runs out), the server sets the round deadline to *now*. Clients get a **3 s grace period** to deliver answers already typed. Answers arriving after the deadline plus grace are rejected by the server.
 - The server owns time. Clients display a countdown computed from the server's start timestamp and duration. Clients never send timer ticks.
 
@@ -173,8 +206,9 @@ This section is the **single source of truth** for game logic. All rules are imp
 - After each round, players review answers **one category at a time** ("Stad 1/8"). Each screen shows all non-empty answers for that category, with the author's avatar. Identical answers are grouped with a "×N" badge.
 - **Valid by default:** every answer counts as valid unless reported. A player taps **Rapportera** on answers they consider wrong. A player cannot report their own answer.
 - **Dictionary help:** answers found in the category's dictionary (§10) show a "✓ Känt ord" badge, to speed up review. They can still be reported.
-- **Decision rule:** an answer is **invalid** if reports > 50 % of the *eligible reviewers*, meaning the active players other than the author. In a 2-player room, a single report invalidates. Ties (exactly 50 %) keep the answer valid.
-- **Review timer:** 20 s per category (host setting: 10 / 20 / 30 s, or "Värden går vidare", where the host advances manually). Each player has a "Klar" (done) button. The screen advances when all eligible reviewers are done or the timer expires.
+- **Decision rule:** an answer is **invalid** if reports > 50 % of the *eligible reviewers*, meaning the connected players other than the author (BJ-388). In a 2-player room, a single report invalidates. Ties (exactly 50 %) keep the answer valid.
+- **Review timer:** 20 s per category (host setting: 10 / 20 / 30 s, or "Värden går vidare", where the host advances manually). Each player has a "Klar" (done) button. The screen advances when all eligible reviewers are done or the timer expires. **Since BJ-375 (owner, 2026-12-10)** every report tap is saved on the server at once and counts when the category closes; "Klar" only signals done.
+- **Search link (BJ-417):** each answer has a "🔎 Google" link for the category and the answer in the room's language; it always opens a new tab.
 - **Host override (optional setting, default off):** the host may mark an answer valid or invalid, which overrides the reports. The override is shown in the results ("Värden godkände").
 
 ### 6.7 Scoring
@@ -265,7 +299,7 @@ stateDiagram-v2
 | ID | Requirement | Priority | Phase |
 |---|---|---|---|
 | FR-040 | A review screen per category, as §6.6: grouped duplicates, a "✓ Känt ord" badge, a report toggle per answer, a "Klar" button, a review timer, and a counter of how many players are done. | Must | MVP |
-| FR-041 | A player's reports for one category screen are sent in **one** request when they press Klar or the timer ends. | Must | MVP |
+| FR-041 | A player's reports are saved at each tap (BJ-375, replacing "one request on Klar"); they count when the category closes. | Must | MVP |
 | FR-042 | After each category, the outcome shows briefly (valid / invalid with report count). | Should | MVP |
 | FR-043 | Host override per answer when enabled (§6.6). | Could | v1.1 |
 
@@ -295,7 +329,7 @@ stateDiagram-v2
 | FR-074 | **Öva själv** (solo practice): pick categories and time, play offline against the clock; scored by dictionary only. | Should | MVP |
 | FR-075 | **Share card:** after a game or a daily challenge, generate an image or emoji text ("Bokstavsjakt 1 dec · Ö · 62 p 🟩🟩🟨⬜…") without revealing answers, shareable through the system share sheet. | Must | MVP |
 | FR-076 | **Bots** (computer opponents) for solo play using dictionary answers, with difficulty levels. | Could | v2 |
-| FR-077 | **Pass-and-play** on one device. | Could | v2 |
+| FR-077 | **Pass-and-play** on one device (built, BJ-219; on Home since BJ-418). | Could | MVP |
 
 ### 7.9 Social: chat and reactions (E09)
 | ID | Requirement | Priority | Phase |
@@ -364,7 +398,7 @@ stateDiagram-v2
 |---|---|---|---|
 | FR-160 | All UI strings are in i18n files (sv default, en second). No hard-coded strings; a CI check enforces this. | Must | MVP |
 | FR-161 | Alphabets, letter pools, normalisation folding rules, dictionaries and category libraries are **per-language data**. | Must | MVP |
-| FR-162 | Romanian (ț/ș/ă/â/î handling, a Romanian library) as the second market. | Could | v2 |
+| FR-162 | Romanian (ț/ș/ă/â/î handling, a Romanian library) as the second market (built, BJ-351 to BJ-361). | Could | MVP |
 
 ---
 
@@ -391,7 +425,7 @@ stateDiagram-v2
 | Extended statistics | – | ✅ |
 | Pro badge | – | ✅ (optional) |
 
-**Kubi Club (phase 2, ADR 0009).** An optional subscription for returning daily players, separate from Pro (neither unlocks the other): a monthly themed category pack, daily-challenge leagues per season (Bronze → Diamond), private friend and office leagues, two streak shields a month, extended statistics and a yearly "Wrapped". Club never changes scoring or validation and never raises room limits; free players keep the full game, the daily challenge and its leaderboard.
+**Kubi Club (built, ADR 0009; extended statistics come with Pro or Club).** An optional subscription for returning daily players, separate from Pro (neither unlocks the other): a monthly themed category pack, daily-challenge leagues per season (Bronze → Diamond), private friend and office leagues, two streak shields a month, extended statistics and a yearly "Wrapped". Club never changes scoring or validation and never raises room limits; free players keep the full game, the daily challenge and its leaderboard.
 
 ### 8.3 Price list (suggested, Director to confirm)
 | Product | Type | Price (SEK, incl. VAT) |
@@ -399,8 +433,8 @@ stateDiagram-v2
 | **Bokstavsjakt Pro** | Non-consumable | **49 kr** |
 | Category pack (each) | Non-consumable | **19 kr** |
 | **Alla paket** (all current and future packs) | Non-consumable | **79 kr** |
-| **Kubi Club**, monthly (phase 2) | Auto-renewing subscription | **29 kr / month** |
-| **Kubi Club**, yearly (phase 2) | Auto-renewing subscription | **199 kr / year** |
+| **Kubi Club**, monthly | Auto-renewing subscription | **29 kr / month** |
+| **Kubi Club**, yearly | Auto-renewing subscription | **199 kr / year** |
 | School licence (v2) | Yearly, web/invoice | ~495 kr per school (to validate) |
 
 Optional later experiment: a "Pro + Alla paket" bundle at 99 kr.
@@ -715,7 +749,7 @@ Requirements:
 | **0: Foundations** | Repo, CI, Expo app shell, Supabase project, migrations framework, `game-core` with test vectors, i18n, design tokens, privacy/terms pages, licence tracking | CI green, `verify` passes, empty app runs on device |
 | **1: MVP (Android, SE)** | E01–E15 items marked MVP: rooms up to 10/50, custom categories, password, validation, scoring, results, rematch, chat modes, moderation, daily challenge, solo practice, share card, Pro and restore, settings, delete/export, analytics consent | All MVP FRs DONE, NFRs verified (load test, a11y, security checklist), closed test passed, store listing ready |
 | **1.1** | Category packs, seasonal events, account linking, extended stats, host override, iOS (if approved) | Pack purchase flow tested; iOS review passed |
-| **2** | Public rooms and quick play, web join, bots, pass-and-play, friends and invites, school mode, Romanian | Moderation metrics healthy for 60 days before public rooms |
+| **2** | School mode, iOS. (Public rooms and quick play, web, bots, pass-and-play, friends and invites, Romanian and Club were built before launch, §1.2; public rooms stay behind their flag until the owner turns them on.) | Owner decision |
 
 ---
 
@@ -789,14 +823,14 @@ Feature: No lost answers
 
 | # | Decision | Options | Default if undecided |
 |---|---|---|---|
-| D1 | Final app name | Bokstavsjakt · Stopp! · Ordjakt · Stad & Land (descriptive, strong for app-store search, weak as a trademark) | Keep "Bokstavsjakt" as the working title |
+| D1 | Final app name | Bokstavsjakt · Stopp! · Ordjakt · Stad & Land (descriptive, strong for app-store search, weak as a trademark) | **Decided 2026-12-05: Kubi** (OQ-62); ids wait for BJ-300 |
 | D2 | iOS at launch? | Yes (needs Apple $99/year) / later | Later (v1.1) |
 | D3 | Prices | §8.3 suggestions | As suggested |
 | D4 | Payments layer | RevenueCat / direct Play Billing | RevenueCat |
 | D5 | Repo visibility | Private (free CI minutes limited) / public (unlimited CI) | Private |
 | D6 | Staging environment | Second free Supabase project / prod with flags | Decide by ADR after checking the project limit |
 | D7 | Visual direction | **Decided 2026-12-01: "Folkkonst"** (§9.2) | – |
-| D8 | Public rooms timing | v2 after 60 days of moderation data / earlier | v2 |
+| D8 | Public rooms timing | v2 after 60 days of moderation data / earlier | Built behind the `publicRooms` flag; the owner decides when it is on (§1.2) |
 
 ---
 
@@ -862,3 +896,4 @@ Rules for the backlog:
 |---|---|---|
 | 1.0 | 2026-12-01 | First complete draft for backlog creation |
 | 1.1 | 2026-12-01 | Visual direction decided: "Folkkonst" (§9.2 design tokens, fonts, component style, ornaments, seasonal skins; D7 closed) |
+| 1.2 | 2026-12-11 | As built (BJ-407): §1.2 added (Kubi, Romania, web, Club, public rooms, owner decisions of 2026-12-10 and 2026-12-11); G4, §2.2, §6.3 (*Först klar*, server-counted STOPP), §6.6 (reports saved per tap, connected reviewers, search link), FR-041, FR-077, FR-162, §8.2–8.3, §15 and D1/D8 updated |
