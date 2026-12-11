@@ -43,8 +43,10 @@ webhook (ADR 0003) maps it like `pro`, and the event's `expiration_at_ms` become
 `entitlements.expires_at`.
 
 **Server truth:** `bj.has_club(uid)` is true only while an active `club` row has
-`expires_at > now()`. So a missed RENEWAL webhook lapses Club on its own, and an EXPIRATION, REFUND
-or immediate CANCELLATION ends it. `get_entitlements` returns `club` and `clubExpiresAt`
+`expires_at + 24 h > now()` (BJ-406: a renewal webhook that arrives a few hours late loses the
+member nothing). So a missed RENEWAL webhook lapses Club on its own a day later, and an
+EXPIRATION, REFUND or immediate CANCELLATION ends it at once. `SUBSCRIPTION_EXTENDED` moves the
+expiry; `BILLING_ISSUE` keeps access until the store's grace period (or the paid period) ends. `get_entitlements` returns `club` and `clubExpiresAt`
 (protocol 9). Club-only RPCs check `bj.has_club` on the server, never a client flag.
 
 **Where it is sold:** only in the Store screen and in a Club card on Home, outside play,

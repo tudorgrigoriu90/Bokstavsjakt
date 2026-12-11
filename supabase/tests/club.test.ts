@@ -74,6 +74,52 @@ describe('Club entitlement (BJ-340)', () => {
     expect((await ents(me)).club).toBe(false);
   });
 
+  it('stays a member for 24 h past the expiry, so a late renewal webhook loses nothing (BJ-406)', async () => {
+    const me = await db.createUser();
+    await apply([
+      { userId: me, productId: 'club', active: true, expiresAt: '2027-03-01T10:00:00.000Z' },
+    ]);
+    const has = async () =>
+      (await db.sql<{ v: boolean }>('select bj.has_club($1) as v', [me]))[0]?.v;
+    db.clock.set('2027-03-02T09:59:00Z');
+    expect(await has()).toBe(true);
+    expect(await ents(me)).toMatchObject({
+      club: true,
+      clubExpiresAt: '2027-03-01T10:00:00.000Z',
+    });
+    // The renewal arrives late: the new period counts from the store's date.
+    await apply(
+      [{ userId: me, productId: 'club', active: true, expiresAt: '2027-04-01T10:00:00.000Z' }],
+      '2027-03-02T09:00:00.000Z',
+      'RENEWAL',
+    );
+    expect((await ents(me)).clubExpiresAt).toBe('2027-04-01T10:00:00.000Z');
+    db.clock.set('2027-04-02T10:00:00Z');
+    expect(await has()).toBe(false);
+    expect(await ents(me)).toMatchObject({ club: false, clubExpiresAt: null });
+  });
+
+  it('BILLING_ISSUE keeps the member in until the store grace ends; EXPIRATION still ends it (BJ-406)', async () => {
+    const me = await db.createUser();
+    await apply([
+      { userId: me, productId: 'club', active: true, expiresAt: '2027-05-01T10:00:00.000Z' },
+    ]);
+    await apply(
+      [{ userId: me, productId: 'club', active: true, expiresAt: '2027-05-17T10:00:00.000Z' }],
+      '2027-05-01T10:05:00.000Z',
+      'BILLING_ISSUE',
+    );
+    db.clock.set('2027-05-10T10:00:00Z');
+    expect((await ents(me)).club).toBe(true);
+    await apply(
+      [{ userId: me, productId: 'club', active: false, expiresAt: '2027-05-11T10:00:00.000Z' }],
+      '2027-05-11T10:00:00.000Z',
+      'EXPIRATION',
+    );
+    db.clock.set('2027-05-11T10:01:00Z');
+    expect((await ents(me)).club).toBe(false);
+  });
+
   it('Club is separate from Pro: neither unlocks the other', async () => {
     const me = await db.createUser();
     await apply([{ userId: me, productId: 'pro', active: true, expiresAt: null }]);

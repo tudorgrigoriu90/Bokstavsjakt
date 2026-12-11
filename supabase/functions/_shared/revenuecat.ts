@@ -68,9 +68,11 @@ const GRANT = new Set([
   'RENEWAL',
   'PRODUCT_CHANGE',
   'UNCANCELLATION',
+  // BJ-406: the store moved the end of the period (e.g. a support extension).
+  'SUBSCRIPTION_EXTENDED',
 ]);
 const REVOKE = new Set(['EXPIRATION', 'REFUND']);
-const HANDLED = new Set([...GRANT, ...REVOKE, 'CANCELLATION', 'TRANSFER']);
+const HANDLED = new Set([...GRANT, ...REVOKE, 'CANCELLATION', 'TRANSFER', 'BILLING_ISSUE']);
 
 const PRODUCT_ID = /^(pro|club|all_packs|pack_[a-z0-9_]+)$/u;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
@@ -163,6 +165,29 @@ export function mapEvent(body: unknown, opts: { allowSandbox?: boolean } = {}): 
   const userId = resolveUserId(e);
   if (!userId) return { kind: 'ignore', reason: 'no_app_user' };
   if (productIds.length === 0) return { kind: 'ignore', reason: 'no_entitlement' };
+
+  if (e.type === 'BILLING_ISSUE') {
+    // BJ-406: the store is retrying the payment. Access stays until its grace period (or the
+    // paid period) ends; EXPIRATION ends it if the retry fails. No expiry: never a lifetime grant.
+    const grace = msToIso(e.grace_period_expiration_at_ms);
+    const until = [grace, expiresAt]
+      .filter((v): v is string => v !== null)
+      .sort()
+      .pop();
+    if (!until) return { kind: 'ignore', reason: 'no_expiry' };
+    return {
+      kind: 'apply',
+      event: {
+        ...base,
+        changes: productIds.map((productId) => ({
+          userId,
+          productId,
+          active: true,
+          expiresAt: until,
+        })),
+      },
+    };
+  }
 
   let active: boolean;
   if (GRANT.has(e.type)) {

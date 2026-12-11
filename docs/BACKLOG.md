@@ -3382,7 +3382,7 @@
 ### BJ-406 · Club stays active through billing retries
 
 - **Type:** Bug · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-340
 - **Requirements:** FR-120
 - **Labels:** audit (REV-7) · **Track:** DB

@@ -136,6 +136,39 @@ describe('mapEvent', () => {
     ]);
   });
 
+  it('SUBSCRIPTION_EXTENDED moves the expiry (BJ-406)', () => {
+    const exp = Date.UTC(2027, 0, 8, 10, 0, 0);
+    const e = applied(
+      mapEvent(
+        rcEvent({
+          type: 'SUBSCRIPTION_EXTENDED',
+          entitlement_ids: ['club'],
+          expiration_at_ms: exp,
+        }),
+      ),
+    );
+    expect(e.changes).toEqual([
+      { userId: UID, productId: 'club', active: true, expiresAt: new Date(exp).toISOString() },
+    ]);
+  });
+
+  it('BILLING_ISSUE keeps access until the store grace period ends (BJ-406)', () => {
+    const exp = Date.UTC(2027, 0, 1, 10, 0, 0);
+    const grace = Date.UTC(2027, 0, 17, 10, 0, 0);
+    const issue = (over: Record<string, unknown>) =>
+      mapEvent(rcEvent({ type: 'BILLING_ISSUE', entitlement_ids: ['club'], ...over }));
+    expect(
+      applied(issue({ expiration_at_ms: exp, grace_period_expiration_at_ms: grace })).changes,
+    ).toEqual([
+      { userId: UID, productId: 'club', active: true, expiresAt: new Date(grace).toISOString() },
+    ]);
+    expect(applied(issue({ expiration_at_ms: exp })).changes[0]?.expiresAt).toBe(
+      new Date(exp).toISOString(),
+    );
+    // Without any expiry it must not turn into a lifetime grant.
+    expect(issue({ expiration_at_ms: null })).toEqual({ kind: 'ignore', reason: 'no_expiry' });
+  });
+
   it('TRANSFER moves between uuids, with or without entitlement ids', () => {
     const t = applied(
       mapEvent(
@@ -167,7 +200,7 @@ describe('mapEvent', () => {
   });
 
   it('ignores other event types, anonymous users, unknown entitlements and (optionally) sandbox', () => {
-    expect(mapEvent(rcEvent({ type: 'BILLING_ISSUE' }))).toEqual({
+    expect(mapEvent(rcEvent({ type: 'SUBSCRIPTION_PAUSED' }))).toEqual({
       kind: 'ignore',
       reason: 'event_type',
     });
