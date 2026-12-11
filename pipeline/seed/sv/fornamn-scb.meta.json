@@ -1,0 +1,6 @@
+{
+  "source": "SCB (Statistics Sweden) name statistics, table BE0001TNamn10: first names with at least 100 bearers in Sweden in 2020, open data CC0; counts in pipeline/seed/sv/fornamn-scb.counts.tsv; BJ-419",
+  "licence": "CC0-1.0",
+  "url": "https://www.scb.se/vara-tjanster/oppna-data/",
+  "retrieved": "2026-12-11"
+}

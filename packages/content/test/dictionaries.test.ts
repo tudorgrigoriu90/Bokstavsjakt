@@ -113,6 +113,19 @@ describe('Romanian first names are modern (BJ-365)', () => {
   });
 });
 
+describe('Swedish first names from SCB and Wikidata (BJ-419)', () => {
+  it.each(['Anna', 'Märta', 'Örjan', 'Saga', 'Mohammed', 'Ebba', 'Alvin', 'Zlatan', 'Lars-Erik'])(
+    'knows %s',
+    (name) => {
+      expect(isKnownWord('sv', 'fornamn', name)).toBe(true);
+    },
+  );
+
+  it('covers the names thousands of Swedes carry, not only the first hand-made list', () => {
+    expect(getDictionary('sv', 'fornamn').entries.length).toBeGreaterThan(5000);
+  });
+});
+
 describe('isKnownWord', () => {
   it.each([
     ['stad', 'Malmö', true],

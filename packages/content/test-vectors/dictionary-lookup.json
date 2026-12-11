@@ -54,7 +54,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "Jimmy",
+      "answer": "Justine",
       "known": true
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "  elin  ",
+      "answer": "  dima  ",
       "known": true
     },
     {
@@ -209,7 +209,7 @@
     },
     {
       "dict": "engelsk-farg",
-      "answer": "märta",
+      "answer": "nilas",
       "known": false
     },
     {
@@ -219,12 +219,12 @@
     },
     {
       "dict": "vaxt",
-      "answer": "sixtenx",
+      "answer": "shaymaax",
       "known": false
     },
     {
       "dict": "fornamn",
-      "answer": "ove",
+      "answer": "asoumeh",
       "known": false
     },
     {
@@ -304,7 +304,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "bertil",
+      "answer": "asli",
       "known": true
     },
     {
@@ -809,7 +809,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "ovisa",
+      "answer": "asud",
       "known": false
     },
     {
@@ -939,7 +939,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "en john",
+      "answer": "en karl",
       "known": true
     },
     {
@@ -1329,7 +1329,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "nathalie",
+      "answer": "noelia",
       "known": true
     },
     {
@@ -1579,7 +1579,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "ent",
+      "answer": "eah",
       "known": false
     },
     {
@@ -2134,7 +2134,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "albin",
+      "answer": "adib",
       "known": true
     },
     {
@@ -2574,7 +2574,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "KRISTIAN",
+      "answer": "LII",
       "known": false
     },
     {
@@ -2694,7 +2694,7 @@
     },
     {
       "dict": "religion",
-      "answer": "ristina",
+      "answer": "iliana",
       "known": false
     },
     {
@@ -2919,7 +2919,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "  katarina  ",
+      "answer": "  laura  ",
       "known": true
     },
     {
@@ -3104,7 +3104,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "marianne",
+      "answer": "mio",
       "known": true
     },
     {
@@ -3124,7 +3124,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "HOLGER",
+      "answer": "INGA-BRITT",
       "known": false
     },
     {
@@ -3579,7 +3579,7 @@
     },
     {
       "dict": "svenskt-lag",
-      "answer": "christian",
+      "answer": "britt-marie",
       "known": false
     },
     {
@@ -3589,7 +3589,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "emelie",
+      "answer": "eloise",
       "known": true
     },
     {
@@ -3634,8 +3634,8 @@
     },
     {
       "dict": "fornamn",
-      "answer": "kai",
-      "known": true
+      "answer": "kjell ake",
+      "known": false
     },
     {
       "dict": "djur",
@@ -4159,7 +4159,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "en ivar",
+      "answer": "en jeremias",
       "known": true
     },
     {
@@ -4244,7 +4244,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "erman",
+      "answer": "btisam",
       "known": false
     },
     {
@@ -4454,7 +4454,7 @@
     },
     {
       "dict": "fornamn",
-      "answer": "en gunilla",
+      "answer": "en gunlög",
       "known": true
     },
     {

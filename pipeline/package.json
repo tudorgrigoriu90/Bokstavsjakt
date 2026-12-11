@@ -8,7 +8,7 @@
     "test": "jest --coverage",
     "build": "tsx src/cli.ts build",
     "fetch:wikidata": "tsx src/cli.ts fetch-wikidata",
-    "ro-names": "tsx src/cli.ts ro-names"
+    "names": "tsx src/cli.ts names"
   },
   "dependencies": {
     "@bokstavsjakt/content": "0.1.0",

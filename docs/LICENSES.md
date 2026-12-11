@@ -538,14 +538,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 114
 - **Status:** shipped
 
-### Dictionary sv/fornamn (vb3a2c1479b44)
+### Dictionary sv/fornamn (v55cf9b07623b)
 
 - **Id:** `dict.sv.fornamn`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Kubi hand-written Swedish first names (pipeline/seed/sv/fornamn.txt, written from general knowledge in BJ-210, OQ-4; names are facts, CC0); SCB (Statistics Sweden) name statistics, table BE0001TNamn10: first names with at least 100 bearers in Sweden in 2020, open data CC0; counts in pipeline/seed/sv/fornamn-scb.counts.tsv; BJ-419; Wikidata given names (P735) of people from Sweden born since 1985 with at least 2 bearers, CC0; query in pipeline/seed/sv/fornamn-wikidata.counts.tsv; BJ-419
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 476
+- **Retrieved:** 2026-12-11
+- **Items:** 5633
 - **Status:** shipped
 
 ### Dictionary sv/frukt (vc8c8f8dec9de)

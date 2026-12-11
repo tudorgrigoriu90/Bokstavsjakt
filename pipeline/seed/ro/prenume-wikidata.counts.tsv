@@ -5,7 +5,7 @@
 # Query 2, bearers born 1975 or later (column born_1975):
 #   SELECT ?name (SAMPLE(?l) AS ?label) (COUNT(DISTINCT ?p) AS ?n) WHERE { VALUES ?c { wd:Q218 wd:Q217 } ?p wdt:P27 ?c; wdt:P569 ?b; wdt:P735 ?name. FILTER(YEAR(?b) >= 1975) OPTIONAL { ?name rdfs:label ?ro FILTER(LANG(?ro) = "ro") } OPTIONAL { ?name rdfs:label ?mul FILTER(LANG(?mul) = "mul") } OPTIONAL { ?name rdfs:label ?en FILTER(LANG(?en) = "en") } BIND(COALESCE(?ro, ?mul, ?en) AS ?l) } GROUP BY ?name ORDER BY DESC(?n)
 # Rule (pipeline/src/names.ts): a name ships in prenume-wikidata.txt when born_1975 >= 2 and it is
-# written in Latin script. Regenerate the list with: npm run ro-names -w @bokstavsjakt/pipeline
+# written in Latin script. Regenerate the list with: npm run names -w @bokstavsjakt/pipeline
 name	born_1985	born_1975
 Alexandru	209	280
 Andrei	194	231
