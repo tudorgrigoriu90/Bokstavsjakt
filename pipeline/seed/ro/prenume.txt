@@ -1,5 +1,7 @@
-# Prenume românești și internaționale uzuale.
-# Include nume moderne date copiilor (2015–2025), după topurile publice din România și Moldova.
+# Prenume românești și internaționale uzuale, adăugate de mână (BJ-355, BJ-408).
+# Include nume moderne date copiilor (2015–2025), după topurile publice din România și Moldova,
+# și nume românești tradiționale cu un singur purtător în Wikidata (sub pragul din
+# prenume-wikidata.counts.tsv). Sursa este înregistrată în prenume.meta.json și docs/LICENSES.md.
 Ada
 Adela
 Adelina
@@ -12,12 +14,15 @@ Alberto
 Alesia
 Alex
 Alexandra
+Alexandrina
 Alexandru
 Alexia
 Alice
 Alin
 Alina
+Aliona
 Amalia
+Ambrozie
 Amelia
 Ana
 Anais
@@ -26,9 +31,12 @@ Anca
 Anda
 Andi
 Andra
+Andrada
 Andreea
 Andrei
+Aneta
 Angela
+Anisia
 Anton
 Antonia
 Antonio
@@ -37,6 +45,7 @@ Ariana
 Arina
 Aristide
 Aron
+Aura
 Aurel
 Aurelia
 Aurora
@@ -50,10 +59,15 @@ Bogdana
 Bryan
 Bucur
 Camelia
+Camil
 Carla
 Carmen
+Carmina
 Carol
 Casandra
+Casian
+Casiana
+Catinca
 Cezar
 Cezara
 Chloe
@@ -65,12 +79,16 @@ Claudiu
 Codrin
 Codruț
 Constantin
+Constantina
 Corina
 Cornel
 Cornelia
 Cosmin
 Costel
+Costică
 Costin
+Costina
+Costinel
 Cristi
 Cristian
 Cristiana
@@ -83,6 +101,7 @@ Dan
 Dana
 Daniel
 Daniela
+Daniil
 Daria
 Darius
 David
@@ -104,6 +123,7 @@ Ecaterina
 Edi
 Eduard
 Edward
+Ela
 Elena
 Elias
 Eliza
@@ -115,8 +135,10 @@ Emma
 Eric
 Erik
 Erika
+Estera
 Eugen
 Eugenia
+Eugeniu
 Eva
 Evelina
 Eveline
@@ -124,27 +146,35 @@ Fabian
 Felicia
 Filip
 Flavia
+Flaviana
+Flaviu
 Flavius
 Florentina
 Florian
 Florin
 Florina
 Francesco
+Fănică
 Gabi
 Gabriel
 Gabriela
+Gavril
 Gelu
 George
 Georgeta
 Georgiana
 Gheorghe
+Gigi
 Giulia
 Grigore
+Gruia
 Hanna
+Haralambie
 Horațiu
 Horia
 Iacob
 Ianis
+Ianoș
 Iasmina
 Ileana
 Ilie
@@ -156,13 +186,16 @@ Ion
 Ionel
 Ionela
 Ionuț
+Iosefina
 Iosif
 Irina
+Irineu
 Iris
 Isabela
 Iulia
 Iulian
 Iuliana
+Iulius
 Iustin
 Ivan
 Izabela
@@ -182,8 +215,10 @@ Lenuța
 Leon
 Lia
 Liam
+Liana
 Liliana
 Livia
+Liviana
 Liviu
 Lorelai
 Lorena
@@ -194,8 +229,11 @@ Lucian
 Luciana
 Luiza
 Luna
+Lăcrămioara
 Magda
 Maia
+Malina
+Manole
 Mara
 Marcel
 Marcela
@@ -226,7 +264,9 @@ Mircea
 Mirela
 Miruna
 Monica
+Mugur
 Mădălina
+Măriuca
 Natalia
 Natalie
 Natan
@@ -238,6 +278,7 @@ Nicole
 Nicoleta
 Nicolò
 Nicu
+Nikita
 Ninel
 Noah
 Noemi
@@ -259,6 +300,7 @@ Petronela
 Petru
 Radu
 Rafael
+Rahela
 Raisa
 Raluca
 Ramona
@@ -276,6 +318,7 @@ Romeo
 Romina
 Roxana
 Rozalia
+Rucsandra
 Ruxandra
 Ryan
 Răzvan
@@ -289,16 +332,24 @@ Selena
 Sergiu
 Sienna
 Silvia
+Silvian
+Silviana
 Silviu
+Simeon
 Simona
 Smaranda
+Snejana
 Sofia
 Sonia
 Sorin
 Sorina
 Stefan
 Stela
+Steliana
+Stella
+Stere
 Sânziana
+Tabita
 Tamara
 Tania
 Teo
@@ -312,9 +363,11 @@ Toma
 Traian
 Tudor
 Tudora
+Tudorel
 Valentin
 Valentina
 Valeria
+Valerian
 Valeriu
 Vasile
 Vera
@@ -324,9 +377,15 @@ Victor
 Victoria
 Vincent
 Viorel
+Viorela
 Viorica
 Virgil
+Virgiliu
+Virginia
 Vlad
+Vlada
+Vlăduță
+Xenia
 Yasmina
 Zamfira
 Zara
@@ -334,4 +393,6 @@ Zenovia
 Zian
 Zoe
 Ștefan
+Ștefana
 Ștefania
+Ștefăniță

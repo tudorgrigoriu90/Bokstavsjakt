@@ -104,7 +104,12 @@ describe('Romanian first names are modern (BJ-365)', () => {
   });
 
   it('is much larger than the first hand-made list', () => {
-    expect(getDictionary('ro', 'fornamn').entries.length).toBeGreaterThan(800);
+    // 337 hand-made names before BJ-365; BJ-408 drops Wikidata names with a single bearer.
+    expect(getDictionary('ro', 'fornamn').entries.length).toBeGreaterThan(650);
+  });
+
+  it.each(['Júnior', 'Collins', 'Lee'])('drops the one-off Wikidata name %s (BJ-408)', (name) => {
+    expect(isKnownWord('ro', 'fornamn', name)).toBe(false);
   });
 });
 

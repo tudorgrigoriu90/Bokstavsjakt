@@ -3412,7 +3412,7 @@
 ### BJ-408 · Romanian first names through the pipeline
 
 - **Type:** Task · **Priority:** Low · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-365
 - **Requirements:** CNT-2
 - **Labels:** audit (REV-9) · **Track:** CONTENT

@@ -197,14 +197,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 85
 - **Status:** shipped
 
-### Dictionary ro/fornamn (v41e7c528d685)
+### Dictionary ro/fornamn (ve29eaae3ee46)
 
 - **Id:** `dict.ro.fornamn`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi hand-added Romanian first names (authored in pipeline/seed/ro/prenume.txt from common usage, public baby-name top lists of Romania and Moldova and traditional names below the Wikidata bearer threshold; names are facts, CC0; BJ-408); Wikidata given names (P735) of people from Romania and Moldova with at least 2 bearers born since 1975, CC0; queries in pipeline/seed/ro/prenume-wikidata.counts.tsv; BJ-408
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 927
+- **Retrieved:** 2026-12-11
+- **Items:** 683
 - **Status:** shipped
 
 ### Dictionary ro/frukt (v3995dfe2b5eb)
