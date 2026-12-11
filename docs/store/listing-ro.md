@@ -16,7 +16,7 @@
 ## Titlu
 
 ```text
-Kubi: Țări, orașe, ape
+Kubi: Țări orașe ape și altele
 ```
 
 ## Descriere scurtă

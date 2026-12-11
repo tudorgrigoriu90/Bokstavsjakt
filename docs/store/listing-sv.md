@@ -16,7 +16,7 @@
 ## Titel
 
 ```text
-Kubi: Stad, land, flod
+Kubi: Stad, land, flod & mer
 ```
 
 ## Kort beskrivning
