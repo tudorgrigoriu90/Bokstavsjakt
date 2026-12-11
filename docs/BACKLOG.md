@@ -1328,7 +1328,7 @@
 ### BJ-214 · Daily leaderboard: top 100, own rank, friends (opt-in)
 
 - **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** IN-PROGRESS (server and app done; friends opt-in toggle waits for OQ-54)
+- **Status:** DONE
 - **Depends on:** BJ-212
 - **Requirements:** FR-072
 - **Labels:** backend, app · **Track:** DB+APP
@@ -2836,7 +2836,7 @@
 ### BJ-413 · Import the full official COR list
 
 - **Type:** Story · **Priority:** Low · **Phase:** Later · **Estimate:** 2 SP
-- **Status:** BLOCKED (the official file on mmuncii.ro was unreachable from the build container on 2026-12-10)
+- **Status:** BLOCKED (the official file on mmuncii.ro was unreachable from the build container on 2026-12-10 and again on 2026-12-11; the owner can download it and commit it under `pipeline/sources/`)
 - **Depends on:** BJ-412
 - **Requirements:** FR-041
 - **Labels:** content · **Track:** CONTENT
