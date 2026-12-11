@@ -23,6 +23,7 @@ const routes = {
   solo: stub('solo'),
   store: stub('store'),
   public: stub('public'),
+  pass: stub('pass'),
   profile: stub('profile'),
   'settings/index': stub('settings'),
 };
@@ -117,6 +118,15 @@ describe('Home (BJ-140)', () => {
     useSession.setState({ profile: testProfile({ ageConfirmed: false }) });
     await renderHome();
     expect(screen.queryByTestId('home-public')).toBeNull();
+  });
+
+  it('opens pass-and-play from Home, also offline (BJ-418)', async () => {
+    useConnectivity.setState({ online: false });
+    await renderHome();
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Flera spelare på en telefon: skicka runt' }),
+    );
+    expect(screen).toHavePathname('/pass');
   });
 
   it('has no offline banner when online', async () => {

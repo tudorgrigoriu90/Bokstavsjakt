@@ -3513,6 +3513,19 @@
 - **Tests (write first):** app tests for the URL and the opening.
 - **Definition of Done:** §14.7
 
+### BJ-418 · Pass-and-play straight from Home
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 1 SP
+- **Status:** DONE
+- **Depends on:** BJ-219
+- **Requirements:** FR-074
+- **Labels:** owner request 2026-12-11 · **Track:** APP
+- **Description:** As a group with one phone, I want to find "several players, one phone" on Home, not only inside solo practice. The owner asked for this mode without finding it.
+- **Acceptance criteria:**
+  1. Home shows a "Flera på en telefon" card that opens `/pass`, also offline.
+- **Tests (write first):** Home route test; accessibility audit of Home.
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary

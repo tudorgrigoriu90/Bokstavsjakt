@@ -146,6 +146,16 @@ export function HomeScreen() {
             onPress={online ? go('/store') : undefined}
           />
         </View>
+        {/* BJ-418: pass-and-play (BJ-219) straight from Home; it works offline, no server. */}
+        <Card
+          raised
+          onPress={go('/pass')}
+          accessibilityLabel={t('pass.entryA11y')}
+          testID="home-pass"
+        >
+          <Text variant="h3">{t('pass.entry')}</Text>
+          <Text color="link">{`${t('pass.entryHint')} ›`}</Text>
+        </Card>
         {publicRooms ? (
           <Card
             raised
