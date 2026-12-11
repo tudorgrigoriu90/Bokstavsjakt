@@ -838,12 +838,13 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 508
 - **Status:** shipped
 
-### Dictionary sv/yrke (v8bd627bac3c4)
+### Dictionary sv/yrke (v1c9fa872dc10)
 
 - **Id:** `dict.sv.yrke`
-- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
-- **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 273
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** Kubi hand-written Swedish occupation titles (pipeline/seed/sv/yrke.txt, written from general knowledge in BJ-210, OQ-4; CC0); ESCO (European Skills, Competences, Qualifications and Occupations) v1.2, Swedish occupation labels, © European Union; BJ-420
+- **URL:** https://esco.ec.europa.eu
+- **Retrieved:** 2026-12-11
+- **Items:** 3892
 - **Status:** shipped
+- **Obligations:** Credit: Kubi hand-written Swedish occupation titles (pipeline/seed/sv/yrke.txt, written from general knowledge in BJ-210, OQ-4; CC0); ESCO (European Skills, Competences, Qualifications and Occupations) v1.2, Swedish occupation labels, © European Union; BJ-420, https://esco.ec.europa.eu, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.

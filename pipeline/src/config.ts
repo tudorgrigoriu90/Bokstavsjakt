@@ -33,7 +33,7 @@ const SV_INPUTS: Inputs = {
   bakverk: ['bakverk'],
   dryck: ['dryck'],
   fornamn: ['fornamn', 'fornamn-scb', 'fornamn-wikidata'],
-  yrke: ['yrke'],
+  yrke: ['yrke', 'esco-yrke'],
   sport: ['sport'],
   klader: ['klader'],
   farg: ['farg'],

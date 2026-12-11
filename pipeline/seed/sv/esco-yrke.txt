@@ -1,0 +1,3807 @@
+# Yrken på svenska ur ESCO (European Skills, Competences, Qualifications and Occupations) v1.2,
+# EU:s klassificering i linje med ISCO-08. Föredragna och alternativa benämningar för 2942 yrken,
+# högst 3 ord och 40 tecken, utan komma, parenteser och siffror (benämningar som "chef, träindustri"
+# skriver ingen spelare). Fyra yrken där ESCO:s API svarar med fel ger bara sin föredragna benämning.
+# Sökning: ec.europa.eu/esco/api/search?language=sv&type=occupation&full=true (BJ-420), 2026-12-11.
+# Källa och licens: esco-yrke.meta.json.
+A-fotograf
+A-ritare
+AD
+AI-expert
+AI-inseminatör
+AI-specialist
+AI-systemdesigner
+BMA
+CAD-konstruktör
+CAD-operatör
+CAD-ritare
+CAD-tekniker
+CD
+CEO
+CGI-animatör
+CGI-modellör
+CNC-borrare
+CNC-fräsare
+CNC-hyvlare
+CNC-maskin
+CNC-operatör
+CNC-programmerare
+CNC-svarvare
+COO
+Creative Director
+DJ
+EOD-operatör
+FDO
+FMS-operatör
+FOO
+Flight Data Operator
+FoU-chef
+HLR-instruktör
+HR-assistent
+HVAC-ingenjör
+IC-utvecklare
+IKT-affärsanalyschef
+IKT-anskaffare
+IKT-användbarhetstestare
+IKT-applikationskonfigurator
+IKT-dokumentationsansvarig
+IKT-dokumentationschef
+IKT-dokumentationschefer
+IKT-expert
+IKT-forskare
+IKT-forskningsansvarig
+IKT-forskningschef
+IKT-forskningschefer
+IKT-forskningskonsult
+IKT-företagsanalyschefer
+IKT-granskningschefer
+IKT-hjälpmedelstestare
+IKT-informationsansvarig
+IKT-informationschef
+IKT-inköpare
+IKT-integrationsingenjörer
+IKT-kapacitetsplanerare
+IKT-konsult
+IKT-konsulter
+IKT-kundansvarig
+IKT-kundchef
+IKT-kundrelationsansvarig
+IKT-kundservicemedarbetare
+IKT-kundservicepersonal
+IKT-kunskapsansvarig
+IKT-kunskapschef
+IKT-kvalitetsansvarig
+IKT-kvalitetssäkringschef
+IKT-köpare
+IKT-lärare
+IKT-miljöansvarig
+IKT-miljöansvariga
+IKT-miljöchef
+IKT-motståndsanalytiker
+IKT-motståndskraftsspecialist
+IKT-motståndsutvärderare
+IKT-produktansvarig
+IKT-produktchef
+IKT-produktchefer
+IKT-programutvecklare
+IKT-projektansvarig
+IKT-projektchef
+IKT-projektledare
+IKT-resultatchef
+IKT-rådgivare
+IKT-supportavdelningsrepresentant
+IKT-supportpersonal
+IKT-systemadministratör
+IKT-systemanalytiker
+IKT-systemerare
+IKT-systemtestare
+IKT-systemtestprovare
+IKT-systemutvecklare
+IKT-säkerhetsexpert
+IKT-säkerhetstekniker
+IKT-tekniker
+IKT-tekniker för förhandsförsäljning
+IKT-testanalytiker
+IKT-utbildare
+IKT-utbildningsgivare
+IKT-vetenskapsman
+IT-affärsanalyschef
+IT-affärsanalytiker
+IT-affärsutvecklingschef
+IT-forskare
+IT-forskningschef
+IT-kapacitetsplanerare
+IT-konsult
+IT-kundservicemedarbetare
+IT-miljöansvarig
+IT-processchef
+IT-produktchef
+IT-produktchefer
+IT-projektledare
+IT-rådgivare
+IT-storkundsansvarig
+IT-systemanalytiker
+IT-systemprovare
+IT-systemtestare
+IT-systemutvecklare
+IT-säkerhetstekniker
+IT-utbildare
+Instrumenteringstekniker
+Kyl- och värmepumpsmontör
+LSS-handläggare
+MAG-svetsare
+MIG-svetsare
+NC-borrare
+NC-hyvlare
+NC-svarvare
+NDT-inspektör
+NS-borrare
+NS-svarvare
+NVOCC
+OFP-inspektör
+OFP-specialist
+PACS-ansvarig
+PR-konsult
+SEO
+SOS-operatör
+Steinerlärare
+T-baneförare
+TBM-maskinist
+TIG-svetsare
+TV-tekniker
+Tekniker inom medicinteknik
+UI-designer
+UI-utvecklare
+VA-drifttekniker
+VA-ingenjör
+VA-projektör
+VA-tekniker
+VB-tekniker
+VD-assistent
+VD-sekreterare
+VVS-ingenjör
+VVS-installatör
+VVS-isolerare
+VVS-konstruktör
+VVS-montör
+VVS-projektör
+VVS-tekniker
+Väg- och vattenbyggnadsingenjör
+administrativ assistent
+administratör
+administratör av databas
+administratör för butlers
+administratörer av webb
+adminstratör för telekommunikation
+advokat
+advokatsekreterare
+affischuppsättare
+affischör
+affärsanalytiker
+affärsbiträde
+affärscoach
+affärskonsult
+affärsområdeschef
+affärsprocesspecialist
+affärsresekonsult
+affärsutvecklingschef för IKT
+affärsutvecklingschef för webben
+affärsutvecklingschefer för IKT
+agilitycoach
+agilityvisare
+agronom
+aktiemäklare
+aktuarieassistent
+aktuariekonsult
+akupunktör
+akustikingenjör
+akutveterinär
+akvariechef
+ambassadråd
+ambassadör
+ambulanssjukvårdare
+ammunitionsarbetare
+ammunitionsförsäljare
+ammunitionsröjare
+analysansvarig
+analyserare inom telekom
+analyserare inom telekommunikation
+analytiker av data
+analytiker för IT-katastrofåterställning
+analytiker för IT-motståndskraft
+analytiker för användargränssnitt
+analytiker för verksamhetskontinuitet
+analytiker inom livsmedel
+analytiker inom telekom
+analytiker inom telekommunikation
+analytikern inom livsmedel
+analytisk kemist
+anbudsingenjör
+andre maskinist
+andre styrman
+anestesisjuksköterska
+animationslayoutare
+animationsledare
+animatör
+anläggningsarbetare
+anläggningschef
+anläggningsdykare
+annonschef
+annonskonsult
+annonssäljare
+annonssättare
+anodiserare
+anodiseringsoperatör
+ansvar för cigarettmärkning
+ansvar för kundupplevelse
+ansvar för mjölkbearbetningsmaskin
+ansvarig för IKT-granskning
+ansvarig för IKT-kundservice
+ansvarig för IKT-kvalitetssäkring
+ansvarig för IKT-produkter
+ansvarig för IT-affärsanalys
+ansvarig för IT-granskning
+ansvarig för IT-kundrelationer
+ansvarig för IT-kundservice
+ansvarig för IT-kvalitetssäkring
+ansvarig för bakugn
+ansvarig för bryggeri
+ansvarig för camping
+ansvarig för ciderpress
+ansvarig för cigarettmaskin
+ansvarig för cigarettmärkning
+ansvarig för community
+ansvarig för databasen
+ansvarig för djurfoder
+ansvarig för fettrening
+ansvarig för fiskkonservering
+ansvarig för foder
+ansvarig för fruktpress
+ansvarig för gasöverföringssystemet
+ansvarig för groning
+ansvarig för juicepress
+ansvarig för jäsningslokal
+ansvarig för kaffekvarn
+ansvarig för kakaopress
+ansvarig för kolsyremaskin
+ansvarig för kommunikationsinfrastruktur
+ansvarig för kundupplevelse
+ansvarig för köttbearbetning
+ansvarig för lantbruksmaskinsförare
+ansvarig för livsmedelstillverkning
+ansvarig för läskedryckstillverkning
+ansvarig för mjölkbearbetning
+ansvarig för mjölkbearbetningsmaskin
+ansvarig för oljekvarn
+ansvarig för programvara
+ansvarig för researrangörsföretag
+ansvarig för resmål
+ansvarig för rum
+ansvarig för skållning
+ansvarig för telekommunikation
+ansvarig för trädgårdsodling
+ansvarig för tuggummimaskin
+ansvarig för underhållning
+ansvarig för urbening
+ansvarig för vinodling
+ansvarig för växtodling
+ansvarig för webb
+ansvarig på recirkulationsanläggning
+ansvarig på spritfabrik
+ansvarig servitör
+ansvariga för IKT-kvalitetssäkring
+ansvariga för cigarettmaskin
+ansvariga för jäsningslokal
+ansvariga för kaffekvarn
+ansvariga för klargöringsprocessen
+ansvariga för kolsyremaskin
+ansvariga för kryddblandningsmaskin
+ansvariga för köttbearbetning
+ansvariga för pastamaskin
+ansvariga för skållning
+ansvariga för stärkelseutvinning
+ansvariga för trädgårdsodling
+ansvariga för tuggummiproduktion
+ansvariga för växtodling
+antagningssamordnare
+antikhandlare
+antikvariatsbiträde
+antikvarie
+antropolog
+användbarhetsingenjör
+användningsanalytiker
+användningsutvärderare
+apnédykare
+apotekare
+apoteksassistent
+apotekschef
+app-programmerare
+appkodare
+appkonfigurator
+applikationsarkitekt
+applikationsingenjör
+applikationsintegrationsrådgivare
+applikationsprogrammerare
+applikationsprovare
+applikationstestare
+applikationsutvecklare
+applikationsändrare
+appreterare
+appreteringstekniker
+apputvecklare
+arbetare i jäsningslokal
+arbetare i skog
+arbetare i tobakslager
+arbetare i trädgård
+arbetare inom klargöring
+arbetare inom köttbearbetning
+arbetare inom tuggummiproduktion
+arbetare inom vegetabilieproduktion
+arbetare inom växtodling
+arbetare på destilleri
+arbetare på kennel
+arbetarna i tobakslager
+arbetsförmedlare
+arbetsledare för städning
+arbetsledare för städpersonal
+arbetsledare på destilleri
+arbetsledare på mälteri
+arbetsledare på mälterier
+arbetsledaren för städpersonal
+arbetsledaren på destilleri
+arbetsmiljöingenjör
+arbetsmiljöinspektör
+arbetstagare i tobakslager
+arbetstagare inom växtodling
+arbetsterapeut
+arbetsterapibiträde
+arborist
+arborrare
+argonbågsvetsare
+arkeolog
+arkibibliotekarie
+arkitekt
+arkitekt för e-lärande
+arkitekter för e-learning
+arkitekter för e-lärande
+arkivarie
+arkivassistent
+arkivchef
+armégeneral
+armémajor
+arméofficer
+aromaterapeut
+arrangör
+art director
+artilleriofficer
+artistagent
+artistbokare
+asbestsanerare
+asfaltsverksoperatör
+assistent i församlingsarbete
+astrolog
+astronaut
+astronom
+ateljésömmerska
+attaché
+attraktionstekniker
+attributmakare
+attributör
+au pair
+audiolog
+auktionist
+auktionsförättare
+auktionsutropare
+automationsingenjör
+automationstekniker
+automatiseringsingenjör
+automatskötare
+automatsvarvare
+av-tekniker
+avbrännare
+avdelningschef
+avfallschef
+avfallsmäklare
+avgjutare
+avisningsmaskinförare
+avisningsutrustningstekniker
+avloppsinstallatör
+avloppsmontör
+avloppstekniker
+avlöningskontorist
+avsyningsoperatör
+avtalschef
+avtalsförhandlare
+avtalsingenjör
+avvattningstekniker
+avvecklingsingenjör
+b-ljud
+badmästare
+badrumsinstallatör
+badrumsmontör
+badvakt
+badvärd
+bagagekontrollant
+bagare
+bagaren
+bagarna
+bageribiträde
+bakare
+bakugnsansvarig
+bakugnsansvariga
+balsamatör
+balsamerare
+band- och remtillverkare
+bandlastarförare
+bandschaktarförare
+bandsågare
+bangårdsoperatör
+bankchef
+bankdirektör
+bankettansvarig
+bankkassör
+banläggare
+barberare
+barista
+baristan
+baristor
+barkmaskinskötare
+barnflicka
+barnmorska
+barnpassare
+barnskötare
+barnvakt
+barservitris
+barservitör
+bartender
+bartender för cocktails
+bartendern
+bartendrar
+batteriarbetare
+batteritestare
+befaren maskinpersonal
+befälhavare
+befälhavare i flottan
+begravningsassistent
+begravningsentreprenör
+begravningsrepresentant
+begravningsrådgivare
+behandlingsassistent
+behandlingspedagog
+beklädnadstekniker
+bekämpningsmedelsarbetare
+bekämpningsmedelsspridare
+beläggningsarbetare
+beläggningsmaskinförare
+bensinmacksbiträde
+bensinstationsbiträde
+bensinstationspersonal
+berggrundsgeolog
+bergmekaniker
+bergsguide
+bergsingenjör
+bergsprängare
+bergvärmeinstallatör
+beräkningsingenjör
+berättarröst
+besiktningsman
+beställningskomakare
+beställningsskomakare
+beteendevetare
+betjänt
+betongarbetare
+betonggjutare
+betonggolvläggare
+betonghåltagare
+betonginspektör
+bibliotekarie
+bibliotekarie för databand
+biblioteksassistent
+bibliotekschef
+bidragshandläggare
+bidragsrådgivare
+bildelspecialist
+bildelsspecialist
+bildemontör
+bildhuggare
+bildkonstlärare
+bildkonstnär
+bildlärare
+bildmanustecknare
+bildredaktör
+bildskärmssättare
+bildsättare
+bilelektriker
+bilförsäljare
+bilglasmontör
+biljettkassör
+biljettkassörska
+biljettkontrollant
+biljettkontrollör
+bilkonstruktör
+billackerare
+billarmsinstallatör
+bilmekaniker
+bilrekonditionerare
+bilrenoverare
+bilskollärare
+bilsystemingenjör
+biltapetserare
+biltekniker
+biltvättare
+biluthyrare
+bilverkstadsansvarig
+bilvårdare
+bindare av tobaksblad
+bingoutropare
+biodlare
+biofysiker
+biogastekniker
+biografmaskinist
+bioingenjör
+biokemiingenjör
+biokemist
+biolog
+biologtekniker
+biomaskinist
+biomedicinsk analytiker
+biotekniker inom livsmedel
+bioteknolog inom livsmedel
+biståndsarbetare
+biståndsbedömare
+biståndshandläggare
+bisättare
+biträdande butikschef
+biträdande lektor
+biträdande pilot
+biträdande rektor
+biuppfödare
+blandare av spritdryck
+blandningsanläggningsledare
+blandningsanläggningsskötare
+blanksticksgravör
+blockgjutare och kakelformare
+blockmaskinoperatör
+blodprovtagare
+blodprovtagningspersonal
+bloggare
+blomsterförsäljare
+blysättare
+blästrare
+blåsinstrumentmakare
+blåsinstrumenttillverkare
+body artist
+bohags- och flyttbilsförare
+bokbindare
+bokbinderiarbetare
+bokbinderitekniker
+bokförare
+bokhandelsbiträde
+bokningsansvarig
+bokningsassistent
+bokningspersonal
+bokrestauratör
+bomullsrensmaskinskötare
+bonde
+bookmaker
+borgarråd
+borgmästare
+borrare
+borrmaskinsoperatör
+borrningschef
+borrtekniker
+borrutrustningsansvarig
+borstmakare
+boskapsskötare
+boskapsuppfödare
+boskapsvakt
+boskapsvårdare
+bostadsförvaltare
+botaniker
+bovärd
+boxningsinstruktör
+boxningslärare
+brandchef
+brandingenjör
+brandinspektör
+brandlarmsinstallatör
+brandlarmsmontör
+brandlarmstekniker
+brandman
+brandmansutbildare
+brandmästare
+brandskyddsingenjör
+brandskyddstekniker
+brandtekniker
+brevbärare
+brigadgeneral
+brodermaskinoperatör
+brodör
+brodös
+broinspektör
+bromsexpert
+bromsmekaniker
+brottsplatsundersökare
+brunnsborrare
+brunnsgrävare
+bryggarbetare
+bryggare
+bryggeriansvarig
+bryggerihantering
+brygghusarbetare
+bryggmästare
+brödbakare
+bröllopskoordinator
+bröllopsplanerare
+bröllopssamordnare
+budbilsförare
+buddhistmunk
+buddhistnunna
+budgetanalytiker
+budgetchef
+busschaufför
+bussförare
+bussmekaniker
+busstekniker
+butiksansvarig
+butikschef
+butiksdemonstratör
+butiksentreprenör
+butikskassör
+butikskommunikatör
+butikskontrollant
+butiksspanare
+butikssäljare
+butler
+butler på hotell
+bygg- och anläggningsentreprenör
+byggarbetsmiljöinspektör
+byggarbetsmiljösamordnare
+byggekonom
+byggentreprenör
+byggmästare
+byggnadsantikvarie
+byggnadsarbetare
+byggnadsingenjör
+byggnadsinspektör
+byggnadskonstruktör
+byggnadskontrollant
+byggnadsmontör
+byggnadsmålare
+byggnadsplåtslagare
+byggnadsritare
+byggnadssmed
+byggnadssnickare
+byggrådgivare
+bänkborrare
+bärgningsdykare
+bågsvetsare
+bårbärare
+båtinredare
+båtmontör
+båtritare
+båtsman
+båtvärd
+båtvärdinna
+börsmäklare
+caféchef
+campingansvarig
+campingarbetare
+campingchef
+campingchefer
+campingledare
+campingpersonal
+casinokassör
+catwalkmodell
+cellobyggare
+cembalobyggare
+cembalotillverkare
+cementarbetare
+centralbankschef
+centralbanksdirektör
+centrifugansvarig
+centrifughanterare
+centrifugskötare
+centrifugskötaren
+certifierad energiexpert
+chargé d'affaires
+chattoperatör
+chef
+chef för IKT-granskning
+chef för IKT-kundservice
+chef för IKT-kvalitetssäkring
+chef för IKT-miljö
+chef för IT-kundrelationer
+chef för camping
+chef för data
+chef för dataprocessering
+chef för e-handel
+chef för information
+chef för kommunikationsinfrastruktur
+chef för kundrelationer
+chef för livsmedelstillverkning
+chef för resmål
+chef för rum
+chef för skog
+chef för stall
+chef för städning
+chef för telekommunikation
+chef för trädgårdsproduktion
+chef för turistinformation
+chef för växtodling
+chef på bränneri
+chef på fiskeanläggning
+chef på mälteri
+chef på researrangörsföretag
+chef på resebyrå
+chef på resekundservice
+chef på turistbyrå
+chef vid intresseorganisation
+chefer för IKT-dokumentation
+chefer för IKT-granskning
+chefer för IKT-kundservice
+chefer för e-handel
+chefer för kundförhållanden
+chefer för kundrelationer
+chefer för livsmedelstillverkning
+chefer för programvara
+chefer för telekommunikation
+chefer på researrangörsföretag
+chefer på resebyrå
+chefredaktör
+chefsfotograf
+chefsjurist
+chefskock
+chefskonditor
+chefskonditorer
+chefskonditorn
+chefssekreterare
+chefssockerbagare
+chefssommelier
+chefssommelieren
+chefssommelierer
+chefsstrateg
+chefstjänsteman vid arbetsgivarförening
+chefstjänsteman vid fackförbund
+chefstjänsteman vid fackförening
+chefstjänsteman vid idrottsorganisation
+chefstjänsteman vid intresseorganisation
+chief executive officer
+chief operating officer
+chokladbagare
+chokladexpert
+chokladfabriksarbetare
+chokladfabriksarbetaren
+chokladmästare
+chokladmästaren
+chokladspecialist
+cidermästare
+cidermästaren
+cidertillverkare
+cigarettmaskinansvarig
+cigarettmaskinskötare
+cirkusartist
+cirkuskonstlärare
+cirkuslärare
+cisternreparatör
+cisternvårdare
+coach
+cocktailbartender
+cocktailbartendrar
+communityansvarig
+communitykonstnär
+complianceingenjör
+containerkranförare
+copywriter
+cover
+csr-chef
+cykelbud
+cykelmontör
+cykelreparatör
+cylinderborrare
+cylinderslipare
+cytodiagnostiker
+dagbarnvårdare
+damfrisör
+dammskötare fiskeodling
+damskräddare
+dansare
+danslärare
+dansrepetitör
+dansterapeut
+dataanalytiker
+dataansvarig
+dataarkitekt
+databasadministratör
+databasadministratörer
+databasansvarig
+databasarkitekt
+databasdesigner
+databasformgivare
+databasintegrator
+databaskodare
+databaskonfigurator
+databasprogrammerare
+databasutvecklare
+datacentralsoperatör
+datacentralsoperatörer
+datachef
+datachefer
+dataförstärkare
+dataingenjör
+dataintegrator
+datakvalitetsexpert
+datakvalitetsspecialist
+dataman
+datareparatör
+dataspecialist
+dataspeldesigner
+dataspelsdesigner
+dataspelsdesigners
+dataspelstillverkare
+dataspelsutvecklare
+datatekniker
+datavetare
+datavetenskapsforskare
+datavetenskapsman
+datingkonsult
+datorreparatör
+dejtingkonsult
+dekan
+dekanus
+dekorationsmålare
+dekoratör
+dekorbyggare
+dekormålare
+dekorsnickare
+demograf
+demonstratör
+demonteringsarbetare
+departementschef
+deponiarbetare
+designer av användargränssnitt
+designer av datamodeller
+designer av dataspel
+designer av instruktioner
+designer av klientdel
+designer av maskininlärningssystem
+designer av trädgårdar
+designer för databaser
+designer för e-lärande
+designingenjör
+desktopoperatör
+destillatör
+destillatör av jäst
+destillatörer
+destilleriarbetare
+destilleriarbetaren
+destillerimjölnare
+diakon
+dieselmekaniker
+dieselmotormekaniker
+dietist
+dietistassistent
+dietkock
+dietkokerska
+digital konstnär
+digitaltryckare
+diplomat
+direktionssekreterare
+direktör
+dirigent
+disc jockey
+discjockey
+diskjockey
+distributionschef
+distributionschef inom turism
+distributionselektriker
+distributionsförare
+distriktssköterska
+diversearbetare
+dj
+djuphavsfiskare
+djuptryckare
+djurbehaviorist
+djurbehaviorister
+djurdoktor
+djurembryoöverföringsspecialist
+djurfoder- och köttproduktionsansvarig
+djurfodernäringsfysiolog
+djurfysioterapeut
+djurhemschef
+djurhållare
+djurkiropraktor
+djurkontrollant
+djurmassör
+djurmassörer
+djurosteopat
+djurosteopater
+djurparkschef
+djurparksguide
+djurparkszoolog
+djurpassare
+djurräddningsledare
+djursjukgymnast
+djursjukgymnaster
+djursjukskötare
+djurskyddsansvarig
+djurskyddsarbetare
+djurskyddsarbetare vattenbruk
+djurskyddsinspektör
+djurskyddsinspektörer
+djurskyddskontrollant
+djurskyddssamordnare
+djurskyddsspecialist vattenbruk
+djurskötare
+djurskötarna
+djurterapeut
+djurterapeuter
+djurtrim
+djurtrimmarna
+djurtrimsspecialist
+djurtränare
+djurunderstödd terapeut
+djurvakt
+djurvårdare
+djurvårdare på djurpark
+dockmakare
+dockspelare
+doftkemist
+dokumentationsspecialist
+domare
+domstolsadministratör
+domstolshandläggare
+domstolssekreterare
+doppningskaransvarig
+doppningskärlansvarig
+dragerare
+dragist
+dragschaktsoperatör
+dramalärare
+dramaturg
+dresser
+drevare
+drift- och vägunderhållsarbetare
+driftansvarig
+driftledare fruktodling
+driftledare på gård
+driftsansvarig för ångkraftsanläggning
+driftschef
+driftsledare fruktodling
+driftsledare inom fiskeproduktion
+driftsledare på blandningsanläggning
+driftsledare på blandningsanläggningar
+driftsledare på camping
+driftsledare på mälteri
+driftsledaren inom fiskeproduktion
+driftsledaren på blandningsanläggning
+drifttagningstekniker
+druvplockare
+dryckessäljare
+dräneringsarbetare
+dräneringstekniker
+däck- och hjulmekaniker
+däckbyggare
+däckmontör
+däcksbefäl
+däcktekniker
+dörrförsäljare
+dörrinstallatör
+dörrmontör
+dörrvakt
+dörrvaktmästare
+e-handelschef
+e-handelschefer
+e-handelsledare
+e-handelsutvecklingschef
+e-learningdesigner
+e-lärandearkitekt
+e-lärandeproducent
+e-lärandeutvecklare
+efterarbetsansvarig
+ekolog
+ekonom
+ekonomichef
+ekonomijournalist
+ekonomisk rådgivare
+eldare
+elektriker
+elektroingenjör
+elektromekaniker
+elektronikkonstruktör
+elektroniktekniker
+elektronstrålesvetsare
+elementgjutare
+elevassistent
+elförsäljare
+elingenjör
+elkonstruktör
+elnätsarbetare
+elverkschef
+elverksmontör
+emaljerare
+emaljör
+embedsmand
+emissionsgarant
+endestyrman
+energianalytiker
+energichef
+energideklarerare
+energiexpert
+energiingenjör
+energikonsult
+energirådgivare
+energisystemingenjör
+enhetschef
+enhetsprovare
+enhetstestare
+entreprenadmekaniker
+envoyé
+epidemiolog
+ergonom
+ersättare
+eskort
+etikchef
+etolog
+etsare
+evenemangsarrangör
+evenemangstekniker
+eventassistent
+eventproducent
+expert inom bryggning
+expert på datakvalitet
+expert på djurembyroöverföring
+expert på dryckesfiltrering
+expert på lantbruksmaskiner
+expert på livsmedelsteknik
+expert på malt
+expert på programvaruintegration
+expert på växtämnen
+experter på livsmedelsteknik
+experter på livsmedelsteknologi
+exportchef
+exportspeditör
+fabriksarbetare inom konservering
+fabriksarbetare inom tappning
+fabriksarbetare på sockerraffinaderi
+fabriksarbetaren på sockerraffinaderi
+fabriksassistent
+faktagranskare
+faktureringsassistent
+falsare
+familjerådgivare
+familjeterapeut
+fanjunkare
+farmaceut
+farmakolog
+fartygsbefäl
+fartygselektriker
+fartygseltekniker
+fartygsinspektör
+fartygsklarerare
+fartygsmekaniker
+fartygsmontör
+fartygsplanerare
+fartygsplåtslagare
+fartygsreparatör
+fartygsritare
+fartygsuthyrare?
+fasadmontör
+fasadputsare
+fasadrengörare
+fastighetsassistent
+fastighetschef
+fastighetsförmedlare
+fastighetsförvaltare
+fastighetsinvesterare
+fastighetsmäklare
+fastighetsstädare
+fastighetsvärd
+fastighetsvärderare
+fattare
+fernissatillverkare
+fibermaskinskötare
+fight director
+fileterare
+filmaskinoperatör
+filmdistributör
+filmframkallare
+filmförfattare
+filmmaskinist
+filosof
+filéskärare
+finansanalytiker
+finansdirektör
+finansiell planerare
+finansiell revisor
+finansiell riskanalytiker
+finansmäklare
+finmekaniker
+finsnickare
+fiolbyggare
+fiolmakare
+fisk- och skaldjursförsäljare
+fiskare
+fiskare inom kustfiske
+fiskberedare
+fiskenättillverkare
+fiskeriinspektör
+fiskerikonsulent
+fiskerikontrollant
+fiskeskeppare
+fiskfabriksarbetare
+fiskhanterare
+fiskkock
+fiskmatberedare
+fiskodlingsarbetare
+fiskrensare
+fiskrensaren
+fiskskärare
+fisktillberedare
+fitnessinstruktör
+fjäderfäkönsbestämmare
+fjäderspinnare
+flair-bartender
+flexotryckare
+flisberedare
+florist
+flottiljförvaltare
+fluidteknikingenjör
+flygfraktsamordnare
+flygförare
+flyginstruktör
+flygkapten
+flygklarerare
+flygkoreograf
+flygledarassistent
+flygledarchef
+flygledare
+flygledningschef
+flyglärare
+flygmaskinist
+flygmekaniker
+flygmeteorolog
+flygmotoringenjör
+flygmotorkontrollant
+flygmotormekaniker
+flygmotorprovare
+flygmotorreparatör
+flygmotortestare
+flygplanselektriker
+flygplanslastare
+flygplansmekaniker
+flygplansmontör
+flygplansmotormekaniker
+flygplansstädare
+flygplansuthyrare
+flygplatschef
+flygplatsdirektör
+flygplatskontrollant
+flygpurser
+flygsteward
+flygstyrman
+flygsäkerhetskoordinator
+flygtankare
+flygtekniker
+flygteknisk underhållspersonal
+flygvapenofficer
+flygvärd
+flygvärdinna
+flyttchef
+flyttkarl
+flyttkonsult
+flyttprojektledare
+flyttsamordnare
+fläskhandlare
+flätmaskinoperatör
+flödeschef
+foajéansvarig
+foajéchef
+foderansvarig
+folkbokföringshandläggare
+fondförvaltare
+fordonselektriker
+fordonsingenjör
+fordonskonstruktör
+fordonslackerare
+fordonsmekaniker
+fordonsmontör
+fordonsrenoverare
+fordonstekniker
+formare
+formgivare av lädervaror
+formgjutare
+formmaskinoperatör
+formmaskinsoperatör
+formmaskinstekniker
+formmaskintekniker
+forskarassistent
+forskare
+forskare i bioinformatik
+forskare inom datavetenskap
+forsknings- och utvecklingschef
+forskningsansvarig för IKT
+forskningschef
+forskningschef för IKT
+forskningschefer för IKT
+forskningsdatavetenskapsman
+forskningsingenjör
+forskningslaborant
+fotbollsdomare
+fotbollstränare
+fotograf
+fotografagent
+fotografilärare
+fotojournalist
+fotolärare
+fotonikingenjör
+fotoniktekniker
+fotosättare
+fotterapeut
+fotvårdsassistent
+fotvårdsspecialist
+fraktspeditör
+framkallare
+fredsdomare
+freinetlärare
+friluftsledare
+friskvårdskonsult
+frisör
+frisörsassistent
+fritidsledare
+fritidsvärd
+frivillig brandman
+frivårdsinspektör
+frukt- och grönsakshandlare
+frukt- och grönsaksinsamlare
+frukt- och grönsaksplockare
+frukt- och grönsakssäljare
+fruktplockare
+fräsare
+fullortsaggregatoperatör
+fullortsborrmaskinist
+furir
+furnerare
+fyrverkare
+fysiker
+fysiolog
+fysioterapeut
+fysioterapiassistent
+fytoterapeut
+fältassistent
+fältchef
+fältförman
+fältmekaniker
+fältundersökningschef
+fältväbel
+fänrik
+färdtjänstchaufför
+färgare
+färgblandare
+färgeriarbetare
+färgkolorist
+färgnyanserare
+färgprovtagare
+färgtekniker
+fågelfångare
+fågeluppfödare
+fåraherde
+fåruppfödare
+följespotsoperatör
+fönsterinstallatör
+fönstermontör
+fönsterputsare
+fönstersättare
+fönstertvättare
+förankringsansvarig vid vattenbruk
+förankringsarbetare vid vattenbruk
+förare av tåg
+förbundschef
+förbundsdirektör
+förbundsordförande
+företagsanalytiker
+företagsjurist
+företagskonsult
+företagsledare
+företagsrådgivare
+företagssäljare
+författare
+förhandlare av hotellavtal
+förhandlare av turistavtal
+förhandlare av turistavtalen
+förhandsförsäljningssupport för IKT
+förlagsredaktör
+förläggare
+förman för lantbruksmaskinsförare
+förmyndare
+förmän för lantbruksmaskinsförare
+förskolechef
+förskollärare
+första hjälpen-instruktör
+förste fartygsingenjör
+förste maskinist
+förste sergeant
+försvarsmaktsingenjör
+försäkringsassistent
+försäkringsförmedlare
+försäkringsgivare
+försäkringsmäklare
+försäljningsadministratör
+försäljningsassistent
+försäljningsbiträde
+försäljningschef
+försäljningsdirektör
+försäljningspersonal
+försörjningschef
+förvaltare
+förvaltare av naturvård
+förvaltningsjurist
+gaffeltruckförare
+gallerichef
+galvanisatör
+galvanisör
+garderobiär
+garderobsvaktmästare
+gardin- och mattrengörare
+gardinrengörare
+gardinsömmerska
+gardinuppsättare
+garnspinnare
+garvare
+garveriarbetare
+gasbågsvetsare
+gasinstallatör
+gasmontör
+gassvetsare
+gastekniker
+gasverkschef
+gatsopare
+gatuartist
+gatubelysningstekniker
+gatuförsäljare
+gatuhandlare
+gatukonstnär
+gatuköksbiträde
+gatumatsförsäljare
+gemmolog
+genealog
+general
+generaldirektör
+generaldirektör vid myndighet
+generalkonsul
+generalsekreterare
+genetiker
+geodet
+geofysiker
+geograf
+geokemist
+geolog
+geologassistent
+gipsarbetare
+gitarrbyggare
+gitarrmakare
+gitarrtekniker
+gjuteriarbetare
+gjuterichef
+gjuterioperatör
+gjutmaskinist
+gjutmodellstillverkare
+gjutmodelltillverkare
+glasarbetare
+glasblåsare
+glasbruksarbetare
+glasetsare
+glasgravör
+glashyttearbetare
+glashärdare
+glaskonstnär
+glasmästare
+glasmästeriarbetare
+glasmålare
+glaspolerare
+glasslipare
+glassmältare
+glastekniker
+glasverksarbetare
+godisförsäljare
+golfinstruktör
+golflärare
+golvläggare
+golvriggare
+gradare
+gradör
+grafiker
+grafisk designer
+grafisk formgivare
+grafolog
+granskningsman
+gravstenshuggare
+gravör
+greenkeeper
+grillbiträde
+grillkock
+groningsansvarig
+groningsansvariga
+groningsmaskinskötare
+groningsskötare
+grossist
+grovarbetare
+grovjobbare vid oljeborrtorn
+grovplåtnitare
+grundskolerektor
+grundskollärare
+gruppansvarig inom trädgårdsproduktion
+gruppansvarig inom växtodling
+gruppansvarig på snabbmatsrestaurang
+gruppbefäl
+gruppchef inom trädgårdsodling
+gruppchef inom trädgårdsproduktion
+gruppchef inom växtodling
+gruppchef på snabbmatsrestaurang
+gruppledare för trädgård
+gruppledare inom socialtjänst
+gruppledare inom trädgårdsodling
+gruppledare inom växtodling
+gruppledare på snabbmatsrestaurang
+gruppledare på snabbmatsrestauranger
+gruvarbetare
+gruvarbetare under jord
+gruvarbetare vid dagbrott
+gruvchef
+gruvelektriker
+gruvgeolog
+gruvingenjör
+gruvmätare
+gruvräddningsarbetare
+gruvsäkerhetsansvarig
+gränssnittsdesigner
+gränssnittsutvecklare
+gränsövervakningspersonal
+grävmaskinist
+grävmaskinsförare
+grön IT-rådgivare
+grönsaksplockare
+guide
+guldgravör
+guldsmed
+gymchef
+gymnasielärare
+gymnasierektor
+gymnastikinstruktör
+gängfräsare
+gårdschef
+gårdsmästare
+gårdsmästarna
+halalstyckare
+hammarsmed
+hamnarbetare
+hamnlots
+hamnsamordnare
+handgravör
+handpaketerare
+handskmakare
+handskomakare
+handstickare
+handsättare
+handvävare
+hanterare
+harpabyggare
+harpatillverkare
+hattmakare
+hattmodist
+helikopterförare
+helikopterpilot
+heltidsbrandman
+hembiträde
+hemelektronikreparatör
+hemelektroniktekniker
+hemförsäljare
+hemhjälp
+hemlöshetsarbetare
+hemstädare
+hemtjänstassistent
+hemvårdare
+herdar
+herde
+herrfrisör
+herrskräddare
+hifi-säljare
+hissmontör
+hissreparatör
+hisstekniker
+historiker
+hjälpmedelsdesigner
+hjälpmedelsprovare
+homeopat
+honorärkonsul
+hotell- och restaurangchef
+hotellbutler
+hotellbutlern
+hotellbutlers
+hotellchef
+hotellconcierge
+hotelldirektör
+hotellstädare
+hotellstäderska
+hotellsäkerhetsansvarig
+hotellvaktmästare
+hovmästare
+hovmästare på hotell
+hovmästarinna
+hovslagare
+hovslagarna
+hr-chef
+hr-direktör
+hudsorterare
+humleodlare
+humleproducent
+hunddressör
+hundkiropraktor
+hundskötare
+hundtrimsspecialist
+hundtränare
+hunduppfödare
+hundvakt
+hundvårdare
+huschef
+husdjursagronom
+husdjurspassare
+husdjursvårdare
+hushållerska
+hushållsmaskinreparatör
+huskonstruktör
+husmontör
+huspassare
+hussittare
+hustillverkare
+husvakt
+husvärd
+huvudreceptionist
+huvudservitör
+huvudvinkypare
+hydraulmontör
+hydraulreparatör
+hydraultekniker
+hydreringsmaskinförare
+hydrogeolog
+hydrograf
+hydrolog
+hydroterapeut för djur
+hydroterapeuter för djur
+hyresintendent
+hyreskonsulent
+hyvelställare
+häftmaskinskötare
+hälsoinformatör
+hälsopsykolog
+hälsovårdsinspektör
+hälsovårdskonsult
+hästdressör
+hästgårdsansvarig
+hästkiropraktor
+hästskötare
+hästtandläkare
+hästtandtekniker
+hästtrim
+hästtränare
+hästuppfödare
+hästvårdare
+hästvårdaren
+hårborttagningsspecialist
+hårdlödare
+hårdvaruingenjör
+hårdvarutekniker
+hårfrisör
+hårolog
+hårstylist
+höghöjdsarbetare
+högskolerektor
+hönsfångare
+hönsinfångare
+hörhjälpmedelssäljare
+hörselvårdstekniker
+idrotts-
+idrottschef
+idrottsfunktionär
+idrottsinstruktör
+idrottskvinna
+idrottsman
+idrottsterapeut
+idrottstränare
+ihopsamlare av tobaksblad
+illustratör
+imam
+immaterialrättskonsult
+immigrationshandläggare
+immunolog
+importchef
+importspeditör
+industribrandman
+industridesigner
+industrielektriker
+industrikock
+industrikockar
+industrikokerska
+industrimatlagare
+industrimålare
+industriplåtslagare
+industrirobotoperatör
+infanterisoldat
+informationsanalytiker
+informationsansvarig
+informationsansvarig inom turism
+informationschef
+informationschefer
+informationsingenjör
+informationslageranalytiker
+informationslagerdesigner
+informationslagerutvärderare
+informationsspecialist
+informationssystemsarkitekt
+informationssystemsdesigner
+informationssäkerhetsansvarig
+informationstekniksansvarig
+informationsutvärderare
+infångare
+infångare av fåglar
+ingenjör
+ingenjör för IKT-integration
+ingenjör för användarförmågan
+ingenjör för programvaruintegration
+ingenjör för telekom
+ingenjör i aerodynamik
+ingenjör inom livsmedelsproduktion
+ingenjör inom telekommunikation
+ingenjörer inom livsmedelsproduktion
+ingenjörsassistent
+ingenjörsgeolog
+inkasserare
+inkassohandläggare
+inköpare
+inköpsassistent
+inköpschef
+inköpsplanerare
+inmatningschef
+inmatningshanterare
+inmatningspersonal
+inmatningsvärd
+innehållsspecialist
+innertakmontör
+innertaksmontör
+inredare
+inredningsarkitekt
+inredningsplanerare
+inredningssnickare
+insamlingsansvarig
+insamlingsassistent
+insatsarbetare
+insektssanerare
+insektsutrotare
+inseminatör
+inskrivningshandläggare
+inspektionsdykare
+inspektör för livsmedel
+inspelningsansvarig
+inspelningschef
+inspelningsledare
+inspelningstekniker
+inspicient
+installationselektriker
+installationsingenjör
+installationsledare
+institutionsmäklare
+instruktionsdesigner
+instruktionsutformare
+instruktionsutvecklare
+instruktör för flygledare
+instrumenteringsingenjör
+instrumentmakare idiofona instrument
+integrationsingenjör
+integrationsprovare
+integrationstestare
+integrator av databas
+interaktionsdesigner
+intonatör
+investeringsanalytiker
+investeringsassistent
+investeringsfondförvaltare
+investeringsrådgivare
+ip-konsult
+isolerare
+isoleringsarbetare
+isoleringsmaterialsarbetare
+isoleringsplåtslagare
+it-arkitekt
+it-expert
+it-forskningskonsult
+it-inköpare
+it-nätverksarkitekt
+it-revisor
+it-systemarkitekt
+it-systemdesigner
+it-säkerhetsadministratör
+it-säkerhetsanalytiker
+it-säkerhetsansvarig
+it-säkerhetskonsult
+it-säkerhetsrådgivare
+it-säkerhetssamordnare
+it-tekniker
+jiggborrare
+jobbare inom växtodling
+jobbcoach
+jockey
+jordbrukare
+jordbruksforskare
+jordbruksingenjör
+journalist
+jungman
+juridisk rådgivare
+juristassistent
+juristlingvist
+jurysamordnare
+justerare
+justitieråd
+juvelerare
+juvelfattare
+juvelreparatör
+jägare
+järnvägsingenjör
+järnvägstekniker
+jäsningslokalansvarig
+jäsningslokalarbetare
+jäsningsoperatör
+kabeltekniker
+kabinchef
+kabinettssekreterare
+kabininstruktör
+kabinpersonal
+kaffekvarnsansvarig
+kaffekvarnskötare
+kaffespecialiserad kypare
+kaféchef
+kakaobönsrensare
+kakbakare
+kakelformare
+kakelsättare
+kakelugnsmakare
+kallsågare
+kameratekniker
+kampanjansvarig
+kampanjarbetare
+kanaltorkskötare
+kanslichef vid intresseorganisation
+kantmaskinoperatör
+kapare
+kapellmakare
+kaplan
+kapsågare
+kapten
+kapten i amfibiekåren
+kapten i armén
+kapten i flottan
+kapten i flygvapnet
+kapten i marinen
+karikatyrtecknare
+karriärkonsul
+karriärrådgivare
+karriärvägledare
+kartingenjör
+kartograf
+kartritare
+karusellsvarvare
+kasinokassör
+kasinoövervakare
+kassachef
+katastrofarbetare
+katastrofåterställningsexpert
+kategorichef
+kemiingenjör
+kemikalieblandare
+kemisk provare
+kemist
+kemitekniker
+kennelföreståndare
+keramiker
+keramikkonstnär
+keramikpressare
+kermikmålare
+kilremsefterbearbetare
+kilremstillverkare
+kinesiolog
+kipphyvlare
+kiropraktor
+kiropraktor för djur
+kirurgiassistent
+klargöringsansvarig
+klargöringsarbetare
+klaverinstrumentmakare
+klimatolog
+klinikchef
+klinisk kodare
+klinisk psykolog
+klottersanerare
+klubbchef
+klubbvärd
+klubbvärdinna
+kläckeriansvarig vid vattenbruk
+klädförsäljare
+klädpressare
+klänningssömmerska
+klärvoajant
+klövverkare
+klövvårdare
+knytare av tobaksblad
+kock
+kockar
+kocken
+kokare
+kokerska
+kokillegjutare
+kolsyremaskinansvarig
+kolsyremaskinist
+kolsyremaskinskötare
+kolumnist
+kommunalpolitiker
+kommunalråd
+kommundirektör
+kommunfullmäktiges ordförande
+kommunikationschef
+kommunikationsdirektör
+kommunikationselektriker
+kommunikationsinfrastrukturansvarig
+kommunikationsingenjör
+kommunikationsvetare
+kommunråd
+komponentingenjör
+komponentutvecklare
+kompositör
+komvuxrektor
+konceptkonstnär
+koncernchef
+konditor
+konditorer
+konditorn
+konduktör
+konfektionssömmerska
+konferensansvarig
+konfigurator för system
+konkursförvaltare
+konsertarrangör
+konservator
+konstfiberspinnare
+konstgödselblandare
+konsthanterare
+konstinramare
+konstmodell
+konstnärlig instruktör
+konstnärlig ledare
+konstruktionsmålare
+konstruktör
+konstruktör av jordbruksutrustning
+konstsmed
+konstterapeut
+konsul
+konsumentvägledare
+kontaktledningsmontör
+kontorsassistent
+kontorsbiträde
+kontorschef
+kontorsmaskinsreparatör
+kontraktsingenjör
+kontrollant av mjölk
+kontrollant flygplanskonstruktion
+kontrollingenjör
+kopierare
+kopparslagare
+koreograf
+koreolog
+korgflätare
+korgmakare
+korgmakeriarbetare
+korgmålare
+korgmöbelmakare
+korpral
+korrekturläsare
+korrugeringsmaskinoperatör
+kosherstyckare
+kosmetolog
+kosmolog
+kosmonaut
+kostnadsanalytiker
+kostymansvarig
+kostymassistent
+kostymdesigner
+kostymformgivare
+kostymmakare
+kostymmästare
+kostymör
+kraftstationschef
+kraftverkschef
+kraftverksoperatör
+kranmontör
+krantekniker
+kreditbedömare
+kreditberedare
+kredithandläggare
+kreditrådgivare
+kretskortmontör
+kretskortsdesigner
+kretskortskonstruktör
+kretskortskontrollant
+kretskortsprovare
+kretskortstestare
+kriminalpolis
+kriminalreporter
+kriminaltekniker
+kriminaltekniksexpert
+kriminalvårdare
+kriminalvårdschef
+kriminolog
+krissamordnare
+kritiker
+krokimodell
+kronofogde
+kroppskonstnär
+kroppsmålare
+krosskötare
+kryddblandningsmaskinsansvarig
+kryddblandningsmaskinskötare
+kryddblandningstestare
+kuggfräsare
+kulissmakare
+kulturattaché
+kulturhuschef
+kundansvarig
+kundansvarig för IKT
+kundansvarig säljare
+kundansvariga för IKT
+kundchef för IKT
+kundinformatör
+kundmottagare
+kundmäklare
+kundrelationsansvarig
+kundrelationschefer
+kundservicevärd
+kundtjänstchef
+kundtjänstrepresentant
+kundtjänsttekniker
+kundupplevelseansvarig
+kundvårdare
+kunskapsingenjör
+kusk
+kustbevakare
+kuvertmaskinskötare
+kvalificerad juridisk handläggare
+kvalitetsansvarig
+kvalitetsbedömare
+kvalitetschef
+kvalitetsingenjör
+kvalitetskontrollant
+kvalitetskontrollant elektrisk materiel
+kvalitetssäkringschef
+kvalitetstekniker
+kvarnoperatör
+kvarnoperatör på destilleri
+kvinnlig steward
+kyl- och värmepumpstekniker
+kylingenjör
+kyrkogårdsföreståndare
+kyrkoherde
+kyrkvaktare
+kyrkvaktmästare
+kyrkväktare
+känningssömmerska
+kärnarbetare
+kärnborrare
+kärningenjör
+kärnkraftsingenjör
+kärnmakare
+kättingsmed
+köksa
+köksassistent
+köksbiträde
+kökselev
+köksinstallatör
+köksmedhjälpare
+köksmontör
+köksmästare
+köksmästaren
+köksperson
+köksrengörare
+köksskötare
+kökssteward
+köksstädare
+köksstädaren
+köksstäderska
+könsbestämmare
+könsbestämmare för fjäderfä
+köpare av råkaffe
+köparen av råkaffe
+kördirigent
+körledare
+körskollärare
+körsven
+köttbearbetningsansvarig
+köttbearbetningsarbetare
+köttberedare
+köttdelare
+köttmästare
+köttproduktsansvarig
+köttputsare
+köttstyckare
+köttstyckaren
+laboratorieanalytiker
+laboratorieassistent
+laboratorieingenjör
+lackkokare
+lacktillverkare
+lagerarbetare
+lagerchef
+lagerkontorist
+lagskrivare
+laminerare
+lamineringsmaskinskötare
+lampskärmssömmerska
+landsantikvarie
+landshövding
+landskapsarkitekt
+landstingsdirektör
+lantbruksinspektör
+lantbruksmaskinmekaniker
+lantbruksmaskinstekniker
+lantmästare
+lantmätare
+larm- och säkerhetstekniker
+larminstallatör
+larmoperatör
+larmtekniker
+laseroperatör
+laserskärare
+lasersvetsare
+lastare
+lastbilsmekaniker
+lastbilsreparatör
+lastbilstekniker
+lastbilsuthyrare
+lastinspektör
+lastkopplare
+lastningsförman
+lastpallsbyggare
+lastvagnsmekaniker
+leasingagent
+leasingrådgivare
+ledare för trädgårdsproduktion
+ledare för växtodling
+ledare inom e-handel
+ledare inom växtodling
+ledarhundsdressör
+ledarhundsinstruktör
+ledningsmontör
+ledningstekniker
+leksaksmakare
+leksakstillverkare
+lexikograf
+licenschef
+liftmaskinist
+liftskötare
+likabehandlingschef
+limousinförare
+linbaneskötare
+lingvist
+linjeagent
+linjemontör
+linjereparatör
+linnesömmerska
+litograf
+litteraturforskare
+litterär agent
+litterär forskare
+livräddare
+livräddningsinstruktör
+livscoach
+livsmedelsanalytiker
+livsmedelsbiotekniker
+livsmedelsinspektör
+livsmedelsinspektörer
+livsmedelskontrollant
+livsmedelsproduktionsingenjör
+livsmedelsproduktionstekniker
+livsmedelssäkerhetschef
+livsmedelstekniker
+livsmedelsteknikexpert
+livsmedelstillverkningschef
+livvakt
+ljud- och bildtekniker
+ljudassistent
+ljuddesigner
+ljudkonstnär
+ljudläggare
+ljudsättare
+ljudtekniker
+ljusbordsoperatör
+ljusdesigner
+ljusformare
+ljusmakare
+ljussättare
+ljustekniker
+ljustillverkare
+lobbyist
+logistikanalytiker
+logistikchef
+logistikingenjör
+logoped
+lokaliserare
+lokalvårdare
+lokförare
+lotsoperatör
+lotterichef
+lotterioperatör
+luftfartsinspektör
+luftfartskontrollant
+lyriker
+läderfärgare
+läderhantverkare
+lädervaruarbetare
+läkare
+läkarsekreterare
+läkemedelsarbetare
+läkemedelskonsulent
+länsantikvarie
+lärarresurs
+läskedryckstillverkarna
+läskproducent
+lästmaskinoperatör
+lästmodellör
+lånehandläggare
+långsvarvare
+låsmästare
+låssmed
+låssmedsmästare
+låstekniker
+lödare
+löjtnant
+löneassistent
+lösningsarkitekt
+lösningsutvecklare
+lösullsisolerare
+madrassmakare
+madrasstillverkare
+major
+major i armén
+major i flygvapnet
+makeup-artist
+malmletare
+maltspecialist
+manager
+mandelskållningsansvarig
+manikyrist
+mannekäng
+manusförfattare
+marinchef
+mariningenjör
+marinofficer
+marintaktisk chef
+marionettmakare
+marionettspelare
+markforskare
+markingenjör
+marknadsanalytiker
+marknadsassistent
+marknadschef
+marknadsdirektör
+marknadsförare
+marknadsföringschef
+marknadsföringsdirektör
+marknadsföringsspecialist
+marknadsförsäljare
+marknadskonsult
+marknadskoordinator
+marknadsplanerare
+markplanerare
+maskinbokbindare
+maskinförare inom lantbruk
+maskinföraren av skogsmaskin
+maskinföraren inom lantbruk
+maskinhanterare inom lantbruk
+maskinist
+maskinkonstruktör
+maskinmekaniker
+maskinoperatör för betongvaror
+maskinoperatör punktsvetsning
+maskinreparatör
+maskinriktare
+maskinskrivare
+maskinsnickare
+maskinställare
+maskinsättare
+maskintekniker
+maskinvarukonstruktör
+maskinvävare
+maskmakare
+maskör
+massablekare
+massageterapeut
+massör
+massör för djur
+massös
+mastarbetare
+masteringtekniker
+masugnsarbetare
+mat- och dryckesansvarig
+mat- och dryckeschef
+matanalytiker
+matematiker
+materialhanterare
+materialingenjör
+materialprovare
+matkemist
+matlagare
+matt- och gardinrengörare
+mattförsäljare
+mattillverkare
+mattläggare
+mattmakare
+mattrengörare
+mattreparatör
+mattvävare
+mc-lärare
+mc-utbildare
+medarbetarcoach
+medarbetare på IKT-kundservice
+medial rådgivare
+medial vägledare
+mediaplanerare
+medicinsk sekreterare
+medicintekniker
+medicinteknisk ingenjör
+mediedesigner
+medieforskare
+medium
+medlare
+medlemsadministratör
+medlemskapsansvarig
+medlemsvärvare
+mejerifabriksarbetare
+mejerifabriksarbetaren
+mekaniker för lantbruksmaskiner
+mekaniker lantbruksmaskiner
+mekatronikingenjör
+mekatroniktekniker
+mentalist
+mesabrännare
+metallarbetare
+metallpolerare
+metallpressare
+metallsvarvare
+metallsågare
+metallurg
+meteorologassistent
+meteorologisk observatör
+meterolog
+metrolog
+migrationshandläggare
+mikrobiolog
+mikromekaniker
+militärattaché
+militärmästare
+miljö- och hälsoskyddsinspektör
+miljöanalytiker vattenbruk
+miljöansvariga för IKT
+miljöarbetare
+miljöchef
+miljöexpert
+miljöexpert vattenbruk
+miljöforskare
+miljögeolog
+miljöingenjör
+miljöinriktad IKT-konsult
+miljöinriktad IKT-rådgivare
+miljöinriktade IKT-konsulter
+miljöinspektör
+miljösamordnare
+miljöskyddschef
+miljöskyddsinspektör
+miljötekniker
+mineralog
+minister
+missionär
+mixolog
+mjuklödare
+mjölkinspektör
+mjölkkontrollant
+mjölkkontrollanter
+mjölkkvalitetskontrollant
+mjölnare
+mjölnare på destilleri
+mjölnare på destillerier
+mjölnaren
+mjölnarn
+mjölnarna
+mobil tekniker
+mobilapputvecklare
+mobilexperter
+mobilkranförare
+mobilreparatör
+mobiltekniker
+mobiltelefonreparatör
+mobiltelefonsreparatör
+modedesigner
+modeformgivare
+modell
+modellbyggare
+modellmakare
+modellsnickare
+modelltekniker
+modeskapare
+modist
+modulprovare
+modultestare
+momentsömmerska
+montessorilärare
+montör av prefabelement
+montör fordonselektronik
+mopedbud
+moralisk datafantast
+moralisk datahackningsexpert
+moralisk hacker
+moraliska hackers
+motionsinstruktör
+motionsledare
+motorcykelbud
+motorcykelmontör
+motorfordonsmekaniker
+motorfordonsreparatör
+motoringenjör
+motorschaktvagnförare
+motorvagnsförare
+mudderverkskötare
+multimediasäljare
+multipelborrare
+munk
+murare
+museichef
+museiintendent
+museipedagog
+musikagent
+musikalisk ledare
+musikarrangör
+musiker
+musikinstruktör
+musikinstrumenttekniker
+musiklärare
+musikproducent
+musikterapeut
+musseldykare
+mäklare
+mälteriarbetsledare
+människorättsjurist
+mästare på bryggning
+mästare på choklad
+mästare på cider
+mästare på gård
+mätaravläsare
+mätare
+mättekniker
+målare
+mått- och viktinspektör
+måttskräddare
+möbeldesigner
+möbelformgivare
+möbelförsäljare
+möbelmontör
+möbelputsare
+möbelrengörare
+möbelrenoverare
+möbelslipare
+möbelsnickare
+möbelstoppare
+möllare
+möllare på destilleri
+mönsterkortsdesigner
+mönsterkortskontrollant
+mönsterkortsprovare
+mönsterkortstestare
+mönsterritare
+nagelskulptör
+nagelspecialist
+nagelteknolog
+nagelterapeut
+nakenmodell
+nanny
+nanoingenjör
+narkossjuksköterska
+nattmedarbetare
+nattportier
+nattportierer
+nattreceptionist
+naturförvaltare
+naturguide
+naturresursrådgivare
+naturterapeut
+naturvårdsforskare
+naturvårdsförvaltare
+naturvårdshandläggare
+navigationslärare
+nitare
+nitreringsoperatör
+nitroglycerinseparationsoperatör
+nitroglycerinseparatoroperatör
+notarius publicus
+nunna
+nybyggnadsinspektör
+nybyggnadskontrollant
+nyhetsankare
+nyhetsredaktör
+näringsfysiolog för djurfoder
+näringsfysiologer för djurfoder
+näringsämnesexpert på djurfoder
+nätadministratör
+nätadministratörer
+nätarkitekt
+nätbindare
+nätingenjör
+nätmakare
+nätspecialist
+nättekniker
+nätverksadministratör
+nätverksadministratörer
+nätverkschef
+nätverksexpert
+nätverkshanterare
+nätverksingenjör
+nätverksingenjörer
+nätverkskonfigurator
+nätverksspecialist
+nätverkssupport
+nätverkstekniker
+nätverksteknikerna
+nätverksutvecklare
+nöjes- och rekreationsvärd
+nöjesansvarig
+nöjeschef
+nöjesjournalist
+nöjesparksstädare
+nöjesresekonsult
+nötskållningsansvarig
+obduktionstekniker
+oceanograf
+oddssättare
+oenolog
+oenologer
+officer
+officer vid specialförbanden
+offsettryckare
+oljeplattformsarbetare
+oljeslagare
+ombordansvarig
+ombud för researrangör
+ombudsman
+omsorgskurator
+omvärldsanalytiker
+operativ chef
+operatör av transportutrustning
+operatör optisk avsyning
+operatör optisk avsyningsutrustning
+operatör punktsvetsning
+operatörer vid datacentral
+optiker
+optikerassistent
+optikingenjör
+optiktekniker
+optomekanikingenjör
+optomekaniktekniker
+optometritekniker
+optroniktekniker
+orderplockare
+ordförande
+ordningsvakt
+organisationschef
+organisationsjurist
+organisatör av tobaksblad
+orgelbyggare
+ortodontiassistent
+ortopedingenjör
+ortopedskomakare
+ortopedskotekniker
+ortopedtekniker
+ortoptist
+osteopat
+osteopat för djur
+ostrondykare
+packare
+paleontolog
+pantlånare
+papperskärare
+pappersmakare
+pappersmaskinförare
+pappersrestauratör
+pappersvaruarbetare
+pappläggare
+paralegal
+paraplymakare
+parkarbetare
+parkeringsvakt
+parkeringsvärd
+parkettarbetare
+parkettläggare
+parkguide
+parkvakt
+parlamentsassistent
+parlamentsledamot
+partifunktionär
+passare av husdjur
+passhandläggare
+pastaansvarig
+pastagörare
+pastamaskinsansvarig
+pastamaskinskötare
+pastaproducent
+pastatillverkare
+pastatillverkaren
+pastorsadjunkt
+patentingenjör
+patientadministratör
+patientjournalansvarig
+pedagogassistent
+pedikyrist
+pelarborrare
+pelarborrmaskinsoperatör
+pendeltågsförare
+penningmarknadsmäklare
+pensionatsvärd
+pensionshandläggare
+pensionärshemsföreståndare
+performanceartist
+performancekonstnär
+perfusionist
+person som serverar
+personal i tobakslager
+personal på camping
+personal på resebyrå
+personal shopper
+personal som registrerar
+personaladministratör
+personalassistent
+personalchef
+personaldirektör
+personalhandläggare
+personbilsmekaniker
+personbilstekniker
+personlig assistent
+personlig shoppare
+personlig tränare
+personskyddsväktare
+perukdesigner
+perukmakare
+petroleumingenjör
+pianobyggare
+pianostämmare
+pianotekniker
+piccolo
+piercare
+pilatesinstruktör
+pillermaskinoperatör
+pilot
+pipelinemontör
+pizza-bagare
+pizzabagare
+pizzabagaren
+pizzamakare
+placeringsrådgivare
+planfräsare
+planglasarbetare
+planslipmaskinoperatör
+plastarbetare
+plastgjutare
+plastmaskinoperatör
+platsansvarig
+platschef
+platsvisare
+plattläggare
+plattsättare
+plockare av frukt
+plockare av grönsaker
+plåtriktare
+plåtslagare
+pneumatik
+pneumatikmontör
+pneumatiktekniker
+polis
+polisaspirant
+polischef
+polisinspektör
+poliskommissarie
+polisutbildare
+politisk journalist
+poollivräddare
+porslinsmålare
+portalkranförare
+portföljförvaltare
+portier på natten
+portinstallatör
+portmontör
+postbiträde
+postkassör
+postkassörska
+pr-chef
+pralinbakare
+prefabmontör
+prefekt
+preparator
+prepressgrafiker
+prepressoperatör
+prepresstekniker
+pressattaché
+pressmed
+pressningsmaskinskötare
+pressoperatör
+presstalesman
+primärvårdskurator
+printeroperatör
+prissättare
+prissättningsspecialist
+privat kock
+privatchaufför
+privatdetektiv
+privatekonomisk rådgivare
+privatkock
+privatlärare
+privatpilot
+processingenjör
+processoperatör inom malmanrikning
+processtekniker
+producent
+producent av läskedryck
+produktarbetare på mjölkanläggning
+produktchef
+produktchef inom turism
+produktchefer för IKT
+produktchefer inom turism
+produktionsansvarig
+produktionschef
+produktionsdesigner
+produktionsledare
+produktionstekniker
+produktkategorichef
+produktkommunikatör
+produktkontrollant
+produktområdeschef
+produktutvecklare
+produktutvecklingschef
+produktutvecklingstekniker
+professionell idrottare
+professionell idrottsutövare
+prognoschef
+prognosmeteorolog
+programanalytiker
+programansvarig
+programarkitekt
+programchef
+programdesigner
+programdirektör
+programkonfigurator
+programkravsanalytiker
+programkravsutvärderare
+programledare
+programmeraranalytiker
+programmerare
+programmerarutvärderare
+programmeringsanalytiker
+programprovare
+programsamordnare
+programsekreterare
+programtestare
+programutvärderare
+programvaruanalytiker
+programvaruarkitekt
+programvaruchef
+programvaruchefer
+programvaruingenjör
+programvaruprogrammerare
+programvarusäljare
+programvarutestare
+programvaruutvecklare
+programändrare
+projektansvarig inom IKT
+projektledare
+projektledare inom IKT
+projektsamordnare
+prostituerad
+provare
+provare av användarvänlighet
+provare av hjälpmedel
+provare av integration
+provningsingenjör
+provningstekniker
+präst
+psykolog
+psykolog inom utbildningsväsendet
+psykologassistent
+psykoterapeut
+pt
+publikchef
+publikvärd
+pumpskötare
+punktsvetsare
+purser
+putsare av kött
+pyrotekniker
+pälsdjursuppfödare
+pälsvårdare
+pärldykare
+påklädare
+påkläderska
+pålmaskinförare
+pålmaskinsförare
+påsmaskinskötare
+rabbin
+radio- och TV-expert
+radioexpert
+radioproducent
+radiotekniker
+radioteknikerna
+raffinaderiansvarig
+rammakare
+ramparbetare
+rangerare
+rangeringsman
+receptarie
+receptionist
+receptionsväktare
+redaktionsassistent
+redaktionssekreterare
+redaktör
+rederiagent
+redovisningsanalytiker
+redovisningsassistent
+redovisningschef
+regementsförvaltare
+regiassistent
+regionchef
+regissör
+registrator
+registreringspersonal
+rehabhandläggare
+reklamassistent
+reklambladsutdelare
+reklamchef
+reklamdirektör
+reklamdistributör
+reklamkonsulent
+reklamspecialist
+reklamutdelare
+rekreationsterapeut
+rekryteringskonsult
+rektor
+rekvisitör
+relationsmarknadsförare
+religiös ledare
+relocationkonsult
+rengörare av kakaobönor
+renhållningsarbetare
+renhållningsförare
+reningsverksarbetare
+reningsverkschef
+rensare av fisk
+rensare av kakaobönor
+rensarna av kakaobönor
+reparationskomakare
+reparationsskomakare
+reparatör av skogsvårdsmaskiner
+repetitör
+reprotekniker
+researrangör
+researrangörsföretagsansvarig
+researrangörsombud
+researrangörsrepresentant
+reseavtalsförhandlare
+resebyråansvarig
+resebyråassistent
+resebyråchef
+resebyråns personal
+resebyråpersonal
+reseförsäljningschef
+resehandläggare
+resekonsult
+reservdelsspecialist
+reserådgivare
+resevägledare
+resledare
+resmålsansvarig
+resmålsansvariga
+resmålschef
+restaurangchef
+restaurangelev
+restaurangkonditor
+restaurangvärd
+restaurangvärdinna
+resurschef
+revisionsansvarig
+revisionsbiträde
+revisor
+ridinstruktör
+ridlärare
+ridskoleinstruktör
+ridskolelärare
+riggare
+riggare hög höjd
+riggningstekniker
+riksdagsledamot
+riskkapitalist
+ritare
+ritbiträde
+rivningsarbetare
+roadie
+robotoperatör
+robottekniker
+rockvaktmästare
+roddare
+ronderande väktare
+rondväktare
+rostskyddsbehandlare
+rostskyddsmålare
+rumchef
+rumsansvarig
+rumschef
+rumschefer
+rumsledare
+rymdingenjör
+räddningschef
+räddningsdykare
+räddningsman i beredskap
+rådgivare för IKT-hållbarhetssystem
+rådgivare inom livsmedelssäkerhet
+rådgivare om skog
+råkaffekoordinator
+råkaffeköpare
+råkaffesamordnare
+råvaruhandlare
+röjdykare
+röntgentekniker
+rörledningschef
+rörmokare
+rörmontör
+rörsvetsare
+röstvärvare
+sadelmakare
+sakkunnig om livsmedelsteknik
+sambandsofficer
+samlare
+samlingsansvarig
+samordnare av friluftsaktiviteter
+samordnare för råkaffe
+samordnaren för råkaffe
+sanerare
+saneringsarbetare
+saneringstekniker
+satellitingenjör
+scannertekniker
+scenbyggare
+scenmaskinist
+scenmästare
+scenograf
+scentekniker
+screenmontör
+screentryckare
+scripta
+segelmakare
+segelsömmare
+seismolog
+sekreterare
+senator
+sensortekniker
+sergeant
+serietecknare
+serveradministratör
+serverhanterare
+serveringspersonal
+serviceelektriker
+servicehusföreståndare
+servicemekaniker
+servicetekniker
+serviceverkstadschef
+servitris
+servitriser
+servitör
+servitörer
+sexarbetare
+shiatsuterapeut
+shochet
+siare
+sierska
+signalansvarig
+signalspaningsoperatör
+silkduktryckare
+silkscreentryckare
+silversmed
+siminstruktör
+simlärare
+sjukgymnast
+sjukgymnast för djur
+sjukhemschef
+sjukhusapotekare
+sjukhusfarmaceut
+sjukhuskurator
+sjukhustandtekniker
+sjukhustekniker
+sjuktransportör
+sjukvårdsbiträde
+sjöfartsinstruktör
+sjökapten
+sjöräddare
+sjötransportchef
+sjötransportör
+skadedjursinspektör
+skadedjurssanerare
+skadedjurstekniker
+skadereglerare
+skadetekniker
+skalborttagare för kakaobönor
+skalsvarvare
+skanneroperatör
+skatteanalytiker
+skattehandläggare
+skatteinspektör
+skattekontorist
+skattepolitisk analytiker
+skatterådgivare
+skeppare
+skeppsklarerare
+skeppsmäklare
+skidinstruktör
+skidliftskötare
+skidlärare
+skiffermaskinoperatör
+skinnberedare
+skinnsorterare
+skinnsömmerska
+skodesigner
+skoformgivare
+skoförsäljare
+skogansvarig
+skogbevakare
+skogjobbare
+skogsansvarig
+skogsarbetare
+skogsarbetarna
+skogsbruksansvarig
+skogsbruksansvariga
+skogsbrukschef
+skogschef
+skogschefer
+skogsexpert
+skogskonsult
+skogskötare
+skogsmaskinförare
+skogsmaskinist
+skogsmaskinsmekaniker
+skogsmaskintekniker
+skogsplanläggare
+skogsrådgivare
+skogsvaktare
+skogsvårdsansvarig
+skogsvårdskonsulent
+skogsvårdskonsult
+skogsvårdsmaskintekniker
+skogsvårdsrådgivare
+skogvakt
+skogvaktare
+skolbussassistent
+skolchef
+skolgångsbiträde
+skolinspektör
+skolkurator
+skolpatrull
+skomakare
+skomodellör
+skoreparatör
+skorstensfejare
+skorstensfejaringenjör
+skorstensfejarmästare
+skorstensfejartekniker
+skridskoinstruktör
+skridskolärare
+skräddare
+skulptör
+skumgummiblandare
+skyddsinspektör för djur
+skyltgravör
+skylttillverkare
+skämttecknare
+skärvalsoperatör
+skådespelare
+skådespelerska
+skållningsansvarig
+skönhetsvårdsassistent
+skördare
+skötare av boskap
+skötare av centrifug
+skötare av cigarettmaskin
+skötare av djur
+skötare av häst
+skötare av kryddblandningsmaskin
+skötare av pastamaskin
+skötare av trädgård
+sladdtekniker
+slaktare
+slaktaren
+slaktarna
+slaktmästare
+slamsugningstekniker
+slipare
+slipmaskinsoperatör
+smed
+smidesmekaniker
+smidesoperatör
+smidespressoperatör
+sminkör
+sminkös
+smutstvättpersonal
+smyckesdesigner
+smyckesformgivare
+smältare
+smältverksoperatör
+småhusmontör
+smörjare
+snabbservicemekaniker
+snickare
+snickerimaskinskötare
+snowboardinstruktör
+snowboardlärare
+snöröjningsarbetare
+snöskottare
+social media-ansvarig
+socialarbetare
+socialassistent
+socialchef
+socialförsäkringshandläggare
+socialförvaltningschef
+socialhandledare
+socialpedagog
+socialrådgivare
+socialsekreterare
+socialtjänstchef
+socialtjänstpersonal
+socialvårdspersonal
+sociolog
+socionom
+socionomkonsult
+socioterapeut
+sockerbagare
+sockerbruksarbetare
+sofrologiterapeut
+solarievärd
+soldat
+solenergitekniker
+solvärmeinstallatör
+solvärmetekniker
+sommelier
+sommelier för öl
+sommelierer på restaurang
+sophämtare
+sorgerådgivare
+sorterare av tobaksblad
+sorteringsarbetare
+sotare
+sp-chef
+spa-skötare
+spachef
+specialeffektskapare
+specialförbandsofficer
+specialförbandsoperatör
+specialiserad bartender
+specialiserad försäljare
+specialiserad inom kunskap
+specialiserad på data
+specialiserad säljare
+specialiserad veterinär
+specialiserade veterinärer
+specialist inom IKT-motståndskraft
+specialist inom IT-motståndskraft
+specialist inom datakvalitet
+specialist inom djurbeteende
+specialist inom djurembryoöverföring
+specialist inom informationskvalitet
+specialist materialteknik
+specialist på IKT-säkerhet
+specialist på livsmedelsteknik
+specialist på livsmedelsteknologi
+specialist på malt
+specialist på matteknologi
+specialist på växtämnen
+specialist på webbinnehåll
+specialister inom IKT-motståndskraft
+specialister på växtämnen
+specialistläkare
+specialistofficer
+specialistsjuksköterska
+specialistsäljare
+specialisttandläkare
+speciallärare
+speditionsförman
+speditionstjänsteman
+speditör
+speditör vid distributionscentrum
+spelprogrammerare
+spelprovare
+speltestare
+spelutvecklare
+spelutvecklingschef
+spikare
+spinnmaskinoperatör
+spolare
+sportagent
+sportchef
+sportjournalist
+sportlärare
+sportutrustningsreparatör
+sprinklerinstallatör
+sprinklermontör
+spritdrycksblandare
+spritfabrikant
+sprittillverkare
+sprutlackerare
+sprängingenjör
+språkingenjör
+språklärare
+språkvetare
+spärrexpeditör
+spärrvakt
+spådam
+spåkunnig
+spåman
+spårljuspulverblandare
+spårläggare
+spårsvetsare
+spårvagnselektriker
+spårvagnsförare
+stadsantikvarie
+stadsbud
+stadsdirektör
+stadsplanerare
+stagehand
+stallansvarig
+stallchef
+stand-in
+standardiseringsingenjör
+stansgravör
+stansmakare
+stansmaskinoperatör
+stansoperatör
+stationschef
+stationsmontör
+stationär väktare
+statist
+statistikassistent
+statistiker
+statsminister
+statsråd
+statssekreterare
+statsvetare
+stenarbetare
+stenborrare
+stengolvsläggare
+stengravör
+stenhuggare
+stenklyvningsmaskinist
+stenkrossmaskinist
+stenmurare
+stenpolerare
+stenslipare
+steriltekniker
+steward
+stewardar
+stewardess
+stickmaskinförman
+stickmaskinoperatör
+stipendiehandläggare
+stolparbetare
+stop-motion-animatör
+stordataarkiverare
+storkundsansvarig
+storyboardtecknare
+strategichef
+stridsledningsofficer
+stridspilot
+stränginstrumentmakare
+stränginstrumenttillverkare
+strängsprutningsmaskinist
+strålskyddsinspektör
+strålskyddstekniker
+stuckatör
+studieadministratör
+studieassistent
+studiefinansieringshandläggare
+studierektor
+studierådgivare
+studievägledare
+stuntkvinna
+stuntman
+stuveriarbetare
+stuverichef
+styckare
+styckarna
+stylist
+styr- och reglermekaniker
+styr- och reglertekniker
+styrekonom
+styrman
+städare
+städerska
+städhjälp
+städkoordinator
+ställare
+ställningsbyggare
+ställverksmontör
+stärkelsekonverteringsansvarig
+stålbyggare
+stålbyggnadsinspektör
+stålbyggnadskontrollant
+stålgravör
+ståltrappsmontör
+ståuppkomiker
+sufflör
+sufflös
+supportsvarvare
+svampdykare
+svetsansvarig
+svetsare
+svetsingenjör
+svetsinspektör
+svetskoordinator
+svetsoperatör
+svinuppfödare
+swing
+symaskinsoperatör
+syntolk
+system- och nätverksadministratör
+system- och nätverksansvarig
+system- och nätverkshanterare
+systemadministratör
+systemanalytiker
+systemarkitekt
+systemdesigner
+systemerare
+systemhanterare
+systemingenjör
+systemintegrationsexpert
+systemintegrationsingenjör
+systemintegrationskonsult
+systemintegrationskonsulter
+systemintegrationsrådgivare
+systemkonfigurator
+systemprogrammerare
+systemprogramutvecklare
+systemprovare
+systemsäljare
+systemtestare
+systemutredare
+systemutvecklare
+systemändrare
+säkerhetsansvarig
+säkerhetsansvarig på hotell
+säkerhetschef
+säkerhetschef på hotellanläggningar
+säkerhetschef vid hotellanläggning
+säkerhetschefer på hotellanläggning
+säkerhetskonsult
+säkerhetsrådgivare
+säkerhetsvakt
+säljansvarig
+säljchef
+sällskapsdam
+sändebud
+sändningstekniker
+särskolerektor
+sättare
+sågoperatör
+sågverksarbetare
+sågverksoperatör
+sångare
+sångtextförfattare
+sökmotoroptimerare
+sökmotorsoptimerare
+sökmotorsoptimeringsexpert
+sömmare
+sömmerska
+tablettekniker
+tablettoperatör
+tablåchef
+taikonaut
+takarbetare
+takläggare
+takmontör
+takriggare
+taktäckare
+taleskvinna
+talesman
+talesperson
+tallyman
+talskrivare
+tandhygienist
+tandläkare
+tandläkare för hästar
+tandsköterska
+tandtekniker
+tandtekniker för hästar
+tankeläsare
+tankningsman
+tankningstekniker
+tapetförsäljare
+tapetserare
+tarotkonsulent
+tarottolkare
+tatuerare
+taxeringshandläggare
+taxeringsman
+taxichaufför
+taxidermist
+taxiförare
+teateragent
+teaterkassör
+teatermaskinist
+teatermålare
+teaterregissör
+teatersnickare
+teatertekniker
+teckenspråkslärare
+teckenspråkstolk
+tecknare
+tegelbruksarbetare
+tegelmakare
+tegelslagare
+teknikchef
+teknikchefer
+tekniker för lantbruksmaskiner
+tekniker för mobiler
+tekniker för radio
+tekniker för skogsvårdsmaskiner
+tekniker för sändning
+tekniker för telekom
+tekniker för telekommunikation
+tekniker inom fotonik
+tekniker inom livsmedel
+tekniker oförstörande provning
+tekniker som sänder
+tekniker vid datacentral
+teknikkommunikatör
+teknisk assistent
+teknisk chef
+teknisk författare
+teknisk granskare
+teknisk kommunikationschef
+teknisk kommunikatör
+teknisk ledare
+teknisk redigerare
+teknisk textiltekniker
+tekniska kommunikatörer
+teleferskötare
+telefonförsäljare
+teleingenjör
+telekomanalytiker
+telekomansvarig
+telekomingenjör
+telekommunikationsadministratörer
+telekommunikationsanalytiker
+telekommunikationschefer
+telekommunikationsdesigner
+telekommunikationsexpert
+telekommunikationsingenjör
+telekommunikationsutrustningsansvarig
+telekomtekniker
+teletjänstcentral
+tennisinstruktör
+tennistränare
+terapeut för djur
+terapeut inom alternativmedicin
+terazzogolvläggare
+terminshandlare
+termitsvetsare
+terrazzoarbetare
+testare
+testare av användarvänlighet
+testare av hjälpmedel
+testare av integration
+testare av spel
+testförare
+testingenjör
+textilberedningstekniker
+textilflätningstekniker
+textilformgivare
+textilfärgningstekniker
+textilkemist
+textilmaskinoperatör
+textilrengörare
+textilspinningstekniker
+textilstickningstekniker
+textilsvävningstekniker
+textiltryckare
+textiltryckstekniker
+tidningsredaktör
+tidskriftsredaktör
+tillskärare
+tillståndshandläggare
+tillsynsväktare
+tillverkare av gjutformar
+tillverkare av gjutmodeller
+tillverkare av harpor
+tillverkare av läskedryck
+tillverkare av pasta
+tillverkare handgjort papper
+tillverkningschef
+tillverkningsingenjör
+tillverkningstekniker
+tillämpningsingenjör
+timmerhusbyggare
+tingsnotarie
+tivoliarbetare
+toalettstädare
+toalettstäderska
+tobaksbindare
+tobaksbladbindare
+tobaksbladsorterare
+tobakslagerarbetare
+tobakssorterare
+tolk
+tomtansvarig
+torgförsäljare
+torkhusoperatör
+torkhusskötare
+tornkranförare
+tornman
+totalisatorspelsoperatör
+toxikolog
+trader
+trafikassistent
+trafikflygare
+trafikflygare med ATPL-certifikat
+trafiklärare
+trafiklärare för mc
+trafikplanerare
+trafikövervakare
+traktormekaniker
+translator
+transportflygpilot
+transportplanerare
+transportsamordnare
+trappinstallatör
+trappmontör
+traversförare
+truckförare
+trumlare
+trumtillverkare
+trycklufts- och pneumatiktekniker
+trycksvarvare
+träarbetare
+trädekoratör
+trädexpert
+trädgårdsanläggare
+trädgårdsanläggningsarbetare
+trädgårdsarkitekt
+trädgårdsarkitekter
+trädgårdsdesigner
+trädgårdsodlingsansvarig
+trädgårdsskötare
+trädvårdare
+trägolvsläggare
+trämaskinskötare
+trämålare
+tränare av djur
+träsnidare
+träsvarvare
+trävarugrossist
+trävaruhandlare
+trådbussförare
+tuggummiproduktionsansvarig
+tuggummiproduktionsarbetare
+tullinspektör
+tulltaxerare
+tulltjänsteman
+tunnbindare
+tunnelbaneförare
+tunnelborrmaskinist
+tunneldrivningsmaskinist
+tunnplåtslagare
+turbinmekaniker
+turbinmontör
+turbinreparatör
+turismchef
+turistavtalsförhandlare
+turistbyråchef
+turistbyråchefer
+turistinformationsansvarig
+turistinformatör
+turistunderhållare
+turistunderhållerska
+tvinnare
+tvättbiträde
+tvätteriarbetare
+tvätterichef
+tvättningspersonal
+tvättrumspersonal
+tvålmaskinskötare
+tältbyggare
+tältmontör
+tältsömmare
+tätskiktsmontör
+tågbiljettförsäljare
+tågbiljettombud
+tågchef
+tågelektriker
+tågförare
+tågmästare
+tågreseombud
+tågstädare
+tågstäderska
+tågvärd
+tågvärdinna
+tårtmakare
+ugnsbrännare
+ugnsoperatör
+ugnsskötare
+underhållare av turister
+underhållningsansvarig
+underhållningsansvarig på resort
+underhållningschef
+underhålls- och reparationsingenjör
+underhållsingenjör
+underhållsmekaniker
+underofficer
+underrättelseansvarig
+understudy
+undersökningsdomare
+undertextare
+ungdomsarbetare
+ungdomsassistent
+universalfräsare
+universitets- och högskolelektor
+universitetsrektor
+uppassare
+uppfödare av boskap
+uppfödare av fåglar
+uppfödare av får
+uppfödare av hästar
+uppfödare av pälsdjur
+uppfödare av svin
+uppgiftsinsamlare
+urmakare
+utbildningsadministratör
+utbildningscoach
+utbildningsforskare
+utesäljare
+utförare av lögndetektortest
+uthyrare
+uthyrningschef
+uthyrningsmäklare
+utmätningsman
+utrikeskorrespondent
+utryckningsväktare
+utställningskurator
+utställningsregistrator
+utvecklare av databas
+utvecklare av e-lärande
+utvecklare av klientdel
+utvecklingskontrollant
+utvärderare av IT-katastrofåterställning
+utvärderare av IT-motståndskraft
+utvärderare av data
+utvärderare av verksamhetskontinuitet
+va-tekniker
+vadförmedlare
+vakt
+vaktgående maskinpersonal
+vaktmästare
+vaktmästarna
+valarbetare
+valobservatör
+valssvarvare
+valstrateg
+valutahandlare
+valutakassör
+valutamäklare
+vandrarhemschef
+vapenförsäljare
+vapenmekaniker
+vapensmed
+vapentekniker
+varietéartist
+varuförsörjningschef
+varuhuschef
+varumäklare
+varumärkeschef
+varuplockare
+vatten- och avloppschef
+vatten- och avloppstekniker
+vattenanalytiker
+vattenbruksansvarig
+vattenbruksarbetare
+vattenbruksforskare
+vattenbruksförman
+vattenbrukstekniker
+vatteningenjör
+vattenjetoperatör
+vattenkraftsingenjör
+vattenkraftstekniker
+vattenskärningsoperatör
+vattenverkschef
+vattenverksmaskinist
+vattenvägsbyggare
+vaxblekare
+vd
+ventilationsingenjör
+verkmästare
+verksamhetschef för IKT
+verksamhetschef för IT
+verksamhetschefer för IKT
+verkstadsansvarig
+verkstadschef
+verkstadselektriker
+verkstadsföreståndare
+verkstadsmekaniker
+verkstadsmästare
+verkstadssnickare
+verkställande direktör
+verktygsfräsare
+verktygskonstruktör
+verktygslipare
+verktygsmakare
+verktygsskärpare
+verktygsslipare
+verktygssvarvare
+verktygsuppsättare
+verktygsvårdare
+vermutframställningsarbetare
+vermutproduktionsarbetare
+vermuttillverkare
+vetenskapsman för fjäderfä
+veteranbilsmekaniker
+veteranbilsreparatör
+veterinär
+veterinär anestesispecialist
+veterinär för grisar
+veterinär för laboratoriedjur
+veterinär för nötkreatur
+veterinär mikrobiolog
+veterinärassistent
+veterinärdermatolog
+veterinärdietist
+veterinärfarmakolog och toxikolog
+veterinärinspektör
+veterinärkardiolog
+veterinärklinisk patolog
+veterinärneurologer
+veterinäronkolog
+veterinärparasitolog
+veterinärtandläkare
+veterinärögonläkare
+vicekonsul
+video- och filmproducent
+video- och filmproduktionsledare
+video- och filmredigerare
+videodesigner
+videografiker
+videokonstnär
+videotekniker
+videouthyrare
+viktcoach
+viktkonsult
+vildmarksguide
+vildmarksinstruktör
+viltparkschef
+viltvårdare
+vindkrafttekniker
+vindruvsplockare
+vinexpert
+vingårdsarbetare
+vingårdsman
+vinjäsningsarbetare
+vinkunnig
+vinkypare
+vinkännare
+vinmakare
+vinodlingsarbetare
+vinodlingschef
+vinrådgivare
+vinservitris
+vinservitör
+vinsommelier
+violinbyggare
+violinbyggmästare
+violinmakare
+virkesinspektör
+virkeskontrollant
+virkesmätare
+virkessorterare
+visual merchandiser
+vitvarureparatör
+vloggare
+vägarbetare
+väghyvelförare
+vägmarkerare
+vägmärkesuppsättare
+vägunderhållare
+vägunderhållsarbetare
+vägvältsförare
+väktare
+väntelistsamordnare
+värd
+värdar
+värdepappersanalytiker
+värderingsman
+värdetransportör
+värdeväktare
+värdinna
+värmeingenjör
+värmeinstallatör
+värmemontör
+värmepumpsmontör
+värmepumpstekniker
+vätskemaskinförare
+vävare
+väverska
+vävmaskinförman
+växeltelefonist
+växtinredare
+växtodlingsansvarig
+växtodlingsarbetare
+växtodlingsgruppledare
+växtskötare
+växtämnesexpert
+växtämnesspecialist
+våningsansvarig
+vårdadministratör
+vårdare av djur
+vårdare av häst
+vårdare av träd
+vårdbiträde
+vårdföreståndare
+vårdnadsutredare
+våtrumsmålare
+walk-in
+waterclerk
+webbadministratör
+webbadministratörer
+webbansvarig
+webbapplikationsutvecklare
+webbinnehållsadministratörer
+webbinnehållsansvarig
+webbinnehållsförfattare
+webbprogrammerare
+webbutvecklare
+xApplication-utvecklare
+yrkesanalytiker
+yrkesfiskare
+yrkeslärare
+ytbehandlare
+ytbehandlingsmaskinoperatör
+ytingenjör
+ytslipare
+zoologisk konservator
+ädelstengravör
+ädelstensslipare
+äktenskapsrådgivare
+äldreomsorgschef
+ändringsskräddare
+åklagare
+ålderdomshemschef
+ålderdomshemsföreståndare
+ånganläggningsoperatör
+ångmaskinist
+ångteknikingenjör
+återvinningsarbetare
+återvinningsspecialist
+ölkypare
+ölkännare
+ölsommelier
+ölsommelierer
+önolog
+örtterapeut
+överborgmästare
+överbåtsman
+överdirektör vid regionförvaltningsverk
+överfältväbel
+överlevnadsinstruktör
+översergeant
+överste
+överstyrman
+översättare

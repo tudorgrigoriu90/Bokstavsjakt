@@ -9,7 +9,7 @@
     },
     {
       "dict": "lan",
-      "answer": "plattsattare",
+      "answer": "perukmakare",
       "known": false
     },
     {
@@ -279,7 +279,7 @@
     },
     {
       "dict": "engelskt-kladesplagg",
-      "answer": "ogistiker",
+      "answer": "ogistikingenjör",
       "known": false
     },
     {
@@ -969,8 +969,8 @@
     },
     {
       "dict": "yrke",
-      "answer": "reporter",
-      "known": true
+      "answer": "rondvaktare",
+      "known": false
     },
     {
       "dict": "bar",
@@ -1089,7 +1089,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "  grafiker  ",
+      "answer": "  hattmodist  ",
       "known": true
     },
     {
@@ -1129,7 +1129,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "barberare",
+      "answer": "betonghåltagare",
       "known": true
     },
     {
@@ -1294,7 +1294,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "stronom",
+      "answer": "vgjutare",
       "known": false
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "  kirurg  ",
+      "answer": "  klargöringsansvarig  ",
       "known": true
     },
     {
@@ -1534,7 +1534,7 @@
     },
     {
       "dict": "svenskt-lag",
-      "answer": "  lagerarbetare  ",
+      "answer": "  köttbearbetningsarbetare  ",
       "known": false
     },
     {
@@ -1989,7 +1989,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "en fastighetsmäklare",
+      "answer": "en flygplatskontrollant",
       "known": false
     },
     {
@@ -3459,7 +3459,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "animatör",
+      "answer": "ansvarig för it-kundservice",
       "known": true
     },
     {
@@ -3714,7 +3714,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "en bankkassör",
+      "answer": "en barberare",
       "known": true
     },
     {
@@ -4164,7 +4164,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "massör",
+      "answer": "maskintekniker",
       "known": true
     },
     {
@@ -4279,7 +4279,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "Dykare",
+      "answer": "Fartygsklarerare",
       "known": true
     },
     {
@@ -4489,7 +4489,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "ÖGONLÄKARE",
+      "answer": "ÄDELSTENGRAVÖR",
       "known": true
     },
     {
@@ -4519,7 +4519,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "dykarex",
+      "answer": "fartygsreparatörx",
       "known": false
     },
     {
@@ -4589,7 +4589,7 @@
     },
     {
       "dict": "trad",
-      "answer": "bilmekaniker",
+      "answer": "bryggeriansvarig",
       "known": false
     },
     {
@@ -4704,7 +4704,7 @@
     },
     {
       "dict": "instrument",
-      "answer": "cyklist",
+      "answer": "dietkock",
       "known": false
     },
     {
@@ -4734,7 +4734,7 @@
     },
     {
       "dict": "bakverk",
-      "answer": "Plattsättare",
+      "answer": "Personlig assistent",
       "known": false
     },
     {
@@ -4884,7 +4884,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "  bilförsäljare  ",
+      "answer": "  brandlarmstekniker  ",
       "known": true
     },
     {

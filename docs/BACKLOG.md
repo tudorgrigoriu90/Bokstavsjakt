@@ -3547,7 +3547,7 @@
 ### BJ-420 · Swedish occupations from ESCO
 
 - **Type:** Task · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-414
 - **Requirements:** CNT-2
 - **Labels:** owner request 2026-12-11 · **Track:** CONTENT

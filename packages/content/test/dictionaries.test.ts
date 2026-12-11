@@ -26,9 +26,9 @@ describe('bundled dictionaries', () => {
     for (const e of b.entries) expect(containsProfanity(e, lang)).toBe(false);
   });
 
-  it('records a CC0 licence for every bundle (ro/yrke: CC BY, ESCO) and lists it in the licence data', () => {
+  it('records a CC0 licence for every bundle (yrke: CC BY, ESCO) and lists it in the licence data', () => {
     for (const [lang, dict] of SHIPPED) {
-      const expected = lang === 'ro' && dict === 'yrke' ? 'CC-BY-4.0' : 'CC0-1.0'; // ESCO, BJ-414
+      const expected = dict === 'yrke' ? 'CC-BY-4.0' : 'CC0-1.0'; // ESCO, BJ-414 (ro), BJ-420 (sv)
       expect(getDictionary(lang, dict).meta.licence).toBe(expected);
       expect(LICENCE_ENTRIES.find((e) => e.id === `dict.${lang}.${dict}`)?.kind).toBe('dictionary');
     }
@@ -45,6 +45,10 @@ describe('bundled dictionaries', () => {
     expect(yrke?.licence).toBe('CC-BY-4.0');
     expect(yrke?.url).toBe('https://esco.ec.europa.eu');
     expect(yrke?.obligations).toMatch(/ESCO.*European Union.*CC BY 4\.0.*filtered/s);
+    // BJ-420: the Swedish occupations credit ESCO the same way.
+    const svYrke = dictionaryLicenceEntries('sv').find((e) => e.id === 'dict.sv.yrke');
+    expect(svYrke?.url).toBe('https://esco.ec.europa.eu');
+    expect(svYrke?.obligations).toMatch(/ESCO.*European Union.*CC BY 4\.0.*filtered/s);
     for (const e of dictionaryLicenceEntries('sv')) {
       if (e.licence === 'CC0-1.0') expect(e.obligations).toBeUndefined();
     }
@@ -110,6 +114,23 @@ describe('Romanian first names are modern (BJ-365)', () => {
 
   it.each(['Júnior', 'Collins', 'Lee'])('drops the one-off Wikidata name %s (BJ-408)', (name) => {
     expect(isKnownWord('ro', 'fornamn', name)).toBe(false);
+  });
+});
+
+describe('Swedish occupations from ESCO (BJ-420)', () => {
+  it.each([
+    'läkare',
+    'Sjuksköterska',
+    'lärare',
+    'omvärldsanalytiker',
+    'skatteinspektör',
+    'bioingenjör',
+  ])('knows %s', (word) => {
+    expect(isKnownWord('sv', 'yrke', word)).toBe(true);
+  });
+
+  it('is far larger than the first hand-made list', () => {
+    expect(getDictionary('sv', 'yrke').entries.length).toBeGreaterThan(3500);
   });
 });
 
