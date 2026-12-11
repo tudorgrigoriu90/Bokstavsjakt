@@ -30,9 +30,10 @@ it unblocks. Code work is in `docs/BACKLOG.md` (epic BJ-E23); decisions are in
 
 ## Later
 
-| #   | Task                                                                                                                     | Why / unblocks                                              |
-| --- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| 15  | Off-site database backups (weekly `pg_dump` to private storage).                                                         | OQ-90 / OPS-4: the free tier has no point-in-time recovery. |
-| 16  | Rule for packs a Club member keeps after leaving (back catalogue).                                                       | REV-4.                                                      |
-| 17  | Legal view on keeping a hash of banned accounts after deletion.                                                          | SEC-11.                                                     |
-| 18  | Live-project checks only the owner can see: billing alerts, Supabase dashboard auth settings, RevenueCat webhook secret. | Audit §13.6.                                                |
+| #   | Task                                                                                                                                 | Why / unblocks                                              |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| 15  | Off-site database backups (weekly `pg_dump` to private storage).                                                                     | OQ-90 / OPS-4: the free tier has no point-in-time recovery. |
+| 16  | Rule for packs a Club member keeps after leaving (back catalogue).                                                                   | REV-4.                                                      |
+| 17  | Legal view on keeping a hash of banned accounts after deletion.                                                                      | SEC-11.                                                     |
+| 18  | Live-project checks only the owner can see: billing alerts, Supabase dashboard auth settings, RevenueCat webhook secret.             | Audit §13.6.                                                |
+| 19  | Find a native speaker for each new country (Polish, Czech, Greek, Hungarian) to review the app text, word lists and the letter rule. | BJ-E24, OQ-95.                                              |

@@ -1,6 +1,6 @@
 # Bokstavsjakt · Backlog
 
-> Source: `docs/PRD.md` v1.2 (§20 format). Project key **BJ**. 223 stories/tasks in 24 epics, 536 SP in total.
+> Source: `docs/PRD.md` v1.2 (§20 format). Project key **BJ**. 240 stories/tasks in 25 epics, 605 SP in total.
 > Generated from the orchestrator outline; from now on this file is edited by hand, one status change per push.
 
 ## How to use this backlog
@@ -8,7 +8,7 @@
 1. Work **one story per push**, in dependency order (see the [Phase summary](#phase-summary), which lists keys in an order where every story comes after its dependencies). A story is _Ready_ when its dependencies are DONE, its criteria are testable, a wireframe exists for UI stories (BJ-122) and no licence/cost question is open (PRD §14.6).
 2. **Tests first** (PRD §14.1): turn each acceptance criterion into a failing test, then implement. The "Tests (write first)" line says where those tests live.
 3. The commit subject starts with the key (`BJ-150: …`). The same push sets the story's **Status** (`TODO → DONE`, or `BLOCKED (reason)`).
-4. New work gets the next free key (currently **BJ-425**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
+4. New work gets the next free key (currently **BJ-442**); keys are never renumbered. Ambiguities go to `docs/OPEN-QUESTIONS.md` with the safest reversible choice.
 5. Error codes in criteria are the exact strings of `docs/API.md` §5 (e.g. `pro_required`, `room_full`, `wrong_password`, `rate_limited`, `invalid_settings`, `not_host`, `too_late`, `custom_category_limit`, `set_limit`, `pack_required`).
 6. **Definition of Done** for every story is PRD §14.7 (all criteria true and tested, coverage thresholds hold, docs updated, no warnings, no secrets, cost invariant, backlog updated, clean tree) plus the §14.13 invariants.
 
@@ -30,32 +30,33 @@
 
 ## Epics
 
-| Epic                                                           | Name                                          | Phases         | Stories | SP  | FRs covered                                                                                                                    |
-| -------------------------------------------------------------- | --------------------------------------------- | -------------- | ------- | --- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [BJ-E00](#bj-e00--foundations)                                 | Foundations                                   | 0              | 24      | 60  | FR-011, FR-020, FR-021, FR-028, FR-052, FR-061, FR-095, FR-140, FR-160, FR-161                                                 |
-| [BJ-E01](#bj-e01--onboarding-and-identity)                     | Onboarding and identity                       | MVP, v1.1      | 8       | 19  | FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-080, FR-090                                                                 |
-| [BJ-E02](#bj-e02--home-and-navigation)                         | Home and navigation                           | MVP, v1.1      | 4       | 8   | FR-010, FR-011, FR-012, FR-124                                                                                                 |
-| [BJ-E03](#bj-e03--rooms-and-lobby)                             | Rooms and lobby                               | MVP, v2        | 12      | 38  | FR-002, FR-005, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-029, FR-061, FR-092, FR-123, FR-124 |
-| [BJ-E04](#bj-e04--round-play)                                  | Round play                                    | MVP            | 8       | 21  | FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-090                                                                         |
-| [BJ-E05](#bj-e05--validation)                                  | Validation                                    | MVP, v1.1      | 5       | 14  | FR-040, FR-041, FR-042, FR-043, FR-052                                                                                         |
-| [BJ-E06](#bj-e06--results)                                     | Results                                       | MVP            | 3       | 5   | FR-050, FR-051                                                                                                                 |
-| [BJ-E07](#bj-e07--categories-and-packs-paid-custom-categories) | Categories and packs (paid custom categories) | MVP, v1.1      | 7       | 19  | FR-060, FR-061, FR-062, FR-063, FR-064, FR-090, FR-121, FR-123, FR-124                                                         |
-| [BJ-E08](#bj-e08--solo-modes-and-sharing)                      | Solo modes and sharing                        | MVP, v2        | 10      | 32  | FR-070, FR-071, FR-072, FR-073, FR-074, FR-075, FR-076, FR-077                                                                 |
-| [BJ-E09](#bj-e09--social)                                      | Social                                        | MVP, v2        | 4       | 13  | FR-080, FR-081, FR-082, FR-083, FR-084, FR-092                                                                                 |
-| [BJ-E10](#bj-e10--moderation-and-safety)                       | Moderation and safety                         | MVP            | 6       | 12  | FR-090, FR-091, FR-092, FR-093, FR-094, FR-095                                                                                 |
-| [BJ-E11](#bj-e11--notifications)                               | Notifications                                 | MVP, v2        | 2       | 5   | FR-100, FR-101                                                                                                                 |
-| [BJ-E12](#bj-e12--settings-privacy-and-account)                | Settings, privacy and account                 | MVP            | 5       | 11  | FR-095, FR-110, FR-111, FR-112, FR-113                                                                                         |
-| [BJ-E13](#bj-e13--purchases)                                   | Purchases                                     | MVP            | 4       | 9   | FR-028, FR-120, FR-121, FR-122, FR-123, FR-124                                                                                 |
-| [BJ-E14](#bj-e14--statistics)                                  | Statistics                                    | MVP, v1.1      | 3       | 7   | FR-130, FR-131                                                                                                                 |
-| [BJ-E15](#bj-e15--platforms)                                   | Platforms                                     | MVP, v1.1, v2  | 3       | 10  | FR-140, FR-141, FR-142                                                                                                         |
-| [BJ-E16](#bj-e16--school-mode-v2)                              | School mode (v2)                              | v2             | 3       | 11  | FR-150, FR-151, FR-152                                                                                                         |
-| [BJ-E17](#bj-e17--localisation)                                | Localisation                                  | v2             | 2       | 8   | FR-161, FR-162                                                                                                                 |
-| [BJ-E18](#bj-e18--release-and-store)                           | Release and store                             | MVP, v1.1      | 11      | 13  | FR-095, FR-140, FR-160                                                                                                         |
-| [BJ-E19](#bj-e19--quality-and-nfr-verification)                | Quality and NFR verification                  | MVP, v1.1      | 18      | 35  | FR-025, FR-029, FR-080                                                                                                         |
-| [BJ-E20](#bj-e20--brand-kubi)                                  | Brand: Kubi                                   | v1.1           | 2       | 8   | —                                                                                                                              |
-| [BJ-E21](#bj-e21--kubi-club-later-version)                     | Kubi Club (later version)                     | MVP, v2        | 14      | 33  | FR-072, FR-120, FR-121, FR-123, FR-124                                                                                         |
-| [BJ-E22](#bj-e22--românia-the-second-market)                   | România: the second market                    | MVP, v2, Later | 13      | 38  | FR-001, FR-010, FR-041, FR-070, FR-071, FR-122, FR-123, FR-161, FR-162                                                         |
-| [BJ-E23](#bj-e23--audit-remediation)                           | Audit remediation                             | MVP            | 52      | 107 | FR-033, FR-041, NFR-REL-1                                                                                                      |
+| Epic                                                               | Name                                                | Phases         | Stories | SP  | FRs covered                                                                                                                    |
+| ------------------------------------------------------------------ | --------------------------------------------------- | -------------- | ------- | --- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [BJ-E00](#bj-e00--foundations)                                     | Foundations                                         | 0              | 24      | 60  | FR-011, FR-020, FR-021, FR-028, FR-052, FR-061, FR-095, FR-140, FR-160, FR-161                                                 |
+| [BJ-E01](#bj-e01--onboarding-and-identity)                         | Onboarding and identity                             | MVP, v1.1      | 8       | 19  | FR-001, FR-002, FR-003, FR-004, FR-005, FR-006, FR-080, FR-090                                                                 |
+| [BJ-E02](#bj-e02--home-and-navigation)                             | Home and navigation                                 | MVP, v1.1      | 4       | 8   | FR-010, FR-011, FR-012, FR-124                                                                                                 |
+| [BJ-E03](#bj-e03--rooms-and-lobby)                                 | Rooms and lobby                                     | MVP, v2        | 12      | 38  | FR-002, FR-005, FR-020, FR-021, FR-022, FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-029, FR-061, FR-092, FR-123, FR-124 |
+| [BJ-E04](#bj-e04--round-play)                                      | Round play                                          | MVP            | 8       | 21  | FR-030, FR-031, FR-032, FR-033, FR-034, FR-035, FR-090                                                                         |
+| [BJ-E05](#bj-e05--validation)                                      | Validation                                          | MVP, v1.1      | 5       | 14  | FR-040, FR-041, FR-042, FR-043, FR-052                                                                                         |
+| [BJ-E06](#bj-e06--results)                                         | Results                                             | MVP            | 3       | 5   | FR-050, FR-051                                                                                                                 |
+| [BJ-E07](#bj-e07--categories-and-packs-paid-custom-categories)     | Categories and packs (paid custom categories)       | MVP, v1.1      | 7       | 19  | FR-060, FR-061, FR-062, FR-063, FR-064, FR-090, FR-121, FR-123, FR-124                                                         |
+| [BJ-E08](#bj-e08--solo-modes-and-sharing)                          | Solo modes and sharing                              | MVP, v2        | 10      | 32  | FR-070, FR-071, FR-072, FR-073, FR-074, FR-075, FR-076, FR-077                                                                 |
+| [BJ-E09](#bj-e09--social)                                          | Social                                              | MVP, v2        | 4       | 13  | FR-080, FR-081, FR-082, FR-083, FR-084, FR-092                                                                                 |
+| [BJ-E10](#bj-e10--moderation-and-safety)                           | Moderation and safety                               | MVP            | 6       | 12  | FR-090, FR-091, FR-092, FR-093, FR-094, FR-095                                                                                 |
+| [BJ-E11](#bj-e11--notifications)                                   | Notifications                                       | MVP, v2        | 2       | 5   | FR-100, FR-101                                                                                                                 |
+| [BJ-E12](#bj-e12--settings-privacy-and-account)                    | Settings, privacy and account                       | MVP            | 5       | 11  | FR-095, FR-110, FR-111, FR-112, FR-113                                                                                         |
+| [BJ-E13](#bj-e13--purchases)                                       | Purchases                                           | MVP            | 4       | 9   | FR-028, FR-120, FR-121, FR-122, FR-123, FR-124                                                                                 |
+| [BJ-E14](#bj-e14--statistics)                                      | Statistics                                          | MVP, v1.1      | 3       | 7   | FR-130, FR-131                                                                                                                 |
+| [BJ-E15](#bj-e15--platforms)                                       | Platforms                                           | MVP, v1.1, v2  | 3       | 10  | FR-140, FR-141, FR-142                                                                                                         |
+| [BJ-E16](#bj-e16--school-mode-v2)                                  | School mode (v2)                                    | v2             | 3       | 11  | FR-150, FR-151, FR-152                                                                                                         |
+| [BJ-E17](#bj-e17--localisation)                                    | Localisation                                        | v2             | 2       | 8   | FR-161, FR-162                                                                                                                 |
+| [BJ-E18](#bj-e18--release-and-store)                               | Release and store                                   | MVP, v1.1      | 11      | 13  | FR-095, FR-140, FR-160                                                                                                         |
+| [BJ-E19](#bj-e19--quality-and-nfr-verification)                    | Quality and NFR verification                        | MVP, v1.1      | 18      | 35  | FR-025, FR-029, FR-080                                                                                                         |
+| [BJ-E20](#bj-e20--brand-kubi)                                      | Brand: Kubi                                         | v1.1           | 2       | 8   | —                                                                                                                              |
+| [BJ-E21](#bj-e21--kubi-club-later-version)                         | Kubi Club (later version)                           | MVP, v2        | 14      | 33  | FR-072, FR-120, FR-121, FR-123, FR-124                                                                                         |
+| [BJ-E22](#bj-e22--românia-the-second-market)                       | România: the second market                          | MVP, v2, Later | 13      | 38  | FR-001, FR-010, FR-041, FR-070, FR-071, FR-122, FR-123, FR-161, FR-162                                                         |
+| [BJ-E23](#bj-e23--audit-remediation)                               | Audit remediation                                   | MVP            | 52      | 107 | FR-033, FR-041, NFR-REL-1                                                                                                      |
+| [BJ-E24](#bj-e24--more-countries-polska-česko-ελλάδα-magyarország) | More countries: Polska, Česko, Ελλάδα, Magyarország | Later          | 17      | 69  | FR-001, FR-010, FR-070, FR-071, FR-122, FR-161, FR-162                                                                         |
 
 ---
 
@@ -3620,6 +3621,264 @@
 
 ---
 
+## BJ-E24 · More countries: Polska, Česko, Ελλάδα, Magyarország
+
+> Goal: Kubi is played in the four most populous EU countries where no strong app for the game exists (owner request 2026-12-11, market check in chat). Germany, France, Italy, Spain, the Netherlands and Portugal are served by Stop 2 (Fanatee), StopotS (Gartic) and local apps; Poland has only a poorly rated local app ("Państwa Miasta", about 2/5), and no current app was found for Czechia, Greece or Hungary. Order by population: Poland (~37 M), Czechia (~11 M), Greece (~10 M), Hungary (~10 M). Each country follows the Romanian pattern (BJ-E22): rules, dictionaries, server, app and store. Letter and diacritic rules are proposed in OQ-95; native-speaker review of the copy is an owner task. Built only after the feature freeze is lifted.
+
+### BJ-425 · Country registry for more than two countries
+
+- **Type:** Story · **Priority:** High · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-358, BJ-361
+- **Requirements:** FR-161, FR-162
+- **Labels:** i18n, refactor · **Track:** CORE+DB+APP
+- **Description:** As the team, I want one registry that describes a game country, so adding a country is data and tests rather than code in many places.
+- **Acceptance criteria:**
+  1. One table per side (TS `packages/game-core`, SQL `languages`) holds per country: code, flag, UI language, letter pool, folding rules, time zone, category library, dictionaries, seasons, store id and web pages; the app, server and pipeline read it instead of `sv`/`ro` branches.
+  2. Protocol version bump: `Lang` becomes the registry's list; clients ignore countries they do not know (forward compatible).
+  3. The country switch on Home and in Settings lists every enabled country; a country can be enabled per build (remote config) so a half-built country is hidden.
+  4. Sweden and Romania behave exactly as before (existing vectors and SQL tests unchanged).
+- **Tests (write first):** Registry parity vectors TS/SQL; protocol snapshot; app switch test with a third, disabled test country; full Swedish and Romanian suites unchanged.
+- **Definition of Done:** §14.7
+
+### BJ-426 · Polish rooms in the core rules
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-425
+- **Requirements:** FR-161, FR-162
+- **Labels:** i18n, protocol · **Track:** CORE+DB
+- **Description:** As a player in Poland, I want rooms played in Polish, so letters and answers follow the rules people know from "Państwa-Miasta".
+- **Acceptance criteria:**
+  1. The registry gets `pl` (🇵🇱 Polska, Europe/Warsaw) with the letter pool and folding proposed in OQ-95 for ą ć ę ł ń ó ś ź ż.
+  2. Polish answers compare by the OQ-95 rule in TS and SQL; the first-letter rule and the letter draw use the same table.
+  3. The answer keyboard hint and the "diacritics optional" reminder follow the rule.
+- **Tests (write first):** Polish normalisation, first-letter and letter-draw vectors in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-427 · Polish dictionaries
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-426
+- **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a player in Poland, I want common answers recognised, so validation is fast and fair.
+- **Acceptance criteria:**
+  1. Recorded Wikidata queries (BJ-422/423 pattern) for localities, waters, world cities, countries, capitals, dog breeds, sports, colours and species (Polish Wikipedia titles, QLever); official place lists from dane.gov.pl, GUS TERYT (localities) where the licence allows.
+  2. First names from PESEL first-name statistics on dane.gov.pl (open licence) and Wikidata; occupations from ESCO in Polish (CC BY 4.0, BJ-414 pattern).
+  3. Hand lists for everyday categories (food, drinks, clothes, body parts, instruments, vehicles) reviewed by a native speaker; a profanity list for chat and nicknames.
+  4. Bundles, SQL seed, licences and parity vectors updated; the size budget holds.
+- **Tests (write first):** Pipeline tests for the Polish seeds and queries; content tests for known words and sizes.
+- **Definition of Done:** §14.7
+
+### BJ-428 · Polish rooms, daily challenge and seasons on the server
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-427
+- **Requirements:** FR-010, FR-070, FR-071, FR-122, FR-162
+- **Labels:** backend, i18n · **Track:** DB
+- **Description:** As a host in Poland, I want Polish rooms and a Polish daily challenge, so I play and compete with people in my country.
+- **Acceptance criteria:**
+  1. `create_room` and the daily challenge accept `pl` with the Polish library, dictionaries and profanity list; the Polish day starts at midnight Europe/Warsaw.
+  2. Polish seasonal sets (Wigilia, Wielkanoc, Dzień Niepodległości (11 listopada), Andrzejki); no paid packs at launch, Pro works in every country (OQ-70).
+- **Tests (write first):** SQL tests for a full Polish round and an Polish day next to the Swedish and Romanian ones.
+- **Definition of Done:** §14.7
+
+### BJ-429 · Polish app text, web pages and store listing
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-428
+- **Requirements:** FR-001, FR-161, FR-162, LEG-1
+- **Labels:** i18n, docs, legal · **Track:** APP+DOCS
+- **Description:** As a player in Poland, I want the app, privacy policy and store page in Polish, so I understand everything.
+- **Acceptance criteria:**
+  1. `app/src/i18n/pl.ts` complete (checked by `npm run check:i18n`), with 🇵🇱 in the language picker; a native speaker has reviewed it (owner task).
+  2. Privacy policy and terms in Polish under `web/`; `docs/store/listing-pl.md` within the Play limits; the country is enabled in the registry.
+- **Tests (write first):** i18n completeness check for `pl`; `check-web` and `check-docs` cover the Polish pages and listing; app switch test to Polska.
+- **Definition of Done:** §14.7
+
+### BJ-430 · Czech rooms in the core rules
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-425
+- **Requirements:** FR-161, FR-162
+- **Labels:** i18n, protocol · **Track:** CORE+DB
+- **Description:** As a player in Czechia, I want rooms played in Czech, so letters and answers follow the rules people know from "Město, jméno, zvíře, věc".
+- **Acceptance criteria:**
+  1. The registry gets `cs` (🇨🇿 Česko, Europe/Prague) with the letter pool and folding proposed in OQ-95 for á č ď é ě í ň ó ř š ť ú ů ý ž (and the digraph Ch).
+  2. Czech answers compare by the OQ-95 rule in TS and SQL; the first-letter rule and the letter draw use the same table.
+  3. The answer keyboard hint and the "diacritics optional" reminder follow the rule.
+- **Tests (write first):** Czech normalisation, first-letter and letter-draw vectors in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-431 · Czech dictionaries
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-430
+- **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a player in Czechia, I want common answers recognised, so validation is fast and fair.
+- **Acceptance criteria:**
+  1. Recorded Wikidata queries (BJ-422/423 pattern) for localities, waters, world cities, countries, capitals, dog breeds, sports, colours and species (Czech Wikipedia titles, QLever); official place lists from ČSÚ RÚIAN (localities) where the licence allows.
+  2. First names from the Ministry of the Interior name statistics (open data) and Wikidata; occupations from ESCO in Czech (CC BY 4.0, BJ-414 pattern).
+  3. Hand lists for everyday categories (food, drinks, clothes, body parts, instruments, vehicles) reviewed by a native speaker; a profanity list for chat and nicknames.
+  4. Bundles, SQL seed, licences and parity vectors updated; the size budget holds.
+- **Tests (write first):** Pipeline tests for the Czech seeds and queries; content tests for known words and sizes.
+- **Definition of Done:** §14.7
+
+### BJ-432 · Czech rooms, daily challenge and seasons on the server
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-431
+- **Requirements:** FR-010, FR-070, FR-071, FR-122, FR-162
+- **Labels:** backend, i18n · **Track:** DB
+- **Description:** As a host in Czechia, I want Czech rooms and a Czech daily challenge, so I play and compete with people in my country.
+- **Acceptance criteria:**
+  1. `create_room` and the daily challenge accept `cs` with the Czech library, dictionaries and profanity list; the Czech day starts at midnight Europe/Prague.
+  2. Czech seasonal sets (Velikonoce, Den české státnosti, Vánoce, Mikuláš); no paid packs at launch, Pro works in every country (OQ-70).
+- **Tests (write first):** SQL tests for a full Czech round and an Czech day next to the Swedish and Romanian ones.
+- **Definition of Done:** §14.7
+
+### BJ-433 · Czech app text, web pages and store listing
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-432
+- **Requirements:** FR-001, FR-161, FR-162, LEG-1
+- **Labels:** i18n, docs, legal · **Track:** APP+DOCS
+- **Description:** As a player in Czechia, I want the app, privacy policy and store page in Czech, so I understand everything.
+- **Acceptance criteria:**
+  1. `app/src/i18n/cs.ts` complete (checked by `npm run check:i18n`), with 🇨🇿 in the language picker; a native speaker has reviewed it (owner task).
+  2. Privacy policy and terms in Czech under `web/`; `docs/store/listing-cs.md` within the Play limits; the country is enabled in the registry.
+- **Tests (write first):** i18n completeness check for `cs`; `check-web` and `check-docs` cover the Czech pages and listing; app switch test to Česko.
+- **Definition of Done:** §14.7
+
+### BJ-434 · Greek rooms in the core rules
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-425
+- **Requirements:** FR-161, FR-162
+- **Labels:** i18n, protocol · **Track:** CORE+DB
+- **Description:** As a player in Greece, I want rooms played in Greek, so letters and answers follow the rules people know from "Κατηγορίες / Όνομα, ζώο, πράγμα".
+- **Acceptance criteria:**
+  1. The registry gets `el` (🇬🇷 Ελλάδα, Europe/Athens) with the letter pool and folding proposed in OQ-95 for the Greek alphabet with tonos and diaeresis (ά έ ή ί ό ύ ώ ϊ ϋ ΐ ΰ) and final ς.
+  2. Greek answers compare by the OQ-95 rule in TS and SQL; the first-letter rule and the letter draw use the same table.
+  3. The answer keyboard hint and the "diacritics optional" reminder follow the rule.
+- **Tests (write first):** Greek normalisation, first-letter and letter-draw vectors in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-435 · Greek dictionaries
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-434
+- **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a player in Greece, I want common answers recognised, so validation is fast and fair.
+- **Acceptance criteria:**
+  1. Recorded Wikidata queries (BJ-422/423 pattern) for localities, waters, world cities, countries, capitals, dog breeds, sports, colours and species (Greek Wikipedia titles, QLever); official place lists from ELSTAT settlement lists and Wikidata where the licence allows.
+  2. First names from Wikidata given names (no open national statistics found); occupations from ESCO in Greek (CC BY 4.0, BJ-414 pattern).
+  3. Hand lists for everyday categories (food, drinks, clothes, body parts, instruments, vehicles) reviewed by a native speaker; a profanity list for chat and nicknames.
+  4. Bundles, SQL seed, licences and parity vectors updated; the size budget holds.
+- **Tests (write first):** Pipeline tests for the Greek seeds and queries; content tests for known words and sizes.
+- **Definition of Done:** §14.7
+
+### BJ-436 · Greek rooms, daily challenge and seasons on the server
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-435
+- **Requirements:** FR-010, FR-070, FR-071, FR-122, FR-162
+- **Labels:** backend, i18n · **Track:** DB
+- **Description:** As a host in Greece, I want Greek rooms and a Greek daily challenge, so I play and compete with people in my country.
+- **Acceptance criteria:**
+  1. `create_room` and the daily challenge accept `el` with the Greek library, dictionaries and profanity list; the Greek day starts at midnight Europe/Athens.
+  2. Greek seasonal sets (Πάσχα, 25η Μαρτίου, 28η Οκτωβρίου, Χριστούγεννα); no paid packs at launch, Pro works in every country (OQ-70).
+- **Tests (write first):** SQL tests for a full Greek round and an Greek day next to the Swedish and Romanian ones.
+- **Definition of Done:** §14.7
+
+### BJ-437 · Greek app text, web pages and store listing
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-436
+- **Requirements:** FR-001, FR-161, FR-162, LEG-1
+- **Labels:** i18n, docs, legal · **Track:** APP+DOCS
+- **Description:** As a player in Greece, I want the app, privacy policy and store page in Greek, so I understand everything.
+- **Acceptance criteria:**
+  1. `app/src/i18n/el.ts` complete (checked by `npm run check:i18n`), with 🇬🇷 in the language picker; a native speaker has reviewed it (owner task).
+  2. Privacy policy and terms in Greek under `web/`; `docs/store/listing-el.md` within the Play limits; the country is enabled in the registry.
+- **Tests (write first):** i18n completeness check for `el`; `check-web` and `check-docs` cover the Greek pages and listing; app switch test to Ελλάδα.
+- **Definition of Done:** §14.7
+
+### BJ-438 · Hungarian rooms in the core rules
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-425
+- **Requirements:** FR-161, FR-162
+- **Labels:** i18n, protocol · **Track:** CORE+DB
+- **Description:** As a player in Hungary, I want rooms played in Hungarian, so letters and answers follow the rules people know from "Ország, város, fiú, lány".
+- **Acceptance criteria:**
+  1. The registry gets `hu` (🇭🇺 Magyarország, Europe/Budapest) with the letter pool and folding proposed in OQ-95 for á é í ó ö ő ú ü ű (and the digraphs cs, dz, dzs, gy, ly, ny, sz, ty, zs).
+  2. Hungarian answers compare by the OQ-95 rule in TS and SQL; the first-letter rule and the letter draw use the same table.
+  3. The answer keyboard hint and the "diacritics optional" reminder follow the rule.
+- **Tests (write first):** Hungarian normalisation, first-letter and letter-draw vectors in TS and SQL.
+- **Definition of Done:** §14.7
+
+### BJ-439 · Hungarian dictionaries
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-438
+- **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
+- **Labels:** content · **Track:** CONTENT
+- **Description:** As a player in Hungary, I want common answers recognised, so validation is fast and fair.
+- **Acceptance criteria:**
+  1. Recorded Wikidata queries (BJ-422/423 pattern) for localities, waters, world cities, countries, capitals, dog breeds, sports, colours and species (Hungarian Wikipedia titles, QLever); official place lists from KSH Helységnévtár (localities) where the licence allows.
+  2. First names from the official list of permitted first names (Nyelvtudományi Kutatóközpont) and Wikidata; occupations from ESCO in Hungarian (CC BY 4.0, BJ-414 pattern).
+  3. Hand lists for everyday categories (food, drinks, clothes, body parts, instruments, vehicles) reviewed by a native speaker; a profanity list for chat and nicknames.
+  4. Bundles, SQL seed, licences and parity vectors updated; the size budget holds.
+- **Tests (write first):** Pipeline tests for the Hungarian seeds and queries; content tests for known words and sizes.
+- **Definition of Done:** §14.7
+
+### BJ-440 · Hungarian rooms, daily challenge and seasons on the server
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
+- **Status:** TODO
+- **Depends on:** BJ-439
+- **Requirements:** FR-010, FR-070, FR-071, FR-122, FR-162
+- **Labels:** backend, i18n · **Track:** DB
+- **Description:** As a host in Hungary, I want Hungarian rooms and a Hungarian daily challenge, so I play and compete with people in my country.
+- **Acceptance criteria:**
+  1. `create_room` and the daily challenge accept `hu` with the Hungarian library, dictionaries and profanity list; the Hungarian day starts at midnight Europe/Budapest.
+  2. Hungarian seasonal sets (Március 15., Húsvét, Augusztus 20., Október 23., Karácsony); no paid packs at launch, Pro works in every country (OQ-70).
+- **Tests (write first):** SQL tests for a full Hungarian round and an Hungarian day next to the Swedish and Romanian ones.
+- **Definition of Done:** §14.7
+
+### BJ-441 · Hungarian app text, web pages and store listing
+
+- **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
+- **Status:** TODO
+- **Depends on:** BJ-440
+- **Requirements:** FR-001, FR-161, FR-162, LEG-1
+- **Labels:** i18n, docs, legal · **Track:** APP+DOCS
+- **Description:** As a player in Hungary, I want the app, privacy policy and store page in Hungarian, so I understand everything.
+- **Acceptance criteria:**
+  1. `app/src/i18n/hu.ts` complete (checked by `npm run check:i18n`), with 🇭🇺 in the language picker; a native speaker has reviewed it (owner task).
+  2. Privacy policy and terms in Hungarian under `web/`; `docs/store/listing-hu.md` within the Play limits; the country is enabled in the registry.
+- **Tests (write first):** i18n completeness check for `hu`; `check-web` and `check-docs` cover the Hungarian pages and listing; app switch test to Magyarország.
+- **Definition of Done:** §14.7
+
+---
+
 ## Phase summary
 
 Keys are listed in a valid build order (each story after all its dependencies; ties by key).
@@ -3630,8 +3889,8 @@ Keys are listed in a valid build order (each story after all its dependencies; t
 | Phase 1 · MVP (Android, SE) | BJ-130, BJ-132, BJ-133, BJ-135, BJ-136, BJ-140, BJ-150, BJ-155, BJ-156, BJ-157, BJ-141, BJ-159, BJ-158, BJ-170, BJ-154, BJ-171, BJ-173, BJ-174, BJ-175, BJ-176, BJ-183, BJ-190, BJ-191, BJ-200, BJ-201, BJ-217, BJ-230, BJ-131, BJ-134, BJ-172, BJ-202, BJ-210, BJ-211, BJ-180, BJ-181, BJ-182, BJ-192, BJ-212, BJ-213, BJ-214, BJ-215, BJ-216, BJ-232, BJ-151, BJ-152, BJ-153, BJ-220, BJ-231, BJ-233, BJ-221, BJ-222, BJ-234, BJ-240, BJ-250, BJ-251, BJ-252, BJ-253, BJ-235, BJ-260, BJ-203, BJ-204, BJ-261, BJ-262, BJ-263, BJ-270, BJ-271, BJ-280, BJ-300, BJ-301, BJ-302, BJ-303, BJ-304, BJ-305, BJ-310, BJ-311, BJ-312, BJ-313, BJ-314, BJ-315, BJ-316, BJ-317, BJ-318, BJ-319, BJ-320, BJ-321, BJ-322, BJ-323, BJ-330, BJ-331, BJ-332, BJ-333, BJ-334, BJ-335, BJ-336, BJ-346, BJ-347, BJ-348, BJ-349, BJ-350, BJ-352, BJ-353, BJ-363, BJ-364, BJ-366, BJ-369, BJ-370, BJ-371, BJ-372, BJ-373, BJ-374, BJ-375, BJ-376, BJ-377, BJ-378, BJ-379, BJ-380, BJ-381, BJ-382, BJ-383, BJ-384, BJ-385, BJ-386, BJ-387, BJ-388, BJ-389, BJ-390, BJ-391, BJ-392, BJ-393, BJ-394, BJ-395, BJ-396, BJ-397, BJ-398, BJ-399, BJ-400, BJ-401, BJ-402, BJ-403, BJ-404, BJ-405, BJ-406, BJ-407, BJ-408, BJ-409, BJ-410, BJ-411, BJ-412, BJ-414, BJ-415, BJ-416, BJ-417, BJ-418, BJ-419, BJ-420, BJ-421, BJ-422, BJ-423, BJ-424 | 159     | 341     |
 | Phase 1.1                   | BJ-137, BJ-142, BJ-184, BJ-205, BJ-206, BJ-272, BJ-281, BJ-337, BJ-338, BJ-339, BJ-345                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 11      | 29      |
 | Phase 2                     | BJ-218, BJ-219, BJ-223, BJ-160, BJ-241, BJ-282, BJ-285, BJ-286, BJ-287, BJ-290, BJ-340, BJ-341, BJ-342, BJ-343, BJ-344, BJ-351, BJ-354, BJ-355, BJ-356, BJ-357, BJ-358, BJ-359, BJ-360, BJ-361, BJ-362, BJ-365, BJ-367, BJ-368                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 28      | 104     |
-| Later                       | BJ-413                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 1       | 2       |
-| **Total**                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | **223** | **536** |
+| Later                       | BJ-413, BJ-425, BJ-426, BJ-427, BJ-428, BJ-429, BJ-430, BJ-431, BJ-432, BJ-433, BJ-434, BJ-435, BJ-436, BJ-437, BJ-438, BJ-439, BJ-440, BJ-441                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 18      | 71      |
+| **Total**                   |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | **240** | **605** |
 
 ## Traceability matrix
 
