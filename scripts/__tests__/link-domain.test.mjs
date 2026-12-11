@@ -2,6 +2,7 @@
 // domain test run before production (owner decision 2026-12-10, OQ-91).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { applyDomain, checkDomainLive, checkLinkConfig, linkConfig } from '../link-domain.mjs';
 
 const projectSite = () => ({
@@ -167,4 +168,14 @@ test('checkDomainLive reports a domain that cannot be reached', async () => {
   });
   assert.equal(errors.length, 5);
   assert.match(errors[0] ?? '', /could not reach .*ENOTFOUND/);
+});
+
+test('the published assetlinks.json names the app with the real Play signing fingerprint (BJ-449)', () => {
+  const read = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
+  const [entry] = read('web/.well-known/assetlinks.json');
+  assert.equal(entry.target.package_name, read('app/app.json').expo.android.package);
+  assert.ok(entry.target.sha256_cert_fingerprints.length > 0);
+  for (const fp of entry.target.sha256_cert_fingerprints) {
+    assert.match(fp, /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+  }
 });

@@ -4,7 +4,9 @@
     "target": {
       "namespace": "android_app",
       "package_name": "se.nyttaai.kubi",
-      "sha256_cert_fingerprints": ["TODO-DIRECTOR"]
+      "sha256_cert_fingerprints": [
+        "7B:98:82:E9:5D:95:12:77:DC:40:70:F8:63:48:28:06:03:D1:34:27:DD:53:FD:B7:73:28:32:DF:29:EC:90:86"
+      ]
     }
   }
 ]
