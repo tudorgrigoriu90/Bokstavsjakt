@@ -65,6 +65,8 @@ export const en: Dictionary = {
     stop: 'STOP!',
     stopNeedAll: 'Fill in all fields to press STOP.',
     stopNeedHalf: 'Fill in at least {count} fields to press STOP.',
+    stopNeedOne: 'Fill in at least one field to press STOP.',
+    firstDone: 'First done: whoever presses STOP first stops the round for everyone.',
     timeOnly: 'The round ends when time runs out.',
     wrongLetter: "Doesn't start with {letter}",
     next: 'Next',
@@ -462,6 +464,7 @@ export const en: Dictionary = {
       label: 'When can you press STOP?',
       all_filled: 'All fields filled',
       half_filled: 'Half the fields',
+      any_filled: 'First done',
       time_only: 'Time only',
     },
     reviewTimer: {

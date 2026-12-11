@@ -163,6 +163,18 @@ describe('press_stop', () => {
     expect((await press(odd.host, odd.roomId, odd.roundId, 3)).room.state).toBe('COLLECTING');
   });
 
+  it('any_filled ("first done", BJ-416): one answer is enough, and it stops the round for all', async () => {
+    const { host, guests, roomId, roundId } = await answering({ stopRule: 'any_filled' });
+    const g = guests[0] as string;
+    expect((await pressError(g, roomId, roundId, 0)).code).toBe('stop_not_allowed');
+    const stopped = await press(g, roomId, roundId, 1);
+    expect(stopped.room.state).toBe('COLLECTING');
+    expect(stopped.round?.stoppedBy).toBe(g);
+    // The host, with nothing sent yet, is in the same COLLECTING phase.
+    const seen = await db.rpc<{ room: { state: string } }>(host, 'get_room_snapshot', { roomId });
+    expect(seen.room.state).toBe('COLLECTING');
+  });
+
   it('time_only never allows STOPP', async () => {
     const { host, roomId, roundId } = await answering({ stopRule: 'time_only' });
     expect((await pressError(host, roomId, roundId, 8)).code).toBe('stop_not_allowed');

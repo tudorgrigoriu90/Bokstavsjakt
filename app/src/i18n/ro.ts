@@ -70,6 +70,8 @@ export const ro: Dictionary = {
     stop: 'STOP!',
     stopNeedAll: 'Completează toate câmpurile ca să apeși STOP.',
     stopNeedHalf: 'Completează cel puțin {count} câmpuri ca să apeși STOP.',
+    stopNeedOne: 'Completează cel puțin un câmp ca să apeși STOP.',
+    firstDone: 'Primul gata: cine apasă STOP primul oprește runda pentru toți.',
     timeOnly: 'Runda se termină când expiră timpul.',
     wrongLetter: 'Nu începe cu {letter}',
     next: 'Mai departe',
@@ -469,6 +471,7 @@ export const ro: Dictionary = {
       label: 'Când se poate apăsa STOP?',
       all_filled: 'Toate câmpurile completate',
       half_filled: 'Jumătate din câmpuri',
+      any_filled: 'Primul gata',
       time_only: 'Doar timpul',
     },
     reviewTimer: {

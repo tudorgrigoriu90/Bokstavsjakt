@@ -71,6 +71,8 @@ export const sv = {
     stop: 'STOPP!',
     stopNeedAll: 'Fyll i alla fält för att trycka STOPP.',
     stopNeedHalf: 'Fyll i minst {count} fält för att trycka STOPP.',
+    stopNeedOne: 'Fyll i minst ett fält för att trycka STOPP.',
+    firstDone: 'Först klar: den som trycker STOPP först stoppar rundan för alla.',
     timeOnly: 'Omgången slutar när tiden är ute.',
     wrongLetter: 'Börjar inte på {letter}',
     next: 'Nästa',
@@ -466,6 +468,7 @@ export const sv = {
       label: 'När får man trycka STOPP?',
       all_filled: 'Alla fält ifyllda',
       half_filled: 'Halva fälten',
+      any_filled: 'Först klar',
       time_only: 'Endast tid',
     },
     reviewTimer: {

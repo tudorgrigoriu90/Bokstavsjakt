@@ -3485,6 +3485,34 @@
 - **Tests (write first):** SQL tests (daily-fair, daily) and app tests (daily, leaderboard).
 - **Definition of Done:** §14.7
 
+### BJ-416 · Stop rule "first done": the first STOPP ends the round for everyone
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-390
+- **Requirements:** FR-020
+- **Labels:** owner request 2026-12-11 · **Track:** CORE+DB+APP
+- **Description:** As a host, I want a stop rule where whoever is done first (with what they know) presses STOPP and the round stops for everybody, so speed counts as well.
+- **Acceptance criteria:**
+  1. `StopRule` gains `any_filled` (protocol 21): STOPP is allowed with at least one answer; game-core, SQL and the app agree.
+  2. Create room offers "Först klar" / "First done" / "Primul gata"; the answering screen explains that the first STOPP stops the round for everyone.
+- **Tests (write first):** game-core vectors, SQL press-stop test, app tests.
+- **Definition of Done:** §14.7
+
+### BJ-417 · Google search link beside each answer in the review
+
+- **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** TODO
+- **Depends on:** BJ-375
+- **Requirements:** FR-040
+- **Labels:** owner request 2026-12-11 · **Track:** APP
+- **Description:** As a player reviewing answers, I want a link that searches Google for the category and the word in the room's language, so I can check whether an answer is valid.
+- **Acceptance criteria:**
+  1. Each answer group in the review has a "Search" link to `https://www.google.com/search?q=<category> <word>&hl=<room language>`.
+  2. The link always opens a new tab (web) or the browser (phone); the game stays open.
+- **Tests (write first):** app tests for the URL and the opening.
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary

@@ -143,12 +143,13 @@ export function nextState(
 }
 
 /** STOPP rule options (PRD §6.3, docs/API.md `StopRule`). */
-export const STOP_RULES = ['all_filled', 'half_filled', 'time_only'] as const;
+export const STOP_RULES = ['all_filled', 'half_filled', 'any_filled', 'time_only'] as const;
 export type StopRule = (typeof STOP_RULES)[number];
 
 /**
  * Whether a player with `filled` of `total` categories answered may press STOPP: all filled,
- * at least half filled, or never (`time_only`).
+ * at least half filled, at least one (`any_filled`, "first done", BJ-416: whoever is done first
+ * stops the round for everyone, so speed counts), or never (`time_only`).
  */
 export function canPressStop(rule: StopRule, filled: number, total: number): boolean {
   switch (rule) {
@@ -156,6 +157,8 @@ export function canPressStop(rule: StopRule, filled: number, total: number): boo
       return filled >= total;
     case 'half_filled':
       return filled * 2 >= total;
+    case 'any_filled':
+      return filled >= 1;
     case 'time_only':
       return false;
   }

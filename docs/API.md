@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 20` (20: the daily challenge is final-only and timed from Start)
+`PROTOCOL_VERSION = 21` (21: the "first done" stop rule `any_filled`)
 
 Version history:
 
@@ -57,6 +57,9 @@ Version history:
   after it. BJ-415 (owner decision 2026-12-11, no version bump): before midnight the total, rank
   and the leaderboard are intermediate (`final: false`); only the points per answer stay 0 until
   the day is final.
+- 21 (BJ-416): `StopRule` gains `any_filled` ("first done"): a player with at least one answer
+  may press STOPP, and the first STOPP ends the round for everyone (3 s grace). An older client
+  cannot parse a room that uses it, so `app_config.min_version` follows the release.
 
 ## 1. Conventions
 
@@ -92,7 +95,7 @@ type RoomState =
   | 'GAME_OVER'
   | 'CLOSED';
 type TimePreset = 'snabb' | 'normal' | 'lugn' | 'mycket_lugn'; // 60 | 90 | 120 | 180 s
-type StopRule = 'all_filled' | 'half_filled' | 'time_only';
+type StopRule = 'all_filled' | 'half_filled' | 'any_filled' | 'time_only';
 type ReviewTimer = 10 | 20 | 30 | 0; // 0 = "Värden går vidare"
 type ChatMode = 'off' | 'phrases' | 'free';
 

@@ -146,7 +146,9 @@ function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
   const hint =
     rule === 'all_filled'
       ? t('answering.stopNeedAll')
-      : t('answering.stopNeedHalf', { count: Math.ceil(total / 2) });
+      : rule === 'any_filled'
+        ? t('answering.stopNeedOne')
+        : t('answering.stopNeedHalf', { count: Math.ceil(total / 2) });
 
   const press = async () => {
     const round = snapshot.round;
@@ -183,6 +185,11 @@ function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
         </Text>
       ) : (
         <>
+          {rule === 'any_filled' ? (
+            <Text variant="caption" color="textMuted" center>
+              {t('answering.firstDone')}
+            </Text>
+          ) : null}
           {allowed ? null : (
             <Text variant="caption" color="textMuted" center importantForAccessibility="no">
               {hint}

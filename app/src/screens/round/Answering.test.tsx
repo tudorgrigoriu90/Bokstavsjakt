@@ -127,6 +127,18 @@ describe('Answering (BJ-174)', () => {
     await fireEvent.press(stop());
   });
 
+  it('any_filled ("first done", BJ-416): STOPP from the first answer, with a note', async () => {
+    fakeSupabase({ press_stop: () => answering() });
+    await show('any_filled');
+    expect(
+      screen.getByText('Först klar: den som trycker STOPP först stoppar rundan för alla.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Fyll i minst ett fält för att trycka STOPP.')).toBeOnTheScreen();
+    expect(stop()).toBeDisabled();
+    await type(1, 'Ö');
+    expect(stop()).toBeEnabled();
+  });
+
   it('time_only: no STOPP button, a note instead', async () => {
     await show('time_only');
     expect(screen.queryByTestId('stop')).toBeNull();

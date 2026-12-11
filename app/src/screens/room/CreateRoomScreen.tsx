@@ -55,7 +55,7 @@ const FIELD_BY_CODE: Partial<Record<ApiErrorCode, Field>> = {
   invalid_settings: 'form',
 };
 
-const STOP_RULES = ['all_filled', 'half_filled', 'time_only'] as const;
+const STOP_RULES = ['all_filled', 'half_filled', 'any_filled', 'time_only'] as const;
 
 function fieldForPath(path: string): Field {
   const root = path.split('.')[0];

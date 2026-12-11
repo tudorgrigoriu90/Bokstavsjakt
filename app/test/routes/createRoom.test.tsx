@@ -101,6 +101,7 @@ describe('Create room (BJ-156)', () => {
     await fireEvent(rounds, 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
     expect(useRoomDraft.getState().settings.rounds).toBe(4);
     await fireEvent.press(screen.getByRole('radio', { name: 'Snabb 60 s' }));
+    expect(screen.getByRole('radio', { name: 'Först klar' })).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('radio', { name: 'Endast tid' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Värden går vidare' }));
     await fireEvent.press(screen.getByRole('radio', { name: 'Av' }));
