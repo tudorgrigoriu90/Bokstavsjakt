@@ -1,3 +1,5 @@
+import { Client } from 'pg';
+import { pgConfig } from './helpers/config';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
 
@@ -64,7 +66,7 @@ describe('bj.sweep_rooms (pg_cron every minute)', () => {
   it('is scheduled every minute', async () => {
     expect(
       await db.sql(`select schedule, command from cron.job where jobname = 'bj-sweep-rooms'`),
-    ).toEqual([{ schedule: '* * * * *', command: 'select bj.sweep_rooms()' }]);
+    ).toEqual([{ schedule: '* * * * *', command: 'call bj.sweep_rooms_job()' }]);
   });
 
   it('advances rooms past their deadline although no client calls; idempotent', async () => {
@@ -139,5 +141,45 @@ describe('bj.sweep_rooms (pg_cron every minute)', () => {
         [roomId],
       ),
     ).toEqual([{ n: 3 }]);
+  });
+});
+
+describe('bj.sweep_rooms_job: one transaction per room (BJ-409)', () => {
+  it('is a procedure, and it is what pg_cron calls', async () => {
+    expect(
+      await db.sql(`select prokind from pg_proc where oid = 'bj.sweep_rooms_job'::regproc`),
+    ).toEqual([{ prokind: 'p' }]);
+  });
+
+  it('skips a room another connection holds, commits the others, catches up next minute', async () => {
+    const a = await lobby(2);
+    const b = await lobby(2);
+    at(0);
+    await db.rpc(a.host, 'start_game', { roomId: a.roomId });
+    await db.rpc(b.host, 'start_game', { roomId: b.roomId });
+
+    const holder = new Client(pgConfig(db.name));
+    const sweeper = new Client(pgConfig(db.name));
+    await holder.connect();
+    await sweeper.connect();
+    try {
+      // A player's RPC is in the middle of room A.
+      await holder.query('begin');
+      await holder.query('select 1 from rooms where id = $1 for update', [a.roomId]);
+      await sweeper.query(`set statement_timeout = '10s'`);
+      await sweeper.query(`select set_config('bj.test_now', $1, false)`, [iso(4)]);
+
+      // Does not wait for room A; room B's transition is committed and visible to others.
+      await sweeper.query('call bj.sweep_rooms_job()');
+      expect((await room(b.roomId))?.state).toBe('ANSWERING');
+      expect((await room(a.roomId))?.state).toBe('LETTER_REVEAL');
+
+      await holder.query('rollback');
+      await sweeper.query('call bj.sweep_rooms_job()');
+      expect((await room(a.roomId))?.state).toBe('ANSWERING');
+    } finally {
+      await holder.end();
+      await sweeper.end();
+    }
   });
 });

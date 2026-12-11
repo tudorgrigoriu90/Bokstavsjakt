@@ -3426,7 +3426,7 @@
 ### BJ-409 · Sweep commits per room
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** —
 - **Requirements:** NFR-REL-2
 - **Labels:** audit (DB-3, B3) · **Track:** DB

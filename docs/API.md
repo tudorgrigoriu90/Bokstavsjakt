@@ -588,7 +588,9 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   `ban_user`, `resolve_report`, audit table `actions`) is usable only by `postgres` and
   `service_role` (docs/runbooks/moderation.md, OQ-47). A ban makes `create_room` and `join_room`
   answer `banned` until `banned_until`.
-- **Sweep.** pg_cron job `bj-sweep-rooms` runs `bj.sweep_rooms()` every minute: for every open
+- **Sweep.** pg_cron job `bj-sweep-rooms` runs `call bj.sweep_rooms_job()` every minute. It
+  commits after each room and skips a room another transaction holds (`for update skip locked`,
+  BJ-409); `bj.sweep_rooms()` does the same in one transaction for tests. For every open
   room it applies presence (timeouts after 5 min, host migration after 90 s, close when empty),
   then every due transition, and closes LOBBY / GAME_OVER rooms idle for 30 min (no state change
   in that time). It sends the same broadcasts as a client-driven `advance_room` and is idempotent.

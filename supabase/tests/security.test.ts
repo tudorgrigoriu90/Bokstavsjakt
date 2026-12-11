@@ -288,7 +288,13 @@ describe('security definer functions (review)', () => {
         where n.nspname in ('public', 'bj', 'admin')
           and not coalesce(p.proconfig @> array['search_path=""'], false)`,
     );
-    expect(rows).toEqual([]);
+    // BJ-409: a procedure that commits may not have a SET clause; this one names every object
+    // with its schema (checked below).
+    expect(rows).toEqual([{ name: 'bj.sweep_rooms_job' }]);
+    const [job] = await db.sql<{ src: string }>(
+      `select prosrc as src from pg_proc where oid = 'bj.sweep_rooms_job'::regproc`,
+    );
+    expect(job?.src).not.toMatch(/(?<![.\w])(rooms|sweep_room)\b/u);
   });
 
   it('every client RPC requires a signed-in user and checks its payload keys (NFR-SEC-9)', async () => {
