@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { callRpc } from '@/api/rpc';
 import { backoffDelay } from '@/lib/backoff';
 import { remainingMs } from '@/realtime/clock';
+import { phaseDeadline } from '@/realtime/phase';
 import { useRoom } from '@/stores/room';
 
 /** Waits a little past the deadline so a small clock-offset error does not make the call early. */
@@ -12,18 +13,6 @@ export const ADVANCE_SLACK_MS = 300;
 /** Guests wait this much longer (random, BJ-402) so 50 phones do not call in the same instant. */
 export const GUEST_JITTER_MIN_MS = 300;
 export const GUEST_JITTER_SPAN_MS = 1200;
-
-/**
- * The server deadline of the current phase (docs/API.md §6 "Game loop"): in COLLECTING the grace
- * end, otherwise `room.deadlineAt`. Null when the phase has no deadline (lobby, game over,
- * "Värden går vidare").
- */
-export function phaseDeadline(snapshot: RoomSnapshot): string | null {
-  const { state, deadlineAt } = snapshot.room;
-  if (state === 'LOBBY' || state === 'GAME_OVER' || state === 'CLOSED') return null;
-  if (state === 'COLLECTING') return snapshot.round?.graceUntil ?? deadlineAt;
-  return deadlineAt;
-}
 
 /**
  * Asks the server to apply a due transition once the phase deadline has passed (PRD §6.9,

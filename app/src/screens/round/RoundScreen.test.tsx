@@ -10,7 +10,9 @@ import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { stateSnapshot } from '../../../test/room';
 import { RoundScreen } from './RoundScreen';
 import { SUBMIT_MARGIN_MS } from './useAnswerSubmission';
-import { ADVANCE_SLACK_MS, phaseDeadline } from './useAutoAdvance';
+import { phaseDeadline } from '@/realtime/phase';
+
+import { ADVANCE_SLACK_MS } from './useAutoAdvance';
 
 const NOW = Date.parse('2026-12-01T18:00:00.000Z');
 

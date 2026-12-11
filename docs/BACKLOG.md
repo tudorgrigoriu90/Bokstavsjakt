@@ -3341,7 +3341,7 @@
 ### BJ-403 · Client-against-harness integration test of a full game
 
 - **Type:** Story · **Priority:** Highest · **Phase:** MVP · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-363
 - **Requirements:** NFR-REL-1
 - **Labels:** audit (G1) · **Track:** APP+DB
