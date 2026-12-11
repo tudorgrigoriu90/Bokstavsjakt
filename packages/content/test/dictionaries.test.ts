@@ -253,3 +253,26 @@ describe('recorded Wikidata lists for places, waters, breeds, sports and colours
     expect(getDictionary('ro', 'vatten').entries.length).toBeGreaterThan(7500);
   });
 });
+
+describe('Romanian animals and plants from Wikidata (BJ-423)', () => {
+  it.each([
+    ['fagel', 'Dropie'],
+    ['fagel', 'Cinteză'],
+    ['fisk', 'Obleț'],
+    ['fisk', 'Clean'],
+    ['djur', 'Panda roșu'],
+    ['djur', 'Bizon'],
+    ['insekt', 'Rădașcă'],
+    ['vaxt', 'Brusture'],
+    ['vaxt', 'Valeriană'],
+  ] as const)('ro/%s knows %s', (dict, word) => {
+    expect(isKnownWord('ro', dict, word)).toBe(true);
+  });
+
+  it('covers Romanian species names, not only the hand-made lists', () => {
+    expect(getDictionary('ro', 'fagel').entries.length).toBeGreaterThan(900);
+    expect(getDictionary('ro', 'djur').entries.length).toBeGreaterThan(1900);
+    expect(isKnownWord('ro', 'fisk', 'Elefant african')).toBe(false);
+    expect(isKnownWord('ro', 'fagel', 'Gallus lafayetii')).toBe(false);
+  });
+});

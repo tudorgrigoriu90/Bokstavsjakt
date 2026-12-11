@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import type { DictionaryType } from '@bokstavsjakt/content';
 import { BUNDLE_LANGS } from './bundle';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
-import { WD_LISTS, renderWdList, wdListMeta } from './wdlists';
+import { QLEVER_ENDPOINT, WD_LISTS, renderWdList, wdListMeta } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
 import {
   WIKIDATA_CLASSES,
@@ -48,7 +48,7 @@ async function main(): Promise<void> {
       for (let attempt = 1; labels === null; attempt++) {
         try {
           const res = await fetch(
-            `${WIKIDATA_ENDPOINT}?format=json&query=${encodeURIComponent(list.query)}`,
+            `${list.taxa === true ? QLEVER_ENDPOINT : WIKIDATA_ENDPOINT}?format=json&query=${encodeURIComponent(list.query)}`,
             {
               headers: {
                 Accept: 'application/sparql-results+json',

@@ -137,14 +137,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 65
 - **Status:** shipped
 
-### Dictionary ro/djur (ve19eb19819c3)
+### Dictionary ro/djur (v8883164431f2)
 
 - **Id:** `dict.ro.djur`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: rase de câini (query recorded in pipeline/seed/ro/wd-rase-caini.txt, BJ-422), CC0
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: rase de câini (query recorded in pipeline/seed/ro/wd-rase-caini.txt, BJ-422), CC0; Wikidata labels: mamifere, reptile, amfibieni, arahnide, moluște și crustacee (query recorded in pipeline/seed/ro/wd-animale.txt, BJ-423), CC0; Wikidata labels: păsări (query recorded in pipeline/seed/ro/wd-pasari.txt, BJ-423), CC0; Wikidata labels: pești (query recorded in pipeline/seed/ro/wd-pesti.txt, BJ-423), CC0; Wikidata labels: insecte (query recorded in pipeline/seed/ro/wd-insecte.txt, BJ-423), CC0
 - **URL:** n/a
 - **Retrieved:** 2026-12-11
-- **Items:** 445
+- **Items:** 2003
 - **Status:** shipped
 
 ### Dictionary ro/dryck (v0f5c0ac3b5c1)
@@ -157,14 +157,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 67
 - **Status:** shipped
 
-### Dictionary ro/fagel (v701baeffe036)
+### Dictionary ro/fagel (ve996b9a63be6)
 
 - **Id:** `dict.ro.fagel`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: păsări (query recorded in pipeline/seed/ro/wd-pasari.txt, BJ-423), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 85
+- **Retrieved:** 2026-12-11
+- **Items:** 1006
 - **Status:** shipped
 
 ### Dictionary ro/farg (vdd49e37d219a)
@@ -177,14 +177,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 105
 - **Status:** shipped
 
-### Dictionary ro/fisk (v6d2e4f78dfc4)
+### Dictionary ro/fisk (v7e33479bc00b)
 
 - **Id:** `dict.ro.fisk`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: pești (query recorded in pipeline/seed/ro/wd-pesti.txt, BJ-423), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 56
+- **Retrieved:** 2026-12-11
+- **Items:** 216
 - **Status:** shipped
 
 ### Dictionary ro/fordon (vadef24f47500)
@@ -237,14 +237,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 200
 - **Status:** shipped
 
-### Dictionary ro/insekt (v6442c2cb0153)
+### Dictionary ro/insekt (v5a4d92f706cb)
 
 - **Id:** `dict.ro.insekt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: insecte (query recorded in pipeline/seed/ro/wd-insecte.txt, BJ-423), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 38
+- **Retrieved:** 2026-12-11
+- **Items:** 92
 - **Status:** shipped
 
 ### Dictionary ro/instrument (vd4508d28f70a)
@@ -367,14 +367,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 8611
 - **Status:** shipped
 
-### Dictionary ro/vaxt (v60e790cd291c)
+### Dictionary ro/vaxt (v6b93e4f65968)
 
 - **Id:** `dict.ro.vaxt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: plante (query recorded in pipeline/seed/ro/wd-plante.txt, BJ-423), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 329
+- **Retrieved:** 2026-12-11
+- **Items:** 737
 - **Status:** shipped
 
 ### Dictionary ro/yrke (vf69b3065ef02)
