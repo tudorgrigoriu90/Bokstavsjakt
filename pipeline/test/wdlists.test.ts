@@ -9,6 +9,7 @@ import {
   recordedQuery,
   renderWdList,
   wdListMeta,
+  isLatinName,
   withBareName,
 } from '../src/wdlists';
 
@@ -29,6 +30,29 @@ describe('recorded Wikidata lists (BJ-422)', () => {
     expect(withBareName('Marea Neagră')).toEqual(['Marea Neagră']);
     expect(withBareName('Lacul mic')).toEqual(['Lacul mic']);
     expect(withBareName('Lacul Ia')).toEqual(['Lacul Ia']);
+  });
+
+  it('recognises Latin binomials among Romanian Wikipedia titles (BJ-423)', () => {
+    expect(isLatinName('Gallus lafayetii')).toBe(true);
+    expect(isLatinName('Leptotyphlops bilineatus')).toBe(true);
+    expect(isLatinName('Cocor canadian')).toBe(false);
+    expect(isLatinName('Rață roșie')).toBe(false);
+    expect(isLatinName('Dropie')).toBe(false);
+  });
+
+  it('drops Latin names from taxon lists only and records QLever as their endpoint', () => {
+    const taxa = WD_LISTS.find((l) => l.list === 'wd-pasari');
+    const plain = WD_LISTS.find((l) => l.list === 'wd-sport');
+    if (taxa === undefined || plain === undefined) throw new Error('missing list');
+    const text = renderWdList(taxa, ['Dropie', 'Gallus lafayetii'], '2026-12-11');
+    expect(parseSeedList(text)).toEqual(['Dropie']);
+    expect(text).toContain('(BJ-423)');
+    expect(text).toContain('on QLever (https://qlever.dev/api/wikidata)');
+    expect(wdListMeta(taxa, '2026-12-11').source).toContain('BJ-423');
+    expect(parseSeedList(renderWdList(plain, ['Gallus lafayetii'], '2026-12-11'))).toEqual([
+      'Gallus lafayetii',
+    ]);
+    expect(taxa.query).toContain('wdt:P171* ?g');
   });
 
   it('renders a sorted, unique list under a header that records the query', () => {

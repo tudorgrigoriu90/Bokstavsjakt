@@ -67,3 +67,92 @@ Violoncel
 Violă
 Xilofon
 Țambal
+Acordeon cromatic
+Bandoneon
+Bandură
+Bas electric
+Baterie electronică
+Bongos
+Buhai
+Cimpoi scoțian
+Clavicord
+Claviatură
+Contrafagot
+Corn englez
+Corn francez
+Cornul alpin
+Cutia muzicală
+Dobro
+Drâmbă
+Duduk
+Dulcimer
+Erhu
+Eufoniu
+Fluier de os
+Flaut dulce
+Flaut traversier
+Flaut de Pan
+Flașnetă
+Fluierul
+Harpă celtică
+Kalimba
+Kazoo
+Koto
+Lira
+Liră
+Lăuta
+Maracas
+Mellotron
+Melodică
+Mandolă
+Nai românesc
+Oud
+Orgă electronică
+Orgă de biserică
+Pian cu coadă
+Pian electric
+Pianină electrică
+Piculină
+Piccolo
+Shamisen
+Saxofon alto
+Saxofon tenor
+Saxofon sopran
+Saxofon bariton
+Shakuhachi
+Sousafon
+Steel drum
+Tabla
+Tam-tam
+Tamburină cu clopoței
+Tilincă
+Theremin
+Timpane
+Toacă
+Tobă mare
+Toba mică
+Tobă de mână
+Trâmbiță
+Tulnic
+Țitera
+Țiteră
+Țambal mic
+Țambal mare
+Ukulele bas
+Vioara cu goarnă
+Vioară cu goarnă
+Viola da gamba
+Violă da gamba
+Waldhorn
+Zurna
+Clopot
+Clopote
+Clopote tubulare
+Cobza
+Fluier dublu
+Ocarina
+Piano
+Harfă
+Mandolina
+Ghitară
+Ghitara
