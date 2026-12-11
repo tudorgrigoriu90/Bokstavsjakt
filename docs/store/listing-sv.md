@@ -71,17 +71,17 @@ Frågor eller tips? Mejla info@nytta-ai.se
 
 ## Övrigt (Play Console)
 
-| Field              | Value (draft)                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Category           | Games → Word                                                                                                       |
-| Tags               | Word, Party, Multiplayer, Trivia (choose the closest offered)                                                      |
-| Contact e-mail     | info@nytta-ai.se (Director to confirm)                                                                             |
-| Privacy policy URL | `https://kubi.nytta-ai.se/integritet`                                                                              |
-| Ads                | "No, my app does not contain ads"                                                                                  |
-| Content rating     | IARC questionnaire: user interaction (chat, UGC), no gambling, no violence; target 13+ (PEGI 12 / USK 12 expected) |
-| Target audience    | 13+ (not designed for children under 13)                                                                           |
-| Data safety        | From `docs/PRIVACY.md` (records P1–P13): no data sold, encrypted in transit, deletion in app                       |
-| In-app purchases   | Yes (Pro 49 kr, packs 19 kr, all packs 79 kr — D3)                                                                 |
+| Field              | Value (draft)                                                                                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Category           | Games → Word                                                                                                                                                                                                                      |
+| Tags               | Word, Party, Multiplayer, Trivia (choose the closest offered)                                                                                                                                                                     |
+| Contact e-mail     | info@nytta-ai.se (Director to confirm)                                                                                                                                                                                            |
+| Privacy policy URL | `https://kubi.nytta-ai.se/integritet`                                                                                                                                                                                             |
+| Ads                | "No, my app does not contain ads"                                                                                                                                                                                                 |
+| Content rating     | IARC questionnaire: user interaction (chat, UGC), no gambling, no violence; target 13+ (PEGI 12 / USK 12 expected)                                                                                                                |
+| Target audience    | 13+ (not designed for children under 13)                                                                                                                                                                                          |
+| Data safety        | From `docs/PRIVACY.md` (records P1–P13, plus P15 since 2026-12-11: optional Google account → declare e-mail address, name and user id as _optional_, for account management): no data sold, encrypted in transit, deletion in app |
+| In-app purchases   | Yes (Pro 49 kr, packs 19 kr, all packs 79 kr — D3)                                                                                                                                                                                |
 
 ## Screenshots (to capture from the real app, Folkkonst look)
 
