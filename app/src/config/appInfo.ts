@@ -22,7 +22,7 @@ export interface AppInfo {
 
 /** Support address confirmed by the owner (BJ-235); `extra.contactEmail` in app.json wins. */
 export const DEFAULT_CONTACT_EMAIL = 'info@nytta-ai.se';
-const DEFAULT_PAGES_BASE_URL = 'https://tudorgrigoriu90.github.io/Bokstavsjakt';
+const DEFAULT_PAGES_BASE_URL = 'https://kubi.nytta-ai.se';
 
 interface ExpoConfigLike {
   version?: string;

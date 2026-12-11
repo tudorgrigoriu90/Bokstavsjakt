@@ -64,17 +64,17 @@ PRO (CUMPĂRĂTURĂ UNICĂ)
 • Categorii proprii nelimitate și liste de categorii salvate
 • Statistici extinse și categoriile de sezon tot anul
 
-Politica de confidențialitate: https://<domeniu>/confidentialitate
+Politica de confidențialitate: https://kubi.nytta-ai.se/confidentialitate
 Întrebări sau sugestii? Scrie-ne la info@nytta-ai.se
 ```
 
 ## Altele (Play Console)
 
-| Field              | Value (draft)                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Privacy policy URL | The listing has one URL for all languages: keep `https://<domain>/integritet`; the Romanian page is linked from it |
-| In-app purchases   | Pro only in Romania (no packs yet, OQ-70)                                                                          |
-| Everything else    | As in `docs/store/listing-sv.md`                                                                                   |
+| Field              | Value (draft)                                                                                                              |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Privacy policy URL | The listing has one URL for all languages: keep `https://kubi.nytta-ai.se/integritet`; the Romanian page is linked from it |
+| In-app purchases   | Pro only in Romania (no packs yet, OQ-70)                                                                                  |
+| Everything else    | As in `docs/store/listing-sv.md`                                                                                           |
 
 ## Screenshots (ro-RO)
 

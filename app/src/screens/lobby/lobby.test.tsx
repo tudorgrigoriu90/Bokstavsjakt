@@ -191,8 +191,7 @@ describe('Lobby (BJ-158)', () => {
     await open(lobby());
     await fireEvent.press(screen.getByRole('button', { name: 'Dela' }));
     expect(share).toHaveBeenCalledWith({
-      message:
-        'Spela Kubi med mig! Kod ABC234: https://tudorgrigoriu90.github.io/Bokstavsjakt/r/ABC234',
+      message: 'Spela Kubi med mig! Kod ABC234: https://kubi.nytta-ai.se/r/ABC234',
     });
     expect(screen.queryByLabelText('QR-kod för rum ABC234')).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'QR-kod' }));

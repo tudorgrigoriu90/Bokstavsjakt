@@ -8,6 +8,12 @@ domain **and** a passing domain test (`docs/RELEASE.md`, check 16).
 
 Everything is prepared (BJ-411); the steps below take about 30 minutes plus DNS time.
 
+**Chosen domain (owner, 2026-12-11, BJ-445):** the subdomain `kubi.nytta-ai.se` of the owner's
+company domain, so nothing new is bought. DNS: `CNAME kubi → tudorgrigoriu90.github.io` (done).
+The site is deployed by GitHub Actions, which ignores `web/CNAME`: the custom domain must also be
+typed in the repository's Settings → Pages → Custom domain (owner). For a subdomain, step 2's A
+records are replaced by that one CNAME.
+
 ## 1. Buy the domain (owner)
 
 Any registrar. Turn on WHOIS privacy so no home address is published.

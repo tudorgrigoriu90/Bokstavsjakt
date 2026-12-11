@@ -23,8 +23,8 @@
           "data": [
             {
               "scheme": "https",
-              "host": "tudorgrigoriu90.github.io",
-              "pathPrefix": "/Bokstavsjakt/r"
+              "host": "kubi.nytta-ai.se",
+              "pathPrefix": "/r"
             }
           ],
           "category": ["BROWSABLE", "DEFAULT"]
@@ -34,7 +34,7 @@
     "ios": {
       "bundleIdentifier": "se.nyttaai.kubi",
       "supportsTablet": true,
-      "associatedDomains": ["applinks:tudorgrigoriu90.github.io"]
+      "associatedDomains": ["applinks:kubi.nytta-ai.se"]
     },
     "web": {
       "bundler": "metro",
@@ -75,8 +75,8 @@
       ]
     ],
     "extra": {
-      "pagesDomain": "tudorgrigoriu90.github.io",
-      "pagesBaseUrl": "https://tudorgrigoriu90.github.io/Bokstavsjakt",
+      "pagesDomain": "kubi.nytta-ai.se",
+      "pagesBaseUrl": "https://kubi.nytta-ai.se",
       "contactEmail": "info@nytta-ai.se"
     }
   }

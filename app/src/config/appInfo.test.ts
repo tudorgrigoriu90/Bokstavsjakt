@@ -36,7 +36,8 @@ describe('readAppInfo', () => {
     const info = readAppInfo(null);
     expect(info.version).toBe('0.0.0');
     expect(info.contactEmail).toBe(DEFAULT_CONTACT_EMAIL);
-    expect(info.privacyUrl('sv')).toMatch(/^https:\/\/.+\/integritet$/);
+    expect(info.privacyUrl('sv')).toBe('https://kubi.nytta-ai.se/integritet');
+    expect(info.pagesHost).toBe('kubi.nytta-ai.se');
     const odd = readAppInfo({ extra: { pagesBaseUrl: 'http://insecure', contactEmail: 'nope' } });
     expect(odd.privacyUrl('en')).toMatch(/^https:\/\/.+\/privacy$/);
     expect(odd.contactEmail).toBe(DEFAULT_CONTACT_EMAIL);
@@ -44,7 +45,8 @@ describe('readAppInfo', () => {
 
   it('reads the bundled app.json through expo-constants', () => {
     const info = getAppInfo();
-    expect(info.privacyUrl('sv')).toMatch(/^https:\/\/.+\/integritet$/);
+    expect(info.privacyUrl('sv')).toBe('https://kubi.nytta-ai.se/integritet');
+    expect(info.inviteUrl('ABC234')).toBe('https://kubi.nytta-ai.se/r/ABC234');
     expect(info.contactEmail).toContain('@');
   });
 });
