@@ -7,6 +7,7 @@ import { Avatar } from '@/components/Avatar';
 import { Badge } from '@/components/Badge';
 import { Text } from '@/components/Text';
 import { useT, type Translate } from '@/i18n';
+import { openInNewTab } from '@/lib/searchLink';
 import { useTheme } from '@/theme/useTheme';
 
 export type ReviewGroup = RpcResponse<'get_review'>['groups'][number];
@@ -32,6 +33,8 @@ export interface ReviewCardProps {
   /** The host's override for this group: true approved, false rejected, null none. */
   hostDecision?: boolean | null;
   onHostDecide?: (group: ReviewGroup, valid: boolean | null) => void;
+  /** BJ-417: a Google search for the category and this answer (room language); none if masked. */
+  searchUrl?: string;
 }
 
 /**
@@ -49,6 +52,7 @@ export const ReviewCard = memo(function ReviewCard({
   hostCanDecide = false,
   hostDecision = null,
   onHostDecide,
+  searchUrl,
 }: ReviewCardProps) {
   const t = useT();
   const { colors, spacing, radius, border } = useTheme();
@@ -128,6 +132,18 @@ export const ReviewCard = memo(function ReviewCard({
           />
         ) : null}
       </View>
+      {searchUrl && group.autoInvalid !== 'profanity' ? (
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t('a11y.review.searchA11y', { text: group.display })}
+          onPress={() => openInNewTab(searchUrl)}
+          style={{ alignSelf: 'flex-start', minHeight: 48, justifyContent: 'center' }}
+        >
+          <Text variant="label" color="link">
+            {`🔎 ${t('review.search')} ↗` /* i18n-ignore: search and new-tab glyphs */}
+          </Text>
+        </Pressable>
+      ) : null}
       {reportable && hostCanDecide && onHostDecide ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {([true, false] as const).map((valid) => {

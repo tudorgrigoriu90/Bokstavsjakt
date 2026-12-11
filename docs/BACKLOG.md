@@ -3502,7 +3502,7 @@
 ### BJ-417 · Google search link beside each answer in the review
 
 - **Type:** Story · **Priority:** Medium · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-375
 - **Requirements:** FR-040
 - **Labels:** owner request 2026-12-11 · **Track:** APP

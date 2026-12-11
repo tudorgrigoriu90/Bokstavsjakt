@@ -1,3 +1,4 @@
+import { Linking } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { useToasts } from '@/components/Toast';
@@ -94,6 +95,18 @@ describe('Validation (BJ-183)', () => {
     expect(screen.getByLabelText('Dolt ord, av Tidigare spelare')).toBeOnTheScreen();
     expect(screen.getByText('+2')).toBeOnTheScreen();
     expect(screen.getByText('1/3 klara')).toBeOnTheScreen();
+  });
+
+  it('links each answer to a Google search in the room language, never a masked one (BJ-417)', async () => {
+    const spy = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await show();
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(GROUPS.length - 1);
+    await fireEvent.press(
+      screen.getByRole('link', { name: 'Sök Ölstad på Google (öppnas i en ny flik)' }),
+    );
+    expect(spy).toHaveBeenCalledWith('https://www.google.com/search?q=Stad%20%C3%96lstad&hl=sv');
+    expect(screen.queryByRole('link', { name: /Dolt ord|\*\*\*\*/ })).toBeNull();
   });
 
   it('offers Rapportera only on others’ valid answers', async () => {

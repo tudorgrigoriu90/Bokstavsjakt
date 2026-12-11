@@ -55,6 +55,7 @@ export const ro: Dictionary = {
       answer: '{text}, de la {names}{known}',
       known: ', cuvânt cunoscut',
       reportToggle: 'Raportează {text}',
+      searchA11y: 'Caută {text} pe Google (se deschide într-o filă nouă)',
     },
     answering: { field: '{category}, răspunsul {index} din {total}' },
   },
@@ -103,6 +104,7 @@ export const ro: Dictionary = {
     didNotSubmit: 'Niciun răspuns n-a ajuns în această rundă.',
   },
   review: {
+    search: 'Caută pe Google',
     category: '{name} {index}/{total}',
     instructions: 'Atinge răspunsurile care nu se pun.',
     report: 'Raportează',

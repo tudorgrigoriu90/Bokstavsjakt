@@ -49,6 +49,7 @@ export const en: Dictionary = {
       answer: '{text}, by {names}{known}',
       known: ', known word',
       reportToggle: 'Report {text}',
+      searchA11y: 'Search {text} on Google (opens in a new tab)',
     },
     stop: 'STOP! {line} {seconds} seconds left.',
     answering: { field: '{category}, answer {index} of {total}' },
@@ -87,6 +88,7 @@ export const en: Dictionary = {
     tooLate: 'Time ran out before your answers arrived.',
   },
   review: {
+    search: 'Search on Google',
     category: '{name} {index}/{total}',
     instructions: "Tap answers that don't count.",
     report: 'Report',

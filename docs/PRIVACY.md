@@ -26,6 +26,11 @@ months a player was active (for the free-tier usage check, about two months).
 device identifiers beyond what the OS gives the store, IP addresses (not stored by our code),
 push tokens (reminders are local, ADR-0005), chat history (broadcast only, FR-083).
 
+**Search links (BJ-417).** In the review each answer has a "Search on Google" link. Nothing is
+sent until the player taps it; then the browser opens a Google search for the category and the
+answer in a new tab, outside the app. The app sends Google no id, nickname or room data, and
+masked (profanity) answers have no link.
+
 `scripts/check-privacy.mjs` (verify step "Privacy schema") fails if any migration in
 `supabase/migrations` declares a column named like e-mail, phone, address, location/latitude/
 longitude, IP address, advertising/device id or push token. `scripts/check-cost.mjs` blocks

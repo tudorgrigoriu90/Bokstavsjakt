@@ -9,6 +9,7 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { errorMessage, useT } from '@/i18n';
+import { googleSearchUrl } from '@/lib/searchLink';
 import { useRoom } from '@/stores/room';
 import { useTheme } from '@/theme/useTheme';
 
@@ -44,6 +45,7 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
   const index = round?.reviewCategoryIndex ?? 0;
   const categories = round?.categories ?? [];
   const category = categories[index]?.name ?? '';
+  const language = snapshot.room.settings.language;
   const screenKey = `${roundId}:${index}`;
   const hostMode = snapshot.room.settings.reviewTimer === 0;
   const isHost = snapshot.me.isHost;
@@ -306,6 +308,7 @@ export function Validation({ snapshot, clockOffsetMs, reconnecting = false }: Va
               hostCanDecide={canOverride}
               hostDecision={myDecisions.get(item.key) ?? null}
               onHostDecide={onHostDecide}
+              searchUrl={googleSearchUrl(category, item.display, language)}
             />
           )}
         />

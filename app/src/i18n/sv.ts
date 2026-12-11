@@ -55,6 +55,7 @@ export const sv = {
       answer: '{text}, av {names}{known}',
       known: ', känt ord',
       reportToggle: 'Rapportera {text}',
+      searchA11y: 'Sök {text} på Google (öppnas i en ny flik)',
     },
     stop: 'STOPP! {line} {seconds} sekunder kvar.',
     answering: { field: '{category}, svar {index} av {total}' },
@@ -93,6 +94,7 @@ export const sv = {
     tooLate: 'Tiden tog slut innan svaren kom fram.',
   },
   review: {
+    search: 'Sök på Google',
     category: '{name} {index}/{total}',
     instructions: 'Tryck på svar som inte räknas.',
     report: 'Rapportera',
