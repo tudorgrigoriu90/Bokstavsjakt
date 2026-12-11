@@ -89,7 +89,9 @@ describe('Romanian word lists and letters', () => {
   it('knows Romanian words with or without diacritics, and only lists Romania has', () => {
     expect(isKnownWord('stad', 'Brașov', 'ro')).toBe(true);
     expect(isKnownWord('stad', 'BRASOV', 'ro')).toBe(true);
-    expect(isKnownWord('stad', 'Brașov')).toBe(false);
+    expect(isKnownWord('stad', 'Brașov')).toBe(true); // a well-known world city in Swedish too (BJ-422)
+    expect(isKnownWord('stad', 'Lățunaș', 'ro')).toBe(true);
+    expect(isKnownWord('stad', 'Lățunaș')).toBe(false);
     expect(isKnownWord('svensk-ort', 'Rättvik', 'ro')).toBe(false);
     expect(isKnownWord('svensk-ort', 'Rättvik')).toBe(true);
   });

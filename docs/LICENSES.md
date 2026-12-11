@@ -137,14 +137,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 65
 - **Status:** shipped
 
-### Dictionary ro/djur (v5f996ace78cb)
+### Dictionary ro/djur (ve19eb19819c3)
 
 - **Id:** `dict.ro.djur`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: rase de câini (query recorded in pipeline/seed/ro/wd-rase-caini.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 318
+- **Retrieved:** 2026-12-11
+- **Items:** 445
 - **Status:** shipped
 
 ### Dictionary ro/dryck (v0f5c0ac3b5c1)
@@ -167,14 +167,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 85
 - **Status:** shipped
 
-### Dictionary ro/farg (v3843faa06353)
+### Dictionary ro/farg (vdd49e37d219a)
 
 - **Id:** `dict.ro.farg`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: culori (query recorded in pipeline/seed/ro/wd-culori.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 64
+- **Retrieved:** 2026-12-11
+- **Items:** 105
 - **Status:** shipped
 
 ### Dictionary ro/fisk (v6d2e4f78dfc4)
@@ -307,34 +307,34 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 204
 - **Status:** shipped
 
-### Dictionary ro/rumansk-ort (v922bdf34360f)
+### Dictionary ro/rumansk-ort (v2e1a3524f042)
 
 - **Id:** `dict.ro.rumansk-ort`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: localități din România (municipii, orașe, comune, sate) (query recorded in pipeline/seed/ro/wd-localitati.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 318
+- **Retrieved:** 2026-12-11
+- **Items:** 9899
 - **Status:** shipped
 
-### Dictionary ro/sport (vab26ea88f0e5)
+### Dictionary ro/sport (vcd677afde192)
 
 - **Id:** `dict.ro.sport`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: sporturi (query recorded in pipeline/seed/ro/wd-sport.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 110
+- **Retrieved:** 2026-12-11
+- **Items:** 251
 - **Status:** shipped
 
-### Dictionary ro/stad (v79d26f8659c1)
+### Dictionary ro/stad (ve68d3070749f)
 
 - **Id:** `dict.ro.stad`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: localități din România (municipii, orașe, comune, sate) (query recorded in pipeline/seed/ro/wd-localitati.txt, BJ-422), CC0; Wikidata labels: orașe cunoscute din lume (query recorded in pipeline/seed/ro/wd-orase-lume.txt, BJ-422), CC0; Wikidata labels: orașe mari și târguri cunoscute din lume (query recorded in pipeline/seed/ro/wd-orase-mari-lume.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 638
+- **Retrieved:** 2026-12-11
+- **Items:** 13680
 - **Status:** shipped
 
 ### Dictionary ro/svamp (va2ef6e9c2984)
@@ -357,14 +357,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 65
 - **Status:** shipped
 
-### Dictionary ro/vatten (ve612e860c359)
+### Dictionary ro/vatten (v83aa7aa65c46)
 
 - **Id:** `dict.ro.vatten`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
+- **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: râuri, lacuri și lacuri de acumulare din România (query recorded in pipeline/seed/ro/wd-ape-ro.txt, BJ-422), CC0; Wikidata labels: lacuri, mări și oceane cunoscute din lume (query recorded in pipeline/seed/ro/wd-ape-lume.txt, BJ-422), CC0; Wikidata labels: râuri cunoscute din lume (query recorded in pipeline/seed/ro/wd-rauri-lume.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-09
-- **Items:** 1186
+- **Retrieved:** 2026-12-11
+- **Items:** 8611
 - **Status:** shipped
 
 ### Dictionary ro/vaxt (v60e790cd291c)
@@ -418,14 +418,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 106
 - **Status:** shipped
 
-### Dictionary sv/djur (v195538f5debe)
+### Dictionary sv/djur (vfc0acb2f5c19)
 
 - **Id:** `dict.sv.djur`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of djur, CC0, via ChecklistBank dataset 2041; BJ-421
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of djur, CC0, via ChecklistBank dataset 2041; BJ-421; Wikidata labels: hundraser (query recorded in pipeline/seed/sv/wd-hundras.txt, BJ-422), CC0
 - **URL:** n/a
 - **Retrieved:** 2026-12-11
-- **Items:** 14012
+- **Items:** 14450
 - **Status:** shipped
 
 ### Dictionary sv/dryck (v7f804fd331c0)
@@ -508,14 +508,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 835
 - **Status:** shipped
 
-### Dictionary sv/farg (v3cc9162f1ca6)
+### Dictionary sv/farg (v524cfd47edc0)
 
 - **Id:** `dict.sv.farg`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Wikidata labels: färger (query recorded in pipeline/seed/sv/wd-farg.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 100
+- **Retrieved:** 2026-12-11
+- **Items:** 164
 - **Status:** shipped
 
 ### Dictionary sv/fisk (vc7f4779340fa)
@@ -578,14 +578,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 118
 - **Status:** shipped
 
-### Dictionary sv/hundras (v82e65a7bba17)
+### Dictionary sv/hundras (v2c7431d5e7ed)
 
 - **Id:** `dict.sv.hundras`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Wikidata labels: hundraser (query recorded in pipeline/seed/sv/wd-hundras.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 102
+- **Retrieved:** 2026-12-11
+- **Items:** 540
 - **Status:** shipped
 
 ### Dictionary sv/huvudstad (v3f50cd305c85)
@@ -708,14 +708,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 40
 - **Status:** shipped
 
-### Dictionary sv/sport (va40593f246d0)
+### Dictionary sv/sport (v66b70191ec9a)
 
 - **Id:** `dict.sv.sport`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Wikidata labels: sporter (query recorded in pipeline/seed/sv/wd-sport.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 156
+- **Retrieved:** 2026-12-11
+- **Items:** 430
 - **Status:** shipped
 
 ### Dictionary sv/sprak (v7751d8c24b1d)
@@ -728,14 +728,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 125
 - **Status:** shipped
 
-### Dictionary sv/stad (v10bc71941228)
+### Dictionary sv/stad (vd322bde30a5c)
 
 - **Id:** `dict.sv.stad`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Wikidata labels: tätorter i Sverige (query recorded in pipeline/seed/sv/wd-tatort.txt, BJ-422), CC0; Wikidata labels: småorter i Sverige (query recorded in pipeline/seed/sv/wd-smaort.txt, BJ-422), CC0; Wikidata labels: kända städer i världen (query recorded in pipeline/seed/sv/wd-stad-varld.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 922
+- **Retrieved:** 2026-12-11
+- **Items:** 11137
 - **Status:** shipped
 
 ### Dictionary sv/svamp (veac4ba44ab2d)
@@ -768,14 +768,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 59
 - **Status:** shipped
 
-### Dictionary sv/svensk-ort (vc17f784d80a4)
+### Dictionary sv/svensk-ort (vc289b0c525fd)
 
 - **Id:** `dict.sv.svensk-ort`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Wikidata labels: tätorter i Sverige (query recorded in pipeline/seed/sv/wd-tatort.txt, BJ-422), CC0; Wikidata labels: småorter i Sverige (query recorded in pipeline/seed/sv/wd-smaort.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 502
+- **Retrieved:** 2026-12-11
+- **Items:** 6626
 - **Status:** shipped
 
 ### Dictionary sv/svenskt-lag (vbd70a74549e5)
@@ -818,14 +818,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 42
 - **Status:** shipped
 
-### Dictionary sv/vatten (v11f0876a0cec)
+### Dictionary sv/vatten (vb5a9f6dd482a)
 
 - **Id:** `dict.sv.vatten`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Wikidata labels: sjöar, vattendrag och magasin i Sverige (query recorded in pipeline/seed/sv/wd-vatten-se.txt, BJ-422), CC0; Wikidata labels: kända vatten i världen (query recorded in pipeline/seed/sv/wd-vatten-varld.txt, BJ-422), CC0
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 160
+- **Retrieved:** 2026-12-11
+- **Items:** 3208
 - **Status:** shipped
 
 ### Dictionary sv/vaxt (v111e9b261538)

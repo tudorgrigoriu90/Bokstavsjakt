@@ -39,7 +39,7 @@
     },
     {
       "dict": "fordon",
-      "answer": "ÅMÅL",
+      "answer": "ÅBY",
       "known": false
     },
     {
@@ -84,17 +84,17 @@
     },
     {
       "dict": "land",
-      "answer": "  kobolt  ",
+      "answer": "  khaki  ",
       "known": false
     },
     {
       "dict": "stad",
-      "answer": "KLIPPAN",
+      "answer": "KOGA",
       "known": true
     },
     {
       "dict": "huvudstad",
-      "answer": "Sepia",
+      "answer": "Silver",
       "known": false
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "dict": "stad",
-      "answer": "sankt   petersburg",
+      "answer": "sinjar",
       "known": true
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "dict": "djur",
-      "answer": "svart apollo!",
+      "answer": "surmulet!",
       "known": true
     },
     {
@@ -164,12 +164,12 @@
     },
     {
       "dict": "stad",
-      "answer": "STORSJÖN",
+      "answer": "STOR-SJOUTEN",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "dnepr",
+      "answer": "cuyahoga river",
       "known": true
     },
     {
@@ -179,7 +179,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "puli",
+      "answer": "poitevin",
       "known": true
     },
     {
@@ -194,7 +194,7 @@
     },
     {
       "dict": "engelskt-yrke",
-      "answer": "egelfärgad ekollonvecklare",
+      "answer": "appfläckat backfly",
       "known": false
     },
     {
@@ -299,7 +299,7 @@
     },
     {
       "dict": "engelskt-kladesplagg",
-      "answer": "Mönsterås",
+      "answer": "Norra björke",
       "known": false
     },
     {
@@ -319,7 +319,7 @@
     },
     {
       "dict": "grundamne",
-      "answer": "sydlig   husmygga",
+      "answer": "swirski   system",
       "known": false
     },
     {
@@ -379,7 +379,7 @@
     },
     {
       "dict": "frukt",
-      "answer": "östhammar",
+      "answer": "östra   spöland",
       "known": false
     },
     {
@@ -419,7 +419,7 @@
     },
     {
       "dict": "svamp",
-      "answer": "vällingby",
+      "answer": "västeräng",
       "known": false
     },
     {
@@ -429,7 +429,7 @@
     },
     {
       "dict": "sport",
-      "answer": "RYDEBÄCK",
+      "answer": "SANT JOAN DESPI",
       "known": false
     },
     {
@@ -494,7 +494,7 @@
     },
     {
       "dict": "farg",
-      "answer": "vinrött!",
+      "answer": "vinröd!",
       "known": true
     },
     {
@@ -504,7 +504,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "WAKEBOARD",
+      "answer": "WESTERNRIDNING",
       "known": false
     },
     {
@@ -569,7 +569,7 @@
     },
     {
       "dict": "stad",
-      "answer": "kyoto!",
+      "answer": "käglinge!",
       "known": true
     },
     {
@@ -579,12 +579,12 @@
     },
     {
       "dict": "sport",
-      "answer": "handbollx",
+      "answer": "individuell sportx",
       "known": false
     },
     {
       "dict": "gronsak",
-      "answer": "afghanhund",
+      "answer": "akita",
       "known": false
     },
     {
@@ -609,7 +609,7 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "vrigstad",
+      "answer": "vislanda",
       "known": true
     },
     {
@@ -619,7 +619,7 @@
     },
     {
       "dict": "svenskt-lag",
-      "answer": "alopp",
+      "answer": "undsport",
       "known": false
     },
     {
@@ -639,7 +639,7 @@
     },
     {
       "dict": "djur",
-      "answer": "welsh corgix",
+      "answer": "weimaranerx",
       "known": false
     },
     {
@@ -684,12 +684,12 @@
     },
     {
       "dict": "blomma",
-      "answer": "tromsö",
+      "answer": "tottarp",
       "known": false
     },
     {
       "dict": "hundras",
-      "answer": "en grönlandshund",
+      "answer": "en griffon fauve de bretagne",
       "known": true
     },
     {
@@ -719,7 +719,7 @@
     },
     {
       "dict": "sprak",
-      "answer": "åre",
+      "answer": "ålgården",
       "known": false
     },
     {
@@ -739,7 +739,7 @@
     },
     {
       "dict": "stad",
-      "answer": "kyrkogardsmygga",
+      "answer": "kustjordmyra",
       "known": false
     },
     {
@@ -759,8 +759,8 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "tvidaberg",
-      "known": false
+      "answer": "torp",
+      "known": true
     },
     {
       "dict": "gronsak",
@@ -824,7 +824,7 @@
     },
     {
       "dict": "bakverk",
-      "answer": "AVLÅNG TRÅGMUSSLA",
+      "answer": "AVENBOKPURPURMAL",
       "known": false
     },
     {
@@ -834,7 +834,7 @@
     },
     {
       "dict": "huvudstad",
-      "answer": "bergkvara",
+      "answer": "bjäraryd",
       "known": false
     },
     {
@@ -844,7 +844,7 @@
     },
     {
       "dict": "sport",
-      "answer": "skridskoåkning!",
+      "answer": "skidor!",
       "known": true
     },
     {
@@ -864,7 +864,7 @@
     },
     {
       "dict": "djur",
-      "answer": "psiaftonfly",
+      "answer": "praktsorgbi",
       "known": true
     },
     {
@@ -894,7 +894,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "BULLDOGG",
+      "answer": "BRETON",
       "known": true
     },
     {
@@ -904,7 +904,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "  yorkshireterrier  ",
+      "answer": "  xiǎn  ",
       "known": true
     },
     {
@@ -914,7 +914,7 @@
     },
     {
       "dict": "engelsk-kroppsdel",
-      "answer": "STRIMSPORRERAGGVIVEL",
+      "answer": "STRECKSILVERMAL",
       "known": false
     },
     {
@@ -1029,7 +1029,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "reyhound",
+      "answer": "rand danois",
       "known": false
     },
     {
@@ -1049,7 +1049,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "hudson",
+      "answer": "hunsbosjön",
       "known": true
     },
     {
@@ -1174,7 +1174,7 @@
     },
     {
       "dict": "sport",
-      "answer": "bågskytte!",
+      "answer": "curling!",
       "known": true
     },
     {
@@ -1189,8 +1189,8 @@
     },
     {
       "dict": "stad",
-      "answer": "strasbourg",
-      "known": true
+      "answer": "stora arbotten",
+      "known": false
     },
     {
       "dict": "farg",
@@ -1324,7 +1324,7 @@
     },
     {
       "dict": "stad",
-      "answer": "rotterdamx",
+      "answer": "sandbäckx",
       "known": false
     },
     {
@@ -1414,7 +1414,7 @@
     },
     {
       "dict": "farg",
-      "answer": "SVART",
+      "answer": "SVARTVITT",
       "known": true
     },
     {
@@ -1424,7 +1424,7 @@
     },
     {
       "dict": "land",
-      "answer": "oxning",
+      "answer": "harreria",
       "known": false
     },
     {
@@ -1529,7 +1529,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "IMMELN",
+      "answer": "HÖRNINGEN",
       "known": true
     },
     {
@@ -1574,7 +1574,7 @@
     },
     {
       "dict": "gronsak",
-      "answer": "norbergx",
+      "answer": "oegstgeestx",
       "known": false
     },
     {
@@ -1594,7 +1594,7 @@
     },
     {
       "dict": "kroppsdel",
-      "answer": "elsh corgi",
+      "answer": "eimaraner",
       "known": false
     },
     {
@@ -1614,7 +1614,7 @@
     },
     {
       "dict": "djur",
-      "answer": "gra",
+      "answer": "gratt",
       "known": false
     },
     {
@@ -1654,7 +1654,7 @@
     },
     {
       "dict": "religion",
-      "answer": "aten",
+      "answer": "balsbyholm",
       "known": false
     },
     {
@@ -1674,7 +1674,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "en arno",
+      "answer": "en aspen",
       "known": true
     },
     {
@@ -1699,7 +1699,7 @@
     },
     {
       "dict": "djur",
-      "answer": "VIRGINIAVAKTEL",
+      "answer": "VIOLGALLMYGGA",
       "known": true
     },
     {
@@ -1739,12 +1739,12 @@
     },
     {
       "dict": "djur",
-      "answer": "rod stubblomfluga",
+      "answer": "rafflad havstulpan",
       "known": false
     },
     {
       "dict": "yrke",
-      "answer": "itt",
+      "answer": "inkvitt",
       "known": false
     },
     {
@@ -1809,7 +1809,7 @@
     },
     {
       "dict": "sport",
-      "answer": "judo",
+      "answer": "kappkörning",
       "known": true
     },
     {
@@ -1864,17 +1864,17 @@
     },
     {
       "dict": "sport",
-      "answer": "tennis",
+      "answer": "thaiboxning",
       "known": true
     },
     {
       "dict": "insekt",
-      "answer": "karate",
+      "answer": "kronum",
       "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "kävlinge!",
+      "answer": "lahall!",
       "known": true
     },
     {
@@ -1884,7 +1884,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "  bullterrier  ",
+      "answer": "  burjat-mongolskij volkodav  ",
       "known": true
     },
     {
@@ -1899,7 +1899,7 @@
     },
     {
       "dict": "sprak",
-      "answer": "indre päronbladloppa",
+      "answer": "indre korsnäbb",
       "known": false
     },
     {
@@ -1919,7 +1919,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "cavalier king charles spaniel!",
+      "answer": "carea castellano-manchego!",
       "known": true
     },
     {
@@ -1959,7 +1959,7 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "NORSJÖ",
+      "answer": "NYKÖPING",
       "known": true
     },
     {
@@ -1984,7 +1984,7 @@
     },
     {
       "dict": "huvudstad",
-      "answer": "savsjo",
+      "answer": "sundsandvik",
       "known": false
     },
     {
@@ -1999,7 +1999,7 @@
     },
     {
       "dict": "blomma",
-      "answer": "grå",
+      "answer": "gråblå",
       "known": false
     },
     {
@@ -2049,7 +2049,7 @@
     },
     {
       "dict": "gronsak",
-      "answer": "etlanda",
+      "answer": "ina del mar",
       "known": false
     },
     {
@@ -2079,7 +2079,7 @@
     },
     {
       "dict": "frukt",
-      "answer": "ölnlycke",
+      "answer": "orra färmanstorp",
       "known": false
     },
     {
@@ -2089,7 +2089,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "grönlandshund!",
+      "answer": "grosser munsterländer!",
       "known": true
     },
     {
@@ -2119,12 +2119,12 @@
     },
     {
       "dict": "instrument",
-      "answer": "kobolt",
+      "answer": "kastanjebrun",
       "known": false
     },
     {
       "dict": "stad",
-      "answer": "dorotea",
+      "answer": "endingen am kaiserstuhl",
       "known": true
     },
     {
@@ -2149,7 +2149,7 @@
     },
     {
       "dict": "bar",
-      "answer": "tiokamp!",
+      "answer": "tolkning!",
       "known": false
     },
     {
@@ -2184,12 +2184,12 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "hässelby",
+      "answer": "hällevik",
       "known": true
     },
     {
       "dict": "djur",
-      "answer": "klibbtickgnagare",
+      "answer": "kebnegräsminerarmal",
       "known": true
     },
     {
@@ -2209,7 +2209,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "grännax",
+      "answer": "gudby västrax",
       "known": false
     },
     {
@@ -2279,7 +2279,7 @@
     },
     {
       "dict": "djur",
-      "answer": "  kärrvialssikelvecklare  ",
+      "answer": "  kärrbladbagge  ",
       "known": true
     },
     {
@@ -2334,7 +2334,7 @@
     },
     {
       "dict": "sport",
-      "answer": "  dragkamp  ",
+      "answer": "  fallskärmshoppning  ",
       "known": true
     },
     {
@@ -2344,7 +2344,7 @@
     },
     {
       "dict": "dryck",
-      "answer": "  rödvit eremitkräfta  ",
+      "answer": "  rödmyror  ",
       "known": false
     },
     {
@@ -2364,7 +2364,7 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "  karlstad  ",
+      "answer": "  kjuge  ",
       "known": true
     },
     {
@@ -2399,7 +2399,7 @@
     },
     {
       "dict": "stad",
-      "answer": "  borlänge  ",
+      "answer": "  bristol  ",
       "known": true
     },
     {
@@ -2464,7 +2464,7 @@
     },
     {
       "dict": "stad",
-      "answer": "en birmingham",
+      "answer": "en björsäter",
       "known": true
     },
     {
@@ -2509,12 +2509,12 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "Porjus",
+      "answer": "Ristomta och svalsta",
       "known": true
     },
     {
       "dict": "vatten",
-      "answer": "storsjön",
+      "answer": "stor-järvsjön",
       "known": true
     },
     {
@@ -2539,7 +2539,7 @@
     },
     {
       "dict": "stad",
-      "answer": "hallstavik",
+      "answer": "hammarlöv",
       "known": true
     },
     {
@@ -2549,7 +2549,7 @@
     },
     {
       "dict": "engelskt-kladesplagg",
-      "answer": "MÖLNLYCKE",
+      "answer": "NORDBY",
       "known": false
     },
     {
@@ -2699,7 +2699,7 @@
     },
     {
       "dict": "krydda",
-      "answer": "bergdunörtbrokmal",
+      "answer": "beauceron",
       "known": false
     },
     {
@@ -2754,7 +2754,7 @@
     },
     {
       "dict": "sport",
-      "answer": "dykningx",
+      "answer": "formel 1x",
       "known": false
     },
     {
@@ -2789,7 +2789,7 @@
     },
     {
       "dict": "farg",
-      "answer": "azurblåx",
+      "answer": "benvitx",
       "known": false
     },
     {
@@ -2809,7 +2809,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "orealven",
+      "answer": "osten",
       "known": false
     },
     {
@@ -2904,7 +2904,7 @@
     },
     {
       "dict": "landskap",
-      "answer": "målandsstövare",
+      "answer": "kotsk hjorthund",
       "known": false
     },
     {
@@ -2914,7 +2914,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "lögdeälven",
+      "answer": "luossajärvi",
       "known": true
     },
     {
@@ -2979,7 +2979,7 @@
     },
     {
       "dict": "engelskt-yrke",
-      "answer": "  arvika  ",
+      "answer": "  baalbek  ",
       "known": false
     },
     {
@@ -3009,7 +3009,7 @@
     },
     {
       "dict": "djur",
-      "answer": "sadellocke",
+      "answer": "röllikemalmätare",
       "known": true
     },
     {
@@ -3044,7 +3044,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "Norsk älghund",
+      "answer": "Ogar polski",
       "known": true
     },
     {
@@ -3134,7 +3134,7 @@
     },
     {
       "dict": "landskap",
-      "answer": "en nordiskt kärrängsfly",
+      "answer": "en nipvägstekel",
       "known": false
     },
     {
@@ -3154,7 +3154,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "malteser!",
+      "answer": "mi-ki!",
       "known": true
     },
     {
@@ -3204,7 +3204,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "fjugestax",
+      "answer": "fruktåker och ängenx",
       "known": false
     },
     {
@@ -3229,7 +3229,7 @@
     },
     {
       "dict": "stad",
-      "answer": "  gotland  ",
+      "answer": "  guanajuato  ",
       "known": true
     },
     {
@@ -3239,17 +3239,17 @@
     },
     {
       "dict": "vatten",
-      "answer": "  kallsjön  ",
+      "answer": "  kattegatt  ",
       "known": true
     },
     {
       "dict": "sport",
-      "answer": "  orientering  ",
+      "answer": "  parkour  ",
       "known": true
     },
     {
       "dict": "djur",
-      "answer": "blåklocksbi",
+      "answer": "blågrön   mosaikslända",
       "known": true
     },
     {
@@ -3269,7 +3269,7 @@
     },
     {
       "dict": "sport",
-      "answer": "otocross",
+      "answer": "arabadminton",
       "known": false
     },
     {
@@ -3299,7 +3299,7 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "sävastx",
+      "answer": "suckungex",
       "known": false
     },
     {
@@ -3374,17 +3374,17 @@
     },
     {
       "dict": "hundras",
-      "answer": "  maraton  ",
+      "answer": "  orientering  ",
       "known": false
     },
     {
       "dict": "farg",
-      "answer": "safir",
-      "known": true
+      "answer": "scharlakansrod",
+      "known": false
     },
     {
       "dict": "svensk-ort",
-      "answer": "östervålax",
+      "answer": "österåkerx",
       "known": false
     },
     {
@@ -3444,12 +3444,12 @@
     },
     {
       "dict": "lan",
-      "answer": "mien!",
+      "answer": "miehtjerjavrre!",
       "known": false
     },
     {
       "dict": "hundras",
-      "answer": "blodhund!",
+      "answer": "bernhardiner!",
       "known": true
     },
     {
@@ -3519,7 +3519,7 @@
     },
     {
       "dict": "stad",
-      "answer": "MARIEHAMN",
+      "answer": "MIAMI",
       "known": true
     },
     {
@@ -3569,7 +3569,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "en jämthund",
+      "answer": "en kartuli nagazi",
       "known": false
     },
     {
@@ -3584,7 +3584,7 @@
     },
     {
       "dict": "farg",
-      "answer": "  brun  ",
+      "answer": "  burgund  ",
       "known": true
     },
     {
@@ -3629,8 +3629,8 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "odensbacken",
-      "known": true
+      "answer": "ottsjo",
+      "known": false
     },
     {
       "dict": "fornamn",
@@ -3639,12 +3639,12 @@
     },
     {
       "dict": "djur",
-      "answer": "  glasräka  ",
+      "answer": "  getingrovfluga  ",
       "known": true
     },
     {
       "dict": "stad",
-      "answer": "rättvik!",
+      "answer": "santiago del estero!",
       "known": true
     },
     {
@@ -3659,7 +3659,7 @@
     },
     {
       "dict": "sport",
-      "answer": "portdykning",
+      "answer": "port i europa",
       "known": false
     },
     {
@@ -3679,7 +3679,7 @@
     },
     {
       "dict": "sprak",
-      "answer": "perstorpx",
+      "answer": "rakstax",
       "known": false
     },
     {
@@ -3749,7 +3749,7 @@
     },
     {
       "dict": "farg",
-      "answer": "flaskgrön",
+      "answer": "fluorescens",
       "known": true
     },
     {
@@ -3784,17 +3784,17 @@
     },
     {
       "dict": "kroppsdel",
-      "answer": "en elbe",
+      "answer": "en ensjön",
       "known": false
     },
     {
       "dict": "stad",
-      "answer": "JUBA",
+      "answer": "IZNIK",
       "known": true
     },
     {
       "dict": "sport",
-      "answer": "FLEMINGSBERG",
+      "answer": "FUNBO",
       "known": false
     },
     {
@@ -3809,7 +3809,7 @@
     },
     {
       "dict": "klader",
-      "answer": "PUDEL",
+      "answer": "PODENCO IBICENCO",
       "known": false
     },
     {
@@ -3819,7 +3819,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "  beagle  ",
+      "answer": "  balgarski barak  ",
       "known": true
     },
     {
@@ -3864,7 +3864,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "hovawart",
+      "answer": "hollandse   smoushond",
       "known": true
     },
     {
@@ -3889,7 +3889,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "  hudiksvall  ",
+      "answer": "  holmsjö  ",
       "known": false
     },
     {
@@ -4004,7 +4004,7 @@
     },
     {
       "dict": "engelskt-djur",
-      "answer": "en palsternacksvecklare",
+      "answer": "en oxe",
       "known": false
     },
     {
@@ -4039,7 +4039,7 @@
     },
     {
       "dict": "svensk-monark",
-      "answer": "lundfallbagge",
+      "answer": "lo",
       "known": false
     },
     {
@@ -4054,7 +4054,7 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "jakobstad",
+      "answer": "indija",
       "known": false
     },
     {
@@ -4099,7 +4099,7 @@
     },
     {
       "dict": "djur",
-      "answer": "Dvärglönnsstyltmal",
+      "answer": "Dubbelbandat ljusmott",
       "known": true
     },
     {
@@ -4179,7 +4179,7 @@
     },
     {
       "dict": "farg",
-      "answer": "magenta",
+      "answer": "mahogny",
       "known": true
     },
     {
@@ -4199,7 +4199,7 @@
     },
     {
       "dict": "sport",
-      "answer": "konståkningx",
+      "answer": "lerduveskyttex",
       "known": false
     },
     {
@@ -4274,13 +4274,13 @@
     },
     {
       "dict": "bakverk",
-      "answer": "havskräftesnäcka!",
+      "answer": "harrisbuskpalpmal!",
       "known": false
     },
     {
       "dict": "vatten",
-      "answer": "storsjon",
-      "known": false
+      "answer": "stor-kvammarn",
+      "known": true
     },
     {
       "dict": "yrke",
@@ -4329,7 +4329,7 @@
     },
     {
       "dict": "yrke",
-      "answer": "LAGAN",
+      "answer": "LAISAN",
       "known": false
     },
     {
@@ -4389,7 +4389,7 @@
     },
     {
       "dict": "farg",
-      "answer": "Turkos",
+      "answer": "Tertiärfärg",
       "known": true
     },
     {
@@ -4409,7 +4409,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "norrbottenspetsx",
+      "answer": "norsk älghundx",
       "known": false
     },
     {
@@ -4424,7 +4424,7 @@
     },
     {
       "dict": "lan",
-      "answer": "Gagnef",
+      "answer": "Glava",
       "known": false
     },
     {
@@ -4469,7 +4469,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "tana",
+      "answer": "stora nadden",
       "known": true
     },
     {
@@ -4524,7 +4524,7 @@
     },
     {
       "dict": "engelsk-kroppsdel",
-      "answer": "gang",
+      "answer": "hojdhopp",
       "known": false
     },
     {
@@ -4539,7 +4539,7 @@
     },
     {
       "dict": "hundras",
-      "answer": "terrierx",
+      "answer": "thai bangkaew dogx",
       "known": false
     },
     {
@@ -4554,7 +4554,7 @@
     },
     {
       "dict": "djur",
-      "answer": "röd hängevivel",
+      "answer": "rutsnäcka",
       "known": true
     },
     {
@@ -4619,7 +4619,7 @@
     },
     {
       "dict": "farg",
-      "answer": "Lila",
+      "answer": "Lejongul",
       "known": true
     },
     {
@@ -4674,12 +4674,12 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "en mörsil",
+      "answer": "en norra håslöv",
       "known": true
     },
     {
       "dict": "trad",
-      "answer": "taupex",
+      "answer": "tealx",
       "known": false
     },
     {
@@ -4724,7 +4724,7 @@
     },
     {
       "dict": "stad",
-      "answer": "  maputo  ",
+      "answer": "  mellansjö gropgärdet  ",
       "known": true
     },
     {
@@ -4794,7 +4794,7 @@
     },
     {
       "dict": "djur",
-      "answer": "ngscitronbi",
+      "answer": "ngsblodbi",
       "known": false
     },
     {
@@ -4874,7 +4874,7 @@
     },
     {
       "dict": "vatten",
-      "answer": "byalven",
+      "answer": "bred-molsen",
       "known": false
     },
     {
@@ -4884,7 +4884,7 @@
     },
     {
       "dict": "sport",
-      "answer": "softboll",
+      "answer": "slädhundskapplöpning",
       "known": true
     },
     {
@@ -4904,7 +4904,7 @@
     },
     {
       "dict": "djur",
-      "answer": "Silvergranknoppvecklare",
+      "answer": "Sidenjordloppa",
       "known": true
     },
     {
@@ -4984,7 +4984,7 @@
     },
     {
       "dict": "djur",
-      "answer": "höna",
+      "answer": "hårig buskknäppare",
       "known": true
     },
     {

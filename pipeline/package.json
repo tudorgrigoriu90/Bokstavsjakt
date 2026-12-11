@@ -8,7 +8,8 @@
     "test": "jest --coverage",
     "build": "tsx src/cli.ts build",
     "fetch:wikidata": "tsx src/cli.ts fetch-wikidata",
-    "names": "tsx src/cli.ts names"
+    "names": "tsx src/cli.ts names",
+    "wd-lists": "tsx src/cli.ts wd-lists"
   },
   "dependencies": {
     "@bokstavsjakt/content": "0.1.0",

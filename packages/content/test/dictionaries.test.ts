@@ -224,3 +224,32 @@ describe('parseDictionaryBundle', () => {
     expect(() => parseDictionaryBundle(data, 'sv', 'land')).toThrow(message);
   });
 });
+
+describe('recorded Wikidata lists for places, waters, breeds, sports and colours (BJ-422)', () => {
+  it.each([
+    ['sv', 'stad', 'Sveg'],
+    ['sv', 'svensk-ort', 'Loshult'],
+    ['sv', 'stad', 'Pattaya'],
+    ['sv', 'vatten', 'Abiskojaure'],
+    ['sv', 'vatten', 'Brahmaputra'],
+    ['sv', 'hundras', 'Leonberger'],
+    ['sv', 'sport', 'bouldering'],
+    ['sv', 'farg', 'mauve'],
+    ['ro', 'stad', 'Lățunaș'],
+    ['ro', 'rumansk-ort', 'Chinteni'],
+    ['ro', 'stad', 'Novosibirsk'],
+    ['ro', 'vatten', 'Sevan'],
+    ['ro', 'vatten', 'Brahmaputra'],
+    ['ro', 'djur', 'Dobermann'],
+    ['ro', 'sport', 'judo'],
+    ['ro', 'farg', 'ocru'],
+  ] as const)('%s/%s knows %s', (lang, dict, word) => {
+    expect(isKnownWord(lang, dict, word)).toBe(true);
+  });
+
+  it('covers every Swedish tätort and småort and every Romanian locality', () => {
+    expect(getDictionary('sv', 'svensk-ort').entries.length).toBeGreaterThan(6500);
+    expect(getDictionary('ro', 'rumansk-ort').entries.length).toBeGreaterThan(9000);
+    expect(getDictionary('ro', 'vatten').entries.length).toBeGreaterThan(7500);
+  });
+});

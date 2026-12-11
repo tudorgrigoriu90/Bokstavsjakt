@@ -4,13 +4,20 @@
 //   npm run build -w @bokstavsjakt/pipeline -- --with-wikidata   also merge .cache/wikidata
 //   npm run fetch:wikidata -w @bokstavsjakt/pipeline         network: refresh .cache/wikidata
 //   npm run names -w @bokstavsjakt/pipeline                  first-name lists from their counts files
+//   npm run wd-lists -w @bokstavsjakt/pipeline               network: refresh the recorded Wikidata lists
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { DictionaryType } from '@bokstavsjakt/content';
 import { BUNDLE_LANGS } from './bundle';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
+import { WD_LISTS, renderWdList, wdListMeta } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
-import { WIKIDATA_CLASSES, fetchWikidataLabels } from './wikidata';
+import {
+  WIKIDATA_CLASSES,
+  WIKIDATA_ENDPOINT,
+  fetchWikidataLabels,
+  parseSparqlLabels,
+} from './wikidata';
 
 const root = join(__dirname, '../..');
 const seedDir = join(root, 'pipeline/seed');
@@ -31,6 +38,40 @@ async function main(): Promise<void> {
     }
     return;
   }
+  if (args[0] === 'wd-lists') {
+    const retrieved = new Date().toISOString().slice(0, 10);
+    const only = args.slice(1); // optional list names, e.g. `wd-lists wd-sport`
+    for (const list of WD_LISTS) {
+      const dir = join(seedDir, list.lang);
+      if (only.length > 0 && !only.includes(list.list)) continue;
+      let labels: string[] | null = null;
+      for (let attempt = 1; labels === null; attempt++) {
+        try {
+          const res = await fetch(
+            `${WIKIDATA_ENDPOINT}?format=json&query=${encodeURIComponent(list.query)}`,
+            {
+              headers: {
+                Accept: 'application/sparql-results+json',
+                'User-Agent': 'Bokstavsjakt-content-pipeline/0.1 (dictionary build)',
+              },
+            },
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          labels = parseSparqlLabels(await res.json());
+        } catch (err) {
+          if (attempt >= 3)
+            throw new Error(`${list.lang}/${list.list}: ${String(err)}`, { cause: err });
+        }
+      }
+      writeFileSync(join(dir, `${list.list}.txt`), renderWdList(list, labels, retrieved));
+      writeFileSync(
+        join(dir, `${list.list}.meta.json`),
+        JSON.stringify(wdListMeta(list, retrieved), null, 2) + '\n',
+      );
+      process.stdout.write(`${list.lang}/${list.list}: ${labels.length} labels\n`);
+    }
+    return;
+  }
   if (args[0] === 'names') {
     for (const list of NAME_LISTS) {
       const dir = join(seedDir, list.lang);
@@ -42,7 +83,9 @@ async function main(): Promise<void> {
     return;
   }
   if (args[0] !== 'build')
-    throw new Error('usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names');
+    throw new Error(
+      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names | wd-lists',
+    );
   const out = buildAllLanguages({
     seedDir,
     ...(args.includes('--with-wikidata') ? { wikidataDir } : {}),
