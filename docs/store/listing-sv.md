@@ -9,8 +9,9 @@
   kategorispel, festspel, frågesport, partyspel, bokstavsspel.
 - Truthfulness: "inga reklamavbrott" / "inga annonser" is true because no ad SDK can ship
   (`scripts/check-cost.mjs`). "Upp till 50 vänner" needs a Pro host (stated in the text).
-- App name: **Kubi** (owner decision 2026-12-05, OQ-62, BJ-338). The package id and support
-  e-mail keep the old `bokstavsjakt` id until the trademark check (BJ-300).
+- App name: **Kubi** (owner decision 2026-12-05, OQ-62, BJ-338), confirmed as final 2026-12-11
+  (BJ-300, package id `se.nyttaai.kubi`, OQ-98). Title format (owner, 2026-12-11, BJ-444): the
+  brand "Kubi" plus a descriptor in the store language, which is the phrase players search for.
 
 ## Titel
 

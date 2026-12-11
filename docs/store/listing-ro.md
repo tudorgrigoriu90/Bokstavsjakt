@@ -7,6 +7,8 @@
   ("fără reclame", the support e-mail and the Romanian privacy policy link).
 - ASO keywords: țări orașe ape, joc de cuvinte, joc cu prietenii, joc de societate, joc de
   petrecere, categorii, litere.
+- Title format (owner, 2026-12-11, BJ-444): the brand "Kubi" plus a descriptor in the store
+  language, which is the phrase players search for (OQ-98).
 - Truthfulness: "fără reclame" is true because no ad SDK can ship (`scripts/check-cost.mjs`).
   Romania has no category packs yet (OQ-70), so the text offers Pro only. "Până la 50 de
   prieteni" needs a Pro host (stated in the text). Diacritics are optional (OQ-69).
