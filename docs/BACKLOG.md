@@ -3625,10 +3625,10 @@
 - **Status:** TODO
 - **Depends on:** BJ-311
 - **Requirements:** NFR-SCALE-3, NFR-REL-7
-- **Labels:** owner worry 2026-12-11 (limits in production) · **Track:** DB+APP+DOCS
+- **Labels:** owner worry 2026-12-11 (limits in production); must be DONE before the public launch (OQ-97) · **Track:** DB+APP+DOCS
 - **Description:** As the owner, I want to know before a free-plan limit is reached and players to see a calm message if one is, so a busy day does not turn into bad reviews.
 - **Acceptance criteria:**
-  1. The usage alert also checks the peak of concurrent realtime connections and messages per day, warns at 50 % and fails at 70 % (OQ-97), and runs hourly in the evening peak.
+  1. The usage alert also checks the peak of concurrent realtime connections and messages per day, warns at 50 % and fails at 70 % (OQ-97), and runs hourly in the evening peak; the e-mail says when the OQ-97 upgrade trigger (70 % on 3 days within 7) is met.
   2. When the realtime channel cannot connect (limit reached), the app shows a friendly "Kubi is very busy, try again in a minute" state with retry, and suggests the daily challenge and solo practice, which need no realtime; no crash or blank screen.
   3. Runbook `docs/runbooks/upgrade-plan.md`: switching the same project to Pro, what changes, how long it takes and how to verify; linked from `docs/COSTS.md` and `docs/RELEASE.md`.
 - **Tests (write first):** check-usage tests for the new thresholds; app test for the busy state on CHANNEL_ERROR/TIMED_OUT with retry.
