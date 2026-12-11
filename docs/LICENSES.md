@@ -127,14 +127,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 
 ## Dictionaries
 
-### Dictionary ro/blomma (v5993496df5ad)
+### Dictionary ro/blomma (v02056db080b0)
 
 - **Id:** `dict.ro.blomma`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 65
+- **Items:** 174
 - **Status:** shipped
 
 ### Dictionary ro/djur (v8883164431f2)
@@ -147,14 +147,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 2003
 - **Status:** shipped
 
-### Dictionary ro/dryck (v0f5c0ac3b5c1)
+### Dictionary ro/dryck (vdd17c07518bb)
 
 - **Id:** `dict.ro.dryck`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 67
+- **Items:** 185
 - **Status:** shipped
 
 ### Dictionary ro/fagel (ve996b9a63be6)
@@ -187,14 +187,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 216
 - **Status:** shipped
 
-### Dictionary ro/fordon (vadef24f47500)
+### Dictionary ro/fordon (v337d2e1d8c11)
 
 - **Id:** `dict.ro.fordon`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 85
+- **Items:** 188
 - **Status:** shipped
 
 ### Dictionary ro/fornamn (ve29eaae3ee46)
@@ -207,24 +207,24 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 683
 - **Status:** shipped
 
-### Dictionary ro/frukt (v3995dfe2b5eb)
+### Dictionary ro/frukt (v890e86cc2cb7)
 
 - **Id:** `dict.ro.frukt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 63
+- **Items:** 155
 - **Status:** shipped
 
-### Dictionary ro/gronsak (v6fdb39c175e1)
+### Dictionary ro/gronsak (v5eee81190a95)
 
 - **Id:** `dict.ro.gronsak`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 56
+- **Items:** 129
 - **Status:** shipped
 
 ### Dictionary ro/huvudstad (v7976c194ea99)
@@ -247,14 +247,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 92
 - **Status:** shipped
 
-### Dictionary ro/instrument (vd4508d28f70a)
+### Dictionary ro/instrument (v7860b2bf2cb8)
 
 - **Id:** `dict.ro.instrument`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 68
+- **Items:** 148
 - **Status:** shipped
 
 ### Dictionary ro/judet (v1619fcf69b80)
@@ -267,34 +267,34 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 42
 - **Status:** shipped
 
-### Dictionary ro/klader (vc86f1750c943)
+### Dictionary ro/klader (v648819d25a6f)
 
 - **Id:** `dict.ro.klader`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 95
+- **Items:** 209
 - **Status:** shipped
 
-### Dictionary ro/kroppsdel (v6af558a77581)
+### Dictionary ro/kroppsdel (v17c7bdf8f4a9)
 
 - **Id:** `dict.ro.kroppsdel`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 97
+- **Items:** 216
 - **Status:** shipped
 
-### Dictionary ro/krydda (v54bce0a1ad3b)
+### Dictionary ro/krydda (vb122a1288f51)
 
 - **Id:** `dict.ro.krydda`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 49
+- **Items:** 109
 - **Status:** shipped
 
 ### Dictionary ro/land (v613252b3173e)
@@ -347,14 +347,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 29
 - **Status:** shipped
 
-### Dictionary ro/trad (v859f4b5f1c3f)
+### Dictionary ro/trad (v8cd0c55c27c6)
 
 - **Id:** `dict.ro.trad`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365)
 - **URL:** n/a
 - **Retrieved:** 2026-12-09
-- **Items:** 65
+- **Items:** 153
 - **Status:** shipped
 
 ### Dictionary ro/vatten (v83aa7aa65c46)
@@ -367,14 +367,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 8611
 - **Status:** shipped
 
-### Dictionary ro/vaxt (v6b93e4f65968)
+### Dictionary ro/vaxt (vbc63ea9d6c01)
 
 - **Id:** `dict.ro.vaxt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Kubi curated seed lists (authored in pipeline/seed/ro; towns, counties, countries, capitals, rivers and lakes, and given names of people from Romania and Moldova from Wikidata, CC0; BJ-355, BJ-365); Wikidata labels: plante (query recorded in pipeline/seed/ro/wd-plante.txt, BJ-423), CC0
 - **URL:** n/a
 - **Retrieved:** 2026-12-11
-- **Items:** 737
+- **Items:** 1078
 - **Status:** shipped
 
 ### Dictionary ro/yrke (vf69b3065ef02)
@@ -428,14 +428,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 14450
 - **Status:** shipped
 
-### Dictionary sv/dryck (v7f804fd331c0)
+### Dictionary sv/dryck (vb01aff1d269a)
 
 - **Id:** `dict.sv.dryck`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 98
+- **Items:** 193
 - **Status:** shipped
 
 ### Dictionary sv/engelsk-farg (vc01781c74100)
@@ -528,14 +528,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 439
 - **Status:** shipped
 
-### Dictionary sv/fordon (vb19815fdcce4)
+### Dictionary sv/fordon (v6d553bdbfcf0)
 
 - **Id:** `dict.sv.fordon`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 114
+- **Items:** 205
 - **Status:** shipped
 
 ### Dictionary sv/fornamn (v55cf9b07623b)
@@ -548,24 +548,24 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 5633
 - **Status:** shipped
 
-### Dictionary sv/frukt (vc8c8f8dec9de)
+### Dictionary sv/frukt (v9eb58b5d52bb)
 
 - **Id:** `dict.sv.frukt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 76
+- **Items:** 131
 - **Status:** shipped
 
-### Dictionary sv/gronsak (vd31030e5abf8)
+### Dictionary sv/gronsak (vcf80f5ddec6f)
 
 - **Id:** `dict.sv.gronsak`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 86
+- **Items:** 152
 - **Status:** shipped
 
 ### Dictionary sv/grundamne (v571f4ed5af99)
@@ -608,24 +608,24 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 9521
 - **Status:** shipped
 
-### Dictionary sv/instrument (v06abc538d597)
+### Dictionary sv/instrument (vab24e162945a)
 
 - **Id:** `dict.sv.instrument`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 101
+- **Items:** 163
 - **Status:** shipped
 
-### Dictionary sv/klader (v47e0cd5c1c8a)
+### Dictionary sv/klader (v87de57b7fa8a)
 
 - **Id:** `dict.sv.klader`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 128
+- **Items:** 215
 - **Status:** shipped
 
 ### Dictionary sv/kommun (v58a056865896)
@@ -638,24 +638,24 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 290
 - **Status:** shipped
 
-### Dictionary sv/kroppsdel (vcb5a65293536)
+### Dictionary sv/kroppsdel (v879705a5e1d0)
 
 - **Id:** `dict.sv.kroppsdel`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 121
+- **Items:** 232
 - **Status:** shipped
 
-### Dictionary sv/krydda (vc969e609c598)
+### Dictionary sv/krydda (vde5e8035c017)
 
 - **Id:** `dict.sv.krydda`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
 - **URL:** n/a
 - **Retrieved:** 2026-12-02
-- **Items:** 75
+- **Items:** 126
 - **Status:** shipped
 
 ### Dictionary sv/lan (va15641d4b076)
@@ -828,14 +828,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 3208
 - **Status:** shipped
 
-### Dictionary sv/vaxt (v111e9b261538)
+### Dictionary sv/vaxt (v3e505e3d424c)
 
 - **Id:** `dict.sv.vaxt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
 - **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of växter, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
 - **Retrieved:** 2026-12-11
-- **Items:** 11918
+- **Items:** 12064
 - **Status:** shipped
 
 ### Dictionary sv/yrke (v1c9fa872dc10)

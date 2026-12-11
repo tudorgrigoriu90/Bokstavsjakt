@@ -67,3 +67,124 @@ Vodcă
 Whisky
 Șampanie
 Țuică
+Afinată de casă
+Apă plată
+Apă carbogazoasă
+Apă tonică
+Aperol
+Armagnac
+Bere blondă
+Bere brună
+Bere neagră
+Bere fără alcool
+Bourbon
+Calvados
+Campari
+Caipirinha
+Cafea cu lapte
+Cafea turcească
+Cafea la ibric
+Cafea filtru
+Cafea irlandeză
+Ceai de mentă
+Ceai de mușețel
+Ceai de tei
+Ceai de fructe
+Ceai rece
+Ceai de măceșe
+Ceai matcha
+Matcha
+Chai
+Cidru de mere
+Cola
+Cosmopolitan
+Cuba libre
+Daiquiri
+Eggnog
+Fernet
+Frappé de cafea
+Grog
+Hidromel
+Mied
+Ice tea
+Jagermeister
+Kvas
+Kir
+Lapte de migdale
+Lapte de ovăz
+Lapte de soia
+Lapte de cocos
+Lapte cu cacao
+Cacao
+Limoncello
+Mai Tai
+Margarita
+Mead
+Mescal
+Mezcal
+Must de struguri
+Negroni
+Ouzo
+Pastis
+Piña colada
+Pina colada
+Porto
+Punch
+Rakia
+Ratafia
+Raki
+Rachiu de prune
+Rose
+Rosé
+Sake cald
+Schnapps
+Sherry
+Slibovitz
+Spumant
+Șpriț
+Stout
+Suc de mere
+Suc natural
+Suc de roșii
+Suc de morcovi
+Socată de casă
+Soju
+Tonic
+Țuică de prune
+Vermut
+Vin alb
+Vin roșu
+Vin rose
+Vin spumant
+Vinars
+Vișinată de casă
+Whiskey
+Zmeurată
+Cireșată
+Caisată
+Nucată
+Pălincă de pere
+Horinca
+Kefir de fructe
+Lassi
+Sbiten
+Bubble tea
+Frappuccino
+Flat white
+Cortado
+Ristretto
+Lungo
+Cafea decofeinizată
+Cappuccino rece
+Limonadă cu mentă
+Fresh
+Fresh de portocale
+Băutură energizantă
+Băutură izotonică
+Red Bull
+Pepsi Cola
+Coca Cola
+Schweppes
+Mirinda
+Brifcor
+Cico

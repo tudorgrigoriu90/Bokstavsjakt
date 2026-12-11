@@ -276,3 +276,34 @@ describe('Romanian animals and plants from Wikidata (BJ-423)', () => {
     expect(isKnownWord('ro', 'fagel', 'Gallus lafayetii')).toBe(false);
   });
 });
+
+describe('fuller hand-made everyday lists (BJ-424)', () => {
+  it.each([
+    ['ro', 'krydda', 'Wasabi'],
+    ['ro', 'gronsak', 'Gogoșar'],
+    ['ro', 'frukt', 'Coarnă'],
+    ['ro', 'blomma', 'Stânjenel'],
+    ['ro', 'trad', 'Jneapăn'],
+    ['ro', 'dryck', 'Vinars'],
+    ['ro', 'instrument', 'Tulnic'],
+    ['ro', 'fordon', 'Mocăniță'],
+    ['ro', 'klader', 'Cojocel'],
+    ['ro', 'kroppsdel', 'Omoplat'],
+    ['sv', 'krydda', 'Svartkummin'],
+    ['sv', 'gronsak', 'Romanesco'],
+    ['sv', 'frukt', 'Morell'],
+    ['sv', 'dryck', 'Portvin'],
+    ['sv', 'instrument', 'Vevlira'],
+    ['sv', 'fordon', 'Sparkstötting'],
+    ['sv', 'klader', 'Lusekofta'],
+    ['sv', 'kroppsdel', 'Skulderblad'],
+  ] as const)('%s/%s knows %s', (lang, dict, word) => {
+    expect(isKnownWord(lang, dict, word)).toBe(true);
+  });
+
+  it('leaves out words that are not in the category', () => {
+    expect(isKnownWord('ro', 'frukt', 'Ciocolată')).toBe(false);
+    expect(isKnownWord('sv', 'fordon', 'Motorsåg')).toBe(false);
+    expect(getDictionary('ro', 'klader').entries.length).toBeGreaterThan(180);
+  });
+});

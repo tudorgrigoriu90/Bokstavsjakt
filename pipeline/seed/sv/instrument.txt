@@ -100,3 +100,66 @@ Bandoneon
 Concertina
 Sousafon
 Flygelhorn
+Altsaxofon
+Barytonsaxofon
+Tenorsaxofon
+Sopransaxofon
+Basklarinett
+Kontrafagott
+Piccolaflöjt
+Piccola
+Altflöjt
+Blockflöjter
+Bjällror
+Bjällra
+Bongos
+Claves
+Congas
+Cowbell
+Djembetrumma
+Dulcimer
+Elpiano
+Elorgel
+Euphonium
+Hammondorgel
+Handklocka
+Hackbräda
+Klavikord
+Kyrkklocka
+Lergök
+Lira
+Mellotron
+Munharpa
+Oud
+Pedal steel
+Positiv
+Positivorgel
+Rasselägg
+Spelpipa
+Speldosa
+Steel guitar
+Tamburin
+Tamtam
+Timpani
+Tolvsträngad gitarr
+Trummaskin
+Tvärpipa
+Vevlira
+Vibraslap
+Viola
+Viola da gamba
+Violoncell
+Visselpipa
+Vissla
+Ståbas
+Gamba
+Erhu
+Duduk
+Hang
+Handpan
+Kora
+Sarod
+Shakuhachi
+Tin whistle
+Ackordion
+Durspel

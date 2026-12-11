@@ -97,3 +97,99 @@ Likör
 Snaps
 Glühwein
 Sangria
+Absint
+Amaretto
+Aperol spritz
+Armagnac
+Bärs
+Bloody Mary
+Blandsaft
+Bourbon
+Brandy
+Café au lait
+Calvados
+Campari
+Caipirinha
+Cava
+Cortado
+Cosmopolitan
+Cuba libre
+Daiquiri
+Drickyoghurt
+Eggnog
+Flat white
+Fruktjuice
+Gin och tonic
+Grogg
+Hallonsaft
+Hjortronlikör
+Irish coffee
+Ingefärsshot
+Jägermeister
+Kakaodryck
+Kaffe latte
+Kallbrygg
+Kir
+Lager
+IPA
+Ale
+Porter
+Stout
+Pilsner
+Veteöl
+Lingonsaft
+Limoncello
+Margarita
+Martini
+Mojito
+Mjölkdrink
+Mocktail
+Negroni
+Ouzo
+Pastis
+Piña colada
+Portvin
+Prosecco
+Ramlösa
+Loka
+Rabarbersaft
+Rom och cola
+Ristretto
+Rosé
+Sherry
+Slush
+Spritz
+Starköl
+Tranbärsjuice
+Vermouth
+Vichyvatten
+Vinbärssaft
+Vitt te
+Whiskey
+Fanta
+Sprite
+Coca-Cola
+Pepsi
+Zingo
+Loranga
+Champis
+Festis
+Proviva
+Lättmjölk
+Mellanmjölk
+Standardmjölk
+Varm mjölk
+Kaffe med mjölk
+Te med honung
+Snaps
+Grappa
+Mezcal
+Rakı
+Kahlúa
+Baileys
+Cointreau
+Pimm's
+Fernet
+Bäsk
+Kryddat brännvin
+Glögg utan alkohol

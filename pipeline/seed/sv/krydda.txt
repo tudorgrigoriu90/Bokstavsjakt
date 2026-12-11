@@ -74,3 +74,55 @@ Isop
 Kyndel
 Kvanne
 Ramslök
+Ajowan
+Asafoetida
+Berbere
+Chilipulver
+Currypulver
+Dukkah
+Fleur de sel
+Galangal
+Grillkrydda
+Gurkört
+Harissa
+Herbes de Provence
+Kaffirlimeblad
+Kryddsalt
+Lagerbärsblad
+Libbstickerot
+Majoran
+Nigella
+Svartkummin
+Paprika
+Rökt paprika
+Sichuanpeppar
+Grönpeppar
+Långpeppar
+Rosmarinsalt
+Sambal oelek
+Sojasås
+Shichimi
+Tabasco
+Timjansalt
+Torkad persilja
+Vaniljsocker
+Vaniljstång
+Vinäger
+Ättika
+Citronpeppar
+Citronskal
+Apelsinskal
+Pomeransskal
+Pomerans
+Kanelstång
+Malen kanel
+Kardemummakärnor
+Malen ingefära
+Senapspulver
+Persiljeblad
+Libbstickablad
+Dragonvinäger
+Melissa
+Citronverbena
+Mynta
+Kryddkrasse

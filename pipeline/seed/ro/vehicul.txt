@@ -85,3 +85,109 @@ Vapor
 Velier
 Șalupă
 Șlep
+Aerostat
+Aeroglisor
+ATV
+Autobasculantă
+Autobuz electric
+Autocamion
+Autogunoiera
+Autoutilitară
+Avion de linie
+Avion cu reacție
+Avion de vânătoare
+Balon cu aer cald
+Barjă
+Bărcuță
+Bicicletă de munte
+Bicicletă tandem
+Biplan
+Brișcă
+Buggy
+Cabrio
+Cabriolet
+Camion de pompieri
+Camion frigorific
+Car
+Car alegoric
+Caravan
+Caravelă
+Cart
+Kart
+Căruț
+Corabie
+Corvetă
+Coupe
+Distrugător
+Docar
+Dragă
+Drezină
+Dronă
+Elicopter militar
+Fiacru
+Gunoieră
+Hidrobicicletă
+Hummer
+Iolă
+Jeep militar
+Landou
+Macara
+Mașină de curse
+Mașină electrică
+Mașină de teren
+Mașină sport
+Microbuz școlar
+Minibus
+Mocăniță
+Monociclu
+Moped
+Motocicletă de curse
+Motoscuter
+Navă de croazieră
+Navă spațială
+Pick-up
+Petrolier
+Pluta
+Rachetă spațială
+Role
+Roabă
+Saniuță
+Sanie cu câini
+Scuter electric
+Skateboard electric
+Stivuitor
+SUV
+Șaretă
+Tandem
+Telegondolă
+Teleferic
+Tir frigorific
+Transatlantic
+Trăsură
+Tren de marfă
+Tren de persoane
+Tricicletă
+Trotinetă cu motor
+Velocipede
+Velociped
+Vapor cu aburi
+Zepelin
+Yacht
+Sanie trasă de cai
+Camion de gunoi
+Automobil
+Autovehicul
+Bolid
+Berlină
+Break
+Limuzina
+Tir
+Remorcher
+Trauler
+Ferry
+Hidroglisor
+Șalupă de salvare
+Barcă cu motor
+Barcă cu vele
+Barcă pneumatică
+Bac

@@ -85,3 +85,72 @@ Krasse
 Bambuskott
 Böngroddar
 Mungböna
+Alfalfa
+Bambuskott
+Bladselleri
+Broccolini
+Cikoria
+Collard
+Daikon
+Eskarol
+Frisésallad
+Gröna bönor
+Vaxbönor
+Brytbönor
+Haricot vert
+Gröna ärtor
+Hjärtsallad
+Jordnötter
+Lollo rosso
+Mâchesallad
+Machesallad
+Majrovor
+Majskolv
+Morötter
+Paprikor
+Pumpor
+Purjo
+Radicchio
+Romanesco
+Rädisor
+Salladskål
+Selleristjälk
+Sockermajs
+Sötlök
+Silverlök
+Tomater
+Vattenkastanj
+Vitlöksklyfta
+Gurkor
+Potäter
+Pärer
+Jordpäron
+Färskpotatis
+Mandelpotatis
+Bönskott
+Sojabönor
+Svarta bönor
+Vita bönor
+Röda linser
+Gröna linser
+Belugalinser
+Kronärtskockor
+Portabello
+Shiitake
+Ostronskivling
+Sallat
+Spenatblad
+Babyspenat
+Grönsallat
+Rödbetor
+Kålrötter
+Palsternackor
+Rova
+Ärtskott
+Nässla
+Kirskål
+Groddar
+Chilipeppar
+Jalapeño
+Habanero
+Spetspaprika
