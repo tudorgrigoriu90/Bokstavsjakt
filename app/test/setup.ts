@@ -36,6 +36,18 @@ jest.mock('expo-file-system', () => {
   }
   return { File, Paths: { cache: { uri: 'file:///cache' } } };
 });
+// Native Google sign-in (BJ-450): the native module is absent in Jest.
+jest.mock('@react-native-google-signin/google-signin', () => ({
+  GoogleSignin: {
+    configure: jest.fn(),
+    hasPlayServices: jest.fn(async () => true),
+    signIn: jest.fn(async () => ({ type: 'cancelled', data: null })),
+    signOut: jest.fn(async () => null),
+  },
+  isErrorWithCode: (e: unknown) => typeof (e as { code?: unknown })?.code === 'string',
+  statusCodes: { SIGN_IN_CANCELLED: 'SIGN_IN_CANCELLED', IN_PROGRESS: 'IN_PROGRESS' },
+}));
+
 jest.mock('expo-sharing', () => ({
   shareAsync: jest.fn(async () => undefined),
   isAvailableAsync: jest.fn(async () => true),

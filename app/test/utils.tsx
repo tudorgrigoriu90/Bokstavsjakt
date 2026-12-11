@@ -65,6 +65,7 @@ export interface FakeSupabase {
     linkIdentity: jest.Mock;
     signInWithOAuth: jest.Mock;
     exchangeCodeForSession: jest.Mock;
+    signInWithIdToken: jest.Mock;
     onAuthStateChange: jest.Mock;
   };
   /** Emits an auth event to the `onAuthStateChange` listeners (BJ-398). */
@@ -123,6 +124,10 @@ export function fakeSupabase(
       error: null,
     })),
     exchangeCodeForSession: jest.fn(async () => ({
+      data: { session: { user }, user },
+      error: null,
+    })),
+    signInWithIdToken: jest.fn(async () => ({
       data: { session: { user }, user },
       error: null,
     })),

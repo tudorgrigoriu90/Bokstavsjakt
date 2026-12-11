@@ -10,6 +10,7 @@ import {
   authRedirect,
   completeGoogleAuth,
   isGoogleLinked,
+  nativeGoogleAuth,
   startGoogleLink,
   startGoogleSignIn,
 } from './googleAccount';
@@ -181,6 +182,83 @@ describe('GoogleAccountSection (BJ-137)', () => {
     await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
     await waitFor(() =>
       expect(useToasts.getState().current?.text).toBe('Ingen anslutning. Vi försöker igen…'),
+    );
+  });
+});
+
+describe('native Google sign-in on Android (BJ-450)', () => {
+  it('links the ID token to the current player', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    useSession.setState({ status: 'ready', userId: TEST_USER_ID, profile: testProfile() });
+    await expect(nativeGoogleAuth('link', async () => 'tok')).resolves.toBe('linked');
+    expect(fake.auth.linkIdentity).toHaveBeenCalledWith({ provider: 'google', token: 'tok' });
+  });
+
+  it('a closed picker is cancelled and nothing is sent', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    await expect(nativeGoogleAuth('link', async () => null)).resolves.toBe('cancelled');
+    await expect(nativeGoogleAuth('signIn', async () => null)).resolves.toBe('cancelled');
+    expect(fake.auth.linkIdentity).not.toHaveBeenCalled();
+  });
+
+  it('a Google account of another player is reported, other errors fail', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    fake.auth.linkIdentity.mockResolvedValueOnce({
+      data: null,
+      error: { code: 'identity_already_exists' },
+    });
+    await expect(nativeGoogleAuth('link', async () => 'tok')).resolves.toBe('alreadyLinked');
+    fake.auth.linkIdentity.mockResolvedValueOnce({ data: null, error: { message: 'x' } });
+    await expect(nativeGoogleAuth('link', async () => 'tok')).resolves.toBe('failed');
+  });
+
+  it('signs in with the ID token and switches to that player', async () => {
+    const fake = fakeSupabase(
+      { ensure_profile: () => testProfile({ userId: OTHER, nickname: 'Länkad' }) },
+      { session: true },
+    );
+    useSession.setState({ status: 'ready', userId: TEST_USER_ID, profile: testProfile() });
+    fake.auth.signInWithIdToken.mockImplementation(async () => ({
+      data: { session: { user: { id: OTHER } }, user: { id: OTHER } },
+      error: null,
+    }));
+    await expect(nativeGoogleAuth('signIn', async () => 'tok')).resolves.toBe('signedIn');
+    expect(fake.auth.signInWithIdToken).toHaveBeenCalledWith({ provider: 'google', token: 'tok' });
+  });
+
+  it('a refused sign-in fails', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    fake.auth.signInWithIdToken.mockImplementation(async () => ({
+      data: { session: null, user: null },
+      error: { message: 'bad token' },
+    }));
+    await expect(nativeGoogleAuth('signIn', async () => 'tok')).resolves.toBe('failed');
+  });
+
+  it('the Settings buttons use the native picker and show the result', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    useSession.setState({ status: 'ready', userId: TEST_USER_ID, profile: testProfile() });
+    const idToken = jest.fn(async () => 'tok');
+    await render(<GoogleAccountSection idToken={idToken} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
+    await waitFor(() =>
+      expect(useToasts.getState().current?.text).toBe('Google-kontot är kopplat.'),
+    );
+    expect(fake.auth.linkIdentity).toHaveBeenCalledWith({ provider: 'google', token: 'tok' });
+    expect(await screen.findByText('Kopplat till Google ✓')).toBeOnTheScreen();
+  });
+
+  it('a native failure is shown as an error toast', async () => {
+    fakeSupabase({}, { session: true });
+    const idToken = jest.fn(async () => {
+      throw new Error('PLAY_SERVICES_NOT_AVAILABLE');
+    });
+    await render(<GoogleAccountSection idToken={idToken} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
+    await waitFor(() =>
+      expect(useToasts.getState().current?.text).toBe(
+        'Det gick inte att ansluta till Google. Försök igen.',
+      ),
     );
   });
 });

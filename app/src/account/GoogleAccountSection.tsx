@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { toApiError } from '@/api/errors';
 import { getSupabase } from '@/api/supabase';
@@ -12,15 +12,30 @@ import { errorMessage, useT } from '@/i18n';
 import { useSession } from '@/stores/session';
 import { useTheme } from '@/theme/useTheme';
 
-import { isGoogleLinked, startGoogleLink, startGoogleSignIn, type OpenUrl } from './googleAccount';
+import {
+  isGoogleLinked,
+  nativeGoogleAuth,
+  startGoogleLink,
+  startGoogleSignIn,
+  RESULT_TONE,
+  type GoogleAuthResult,
+  type OpenUrl,
+} from './googleAccount';
+import { googleIdToken, type GetIdToken } from './nativeGoogle';
 
 export interface GoogleAccountSectionProps {
   /** Test hook; the default opens the system browser. */
   openUrl?: OpenUrl;
+  /** Android's account picker (BJ-450); `null` uses the browser round trip (web, iOS). */
+  idToken?: GetIdToken | null;
 }
 
 /** Settings → Konto (BJ-137): link Google, or sign in with a linked Google account. */
-export function GoogleAccountSection({ openUrl }: GoogleAccountSectionProps) {
+export function GoogleAccountSection({
+  openUrl,
+  /* istanbul ignore next -- the platform default; tests pass the picker explicitly */
+  idToken = Platform.OS === 'android' ? googleIdToken : null,
+}: GoogleAccountSectionProps) {
   const t = useT();
   const { spacing } = useTheme();
   const userId = useSession((s) => s.userId);
@@ -40,10 +55,16 @@ export function GoogleAccountSection({ openUrl }: GoogleAccountSectionProps) {
     };
   }, [userId]);
 
-  const run = async (start: (open?: OpenUrl) => Promise<void>) => {
+  const run = async (start: (open?: OpenUrl) => Promise<void>, mode: 'link' | 'signIn') => {
     setBusy(true);
     try {
-      await start(openUrl);
+      if (!idToken) {
+        await start(openUrl);
+        return;
+      }
+      const result = await nativeGoogleAuth(mode, idToken).catch((): GoogleAuthResult => 'failed');
+      showToast(t(`account.result.${result}`), RESULT_TONE[result]);
+      if (result === 'linked') setLinked(true);
     } catch (err) {
       showToast(errorMessage(t, toApiError(err).code), 'error');
     } finally {
@@ -67,7 +88,7 @@ export function GoogleAccountSection({ openUrl }: GoogleAccountSectionProps) {
             <Button
               label={t('account.link')}
               loading={busy}
-              onPress={() => void run(startGoogleLink)}
+              onPress={() => void run(startGoogleLink, 'link')}
             />
             <Button
               variant="secondary"
@@ -95,7 +116,7 @@ export function GoogleAccountSection({ openUrl }: GoogleAccountSectionProps) {
               label={t('account.signInConfirm')}
               onPress={() => {
                 setConfirm(false);
-                void run(startGoogleSignIn);
+                void run(startGoogleSignIn, 'signIn');
               }}
             />
           </>

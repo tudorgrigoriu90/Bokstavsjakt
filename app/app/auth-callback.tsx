@@ -2,18 +2,10 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { ActivityIndicator } from 'react-native';
 
-import { completeGoogleAuth, type GoogleAuthResult } from '@/account/googleAccount';
+import { completeGoogleAuth, RESULT_TONE, type GoogleAuthResult } from '@/account/googleAccount';
 import { StateScreen } from '@/components/StateScreen';
 import { showToast } from '@/components/Toast';
 import { useT } from '@/i18n';
-
-const TONE: Record<GoogleAuthResult, 'success' | 'info' | 'error'> = {
-  linked: 'success',
-  signedIn: 'success',
-  cancelled: 'info',
-  alreadyLinked: 'error',
-  failed: 'error',
-};
 
 /** Google sends the player back here after linking or signing in (BJ-137). */
 export default function AuthCallbackRoute() {
@@ -31,7 +23,7 @@ export default function AuthCallbackRoute() {
     })
       .catch((): GoogleAuthResult => 'failed')
       .then((result) => {
-        showToast(t(`account.result.${result}`), TONE[result]);
+        showToast(t(`account.result.${result}`), RESULT_TONE[result]);
         router.replace('/settings');
       });
   }, [params.code, params.error, params.error_code, t]);

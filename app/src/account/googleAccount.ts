@@ -18,6 +18,8 @@ import { resetSession, useSession } from '../stores/session';
  * Google provider, manual linking and this redirect URL enabled (OQ-73).
  * The browser game cannot open `kubi://`, so on the web the round trip returns to
  * `<origin><baseUrl>/auth-callback/` in the same tab (BJ-448); that URL is allowed in Supabase too.
+ * On Android the system account picker returns a Google ID token instead (BJ-450,
+ * `nativeGoogleAuth`), so the consent screen names Kubi rather than the Supabase address.
  */
 export const AUTH_REDIRECT = 'kubi://auth-callback';
 
@@ -88,6 +90,15 @@ export function startGoogleSignIn(
 
 export type GoogleAuthResult = 'linked' | 'signedIn' | 'cancelled' | 'alreadyLinked' | 'failed';
 
+/** Toast tone for each outcome (`account.result.*`). */
+export const RESULT_TONE: Record<GoogleAuthResult, 'success' | 'info' | 'error'> = {
+  linked: 'success',
+  signedIn: 'success',
+  cancelled: 'info',
+  alreadyLinked: 'error',
+  failed: 'error',
+};
+
 export interface AuthCallbackParams {
   code?: string;
   error?: string;
@@ -106,12 +117,11 @@ export async function completeGoogleAuth(params: AuthCallbackParams): Promise<Go
   if (params.error || !params.code) return 'failed';
 
   const { data, error } = await getSupabase().auth.exchangeCodeForSession(params.code);
-  if (error) {
-    return (error as { code?: string }).code === 'identity_already_exists'
-      ? 'alreadyLinked'
-      : 'failed';
-  }
-  const userId = data.session?.user.id;
+  if (error) return failure(error);
+  return switchTo(data.session?.user.id);
+}
+
+async function switchTo(userId: string | undefined): Promise<GoogleAuthResult> {
   if (!userId) return 'failed';
   if (userId === useSession.getState().userId) return 'linked';
 
@@ -119,4 +129,26 @@ export async function completeGoogleAuth(params: AuthCallbackParams): Promise<Go
   resetSession();
   await useSession.getState().bootstrap();
   return 'signedIn';
+}
+
+const failure = (error: unknown): GoogleAuthResult =>
+  (error as { code?: string }).code === 'identity_already_exists' ? 'alreadyLinked' : 'failed';
+
+/**
+ * Native Android flow (BJ-450): links the Google ID token to the current player, or signs in as
+ * the player it belongs to. Same outcomes as the browser round trip.
+ */
+export async function nativeGoogleAuth(
+  mode: 'link' | 'signIn',
+  getIdToken: () => Promise<string | null>,
+): Promise<GoogleAuthResult> {
+  const token = await getIdToken();
+  if (!token) return 'cancelled';
+  const auth = getSupabase().auth;
+  if (mode === 'link') {
+    const { error } = await auth.linkIdentity({ provider: 'google', token });
+    return error ? failure(error) : 'linked';
+  }
+  const { data, error } = await auth.signInWithIdToken({ provider: 'google', token });
+  return error ? failure(error) : switchTo(data.session?.user.id);
 }
