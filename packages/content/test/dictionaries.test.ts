@@ -117,6 +117,30 @@ describe('Romanian first names are modern (BJ-365)', () => {
   });
 });
 
+describe('Swedish nature from Dyntaxa (BJ-421)', () => {
+  it.each([
+    ['fagel', 'tordmule'],
+    ['fagel', 'blåmes'],
+    ['fisk', 'gädda'],
+    ['insekt', 'citronfjäril'],
+    ['djur', 'älg'],
+    ['djur', 'räv'],
+    ['vaxt', 'maskros'],
+    ['vaxt', 'grässyra'],
+    ['svamp', 'kantarell'],
+    ['svamp', 'älghornslav'],
+  ] as const)('%s knows %s', (dict, word) => {
+    expect(isKnownWord('sv', dict, word)).toBe(true);
+  });
+
+  it('covers the Swedish species, not only the first hand-made lists', () => {
+    expect(getDictionary('sv', 'djur').entries.length).toBeGreaterThan(13000);
+    expect(getDictionary('sv', 'vaxt').entries.length).toBeGreaterThan(11000);
+    expect(getDictionary('sv', 'svamp').entries.length).toBeGreaterThan(6000);
+    expect(isKnownWord('sv', 'fagel', 'svangås x kanadagås')).toBe(false);
+  });
+});
+
 describe('Swedish occupations from ESCO (BJ-420)', () => {
   it.each([
     'läkare',

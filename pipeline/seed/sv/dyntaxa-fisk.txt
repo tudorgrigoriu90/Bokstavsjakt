@@ -1,0 +1,411 @@
+# Svenska namn på fiskar (Actinopterygii, Chondrichthyes, rundmunnar) ur Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken),
+# CC0, via Catalogue of Life ChecklistBank dataset 2041 (version 2026-12-06), hämtat 2026-12-11.
+# API: api.checklistbank.org/dataset/2041/vernacular (språk swe) och /nameusage/search
+# (status accepted, för klassificeringen). Regel (BJ-421): rang art eller släkte, högst 3 ord och
+# 40 tecken, utan hybrider (x, ×), alternativ (/), raser, förkortningar, siffror och parenteser.
+Jeffreys smörbult
+Olfers silveryxa
+Pekingormhuvudfisk
+abborre
+afrikansk vandrarmal
+afrikanska ormhuvudsfiskar
+amerikansk bäckröding
+amerikansk rödfensbarb
+amerikansk stör
+amerikansk ål
+amursömnfisk
+ansjovis
+asiatiska ormhuvudsfiskar
+asp
+asp [fisken]
+atlantisk stör
+atlantstör
+auxid
+bandslätting
+benlöja
+berggylta
+bergsimpa
+bergskädda
+bergstubb
+bergtunga
+birkelånga
+bitterling
+björkna
+blaggarnsrocka
+bleka
+blomrocka
+blå havskatt
+blågylta
+blåhaj
+blåkäft
+blåkäxa
+blåstråle
+blåvitling
+bonit
+bonito
+bracknors
+brackskäggsmörbult
+braxen
+bredsik
+brisling
+brugd
+brun dvärgmal
+brunsnultra
+buffelfisk
+bäckröding
+bäckspigg
+bäcköring
+coho-lax
+dammruda
+doktorsfisk
+donaulax
+dvärgsimpa
+dvärgstubb
+dystubb
+elritsa
+engelsk svartfisk
+europeisk stör
+faren
+femtömmad skärlånga
+fengömmare
+fenknot
+fjällbrosme
+fjällkarp
+fjällröding
+flodbarb
+fläckig filfisk
+fläckig havskatt
+fläckig sjökock
+fläckpagell
+fläckrocka
+fyrtömmad skärlånga
+färna
+glansfisk
+glasbult
+glasvar
+glatthaj
+groplöja
+gräskarp
+grässnultra
+grå tryckarfisk
+gråhaj
+gråsej
+grön blåsfisk
+grön solabborre
+grönling
+guldfisk
+guldlax
+guldmakrill
+guldmulte
+guldsparid
+gullspångslax
+gulstrimmig barb
+gulstrimmig mulle
+gulstrimmig mullus
+guppy
+gädda
+gärs
+gökrocka
+gös
+halvulk
+hammarhaj
+hammerhaj
+havsabborre
+havsbraxen
+havsgädda
+havsgös
+havskatt
+havsmus
+havsruda
+havstobis
+havsängel
+havsål
+havsöring
+helgeflundra
+horngädda
+hornsimpa
+hundlax
+hus
+hälleflundra
+håbrand
+hågäl
+håkäring
+håkäringar
+id
+indianlax
+insjööring
+japansk lax
+japansk ål
+junkergirella
+kalikoabborre
+kanadaröding
+karp
+karussa
+keta
+kinesisk väderfisk
+klarbult
+klorocka
+klumpfisk
+klykskrabb
+knaggrocka
+knorrhane
+knot
+knölskallelöja
+koi
+kolja
+kolmule
+korallmal
+kortnosad sjöhäst
+krumnosig havsnål
+kummel
+kungslax
+kusttobis
+lake
+lavaretsik
+lax
+laxsill
+laxtobis
+laxöring
+lerskädda
+lerstubb
+lodda
+lotsfisk
+lubb
+lyrtorsk
+läderkarp
+långa
+långnosad sjöhäst
+långstjärtad havskatt
+löja
+majfisk
+makrill
+makrillgädda
+mal
+marmorkarp
+marulk
+medusafisk
+mindre fjärsing
+mindre havsnål
+mindre hälleflundra
+mindre kantnål
+mindre kungsfisk
+mindre laxtobis
+mindre prickfisk
+muksun
+mulle
+mummichog
+mört
+nissöga
+nordfierasfer
+nordisk beryx
+nordlig hundhaj
+nordlig ormhuvudfisk
+nordlig ormhuvudsfisk
+nordlig prickfisk
+nordlig skärlånga
+nors
+näbbgädda
+näbbrocka
+nätmönstrad sjökock
+oblada
+omul
+oscar
+ostatlantisk sågfisk
+ostrimmig pelamid
+oxsimpa
+oxögonfisk
+paddfisk
+paddtorsk
+paddulk
+pagell
+parfläckig rocka
+peledsik
+pigghaj
+piggvar
+pirapitinga
+pirål
+plogjärnsrocka
+prickig dvärgmal
+prästfisk
+puckellax
+pärlemorfisk
+påfågelciklid
+racer-smörbult
+racersmörbult
+radkarp
+randig sjökock
+regnbåge
+remora
+ringbuk
+ruda
+rundrocka
+ryggstrimmig pelamid
+rysk simpa
+rysk stör
+rävhaj
+röd tandbraxen
+rödfenad elritsa
+röding
+rödingar
+rödknot
+rödlax
+rödmulle
+rödnäbba
+rödpagell
+rödspotta
+rödspätta
+rödtunga
+rötsimpa
+salpa
+sandkrypare
+sandskädda
+sandsmörbult
+sandstubb
+sardin
+sarv
+sexbågig kamtandhaj
+sibirisk stör
+sik
+sikar
+siklöja
+sill
+sillhaj
+sillkung
+silverfisk
+silverkarp
+silverlax
+silverpagell
+silverruda
+silvertorsk
+simpstubb
+sjurygg
+sjustrålig smörbult
+sjöruda
+skarpsill
+skoläst
+skrubbskädda
+skyggfisk
+skäggsimpa
+skäggtömmad smörbult
+skärkniv
+skärsnultra
+slampiskare
+slank ålbrosme
+slom
+slät hammarhaj
+slätrocka
+slättobis
+slätvar
+småfjällig skoläst
+småfläckig rödhaj
+småspigg
+småtandad sågfisk
+småtunga
+småvar
+snäppfisk
+solabborre
+spegelkarp
+spetslångebarn
+spetsstjärtad smörbult
+spetsstjärtat långebarn
+spjutrocka
+spätta
+staksill
+stensimpa
+stensnultra
+sterlett
+stingrocka
+stjärnstör
+storfjällig skoläst
+storfläckig rödhaj
+storhuvad karp
+storhuvad smörbult
+storrocka
+storröding
+storspigg
+strimmig havsabborre
+strimmig pelamid
+strimmig röd mullus
+strumpebandsfisk
+strupsnittsöring
+strömming
+stubbkväkare
+stäm
+stör
+större flygfisk
+större havsnål
+större kantnål
+större kungsfisk
+större laxtobis
+större prickfisk
+större ringbuk
+sugfisk
+sugkarp
+surmulet
+svart dvärgmal
+svart smörbult
+svart solabborre
+svartabborre
+svartbuksrocka
+svartfenad havsabborre
+svartfening
+svartfisk
+svartmunnad smörbult
+svartstrimmig kantnål
+sydeuropeisk näsling
+sydlig hundhaj
+sydlig ålbrosme
+sågfenshajar
+taggsimpa
+taggsmörbult
+tandfierasfer
+tejstefisk
+tjockläppad multe
+tobiskung
+torsk
+torsk [fisken]
+trekantshaj
+tretömmad skärlånga
+trubblångebarn
+trubbnosrockor
+trubbstjärtat långebarn
+trynfisk
+trådål
+tunga
+tungevar
+tunnina
+tunnläppad multe
+tvärbandad knot
+tvåfläckig dubbelsugare
+tångringbuk
+tångsnälla
+tångsnärta
+tångspigg
+uer
+vahls ålbrosme
+vassbuk
+vimma
+vit stör
+vit sugkarp
+vitabborre
+vitblecka
+vitfenad sandkrypare
+vitling
+vitrocka
+vrakfisk
+väderfiskar
+väderål
+västlig moskitfisk
+västlig skäggtömmad smörbult
+zebramuräna
+ål
+ålbrosme
+årfenhaj
+öring
+öringabborre
+örnrocka
+östatlantisk sågfisk
+östersjöskrubbskädda
+östlig moskitfisk
+östlig skäggsmörbult
+östlig slampiskare

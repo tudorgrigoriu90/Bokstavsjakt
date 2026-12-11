@@ -1,0 +1,799 @@
+# Svenska namn på fåglar (Aves) ur Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken),
+# CC0, via Catalogue of Life ChecklistBank dataset 2041 (version 2026-12-06), hämtat 2026-12-11.
+# API: api.checklistbank.org/dataset/2041/vernacular (språk swe) och /nameusage/search
+# (status accepted, för klassificeringen). Regel (BJ-421): rang art eller släkte, högst 3 ord och
+# 40 tecken, utan hybrider (x, ×), alternativ (/), raser, förkortningar, siffror och parenteser.
+Karolinasumphöna
+Syke´s sångare
+Wilsonsimsnäppa
+abdimstork
+acrocephalus-sångare
+acrocephalussångare
+aftonfalk
+alexanderparakit
+alfågel
+alförrädare
+alkekung
+alpjärnsparv
+alpkaja
+alpkråka
+alpseglare
+amerikansk beckasin
+amerikansk bläsand
+amerikansk brunand
+amerikansk drillsnäppa
+amerikansk gråtrut
+amerikansk knölsvärta
+amerikansk kopparand
+amerikansk piplärka
+amerikansk rördrom
+amerikansk sjöorre
+amerikansk skrattmås
+amerikansk sothöna
+amerikansk tundrapipare
+amsterdamalbatross
+amurfalk
+amurstare
+antipodalbatross
+asiatisk kalanderlärka
+australisk gravand
+australisk rostand
+azurmes
+bacchushäger
+backsvala
+bahamaand
+bahamasand
+balkanflugsnappare
+balkanhök
+balkanspett
+balkansångare
+baltimoretrupial
+bandhavsörn
+beckasinsnäppor
+beigekindad and
+beigekindad skogstrast
+bergand
+bergfink
+berghöna
+berglärka
+bergortolan
+bergortolansparv
+bergstaigasångare
+bergstajgasångare
+bergsångare
+bergtajgasångare
+berguv
+beringvarfågel
+beringärla
+bivråk
+biätare
+blek tornseglare
+bläsand
+bläsgås
+blå kärrhök
+blågul ara
+blåhake
+blåhäger
+blåhök
+blåkardinal
+blåkindad glansstare
+blåkindad stork
+blåkråka
+blåmes
+blånäktergal
+blåstjärt
+blåtjocknäbb
+blåtrast
+blåvingad årta
+bobolink
+bofink
+brandkronad kungsfågel
+brantagäss
+brednäbbad simsnäppa
+bredstjärtad labb
+brevduva
+brokig kardinal
+bronsibis
+brudand
+brun glada
+brun kärrhök
+brun majna
+brun törnskata
+brunand
+brunglada
+brunhök
+brunmajna
+brunstrupig backsvala
+brunsula
+brunsångare
+brushane
+buffelhuvud
+buskskvätta
+buskskvättor
+busksångare
+buteovråkar
+bändelkorsnäbb
+calidris-vadare
+calidrisvadare
+cettisångare
+chilebläsand
+chileflamingo
+chilensk bläsand
+citronärla
+dalripa
+desertaspetrell
+diamantfasan
+diomedeslira
+djungelhöns
+domherre
+drillsnäppa
+drillsnäppor
+dubbelbeckasin
+duvhök
+dvärgbeckasin
+dvärggransångare
+dvärgkanadagås
+dvärglira
+dvärgmås
+dvärgrördrom
+dvärgskarv
+dvärgsnäppa
+dvärgsnögås
+dvärgsparv
+dvärgspov
+dvärgsävsparv
+dvärgsångare
+dvärguv
+dvärgörn
+ejder
+eksångare
+eleonorafalk
+enkelbeckasin
+ensångare
+entita
+eremitibis
+eremitskogstrast
+europeisk flamingo
+europeisk rostgumpsvala
+falkar
+fasan
+fiskgjuse
+fiskmås
+fisktärna
+fjällabb
+fjällgås
+fjällpipare
+fjällripa
+fjälluggla
+fjällvråk
+flikstrandpipare
+flodsångare
+fläckdrillsnäppa
+fläckskogstrast
+forsrödstjärt
+forsärla
+fregatthavslöpare
+fregattstormsvala
+fältpiplärka
+fältsångare
+garfågel
+glada
+glasögonejder
+glasögonflugsnappare
+glasögonsångare
+gransångare
+gravand
+gräsand
+gräshoppssångare
+gräshoppsångare
+grässångare
+grå flugsnappare
+grå lira
+grågam
+grågås
+gråhakedopping
+gråhuvad rostand
+gråhuvad sparv
+gråhäger
+gråkindad skogstrast
+grålira
+gråryggad sottärna
+gråsiska
+gråsparv
+gråspett
+gråtrut
+grön biätare
+grönfink
+gröngöling
+gröngölingar
+grönhäger
+grönryggad häger
+grönryggig häger
+grönsiska
+grönspettar
+grönsångare
+gulbrynad sparv
+gulbröstad snäppa
+guldfasan
+gulgrå sparv
+gulgumpad skogssångare
+gulhämpling
+gulkindad kricka
+gulnäbbad kricka
+gulnäbbad lira
+gulnäbbad regngök
+gulsparv
+gulsångare
+gulärla
+gyllensparv
+gåsgam
+gök
+göktyta
+halsbandsflugsnappare
+halsbandsparakit
+halsbandsstenknäck
+havslöpare
+havssula
+havstrut
+havsörn
+havsörnar
+herdesångare
+hispaniolakorsnäbb
+hornuggla
+hudsonspov
+hus-swala
+huskråka
+hussvala
+häcksparv
+häger
+hämpling
+härmsångare
+höglandssnäppa
+hökar
+höksångare
+hökuggla
+hökörn
+iberisk gransångare
+indigofink
+intermediär stjärtmes
+isabellastenskvätta
+isabellatörnskata
+islandsknipa
+islom
+ismås
+jaktfalk
+japansk vaktel
+jorduggla
+jungfrutrana
+järnsparv
+jättehavsörn
+kafferseglare
+kaja
+kalanderlärka
+kalkongam
+kalkonkondor
+kamskrake
+kamtjatkapipare
+kanadagås
+kanadatrut
+kanariesiska
+kanelårta
+kapand
+kapverdepetrell
+karibflamingo
+karibisk flamingo
+karolinasumphöna
+kaspisk pipare
+kaspisk trut
+kastanjekricka
+kattuggla
+kaukasisk lundsångare
+kaveldunsångare
+kejsargås
+kejsarörn
+kinesisk majna
+klippduva
+klippkaja
+klippsparv
+klippsvala
+klykstjärtad stormsvala
+knipa
+knipskrake
+knölsvan
+kohäger
+kolymasnäppa
+kopparand
+kopparänder
+kornknarr
+kornsparv
+korp
+korsnäbbar
+kortnäbbad beckasinsnäppa
+korttålärka
+kragtrapp
+kricka
+krushuvad pelikan
+kråka
+kungsfasan
+kungsfiskare
+kungsfågel
+kungsfågelsångare
+kungsörn
+kustlabb
+kustpipare
+kustsnäppa
+kärrhökar
+kärrmes
+kärrsnäppa
+kärrsångare
+kärrtärna
+labb
+ladusvala
+lammgam
+lappmes
+lappsparv
+lapptita
+lappuggla
+lavskrika
+lazulikardinal
+ljungpipare
+locustella-sångare
+locustellasångare
+lundsångare
+lunnefågel
+lärka
+lärkfalk
+långnäbbad beckasinsnäppa
+långnäbbad mås
+långstjärtad rosenfink
+långtåsnäppa
+lövsångare
+macchiasångare
+madeirapetrell
+mandarinand
+mangrovehäger
+masktörnskata
+medelhavsdvärglärka
+medelhavslira
+medelhavslärka
+medelhavstrut
+mellanspett
+messkogssångare
+messångare
+mindre beckasinsnäppa
+mindre bergand
+mindre flamingo
+mindre flugsnappare
+mindre hackspett
+mindre korsnäbb
+mindre lira
+mindre maskstenknäck
+mindre maskvävare
+mindre skrikörn
+mindre sånglärka
+mindre sångsvan
+minervauggla
+moltonisångare
+mongolfink
+mongolpiplärka
+morkulla
+mosnäppa
+mugimakiflugsnappare
+munkparakit
+myrsnäppa
+myrspov
+mästersångare
+mörk sädesärla
+mörkögd junco
+narcissflugsnappare
+natthäger
+nattskärra
+nilgås
+nordlig karminbiätare
+nordlig ljungpipare
+nordsångare
+nunnestenskvätta
+nymfkakadua
+nymfparakit
+näktergal
+nötkråka
+nötskrika
+nötväcka
+oceanlöpare
+oceanstormsvala
+olivsångare
+orientalisk gök
+orientalisk vadarsvala
+orientgrönfink
+orienthussvala
+orientkohäger
+orientpipare
+orientseglare
+orientvadarsvala
+ormvråk
+ormörn
+orre
+ortolansparv
+palmduva
+papegojalka
+paradisgravand
+phylloscopussångare
+pilfink
+pilgrimsfalk
+piparsnäppa
+piplärkor
+polargås
+polyglottsångare
+praktand
+praktejder
+praktfregattfågel
+praktsparv
+provencesångare
+prutgås
+prärielöpare
+präriemås
+präriesimsnäppa
+prärietrana
+pungmes
+purpurglansstare
+purpurhäger
+pärlfnittertrast
+pärluggla
+påvefink
+påvekardinal
+rackelhane
+rackelhöna
+rallhäger
+rapphöna
+ringand
+ringduva
+ringnäbbad mås
+ripor
+rosaryggad pelikan
+rosaryggig pelikan
+rosenfink
+rosenmås
+rosenstare
+rosensångare
+rosentärna
+roskarl
+rostand
+rostgumpad törnskata
+rostgumpsvala
+rostskogstrast
+rostsparv
+rostsångare
+rubinnäktergal
+råka
+röd glada
+röd kardinal
+rödbrun sparv
+rödfalk
+rödglada
+rödgumpad bulbyl
+rödhake
+rödhalsad gås
+rödhalsad snäppa
+rödhuvad dykand
+rödhuvad törnskata
+rödhöna
+rödkindad sparv
+rödnäbbad trut
+rödspov
+rödstjärt
+rödstjärtar
+rödstrupig piplärka
+rödstrupig sångare
+rödsångare
+rödvingad vadarsvala
+rödörad bulbyl
+rördrom
+rörhöna
+rörsångare
+salskrake
+sammetshätta
+sammetspetrell
+sanddvärglärka
+sandlärka
+sandlöpare
+sandsnäppa
+sandtärna
+sardinsk sångare
+savannörn
+saxaulsångare
+scopolilira
+sibirbeckasin
+sibirisk beckasin
+sibirisk hedpiplärka
+sibirisk järnsparv
+sibirisk knölsvärta
+sibirisk lundsångare
+sibirisk piplärka
+sibirisk rosenfink
+sibirisk trast
+sibirisk tundrapipare
+sidensvans
+sidenvägsdvärglärka
+sidenvägslärka
+silkeshäger
+silltrut
+silverfasan
+silvertärna
+simsnäppor
+sjöorrar och svärtor
+sjöorre
+skata
+skatgök
+skedand
+skedsnäppa
+skedstork
+skiffertrut
+skogsduva
+skogsgås
+skogssädgås
+skorstenseglare
+skorstensseglare
+skrattmås
+skrikstrandpipare
+skräntärna
+skäggdopping
+skäggmes
+skäggtärna
+skärfläcka
+skärpiplärka
+skärsnäppa
+slagfalk
+slaguggla
+smalnäbbad mås
+smalnäbbad sammetspetrell
+smalnäbbad simsnäppa
+smutsgam
+smådopping
+småfläckig sumphöna
+smålom
+småskrake
+småsnäppa
+småspov
+småtärna
+snatterand
+snögås
+snösparv
+snötrana
+sommargylling
+sothöna
+sottärna
+sotvingad mås
+spansk sparv
+sparvhök
+sparvuggla
+spetsbergsgås
+spetsstjärtad labb
+spetsstjärtad petrell
+spetsstjärtad snäppa
+spillkråka
+spovsnäppa
+stare
+starrsångare
+steglits
+stenfalk
+stenhöna
+stenknäck
+stenpiplärka
+stenskvätta
+stenskvättor
+stensparv
+stensvala
+stentrast
+stillahavslom
+stjärtand
+stjärtmes
+stor piplärka
+storlabb
+storlom
+stormfågel
+stormsvala
+storparakit
+storskarv
+storskrake
+storspov
+stortrapp
+strandskata
+streptopeliaduvor
+stripgås
+strömand
+strömstare
+stubbstjärtseglare
+styltlöpare
+styltsnäppa
+stäppflyghöna
+stäpphök
+stäpphöna
+stäppsparv
+stäppsångare
+stäppörn
+större beckasinsnäppa
+större flamingo
+större hackspett
+större korsnäbb
+större kustsnäppa
+större lira
+större maskstenknäck
+större piplärka
+större rosenfink
+större skrikörn
+större strandpipare
+större turturduva
+sumpcettia
+sumphöns
+svanar
+svangås
+svart buskskvätta
+svart ibis
+svart rödstjärt
+svart stork
+svart svan
+svartand
+svartbent strandpipare
+svartbulbyl
+svarthakad buskskvätta
+svarthakad sångare
+svarthakedopping
+svarthalsad dopping
+svarthuvad grönfink
+svarthuvad mås
+svarthuvad sparv
+svarthuvad trut
+svarthätta
+svartlärka
+svartmes
+svartnäbbad brunand
+svartnäbbad islom
+svartnäbbad regngök
+svartnäbbad skrattmås
+svartpannad törnskata
+svartryggad rödstjärt
+svartryggig rödstjärt
+svartsparv
+svartstare
+svartstrupig järnsparv
+svarttärna
+svartvingad glada
+svartvingad vadarsvala
+svartvit flugsnappare
+svartvit kråka
+svartvit skogssångare
+svärta
+sydlig ljungpipare
+sydnäktergal
+sydpolslabb
+sylvia-sångare
+sylviasångare
+sädesärla
+sävsparv
+sävsångare
+sånglärka
+sångsparv
+sångsvan
+taggstjärtseglare
+taigabeckasin
+taigablåstjärt
+taigaflugsnappare
+taigagök
+taigasångare
+tajgabeckasin
+tajgablåstjärt
+tajgaflugsnappare
+tajgagök
+tajgasädgås
+tajgasångare
+talgoxe
+tallbit
+tallsparv
+talltita
+tamduva
+tamhöna
+tatarfalk
+tempelsvala
+tibetpipare
+tjockfot
+tjocknäbbad dopping
+tobisgrissla
+tofsbivråk
+tofskarakara
+tofslunne
+tofslunnefågel
+tofslärka
+tofsmes
+tofstita
+toppskarv
+tordmule
+tornfalk
+tornseglare
+tornsvala
+trana
+trastsångare
+tretåig hackspett
+tretåig mås
+tringavadare
+tristanalbatross
+trädgårdssångare
+trädgårdsträdkrypare
+trädkrypare
+trädkryparsläktet
+trädlärka
+trädmås
+trädnäktergal
+trädpiplärka
+träsksångare
+träsktärnor
+tundragås
+tundrapiplärka
+tundrasnäppa
+tundrasparv
+tundrasädgås
+turdustrastar
+turkduva
+turkestandvärglärka
+turkestanlärka
+turkestantörnskata
+turkoskardinal
+turturduva
+tuvsnäppa
+tygeltärna
+törnskata
+törnsångare
+undulat
+vaktel
+vandringsalbatross
+varfågel
+vassångare
+vattenpiplärka
+vattenrall
+vattensångare
+videsparv
+videsångare
+vigg
+vinterhämpling
+vipor
+virginiavaktel
+vit pelikan
+vit stork
+vitgumpad buskskvätta
+vitgumpseglare
+vitgumpsnäppa
+vithövdad havsörn
+vitkindad bulbyl
+vitkindad gås
+vitkindad skogssångare
+vitnackad svärta
+vitnäbbad islom
+vitryggig hackspett
+vitstrupig näktergal
+vittrut
+vitvingad lärka
+vitvingad trut
+vitvingad tärna
+vitögd dykand
+västlig kohäger
+västlig medelhavsstenskvätta
+västlig svarthakad buskskvätta
+wilsonbeckasin
+wilsonsimsnäppa
+ägretthäger
+ängshök
+ängspiplärka
+ängssparv
+ärtsångare
+årta
+ökenlöpare
+ökennattskärra
+ökenpipare
+ökenstenskvätta
+ökensångare
+ökentrumpetare
+örnvråk
+öronskarv
+östlig gulärla
+östlig kronsångare
+östlig lundsångare
+östlig medelhavsstenskvätta

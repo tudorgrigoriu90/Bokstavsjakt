@@ -418,14 +418,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 106
 - **Status:** shipped
 
-### Dictionary sv/djur (v97977e237cb2)
+### Dictionary sv/djur (v195538f5debe)
 
 - **Id:** `dict.sv.djur`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of djur, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 593
+- **Retrieved:** 2026-12-11
+- **Items:** 14012
 - **Status:** shipped
 
 ### Dictionary sv/dryck (v7f804fd331c0)
@@ -498,14 +498,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 53
 - **Status:** shipped
 
-### Dictionary sv/fagel (v76e16cb0d975)
+### Dictionary sv/fagel (vda6a1390fa35)
 
 - **Id:** `dict.sv.fagel`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of fåglar, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 150
+- **Retrieved:** 2026-12-11
+- **Items:** 835
 - **Status:** shipped
 
 ### Dictionary sv/farg (v3cc9162f1ca6)
@@ -518,14 +518,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 100
 - **Status:** shipped
 
-### Dictionary sv/fisk (vd526ce81b20b)
+### Dictionary sv/fisk (vc7f4779340fa)
 
 - **Id:** `dict.sv.fisk`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of fiskar, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 86
+- **Retrieved:** 2026-12-11
+- **Items:** 439
 - **Status:** shipped
 
 ### Dictionary sv/fordon (vb19815fdcce4)
@@ -598,14 +598,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 180
 - **Status:** shipped
 
-### Dictionary sv/insekt (v7d4fdb112a72)
+### Dictionary sv/insekt (v26b4db1e6e61)
 
 - **Id:** `dict.sv.insekt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of insekter, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 87
+- **Retrieved:** 2026-12-11
+- **Items:** 9521
 - **Status:** shipped
 
 ### Dictionary sv/instrument (v06abc538d597)
@@ -738,14 +738,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 922
 - **Status:** shipped
 
-### Dictionary sv/svamp (v7b51f4bf29ce)
+### Dictionary sv/svamp (veac4ba44ab2d)
 
 - **Id:** `dict.sv.svamp`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of svampar och lavar, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 65
+- **Retrieved:** 2026-12-11
+- **Items:** 6195
 - **Status:** shipped
 
 ### Dictionary sv/svensk-artist (ve1c096803c2e)
@@ -828,14 +828,14 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Items:** 160
 - **Status:** shipped
 
-### Dictionary sv/vaxt (veb4281a52bff)
+### Dictionary sv/vaxt (v111e9b261538)
 
 - **Id:** `dict.sv.vaxt`
 - **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
-- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4)
+- **Source:** Bokstavsjakt curated seed lists (authored in pipeline/seed/sv, OQ-4); Dyntaxa, Svensk taxonomisk databas (SLU Artdatabanken), Swedish names of växter, CC0, via ChecklistBank dataset 2041; BJ-421
 - **URL:** n/a
-- **Retrieved:** 2026-12-02
-- **Items:** 508
+- **Retrieved:** 2026-12-11
+- **Items:** 11918
 - **Status:** shipped
 
 ### Dictionary sv/yrke (v1c9fa872dc10)

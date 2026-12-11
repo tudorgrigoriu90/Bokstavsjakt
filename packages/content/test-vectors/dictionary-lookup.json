@@ -69,7 +69,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "GROBLAD",
+      "answer": "GULDLOCKMOSSA",
       "known": true
     },
     {
@@ -104,7 +104,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "knipax",
+      "answer": "ljungpiparex",
       "known": false
     },
     {
@@ -149,7 +149,7 @@
     },
     {
       "dict": "djur",
-      "answer": "spyfluga!",
+      "answer": "svart apollo!",
       "known": true
     },
     {
@@ -174,7 +174,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "Vivel",
+      "answer": "Ädelsköldbagge",
       "known": true
     },
     {
@@ -194,7 +194,7 @@
     },
     {
       "dict": "engelskt-yrke",
-      "answer": "yrsa",
+      "answer": "egelfärgad ekollonvecklare",
       "known": false
     },
     {
@@ -284,7 +284,7 @@
     },
     {
       "dict": "svensk-artist",
-      "answer": "LAKE",
+      "answer": "KUMMEL",
       "known": false
     },
     {
@@ -319,7 +319,7 @@
     },
     {
       "dict": "grundamne",
-      "answer": "strandskata",
+      "answer": "sydlig   husmygga",
       "known": false
     },
     {
@@ -414,7 +414,7 @@
     },
     {
       "dict": "engelsk-kroppsdel",
-      "answer": "Broms",
+      "answer": "Bred tallknoppsvivel",
       "known": false
     },
     {
@@ -449,7 +449,7 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "krokusx",
+      "answer": "kullmaskrosx",
       "known": false
     },
     {
@@ -484,12 +484,12 @@
     },
     {
       "dict": "engelsk-farg",
-      "answer": "ors",
+      "answer": "rickig dvärgmal",
       "known": false
     },
     {
       "dict": "kroppsdel",
-      "answer": "grönfinkx",
+      "answer": "grönspettarx",
       "known": false
     },
     {
@@ -599,7 +599,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "Liljekonvalj",
+      "answer": "Lysfibbla",
       "known": true
     },
     {
@@ -629,12 +629,12 @@
     },
     {
       "dict": "fagel",
-      "answer": "talgoxe",
-      "known": true
+      "answer": "trastsangare",
+      "known": false
     },
     {
       "dict": "fisk",
-      "answer": "Piggvar",
+      "answer": "Remora",
       "known": true
     },
     {
@@ -694,12 +694,12 @@
     },
     {
       "dict": "engelsk-farg",
-      "answer": "Emu",
+      "answer": "Djungelhöns",
       "known": false
     },
     {
       "dict": "fagel",
-      "answer": "DUVA",
+      "answer": "BUSKSKVÄTTA",
       "known": true
     },
     {
@@ -709,7 +709,7 @@
     },
     {
       "dict": "engelsk-mat",
-      "answer": "panterflugsvampx",
+      "answer": "liten stendynlavx",
       "known": false
     },
     {
@@ -739,7 +739,7 @@
     },
     {
       "dict": "stad",
-      "answer": "kanariefagel",
+      "answer": "kyrkogardsmygga",
       "known": false
     },
     {
@@ -789,17 +789,17 @@
     },
     {
       "dict": "hundras",
-      "answer": "aro",
+      "answer": "ofsfibbla",
       "known": false
     },
     {
       "dict": "fagel",
-      "answer": "SÅNGLÄRKA",
+      "answer": "TOFSLUNNE",
       "known": true
     },
     {
       "dict": "fagel",
-      "answer": "amiral",
+      "answer": "allmän   svampslända",
       "known": false
     },
     {
@@ -824,7 +824,7 @@
     },
     {
       "dict": "bakverk",
-      "answer": "BANDICOOT",
+      "answer": "AVLÅNG TRÅGMUSSLA",
       "known": false
     },
     {
@@ -854,17 +854,17 @@
     },
     {
       "dict": "vaxt",
-      "answer": "KIKÄRTA",
+      "answer": "KNÖLBJÖRNBÄR",
       "known": true
     },
     {
       "dict": "fisk",
-      "answer": "GULDFISK",
+      "answer": "DYSTUBB",
       "known": true
     },
     {
       "dict": "djur",
-      "answer": "neontetra",
+      "answer": "psiaftonfly",
       "known": true
     },
     {
@@ -914,7 +914,7 @@
     },
     {
       "dict": "engelsk-kroppsdel",
-      "answer": "SKÖLDPADDA",
+      "answer": "STRIMSPORRERAGGVIVEL",
       "known": false
     },
     {
@@ -949,7 +949,7 @@
     },
     {
       "dict": "svensk-artist",
-      "answer": "sköldlus",
+      "answer": "strätteblomvecklare",
       "known": false
     },
     {
@@ -994,7 +994,7 @@
     },
     {
       "dict": "klader",
-      "answer": "mangostan",
+      "answer": "nålskära",
       "known": false
     },
     {
@@ -1004,12 +1004,12 @@
     },
     {
       "dict": "svensk-artist",
-      "answer": "KOI",
+      "answer": "INSJÖÖRING",
       "known": false
     },
     {
       "dict": "vaxt",
-      "answer": "en isop",
+      "answer": "en jordgalla",
       "known": true
     },
     {
@@ -1024,7 +1024,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "LÖMSK FLUGSVAMP",
+      "answer": "JUDASÖRA",
       "known": false
     },
     {
@@ -1054,7 +1054,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "  majs  ",
+      "answer": "  nesealånke  ",
       "known": true
     },
     {
@@ -1069,7 +1069,7 @@
     },
     {
       "dict": "dryck",
-      "answer": "Hornsimpa",
+      "answer": "Havsgädda",
       "known": false
     },
     {
@@ -1094,12 +1094,12 @@
     },
     {
       "dict": "kroppsdel",
-      "answer": "venusflugfälla",
+      "answer": "vass   krattfibbla",
       "known": false
     },
     {
       "dict": "huvudstad",
-      "answer": "Fnöskticka",
+      "answer": "Fingerlav",
       "known": false
     },
     {
@@ -1139,7 +1139,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "en ollonborre",
+      "answer": "en rörflensgräsmal",
       "known": true
     },
     {
@@ -1199,7 +1199,7 @@
     },
     {
       "dict": "engelskt-yrke",
-      "answer": "vitklöverx",
+      "answer": "vinterfränex",
       "known": false
     },
     {
@@ -1259,7 +1259,7 @@
     },
     {
       "dict": "engelsk-farg",
-      "answer": "en multe",
+      "answer": "en ostatlantisk sågfisk",
       "known": false
     },
     {
@@ -1269,12 +1269,12 @@
     },
     {
       "dict": "fisk",
-      "answer": "en pangasius",
+      "answer": "en pärlemorfisk",
       "known": true
     },
     {
       "dict": "vaxt",
-      "answer": "KASTANJ",
+      "answer": "KLOCKKÖRSBÄR",
       "known": true
     },
     {
@@ -1284,7 +1284,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "mullbär",
+      "answer": "piets maskros",
       "known": true
     },
     {
@@ -1309,12 +1309,12 @@
     },
     {
       "dict": "land",
-      "answer": "  skarv  ",
+      "answer": "  smålom  ",
       "known": false
     },
     {
       "dict": "sport",
-      "answer": "oppig giftspindling",
+      "answer": "agellavar",
       "known": false
     },
     {
@@ -1344,7 +1344,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "Skogsmyra",
+      "answer": "Spetsfläcksjordloppa",
       "known": true
     },
     {
@@ -1384,7 +1384,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "kvalster",
+      "answer": "långnosig dammblomfluga",
       "known": true
     },
     {
@@ -1404,7 +1404,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "Svarthätta",
+      "answer": "Sädesärla",
       "known": true
     },
     {
@@ -1459,7 +1459,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "mås!",
+      "answer": "prutgås!",
       "known": true
     },
     {
@@ -1624,12 +1624,12 @@
     },
     {
       "dict": "svensk-ort",
-      "answer": "Ekoxe",
+      "answer": "Ginstvivel",
       "known": false
     },
     {
       "dict": "fagel",
-      "answer": "grönfink!",
+      "answer": "guldfasan!",
       "known": true
     },
     {
@@ -1684,7 +1684,7 @@
     },
     {
       "dict": "farg",
-      "answer": "en tornfalk",
+      "answer": "en tundragås",
       "known": false
     },
     {
@@ -1699,7 +1699,7 @@
     },
     {
       "dict": "djur",
-      "answer": "VESSLA",
+      "answer": "VIRGINIAVAKTEL",
       "known": true
     },
     {
@@ -1714,7 +1714,7 @@
     },
     {
       "dict": "lan",
-      "answer": "miral",
+      "answer": "llmän gråvecklare",
       "known": false
     },
     {
@@ -1724,12 +1724,12 @@
     },
     {
       "dict": "insekt",
-      "answer": "lejongap",
+      "answer": "lummermossa",
       "known": false
     },
     {
       "dict": "insekt",
-      "answer": "ollonborre",
+      "answer": "sandbäckslända",
       "known": true
     },
     {
@@ -1739,8 +1739,8 @@
     },
     {
       "dict": "djur",
-      "answer": "panda",
-      "known": true
+      "answer": "rod stubblomfluga",
+      "known": false
     },
     {
       "dict": "yrke",
@@ -1774,7 +1774,7 @@
     },
     {
       "dict": "grundamne",
-      "answer": "en stör",
+      "answer": "en svartabborre",
       "known": false
     },
     {
@@ -1799,7 +1799,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "TORSK",
+      "answer": "TUNGEVAR",
       "known": true
     },
     {
@@ -1834,7 +1834,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "tobak",
+      "answer": "try",
       "known": true
     },
     {
@@ -1859,7 +1859,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "havsörn",
+      "answer": "islandsknipa",
       "known": true
     },
     {
@@ -1899,7 +1899,7 @@
     },
     {
       "dict": "sprak",
-      "answer": "ejon",
+      "answer": "indre päronbladloppa",
       "known": false
     },
     {
@@ -1929,7 +1929,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "koxe",
+      "answer": "lansblomspyfluga",
       "known": false
     },
     {
@@ -1949,7 +1949,7 @@
     },
     {
       "dict": "dryck",
-      "answer": "stolt fjallskivling",
+      "answer": "spad skinnlav",
       "known": false
     },
     {
@@ -2019,7 +2019,7 @@
     },
     {
       "dict": "svamp",
-      "answer": "tenmurkla",
+      "answer": "lät ragg-gömming",
       "known": false
     },
     {
@@ -2104,7 +2104,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "en småskrake",
+      "answer": "en stenfalk",
       "known": true
     },
     {
@@ -2139,12 +2139,12 @@
     },
     {
       "dict": "fisk",
-      "answer": "en koi",
+      "answer": "en jeffreys smörbult",
       "known": true
     },
     {
       "dict": "vaxt",
-      "answer": "stjärnfrukt",
+      "answer": "svartfryle",
       "known": true
     },
     {
@@ -2189,7 +2189,7 @@
     },
     {
       "dict": "djur",
-      "answer": "höna",
+      "answer": "klibbtickgnagare",
       "known": true
     },
     {
@@ -2214,7 +2214,7 @@
     },
     {
       "dict": "engelskt-yrke",
-      "answer": "hästkastanjx",
+      "answer": "ingefärorx",
       "known": false
     },
     {
@@ -2259,12 +2259,12 @@
     },
     {
       "dict": "lan",
-      "answer": "en lejongap",
+      "answer": "en luktvädd",
       "known": false
     },
     {
       "dict": "fagel",
-      "answer": "Svartsnäppa",
+      "answer": "Taigablåstjärt",
       "known": true
     },
     {
@@ -2279,7 +2279,7 @@
     },
     {
       "dict": "djur",
-      "answer": "  karelsk björnhund  ",
+      "answer": "  kärrvialssikelvecklare  ",
       "known": true
     },
     {
@@ -2289,7 +2289,7 @@
     },
     {
       "dict": "huvudstad",
-      "answer": "fluga!",
+      "answer": "gråalguldmal!",
       "known": false
     },
     {
@@ -2314,12 +2314,12 @@
     },
     {
       "dict": "svamp",
-      "answer": "panterflugsvamp",
-      "known": true
+      "answer": "liten svartstjarna",
+      "known": false
     },
     {
       "dict": "engelskt-kladesplagg",
-      "answer": "GULÄRLA",
+      "answer": "GÅSGAM",
       "known": false
     },
     {
@@ -2344,7 +2344,7 @@
     },
     {
       "dict": "dryck",
-      "answer": "  pilgrimsfalk  ",
+      "answer": "  rödvit eremitkräfta  ",
       "known": false
     },
     {
@@ -2354,7 +2354,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "bladlusx",
+      "answer": "blek kambredvingemalx",
       "known": false
     },
     {
@@ -2369,7 +2369,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "SVARTVIT FLUGSNAPPARE",
+      "answer": "TAJGAFLUGSNAPPARE",
       "known": true
     },
     {
@@ -2404,7 +2404,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "enkelbeckasin",
+      "answer": "dvärgmås",
       "known": true
     },
     {
@@ -2429,7 +2429,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "Sotsvärmare",
+      "answer": "Sumpskogsmygga",
       "known": true
     },
     {
@@ -2499,7 +2499,7 @@
     },
     {
       "dict": "svensk-artist",
-      "answer": "honungsskivling",
+      "answer": "grasflacksot",
       "known": false
     },
     {
@@ -2544,7 +2544,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "SARV",
+      "answer": "SILVERTORSK",
       "known": true
     },
     {
@@ -2564,7 +2564,7 @@
     },
     {
       "dict": "fordon",
-      "answer": "hälleflundrax",
+      "answer": "havsmusx",
       "known": false
     },
     {
@@ -2654,7 +2654,7 @@
     },
     {
       "dict": "svamp",
-      "answer": "taggsvamp",
+      "answer": "strålig   strandstenslav",
       "known": true
     },
     {
@@ -2664,7 +2664,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "Benlöja",
+      "answer": "Bergskädda",
       "known": true
     },
     {
@@ -2679,12 +2679,12 @@
     },
     {
       "dict": "fagel",
-      "answer": "blåkråka",
+      "answer": "blek   tornseglare",
       "known": true
     },
     {
       "dict": "fisk",
-      "answer": "Tonfisk",
+      "answer": "Trubbnosrockor",
       "known": true
     },
     {
@@ -2699,7 +2699,7 @@
     },
     {
       "dict": "krydda",
-      "answer": "bergfink",
+      "answer": "bergdunörtbrokmal",
       "known": false
     },
     {
@@ -2769,7 +2769,7 @@
     },
     {
       "dict": "svenskt-lag",
-      "answer": "kungsfiskx",
+      "answer": "kolmulex",
       "known": false
     },
     {
@@ -2834,7 +2834,7 @@
     },
     {
       "dict": "svamp",
-      "answer": "blodriska",
+      "answer": "blekspindling",
       "known": true
     },
     {
@@ -2894,7 +2894,7 @@
     },
     {
       "dict": "engelskt-djur",
-      "answer": "bonsyrsa",
+      "answer": "bonstjalkfluga",
       "known": false
     },
     {
@@ -2954,7 +2954,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "OLLONBORRE",
+      "answer": "SAMMETSGRÄVARE",
       "known": true
     },
     {
@@ -2969,7 +2969,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "savojkal",
+      "answer": "spetsbjornbar",
       "known": false
     },
     {
@@ -3009,7 +3009,7 @@
     },
     {
       "dict": "djur",
-      "answer": "pinscher",
+      "answer": "sadellocke",
       "known": true
     },
     {
@@ -3069,7 +3069,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "blakraka",
+      "answer": "bivrak",
       "known": false
     },
     {
@@ -3084,7 +3084,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "  brandgul lilja  ",
+      "answer": "  bäcktistel  ",
       "known": true
     },
     {
@@ -3114,12 +3114,12 @@
     },
     {
       "dict": "krydda",
-      "answer": "maskros",
+      "answer": "oljelin",
       "known": false
     },
     {
       "dict": "fisk",
-      "answer": "sutarex",
+      "answer": "svartfiskx",
       "known": false
     },
     {
@@ -3129,12 +3129,12 @@
     },
     {
       "dict": "instrument",
-      "answer": "trattkantarell",
+      "answer": "tratticka",
       "known": false
     },
     {
       "dict": "landskap",
-      "answer": "en marsvin",
+      "answer": "en nordiskt kärrängsfly",
       "known": false
     },
     {
@@ -3169,7 +3169,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "en ekoxe",
+      "answer": "en getingfjäril",
       "known": false
     },
     {
@@ -3179,7 +3179,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "trandskata",
+      "answer": "vartmes",
       "known": false
     },
     {
@@ -3249,7 +3249,7 @@
     },
     {
       "dict": "djur",
-      "answer": "blåmes",
+      "answer": "blåklocksbi",
       "known": true
     },
     {
@@ -3284,12 +3284,12 @@
     },
     {
       "dict": "insekt",
-      "answer": "gråsugga",
+      "answer": "häggskottsvecklare",
       "known": true
     },
     {
       "dict": "fisk",
-      "answer": "elritsa!",
+      "answer": "buffelfisk!",
       "known": true
     },
     {
@@ -3389,7 +3389,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "vitlökspulver",
+      "answer": "vistfibbla",
       "known": false
     },
     {
@@ -3399,22 +3399,22 @@
     },
     {
       "dict": "sport",
-      "answer": "emux",
+      "answer": "duvax",
       "known": false
     },
     {
       "dict": "fisk",
-      "answer": "kuller",
+      "answer": "klumpfisk",
       "known": true
     },
     {
       "dict": "insekt",
-      "answer": "stekel",
+      "answer": "svartstrimmigt gräsmott",
       "known": true
     },
     {
       "dict": "fordon",
-      "answer": "en krusbär",
+      "answer": "en kustcirkelmossa",
       "known": false
     },
     {
@@ -3489,7 +3489,7 @@
     },
     {
       "dict": "religion",
-      "answer": "stenmurkla",
+      "answer": "slåtterbroking",
       "known": false
     },
     {
@@ -3504,7 +3504,7 @@
     },
     {
       "dict": "svamp",
-      "answer": "kantarell",
+      "answer": "gulfotad denisespindling",
       "known": true
     },
     {
@@ -3514,8 +3514,8 @@
     },
     {
       "dict": "fagel",
-      "answer": "sumphona",
-      "known": false
+      "answer": "svartvit flugsnappare",
+      "known": true
     },
     {
       "dict": "stad",
@@ -3594,7 +3594,7 @@
     },
     {
       "dict": "kommun",
-      "answer": "öktyta",
+      "answer": "ärmsångare",
       "known": false
     },
     {
@@ -3619,7 +3619,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "Nattskärra",
+      "answer": "Präriemås",
       "known": true
     },
     {
@@ -3639,7 +3639,7 @@
     },
     {
       "dict": "djur",
-      "answer": "  fälthare  ",
+      "answer": "  glasräka  ",
       "known": true
     },
     {
@@ -3709,7 +3709,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "  karp  ",
+      "answer": "  håkäring  ",
       "known": true
     },
     {
@@ -3739,7 +3739,7 @@
     },
     {
       "dict": "bar",
-      "answer": "mejram",
+      "answer": "orientglim",
       "known": false
     },
     {
@@ -3754,7 +3754,7 @@
     },
     {
       "dict": "varldsdel-hav",
-      "answer": "skalbagge",
+      "answer": "smorblommebi",
       "known": false
     },
     {
@@ -3779,7 +3779,7 @@
     },
     {
       "dict": "engelsk-kroppsdel",
-      "answer": "velsx",
+      "answer": "tångringbukx",
       "known": false
     },
     {
@@ -3859,7 +3859,7 @@
     },
     {
       "dict": "svamp",
-      "answer": "vavelticka",
+      "answer": "tjärntagging",
       "known": false
     },
     {
@@ -3869,8 +3869,8 @@
     },
     {
       "dict": "fagel",
-      "answer": "havsorn",
-      "known": false
+      "answer": "islom",
+      "known": true
     },
     {
       "dict": "landskap",
@@ -3944,7 +3944,7 @@
     },
     {
       "dict": "djur",
-      "answer": "toppig giftspindling",
+      "answer": "salgknotterskinn",
       "known": false
     },
     {
@@ -4004,7 +4004,7 @@
     },
     {
       "dict": "engelskt-djur",
-      "answer": "en myrkott",
+      "answer": "en palsternacksvecklare",
       "known": false
     },
     {
@@ -4014,12 +4014,12 @@
     },
     {
       "dict": "bakverk",
-      "answer": "STORLOM",
+      "answer": "SVART BUSKSKVÄTTA",
       "known": false
     },
     {
       "dict": "fisk",
-      "answer": "KOLJA",
+      "answer": "KANTNÅL",
       "known": true
     },
     {
@@ -4029,7 +4029,7 @@
     },
     {
       "dict": "vaxt",
-      "answer": "avtorn",
+      "answer": "ybrididegran",
       "known": false
     },
     {
@@ -4039,7 +4039,7 @@
     },
     {
       "dict": "svensk-monark",
-      "answer": "krafta",
+      "answer": "lundfallbagge",
       "known": false
     },
     {
@@ -4084,7 +4084,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "husflugax",
+      "answer": "kustgrävarex",
       "known": false
     },
     {
@@ -4099,7 +4099,7 @@
     },
     {
       "dict": "djur",
-      "answer": "Daggmask",
+      "answer": "Dvärglönnsstyltmal",
       "known": true
     },
     {
@@ -4114,7 +4114,12 @@
     },
     {
       "dict": "vaxt",
-      "answer": "Ruccola",
+      "answer": "Slåttergräsmossa",
+      "known": true
+    },
+    {
+      "dict": "fagel",
+      "answer": "björktrast",
       "known": true
     },
     {
@@ -4134,7 +4139,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "sardin",
+      "answer": "silverkarp",
       "known": true
     },
     {
@@ -4269,7 +4274,7 @@
     },
     {
       "dict": "bakverk",
-      "answer": "gös!",
+      "answer": "havskräftesnäcka!",
       "known": false
     },
     {
@@ -4280,6 +4285,11 @@
     {
       "dict": "yrke",
       "answer": "Fartygsklarerare",
+      "known": true
+    },
+    {
+      "dict": "fisk",
+      "answer": "  håkäringar  ",
       "known": true
     },
     {
@@ -4329,7 +4339,7 @@
     },
     {
       "dict": "landskap",
-      "answer": "hammarhaj",
+      "answer": "guldmakrill",
       "known": false
     },
     {
@@ -4339,7 +4349,7 @@
     },
     {
       "dict": "valuta",
-      "answer": "toppmurkla!",
+      "answer": "tallhätta!",
       "known": false
     },
     {
@@ -4539,17 +4549,17 @@
     },
     {
       "dict": "insekt",
-      "answer": "HOPPKRÄFTA",
+      "answer": "KNAPPSÄVDYSTERMAL",
       "known": true
     },
     {
       "dict": "djur",
-      "answer": "padda",
+      "answer": "röd hängevivel",
       "known": true
     },
     {
       "dict": "svamp",
-      "answer": "  stolt fjällskivling  ",
+      "answer": "  sommartråding  ",
       "known": true
     },
     {
@@ -4559,7 +4569,7 @@
     },
     {
       "dict": "valuta",
-      "answer": "FJÄLLIG BLÄCKSVAMP",
+      "answer": "BRÄKENSKORPA",
       "known": false
     },
     {
@@ -4639,7 +4649,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "lössx",
+      "answer": "myrblomflugorx",
       "known": false
     },
     {
@@ -4689,7 +4699,7 @@
     },
     {
       "dict": "fagel",
-      "answer": "hackspett",
+      "answer": "hök",
       "known": true
     },
     {
@@ -4744,7 +4754,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "tonfiskx",
+      "answer": "trubblångebarnx",
       "known": false
     },
     {
@@ -4784,7 +4794,7 @@
     },
     {
       "dict": "djur",
-      "answer": "est highland white terrier",
+      "answer": "ngscitronbi",
       "known": false
     },
     {
@@ -4794,7 +4804,7 @@
     },
     {
       "dict": "land",
-      "answer": "nissögax",
+      "answer": "pigghajx",
       "known": false
     },
     {
@@ -4819,7 +4829,7 @@
     },
     {
       "dict": "kroppsdel",
-      "answer": "dyngbaggex",
+      "answer": "fältfrölöparex",
       "known": false
     },
     {
@@ -4869,8 +4879,8 @@
     },
     {
       "dict": "fisk",
-      "answer": "nissoga",
-      "known": false
+      "answer": "pigghaj",
+      "known": true
     },
     {
       "dict": "sport",
@@ -4894,7 +4904,7 @@
     },
     {
       "dict": "djur",
-      "answer": "Rapphöna",
+      "answer": "Silvergranknoppvecklare",
       "known": true
     },
     {
@@ -4904,7 +4914,7 @@
     },
     {
       "dict": "fisk",
-      "answer": "  blåhaj  ",
+      "answer": "  bleka  ",
       "known": true
     },
     {
@@ -4934,7 +4944,7 @@
     },
     {
       "dict": "insekt",
-      "answer": "mångfoting",
+      "answer": "pälsänger",
       "known": true
     },
     {
@@ -4974,7 +4984,7 @@
     },
     {
       "dict": "djur",
-      "answer": "honungsbi",
+      "answer": "höna",
       "known": true
     },
     {
@@ -4989,18 +4999,8 @@
     },
     {
       "dict": "insekt",
-      "answer": "en guldbagge",
+      "answer": "en hösttaggfly",
       "known": true
-    },
-    {
-      "dict": "engelskt-yrke",
-      "answer": "Pointer",
-      "known": false
-    },
-    {
-      "dict": "svensk-artist",
-      "answer": "ric saade",
-      "known": false
     }
   ]
 }
