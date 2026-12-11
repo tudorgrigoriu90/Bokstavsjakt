@@ -40,10 +40,11 @@ export const useEntitlements = create<EntitlementsState>()((set) => ({
   },
 }));
 
-/** Whether a store product id (`pro`, `all_packs`, `pack_<id>`) is granted in `e`. */
+/** Whether a store product id (`pro`, `all_packs`, `club`, `pack_<id>`) is granted in `e`. */
 export function ownsProduct(productId: string, e: Entitlements): boolean {
   if (productId === PRO_PRODUCT_ID) return e.pro;
   if (productId === ALL_PACKS_PRODUCT_ID) return e.allPacks;
+  if (productId === 'club') return e.club;
   return ownsPack(productId.replace(/^pack_/u, ''), e);
 }
 

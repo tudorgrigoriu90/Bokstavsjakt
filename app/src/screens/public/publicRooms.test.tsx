@@ -44,6 +44,20 @@ afterEach(() => {
 });
 
 describe('public rooms (BJ-160)', () => {
+  it('a banned player sees the date, never a raw placeholder (BJ-410)', async () => {
+    fakeSupabase({
+      list_public_rooms: () => ({ rooms: [] }),
+      quick_play: () => {
+        throw rpcFailure('banned', '{"until":"2026-12-24T12:00:00Z"}');
+      },
+    });
+    await render(<PublicRoomsScreen onBack={jest.fn()} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Snabbspel' }));
+    expect(await screen.findByRole('header', { name: 'Ditt konto är avstängt' })).toBeOnTheScreen();
+    expect(screen.getByText(/gå med i rum till .*24/)).toBeOnTheScreen();
+    expect(screen.queryByText(/\{until\}/)).toBeNull();
+  });
+
   it('lists open public rooms in the game country and joins one', async () => {
     serve();
     await render(<PublicRoomsScreen onBack={jest.fn()} />);

@@ -173,6 +173,12 @@ describe('Join (BJ-157)', () => {
     ],
     ['blocked', null, 'Du kan inte gå med i det här rummet', /Prova ett annat rum/],
     ['banned', null, 'Ditt konto är avstängt', /Du kan inte skapa eller gå med i rum\./],
+    [
+      'banned',
+      '{"until":"2026-12-24T12:00:00Z"}',
+      'Ditt konto är avstängt',
+      /Du kan inte skapa eller gå med i rum till .*24/,
+    ],
   ])('shows the full-screen state for %s (detail %s)', async (code, detail, title, body) => {
     await open(() => {
       throw rpcFailure(code, detail);

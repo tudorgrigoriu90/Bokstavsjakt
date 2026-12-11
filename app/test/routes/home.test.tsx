@@ -7,7 +7,8 @@ import { useDailyStatus } from '../../src/stores/dailyStatus';
 import { gameDate, stockholmDate } from '../../src/lib/time';
 import { useSettings } from '../../src/stores/settings';
 import { useAppVersion } from '../../src/version/appVersion';
-import { completeOnboarding, resetStores } from '../utils';
+import { useSession } from '../../src/stores/session';
+import { completeOnboarding, resetStores, testProfile } from '../utils';
 
 const stub = (name: string) =>
   function Stub() {
@@ -103,11 +104,19 @@ describe('Home (BJ-140)', () => {
   it('shows "Spela med andra" only while the publicRooms flag is on (BJ-160)', async () => {
     await renderHome();
     expect(screen.queryByTestId('home-public')).toBeNull();
+    useSession.setState({ profile: testProfile({ ageConfirmed: true }) });
     useAppVersion.setState({ flags: { publicRooms: true } });
     await fireEvent.press(
       await screen.findByRole('button', { name: 'Spela med andra. Offentliga rum och Snabbspel' }),
     );
     expect(screen).toHavePathname('/public');
+  });
+
+  it('hides "Spela med andra" from profiles that are not 13+ (BJ-410)', async () => {
+    useAppVersion.setState({ flags: { publicRooms: true } });
+    useSession.setState({ profile: testProfile({ ageConfirmed: false }) });
+    await renderHome();
+    expect(screen.queryByTestId('home-public')).toBeNull();
   });
 
   it('has no offline banner when online', async () => {

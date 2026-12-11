@@ -71,6 +71,8 @@ export function useT(): Translate {
 
 /** Friendly copy for an API error code (`error.<code>`), never the raw code. */
 export function errorMessage(tr: Translate, code: ApiErrorCode, params?: Params): string {
+  // BJ-410: without a date the ban message must not show its raw placeholder.
+  if (code === 'banned' && params?.until === undefined) return tr('error.bannedNoDate');
   const key: TKey = `error.${code}`;
   return tr(key, params);
 }

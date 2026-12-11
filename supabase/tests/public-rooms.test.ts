@@ -137,6 +137,15 @@ describe('Snabbspel matchmaking (BJ-160 AC3)', () => {
     const blocked = await adult();
     await db.rpc(host2, 'set_block', { userId: blocked, kind: 'block' });
     expect((await quick(blocked, { lang: 'ro' })).room.id).not.toBe(room2.room.id);
+
+    // BJ-410: a player the host kicked is not matched with that room again.
+    await db.sql(`update rooms set state = 'CLOSED', closed_at = now() where state <> 'CLOSED'`);
+    const host3 = await adult();
+    const room3 = await quick(host3, { lang: 'ro' });
+    const kicked = await adult();
+    expect((await quick(kicked, { lang: 'ro' })).room.id).toBe(room3.room.id);
+    await db.rpc(host3, 'kick_player', { roomId: room3.room.id, userId: kicked, ban: false });
+    expect((await quick(kicked, { lang: 'ro' })).room.id).not.toBe(room3.room.id);
   });
 
   it('a player already seated in a public room gets that room back', async () => {
@@ -201,5 +210,26 @@ describe('public rooms stay phrases-only and passwordless (BJ-160 AC2)', () => {
       password: 'hemligt',
     });
     expect(pwErr.code).toBe('invalid_settings');
+  });
+
+  it('the host cannot add custom category names: strangers see phrases only (BJ-410)', async () => {
+    const host = await adult();
+    const snap = await quick(host);
+    const [row] = await db.sql<{ settings: { categories: unknown[] } }>(
+      'select settings from rooms where id = $1',
+      [snap.room.id],
+    );
+    const categories = [
+      ...(row?.settings.categories ?? []),
+      { id: null, name: 'Egen sak', custom: true, dict: null },
+    ];
+    const err = await db.rpcError(host, 'update_room_settings', {
+      roomId: snap.room.id,
+      settings: { ...row?.settings, categories },
+    });
+    expect(err).toMatchObject({ code: 'invalid_settings' });
+    expect(JSON.parse(err.detail ?? '{}')).toEqual({
+      field: `categories.${categories.length - 1}.name`,
+    });
   });
 });

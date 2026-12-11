@@ -11,11 +11,22 @@ import { Screen } from '../../components/Screen';
 import { Text } from '../../components/Text';
 import { TopBar } from '../../components/TopBar';
 import { errorMessage, useT } from '../../i18n';
+import { ErrorState } from '../errors/ErrorState';
 import { useRoom } from '../../stores/room';
 import { useAgeConfirmed } from '../../stores/session';
 import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
+
+function bannedUntil(detail: string | null): string | undefined {
+  try {
+    const parsed: unknown = JSON.parse(detail ?? '');
+    const until = (parsed as { until?: unknown } | null)?.until;
+    return typeof until === 'string' ? until : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 type PublicRoom = RpcResponse<'list_public_rooms'>['rooms'][number];
 
@@ -37,6 +48,8 @@ export function PublicRoomsScreen({ onBack }: PublicRoomsScreenProps) {
   const [rooms, setRooms] = useState<PublicRoom[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // BJ-410: a ban gets the full-screen state with its end date (as in Create and Join).
+  const [banned, setBanned] = useState<{ until?: string } | null>(null);
   const open = enabled && adult;
 
   const fetchRooms = useCallback(async (): Promise<{ rooms: PublicRoom[] } | { error: string }> => {
@@ -84,11 +97,15 @@ export function PublicRoomsScreen({ onBack }: PublicRoomsScreenProps) {
       track('room_joined', { source: how === 'quick' ? 'quick_play' : 'public_list' });
       router.replace(`/room/${snapshot.room.id}`);
     } catch (err) {
-      setError(errorMessage(t, toApiError(err).code));
+      const e = toApiError(err);
+      if (e.code === 'banned') setBanned({ until: bannedUntil(e.detail) });
+      else setError(errorMessage(t, e.code));
     } finally {
       setBusy(false);
     }
   }
+
+  if (banned) return <ErrorState code="banned" params={banned} />;
 
   const blocked = !enabled ? t('error.feature_disabled') : !adult ? t('error.age_required') : null;
 

@@ -202,6 +202,7 @@ export const en: Dictionary = {
     invalid_payload: 'Something went wrong. Try again.',
     not_authenticated: 'Please restart the app.',
     banned: 'Your account is suspended until {until}.',
+    bannedNoDate: 'Your account is suspended for now.',
     rate_limited: 'Easy there! Wait a moment and try again.',
     invalid_settings: 'A setting is invalid. Check and try again.',
     invalid_nickname: 'Nicknames must be 2–16 characters.',

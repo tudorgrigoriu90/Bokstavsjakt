@@ -76,6 +76,8 @@ describe('translate', () => {
       const msg = errorMessage(tr, code);
       expect(msg).not.toBe(`error.${code}`);
       expect(msg).not.toContain('_');
+      // BJ-410: no raw placeholder when the caller has no value for it.
+      expect(msg).not.toMatch(/\{\w+\}/u);
     }
     expect(errorMessage(tr, 'banned', { until: '12:00' })).toContain('12:00');
   });

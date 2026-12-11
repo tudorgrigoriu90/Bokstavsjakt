@@ -36,6 +36,7 @@ import { useEntitlements } from '../../src/stores/entitlements';
 import { useRoom } from '../../src/stores/room';
 import { useSession } from '../../src/stores/session';
 import { useSettings } from '../../src/stores/settings';
+import { useAppVersion } from '../../src/version/appVersion';
 import { installRoomChannel, ME, OTHER, ROOM_ID, stateSnapshot } from '../room';
 import { completeOnboarding, fakeSupabase, resetStores, testProfile } from '../utils';
 
@@ -167,6 +168,18 @@ function serve(room = stateSnapshot('LOBBY', { round: null })) {
       clubExpiresAt: null,
     }),
     list_blocks: () => ({ blocks: [] }),
+    list_public_rooms: () => ({
+      rooms: [
+        {
+          code: 'ABC234',
+          playerCount: 3,
+          maxPlayers: 8,
+          inGame: false,
+          rounds: 5,
+          categoryCount: 8,
+        },
+      ],
+    }),
     list_category_sets: () => ({ sets: [] }),
     get_room_snapshot: () => room,
     get_review: () => ({
@@ -234,6 +247,12 @@ describe('accessibility audit (BJ-315)', () => {
     '/store',
   ])('%s: every control has a Swedish name and can grow to 200 %%', async (url) => {
     expect(await visit(url)).toEqual([]);
+  });
+
+  it('/public with the flag on: the list and Snabbspel are audited, not an empty screen (BJ-410)', async () => {
+    useAppVersion.setState({ flags: { publicRooms: true } });
+    expect(await visit('/public')).toEqual([]);
+    expect(await screen.findByText(/ABC234/)).toBeOnTheScreen();
   });
 
   it.each([

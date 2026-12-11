@@ -294,6 +294,7 @@ export const ro: Dictionary = {
     invalid_payload: 'Ceva n-a mers. Încearcă din nou.',
     not_authenticated: 'Te rugăm să repornești aplicația.',
     banned: 'Contul tău este suspendat până la {until}.',
+    bannedNoDate: 'Contul tău este suspendat deocamdată.',
     rate_limited: 'Ușurel! Așteaptă puțin și încearcă din nou.',
     invalid_settings: 'O setare nu este validă. Verifică și încearcă din nou.',
     invalid_nickname: 'Porecla trebuie să aibă 2–16 caractere.',

@@ -32,6 +32,9 @@ describe('ownsProduct', () => {
     expect(ownsProduct('pack_mat', { ...none, packs: ['mat'] })).toBe(true);
     expect(ownsProduct('pack_mat', { ...none, allPacks: true })).toBe(true);
     expect(ownsProduct('pack_mat', none)).toBe(false);
+    // BJ-410: Club is its own entitlement, not a pack.
+    expect(ownsProduct('club', { ...none, club: true })).toBe(true);
+    expect(ownsProduct('club', { ...none, allPacks: true })).toBe(false);
   });
 });
 

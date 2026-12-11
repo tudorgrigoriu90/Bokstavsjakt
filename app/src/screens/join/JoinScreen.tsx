@@ -54,10 +54,11 @@ function parseDetail(detail: string | null): Record<string, unknown> {
   }
 }
 
-/** ErrorState params from the error detail (`maxPlayers` for room_full, `until` for kicked). */
+/** ErrorState params from the error detail (`maxPlayers` for room_full, `until` for kicked and banned). */
 function stateParams(code: ApiErrorCode, detail: string | null, now: number): ErrorStateParams {
   const d = parseDetail(detail);
   if (code === 'room_full' && typeof d.maxPlayers === 'number') return { max: d.maxPlayers };
+  if (code === 'banned' && typeof d.until === 'string') return { until: d.until };
   if (code === 'kicked' && typeof d.until === 'string') {
     const ms = Date.parse(d.until) - now;
     return Number.isNaN(ms) ? {} : { minutes: Math.max(1, Math.ceil(ms / 60_000)) };

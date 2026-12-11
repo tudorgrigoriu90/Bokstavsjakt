@@ -14,7 +14,7 @@ import { useT } from '../../i18n';
 import { gameDate } from '../../lib/time';
 import { useConnectivity } from '../../stores/connectivity';
 import { useCountryDaily } from '../../stores/dailyStatus';
-import { useSession } from '../../stores/session';
+import { useAgeConfirmed, useSession } from '../../stores/session';
 import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
@@ -37,11 +37,13 @@ export function HomeScreen() {
   const { spacing, size } = useTheme();
   const online = useConnectivity((s) => s.online);
   const profile = useSession((s) => s.profile);
+  const adult = useAgeConfirmed();
   // Home follows the game country (OQ-70): its daily challenge, streak and seasons.
   const lang = useGameLanguage();
   const daily = useCountryDaily(lang);
   // Public rooms (BJ-160): hidden until the flag is switched on (D8).
-  const publicRooms = useFeatureFlag('publicRooms');
+  // BJ-410: and only for 13+ profiles, so nobody is led to a dead end.
+  const publicRooms = useFeatureFlag('publicRooms') && adult;
   const streak = daily.streak;
   const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
   const country = countryName(t, lang);

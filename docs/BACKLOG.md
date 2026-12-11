@@ -3439,7 +3439,7 @@
 ### BJ-410 · Public rooms and Club: low-severity batch
 
 - **Type:** Bug · **Priority:** Low · **Phase:** MVP · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-160
 - **Requirements:** FR-150
 - **Labels:** audit (REV low list, REV-13) · **Track:** DB+APP

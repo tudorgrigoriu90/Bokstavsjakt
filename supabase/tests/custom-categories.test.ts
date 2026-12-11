@@ -154,6 +154,18 @@ describe('custom category names (BJ-202 AC1)', () => {
     });
   });
 
+  it('a Club drop name is reserved only once the drop is live (BJ-410)', async () => {
+    const uid = await db.createUser();
+    db.clock.set('2026-12-15T12:00:00Z');
+    expect((await create(uid, [...classics(3), custom('Träningsform')])).room.id).toBeTruthy();
+    db.clock.set('2027-01-02T12:00:00Z');
+    expect(await createFails(uid, [...classics(3), custom('Träningsform')])).toEqual({
+      code: 'invalid_settings',
+      detail: { field: 'categories.3.name' },
+    });
+    db.clock.reset();
+  });
+
   it('profanity in a custom name → profanity { field }', async () => {
     const uid = await db.createUser();
     expect(await createFails(uid, [...classics(3), custom('Ord som fuck')])).toEqual({

@@ -205,6 +205,7 @@ export const sv = {
     invalid_payload: 'Något gick fel. Försök igen.',
     not_authenticated: 'Du behöver starta om appen.',
     banned: 'Ditt konto är avstängt till {until}.',
+    bannedNoDate: 'Ditt konto är avstängt för tillfället.',
     rate_limited: 'Lugn i stormen! Vänta en stund och försök igen.',
     invalid_settings: 'Någon inställning är ogiltig. Kontrollera och försök igen.',
     invalid_nickname: 'Smeknamnet måste vara 2–16 tecken.',
