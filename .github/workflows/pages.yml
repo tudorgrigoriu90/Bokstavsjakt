@@ -50,7 +50,12 @@ jobs:
           EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_TuA6T7T4vyYh3DONR7HL-g_oTOapIW3' }}
         run: npx expo export --platform web --output-dir ../_site/play
       - name: Assemble the site
-        run: cp -r web/. _site/
+        # /play/auth-callback/ is where Google returns after sign-in in the browser game (BJ-448);
+        # Pages has no SPA rewrites, so it gets its own copy of the game's index.html.
+        run: |
+          cp -r web/. _site/
+          mkdir -p _site/play/auth-callback
+          cp _site/play/index.html _site/play/auth-callback/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

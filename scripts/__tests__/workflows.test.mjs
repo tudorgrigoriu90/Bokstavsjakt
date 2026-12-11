@@ -28,3 +28,10 @@ test("Pages deploys only after a successful CI run, from that run's commit", () 
   // No direct push trigger: that would publish before CI has a verdict.
   assert.doesNotMatch(pages, /^\s{2}push:/m);
 });
+
+test('the browser game serves its Google sign-in return page (BJ-448)', () => {
+  const pages = read('pages.yml');
+  // Pages has no SPA rewrites: /play/auth-callback/ needs its own copy of the game's index.html,
+  // because the 404 fallback would drop the ?code= that finishes the sign-in.
+  assert.match(pages, /cp _site\/play\/index\.html _site\/play\/auth-callback\/index\.html/);
+});

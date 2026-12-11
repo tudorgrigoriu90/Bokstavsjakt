@@ -7,6 +7,7 @@ import { useGameHistory } from '../stores/gameHistory';
 import { useToasts } from '../components/Toast';
 import {
   AUTH_REDIRECT,
+  authRedirect,
   completeGoogleAuth,
   isGoogleLinked,
   startGoogleLink,
@@ -21,6 +22,29 @@ const OTHER = '00000000-0000-4000-8000-0000000000aa';
 describe('Google account linking (BJ-137)', () => {
   it('returns to the Kubi scheme (OQ-98)', () => {
     expect(AUTH_REDIRECT).toBe('kubi://auth-callback');
+    expect(authRedirect('android')).toBe('kubi://auth-callback');
+  });
+
+  it('returns to the browser game on the web (BJ-448)', () => {
+    expect(authRedirect('web', 'https://kubi.nytta-ai.se', '/play')).toBe(
+      'https://kubi.nytta-ai.se/play/auth-callback/',
+    );
+    expect(authRedirect('web', 'http://localhost:8081', undefined)).toBe(
+      'http://localhost:8081/auth-callback/',
+    );
+  });
+
+  it('uses the web redirect when linking in the browser (BJ-448)', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    const open = jest.fn(async () => undefined);
+    await startGoogleLink(open, 'https://kubi.nytta-ai.se/play/auth-callback/');
+    expect(fake.auth.linkIdentity).toHaveBeenCalledWith({
+      provider: 'google',
+      options: {
+        redirectTo: 'https://kubi.nytta-ai.se/play/auth-callback/',
+        skipBrowserRedirect: true,
+      },
+    });
   });
 
   it('links the current player and opens the Google page', async () => {

@@ -1,4 +1,5 @@
-import { Linking } from 'react-native';
+import Constants from 'expo-constants';
+import { Linking, Platform } from 'react-native';
 
 import { ApiError, toApiError } from '../api/errors';
 import { getSupabase } from '../api/supabase';
@@ -15,17 +16,36 @@ import { resetSession, useSession } from '../stores/session';
  * The OAuth page opens in the browser and returns to `kubi://auth-callback?code=…`
  * (PKCE), handled by the `auth-callback` route with `completeGoogleAuth`. Supabase needs the
  * Google provider, manual linking and this redirect URL enabled (OQ-73).
+ * The browser game cannot open `kubi://`, so on the web the round trip returns to
+ * `<origin><baseUrl>/auth-callback/` in the same tab (BJ-448); that URL is allowed in Supabase too.
  */
 export const AUTH_REDIRECT = 'kubi://auth-callback';
 
-const OAUTH = {
+/** Where Google sends the player back: the app scheme, or the browser game's callback page. */
+export function authRedirect(
+  platform: string = Platform.OS,
+  origin: string | undefined = globalThis.location?.origin,
+  baseUrl: string | undefined = Constants.expoConfig?.experiments?.baseUrl,
+): string {
+  if (platform !== 'web' || !origin) return AUTH_REDIRECT;
+  return `${origin}${(baseUrl ?? '').replace(/\/$/u, '')}/auth-callback/`;
+}
+
+const oauth = (redirectTo: string) => ({
   provider: 'google' as const,
-  options: { redirectTo: AUTH_REDIRECT, skipBrowserRedirect: true },
-};
+  options: { redirectTo, skipBrowserRedirect: true },
+});
 
 export type OpenUrl = (url: string) => Promise<unknown>;
 
-const openInBrowser: OpenUrl = (url) => Linking.openURL(url);
+/** Native: the system browser. Web: the same tab, so the game picks the session up on return. */
+const openInBrowser: OpenUrl = (url) => {
+  if (Platform.OS === 'web' && globalThis.location) {
+    globalThis.location.assign(url);
+    return Promise.resolve();
+  }
+  return Linking.openURL(url);
+};
 
 interface AuthUserLike {
   app_metadata?: { providers?: unknown };
@@ -51,13 +71,19 @@ async function openOAuth(
 }
 
 /** Links Google to the signed-in (anonymous) player: opens Google's consent page. */
-export function startGoogleLink(open: OpenUrl = openInBrowser): Promise<void> {
-  return openOAuth(getSupabase().auth.linkIdentity(OAUTH), open);
+export function startGoogleLink(
+  open: OpenUrl = openInBrowser,
+  redirectTo: string = authRedirect(),
+): Promise<void> {
+  return openOAuth(getSupabase().auth.linkIdentity(oauth(redirectTo)), open);
 }
 
 /** Signs in as the player linked to a Google account (e.g. on a new phone). */
-export function startGoogleSignIn(open: OpenUrl = openInBrowser): Promise<void> {
-  return openOAuth(getSupabase().auth.signInWithOAuth(OAUTH), open);
+export function startGoogleSignIn(
+  open: OpenUrl = openInBrowser,
+  redirectTo: string = authRedirect(),
+): Promise<void> {
+  return openOAuth(getSupabase().auth.signInWithOAuth(oauth(redirectTo)), open);
 }
 
 export type GoogleAuthResult = 'linked' | 'signedIn' | 'cancelled' | 'alreadyLinked' | 'failed';
