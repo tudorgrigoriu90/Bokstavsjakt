@@ -7,7 +7,7 @@ import { applyDomain, checkDomainLive, checkLinkConfig, linkConfig } from '../li
 const projectSite = () => ({
   expo: {
     android: {
-      package: 'se.bokstavsjakt.app',
+      package: 'se.nyttaai.kubi',
       intentFilters: [
         {
           action: 'VIEW',
@@ -71,7 +71,7 @@ test('checkLinkConfig names every place that disagrees', () => {
 });
 
 const FINGERPRINT = Array.from({ length: 32 }, () => 'AB').join(':');
-const assetlinks = (fp = FINGERPRINT, pkg = 'se.bokstavsjakt.app') =>
+const assetlinks = (fp = FINGERPRINT, pkg = 'se.nyttaai.kubi') =>
   JSON.stringify([
     {
       relation: ['delegate_permission/common.handle_all_urls'],
@@ -105,14 +105,14 @@ const live = (over = {}) => ({
 });
 
 test('checkDomainLive passes a domain that serves everything the app needs', async () => {
-  const errors = await checkDomainLive('kubi.example', 'se.bokstavsjakt.app', fakeFetch(live()));
+  const errors = await checkDomainLive('kubi.example', 'se.nyttaai.kubi', fakeFetch(live()));
   assert.deepEqual(errors, []);
 });
 
 test('checkDomainLive reports missing pages, a placeholder fingerprint and a wrong package', async () => {
   const errors = await checkDomainLive(
     'kubi.example',
-    'se.bokstavsjakt.app',
+    'se.nyttaai.kubi',
     fakeFetch(
       live({
         'https://kubi.example/.well-known/assetlinks.json': {
@@ -125,7 +125,7 @@ test('checkDomainLive reports missing pages, a placeholder fingerprint and a wro
   );
   assert.deepEqual(errors, [
     'assetlinks.json must be served as application/json (got text/html)',
-    'assetlinks.json has no entry for se.bokstavsjakt.app',
+    'assetlinks.json has no entry for se.nyttaai.kubi',
     'https://kubi.example/play/ answered 404',
   ]);
 });
@@ -133,7 +133,7 @@ test('checkDomainLive reports missing pages, a placeholder fingerprint and a wro
 test('checkDomainLive rejects a placeholder fingerprint and broken JSON', async () => {
   const placeholder = await checkDomainLive(
     'kubi.example',
-    'se.bokstavsjakt.app',
+    'se.nyttaai.kubi',
     fakeFetch(
       live({
         'https://kubi.example/.well-known/assetlinks.json': {
@@ -148,7 +148,7 @@ test('checkDomainLive rejects a placeholder fingerprint and broken JSON', async 
   ]);
   const broken = await checkDomainLive(
     'kubi.example',
-    'se.bokstavsjakt.app',
+    'se.nyttaai.kubi',
     fakeFetch(
       live({
         'https://kubi.example/.well-known/assetlinks.json': {
@@ -162,7 +162,7 @@ test('checkDomainLive rejects a placeholder fingerprint and broken JSON', async 
 });
 
 test('checkDomainLive reports a domain that cannot be reached', async () => {
-  const errors = await checkDomainLive('kubi.example', 'se.bokstavsjakt.app', async () => {
+  const errors = await checkDomainLive('kubi.example', 'se.nyttaai.kubi', async () => {
     throw new Error('getaddrinfo ENOTFOUND kubi.example');
   });
   assert.equal(errors.length, 5);

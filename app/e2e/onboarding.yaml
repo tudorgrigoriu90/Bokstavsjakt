@@ -1,5 +1,5 @@
 # Sub-flow: first launch from a clean install → Home (BJ-120..124). Used by the other flows.
-appId: se.bokstavsjakt.app
+appId: se.nyttaai.kubi
 ---
 - launchApp:
     clearState: true

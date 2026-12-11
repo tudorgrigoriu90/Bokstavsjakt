@@ -117,7 +117,7 @@ gone`). Show the reconnecting `<Banner>` while `reconnecting`, and `<ErrorState>
   redirects a valid `?code=` to `/r/<CODE>`. Web sells nothing: check `purchasesAvailable()`
   from `src/pro/upsell` and show `DownloadAppLink` / `upsell.web` instead of a Pro note or a store
   button (`selectPurchases` returns "unavailable" on web, `StoreScreen` renders the download card).
-- Deep links (BJ-141): `app/+native-intent.tsx` maps `bokstavsjakt://r/<CODE>` and
+- Deep links (BJ-141): `app/+native-intent.tsx` maps `kubi://r/<CODE>` (old `bokstavsjakt://r/<CODE>` too) and
   `https://<pages>/Bokstavsjakt/r/<CODE>` to `/r/[code]` (`InviteScreen`, auto-join with source
   `link`). Before onboarding is done the code waits in `usePendingInvite` and Home redirects back
   to `/r/<CODE>` once onboarding finishes.

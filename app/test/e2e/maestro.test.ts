@@ -12,6 +12,8 @@ import { join } from 'node:path';
 
 import { sv } from '@/i18n/sv';
 
+import appJson from '../../app.json';
+
 const ROOT = join(__dirname, '..', '..');
 const E2E = join(ROOT, 'e2e');
 const FLOWS = readdirSync(E2E).filter((f) => f.endsWith('.yaml'));
@@ -93,7 +95,9 @@ describe('Maestro flows (BJ-318)', () => {
 
   it.each(FLOWS)('%s only uses text, testIDs, files and bot actions that exist', (name) => {
     const flow = readFileSync(join(E2E, name), 'utf8');
-    expect(flow).toMatch(/^appId: se\.bokstavsjakt\.app$/mu);
+    expect(flow).toMatch(
+      new RegExp(`^appId: ${appJson.expo.android.package.replaceAll('.', '\\.')}$`, 'mu'),
+    );
     const { texts, ids, files, actions } = refs(flow);
     expect(texts.length + files.length).toBeGreaterThan(0);
     const unknownText = texts.filter(

@@ -268,7 +268,7 @@ stateDiagram-v2
 | ID | Requirement | Priority | Phase |
 |---|---|---|---|
 | FR-010 | The home screen has: **Skapa rum** (create room) · **Gå med** (join with code) · **Dagens utmaning** (daily challenge) · **Öva själv** (solo practice) · Profile/Settings. | Must | MVP |
-| FR-011 | Deep links `https://<domain>/r/<CODE>` and `bokstavsjakt://r/<CODE>` open the app straight into that room's join flow. If the app is not installed, the link opens a small web page with store links (GitHub Pages). | Must | MVP |
+| FR-011 | Deep links `https://<domain>/r/<CODE>` and `kubi://r/<CODE>` (the old `bokstavsjakt://r/<CODE>` keeps working) open the app straight into that room's join flow. If the app is not installed, the link opens a small web page with store links (GitHub Pages). | Must | MVP |
 | FR-012 | "Senaste rum" (recent rooms) lists the last 5 rooms for quick rejoin while they are open. | Could | v1.1 |
 
 ### 7.3 Rooms and lobby (E03)

@@ -20,7 +20,7 @@ it unblocks. Code work is in `docs/BACKLOG.md` (epic BJ-E23); decisions are in
 
 | #   | Task                                                                                                                             | Why / unblocks      |
 | --- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| 8   | Final name, trademark search and package id.                                                                                     | BJ-300, PROD-3.     |
+| 8   | ~~Final name, trademark search and package id.~~ **Done (owner, 2026-12-11): Kubi; package id `se.nyttaai.kubi` (OQ-98).**       | BJ-300, PROD-3.     |
 | 9   | Legal contact address for the privacy policy (not the home address in a public repo).                                            | OQ-68.              |
 | 10  | Prices for Pro, packs and Club.                                                                                                  | BJ-301.             |
 | 11  | Play Console: data-safety form, content rating, target audience and the **Families policy** (under-13 path kept).                | BJ-334, OQ-87.      |

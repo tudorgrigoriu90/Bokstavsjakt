@@ -15,10 +15,10 @@ import {
 const GOOD = {
   expo: {
     version: '0.1.0',
-    scheme: 'bokstavsjakt',
+    scheme: ['kubi', 'bokstavsjakt'],
     orientation: 'portrait',
     android: {
-      package: 'se.bokstavsjakt.app',
+      package: 'se.nyttaai.kubi',
       versionCode: 1,
       intentFilters: [
         {
@@ -41,6 +41,17 @@ test('the real app.json passes', () => {
 
 test('checkAppJson accepts a complete config', () => {
   assert.deepEqual(checkAppJson(GOOD), []);
+});
+
+test('checkAppJson needs kubi first and keeps the old scheme for old invites (OQ-98)', () => {
+  for (const scheme of ['kubi', 'bokstavsjakt', ['bokstavsjakt', 'kubi']]) {
+    const bad = clone();
+    bad.expo.scheme = scheme;
+    assert.ok(
+      checkAppJson(bad).some((p) => /scheme/.test(p)),
+      JSON.stringify(scheme),
+    );
+  }
 });
 
 test('checkAppJson reports each missing or wrong field', () => {

@@ -152,7 +152,7 @@ describe('ErrorState (BJ-332)', () => {
     expect(screen.getAllByRole('button')).toHaveLength(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Uppdatera i Google Play' }));
     expect(open).toHaveBeenCalledWith(
-      'https://play.google.com/store/apps/details?id=se.bokstavsjakt.app',
+      'https://play.google.com/store/apps/details?id=se.nyttaai.kubi',
     );
   });
 });

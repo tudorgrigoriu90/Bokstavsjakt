@@ -80,7 +80,7 @@ test('checkHtml requires inline scripts to be allowed by a CSP hash', () => {
 
 test('internalLinks resolves directories to index.html and ignores anchors and schemes', () => {
   const html =
-    '<a href="r/">x</a><a href="#top">y</a><a href="mailto:a@b.se">z</a><a href="bokstavsjakt://r/ABC234">w</a><a href="../integritet.html#data">v</a>';
+    '<a href="r/">x</a><a href="#top">y</a><a href="mailto:a@b.se">z</a><a href="kubi://r/ABC234">w</a><a href="../integritet.html#data">v</a>';
   assert.deepEqual(internalLinks('web/r/index.html', html), [
     'web/r/r/index.html',
     'web/integritet.html',

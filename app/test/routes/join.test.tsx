@@ -237,7 +237,7 @@ describe('QR scan (BJ-157)', () => {
     expect(screen.getByText('Rikta kameran mot QR-koden i värdens telefon.')).toBeOnTheScreen();
     await fireEvent(camera, 'barcodeScanned', { data: 'https://example.com/hello' });
     expect(screen.getByTestId('qr-invalid')).toHaveTextContent('Det där är ingen rumskod.');
-    await fireEvent(camera, 'barcodeScanned', { data: 'bokstavsjakt://r/KX7P2M' });
+    await fireEvent(camera, 'barcodeScanned', { data: 'kubi://r/KX7P2M' });
     expect(rpc).toHaveBeenCalledWith('join_room', { p: { code: 'KX7P2M' } });
     expect(await screen.findByText('room')).toBeOnTheScreen();
     expect(trackSpy).toHaveBeenCalledWith('room_joined', { source: 'qr' });

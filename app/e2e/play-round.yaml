@@ -1,6 +1,6 @@
 # Critical flow (PRD §13 E2E, BJ-318): a bot host creates a room, the app joins through the invite
 # link, both play one round on the letter K, validate, and see the round results and game over.
-appId: se.bokstavsjakt.app
+appId: se.nyttaai.kubi
 tags:
   - nightly
 ---
@@ -9,7 +9,7 @@ tags:
     file: bot.js
     env:
       ACTION: host
-- openLink: 'bokstavsjakt://r/${output.code}'
+- openLink: 'kubi://r/${output.code}'
 - extendedWaitUntil:
     visible: 'Väntar på att Robot startar…'
     timeout: 20000

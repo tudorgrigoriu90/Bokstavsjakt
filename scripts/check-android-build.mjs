@@ -21,7 +21,8 @@ export function checkAppJson(json) {
   const problems = [];
   const android = expo.android ?? {};
   if (!SEMVER_RE.test(String(expo.version))) problems.push('expo.version must be x.y.z');
-  if (expo.scheme !== 'bokstavsjakt') problems.push('expo.scheme must be "bokstavsjakt"');
+  if (JSON.stringify(expo.scheme) !== '["kubi","bokstavsjakt"]')
+    problems.push('expo.scheme must be ["kubi", "bokstavsjakt"] (old invites keep working, OQ-98)');
   if (expo.orientation !== 'portrait') problems.push('expo.orientation must be "portrait"');
   if (!PACKAGE_RE.test(String(android.package)))
     problems.push('android.package must be a lower-case reverse-domain id (OQ-21)');

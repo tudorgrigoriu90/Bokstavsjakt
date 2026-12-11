@@ -26,7 +26,7 @@ export function filterCodeInput(text: string): CodeInput {
 }
 
 /**
- * The room code in an invite: a bare code, `bokstavsjakt://r/<CODE>`, `https://…/r/<CODE>` or the
+ * The room code in an invite: a bare code, `kubi://r/<CODE>` (or the old `bokstavsjakt://`), `https://…/r/<CODE>` or the
  * Pages fallback `…/r/?code=<CODE>` (web/assets/join.js). Null when there is no valid code.
  */
 export function codeFromInvite(text: string): string | null {

@@ -1,7 +1,7 @@
 import { SHARE_TITLE } from '@bokstavsjakt/game-core';
 
 import appJson from '../../app.json';
-import { APP_NAME } from '../config/brand';
+import { ANDROID_PACKAGE, APP_NAME, PLAY_STORE_URL } from '../config/brand';
 import { en } from './en';
 import { ro } from './ro';
 import { sv } from './sv';
@@ -33,9 +33,13 @@ describe('brand name (BJ-338)', () => {
     expect(sv.lobby.shareMessage).toContain('Spela Kubi med mig!');
   });
 
-  it('keeps the internal ids until the trademark check (OQ-62)', () => {
-    expect(appJson.expo.scheme).toBe('bokstavsjakt');
-    expect(appJson.expo.android.package).toBe('se.bokstavsjakt.app');
+  it('uses the Kubi ids and still accepts the old scheme (OQ-62, OQ-98)', () => {
+    expect(appJson.expo.slug).toBe('kubi');
+    expect(appJson.expo.scheme).toEqual(['kubi', 'bokstavsjakt']);
+    expect(appJson.expo.android.package).toBe('se.nyttaai.kubi');
+    expect(appJson.expo.ios.bundleIdentifier).toBe('se.nyttaai.kubi');
+    expect(ANDROID_PACKAGE).toBe(appJson.expo.android.package);
+    expect(PLAY_STORE_URL).toBe('https://play.google.com/store/apps/details?id=se.nyttaai.kubi');
   });
 
   it('no native permission text mentions the old name', () => {

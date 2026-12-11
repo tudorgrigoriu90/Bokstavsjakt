@@ -54,6 +54,6 @@ npm run check:domain -- example.se
 
 It must print `ready for production`. It checks that
 `https://example.se/.well-known/assetlinks.json` is served as JSON without a redirect, names
-`se.bokstavsjakt.app` with a real SHA-256 fingerprint, and that `/r/`, `/privacy`, `/integritet`
+`se.nyttaai.kubi` with a real SHA-256 fingerprint, and that `/r/`, `/privacy`, `/integritet`
 and `/play/` answer. Then on a phone with the new build: Settings → Apps → Kubi → Open by default
 shows the domain as verified, and tapping an invite link in a chat opens the app.

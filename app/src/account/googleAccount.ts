@@ -12,11 +12,11 @@ import { resetSession, useSession } from '../stores/session';
  * Google" switches to that player. Pro can still be restored through the store without an
  * account (BJ-263).
  *
- * The OAuth page opens in the browser and returns to `bokstavsjakt://auth-callback?code=…`
+ * The OAuth page opens in the browser and returns to `kubi://auth-callback?code=…`
  * (PKCE), handled by the `auth-callback` route with `completeGoogleAuth`. Supabase needs the
  * Google provider, manual linking and this redirect URL enabled (OQ-73).
  */
-export const AUTH_REDIRECT = 'bokstavsjakt://auth-callback';
+export const AUTH_REDIRECT = 'kubi://auth-callback';
 
 const OAUTH = {
   provider: 'google' as const,

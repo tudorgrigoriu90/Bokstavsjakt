@@ -41,6 +41,7 @@ afterEach(() => {
 
 describe('redirectSystemPath (BJ-141)', () => {
   it.each([
+    ['kubi://r/ABC234', '/r/ABC234'],
     ['bokstavsjakt://r/ABC234', '/r/ABC234'],
     ['bokstavsjakt://r/abc234', '/r/ABC234'],
     ['https://tudorgrigoriu90.github.io/Bokstavsjakt/r/ABC234', '/r/ABC234'],

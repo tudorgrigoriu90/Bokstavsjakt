@@ -19,6 +19,10 @@ afterEach(resetStores);
 const OTHER = '00000000-0000-4000-8000-0000000000aa';
 
 describe('Google account linking (BJ-137)', () => {
+  it('returns to the Kubi scheme (OQ-98)', () => {
+    expect(AUTH_REDIRECT).toBe('kubi://auth-callback');
+  });
+
   it('links the current player and opens the Google page', async () => {
     const fake = fakeSupabase({}, { session: true });
     const open = jest.fn(async () => undefined);

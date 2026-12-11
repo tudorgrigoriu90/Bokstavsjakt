@@ -71,13 +71,13 @@ with the system language set to English.
 
 ## 5. Deep links and web
 
-| #   | Check                                                                                                | Pass/Fail | Date | Notes |
-| --- | ---------------------------------------------------------------------------------------------------- | --------- | ---- | ----- |
-| 5.1 | `https://<domain>/r/<CODE>` with the app installed opens the join flow directly (App Links verified) |           |      |       |
-| 5.2 | Same link without the app → web page shows the code and the Google Play link                         |           |      |       |
-| 5.3 | `bokstavsjakt://r/<CODE>` opens the join flow; an invalid code shows a friendly message              |           |      |       |
-| 5.4 | Link opened on a fresh install → onboarding, then straight into that room                            |           |      |       |
-| 5.5 | Privacy policy and terms pages load (sv and en) from the app's Om appen screen                       |           |      |       |
+| #   | Check                                                                                                                   | Pass/Fail | Date | Notes |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | --------- | ---- | ----- |
+| 5.1 | `https://<domain>/r/<CODE>` with the app installed opens the join flow directly (App Links verified)                    |           |      |       |
+| 5.2 | Same link without the app → web page shows the code and the Google Play link                                            |           |      |       |
+| 5.3 | `kubi://r/<CODE>` (and the old `bokstavsjakt://r/<CODE>`) opens the join flow; an invalid code shows a friendly message |           |      |       |
+| 5.4 | Link opened on a fresh install → onboarding, then straight into that room                                               |           |      |       |
+| 5.5 | Privacy policy and terms pages load (sv and en) from the app's Om appen screen                                          |           |      |       |
 
 ## 6. Store purchase and restore (test track, licence tester account)
 
@@ -135,7 +135,7 @@ rendering per-player UI.
 
 | #    | Check                                                                                                                                                                                                                                      | Pass/Fail | Date | Notes |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ---- | ----- |
-| 10.1 | Cold start ≤ 3 s to an interactive Home: force-stop, then `adb shell am start -W -n se.bokstavsjakt.app/.MainActivity` (TotalTime), and confirm the Home buttons respond; median of 5                                                      |           |      |       |
+| 10.1 | Cold start ≤ 3 s to an interactive Home: force-stop, then `adb shell am start -W -n se.nyttaai.kubi/.MainActivity` (TotalTime), and confirm the Home buttons respond; median of 5                                                          |           |      |       |
 | 10.2 | Room as full as possible (Pro host, 50 slots; join from every phone/emulator available, record the player count in Notes): answering holds 60 fps while typing, per Developer options → Profile HWUI rendering (bars under the green line) |           |      |       |
 | 10.3 | Same room: scroll the validation list and the lobby/results/game-over lists quickly; no dropped-frame bursts, no blank rows that persist                                                                                                   |           |      |       |
-| 10.4 | Android Studio profiler (or `adb shell dumpsys gfxinfo se.bokstavsjakt.app`): janky frames < 5 % over one full round                                                                                                                       |           |      |       |
+| 10.4 | Android Studio profiler (or `adb shell dumpsys gfxinfo se.nyttaai.kubi`): janky frames < 5 % over one full round                                                                                                                           |           |      |       |

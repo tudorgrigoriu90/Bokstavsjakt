@@ -27,6 +27,7 @@ describe('codeFromInvite', () => {
   it.each([
     ['KX7P2M', 'KX7P2M'],
     [' kx7p2m ', 'KX7P2M'],
+    ['kubi://r/KX7P2M', 'KX7P2M'],
     ['bokstavsjakt://r/KX7P2M', 'KX7P2M'],
     ['https://tudorgrigoriu90.github.io/Bokstavsjakt/r/KX7P2M', 'KX7P2M'],
     ['https://tudorgrigoriu90.github.io/Bokstavsjakt/r/KX7P2M/', 'KX7P2M'],

@@ -51,7 +51,7 @@ function main() {
     return;
   }
   for (const el of document.querySelectorAll('[data-code]')) el.textContent = code;
-  const appLink = `bokstavsjakt://r/${code}`;
+  const appLink = `kubi://r/${code}`;
   for (const el of document.querySelectorAll('[data-app-link]')) el.setAttribute('href', appLink);
   const play = playHref(code);
   for (const el of document.querySelectorAll('[data-play-link]')) el.setAttribute('href', play);
