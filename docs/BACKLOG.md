@@ -3470,6 +3470,21 @@
 - **Tests (write first):** `scripts/__tests__/link-domain.test.mjs` (config, switch, consistency, live test with a fake fetch).
 - **Definition of Done:** §14.7
 
+### BJ-415 · Intermediate daily leaderboard, final at midnight
+
+- **Type:** Story · **Priority:** High · **Phase:** MVP · **Estimate:** 2 SP
+- **Status:** DONE
+- **Depends on:** BJ-405
+- **Requirements:** FR-071
+- **Labels:** owner decision 2026-12-11 · **Track:** DB+APP
+- **Description:** As a daily player, I want to see where I stand during the day; at midnight the list becomes final. The owner found an empty board until midnight unappealing.
+- **Acceptance criteria:**
+  1. Before midnight `get_daily_leaderboard` returns the live board with `final: false`; the app labels it "intermediate, final list at midnight".
+  2. A player's own result shows the intermediate total and rank; the points per answer (rarity) stay hidden until final (BJ-405 AC1 kept for single answers).
+  3. At midnight the board and results are frozen and `final: true`.
+- **Tests (write first):** SQL tests (daily-fair, daily) and app tests (daily, leaderboard).
+- **Definition of Done:** §14.7
+
 ---
 
 ## Phase summary

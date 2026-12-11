@@ -33,7 +33,7 @@ interface Result {
   final: boolean;
 }
 interface Board {
-  top: unknown[];
+  top: { rank: number; points: number }[];
   me: unknown;
   friends: unknown[];
   final: boolean;
@@ -44,23 +44,22 @@ const submit = (uid: string, date: string, answers = ['bxa', 'bxq']) =>
   db.rpc<Result>(uid, 'submit_daily', { date, answers, idempotencyKey: randomUUID() });
 
 describe('daily challenge fairness (BJ-405)', () => {
-  it('hides points, total and rank until the day is final', async () => {
+  it('shows an intermediate total, rank and board; per-answer points only once final (BJ-415)', async () => {
     db.clock.set('2026-11-12T10:00:00Z');
     const a = await db.createUser();
     const { date } = await start(a);
     const r = await submit(a, date);
-    expect(r).toMatchObject({ total: 0, rank: null, final: false });
+    expect(r).toMatchObject({ total: 4, rank: 1, final: false });
     expect(r.answers).toEqual([
       { text: 'bxa', valid: true, points: 0 },
       { text: 'bxq', valid: false, points: 0 },
     ]);
     const b = await db.createUser();
-    expect(await db.rpc<Board>(b, 'get_daily_leaderboard', { date })).toEqual({
-      top: [],
-      me: null,
-      friends: [],
-      final: false,
-    });
+    const live = await db.rpc<Board>(b, 'get_daily_leaderboard', { date });
+    expect(live.final).toBe(false);
+    expect(live.me).toBeNull();
+    expect(live.top).toHaveLength(1);
+    expect(live.top[0]).toMatchObject({ rank: 1, points: 4 });
     db.clock.set('2026-11-13T10:00:00Z');
     await db.sql('select bj.daily_job()');
     const after = await db.rpc<{ result: Result }>(a, 'get_daily', {});

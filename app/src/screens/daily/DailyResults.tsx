@@ -26,10 +26,13 @@ function rarityKey(points: number): 'daily.rarity.rare' | 'daily.rarity.common' 
 }
 
 export function summaryText(t: Translate, r: DailyResult, withPlayers = false): string {
-  // Before the day is final only validity is known (BJ-405).
+  // Before midnight: the intermediate total and rank (BJ-415); points per answer stay hidden.
   if (!r.final) {
-    const valid = r.answers.filter((a) => a.valid).length;
-    return t('daily.pendingSummary', { letter: r.letter, valid, count: r.answers.length });
+    if (r.rank === null) {
+      const valid = r.answers.filter((a) => a.valid).length;
+      return t('daily.pendingSummary', { letter: r.letter, valid, count: r.answers.length });
+    }
+    return t('daily.intermediateSummary', { letter: r.letter, points: r.total, rank: r.rank });
   }
   if (r.rank === null) return t('daily.summaryNoRank', { letter: r.letter, points: r.total });
   return withPlayers
@@ -44,7 +47,7 @@ export function summaryText(t: Translate, r: DailyResult, withPlayers = false): 
 
 /**
  * Dagens resultat (docs/design/13): per-answer validity and rarity points, share, leaderboard.
- * Until the day is final only validity shows (BJ-405).
+ * Until midnight the total and rank are intermediate and the points per answer hidden (BJ-415).
  */
 export function DailyResults({
   result,

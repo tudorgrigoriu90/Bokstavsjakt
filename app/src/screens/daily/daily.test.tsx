@@ -6,10 +6,11 @@ import type { DailyChallenge, DailyResult } from '@/api/daily';
 import { useToasts } from '@/components/Toast';
 import { useDailyDraft } from '@/stores/dailyDraft';
 import { useDailyStatus } from '@/stores/dailyStatus';
+import { makeT } from '@/i18n';
 import { useSettings } from '@/stores/settings';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
-import { DailyResults } from './DailyResults';
+import { DailyResults, summaryText } from './DailyResults';
 import { DailyScreen, type DailyScreenProps } from './DailyScreen';
 
 const TODAY = '2026-12-01'; // a Tuesday
@@ -39,12 +40,10 @@ const RESULT: DailyResult = {
   streak: 5,
   final: true,
 };
-/** What submit_daily answers during the day: no points, total or rank yet (BJ-405). */
+/** What submit_daily answers during the day: intermediate total and rank, no points per answer (BJ-415). */
 const PENDING: DailyResult = {
   ...RESULT,
   answers: RESULT.answers.map((a) => ({ ...a, points: 0 })),
-  total: 0,
-  rank: null,
   final: false,
 };
 
@@ -137,16 +136,18 @@ describe('DailyScreen', () => {
     // Pressing Start told the server when the 90 s began (BJ-405).
     expect(started).toContainEqual({ lang: 'sv', start: true });
     // During the day only validity shows; points and rank come at midnight (BJ-405).
-    expect(await screen.findByText('R · 2 av 3 giltiga')).toBeOnTheScreen();
+    expect(await screen.findByText('R · 14 p · plats 12 just nu')).toBeOnTheScreen();
     expect(screen.getByLabelText('Stad, Rättvik, giltigt')).toBeOnTheScreen();
     expect(screen.getByLabelText('Djur, Rxq, ogiltigt, okänt ord')).toBeOnTheScreen();
     expect(
-      screen.getByText('Poängen och hur ovanliga svaren är visas vid midnatt, när dagen är slut.'),
+      screen.getByText(
+        'Ställningen är preliminär. Poängen per svar och slutlistan kommer vid midnatt.',
+      ),
     ).toBeOnTheScreen();
     expect(screen.getByText('🔥 Svit: 5 dagar')).toBeOnTheScreen();
     expect(useDailyDraft.getState().draft).toBeNull();
     expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
-    expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 0 });
+    expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 14 });
   });
 
   it('submits automatically when the 90 s run out', async () => {
@@ -180,7 +181,7 @@ describe('DailyScreen', () => {
     expect(screen.getByLabelText('Stad, Rättvik, giltigt, 10 poäng, sällsynt')).toBeOnTheScreen();
     expect(screen.getByLabelText('Land, Rumänien, giltigt, 4 poäng, vanligt')).toBeOnTheScreen();
     expect(screen.getByLabelText('Djur, Rxq, ogiltigt, 0 poäng, okänt ord')).toBeOnTheScreen();
-    expect(screen.queryByText(/visas vid midnatt/)).toBeNull();
+    expect(screen.queryByText(/kommer vid midnatt/)).toBeNull();
   });
 
   it('resumes a started attempt with its answers and clock', async () => {
@@ -297,7 +298,7 @@ describe('DailyScreen', () => {
     await renderDaily().done;
     await fireEvent.press(await screen.findByRole('button', { name: 'Dela' }));
     expect(share).toHaveBeenCalledWith({
-      message: 'Kubi · Dagens utmaning 2026-12-01\nR · 2 av 3 giltiga\n🔥 5 dagar i rad',
+      message: 'Kubi · Dagens utmaning 2026-12-01\nR · 14 p · plats 12 just nu\n🔥 5 dagar i rad',
     });
   });
 
@@ -339,6 +340,12 @@ describe('DailyScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Tillbaka' }));
     expect(props.onBack).toHaveBeenCalledTimes(1);
     expect(useDailyDraft.getState().draft?.answers[0]).toBe('Rom');
+  });
+});
+
+describe('summaryText', () => {
+  it('without an intermediate rank, counts the valid answers (BJ-415)', () => {
+    expect(summaryText(makeT('sv'), { ...PENDING, rank: null })).toBe('R · 2 av 3 giltiga');
   });
 });
 
@@ -429,7 +436,7 @@ describe('DailyScreen in English', () => {
     expect(screen.getByText(/Börjar inte på S/)).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Skicka in' }));
     expect(submitted).toEqual([expect.objectContaining({ lang: 'ro' })]);
-    await screen.findByText('R · 2 av 3 giltiga');
+    await screen.findByText('R · 14 p · plats 12 just nu');
     expect(useDailyStatus.getState().byLang).toEqual({
       sv: { lastPlayedDate: null, streak: 0 },
       ro: { lastPlayedDate: TODAY, streak: 5 },

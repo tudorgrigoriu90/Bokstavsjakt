@@ -190,8 +190,8 @@ describe('daily challenge per country (BJ-361)', () => {
     }>(uid, 'export_my_data', {});
     expect(out.dailyAnswers).toHaveLength(1);
     expect(out.dailyAnswers[0]?.lang).toBe('ro');
-    // The day is not final yet: the export shows no points (BJ-405).
-    expect(out.dailyAnswers[0]?.result).toMatchObject({ total: 0, final: false });
+    // The day is not final yet (BJ-405): marked as such.
+    expect(out.dailyAnswers[0]?.result).toMatchObject({ final: false });
   });
 });
 

@@ -137,8 +137,8 @@ describe('submit_daily (BJ-212)', () => {
         { text: '  BXC ', valid: true, points: 0 }, // normalised like the game
         { text: 'Bxz', valid: false, points: 0 },
       ],
-      total: 0,
-      rank: null,
+      total: 12, // intermediate (BJ-415); the points per answer stay hidden
+      rank: 1,
       players: 1,
       streak: expect.any(Number) as number,
       final: false,

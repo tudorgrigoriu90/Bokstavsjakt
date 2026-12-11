@@ -79,12 +79,13 @@ describe('DailyLeaderboardScreen', () => {
     expect(await screen.findByText('Ingen har spelat än idag.')).toBeOnTheScreen();
   });
 
-  it("today's board says it shows at midnight (BJ-405)", async () => {
-    serve({ top: [], me: null, friends: [], final: false });
+  it("today's board is intermediate until midnight, then final (BJ-415)", async () => {
+    serve({ top: TOP, me: null, friends: [], final: false });
     await render(<DailyLeaderboardScreen onBack={jest.fn()} now={NOW} />);
     expect(
-      await screen.findByText('Topplistan visas vid midnatt, när dagen är slut.'),
+      await screen.findByText('Preliminär topplista. Slutlistan kommer vid midnatt.'),
     ).toBeOnTheScreen();
+    expect(screen.getByLabelText('Plats 1, Spelare 1, 100 poäng')).toBeOnTheScreen();
   });
 
   it('retries after a failure and goes back', async () => {
