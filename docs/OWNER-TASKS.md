@@ -8,7 +8,7 @@ it unblocks. Code work is in `docs/BACKLOG.md` (epic BJ-E23); decisions are in
 
 | #   | Task                                                                                                                            | Why / unblocks                                                                                 |
 | --- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 1   | Play a full game on two real phones (Android + Android or web) and note anything odd.                                           | PROD-1 / G2: no device has run a full game yet.                                                |
+| 1   | ~~Play a full game on two real phones (Android + Android or web) and note anything odd.~~ **Done (owner, by 2026-12-11).**      | PROD-1 / G2: no device has run a full game yet.                                                |
 | 2   | Buy the domain before production, point it at GitHub Pages and fill in the Play signing fingerprint; the domain test must pass. | OQ-91 decided: own domain. Steps in `docs/runbooks/own-domain.md`; `docs/RELEASE.md` check 16. |
 | 3   | Add the GitHub Actions secrets (Supabase URL, service key, access token, keystore).                                             | BJ-124, OPS-5, H2: CI deploys, monitoring jobs and migrations need them.                       |
 | 4   | Create Sentry and PostHog projects (EU) and add their public keys, or decide to launch without them.                            | Crash reports and analytics; both stay off under 13 (OQ-87).                                   |
