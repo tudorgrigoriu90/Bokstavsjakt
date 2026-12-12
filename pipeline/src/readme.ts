@@ -5,6 +5,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { sqlSeedPath, type DictionaryBundle, type SourceMeta } from './bundle';
 import { SERVER_DATA_KINDS, type PipelineCountry, type ServerDataKind } from './country';
+import { importFile } from './importers';
 
 export const readmePath = (lang: string): string => `supabase/seed/${lang}/README.md`;
 
@@ -118,6 +119,28 @@ export function renderReadme(input: ReadmeInput): string {
       ];
     }),
   );
+  const imports = country.imports ?? [];
+  const imported =
+    imports.length === 0
+      ? []
+      : [
+          '## Imported lists',
+          '',
+          `Lists read from the files a publisher offers (official registers, classifications, Wiktionary indexes) by \`npm run import -w @bokstavsjakt/pipeline -- ${lang} --from <download folder>\`. Download the files into one folder under the names below; \`--fetch\` downloads the API files itself. The header of every list repeats this, with the exact reading rule.`,
+          '',
+          mdTable(
+            ['List', 'File in the download folder', 'From', 'How'],
+            imports.flatMap((list) =>
+              list.files.map((file) => [
+                code(`pipeline/seed/${lang}/${importFile(list)}`),
+                code(file.name),
+                `<${file.url}>`,
+                file.how === undefined ? 'download' : mdText(file.how),
+              ]),
+            ),
+          ),
+          '',
+        ];
   const named =
     migrations.length === 0
       ? ['No migration has such a name yet.']
@@ -149,11 +172,20 @@ export function renderReadme(input: ReadmeInput): string {
       '',
       ...named,
       '',
+      ...imported,
       '## How to regenerate',
       '',
-      'From the repository root. The first command needs the network (Wikidata); the others do not.',
+      imports.length === 0
+        ? 'From the repository root. The first command needs the network (Wikidata); the others do not.'
+        : "From the repository root. The first two commands need the network (the publishers' APIs, Wikidata); the others do not.",
       '',
       '```bash',
+      ...(imports.length === 0
+        ? []
+        : [
+            '# Import the lists of the publishers\' files again (see "Imported lists"; --fetch needs the network).',
+            `npm run import -w @bokstavsjakt/pipeline -- ${lang} --from <download folder> --fetch`,
+          ]),
       '# Record the Wikidata lists of this country again (only when the lists should change).',
       `npm run wd-lists -w @bokstavsjakt/pipeline -- ${lang}`,
       '# Rebuild the first-name lists from their counts files.',

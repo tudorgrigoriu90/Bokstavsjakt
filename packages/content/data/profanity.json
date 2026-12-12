@@ -522,6 +522,282 @@
       "term": "labagiu",
       "mode": "prefix",
       "pattern": "^l+a+b+a+g+i+u+"
+    },
+    {
+      "lang": "pl",
+      "term": "chuj",
+      "mode": "prefix",
+      "pattern": "^c+h+u+j+"
+    },
+    {
+      "lang": "pl",
+      "term": "ciota",
+      "mode": "word",
+      "pattern": "^c+i+o+t+a+$"
+    },
+    {
+      "lang": "pl",
+      "term": "cipa",
+      "mode": "word",
+      "pattern": "^c+i+p+a+$"
+    },
+    {
+      "lang": "pl",
+      "term": "cipk",
+      "mode": "prefix",
+      "pattern": "^c+i+p+k+"
+    },
+    {
+      "lang": "pl",
+      "term": "dojeb",
+      "mode": "prefix",
+      "pattern": "^d+o+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "dopierd",
+      "mode": "prefix",
+      "pattern": "^d+o+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "dziwk",
+      "mode": "prefix",
+      "pattern": "^d+z+i+w+k+"
+    },
+    {
+      "lang": "pl",
+      "term": "fiut",
+      "mode": "prefix",
+      "pattern": "^f+i+u+t+"
+    },
+    {
+      "lang": "pl",
+      "term": "jeba",
+      "mode": "prefix",
+      "pattern": "^j+e+b+a+"
+    },
+    {
+      "lang": "pl",
+      "term": "jebi",
+      "mode": "prefix",
+      "pattern": "^j+e+b+i+"
+    },
+    {
+      "lang": "pl",
+      "term": "jebn",
+      "mode": "prefix",
+      "pattern": "^j+e+b+n+"
+    },
+    {
+      "lang": "pl",
+      "term": "kurw",
+      "mode": "prefix",
+      "pattern": "^k+u+r+w+"
+    },
+    {
+      "lang": "pl",
+      "term": "kutas",
+      "mode": "prefix",
+      "pattern": "^k+u+t+a+s+"
+    },
+    {
+      "lang": "pl",
+      "term": "najeb",
+      "mode": "prefix",
+      "pattern": "^n+a+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "nakurw",
+      "mode": "prefix",
+      "pattern": "^n+a+k+u+r+w+"
+    },
+    {
+      "lang": "pl",
+      "term": "napierd",
+      "mode": "prefix",
+      "pattern": "^n+a+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "odjeb",
+      "mode": "prefix",
+      "pattern": "^o+d+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "odpierd",
+      "mode": "prefix",
+      "pattern": "^o+d+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "ojeb",
+      "mode": "prefix",
+      "pattern": "^o+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "opierd",
+      "mode": "prefix",
+      "pattern": "^o+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "pierdal",
+      "mode": "prefix",
+      "pattern": "^p+i+e+r+d+a+l+"
+    },
+    {
+      "lang": "pl",
+      "term": "pierdol",
+      "mode": "prefix",
+      "pattern": "^p+i+e+r+d+o+l+"
+    },
+    {
+      "lang": "pl",
+      "term": "pizd",
+      "mode": "prefix",
+      "pattern": "^p+i+z+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "podjeb",
+      "mode": "prefix",
+      "pattern": "^p+o+d+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "podkurw",
+      "mode": "prefix",
+      "pattern": "^p+o+d+k+u+r+w+"
+    },
+    {
+      "lang": "pl",
+      "term": "podpierd",
+      "mode": "prefix",
+      "pattern": "^p+o+d+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "pojeb",
+      "mode": "prefix",
+      "pattern": "^p+o+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "popierd",
+      "mode": "prefix",
+      "pattern": "^p+o+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "przyjeb",
+      "mode": "prefix",
+      "pattern": "^p+r+z+y+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "przypierd",
+      "mode": "prefix",
+      "pattern": "^p+r+z+y+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "rozjeb",
+      "mode": "prefix",
+      "pattern": "^r+o+z+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "rozpierd",
+      "mode": "prefix",
+      "pattern": "^r+o+z+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "skurw",
+      "mode": "prefix",
+      "pattern": "^s+k+u+r+w+"
+    },
+    {
+      "lang": "pl",
+      "term": "spierd",
+      "mode": "prefix",
+      "pattern": "^s+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "sukinsyn",
+      "mode": "prefix",
+      "pattern": "^s+u+k+i+n+s+y+n+"
+    },
+    {
+      "lang": "pl",
+      "term": "ujeb",
+      "mode": "prefix",
+      "pattern": "^u+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "upierd",
+      "mode": "prefix",
+      "pattern": "^u+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "wjeb",
+      "mode": "prefix",
+      "pattern": "^w+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "wkurw",
+      "mode": "prefix",
+      "pattern": "^w+k+u+r+w+"
+    },
+    {
+      "lang": "pl",
+      "term": "wpierd",
+      "mode": "prefix",
+      "pattern": "^w+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "wyjeb",
+      "mode": "prefix",
+      "pattern": "^w+y+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "wykurw",
+      "mode": "prefix",
+      "pattern": "^w+y+k+u+r+w+"
+    },
+    {
+      "lang": "pl",
+      "term": "wypierd",
+      "mode": "prefix",
+      "pattern": "^w+y+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "zajeb",
+      "mode": "prefix",
+      "pattern": "^z+a+j+e+b+"
+    },
+    {
+      "lang": "pl",
+      "term": "zapierd",
+      "mode": "prefix",
+      "pattern": "^z+a+p+i+e+r+d+"
+    },
+    {
+      "lang": "pl",
+      "term": "zjeb",
+      "mode": "prefix",
+      "pattern": "^z+j+e+b+"
     }
   ],
   "allow": [

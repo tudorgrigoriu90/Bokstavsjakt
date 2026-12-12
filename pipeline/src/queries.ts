@@ -21,24 +21,67 @@ export function taxaOf(lang: string, groups: readonly string[]): string {
   ].join('\n');
 }
 
-/** Labels in `lang` of items that are instances (or, with `sub`, direct subclasses) of `classes`. */
+/** A SPARQL string literal. */
+const sparqlString = (text: string): string => `"${text.replace(/[\\"]/g, '\\$&')}"`;
+
+/**
+ * Labels in `lang` of items that are instances (or, with `sub`, direct subclasses) of `classes`.
+ * `deep` follows the whole subclass tree (an instance or subclass of a subclass of … a class);
+ * `pattern` keeps only labels that match a regular expression (e.g. one lower-case word).
+ */
 export function labelsOf(
   lang: string,
   classes: readonly string[],
-  opts: { readonly country?: string; readonly minSitelinks?: number; readonly sub?: boolean } = {},
+  opts: {
+    readonly country?: string;
+    readonly minSitelinks?: number;
+    readonly sub?: boolean;
+    readonly deep?: boolean;
+    readonly pattern?: string;
+  } = {},
 ): string {
-  const { country, minSitelinks = 0, sub = false } = opts;
+  const { country, minSitelinks = 0, sub = false, deep = false, pattern } = opts;
+  const path = deep ? '(wdt:P31|wdt:P279)/wdt:P279*' : `wdt:P31${sub ? '|wdt:P279' : ''}`;
+  const filters = [
+    `LANG(?label) = "${lang}"`,
+    ...(minSitelinks > 0 ? [`?s >= ${minSitelinks}`] : []),
+    ...(pattern === undefined ? [] : [`REGEX(STR(?label), ${sparqlString(pattern)})`]),
+  ];
   return [
     'SELECT DISTINCT ?label WHERE {',
     ` VALUES ?c { ${classes.map((c) => `wd:${c}`).join(' ')} }`,
     // The country first: it is the most selective pattern and keeps big queries under the timeout.
     country ? ` ?i wdt:P17 wd:${country}.` : '',
-    ` ?i wdt:P31${sub ? '|wdt:P279' : ''} ?c; rdfs:label ?label${minSitelinks > 0 ? '; wikibase:sitelinks ?s' : ''}.`,
-    ` FILTER(LANG(?label) = "${lang}"${minSitelinks > 0 ? ` && ?s >= ${minSitelinks}` : ''})`,
+    ` ?i ${path} ?c; rdfs:label ?label${minSitelinks > 0 ? '; wikibase:sitelinks ?s' : ''}.`,
+    ` FILTER(${filters.join(' && ')})`,
     '}',
   ]
     .filter((l) => l !== '')
     .join('\n');
+}
+
+/**
+ * Like `taxaOf`, for a Wikipedia whose species titles carry a disambiguation ("Kos (ptak)") and
+ * whose own names end like Latin ones ("Sikora modra"), as the Polish one (BJ-427): titles with a
+ * bracket are kept (the cleaning drops the bracket), and a title counts as Latin, and is left out,
+ * when it is the scientific name or an ASCII "Genus epithet" in the genus of the item's own
+ * scientific name. Pair it with `latinNameEndings: []`.
+ */
+export function taxaTitlesOf(lang: string, groups: readonly string[]): string {
+  return [
+    'PREFIX wd: <http://www.wikidata.org/entity/>',
+    'PREFIX wdt: <http://www.wikidata.org/prop/direct/>',
+    'PREFIX schema: <http://schema.org/>',
+    'SELECT DISTINCT ?label WHERE {',
+    ` VALUES ?g { ${groups.map((c) => `wd:${c}`).join(' ')} }`,
+    ' VALUES ?rank { wd:Q7432 wd:Q34740 }',
+    ' ?i wdt:P171* ?g; wdt:P105 ?rank; wdt:P225 ?s.',
+    ` ?a schema:about ?i; schema:isPartOf <https://${lang}.wikipedia.org/>; schema:name ?label.`,
+    ' BIND(REPLACE(STR(?label), " \\\\(.*\\\\)$", "") AS ?t)',
+    ' FILTER(LCASE(?t) != LCASE(STR(?s)))',
+    ' FILTER(!REGEX(?t, "^[A-Z][a-z]+ [a-z]+$") || STRBEFORE(?t, " ") != STRBEFORE(STR(?s), " "))',
+    '}',
+  ].join('\n');
 }
 
 /** river, lake, reservoir */

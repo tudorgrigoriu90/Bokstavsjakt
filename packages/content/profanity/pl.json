@@ -1,0 +1,198 @@
+{
+  "lang": "pl",
+  "meta": {
+    "source": "Kubi project (compact hand-curated list, BJ-427). Stems chosen from the forms in coldner/wulgaryzmy (MIT, © 2019 coldner, https://github.com/coldner/wulgaryzmy) and the Polish Wiktionary index \"Indeks:Polski - Wulgaryzmy\" (CC BY-SA 4.0), each checked against the Polish dictionaries; needs native review (OQ-216)",
+    "licence": "LicenseRef-Original",
+    "url": null,
+    "retrieved": "2026-12-12",
+    "count": 46
+  },
+  "policy": "Same policy as the Swedish and Romanian lists (OQ-8): blocks slurs and sexual/genital obscenities only; mild expletives (dupa, gówno, srać, debil) are not blocked. Words that are also ordinary Polish (suka = female dog, pedał = pedal) are not listed. Only whole-word and prefix terms: a verb with a prefix (zajebać, wypierdalać) has its own prefix term. Diacritics fold, so terms are written in base letters. A term that would catch an entry of a Polish dictionary is written as a whole word (cipa, ciota).",
+  "terms": [
+    {
+      "term": "chuj",
+      "mode": "prefix"
+    },
+    {
+      "term": "ciota",
+      "mode": "word"
+    },
+    {
+      "term": "cipa",
+      "mode": "word"
+    },
+    {
+      "term": "cipk",
+      "mode": "prefix"
+    },
+    {
+      "term": "dojeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "dopierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "dziwk",
+      "mode": "prefix"
+    },
+    {
+      "term": "fiut",
+      "mode": "prefix"
+    },
+    {
+      "term": "jeba",
+      "mode": "prefix"
+    },
+    {
+      "term": "jebi",
+      "mode": "prefix"
+    },
+    {
+      "term": "jebn",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurw",
+      "mode": "prefix"
+    },
+    {
+      "term": "kutas",
+      "mode": "prefix"
+    },
+    {
+      "term": "najeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "nakurw",
+      "mode": "prefix"
+    },
+    {
+      "term": "napierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "odjeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "odpierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "ojeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "opierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "pierdal",
+      "mode": "prefix"
+    },
+    {
+      "term": "pierdol",
+      "mode": "prefix"
+    },
+    {
+      "term": "pizd",
+      "mode": "prefix"
+    },
+    {
+      "term": "podjeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "podkurw",
+      "mode": "prefix"
+    },
+    {
+      "term": "podpierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "pojeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "popierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "przyjeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "przypierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "rozjeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "rozpierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "skurw",
+      "mode": "prefix"
+    },
+    {
+      "term": "spierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "sukinsyn",
+      "mode": "prefix"
+    },
+    {
+      "term": "ujeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "upierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "wjeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "wkurw",
+      "mode": "prefix"
+    },
+    {
+      "term": "wpierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "wyjeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "wykurw",
+      "mode": "prefix"
+    },
+    {
+      "term": "wypierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "zajeb",
+      "mode": "prefix"
+    },
+    {
+      "term": "zapierd",
+      "mode": "prefix"
+    },
+    {
+      "term": "zjeb",
+      "mode": "prefix"
+    }
+  ],
+  "allow": []
+}
