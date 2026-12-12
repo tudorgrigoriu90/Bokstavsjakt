@@ -1,9 +1,11 @@
+import { activeSeasonalSets, labelIn } from '@bokstavsjakt/content';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { t } from '../i18n';
 import { gameDate, parseTime } from '../lib/time';
 import { useDailyStatus } from '../stores/dailyStatus';
+import { useEntitlements } from '../stores/entitlements';
 import { useSettings } from '../stores/settings';
 
 /**
@@ -15,15 +17,26 @@ import { useSettings } from '../stores/settings';
  * notifications and re-planned whenever the settings or the daily status change (and on start):
  * - "Dagens utmaning väntar!" at the chosen time (default 18:00), not today if already played
  *   or the time has passed;
- * - "Din svit tar slut i kväll" at 21:00 today, only if the streak is ≥ 1 and today is unplayed.
+ * - "Din svit tar slut i kväll" at 21:00 today, only if the streak is ≥ 1 and today is unplayed;
+ * - "Sista dagen för Jul" at the chosen time on the last day of an open season of the game
+ *   country (BJ-452), once per season and not for Pro, who keep every season (FR-121).
  */
 export const DAYS_AHEAD = 7;
 export const STREAK_WARNING_TIME = '21:00';
 const CHANNEL_ID = 'reminders';
 
 export interface PlannedReminder {
-  kind: 'daily' | 'streak';
+  kind: 'daily' | 'streak' | 'season';
   date: Date;
+  /** The season's name, for `season`. */
+  name?: string;
+}
+
+/** The last day of an open season (local calendar). */
+export interface SeasonEnd {
+  name: string;
+  month: number;
+  day: number;
 }
 
 export interface PlanInput {
@@ -32,6 +45,7 @@ export interface PlanInput {
   time: string;
   playedToday: boolean;
   streak: number;
+  seasonEnds?: readonly SeasonEnd[];
 }
 
 function at(day: Date, minutes: number, offsetDays: number): Date {
@@ -47,6 +61,7 @@ export function planReminders({
   time,
   playedToday,
   streak,
+  seasonEnds = [],
 }: PlanInput): PlannedReminder[] {
   if (!enabled) return [];
   const minutes = parseTime(time) ?? (parseTime('18:00') as number);
@@ -58,6 +73,14 @@ export function planReminders({
   }
   const warning = at(now, parseTime(STREAK_WARNING_TIME) as number, 0);
   if (streak >= 1 && !playedToday && warning > now) plan.push({ kind: 'streak', date: warning });
+  for (const end of seasonEnds) {
+    for (let offset = 0; offset < DAYS_AHEAD; offset++) {
+      const date = at(now, minutes, offset);
+      if (date.getMonth() + 1 !== end.month || date.getDate() !== end.day) continue;
+      if (date > now) plan.push({ kind: 'season', date, name: end.name });
+      break;
+    }
+  }
   return plan.sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
@@ -74,6 +97,19 @@ export async function requestNotificationPermission(): Promise<boolean> {
   }
 }
 
+function content(item: PlannedReminder): { title: string; body: string } {
+  if (item.kind === 'season') {
+    return {
+      title: t('notifications.seasonTitle'),
+      body: t('notifications.seasonEnds', { name: item.name ?? '' }),
+    };
+  }
+  return {
+    title: t('notifications.title'),
+    body: item.kind === 'daily' ? t('notifications.daily') : t('notifications.streak'),
+  };
+}
+
 /** Cancels everything we scheduled and schedules the current plan. Never throws. */
 export async function applyReminders(plan: readonly PlannedReminder[]): Promise<void> {
   try {
@@ -87,10 +123,7 @@ export async function applyReminders(plan: readonly PlannedReminder[]): Promise<
     }
     for (const item of plan) {
       await Notifications.scheduleNotificationAsync({
-        content: {
-          title: t('notifications.title'),
-          body: item.kind === 'daily' ? t('notifications.daily') : t('notifications.streak'),
-        },
+        content: content(item),
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: item.date,
@@ -115,6 +148,13 @@ export function refreshReminders(now: Date = new Date()): Promise<void> {
       time: s.reminderTime,
       playedToday: daily.lastPlayedDate === gameDate(now, s.gameLanguage),
       streak: daily.streak,
+      seasonEnds: useEntitlements.getState().pro
+        ? []
+        : activeSeasonalSets(s.gameLanguage, now).map((set) => ({
+            name: labelIn(set.name, s.language),
+            month: set.window.to.month,
+            day: set.window.to.day,
+          })),
     }),
   );
 }
@@ -133,6 +173,7 @@ export function startReminderSync(): () => void {
       s.gameLanguage,
       d.lastPlayedDate,
       d.streak,
+      useEntitlements.getState().pro,
     ].join('|');
     if (key === last) return;
     last = key;
@@ -141,8 +182,10 @@ export function startReminderSync(): () => void {
   run();
   const unsubSettings = useSettings.subscribe(run);
   const unsubDaily = useDailyStatus.subscribe(run);
+  const unsubPro = useEntitlements.subscribe(run);
   return () => {
     unsubSettings();
     unsubDaily();
+    unsubPro();
   };
 }

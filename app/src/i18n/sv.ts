@@ -762,6 +762,8 @@ export const sv = {
     invited: 'Inbjuden',
   },
   notifications: {
+    seasonTitle: 'Sista chansen',
+    seasonEnds: 'Sista dagen för {name} – spela kategorierna innan de försvinner!',
     invitesChannel: 'Inbjudningar från vänner',
     channel: 'Påminnelser',
     title: 'Dagens utmaning',
@@ -990,6 +992,7 @@ export const sv = {
     invitePushUnavailable: 'Notiser från vänner fungerar inte i den här versionen av appen.',
     invitePushFailed: 'Det gick inte att slå på notiserna. Försök igen.',
     dailyReminder: 'Dagens utmaning',
+    dailyReminderHelp: 'Dagens utmaning, när din svit tar slut och sista dagen för en säsong.',
     reminderTime: 'Tid',
     notificationsOff: 'Notiser är avstängda för appen i telefonens inställningar.',
     openPhoneSettings: 'Öppna inställningar',

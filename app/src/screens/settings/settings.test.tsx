@@ -137,6 +137,7 @@ describe('SettingsScreen', () => {
     await renderSettings().done;
     const timeRow = screen.getByRole('button', { name: 'Tid för påminnelsen, 18:00' });
     expect(timeRow).toBeDisabled();
+    expect(screen.getByText(/sista dagen för en säsong/u)).toBeOnTheScreen();
     await fireEvent(screen.getByRole('switch', { name: 'Dagens utmaning' }), 'valueChange', true);
     expect(useSettings.getState().reminderEnabled).toBe(true);
     await fireEvent.press(screen.getByRole('button', { name: 'Tid för påminnelsen, 18:00' }));

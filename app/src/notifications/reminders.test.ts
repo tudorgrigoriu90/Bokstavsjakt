@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 import { resetStores } from '../../test/utils';
 import { useDailyStatus } from '../stores/dailyStatus';
+import { useEntitlements } from '../stores/entitlements';
 import { useSettings } from '../stores/settings';
 import {
   applyReminders,
@@ -79,6 +80,51 @@ describe('planReminders', () => {
     const plan = planReminders({ ...base, now: local(2026, 12, 30, 20) });
     expect(plan[0]?.date).toEqual(local(2026, 12, 31, 18));
     expect(plan[1]?.date).toEqual(local(2027, 1, 1, 18));
+  });
+});
+
+describe('season-end reminder (BJ-452)', () => {
+  const base = { enabled: true, time: '18:00', playedToday: true, streak: 0 };
+  const jul = [{ name: 'Jul', month: 12, day: 31 }];
+
+  it('reminds once, at the reminder time on the last day of the season', () => {
+    const plan = planReminders({ ...base, seasonEnds: jul, now: local(2026, 12, 28, 9) });
+    expect(plan.filter((p) => p.kind === 'season')).toEqual([
+      { kind: 'season', date: local(2026, 12, 31, 18), name: 'Jul' },
+    ]);
+  });
+
+  it('nothing when the end is beyond the planned days, already past, or reminders are off', () => {
+    const season = (now: Date, enabled = true) =>
+      planReminders({ ...base, enabled, seasonEnds: jul, now }).filter((p) => p.kind === 'season');
+    expect(season(local(2026, 12, 10, 9))).toEqual([]);
+    expect(season(local(2026, 12, 31, 19))).toEqual([]);
+    expect(season(local(2026, 12, 28, 9), false)).toEqual([]);
+  });
+
+  it('names the season in the notification', async () => {
+    await applyReminders([{ kind: 'season', date: local(2026, 12, 31, 18), name: 'Jul' }]);
+    expect(N.scheduleNotificationAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: {
+          title: 'Sista chansen',
+          body: 'Sista dagen för Jul – spela kategorierna innan de försvinner!',
+        },
+      }),
+    );
+  });
+
+  it("uses the game country's open seasons, and none for Pro (they keep every season)", async () => {
+    const now = new Date('2026-12-29T08:00:00Z');
+    useSettings.setState({ reminderEnabled: true, reminderTime: '18:00' });
+    await refreshReminders(now);
+    const bodies = () =>
+      N.scheduleNotificationAsync.mock.calls.map((c) => (c[0].content as { body: string }).body);
+    expect(bodies()).toContain('Sista dagen för Jul – spela kategorierna innan de försvinner!');
+    jest.clearAllMocks();
+    useEntitlements.setState({ pro: true });
+    await refreshReminders(now);
+    expect(bodies().some((b) => b.startsWith('Sista dagen'))).toBe(false);
   });
 });
 

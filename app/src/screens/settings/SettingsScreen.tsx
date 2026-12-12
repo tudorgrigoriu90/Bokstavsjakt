@@ -217,6 +217,9 @@ export function SettingsScreen({
         value={s.reminderEnabled}
         onChange={(on) => void toggleReminder(on)}
       />
+      <Text variant="caption" color="textMuted">
+        {t('settings.dailyReminderHelp')}
+      </Text>
       {permissionDenied ? (
         <>
           <Text variant="caption" color="textMuted" accessibilityLiveRegion="polite">

@@ -1643,13 +1643,13 @@
 ### BJ-452 · Reminder before a seasonal category disappears (local notification)
 
 - **Type:** Story · **Priority:** Low · **Phase:** 1.1 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-240, BJ-357
 - **Requirements:** FR-100
 - **Labels:** app · **Track:** APP
 - **Description:** As a player, I want a reminder the day before a seasonal category ends, so I can play it before it is gone (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
-  1. Opt-in, under the same Settings reminders as BJ-240; one local notification at the reminder time on the last day of a season the player's country has, at most one per season.
+  1. Opt-in, under the same Settings reminders as BJ-240; one local notification at the reminder time on the last day of an open season of the player's game country, at most one per season; none for Pro, who keep every season (FR-121).
   2. Season end dates come from the season data the app already has; no push token, no server (ADR-0005).
   3. Turning reminders off cancels it; sv/en/ro text names the season.
 - **Tests (write first):** planner adds the season-end reminder only inside the window, once, and not when reminders are off.

@@ -761,6 +761,8 @@ export const en: Dictionary = {
     invited: 'Invited',
   },
   notifications: {
+    seasonTitle: 'Last chance',
+    seasonEnds: 'Last day of {name} – play its categories before they go!',
     invitesChannel: 'Invites from friends',
     channel: 'Reminders',
     title: 'Daily challenge',
@@ -991,6 +993,7 @@ export const en: Dictionary = {
     invitePushUnavailable: 'Friend notifications do not work in this version of the app.',
     invitePushFailed: 'Could not turn notifications on. Try again.',
     dailyReminder: 'Daily challenge',
+    dailyReminderHelp: 'The daily challenge, when your streak ends and the last day of a season.',
     reminderTime: 'Time',
     notificationsOff: "Notifications are off for the app in your phone's settings.",
     openPhoneSettings: 'Open settings',

@@ -769,6 +769,8 @@ export const ro: Dictionary = {
     invited: 'Invitat',
   },
   notifications: {
+    seasonTitle: 'Ultima șansă',
+    seasonEnds: 'Ultima zi pentru {name} – joacă aceste categorii până nu dispar!',
     invitesChannel: 'Invitații de la prieteni',
     channel: 'Mementouri',
     title: 'Provocarea zilei',
@@ -1002,6 +1004,7 @@ export const ro: Dictionary = {
       'Notificările de la prieteni nu funcționează în această versiune a aplicației.',
     invitePushFailed: 'Notificările nu au putut fi pornite. Încearcă din nou.',
     dailyReminder: 'Provocarea zilei',
+    dailyReminderHelp: 'Provocarea zilei, când se încheie seria ta și ultima zi a unui sezon.',
     reminderTime: 'Ora',
     notificationsOff: 'Notificările sunt oprite pentru aplicație în setările telefonului.',
     openPhoneSettings: 'Deschide setările',
