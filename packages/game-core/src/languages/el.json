@@ -220,7 +220,16 @@
     ["ς", "σ"]
   ],
   "profanityLists": ["el", "en"],
-  "defaultCategories": [],
+  "defaultCategories": [
+    "klassiker.onoma",
+    "klassiker.zoo",
+    "klassiker.fyto",
+    "klassiker.pragma",
+    "klassiker.epaggelma",
+    "klassiker.poli",
+    "klassiker.chora",
+    "klassiker.fagito"
+  ],
   "store": null,
   "web": null
 }

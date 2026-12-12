@@ -1,14 +1,17 @@
-import type { CountryContent } from '../country';
+import { libraryFromRows, type CountryContent } from '../country';
+import { CATEGORY_THEMES } from '../themes';
+import { EL_DICTS, EL_ROWS, EL_THEME_NAMES } from './categories';
+import { EL_SEASON_SOURCES } from './seasons';
 
 /**
- * Greece's content (BJ-435): no library or seasons yet (BJ-436), no paid packs, Club drops or
- * school packs at launch (OQ-70). The licence of ELSTAT's data is defined here: its re-use terms
- * are no Creative Commons licence (coordinator decision 1).
+ * Greece's content (BJ-435, BJ-436): the library in the order of the MVP themes, the seasons, and
+ * no paid packs, Club drops or school packs at launch (OQ-70). The licence of ELSTAT's data is
+ * defined here: its re-use terms are no Creative Commons licence (coordinator decision 1).
  */
 export const content: CountryContent = {
-  categories: [],
-  themeNames: {},
-  seasons: [],
+  categories: libraryFromRows('el', CATEGORY_THEMES, EL_ROWS, EL_DICTS),
+  themeNames: EL_THEME_NAMES,
+  seasons: EL_SEASON_SOURCES,
   packs: [],
   clubDrops: [],
   schoolPacks: [],
