@@ -186,7 +186,9 @@ Goal: rooms and the daily challenge in the country, with its library and seasons
    `<theme>.<slug>`, reuse a shared id only for the same meaning) and
    `packages/content/src/<code>/seasons.ts` (`SeasonSource[]`; set ids must be unique across
    countries: prefix them, e.g. `pl_wigilia`). Fill them into `content` in `index.ts`. No paid
-   packs at launch (OQ-70).
+   packs at launch (OQ-70). Give seasonal categories names the library does not use ("Lánynév",
+   not "Lány" again; names are unique across library and seasons) and keep names within 30
+   characters, as the Romanian and Hungarian content tests check.
 3. Default categories: put 8 library ids in `defaultCategories` of the registry JSON and add a
    new register migration (`node scripts/gen-countries.mjs --sql <code> > …_bj_country_<code>_register_2.sql`).
 4. `npm run country-sql -w @bokstavsjakt/content --silent -- <code> library seasons --story <Code> > supabase/migrations/<timestamp>_bj_country_<code>_library.sql`.

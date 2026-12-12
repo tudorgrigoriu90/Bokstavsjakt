@@ -1,14 +1,27 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { alphabet, normalize } from '@bokstavsjakt/game-core';
 import {
+  CATEGORY_THEMES,
   LICENCE_ENTRIES,
   PROFANITY_LISTS,
+  activeSeasonalSets,
   containsProfanity,
+  countryThemes,
+  defaultCategoryIds,
   dictionaryTypes,
+  getCategory,
+  getCategoryLibrary,
   getDictionary,
+  getPacks,
+  getSeasonalSet,
+  getSeasonalSets,
   isKnownWord,
+  isSeasonActive,
+  labelIn,
   skeletons,
   termPattern,
+  type SeasonalSet,
 } from '../src';
 
 describe('Hungarian dictionaries (BJ-439)', () => {
@@ -118,5 +131,123 @@ describe('Hungarian profanity list (BJ-439, OQ-247)', () => {
       expect([word, containsProfanity(word, 'hu')]).toEqual([word, false]);
     }
     expect(containsProfanity('Szép napot', 'hu')).toBe(false);
+  });
+});
+
+describe('Hungarian category library (BJ-440)', () => {
+  const library = getCategoryLibrary('hu');
+  const letters = new Set(alphabet('hu'));
+
+  it('has at least 60 categories in every MVP theme, named in Hungarian', () => {
+    expect(library.length).toBeGreaterThanOrEqual(60);
+    const mvp = CATEGORY_THEMES.filter((t) => t.phase === 'mvp').map((t) => t.id);
+    for (const theme of mvp) {
+      expect([theme, library.filter((c) => c.theme === theme).length >= 5]).toEqual([theme, true]);
+    }
+    expect(library.every((c) => mvp.includes(c.theme))).toBe(true);
+    expect(countryThemes('hu').find((t) => t.id === 'sverige')?.name.hu).toBe('Magyarország');
+  });
+
+  it('starts new rooms with the traditional Ország, Város, Fiú, Lány, Állat, Növény, Tárgy and Foglalkozás', () => {
+    expect(defaultCategoryIds('hu').map((id) => getCategory('hu', id)?.name.hu)).toEqual([
+      'Ország',
+      'Város',
+      'Fiú',
+      'Lány',
+      'Állat',
+      'Növény',
+      'Tárgy',
+      'Foglalkozás',
+    ]);
+    expect(getCategory('hu', 'klassiker.fiu')?.dict).toBe('pojknamn');
+    expect(getCategory('hu', 'klassiker.lany')?.dict).toBe('flicknamn');
+    expect(getCategory('hu', 'klassiker.targy')?.dict).toBeNull();
+    expect(getCategory('hu', 'sverige.varmegye')?.name.hu).toBe('Vármegye');
+    expect(getCategory('hu', 'sverige.varmegye')?.dict).toBe('varmegye');
+  });
+
+  it('has names of 2–30 characters in hu and en, unique with the seasonal categories', () => {
+    const seasonal = getSeasonalSets('hu').flatMap((s) => s.categories);
+    for (const lang of ['hu', 'en'] as const) {
+      const names = [...library, ...seasonal].map((c) =>
+        labelIn(c.name, lang).toLocaleLowerCase(lang),
+      );
+      expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
+      for (const n of names) expect([n, n.length >= 2 && n.length <= 30]).toEqual([n, true]);
+    }
+  });
+
+  it('starts every name with a letter of the Hungarian alphabet, and names survive normalisation', () => {
+    for (const c of library) {
+      const n = normalize(labelIn(c.name, 'hu'), 'hu');
+      expect(normalize(n, 'hu')).toBe(n);
+      expect([c.id, letters.has(n.charAt(0).toLocaleUpperCase('hu'))]).toEqual([c.id, true]);
+    }
+  });
+
+  it('is clean, mostly family-safe and links Hungarian dictionaries', () => {
+    for (const c of library) {
+      expect([c.id, containsProfanity(labelIn(c.name, 'hu'), 'hu')]).toEqual([c.id, false]);
+      expect([c.id, containsProfanity(c.name.en, 'sv')]).toEqual([c.id, false]);
+    }
+    const linked = new Set(library.flatMap((c) => (c.dict === null ? [] : [c.dict])));
+    expect(linked.size).toBeGreaterThanOrEqual(25);
+    expect(library.filter((c) => c.familySafe).length / library.length).toBeGreaterThan(0.95);
+  });
+});
+
+describe('Hungarian seasonal sets (BJ-440)', () => {
+  const sets = getSeasonalSets('hu');
+  const set = (id: string): SeasonalSet => {
+    const s = getSeasonalSet('hu', id);
+    if (!s) throw new Error(`missing set ${id}`);
+    return s;
+  };
+  const day = (month: number, d: number) => ({ month, day: d });
+
+  it('has Március 15., Húsvét, Augusztus 20., Október 23. and Karácsony', () => {
+    expect(sets.map((s) => [s.id, labelIn(s.name, 'hu'), s.window])).toEqual([
+      ['hu_marcius15', 'Március 15.', { from: day(3, 8), to: day(3, 16) }],
+      // Fixed window over every Western Easter: Good Friday 20 March to Easter Monday 26 April.
+      ['hu_husvet', 'Húsvét', { from: day(3, 20), to: day(4, 27) }],
+      ['hu_augusztus20', 'Augusztus 20.', { from: day(8, 13), to: day(8, 21) }],
+      ['hu_oktober23', 'Október 23.', { from: day(10, 16), to: day(10, 24) }],
+      ['hu_karacsony', 'Karácsony', { from: day(12, 6), to: day(1, 6) }],
+    ]);
+    // A day of remembrance: no folk ornaments.
+    expect(set('hu_oktober23').folkOrnaments).toBe(false);
+  });
+
+  it('has 8 clean categories per set with Hungarian and English names', () => {
+    for (const s of sets) {
+      expect(s.categories).toHaveLength(8);
+      const description = labelIn(s.description, 'hu');
+      expect(description.length).toBeGreaterThan(20);
+      expect(description.length).toBeLessThanOrEqual(120);
+      expect(containsProfanity(description, 'hu')).toBe(false);
+      for (const c of s.categories) {
+        expect(c.id).toMatch(new RegExp(`^${s.id}\\.[a-z0-9]+(?:-[a-z0-9]+)*$`));
+        expect([c.id, containsProfanity(labelIn(c.name, 'hu'), 'hu')]).toEqual([c.id, false]);
+      }
+    }
+  });
+
+  it('follows the Budapest calendar (the same hours as Stockholm)', () => {
+    const husvet = set('hu_husvet');
+    // Midnight Budapest = 23:00 UTC in winter (CET), 22:00 UTC in summer (CEST).
+    expect(isSeasonActive(husvet, new Date('2026-03-19T22:59:59Z'))).toBe(false);
+    expect(isSeasonActive(husvet, new Date('2026-03-19T23:00:00Z'))).toBe(true);
+    expect(isSeasonActive(husvet, new Date('2026-04-27T21:59:59Z'))).toBe(true);
+    expect(isSeasonActive(husvet, new Date('2026-04-27T22:00:00Z'))).toBe(false);
+    const karacsony = set('hu_karacsony');
+    expect(isSeasonActive(karacsony, new Date('2027-01-06T22:59:59Z'))).toBe(true);
+    expect(isSeasonActive(karacsony, new Date('2027-01-06T23:00:00Z'))).toBe(false);
+    expect(activeSeasonalSets('hu', new Date('2026-12-24T12:00:00Z')).map((s) => s.id)).toEqual([
+      'hu_karacsony',
+    ]);
+  });
+
+  it('launches with no paid packs (OQ-70)', () => {
+    expect(getPacks('hu')).toEqual([]);
   });
 });

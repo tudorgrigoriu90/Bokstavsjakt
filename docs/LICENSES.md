@@ -72,7 +72,7 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Source:** Kubi project (authored in packages/content/src/hu/categories.ts)
 - **URL:** n/a
 - **Retrieved:** 2026-12-12
-- **Items:** 0
+- **Items:** 72
 - **Status:** shipped
 
 ### Profanity term list (en)
