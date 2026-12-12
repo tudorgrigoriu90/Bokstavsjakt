@@ -137,6 +137,16 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
      downloads the ESCO and Wiktionary files itself). A name list from a register is imported as
      `<list>.counts.tsv` and then made by `npm run names`. The README lists the files (BJ-427).
    - `pipeline/test/names.test.ts` lists every country's name lists: add yours there.
+   - Lists from **downloaded official files** (a statistics office's code list as CSV, a
+     GeoPackage, the ESCO JSON, a SPARQL result as TSV) are `fileLists` (`FileSource`: file,
+     download URL, format, columns, optional row filter, split, replacements) and lists
+     **derived** from other seed lists (`DerivedSource`: head words shared by at least `min`
+     entries, e.g. "Učitel" from the ESCO occupations) are `fileLists` too
+     (`pipeline/src/files.ts`, BJ-431). Download the files once into a directory outside the
+     repository, then `npm run file-lists -w @bokstavsjakt/pipeline -- <code> --raw <dir>` writes
+     each `<list>.txt` (with its rule in the header) and `<list>.meta.json`; run it after
+     `wd-lists` when a derived list reads recorded lists. The README names every file and where
+     it was downloaded from.
 5. The content module `packages/content/src/<code>/index.ts` exporting `content: CountryContent`
    (`packages/content/src/country.ts`). In this story a stub is enough: `categories: []`,
    `themeNames: {}`, `seasons: []`, `packs: []`, `clubDrops: []`, `schoolPacks: []`,

@@ -10,7 +10,8 @@
     "fetch:wikidata": "tsx src/cli.ts fetch-wikidata",
     "import": "tsx src/cli.ts import",
     "names": "tsx src/cli.ts names",
-    "wd-lists": "tsx src/cli.ts wd-lists"
+    "wd-lists": "tsx src/cli.ts wd-lists",
+    "file-lists": "tsx src/cli.ts file-lists"
   },
   "dependencies": {
     "@bokstavsjakt/content": "0.1.0",

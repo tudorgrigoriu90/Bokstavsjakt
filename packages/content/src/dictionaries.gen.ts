@@ -94,6 +94,24 @@ import pl_svamp from '../dictionaries/pl/svamp.json';
 import pl_vaxt from '../dictionaries/pl/vaxt.json';
 import pl_wojewodztwo from '../dictionaries/pl/wojewodztwo.json';
 import pl_yrke from '../dictionaries/pl/yrke.json';
+import cs_ceske_hory from '../dictionaries/cs/ceske-hory.json';
+import cs_cesky_ort from '../dictionaries/cs/cesky-ort.json';
+import cs_djur from '../dictionaries/cs/djur.json';
+import cs_fagel from '../dictionaries/cs/fagel.json';
+import cs_farg from '../dictionaries/cs/farg.json';
+import cs_fisk from '../dictionaries/cs/fisk.json';
+import cs_fornamn from '../dictionaries/cs/fornamn.json';
+import cs_frukt from '../dictionaries/cs/frukt.json';
+import cs_huvudstad from '../dictionaries/cs/huvudstad.json';
+import cs_insekt from '../dictionaries/cs/insekt.json';
+import cs_kraj from '../dictionaries/cs/kraj.json';
+import cs_land from '../dictionaries/cs/land.json';
+import cs_sport from '../dictionaries/cs/sport.json';
+import cs_stad from '../dictionaries/cs/stad.json';
+import cs_svamp from '../dictionaries/cs/svamp.json';
+import cs_vatten from '../dictionaries/cs/vatten.json';
+import cs_vaxt from '../dictionaries/cs/vaxt.json';
+import cs_yrke from '../dictionaries/cs/yrke.json';
 
 /** Every dictionary type that some country ships. */
 export const DICTIONARY_TYPES = [
@@ -145,13 +163,16 @@ export const DICTIONARY_TYPES = [
   'engelskt-kladesplagg',
   'rumansk-ort',
   'judet',
+  'ceske-hory',
+  'cesky-ort',
+  'kraj',
   'polsk-ort',
   'rzeka',
   'wojewodztwo',
 ] as const;
 
 /** Countries with content; one without bundles yet has an empty record. */
-export const DICTIONARY_LANGS = ['sv', 'ro', 'pl'] as const;
+export const DICTIONARY_LANGS = ['sv', 'ro', 'pl', 'cs'] as const;
 
 /** Raw bundle JSON per country and type; `./dictionaries.ts` validates it. */
 export const DICTIONARY_DATA: Readonly<
@@ -259,5 +280,25 @@ export const DICTIONARY_DATA: Readonly<
     vaxt: pl_vaxt,
     wojewodztwo: pl_wojewodztwo,
     yrke: pl_yrke,
+  },
+  cs: {
+    'ceske-hory': cs_ceske_hory,
+    'cesky-ort': cs_cesky_ort,
+    djur: cs_djur,
+    fagel: cs_fagel,
+    farg: cs_farg,
+    fisk: cs_fisk,
+    fornamn: cs_fornamn,
+    frukt: cs_frukt,
+    huvudstad: cs_huvudstad,
+    insekt: cs_insekt,
+    kraj: cs_kraj,
+    land: cs_land,
+    sport: cs_sport,
+    stad: cs_stad,
+    svamp: cs_svamp,
+    vatten: cs_vatten,
+    vaxt: cs_vaxt,
+    yrke: cs_yrke,
   },
 };

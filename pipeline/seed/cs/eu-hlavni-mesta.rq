@@ -1,0 +1,13 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX euvoc: <http://publications.europa.eu/ontology/euvoc#>
+SELECT DISTINCT ?place ?capital ?country ?countryLabel ?countryStatus WHERE {
+  ?place skos:inScheme <http://publications.europa.eu/resource/authority/place>;
+         org:role <http://publications.europa.eu/resource/authority/capital-classification/CAP_COU>;
+         skos:prefLabel ?capital.
+  FILTER(LANG(?capital) = "cs")
+  OPTIONAL { ?place geo:sfWithin ?country.
+             ?country skos:prefLabel ?countryLabel. FILTER(LANG(?countryLabel) = "cs")
+             OPTIONAL { ?country euvoc:status ?countryStatus } }
+} ORDER BY ?countryLabel

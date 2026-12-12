@@ -3,8 +3,9 @@
 import { content as sv } from './sv';
 import { content as ro } from './ro';
 import { content as pl } from './pl';
+import { content as cs } from './cs';
 
 /** Countries that ship content, in registry order. */
-export const CONTENT_LANGS = ['sv', 'ro', 'pl'] as const;
+export const CONTENT_LANGS = ['sv', 'ro', 'pl', 'cs'] as const;
 
-export const COUNTRY_CONTENT = { sv, ro, pl };
+export const COUNTRY_CONTENT = { sv, ro, pl, cs };

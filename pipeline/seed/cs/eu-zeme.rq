@@ -1,0 +1,12 @@
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX euvoc: <http://publications.europa.eu/ontology/euvoc#>
+SELECT DISTINCT ?c ?code ?label ?status ?start ?end WHERE {
+  ?c skos:inScheme <http://publications.europa.eu/resource/authority/country>;
+     skos:prefLabel ?label.
+  FILTER(LANG(?label) = "cs")
+  OPTIONAL { ?c dc:identifier ?code }
+  OPTIONAL { ?c euvoc:status ?status }
+  OPTIONAL { ?c euvoc:startDate ?start }
+  OPTIONAL { ?c euvoc:endDate ?end }
+} ORDER BY ?code

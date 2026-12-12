@@ -1,0 +1,20 @@
+# barvy, doplněno ručně: Kubi's own gap-fill (LicenseRef-Original, see sources.json), BJ-431.
+# Why: the Wikidata colour list (wd-barvy) lacks six of the eleven basic colour terms, because their
+# items are not typed as "colour" in Wikidata. Only those six and the two metal colours players
+# name most are added; every entry awaits a native speaker's review (OQ-224).
+# Basic colour term, missing from wd-barvy:
+Modrá
+# Basic colour term, missing from wd-barvy:
+Zelená
+# Basic colour term, missing from wd-barvy:
+Černá
+# Basic colour term, missing from wd-barvy:
+Fialová
+# Basic colour term, missing from wd-barvy:
+Oranžová
+# Basic colour term, missing from wd-barvy:
+Šedá
+# Metal colour (gold), a common answer, missing from wd-barvy:
+Zlatá
+# Metal colour (silver), a common answer, missing from wd-barvy:
+Stříbrná

@@ -2,7 +2,13 @@ import { AVATARS } from './avatars';
 import { CONTENT_LANGS, countryContent } from './countries';
 import { KUBI_POSES } from './kubi';
 import { dictionaryLicenceEntries } from './dictionaries';
-import { withLicenceTerms, type LicenceEntry } from './licences';
+import {
+  licenceLabel,
+  needsObligations,
+  withLicenceTerms,
+  type BundleMeta,
+  type LicenceEntry,
+} from './licences';
 import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
 import { SOUND_IDS } from './sounds';
@@ -104,9 +110,15 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
     kind: 'content',
     title: `Profanity term list (${list.lang})`,
     ...list.meta,
+    ...(needsObligations(list.meta.licence) ? { obligations: profanityCredit(list.meta) } : {}),
     status: 'shipped',
   })),
 ];
+
+/** The credit a list from an outside source asks for (BJ-431: LDNOOBW cs, CC BY 4.0). */
+function profanityCredit(meta: BundleMeta): string {
+  return `Credit: ${[meta.source, meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(meta.licence)}. Changed: a subset of the terms, written in folded form.`;
+}
 
 /** Every licence entry the app's licence screen and `docs/LICENSES.md` show. */
 export const LICENCE_ENTRIES: readonly LicenceEntry[] = [

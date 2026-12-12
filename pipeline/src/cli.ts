@@ -9,13 +9,16 @@
 //   npm run import -w @bokstavsjakt/pipeline -- pl --from <dir> [--fetch]
 //                                                            seed lists from publishers' files in <dir>
 //                                                            (--fetch: download the API files first)
+//   npm run file-lists -w @bokstavsjakt/pipeline -- <code> --raw <dir>   seed lists from downloaded files
 // `names` and `wd-lists` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
 // both (`pl/wd-sport`). Countries are the modules in src/countries (BJ-425).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BUNDLE_LANGS } from './bundle';
+import { DatabaseSync } from 'node:sqlite';
+import { BUNDLE_LANGS, parseSeedList } from './bundle';
 import { selectLists } from './country';
 import { IMPORTS, downloadApiFiles, runImport } from './importers';
+import { FILE_LISTS, fileListNames, renderFileList, type FileReader, type Row } from './files';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
 import { WD_LISTS, recordWdList } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
@@ -81,6 +84,35 @@ async function main(): Promise<void> {
     }
     return;
   }
+  if (args[0] === 'file-lists') {
+    // Optional countries or list names, then `--raw <dir>`: the downloaded files (see files.ts).
+    const at = args.indexOf('--raw');
+    const raw = at > 0 ? args[at + 1] : undefined;
+    if (raw === undefined) throw new Error('usage: cli.ts file-lists [country|list…] --raw <dir>');
+    const only = args.slice(1).filter((_, i) => i + 1 !== at && i + 1 !== at + 1);
+    for (const list of selectLists(FILE_LISTS, only)) {
+      const dir = join(seedDir, list.lang);
+      mkdirSync(dir, { recursive: true });
+      const reader: FileReader = {
+        text: (file) => readFileSync(join(raw, file), 'utf8'),
+        sqlite: (file, table, columns) => {
+          const db = new DatabaseSync(join(raw, file), { readOnly: true });
+          try {
+            const cols = columns.map((c) => `"${c.replace(/"/g, '""')}"`).join(', ');
+            return db.prepare(`select ${cols} from "${table.replace(/"/g, '""')}"`).all() as Row[];
+          } finally {
+            db.close();
+          }
+        },
+        seed: (name) => parseSeedList(readFileSync(join(dir, `${name}.txt`), 'utf8')),
+      };
+      const names = fileListNames(list, reader);
+      writeFileSync(join(dir, `${list.list}.txt`), renderFileList(list, names));
+      writeFileSync(join(dir, `${list.list}.meta.json`), JSON.stringify(list.meta, null, 2) + '\n');
+      process.stdout.write(`${list.lang}/${list.list}: ${names.length} names\n`);
+    }
+    return;
+  }
   if (args[0] === 'names') {
     for (const list of selectLists(NAME_LISTS, args.slice(1))) {
       const dir = join(seedDir, list.lang);
@@ -93,7 +125,7 @@ async function main(): Promise<void> {
   }
   if (args[0] !== 'build')
     throw new Error(
-      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | import [country|list…] --from <dir> [--fetch] | names [country|list…] | wd-lists [country|list…]',
+      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | import [country|list…] --from <dir> [--fetch] | names [country|list…] | wd-lists [country|list…] | file-lists [country|list…] --raw <dir>',
     );
   const out = buildAllLanguages({
     seedDir,

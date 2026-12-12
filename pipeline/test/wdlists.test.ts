@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseSeedList } from '../src/bundle';
+import { parseSeedList, pipelineCountry } from '../src/bundle';
 import { DICT_INPUTS } from '../src/config';
 import { selectLists } from '../src/country';
 import { country as ro } from '../src/countries/ro';
@@ -48,10 +48,11 @@ describe('recorded Wikidata lists (BJ-422)', () => {
       'Jezioro (stare) Wigry',
       'Wigry',
     ]);
-    // Only Romanian lists get the Romanian words.
+    // Each country's lists get its own words only (Romanian: "Lacul"; Czech: "Jezero").
     for (const list of WD_LISTS) {
-      expect(list.barePrefixes).toEqual(list.lang === 'ro' ? ro.barePrefixes : []);
+      expect(list.barePrefixes).toEqual(pipelineCountry(list.lang).barePrefixes ?? []);
     }
+    expect(WD_LISTS.find((l) => l.lang === 'ro')?.barePrefixes).toEqual(ro.barePrefixes);
     const [sv] = WD_LISTS as [WdList, ...WdList[]];
     expect(parseSeedList(renderWdList(sv, ['Lacul Sevan'], '2026-12-11'))).toEqual(['Lacul Sevan']);
     expect(
