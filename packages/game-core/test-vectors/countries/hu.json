@@ -1,0 +1,607 @@
+{
+  "language": "hu",
+  "alphabet": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "defaultPool": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "Z"
+  ],
+  "cases": [
+    {
+      "name": "á folds to a",
+      "input": {
+        "op": "normalize",
+        "text": "Ásotthalom"
+      },
+      "expected": "asotthalom"
+    },
+    {
+      "name": "é folds to e",
+      "input": {
+        "op": "normalize",
+        "text": "Érd"
+      },
+      "expected": "erd"
+    },
+    {
+      "name": "í folds to i",
+      "input": {
+        "op": "normalize",
+        "text": "Ív"
+      },
+      "expected": "iv"
+    },
+    {
+      "name": "ó folds to o",
+      "input": {
+        "op": "normalize",
+        "text": "Óbuda"
+      },
+      "expected": "obuda"
+    },
+    {
+      "name": "ö folds to o",
+      "input": {
+        "op": "normalize",
+        "text": "Ödön"
+      },
+      "expected": "odon"
+    },
+    {
+      "name": "ő folds to o",
+      "input": {
+        "op": "normalize",
+        "text": "Győr"
+      },
+      "expected": "gyor"
+    },
+    {
+      "name": "ú folds to u",
+      "input": {
+        "op": "normalize",
+        "text": "Úrkút"
+      },
+      "expected": "urkut"
+    },
+    {
+      "name": "ü folds to u",
+      "input": {
+        "op": "normalize",
+        "text": "Üllés"
+      },
+      "expected": "ulles"
+    },
+    {
+      "name": "ű folds to u",
+      "input": {
+        "op": "normalize",
+        "text": "Tűzkő"
+      },
+      "expected": "tuzko"
+    },
+    {
+      "name": "upper case: Ő and Ű fold after lower-casing",
+      "input": {
+        "op": "normalize",
+        "text": "ŐRSÉG ŰRHAJÓ"
+      },
+      "expected": "orseg urhajo"
+    },
+    {
+      "name": "a decomposed acute accent is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Pécs"
+      },
+      "expected": "pecs"
+    },
+    {
+      "name": "a decomposed double acute is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Győr"
+      },
+      "expected": "gyor"
+    },
+    {
+      "name": "ő mis-typed as õ (a common encoding slip) folds too",
+      "input": {
+        "op": "normalize",
+        "text": "Kõszeg"
+      },
+      "expected": "koszeg"
+    },
+    {
+      "name": "digraphs stay two letters",
+      "input": {
+        "op": "normalize",
+        "text": "Zsámbék"
+      },
+      "expected": "zsambek"
+    },
+    {
+      "name": "the definite article \"a\" is removed",
+      "input": {
+        "op": "normalize",
+        "text": "a Balaton"
+      },
+      "expected": "balaton"
+    },
+    {
+      "name": "the definite article \"az\" is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Az Alföld"
+      },
+      "expected": "alfold"
+    },
+    {
+      "name": "the indefinite article \"egy\" is removed",
+      "input": {
+        "op": "normalize",
+        "text": "egy kutya"
+      },
+      "expected": "kutya"
+    },
+    {
+      "name": "the English article is removed",
+      "input": {
+        "op": "normalize",
+        "text": "The Beatles"
+      },
+      "expected": "beatles"
+    },
+    {
+      "name": "an article alone stays",
+      "input": {
+        "op": "normalize",
+        "text": "az"
+      },
+      "expected": "az"
+    },
+    {
+      "name": "a word that starts like an article stays",
+      "input": {
+        "op": "normalize",
+        "text": "Egyek"
+      },
+      "expected": "egyek"
+    },
+    {
+      "name": "punctuation at both ends is stripped",
+      "input": {
+        "op": "normalize",
+        "text": "„Szeged”!"
+      },
+      "expected": "szeged"
+    },
+    {
+      "name": "hyphens inside stay",
+      "input": {
+        "op": "normalize",
+        "text": "Hajdú-Bihar"
+      },
+      "expected": "hajdu-bihar"
+    },
+    {
+      "name": "whitespace collapses",
+      "input": {
+        "op": "normalize",
+        "text": "  Nagy   Kanizsa "
+      },
+      "expected": "nagy kanizsa"
+    },
+    {
+      "name": "Cs counts under C",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Csongrád",
+        "letter": "C"
+      },
+      "expected": true
+    },
+    {
+      "name": "Cs does not count under S",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Csongrád",
+        "letter": "S"
+      },
+      "expected": false
+    },
+    {
+      "name": "Sz counts under S",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Szeged",
+        "letter": "S"
+      },
+      "expected": true
+    },
+    {
+      "name": "Sz does not count under Z",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Szeged",
+        "letter": "Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "Zs counts under Z",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Zsámbék",
+        "letter": "Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "Gy counts under G",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Gyula",
+        "letter": "G"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ny counts under N",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Nyíregyháza",
+        "letter": "N"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ty counts under T",
+      "input": {
+        "op": "firstLetter",
+        "answer": "tyúk",
+        "letter": "T"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ly counts under L",
+      "input": {
+        "op": "firstLetter",
+        "answer": "lyukas",
+        "letter": "L"
+      },
+      "expected": true
+    },
+    {
+      "name": "Dz counts under D",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Dzsida",
+        "letter": "D"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ö counts under O",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ödön",
+        "letter": "O"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ő counts under O",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Őrbottyán",
+        "letter": "O"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ü counts under U",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Üllő",
+        "letter": "U"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ű counts under U",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Űrhajós",
+        "letter": "U"
+      },
+      "expected": true
+    },
+    {
+      "name": "É counts under E",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Érd",
+        "letter": "E"
+      },
+      "expected": true
+    },
+    {
+      "name": "Á counts under A",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ács",
+        "letter": "A"
+      },
+      "expected": true
+    },
+    {
+      "name": "Í counts under I",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ínség",
+        "letter": "I"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ó counts under O",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ócsa",
+        "letter": "O"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ú counts under U",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Úrkút",
+        "letter": "U"
+      },
+      "expected": true
+    },
+    {
+      "name": "the letter may be given in lower case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Pécs",
+        "letter": "p"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ö is not a letter of the alphabet",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ödön",
+        "letter": "Ö"
+      },
+      "expected": false
+    },
+    {
+      "name": "a letter outside the default pool is still a letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Quito",
+        "letter": "Q"
+      },
+      "expected": true
+    },
+    {
+      "name": "the word after the article counts",
+      "input": {
+        "op": "firstLetter",
+        "answer": "a Duna",
+        "letter": "D"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article's letter counts too (firstLetterArticle \"either\")",
+      "input": {
+        "op": "firstLetter",
+        "answer": "az Alföld",
+        "letter": "A"
+      },
+      "expected": true
+    },
+    {
+      "name": "another letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Debrecen",
+        "letter": "B"
+      },
+      "expected": false
+    },
+    {
+      "name": "case and accents do not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "GYŐR",
+        "b": "gyor"
+      },
+      "expected": true
+    },
+    {
+      "name": "double acute and umlaut are the same answer once folded",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Kömlő",
+        "b": "Komló"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article does not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "a Tisza",
+        "b": "Tisza"
+      },
+      "expected": true
+    },
+    {
+      "name": "one swapped pair in a long word is a typo",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Székesfehérvár",
+        "b": "Székesfehévrár"
+      },
+      "expected": true
+    },
+    {
+      "name": "different towns",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Pécs",
+        "b": "Pápa"
+      },
+      "expected": false
+    },
+    {
+      "name": "winter: 23:59:59 local is still the same day",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T22:59:59Z"
+      },
+      "expected": "2026-01-15"
+    },
+    {
+      "name": "winter: midnight local is UTC 23:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T23:00:00Z"
+      },
+      "expected": "2026-01-16"
+    },
+    {
+      "name": "summer: 23:59:59 local is UTC 21:59:59",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T21:59:59Z"
+      },
+      "expected": "2026-06-30"
+    },
+    {
+      "name": "summer: midnight local is UTC 22:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T22:00:00Z"
+      },
+      "expected": "2026-07-01"
+    },
+    {
+      "name": "the night before summer time starts",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-28T22:59:59Z"
+      },
+      "expected": "2026-03-28"
+    },
+    {
+      "name": "the first midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-29T22:00:00Z"
+      },
+      "expected": "2026-03-30"
+    },
+    {
+      "name": "the last midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-24T22:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the first evening back on winter time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-25T22:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "letters outside the default pool may be added",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Q", "W", "X", "Y", "A"]
+      },
+      "expected": true
+    },
+    {
+      "name": "Ö is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Ö"]
+      },
+      "expected": false
+    },
+    {
+      "name": "a digraph is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["CS"]
+      },
+      "expected": false
+    },
+    {
+      "name": "lower case is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["a"]
+      },
+      "expected": false
+    }
+  ]
+}
