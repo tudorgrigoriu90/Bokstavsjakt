@@ -114,6 +114,15 @@ Goal: the bundles, the SQL seed, the profanity list and the country's data-sourc
      language's adjectives end like Latin names).
    - `displayForms: true` when the folding removes accents players expect to see (Greek): the
      bundles then carry the original spelling and bots show it (OQ-204).
+   - `labelScript` (BJ-435): a recorded Wikidata or Wiktionary label in another script is
+     dropped (Greek: untranslated Latin labels under `el`). `skipPrefixes`: labels that start
+     with an administrative word ("Δημοτική Κοινότητα …") are dropped.
+   - `wiktLists` (BJ-435): seed lists recorded from Wiktionary topic categories (page titles of a
+     category and its sub-categories, CC BY-SA 4.0), for everyday words where no official list
+     exists; `use: 'profanity'` marks candidates for the profanity list. `profanityPolicy`:
+     the policy of a profanity list built from them by `npm run profanity-list` (step 6).
+   - `regenerateNotes`: how lists that no command records were made (official files extracted
+     by scripts kept in `pipeline/seed/<code>/scripts`); they go into the data-source README.
    - `serverData`: source, licence and migrations of the country row, library, seasons and
      profanity list (fill the migration file names as you add them in stories 1–3).
 3. `pipeline/seed/<code>/sources.json` (provenance of the hand lists: `source`, `licence`, `url`,
@@ -125,8 +134,10 @@ Goal: the bundles, the SQL seed, the profanity list and the country's data-sourc
      defined by the country in its content module, `licences: [{ id: 'LicenseRef-…', name, url,
 attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/licences.ts`);
      never edit `ALLOWED_LICENCES`.
-4. Recorded lists and names (network): `npm run wd-lists -w @bokstavsjakt/pipeline -- <code>` and
-   `npm run names -w @bokstavsjakt/pipeline -- <code>`. The runner retries a busy endpoint with
+4. Recorded lists and names (network): `npm run wd-lists -w @bokstavsjakt/pipeline -- <code>`,
+   `npm run wikt-lists -w @bokstavsjakt/pipeline -- <code>` (when the country has `wiktLists`;
+   it honours `Retry-After`, and `--replay <dir> <date>` walks saved API responses when the API
+   keeps answering HTTP 429) and `npm run names -w @bokstavsjakt/pipeline -- <code>`. The runner retries a busy endpoint with
    back-off and falls back to the other endpoint (OQ-208); the endpoint that answered is in the
    list's header and `.meta.json`. Commit the `.txt`, `.meta.json` and `.counts.tsv` files.
 5. The content module `packages/content/src/<code>/index.ts` exporting `content: CountryContent`
@@ -138,7 +149,10 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
    the app knows the country (still hidden: `enabled: false`).
 6. The profanity list `packages/content/profanity/<code>.json` (copy `ro.json`: terms in skeleton
    form, `mode` word / prefix / contains, `allow` words, `meta`). Greek: profanity skeletons keep
-   the tonos, so write a term both with and without it where players type both (OQ-203).
+   the tonos, so write a term both with and without it where players type both (OQ-203). A list
+   built from Wiktionary candidates (`use: 'profanity'`) is written by
+   `npm run profanity-list -w @bokstavsjakt/pipeline -- <code>` after the first build (it leaves
+   out dictionary words and writes every term with and without accents, ς or σ); then build again.
 7. Build and regenerate, in this order:
    ```bash
    npm run build -w @bokstavsjakt/pipeline      # bundles, supabase/seed/<code>/dictionary_entries.sql and README.md

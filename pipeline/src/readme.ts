@@ -74,6 +74,7 @@ const url = (meta: SourceMeta): string => (meta.url === null ? 'none' : `<${meta
 export function renderReadme(input: ReadmeInput): string {
   const { lang, countryName, country, bundles, lists, migrations } = input;
   const seed = sqlSeedPath(lang);
+  const wikt = (country.wiktLists ?? []).length > 0;
   const provenance = (meta: SourceMeta, count: number): string[] => [
     mdText(meta.source),
     meta.licence,
@@ -151,15 +152,29 @@ export function renderReadme(input: ReadmeInput): string {
       '',
       '## How to regenerate',
       '',
-      'From the repository root. The first command needs the network (Wikidata); the others do not.',
+      `From the repository root. The first command${wikt ? 's need' : ' needs'} the network (Wikidata${wikt ? ', Wiktionary' : ''}); the others do not.`,
       '',
+      ...(country.regenerateNotes ?? []).flatMap((note) => [note, '']),
       '```bash',
       '# Record the Wikidata lists of this country again (only when the lists should change).',
       `npm run wd-lists -w @bokstavsjakt/pipeline -- ${lang}`,
+      ...(wikt
+        ? [
+            '# Record the Wiktionary lists of this country again (only when the lists should change).',
+            `npm run wikt-lists -w @bokstavsjakt/pipeline -- ${lang}`,
+          ]
+        : []),
       '# Rebuild the first-name lists from their counts files.',
       `npm run names -w @bokstavsjakt/pipeline -- ${lang}`,
       '# Rebuild the bundles, the SQL seed and this file, then the generated indexes.',
       'npm run build -w @bokstavsjakt/pipeline',
+      ...(country.profanityPolicy === undefined
+        ? []
+        : [
+            '# Rebuild the profanity list from its recorded candidates and the bundles, and its export.',
+            `npm run profanity-list -w @bokstavsjakt/pipeline -- ${lang}`,
+            'npm run profanity -w @bokstavsjakt/content',
+          ]),
       'npm run gen:countries',
       '# Check that nothing is stale (the pipeline tests check the same).',
       'npm run build -w @bokstavsjakt/pipeline -- --check',

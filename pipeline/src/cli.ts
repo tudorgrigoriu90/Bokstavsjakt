@@ -6,16 +6,21 @@
 //   npm run fetch:wikidata -w @bokstavsjakt/pipeline         network: refresh .cache/wikidata
 //   npm run names -w @bokstavsjakt/pipeline                  first-name lists from their counts files
 //   npm run wd-lists -w @bokstavsjakt/pipeline               network: refresh the recorded Wikidata lists
-// `names` and `wd-lists` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
+//   npm run wikt-lists -w @bokstavsjakt/pipeline             network: refresh the recorded Wiktionary lists
+//   npm run profanity-list -w @bokstavsjakt/pipeline -- <code>  profanity list from recorded candidates
+// `names`, `wd-lists` and `wikt-lists` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
 // both (`pl/wd-sport`). Countries are the modules in src/countries (BJ-425).
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BUNDLE_LANGS } from './bundle';
+import { getLanguage, normalize } from '@bokstavsjakt/game-core';
+import { BUNDLE_LANGS, pipelineCountry, type BundleLang } from './bundle';
+import { buildProfanityList, singleWords } from './profanity';
 import { selectLists } from './country';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
 import { WD_LISTS, recordWdList } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
 import { WIKIDATA_CLASSES, fetchWikidataLabels } from './wikidata';
+import { WIKT_LISTS, recordWiktList, replayFetch } from './wiktionary';
 
 const root = join(__dirname, '../..');
 const seedDir = join(root, 'pipeline/seed');
@@ -55,6 +60,100 @@ async function main(): Promise<void> {
     }
     return;
   }
+  if (args[0] === 'wikt-lists') {
+    // `--replay <dir> <date>`: walk saved API responses (<dir>/<list without "wikt-">.json, as
+    // [{ category, response }]) instead of the network, e.g. while the API answers HTTP 429.
+    const at = args.indexOf('--replay');
+    const replayDir = at > 0 ? args[at + 1] : undefined;
+    const retrieved = at > 0 ? (args[at + 2] as string) : new Date().toISOString().slice(0, 10);
+    const names = at > 0 ? args.slice(1, at) : args.slice(1);
+    for (const list of selectLists(WIKT_LISTS, names)) {
+      const dir = join(seedDir, list.lang);
+      mkdirSync(dir, { recursive: true });
+      const saved =
+        replayDir === undefined
+          ? undefined
+          : join(replayDir, `${list.list.replace(/^wikt-/, '')}.json`);
+      const source =
+        saved === undefined
+          ? fetch
+          : replayFetch(JSON.parse(readFileSync(saved, 'utf8')) as unknown[]);
+      const recorded = await recordWiktList(list, retrieved, source, {
+        attempts: saved === undefined ? 10 : 1,
+        delayMs: saved === undefined ? 2000 : 0,
+      });
+      const lines = recorded.text.split('\n');
+      if (saved !== undefined) {
+        lines.splice(
+          1,
+          0,
+          `# Walked from the API responses saved on ${retrieved} (the live API answered HTTP 429); the same command without --replay records it again.`,
+        );
+      }
+      writeFileSync(join(dir, `${list.list}.txt`), lines.join('\n'));
+      writeFileSync(
+        join(dir, `${list.list}.meta.json`),
+        JSON.stringify(recorded.meta, null, 2) + '\n',
+      );
+      process.stdout.write(`${list.lang}/${list.list}: ${recorded.pages} pages\n`);
+    }
+    return;
+  }
+  if (args[0] === 'profanity-list') {
+    const lang = args[1] as BundleLang;
+    const country = pipelineCountry(lang);
+    const lists = WIKT_LISTS.filter((l) => l.lang === lang && l.use === 'profanity');
+    if (lists.length === 0 || country.profanityPolicy === undefined) {
+      throw new Error(`${lang}: no profanity candidates (wiktLists with use: 'profanity')`);
+    }
+    const dir = join(seedDir, lang);
+    const candidates = [
+      ...new Set(
+        lists.flatMap((l) =>
+          singleWords(readFileSync(join(dir, `${l.list}.txt`), 'utf8'), l.script),
+        ),
+      ),
+    ];
+    const retrieved = lists
+      .map(
+        (l) =>
+          (
+            JSON.parse(readFileSync(join(dir, `${l.list}.meta.json`), 'utf8')) as {
+              retrieved: string;
+            }
+          ).retrieved,
+      )
+      .sort()
+      .at(-1) as string;
+    const dictDir = join(root, 'packages/content/dictionaries', lang);
+    const dictionaryWords = new Set(
+      readdirSync(dictDir).flatMap((file) =>
+        (
+          JSON.parse(readFileSync(join(dictDir, file), 'utf8')) as { entries: string[] }
+        ).entries.flatMap((e) => e.split(' ')),
+      ),
+    );
+    const built = buildProfanityList({
+      lang,
+      locale: getLanguage(lang).locale,
+      candidates,
+      dictionaryWords,
+      fold: (w) => normalize(w, lang),
+      meta: {
+        source: country.serverData.profanity.source,
+        licence: country.serverData.profanity.licence,
+        url: `https://${lang}.wiktionary.org`,
+        retrieved,
+      },
+      policy: country.profanityPolicy,
+    });
+    const out = join(root, 'packages/content/profanity', `${lang}.json`);
+    writeFileSync(out, JSON.stringify(built.list, null, 2) + '\n');
+    process.stdout.write(
+      `${lang}: ${candidates.length} candidates, ${built.kept.length} kept, ${built.list.terms.length} terms; left out (dictionary words): ${built.dropped.join(', ')}\n`,
+    );
+    return;
+  }
   if (args[0] === 'names') {
     for (const list of selectLists(NAME_LISTS, args.slice(1))) {
       const dir = join(seedDir, list.lang);
@@ -67,7 +166,7 @@ async function main(): Promise<void> {
   }
   if (args[0] !== 'build')
     throw new Error(
-      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names [country|list…] | wd-lists [country|list…]',
+      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names [country|list…] | wd-lists [country|list…] | wikt-lists [country|list…]',
     );
   const out = buildAllLanguages({
     seedDir,

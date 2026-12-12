@@ -56,9 +56,11 @@ describe('pipeline countries (BJ-425)', () => {
       expect([...lists, ...Object.keys(country.inputs)].filter((n) => !plain.test(n))).toEqual([]);
     });
 
-    it('uses every name list and recorded Wikidata list in a dictionary', () => {
+    it('uses every name list and recorded Wikidata or Wiktionary list in a dictionary', () => {
       const lists = new Set(Object.values(country.inputs).flatMap((names) => names ?? []));
-      const generated = [...country.nameLists, ...country.wdLists].map((l) => l.list);
+      // A Wiktionary list for the profanity list is read by its build, not by a dictionary.
+      const wikt = (country.wiktLists ?? []).filter((l) => l.use !== 'profanity');
+      const generated = [...country.nameLists, ...country.wdLists, ...wikt].map((l) => l.list);
       expect(generated.filter((name) => !lists.has(name))).toEqual([]);
       expect(new Set(generated).size).toBe(generated.length);
       for (const { list } of country.nameLists) {

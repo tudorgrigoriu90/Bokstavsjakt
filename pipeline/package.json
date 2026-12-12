@@ -9,7 +9,9 @@
     "build": "tsx src/cli.ts build",
     "fetch:wikidata": "tsx src/cli.ts fetch-wikidata",
     "names": "tsx src/cli.ts names",
-    "wd-lists": "tsx src/cli.ts wd-lists"
+    "wd-lists": "tsx src/cli.ts wd-lists",
+    "wikt-lists": "tsx src/cli.ts wikt-lists",
+    "profanity-list": "tsx src/cli.ts profanity-list"
   },
   "dependencies": {
     "@bokstavsjakt/content": "0.1.0",

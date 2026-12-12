@@ -81,7 +81,11 @@ describe('parseProfanityList', () => {
 describe('shipped lists', () => {
   it('are compact (OQ-8) and duplicate-free', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      expect(list.terms.length).toBeLessThanOrEqual(60);
+      // A hand-curated list stays compact; Greece's is built by a rule from Wiktionary, every
+      // word in up to four spellings (BJ-435, OQ-234).
+      expect(list.terms.length).toBeLessThanOrEqual(
+        list.meta.licence === 'LicenseRef-Original' ? 60 : 1000,
+      );
       const keys = list.terms.map((t) => t.term);
       expect(new Set(keys).size).toBe(keys.length);
     }
@@ -89,14 +93,14 @@ describe('shipped lists', () => {
 
   it('do not flag their own allow-list words', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      const market = list.lang === 'en' ? 'sv' : list.lang;
       for (const word of list.allow) expect(containsProfanity(word, market)).toBe(false);
     }
   });
 
   it('flag every listed term', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      const market = list.lang === 'en' ? 'sv' : list.lang;
       for (const t of list.terms) expect(containsProfanity(t.term, market)).toBe(true);
     }
   });

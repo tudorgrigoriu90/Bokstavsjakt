@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseSeedList } from '../src/bundle';
+import { parseSeedList, pipelineCountry } from '../src/bundle';
 import { DICT_INPUTS } from '../src/config';
 import { selectLists } from '../src/country';
 import { country as ro } from '../src/countries/ro';
@@ -48,9 +48,14 @@ describe('recorded Wikidata lists (BJ-422)', () => {
       'Jezioro (stare) Wigry',
       'Wigry',
     ]);
-    // Only Romanian lists get the Romanian words.
+    // Only Romanian lists get the Romanian words; a country without words gets none. The same
+    // holds for the label script and the skipped prefixes (BJ-435).
     for (const list of WD_LISTS) {
-      expect(list.barePrefixes).toEqual(list.lang === 'ro' ? ro.barePrefixes : []);
+      const country = pipelineCountry(list.lang);
+      expect(list.barePrefixes).toEqual(country.barePrefixes ?? []);
+      if (list.lang === 'ro') expect(list.barePrefixes).toEqual(ro.barePrefixes);
+      expect(list.script).toBe(country.labelScript);
+      expect(list.skipPrefixes).toBe(country.skipPrefixes);
     }
     const [sv] = WD_LISTS as [WdList, ...WdList[]];
     expect(parseSeedList(renderWdList(sv, ['Lacul Sevan'], '2026-12-11'))).toEqual(['Lacul Sevan']);

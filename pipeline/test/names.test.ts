@@ -57,6 +57,7 @@ describe('first names from bearer counts (BJ-408, BJ-419)', () => {
 
   it('builds the name lists of every country from its module', () => {
     expect(NAME_LISTS.map((l) => `${l.lang}/${l.list}`).sort()).toEqual([
+      'el/onomata-wikidata',
       'ro/prenume-wikidata',
       'sv/fornamn-scb',
       'sv/fornamn-wikidata',

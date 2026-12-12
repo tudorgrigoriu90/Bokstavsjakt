@@ -3793,7 +3793,7 @@
 ### BJ-435 · Greek dictionaries
 
 - **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-434
 - **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
 - **Labels:** content · **Track:** CONTENT

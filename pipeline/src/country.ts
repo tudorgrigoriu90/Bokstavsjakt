@@ -48,6 +48,29 @@ export interface CountryWdList {
   readonly story?: string;
 }
 
+/**
+ * A seed list recorded from a Wiktionary topic category by the `wikt-lists` command (BJ-435):
+ * the page titles of the category and its sub-categories, in the Wiktionary of the country's
+ * language. Wiktionary text is CC BY-SA 4.0.
+ */
+export interface CountryWiktList {
+  /** Seed list name, `seed/<code>/<list>.txt`. */
+  readonly list: string;
+  /** What the list holds, for the header and the provenance. */
+  readonly about: string;
+  /** Full category title, e.g. "Κατηγορία:Φρούτα (νέα ελληνικά)". */
+  readonly category: string;
+  /** How many levels of sub-categories are read (default 2). */
+  readonly depth?: number;
+  /** The backlog story that added the list (default BJ-435). */
+  readonly story?: string;
+  /**
+   * `profanity`: candidates for the country's profanity list (`packages/content/profanity`),
+   * not an input of a dictionary. Default: a dictionary input.
+   */
+  readonly use?: 'profanity';
+}
+
 /** The data a country's migrations load, besides the dictionaries. */
 export const SERVER_DATA_KINDS = ['country', 'library', 'seasons', 'profanity'] as const;
 export type ServerDataKind = (typeof SERVER_DATA_KINDS)[number];
@@ -70,8 +93,30 @@ export interface PipelineCountry {
   readonly nameLists: readonly CountryNameList[];
   /** Script a first name must be written in to ship (default Latin). */
   readonly nameScript?: NameScript;
+  /**
+   * Script a recorded Wikidata or Wiktionary label must be written in to ship (Greek: drop the
+   * untranslated Latin labels under `el`); default: no script filter.
+   */
+  readonly labelScript?: NameScript;
   /** Seed lists recorded from Wikidata. */
   readonly wdLists: readonly CountryWdList[];
+  /** Seed lists recorded from Wiktionary topic categories (default none). */
+  readonly wiktLists?: readonly CountryWiktList[];
+  /**
+   * The policy text of a profanity list built from `use: 'profanity'` Wiktionary lists by
+   * `npm run profanity-list` (src/profanity.ts); none when the list is written by hand.
+   */
+  readonly profanityPolicy?: string;
+  /**
+   * Words that start a Wikidata label which is not a name a player writes (administrative units
+   * such as "Δημοτική Κοινότητα …"); such labels are dropped. None by default.
+   */
+  readonly skipPrefixes?: readonly string[];
+  /**
+   * How the lists that no command records were made (official files extracted by hand or by a
+   * script kept in `seed/<code>/`), one markdown paragraph each, for the data-source README.
+   */
+  readonly regenerateNotes?: readonly string[];
   /** Instance-of classes whose labels the optional `fetch-wikidata` step adds to a dictionary. */
   readonly wikidataClasses: DictInputs;
   /**

@@ -217,5 +217,30 @@ describe('renderReadme', () => {
     expect(readme).toContain('(../../../docs/runbooks/supabase-restore.md)');
     expect(readme).toContain('in file-name order');
     expect(readme).toContain('[`dictionary_entries.sql`](dictionary_entries.sql)');
+    // Without Wiktionary lists, notes or a built profanity list, none of their lines (BJ-435).
+    expect(readme).toContain('The first command needs the network (Wikidata); the others do not.');
+    expect(readme).not.toContain('wikt-lists');
+    expect(readme).not.toContain('profanity-list');
+  });
+
+  it('adds the Wiktionary lists, the notes on official files and the profanity list (BJ-435)', () => {
+    const full = renderReadme({
+      lang: 'el',
+      countryName: 'Greece',
+      country: {
+        ...greece,
+        wiktLists: [{ list: 'wikt-frouta', about: 'φρούτα', category: 'Κατηγορία:Φρούτα' }],
+        regenerateNotes: ['ELSTAT files: run `seed/el/scripts/elstat-extract.py`.'],
+        profanityPolicy: 'rule',
+      },
+      bundles: [bundle],
+      lists: {},
+      migrations: [],
+    });
+    const fullLines = full.split('\n');
+    expect(full).toContain('The first commands need the network (Wikidata, Wiktionary)');
+    expect(fullLines).toContain('ELSTAT files: run `seed/el/scripts/elstat-extract.py`.');
+    expect(fullLines).toContain('npm run wikt-lists -w @bokstavsjakt/pipeline -- el');
+    expect(fullLines).toContain('npm run profanity-list -w @bokstavsjakt/pipeline -- el');
   });
 });

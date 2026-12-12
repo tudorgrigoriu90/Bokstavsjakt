@@ -30,7 +30,7 @@ const ROW = /^([^\t]+)((?:\t\d+)+)$/;
  * Letters of one script (with diacritics), spaces, hyphens and apostrophes: typeable on the
  * country's keyboard.
  */
-const inScript = (script: NameScript): RegExp =>
+export const inScript = (script: NameScript): RegExp =>
   new RegExp(`^\\p{Script=${script}}[\\p{Script=${script}}\\p{M} '’-]*$`, 'u');
 
 /** Parses `name<TAB>count…` rows; `#` lines and the `name<TAB>…` column header are skipped. */

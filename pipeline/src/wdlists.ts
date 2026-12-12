@@ -6,6 +6,7 @@
 
 import { BUNDLE_LANGS, pipelineCountry, type BundleLang } from './bundle';
 import type { CountryWdList } from './country';
+import { inScript } from './names';
 import { LATIN_NAME_ENDINGS } from './queries';
 import { WIKIDATA_ENDPOINT, sparqlLabels, type FetchLike, type RetryOptions } from './wikidata';
 
@@ -15,6 +16,10 @@ export interface WdList extends CountryWdList {
   readonly barePrefixes?: readonly string[];
   /** The country's endings of a Latin name, for taxon lists (default `LATIN_NAME_ENDINGS`). */
   readonly latinNameEndings?: readonly string[];
+  /** The country's `labelScript`: labels in another script are dropped (default: none). */
+  readonly script?: string;
+  /** The country's `skipPrefixes`: labels that start with one are dropped (default none). */
+  readonly skipPrefixes?: readonly string[];
 }
 
 /** QLever's Wikidata endpoint, for the taxon lists. */
@@ -25,7 +30,17 @@ export const WD_LISTS: readonly WdList[] = BUNDLE_LANGS.flatMap((lang) => {
   const country = pipelineCountry(lang);
   const barePrefixes = country.barePrefixes ?? [];
   const latinNameEndings = country.latinNameEndings ?? LATIN_NAME_ENDINGS;
-  return country.wdLists.map((list) => ({ lang, ...list, barePrefixes, latinNameEndings }));
+  const extra = {
+    ...(country.labelScript === undefined ? {} : { script: country.labelScript }),
+    ...(country.skipPrefixes === undefined ? {} : { skipPrefixes: country.skipPrefixes }),
+  };
+  return country.wdLists.map((list) => ({
+    lang,
+    ...list,
+    barePrefixes,
+    latinNameEndings,
+    ...extra,
+  }));
 });
 
 /**
@@ -68,6 +83,16 @@ export function isLatinName(
   return new RegExp(`^[A-Z][a-z]+ [a-z]+(?:${literal(endings)})$`).test(label);
 }
 
+/**
+ * True when a clean label ships in the list: not a Latin name of a taxon, in the country's script
+ * (when it has one) and not an administrative unit (`skipPrefixes`).
+ */
+function keepLabel(label: string, list: WdList): boolean {
+  if (list.taxa === true && isLatinName(label, list.latinNameEndings)) return false;
+  if (list.script !== undefined && !inScript(list.script).test(label)) return false;
+  return !(list.skipPrefixes ?? []).some((p) => label === p || label.startsWith(`${p} `));
+}
+
 /** The endpoint a list is recorded from unless that one fails: QLever for taxa, else Wikidata. */
 const firstEndpoint = (list: WdList): string =>
   list.taxa === true ? QLEVER_ENDPOINT : WIKIDATA_ENDPOINT;
@@ -86,10 +111,7 @@ export function renderWdList(
     ...new Set(
       labels
         .map(cleanLabel)
-        .filter(
-          (l): l is string =>
-            l !== null && !(list.taxa === true && isLatinName(l, list.latinNameEndings)),
-        )
+        .filter((l): l is string => l !== null && keepLabel(l, list))
         .flatMap((l) => withBareName(l, list.barePrefixes)),
     ),
   ].sort();
