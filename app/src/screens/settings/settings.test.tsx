@@ -172,6 +172,22 @@ describe('SettingsScreen', () => {
     expect(openSettings).toHaveBeenCalled();
   });
 
+  it('turns the evening friend reminder on and off (BJ-453)', async () => {
+    await renderSettings().done;
+    expect(screen.getByText(/fredagar och söndagar/u)).toBeOnTheScreen();
+    const sw = () => screen.getByRole('switch', { name: 'Kvällsrunda med en vän' });
+    await fireEvent(sw(), 'valueChange', true);
+    expect(useSettings.getState().friendReminder).toBe(true);
+    await fireEvent(sw(), 'valueChange', false);
+    expect(useSettings.getState().friendReminder).toBe(false);
+    jest.mocked(Notifications).requestPermissionsAsync.mockResolvedValueOnce({
+      granted: false,
+      canAskAgain: false,
+    } as never);
+    await fireEvent(sw(), 'valueChange', true);
+    expect(useSettings.getState().friendReminder).toBe(false);
+  });
+
   it('turning the reminder off needs no permission', async () => {
     useSettings.setState({ reminderEnabled: true });
     await renderSettings().done;

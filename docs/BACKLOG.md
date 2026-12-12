@@ -1658,13 +1658,13 @@
 ### BJ-453 · Evening reminder to play with a friend (local notification)
 
 - **Type:** Story · **Priority:** Low · **Phase:** 1.1 · **Estimate:** 2 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-240, BJ-223
 - **Requirements:** FR-100
 - **Labels:** app · **Track:** APP
 - **Description:** As a player, I want an optional evening nudge to start a game with a friend, so I come back with people I know (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
-  1. Separate opt-in switch in Settings (off by default); a local notification at 19:30 at most twice a week and never on a day the player already played a room game.
+  1. Separate opt-in switch in Settings (off by default); a local notification at 19:30 on Fridays and Sundays (twice a week) and never on a day the player already played a room game.
   2. Tapping it opens the create-room screen; no push token, no server (ADR-0005).
   3. Under-13 profiles follow the same rules as the BJ-240 reminders; sv/en/ro text.
 - **Tests (write first):** planner frequency cap, skip on played days, opt-in default off, deep link target.

@@ -82,6 +82,16 @@ export function SettingsScreen({
     if (granted) s.update({ reminderEnabled: true });
   };
 
+  const toggleFriendReminder = async (on: boolean) => {
+    if (!on) {
+      s.update({ friendReminder: false });
+      return;
+    }
+    const granted = await requestNotificationPermission();
+    setPermissionDenied(!granted);
+    if (granted) s.update({ friendReminder: true });
+  };
+
   // Opt-in (FR-101, BJ-241): the push token reaches the server only after the player turns it on.
   const toggleInvitePush = async (on: boolean) => {
     setPushNote(null);
@@ -240,6 +250,14 @@ export function SettingsScreen({
         onPress={() => setTimeOpen(true)}
         disabled={!s.reminderEnabled}
       />
+      <ToggleRow
+        label={t('settings.friendReminder')}
+        value={s.friendReminder}
+        onChange={(on) => void toggleFriendReminder(on)}
+      />
+      <Text variant="caption" color="textMuted">
+        {t('settings.friendReminderHelp')}
+      </Text>
       <ToggleRow
         label={t('settings.invitePush')}
         value={s.invitePush}

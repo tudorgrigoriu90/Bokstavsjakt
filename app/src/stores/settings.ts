@@ -47,6 +47,11 @@ export interface SettingsData {
   reminderEnabled: boolean;
   /** "HH:MM", local time; default 18:00. */
   reminderTime: string;
+  /**
+   * Evening "play with a friend" reminder (BJ-453): opt-in, device-local like the OS permission,
+   * never synced to the server copy.
+   */
+  friendReminder: boolean;
   /** Analytics / crash-reporting consent (ADR-0008): `null` = not asked yet, treated as no. */
   analyticsConsent: boolean | null;
   /** Friends list on the daily leaderboard (FR-072, BJ-349): opt-in, so off by default. */
@@ -88,6 +93,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   chatDefault: 'phrases',
   reminderEnabled: false,
   reminderTime: '18:00',
+  friendReminder: false,
   analyticsConsent: null,
   friendsLeaderboard: false,
   invitePush: false,

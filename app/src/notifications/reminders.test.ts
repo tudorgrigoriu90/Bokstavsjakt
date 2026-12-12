@@ -12,7 +12,9 @@ import {
   refreshReminders,
   requestNotificationPermission,
   startReminderSync,
+  startReminderTapListener,
 } from './reminders';
+import { useRecentRooms } from '../stores/recentRooms';
 
 const N = jest.mocked(Notifications);
 
@@ -125,6 +127,75 @@ describe('season-end reminder (BJ-452)', () => {
     useEntitlements.setState({ pro: true });
     await refreshReminders(now);
     expect(bodies().some((b) => b.startsWith('Sista dagen'))).toBe(false);
+  });
+});
+
+describe('evening reminder to play with a friend (BJ-453)', () => {
+  const base = { enabled: false, time: '18:00', playedToday: false, streak: 0 };
+  const friend = (
+    now: Date,
+    extra: { friendReminder?: boolean; lastRoomAt?: number | null } = {},
+  ) =>
+    planReminders({ ...base, friendReminder: true, lastRoomAt: null, now, ...extra }).filter(
+      (p) => p.kind === 'friend',
+    );
+
+  it('at 19:30 on Fridays and Sundays only, even with the daily reminder off', () => {
+    // Thursday 3 December 2026: the next 7 days hold Friday 4 and Sunday 6.
+    expect(friend(local(2026, 12, 3, 9))).toEqual([
+      { kind: 'friend', date: local(2026, 12, 4, 19, 30) },
+      { kind: 'friend', date: local(2026, 12, 6, 19, 30) },
+    ]);
+  });
+
+  it('off by default, and not on a day the player already played a room game', () => {
+    expect(friend(local(2026, 12, 3, 9), { friendReminder: false })).toEqual([]);
+    const friday = local(2026, 12, 4, 12);
+    const played = friend(friday, { lastRoomAt: local(2026, 12, 4, 10).getTime() });
+    expect(played.map((p) => p.date)).toEqual([local(2026, 12, 6, 19, 30)]);
+    const yesterday = friend(friday, { lastRoomAt: local(2026, 12, 3, 22).getTime() });
+    expect(yesterday[0]?.date).toEqual(local(2026, 12, 4, 19, 30));
+    expect(friend(local(2026, 12, 4, 20))[0]?.date).toEqual(local(2026, 12, 6, 19, 30));
+  });
+
+  it('says so and opens room creation when tapped', async () => {
+    await applyReminders([{ kind: 'friend', date: local(2026, 12, 4, 19, 30) }]);
+    expect(N.scheduleNotificationAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        content: {
+          title: 'Kvällsrunda?',
+          body: 'Starta ett rum och bjud in en vän – det tar en minut.',
+          data: { kind: 'friend_reminder' },
+        },
+      }),
+    );
+    const open = jest.fn();
+    let tap: ((r: unknown) => void) | undefined;
+    N.addNotificationResponseReceivedListener.mockImplementationOnce((fn) => {
+      tap = fn as (r: unknown) => void;
+      return { remove: jest.fn() };
+    });
+    N.getLastNotificationResponseAsync.mockResolvedValueOnce(null as never);
+    const stop = startReminderTapListener(open);
+    const response = (data: unknown) => ({ notification: { request: { content: { data } } } });
+    tap?.(response({ kind: 'room_invite', code: 'ABC234' }));
+    expect(open).not.toHaveBeenCalled();
+    tap?.(response({ kind: 'friend_reminder' }));
+    expect(open).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('follows the setting and the last room game', async () => {
+    const stop = startReminderSync();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(N.scheduleNotificationAsync).not.toHaveBeenCalled();
+    useSettings.getState().update({ friendReminder: true });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(N.scheduleNotificationAsync).toHaveBeenCalled();
+    const calls = N.cancelAllScheduledNotificationsAsync.mock.calls.length;
+    useRecentRooms.setState({ rooms: [{ code: 'ABC234', hostName: 'A', at: Date.now() }] });
+    expect(N.cancelAllScheduledNotificationsAsync.mock.calls.length).toBe(calls + 1);
+    stop();
   });
 });
 

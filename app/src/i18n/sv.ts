@@ -762,6 +762,8 @@ export const sv = {
     invited: 'Inbjuden',
   },
   notifications: {
+    friendTitle: 'Kvällsrunda?',
+    friendBody: 'Starta ett rum och bjud in en vän – det tar en minut.',
     seasonTitle: 'Sista chansen',
     seasonEnds: 'Sista dagen för {name} – spela kategorierna innan de försvinner!',
     invitesChannel: 'Inbjudningar från vänner',
@@ -993,6 +995,9 @@ export const sv = {
     invitePushFailed: 'Det gick inte att slå på notiserna. Försök igen.',
     dailyReminder: 'Dagens utmaning',
     dailyReminderHelp: 'Dagens utmaning, när din svit tar slut och sista dagen för en säsong.',
+    friendReminder: 'Kvällsrunda med en vän',
+    friendReminderHelp:
+      'En påminnelse kl. 19.30 på fredagar och söndagar, inte dagar du redan har spelat i ett rum.',
     reminderTime: 'Tid',
     notificationsOff: 'Notiser är avstängda för appen i telefonens inställningar.',
     openPhoneSettings: 'Öppna inställningar',

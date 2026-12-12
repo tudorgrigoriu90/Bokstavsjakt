@@ -11,7 +11,7 @@ import { CountryNoticeHost } from '@/screens/country/CountryNotice';
 import { sentrySdk, startCrashReporting } from '@/crash';
 import { SessionGate } from '@/screens/session/SessionGate';
 import { startInvitePushListener } from '@/notifications/invitePush';
-import { startReminderSync } from '@/notifications/reminders';
+import { startReminderSync, startReminderTapListener } from '@/notifications/reminders';
 import { startConnectivityWatch } from '@/stores/connectivity';
 import { startRecentRoomsSync } from '@/stores/recentRooms';
 import { startEntitlementsSync } from '@/stores/entitlements';
@@ -30,6 +30,7 @@ export default function RootLayout() {
   useEffect(() => startSettingsSync(), []);
   // Local daily reminders, re-planned from Settings and the daily status (FR-100).
   useEffect(() => startReminderSync(), []);
+  useEffect(() => startReminderTapListener(() => router.push('/room/create')), []);
   // A tapped invite push from a friend opens the join flow (FR-101, BJ-241).
   useEffect(
     () =>

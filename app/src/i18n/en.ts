@@ -761,6 +761,8 @@ export const en: Dictionary = {
     invited: 'Invited',
   },
   notifications: {
+    friendTitle: 'Evening round?',
+    friendBody: 'Start a room and invite a friend – it takes a minute.',
     seasonTitle: 'Last chance',
     seasonEnds: 'Last day of {name} – play its categories before they go!',
     invitesChannel: 'Invites from friends',
@@ -994,6 +996,9 @@ export const en: Dictionary = {
     invitePushFailed: 'Could not turn notifications on. Try again.',
     dailyReminder: 'Daily challenge',
     dailyReminderHelp: 'The daily challenge, when your streak ends and the last day of a season.',
+    friendReminder: 'Evening round with a friend',
+    friendReminderHelp:
+      'A reminder at 19:30 on Fridays and Sundays, not on days you already played in a room.',
     reminderTime: 'Time',
     notificationsOff: "Notifications are off for the app in your phone's settings.",
     openPhoneSettings: 'Open settings',

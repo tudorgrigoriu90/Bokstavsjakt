@@ -6,6 +6,7 @@ import { t } from '../i18n';
 import { gameDate, parseTime } from '../lib/time';
 import { useDailyStatus } from '../stores/dailyStatus';
 import { useEntitlements } from '../stores/entitlements';
+import { useRecentRooms } from '../stores/recentRooms';
 import { useSettings } from '../stores/settings';
 
 /**
@@ -19,14 +20,20 @@ import { useSettings } from '../stores/settings';
  *   or the time has passed;
  * - "Din svit tar slut i kväll" at 21:00 today, only if the streak is ≥ 1 and today is unplayed;
  * - "Sista dagen för Jul" at the chosen time on the last day of an open season of the game
- *   country (BJ-452), once per season and not for Pro, who keep every season (FR-121).
+ *   country (BJ-452), once per season and not for Pro, who keep every season (FR-121);
+ * - "Kvällsrunda?" at 19:30 on Fridays and Sundays when the separate friend reminder is on
+ *   (BJ-453), not on a day with a room game already; tapping it opens room creation.
  */
 export const DAYS_AHEAD = 7;
 export const STREAK_WARNING_TIME = '21:00';
+export const FRIEND_TIME = '19:30';
+/** Friday and Sunday (`Date.getDay()`): evenings when friends are most likely free. */
+export const FRIEND_DAYS: readonly number[] = [5, 0];
+const FRIEND_KIND = 'friend_reminder';
 const CHANNEL_ID = 'reminders';
 
 export interface PlannedReminder {
-  kind: 'daily' | 'streak' | 'season';
+  kind: 'daily' | 'streak' | 'season' | 'friend';
   date: Date;
   /** The season's name, for `season`. */
   name?: string;
@@ -46,6 +53,28 @@ export interface PlanInput {
   playedToday: boolean;
   streak: number;
   seasonEnds?: readonly SeasonEnd[];
+  /** The evening friend reminder (BJ-453), independent of the daily one. */
+  friendReminder?: boolean;
+  /** When the player was last in a room (ms), to skip a day already played with friends. */
+  lastRoomAt?: number | null;
+}
+
+const sameDay = (a: Date, b: Date) =>
+  a.getFullYear() === b.getFullYear() &&
+  a.getMonth() === b.getMonth() &&
+  a.getDate() === b.getDate();
+
+function planFriend(now: Date, lastRoomAt: number | null): PlannedReminder[] {
+  const minutes = parseTime(FRIEND_TIME) as number;
+  const played = lastRoomAt !== null && sameDay(new Date(lastRoomAt), now);
+  const plan: PlannedReminder[] = [];
+  for (let offset = 0; offset < DAYS_AHEAD; offset++) {
+    const date = at(now, minutes, offset);
+    if (!FRIEND_DAYS.includes(date.getDay()) || date <= now) continue;
+    if (offset === 0 && played) continue;
+    plan.push({ kind: 'friend', date });
+  }
+  return plan;
 }
 
 function at(day: Date, minutes: number, offsetDays: number): Date {
@@ -62,8 +91,11 @@ export function planReminders({
   playedToday,
   streak,
   seasonEnds = [],
+  friendReminder = false,
+  lastRoomAt = null,
 }: PlanInput): PlannedReminder[] {
-  if (!enabled) return [];
+  const friend = friendReminder ? planFriend(now, lastRoomAt) : [];
+  if (!enabled) return friend;
   const minutes = parseTime(time) ?? (parseTime('18:00') as number);
   const plan: PlannedReminder[] = [];
   for (let offset = 0; offset < DAYS_AHEAD; offset++) {
@@ -81,7 +113,7 @@ export function planReminders({
       break;
     }
   }
-  return plan.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return [...plan, ...friend].sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
 /** Asks for the OS permission only if it is not granted yet. Returns whether it is granted. */
@@ -97,7 +129,18 @@ export async function requestNotificationPermission(): Promise<boolean> {
   }
 }
 
-function content(item: PlannedReminder): { title: string; body: string } {
+function content(item: PlannedReminder): {
+  title: string;
+  body: string;
+  data?: Record<string, string>;
+} {
+  if (item.kind === 'friend') {
+    return {
+      title: t('notifications.friendTitle'),
+      body: t('notifications.friendBody'),
+      data: { kind: FRIEND_KIND },
+    };
+  }
   if (item.kind === 'season') {
     return {
       title: t('notifications.seasonTitle'),
@@ -136,6 +179,11 @@ export async function applyReminders(plan: readonly PlannedReminder[]): Promise<
   }
 }
 
+function lastRoomAt(): number | null {
+  const times = useRecentRooms.getState().rooms.map((r) => r.at);
+  return times.length > 0 ? Math.max(...times) : null;
+}
+
 /** Re-plans from the current stores. */
 export function refreshReminders(now: Date = new Date()): Promise<void> {
   const s = useSettings.getState();
@@ -155,6 +203,8 @@ export function refreshReminders(now: Date = new Date()): Promise<void> {
             month: set.window.to.month,
             day: set.window.to.day,
           })),
+      friendReminder: s.friendReminder,
+      lastRoomAt: lastRoomAt(),
     }),
   );
 }
@@ -174,6 +224,8 @@ export function startReminderSync(): () => void {
       d.lastPlayedDate,
       d.streak,
       useEntitlements.getState().pro,
+      s.friendReminder,
+      lastRoomAt(),
     ].join('|');
     if (key === last) return;
     last = key;
@@ -183,9 +235,22 @@ export function startReminderSync(): () => void {
   const unsubSettings = useSettings.subscribe(run);
   const unsubDaily = useDailyStatus.subscribe(run);
   const unsubPro = useEntitlements.subscribe(run);
+  const unsubRooms = useRecentRooms.subscribe(run);
   return () => {
     unsubSettings();
     unsubDaily();
     unsubPro();
+    unsubRooms();
   };
+}
+
+/** Opens room creation when the evening friend reminder is tapped (also one that started the app). */
+export function startReminderTapListener(open: () => void): () => void {
+  const handle = (response: Notifications.NotificationResponse | null) => {
+    const data = response?.notification.request.content.data as { kind?: unknown } | undefined;
+    if (data?.kind === FRIEND_KIND) open();
+  };
+  Notifications.getLastNotificationResponseAsync().then(handle, () => undefined);
+  const sub = Notifications.addNotificationResponseReceivedListener(handle);
+  return () => sub.remove();
 }
