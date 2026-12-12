@@ -1,11 +1,16 @@
-// BJ-431 · Czech dictionaries and profanity list: known words from every source, sizes, and the
+// BJ-431, BJ-432 · Czech dictionaries, profanity list, library and seasons: known words from every source, sizes, and the
 // profanity rules (whole words where a prefix would hit ordinary Czech words).
 import {
+  CATEGORY_THEMES,
   PROFANITY_LISTS,
   containsProfanity,
+  defaultCategoryIds,
   dictionaryTypes,
+  getCategoryLibrary,
   getDictionary,
+  getSeasonalSets,
   isKnownWord,
+  labelIn,
 } from '../src';
 
 describe('Czech dictionaries (BJ-431)', () => {
@@ -90,5 +95,62 @@ describe('Czech profanity list (BJ-431)', () => {
 
   it('applies the English list too', () => {
     expect(containsProfanity('fuck', 'cs')).toBe(true);
+  });
+});
+
+describe('Czech category library and seasons (BJ-432)', () => {
+  const library = getCategoryLibrary('cs');
+
+  it('has at least 60 categories in every MVP theme, with stable ASCII ids', () => {
+    expect(library.length).toBeGreaterThanOrEqual(60);
+    const ids = library.map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const c of library) expect(c.id).toMatch(/^[a-z]+\.[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    const mvp = CATEGORY_THEMES.filter((t) => t.phase === 'mvp').map((t) => t.id);
+    for (const theme of mvp) {
+      expect(library.filter((c) => c.theme === theme).length).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it('starts rooms with Jméno, Zvíře, Město, Věc, Země, Rostlina, Povolání, Řeka', () => {
+    expect(defaultCategoryIds('cs')).toEqual([
+      'klassiker.jmeno',
+      'klassiker.zvire',
+      'klassiker.mesto',
+      'klassiker.vec',
+      'klassiker.zeme',
+      'klassiker.rostlina',
+      'klassiker.povolani',
+      'klassiker.reka',
+    ]);
+    const byId = new Map(library.map((c) => [c.id, c]));
+    expect(
+      defaultCategoryIds('cs').map((id) => labelIn(byId.get(id)?.name ?? { en: '' }, 'cs')),
+    ).toEqual(['Jméno', 'Zvíře', 'Město', 'Věc', 'Země', 'Rostlina', 'Povolání', 'Řeka']);
+    // Věc (thing) has no list: the players decide.
+    expect(byId.get('klassiker.vec')?.dict).toBeNull();
+    expect(byId.get('klassiker.mesto')?.dict).toBe('stad');
+  });
+
+  it('links categories only to dictionaries Czechia ships', () => {
+    const shipped = dictionaryTypes('cs');
+    for (const c of library) if (c.dict !== null) expect(shipped).toContain(c.dict);
+    for (const s of getSeasonalSets('cs')) {
+      for (const c of s.categories) if (c.dict !== null) expect(shipped).toContain(c.dict);
+    }
+  });
+
+  it('has the four Czech seasons in Prague calendar windows', () => {
+    const windows = getSeasonalSets('cs').map((s) => [
+      s.id,
+      `${s.window.from.month}/${s.window.from.day}`,
+      `${s.window.to.month}/${s.window.to.day}`,
+    ]);
+    expect(windows).toEqual([
+      ['cs_velikonoce', '3/15', '4/30'],
+      ['cs_statnost', '9/20', '9/30'],
+      ['cs_mikulas', '11/28', '12/6'],
+      ['cs_vanoce', '12/7', '1/6'],
+    ]);
   });
 });

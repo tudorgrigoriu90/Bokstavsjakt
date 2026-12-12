@@ -181,7 +181,8 @@ Goal: rooms and the daily challenge in the country, with its library and seasons
    countries: prefix them, e.g. `pl_wigilia`). Fill them into `content` in `index.ts`. No paid
    packs at launch (OQ-70).
 3. Default categories: put 8 library ids in `defaultCategories` of the registry JSON and add a
-   new register migration (`node scripts/gen-countries.mjs --sql <code> > …_bj_country_<code>_register_2.sql`).
+   new register migration, timed after the library migration of step 4 (so the defaults never
+   name rows that are not there yet; BJ-432) (`node scripts/gen-countries.mjs --sql <code> > …_bj_country_<code>_register_2.sql`).
 4. `npm run country-sql -w @bokstavsjakt/content --silent -- <code> library seasons --story <Code> > supabase/migrations/<timestamp>_bj_country_<code>_library.sql`.
    The parity tests (`romanian-rooms.test.ts` library parity and `seasons.test.ts` run for every
    country with content) compare these rows with content.
@@ -260,8 +261,8 @@ Each story lists its migrations in its commit body with this table:
 | `<timestamp>_bj_country_<code>_register.sql`   | story 1 | registry row and folding (`public.languages`) |
 | `<timestamp>_bj_country_<code>_profanity.sql`  | story 2 | profanity terms and allow words               |
 | `supabase/seed/<code>/dictionary_entries.sql`  | story 2 | dictionaries (seed file, applied after)       |
-| `<timestamp>_bj_country_<code>_register_2.sql` | story 3 | default categories                            |
 | `<timestamp>_bj_country_<code>_library.sql`    | story 3 | category library and seasonal sets            |
+| `<timestamp>_bj_country_<code>_register_2.sql` | story 3 | default categories                            |
 | `<timestamp>_bj_country_<code>_register_3.sql` | story 4 | `enabled`, store listing and web pages        |
 
 ## Extension points the registry leaves open

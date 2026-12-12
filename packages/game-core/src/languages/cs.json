@@ -184,7 +184,16 @@
     ["ů", "u"]
   ],
   "profanityLists": ["cs", "en"],
-  "defaultCategories": [],
+  "defaultCategories": [
+    "klassiker.jmeno",
+    "klassiker.zvire",
+    "klassiker.mesto",
+    "klassiker.vec",
+    "klassiker.zeme",
+    "klassiker.rostlina",
+    "klassiker.povolani",
+    "klassiker.reka"
+  ],
   "store": null,
   "web": null
 }
