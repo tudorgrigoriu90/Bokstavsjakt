@@ -9,4 +9,5 @@ export const LANGUAGES = [
   { lang: 'sv', name: 'Svenska', privacy: 'integritet.html', terms: 'villkor.html' },
   { lang: 'en', name: 'English', privacy: 'privacy.html', terms: 'terms.html' },
   { lang: 'ro', name: 'Română', privacy: 'confidentialitate.html', terms: 'termeni.html' },
+  { lang: 'cs', name: 'Čeština', privacy: 'soukromi.html', terms: 'podminky.html' },
 ];
