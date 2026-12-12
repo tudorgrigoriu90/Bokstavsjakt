@@ -1,7 +1,7 @@
 {
   "code": "el",
   "order": 5,
-  "enabled": false,
+  "enabled": true,
   "flag": "🇬🇷",
   "name": "Ελλάδα",
   "nameEn": "Greece",
@@ -230,6 +230,17 @@
     "klassiker.chora",
     "klassiker.fagito"
   ],
-  "store": null,
-  "web": null
+  "store": {
+    "playLocale": "el-GR",
+    "headings": {
+      "title": "Τίτλος",
+      "short": "Σύντομη περιγραφή",
+      "full": "Πλήρης περιγραφή"
+    },
+    "phrases": ["χωρίς διαφημίσεις"]
+  },
+  "web": {
+    "privacy": "aporrito.html",
+    "terms": "oroi.html"
+  }
 }

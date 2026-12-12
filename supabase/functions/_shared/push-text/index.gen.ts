@@ -5,7 +5,8 @@ import { text as en } from './en.ts';
 import { text as ro } from './ro.ts';
 import { text as pl } from './pl.ts';
 import { text as cs } from './cs.ts';
+import { text as el } from './el.ts';
 import type { PushText } from './types.ts';
 
 /** Push notification text per app language. */
-export const PUSH_TEXT: Readonly<Record<string, PushText>> = { sv, en, ro, pl, cs };
+export const PUSH_TEXT: Readonly<Record<string, PushText>> = { sv, en, ro, pl, cs, el };

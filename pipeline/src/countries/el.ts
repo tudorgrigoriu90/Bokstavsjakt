@@ -256,6 +256,11 @@ export const country: PipelineCountry = {
   profanityPolicy:
     'Built by the rule in pipeline/src/profanity.ts from the Greek Wiktionary categories Χυδαιολογίες and Υβριστικοί όροι (with their dialect sub-categories): single words only, whole-word matches; a word that is also an entry of a Greek dictionary (an animal, a place) is left out so it stays a valid answer. Each term is written with and without accents and with ς or σ at the end (profanity skeletons keep them, OQ-203). Machine-selected: to be curated by a native speaker (OQ-234). The English list applies too.',
 
+  // Everyday words in the vulgar categories that players and the quick phrases use (OQ-234).
+  profanityAllow: {
+    βιάσου: 'hurry up (imperative of βιάζομαι); the quick phrase "Βιάσου!" (BJ-437)',
+  },
+
   // Optional `fetch-wikidata` step (OQ-4): not used for Greece; the recorded lists cover it.
   wikidataClasses: {},
 
@@ -281,6 +286,7 @@ export const country: PipelineCountry = {
       migrations: [
         '20261213120000_bj_country_el_register.sql',
         '20261213120200_bj_country_el_register_2.sql',
+        '20261213120400_bj_country_el_register_3.sql',
       ],
     },
     library: {
@@ -297,7 +303,10 @@ export const country: PipelineCountry = {
       source:
         'Greek Wiktionary contributors, categories "Χυδαιολογίες" and "Υβριστικοί όροι" (selected terms, packages/content/profanity/el.json); English list as for Sweden',
       licence: 'CC-BY-SA-4.0',
-      migrations: ['20261213120100_bj_country_el_profanity.sql'],
+      migrations: [
+        '20261213120100_bj_country_el_profanity.sql',
+        '20261213120500_bj_country_el_profanity_2.sql',
+      ],
     },
   },
 };

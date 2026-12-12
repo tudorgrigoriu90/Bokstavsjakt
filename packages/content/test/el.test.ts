@@ -12,6 +12,8 @@ import {
   getSeasonalSets,
   isKnownWord,
   labelIn,
+  phraseText,
+  QUICK_PHRASES,
   skeletons,
 } from '../src';
 
@@ -193,5 +195,23 @@ describe('Greek category library and seasons (BJ-436)', () => {
       'el_28oktovriou',
       'el_christougenna',
     ]);
+  });
+});
+
+describe('Greek quick phrases (BJ-437)', () => {
+  it('has a Greek text for every phrase, none of them blocked in a Greek room', () => {
+    for (const p of QUICK_PHRASES) {
+      const text = phraseText(p, 'el');
+      expect(text).not.toBe(p.text.en);
+      expect(/\p{Script=Greek}/u.test(text)).toBe(true);
+      expect([...text].length).toBeLessThanOrEqual(40);
+      expect([text, containsProfanity(text, 'el')]).toEqual([text, false]);
+    }
+  });
+
+  it('allows "βιάσου" (hurry up), a word of the vulgar category, with or without tonos', () => {
+    expect(containsProfanity('Βιάσου!', 'el')).toBe(false);
+    expect(containsProfanity('ΒΙΑΣΟΥ', 'el')).toBe(false);
+    expect(containsProfanity('μαλάκας', 'el')).toBe(true);
   });
 });

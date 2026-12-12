@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+import { initialOf } from '../i18n/upper';
 import { useTheme } from '../theme/useTheme';
 import { Text } from './Text';
 
@@ -39,7 +40,7 @@ export function Avatar({ svg, name, accessibilityLabel, size = 40, testID }: Ava
         <SvgXml xml={svg} width={size} height={size} />
       ) : (
         <Text variant="h3" color="text" allowFontScaling={false}>
-          {name.trim().charAt(0).toLocaleUpperCase('sv-SE')}
+          {initialOf(name)}
         </Text>
       )}
     </View>

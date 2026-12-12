@@ -11,4 +11,5 @@ export const LANGUAGES = [
   { lang: 'ro', name: 'Română', privacy: 'confidentialitate.html', terms: 'termeni.html' },
   { lang: 'pl', name: 'Polski', privacy: 'prywatnosc.html', terms: 'warunki.html' },
   { lang: 'cs', name: 'Čeština', privacy: 'soukromi.html', terms: 'podminky.html' },
+  { lang: 'el', name: 'Ελληνικά', privacy: 'aporrito.html', terms: 'oroi.html' },
 ];

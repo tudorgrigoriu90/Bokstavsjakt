@@ -28,6 +28,29 @@ describe('buildProfanityList', () => {
       .replace(/ς/gu, 'σ')
       .normalize('NFC');
 
+  it('leaves out an everyday word the country allows and lists it as allowed', () => {
+    const built = buildProfanityList({
+      lang: 'el',
+      locale: 'el-GR',
+      candidates: ['βιάσου', 'καριόλα'],
+      dictionaryWords: new Set(),
+      fold,
+      meta: {
+        source: 'Wiktionary',
+        licence: 'CC-BY-SA-4.0',
+        url: 'https://el.wiktionary.org',
+        retrieved: '2026-12-12',
+      },
+      policy: 'policy text',
+      allow: ['Βιάσου'],
+    });
+    expect(built.allowed).toEqual(['βιάσου']);
+    expect(built.kept).toEqual(['καριόλα']);
+    expect(built.list.terms.map((t) => t.term)).toEqual(['καριολα', 'καριόλα']);
+    expect(built.list.allow).toEqual(['βιάσου', 'βιασου']);
+    expect(() => parseProfanityList(built.list)).not.toThrow();
+  });
+
   it('drops a candidate that is a dictionary word and lists the rest as whole words', () => {
     const built = buildProfanityList({
       lang: 'el',
