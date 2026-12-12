@@ -34,7 +34,10 @@ export default function RootLayout() {
   // A tapped invite push from a friend opens the join flow (FR-101, BJ-241).
   useEffect(
     () =>
-      startInvitePushListener((code) => router.push({ pathname: '/r/[code]', params: { code } })),
+      startInvitePushListener(
+        (code) => router.push({ pathname: '/r/[code]', params: { code } }),
+        () => router.push('/friends'),
+      ),
     [],
   );
   // Offline banners (BJ-140); reachability is probed against our own backend.

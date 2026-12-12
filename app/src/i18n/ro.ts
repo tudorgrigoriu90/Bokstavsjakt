@@ -158,6 +158,9 @@ export const ro: Dictionary = {
       'Scrie câte un cuvânt pe categorie care începe cu litera rundei. Apasă STOPP când ai terminat sau așteaptă să expire timpul. Apoi verificați răspunsurile celorlalți: răspunsurile unice primesc 10 puncte, același răspuns ca altcineva 5.',
   },
   gameOver: {
+    addFriends: 'Deveniți prieteni?',
+    requestSent: 'Cerere trimisă',
+    nowFriends: 'Sunteți prieteni',
     title: 'Rezultatul final',
     winner: '{name} a câștigat!',
     winnerYou: 'Ai câștigat! Bravo!',
@@ -736,6 +739,8 @@ export const ro: Dictionary = {
     closed: 'Rezumatul anului se deschide pe 1 decembrie.',
   },
   friends: {
+    requestsOne: '1 cerere de prietenie nouă',
+    requestsMany: '{count} cereri de prietenie noi',
     title: 'Prieteni',
     entry: 'Prieteni',
     entryHint: 'Adaugă oameni cu care ai jucat',
@@ -1001,7 +1006,8 @@ export const ro: Dictionary = {
     chatFree: 'Chat liber',
     under13: 'Chatul liber este oprit pentru profilul tău.',
     invitePush: 'Invitații de la prieteni',
-    invitePushHelp: 'O notificare când un prieten te invită într-o cameră.',
+    invitePushHelp:
+      'O notificare când un prieten te invită într-o cameră sau cineva vrea să-ți fie prieten.',
     invitePushUnavailable:
       'Notificările de la prieteni nu funcționează în această versiune a aplicației.',
     invitePushFailed: 'Notificările nu au putut fi pornite. Încearcă din nou.',

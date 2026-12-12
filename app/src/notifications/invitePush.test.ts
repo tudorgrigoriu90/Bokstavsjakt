@@ -104,6 +104,15 @@ describe('opening an invite push', () => {
     expect(open.mock.calls).toEqual([['XYZ789'], ['ABC234']]);
     stop();
     expect(remove).toHaveBeenCalled();
+    // BJ-454: a friend request push opens the friends list.
+    const friends = jest.fn();
+    startInvitePushListener(open, friends);
+    const next = N.addNotificationResponseReceivedListener.mock.calls.at(-1)?.[0] as (
+      r: Notifications.NotificationResponse,
+    ) => void;
+    next(response({ kind: 'friend_request' }));
+    expect(friends).toHaveBeenCalledTimes(1);
+    expect(open.mock.calls).toHaveLength(2);
   });
 
   it('ignores a failing cold-start lookup', async () => {

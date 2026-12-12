@@ -72,10 +72,22 @@ export function inviteCodeFromResponse(
   return isValidRoomCode(data.code) ? data.code : null;
 }
 
-/** Opens the join flow when an invite push is tapped (also one that started the app). */
-export function startInvitePushListener(open: (code: string) => void): () => void {
+/**
+ * Opens the join flow when an invite push is tapped (also one that started the app), and the
+ * friends list for a friend request push (BJ-454).
+ */
+export function startInvitePushListener(
+  open: (code: string) => void,
+  openFriends: () => void = () => undefined,
+): () => void {
   const handle = (response: Notifications.NotificationResponse | null) => {
-    const code = response ? inviteCodeFromResponse(response) : null;
+    if (!response) return;
+    const data = response.notification.request.content.data as { kind?: unknown } | undefined;
+    if (data?.kind === 'friend_request') {
+      openFriends();
+      return;
+    }
+    const code = inviteCodeFromResponse(response);
     if (code) open(code);
   };
   Notifications.getLastNotificationResponseAsync().then(handle, () => undefined);

@@ -15,7 +15,7 @@ import { useDisplayName } from './PersonRow';
 type Invite = RpcResponse<'get_room_invites'>['invites'][number];
 
 /**
- * Room invites from friends on Home (BJ-223): checked when Home opens. Tapping one goes through the
+ * Room invites from friends and new friend requests (BJ-454) on Home (BJ-223): checked when Home opens. Tapping one goes through the
  * invite flow, which joins with `join_room` (password included). Hidden when there are none,
  * offline, or when the check failed.
  */
@@ -25,6 +25,7 @@ export function FriendInvites() {
   const name = useDisplayName();
   const online = useConnectivity((s) => s.online);
   const [invites, setInvites] = useState<Invite[]>([]);
+  const [requests, setRequests] = useState(0);
 
   useEffect(() => {
     if (!online) return;
@@ -35,17 +36,37 @@ export function FriendInvites() {
       },
       () => undefined,
     );
+    // New friend requests (BJ-454): a badge row into the friends list.
+    callRpc('get_friends', {}).then(
+      (r) => {
+        if (live) setRequests(r.incoming.length);
+      },
+      () => undefined,
+    );
     return () => {
       live = false;
     };
   }, [online]);
 
-  if (invites.length === 0) return null;
+  if (invites.length === 0 && requests === 0) return null;
   return (
     <View style={{ gap: spacing.xs }}>
-      <Text variant="h3" accessibilityRole="header">
-        {t('friends.invites')}
-      </Text>
+      {requests > 0 ? (
+        <ListRow
+          label={
+            requests === 1
+              ? t('friends.requestsOne')
+              : t('friends.requestsMany', { count: requests })
+          }
+          onPress={() => router.push('/friends')}
+          testID="friend-requests"
+        />
+      ) : null}
+      {invites.length > 0 ? (
+        <Text variant="h3" accessibilityRole="header">
+          {t('friends.invites')}
+        </Text>
+      ) : null}
       {invites.map((i) => (
         <ListRow
           key={`${i.roomId}-${i.userId}`}

@@ -32,6 +32,30 @@ describe('pushText', () => {
   });
 });
 
+describe('friend request push (BJ-454)', () => {
+  it('says who wants to be friends and opens the friends list', () => {
+    const p = { kind: 'friend_request', fromNickname: 'Alva' };
+    expect(pushText('sv', p)).toEqual({
+      title: 'Ny vänförfrågan',
+      body: 'Alva vill bli din vän i Kubi',
+    });
+    expect(pushText('en', p).body).toBe('Alva wants to be your friend in Kubi');
+    expect(pushText('ro', { ...p, fromNickname: null }).body).toBe(
+      'Un jucător vrea să fie prietenul tău în Kubi',
+    );
+    expect(toExpoMessages([msg(7, { payload: p })])).toEqual([
+      {
+        to: 'ExponentPushToken[t7]',
+        title: 'Ny vänförfrågan',
+        body: 'Alva vill bli din vän i Kubi',
+        data: { kind: 'friend_request' },
+        sound: 'default',
+        channelId: 'invites',
+      },
+    ]);
+  });
+});
+
 describe('toExpoMessages', () => {
   it('builds Expo messages that open the invite', () => {
     expect(toExpoMessages([msg(1)])).toEqual([

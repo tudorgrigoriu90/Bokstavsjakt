@@ -129,6 +129,27 @@ describe('FriendInvites on Home (BJ-223)', () => {
     expect(router.push).toHaveBeenCalledWith({ pathname: '/r/[code]', params: { code: 'ABC234' } });
   });
 
+  it('shows new friend requests and opens the friends list (BJ-454)', async () => {
+    await render(<FriendInvites />);
+    await fireEvent.press(await screen.findByText('1 ny vänförfrågan'));
+    expect(router.push).toHaveBeenCalledWith('/friends');
+    serve({
+      get_friends: () => ({
+        ...FRIENDS,
+        incoming: [...FRIENDS.incoming, { ...person(DANTE, 'Dante'), createdAt: AT }],
+      }),
+    });
+    await render(<FriendInvites />);
+    expect(await screen.findByText('2 nya vänförfrågningar')).toBeOnTheScreen();
+    serve({
+      get_friends: () => {
+        throw rpcFailure('rate_limited');
+      },
+    });
+    await render(<FriendInvites />);
+    expect(screen.queryByText(/vänförfrågan|vänförfrågningar/u)).toBeNull();
+  });
+
   it('stays hidden offline, without invites or when the call fails', async () => {
     useConnectivity.setState({ online: false });
     const offline = await render(<FriendInvites />);

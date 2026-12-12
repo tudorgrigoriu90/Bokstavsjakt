@@ -1673,14 +1673,14 @@
 ### BJ-454 · Friend request notification and "add as friend" after a game
 
 - **Type:** Story · **Priority:** Low · **Phase:** 1.1 · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-223, BJ-241
 - **Requirements:** FR-101
 - **Labels:** backend, app · **Track:** DB+APP
 - **Description:** As a player, I want to be told when someone sends me a friend request, and to add the players I just played with, so friendships grow from real games (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
-  1. After a room game the podium offers "Lägg till som vän" for each human player who is not yet a friend (no upsell, respects blocks).
-  2. A received request shows an in-app badge on Friends at once; a push is sent only if the player opted in to friend notifications (BJ-241 switch), at most one per sender per day, nothing across a block.
+  1. After a room game the podium shows "Bli vänner?" with "Lägg till" for each player of the game who is not yet a friend or already asked (no upsell; the server refuses across a block).
+  2. A received request shows a "1 ny vänförfrågan" row on Home that opens the friends list; a push is sent only if the player opted in to friend notifications (BJ-241 switch), at most one per sender per day, nothing across a block.
   3. The push part waits for the Expo push processor (OQ-84, owner task 5); the in-app part does not.
 - **Tests (write first):** SQL: rate limit and blocks for request pushes; app: podium add-friend button, badge, push only when opted in.
 - **Definition of Done:** §14.7

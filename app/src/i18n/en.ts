@@ -167,6 +167,9 @@ export const en: Dictionary = {
       'Write one word per category starting with the round letter. Press STOPP when you are done, or wait for the time to run out. Then you review each other’s answers: unique answers score 10 points, the same answer as someone else 5.',
   },
   gameOver: {
+    addFriends: 'Be friends?',
+    requestSent: 'Request sent',
+    nowFriends: 'You are friends',
     title: 'Final results',
     winner: '{name} won!',
     winnerYou: 'You won! Nice!',
@@ -728,6 +731,8 @@ export const en: Dictionary = {
     closed: 'Your year in review opens on 1 December.',
   },
   friends: {
+    requestsOne: '1 new friend request',
+    requestsMany: '{count} new friend requests',
     title: 'Friends',
     entry: 'Friends',
     entryHint: 'Add people you played with',
@@ -991,7 +996,8 @@ export const en: Dictionary = {
     chatFree: 'Free chat',
     under13: 'Free chat is off for your profile.',
     invitePush: 'Invites from friends',
-    invitePushHelp: 'A notification when a friend invites you to a room.',
+    invitePushHelp:
+      'A notification when a friend invites you to a room or someone wants to be your friend.',
     invitePushUnavailable: 'Friend notifications do not work in this version of the app.',
     invitePushFailed: 'Could not turn notifications on. Try again.',
     dailyReminder: 'Daily challenge',

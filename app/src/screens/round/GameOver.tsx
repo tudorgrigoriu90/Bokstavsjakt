@@ -23,6 +23,7 @@ import { useTheme } from '@/theme/useTheme';
 
 import { ReportSheet, type ReportTarget } from '../moderation/ReportSheet';
 import { reportSnapshot } from '../moderation/snapshot';
+import { AddFriends } from './AddFriends';
 import { answersOf, latestResult, playerName, type RoundResult } from './results';
 
 export interface GameOverProps {
@@ -151,7 +152,14 @@ export function GameOver({ snapshot, share }: GameOverProps) {
           </View>
         }
         ListFooterComponent={
-          <Button variant="link" label={t('gameOver.rounds')} onPress={() => setRounds(true)} />
+          <>
+            <Button variant="link" label={t('gameOver.rounds')} onPress={() => setRounds(true)} />
+            <AddFriends
+              meId={snapshot.me.userId}
+              players={snapshot.players}
+              name={(id) => playerName(t, players, id)}
+            />
+          </>
         }
         renderItem={({ item }) => {
           const player = players.get(item.userId);

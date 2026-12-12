@@ -34,7 +34,11 @@ describe('invite pushes in Settings (BJ-241)', () => {
   it('is off by default and turns on only after the token is stored', async () => {
     await renderSettings();
     expect(useSettings.getState().invitePush).toBe(false);
-    expect(screen.getByText('En notis när en vän bjuder in dig till ett rum.')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'En notis när en vän bjuder in dig till ett rum eller någon vill bli din vän.',
+      ),
+    ).toBeOnTheScreen();
     await toggle(true);
     expect(enable).toHaveBeenCalledWith('sv');
     expect(useSettings.getState().invitePush).toBe(true);

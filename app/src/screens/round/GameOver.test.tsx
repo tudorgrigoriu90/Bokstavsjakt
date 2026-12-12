@@ -213,3 +213,55 @@ describe('useGameHistory', () => {
     expect(useGameHistory.getState()).toMatchObject({ roomId: OTHER, rounds: [r(3)] });
   });
 });
+
+describe('add as friend on the podium (BJ-454)', () => {
+  const none = { friends: [], incoming: [], outgoing: [], suggestions: [] };
+  const person = (userId: string, nickname: string) => ({ userId, nickname, avatar: 'a01' });
+  const AT = '2026-12-10T12:00:00.000Z';
+
+  it('offers the players who are not friends yet and sends a request', async () => {
+    const fake = fakeSupabase({
+      get_friends: () => ({ ...none, friends: [{ ...person(OTHER, 'Saga'), since: AT }] }),
+      send_friend_request: () => ({ status: 'pending' }),
+    });
+    await render(<GameOver snapshot={final(FOUR)} />);
+    expect(await screen.findByRole('header', { name: 'Bli vänner?' })).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Lägg till Saga#2 som vän')).toBeNull();
+    expect(screen.queryByLabelText('Lägg till Saga (du) som vän')).toBeNull();
+    await fireEvent.press(screen.getByLabelText('Lägg till Kim som vän'));
+    expect(fake.rpc).toHaveBeenCalledWith('send_friend_request', { p: { userId: NEWCOMER } });
+    expect(await screen.findByText('Förfrågan skickad')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Lägg till Robin som vän')).toBeOnTheScreen();
+  });
+
+  it('a request they sent me becomes a friendship, and errors are shown', async () => {
+    fakeSupabase({
+      get_friends: () => ({ ...none, incoming: [{ ...person(GHOST, 'Robin'), createdAt: AT }] }),
+      send_friend_request: (p: unknown) => {
+        if ((p as { userId: string }).userId === NEWCOMER) throw rpcFailure('friend_not_allowed');
+        return { status: 'accepted' };
+      },
+    });
+    await render(<GameOver snapshot={final(FOUR)} />);
+    await fireEvent.press(await screen.findByLabelText('Lägg till Robin som vän'));
+    expect(await screen.findByText('Ni är vänner')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByLabelText('Lägg till Kim som vän'));
+    expect(useToasts.getState().current?.text).toBe('Det går inte att bli vän med den spelaren.');
+  });
+
+  it('hidden when everyone is a friend already or the list cannot be read', async () => {
+    const all = [OTHER, NEWCOMER, GHOST].map((id) => ({ ...person(id, 'x'), since: AT }));
+    fakeSupabase({ get_friends: () => ({ ...none, friends: all }) });
+    await render(<GameOver snapshot={final(FOUR)} />);
+    await act(async () => undefined);
+    expect(screen.queryByRole('header', { name: 'Bli vänner?' })).toBeNull();
+    fakeSupabase({
+      get_friends: () => {
+        throw rpcFailure('rate_limited');
+      },
+    });
+    await render(<GameOver snapshot={final(FOUR)} />);
+    await act(async () => undefined);
+    expect(screen.queryByRole('header', { name: 'Bli vänner?' })).toBeNull();
+  });
+});

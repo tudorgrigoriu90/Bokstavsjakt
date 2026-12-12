@@ -170,6 +170,9 @@ export const sv = {
       'Skriv ett ord per kategori som börjar på rundans bokstav. Tryck STOPP när du är klar, eller vänta tills tiden är ute. Sedan granskar ni varandras svar: unika svar ger 10 poäng, samma svar som någon annan 5.',
   },
   gameOver: {
+    addFriends: 'Bli vänner?',
+    requestSent: 'Förfrågan skickad',
+    nowFriends: 'Ni är vänner',
     title: 'Slutresultat',
     winner: '{name} vann!',
     winnerYou: 'Du vann! Snyggt!',
@@ -729,6 +732,8 @@ export const sv = {
     closed: 'Årets sammanfattning öppnar 1 december.',
   },
   friends: {
+    requestsOne: '1 ny vänförfrågan',
+    requestsMany: '{count} nya vänförfrågningar',
     title: 'Vänner',
     entry: 'Vänner',
     entryHint: 'Lägg till folk du spelat med',
@@ -990,7 +995,7 @@ export const sv = {
     chatFree: 'Fri chatt',
     under13: 'Fri chatt är avstängd för din profil.',
     invitePush: 'Inbjudningar från vänner',
-    invitePushHelp: 'En notis när en vän bjuder in dig till ett rum.',
+    invitePushHelp: 'En notis när en vän bjuder in dig till ett rum eller någon vill bli din vän.',
     invitePushUnavailable: 'Notiser från vänner fungerar inte i den här versionen av appen.',
     invitePushFailed: 'Det gick inte att slå på notiserna. Försök igen.',
     dailyReminder: 'Dagens utmaning',
