@@ -3,13 +3,15 @@
 import sv from './sv.json';
 import ro from './ro.json';
 import pl from './pl.json';
+import cs from './cs.json';
 
 /** Country codes in registry order (`order` in each file). */
-export const LANGUAGE_CODES = ['sv', 'ro', 'pl'] as const;
+export const LANGUAGE_CODES = ['sv', 'ro', 'pl', 'cs'] as const;
 
 /** The raw registry files; `./index.ts` validates them. */
 export const LANGUAGE_DATA: Readonly<Record<(typeof LANGUAGE_CODES)[number], unknown>> = {
   sv,
   ro,
   pl,
+  cs,
 };

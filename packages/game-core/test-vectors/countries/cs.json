@@ -1,0 +1,439 @@
+{
+  "description": "Czechia (BJ-430): variant A of OQ-95 (DECISIONS.md 1-2): A-Z, the háček and čárka letters fold to the base letter, Ch counts under C, default pool without Q, W, X, Y; Europe/Prague.",
+  "language": "cs",
+  "alphabet": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "defaultPool": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "Z"
+  ],
+  "cases": [
+    {
+      "name": "every Czech diacritic letter folds to its base letter (lower case)",
+      "input": {
+        "op": "normalize",
+        "text": "příliš žluťoučký kůň úpěl ďábelské ódy"
+      },
+      "expected": "prilis zlutoucky kun upel dabelske ody"
+    },
+    {
+      "name": "every Czech diacritic letter folds to its base letter (upper case)",
+      "input": {
+        "op": "normalize",
+        "text": "PŘÍLIŠ ŽLUŤOUČKÝ KŮŇ ÚPĚL ĎÁBELSKÉ ÓDY"
+      },
+      "expected": "prilis zlutoucky kun upel dabelske ody"
+    },
+    {
+      "name": "ň and ť fold in a place name",
+      "input": {
+        "op": "normalize",
+        "text": "Teplá nad Ťuňákem"
+      },
+      "expected": "tepla nad tunakem"
+    },
+    {
+      "name": "č, š, ž fold (variant A, OQ-95)",
+      "input": {
+        "op": "normalize",
+        "text": "Čeněk Šebestián Žofie"
+      },
+      "expected": "cenek sebestian zofie"
+    },
+    {
+      "name": "a decomposed háček is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Žirafa"
+      },
+      "expected": "zirafa"
+    },
+    {
+      "name": "a decomposed ring above (ů) folds",
+      "input": {
+        "op": "normalize",
+        "text": "kůň"
+      },
+      "expected": "kun"
+    },
+    {
+      "name": "the digraph ch stays two letters",
+      "input": {
+        "op": "normalize",
+        "text": "Chrudim"
+      },
+      "expected": "chrudim"
+    },
+    {
+      "name": "the English article is removed",
+      "input": {
+        "op": "normalize",
+        "text": "The Beatles"
+      },
+      "expected": "beatles"
+    },
+    {
+      "name": "Czech has no articles: the demonstrative ten stays",
+      "input": {
+        "op": "normalize",
+        "text": "Ten Kůň"
+      },
+      "expected": "ten kun"
+    },
+    {
+      "name": "an article alone stays",
+      "input": {
+        "op": "normalize",
+        "text": "the"
+      },
+      "expected": "the"
+    },
+    {
+      "name": "foreign letters fold too",
+      "input": {
+        "op": "normalize",
+        "text": "Malmö Ærø"
+      },
+      "expected": "malmo aero"
+    },
+    {
+      "name": "punctuation at both ends is stripped",
+      "input": {
+        "op": "normalize",
+        "text": "„Brno“!"
+      },
+      "expected": "brno"
+    },
+    {
+      "name": "whitespace collapses",
+      "input": {
+        "op": "normalize",
+        "text": "  Ústí   nad Labem "
+      },
+      "expected": "usti nad labem"
+    },
+    {
+      "name": "Č counts for C",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Čáp",
+        "letter": "C"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ch counts for C (OQ-95)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Chrudim",
+        "letter": "C"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ch does not count for H",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Chrudim",
+        "letter": "H"
+      },
+      "expected": false
+    },
+    {
+      "name": "plain C",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Cheb",
+        "letter": "C"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ř counts for R",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Řím",
+        "letter": "R"
+      },
+      "expected": true
+    },
+    {
+      "name": "Š counts for S",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Šumava",
+        "letter": "S"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ž counts for Z",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Žirafa",
+        "letter": "Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ú counts for U",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ústí nad Labem",
+        "letter": "U"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ď counts for D",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ďáblice",
+        "letter": "D"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ť counts for T",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ťuhýk",
+        "letter": "T"
+      },
+      "expected": true
+    },
+    {
+      "name": "the letter in lower case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "žirafa",
+        "letter": "z"
+      },
+      "expected": true
+    },
+    {
+      "name": "a háček letter is never drawn (not in the alphabet)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Čáp",
+        "letter": "Č"
+      },
+      "expected": false
+    },
+    {
+      "name": "a letter outside the default pool is still a letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Washington",
+        "letter": "W"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article does not hide the next word (either)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "The Beatles",
+        "letter": "B"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article letter counts too (either)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "The Beatles",
+        "letter": "T"
+      },
+      "expected": true
+    },
+    {
+      "name": "another letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Praha",
+        "letter": "B"
+      },
+      "expected": false
+    },
+    {
+      "name": "typing without diacritics matches",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Zirafa",
+        "b": "Žirafa"
+      },
+      "expected": true
+    },
+    {
+      "name": "case and diacritics do not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "KUN",
+        "b": "kůň"
+      },
+      "expected": true
+    },
+    {
+      "name": "ů and ú are the same as u",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Úhoř",
+        "b": "uhor"
+      },
+      "expected": true
+    },
+    {
+      "name": "one swapped pair in a long word is a typo",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Olomouc",
+        "b": "Olomuoc"
+      },
+      "expected": true
+    },
+    {
+      "name": "different places",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Praha",
+        "b": "Plzeň"
+      },
+      "expected": false
+    },
+    {
+      "name": "winter: 23:59:59 local is still the same day",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T22:59:59Z"
+      },
+      "expected": "2026-01-15"
+    },
+    {
+      "name": "winter: midnight local is UTC 23:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T23:00:00Z"
+      },
+      "expected": "2026-01-16"
+    },
+    {
+      "name": "summer: 23:59:59 local is UTC 21:59:59",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T21:59:59Z"
+      },
+      "expected": "2026-06-30"
+    },
+    {
+      "name": "summer: midnight local is UTC 22:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T22:00:00Z"
+      },
+      "expected": "2026-07-01"
+    },
+    {
+      "name": "the night before summer time starts",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-28T22:59:59Z"
+      },
+      "expected": "2026-03-28"
+    },
+    {
+      "name": "the first midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-29T22:00:00Z"
+      },
+      "expected": "2026-03-30"
+    },
+    {
+      "name": "the last midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-24T22:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the first evening back on winter time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-25T22:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "Q, W, X and Y may be added",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Q", "W", "X", "Y"]
+      },
+      "expected": true
+    },
+    {
+      "name": "a háček letter is not a pool letter (variant A)",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Č"]
+      },
+      "expected": false
+    },
+    {
+      "name": "lower case is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["c"]
+      },
+      "expected": false
+    }
+  ]
+}
