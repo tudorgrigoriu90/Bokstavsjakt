@@ -17,3 +17,6 @@ pipeline/.cache/
 *.tsbuildinfo
 .claude/worktrees/
 _site/
+
+# Firebase config: comes from the GOOGLE_SERVICES_JSON secret in CI (BJ-458)
+google-services.json
