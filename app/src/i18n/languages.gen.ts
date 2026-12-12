@@ -6,11 +6,12 @@ import { ro, roMeta } from './ro';
 import { pl, plMeta } from './pl';
 import { cs, csMeta } from './cs';
 import { el, elMeta } from './el';
+import { hu, huMeta } from './hu';
 
 /** App languages that have a text file, in registry order. */
-export const UI_LANGUAGE_CODES = ['sv', 'en', 'ro', 'pl', 'cs', 'el'] as const;
+export const UI_LANGUAGE_CODES = ['sv', 'en', 'ro', 'pl', 'cs', 'el', 'hu'] as const;
 
-export const UI_DICTIONARIES = { sv, en, ro, pl, cs, el };
+export const UI_DICTIONARIES = { sv, en, ro, pl, cs, el, hu };
 
 export const UI_LANGUAGE_META = {
   sv: svMeta,
@@ -19,4 +20,5 @@ export const UI_LANGUAGE_META = {
   pl: plMeta,
   cs: csMeta,
   el: elMeta,
+  hu: huMeta,
 };

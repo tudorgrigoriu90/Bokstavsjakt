@@ -3,6 +3,7 @@
 import pl from '../phrases/pl.json';
 import cs from '../phrases/cs.json';
 import el from '../phrases/el.json';
+import hu from '../phrases/hu.json';
 
 /** Quick-phrase texts of app languages added after sv, en and ro: phrase id → text. */
-export const PHRASE_TEXT_DATA: Readonly<Record<string, unknown>> = { pl, cs, el };
+export const PHRASE_TEXT_DATA: Readonly<Record<string, unknown>> = { pl, cs, el, hu };
