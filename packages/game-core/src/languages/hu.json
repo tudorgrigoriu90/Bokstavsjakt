@@ -165,7 +165,16 @@
     ["ű", "u"]
   ],
   "profanityLists": ["hu", "en"],
-  "defaultCategories": [],
+  "defaultCategories": [
+    "klassiker.orszag",
+    "klassiker.varos",
+    "klassiker.fiu",
+    "klassiker.lany",
+    "klassiker.allat",
+    "klassiker.noveny",
+    "klassiker.targy",
+    "klassiker.foglalkozas"
+  ],
   "store": null,
   "web": null
 }

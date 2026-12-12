@@ -270,17 +270,20 @@ export const country: PipelineCountry = {
     country: {
       source: 'Kubi project (packages/game-core/src/languages/hu.json)',
       licence: ORIGINAL,
-      migrations: ['20261213130000_bj_country_hu_register.sql'],
+      migrations: [
+        '20261213130000_bj_country_hu_register.sql',
+        '20261213130300_bj_country_hu_register_2.sql',
+      ],
     },
     library: {
       source: 'Kubi project (authored in packages/content/src/hu/categories.ts)',
       licence: ORIGINAL,
-      migrations: [],
+      migrations: ['20261213130200_bj_country_hu_library.sql'],
     },
     seasons: {
       source: 'Kubi project (authored in packages/content/src/hu/seasons.ts)',
       licence: ORIGINAL,
-      migrations: [],
+      migrations: ['20261213130200_bj_country_hu_library.sql'],
     },
     profanity: {
       source:

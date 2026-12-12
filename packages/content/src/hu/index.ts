@@ -1,15 +1,19 @@
-import type { CountryContent } from '../country';
+import { libraryFromRows, type CountryContent } from '../country';
+import { CATEGORY_THEMES } from '../themes';
+import { HU_DICTS, HU_ROWS, HU_THEME_NAMES } from './categories';
+import { HU_SEASON_SOURCES } from './seasons';
 
 /**
- * Hungary's content (BJ-439): the library and seasons come with BJ-440; no paid packs, Club
- * drops or school packs at launch (OQ-70). Hungary defines one licence of its own: lists taken
- * from the text of Hungarian legislation, which Szjt. 1. § (4) (Act LXXVI of 1999 on copyright)
- * leaves outside copyright; they combine like CC0 and are credited with the act or decree.
+ * Hungary's content (BJ-439, BJ-440): the library in the order of the MVP themes, the seasons,
+ * and no paid packs, Club drops or school packs at launch (OQ-70). Hungary defines one licence of
+ * its own: lists taken from the text of Hungarian legislation, which Szjt. 1. § (4) (Act LXXVI of
+ * 1999 on copyright) leaves outside copyright; they combine like CC0 and are credited with the act
+ * or decree.
  */
 export const content: CountryContent = {
-  categories: [],
-  themeNames: {},
-  seasons: [],
+  categories: libraryFromRows('hu', CATEGORY_THEMES, HU_ROWS, HU_DICTS),
+  themeNames: HU_THEME_NAMES,
+  seasons: HU_SEASON_SOURCES,
   packs: [],
   clubDrops: [],
   schoolPacks: [],
