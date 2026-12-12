@@ -88,6 +88,7 @@ export const cs: Dictionary = {
     firstDone: 'Kdo dřív skončí: první, kdo zmáčkne STOP, zastaví kolo všem.',
     timeOnly: 'Kolo skončí, až vyprší čas.',
     wrongLetter: 'Nezačíná na {letter}',
+    otherScript: 'Jiná abeceda: přepni klávesnici, abys napsal {letter}',
     next: 'Další',
     offline: 'Bez připojení – tvoje odpovědi jsou uložené v telefonu.',
     sentOnLeave: 'Po odchodu z aplikace se tvoje odpovědi odeslaly.',

@@ -120,7 +120,7 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
  * CC BY 4.0) or a list built by a rule from Wiktionary (BJ-435: el, CC BY-SA 4.0).
  */
 function profanityCredit(meta: BundleMeta): string {
-  const changed = (meta.url ?? '').includes('wiktionary.org')
+  const changed = String(meta.url).includes('wiktionary.org')
     ? 'terms selected by a rule and written in matching form'
     : 'a subset of the terms, written in folded form';
   return `Credit: ${[meta.source, meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(meta.licence)}. Changed: ${changed}.`;

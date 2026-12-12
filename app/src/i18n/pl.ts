@@ -89,6 +89,7 @@ export const pl: Dictionary = {
     firstDone: 'Pierwszy gotowy: kto pierwszy naciśnie STOP, kończy rundę dla wszystkich.',
     timeOnly: 'Runda kończy się, gdy minie czas.',
     wrongLetter: 'Nie zaczyna się na {letter}',
+    otherScript: 'Inny alfabet: zmień klawiaturę, aby wpisać {letter}',
     next: 'Dalej',
     offline: 'Brak połączenia – twoje odpowiedzi są zapisane w telefonie.',
     sentOnLeave: 'Po wyjściu z aplikacji twoje odpowiedzi zostały wysłane.',
