@@ -6,6 +6,7 @@ import {
   toExpoMessages,
 } from '../functions/_shared/push';
 import type { ExpoTicket, OutboxMessage, PushDeps } from '../functions/_shared/push';
+import { PUSH_TEXT } from '../functions/_shared/push-text/index.gen';
 
 /** BJ-241 · The push-sender Edge Function logic, with a mocked Expo push service. */
 const msg = (id: number, over: Partial<OutboxMessage> = {}): OutboxMessage => ({
@@ -29,6 +30,14 @@ describe('pushText', () => {
     expect(pushText('xx', { ...p, fromNickname: null }).body).toBe(
       'En vän bjuder in dig till rum ABC234',
     );
+  });
+
+  it.each(Object.entries(PUSH_TEXT))('has a complete invite text in %s', (_lang, text) => {
+    expect(text.title).not.toBe('');
+    expect(text.friend).not.toBe('');
+    const body = text.body('Alva', 'ABC234');
+    expect(body).toContain('Alva');
+    expect(body).toContain('ABC234');
   });
 });
 
