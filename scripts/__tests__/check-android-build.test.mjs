@@ -14,7 +14,7 @@ import {
 
 const GOOD = {
   expo: {
-    version: '0.1.0',
+    version: '0.1.1',
     scheme: ['kubi', 'bokstavsjakt'],
     orientation: 'portrait',
     android: {
@@ -112,4 +112,15 @@ test('download size: bundletool get-size CSV, limit 40 MB per device', () => {
   assert.throws(() => maxDownloadBytes('garbage'), /bundletool/);
   assert.deepEqual(checkDownloadSize('MIN,MAX\n1,20000000\n'), []);
   assert.match(checkDownloadSize('MIN,MAX\n1,50000000\n').join(), /47\.7 MB.*40 MB/);
+});
+
+test('before 1.0 the patch number is the versionCode, so the update banner can tell builds apart (BJ-456)', () => {
+  const same = JSON.parse(JSON.stringify(GOOD));
+  same.expo.version = '0.1.7';
+  same.expo.android.versionCode = 7;
+  assert.deepEqual(checkAppJson(same), []);
+  same.expo.version = '0.1.0';
+  assert.match(checkAppJson(same).join(';'), /0\.1\.7/);
+  same.expo.version = '1.0.0';
+  assert.deepEqual(checkAppJson(same), []);
 });

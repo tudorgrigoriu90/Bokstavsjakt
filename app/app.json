@@ -3,7 +3,7 @@
     "name": "Kubi",
     "slug": "kubi",
     "scheme": ["kubi", "bokstavsjakt"],
-    "version": "0.1.0",
+    "version": "0.1.4",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/images/icon.png",
@@ -14,7 +14,7 @@
         "backgroundColor": "#F7F1E6"
       },
       "package": "se.nyttaai.kubi",
-      "versionCode": 3,
+      "versionCode": 4,
       "blockedPermissions": ["android.permission.RECORD_AUDIO"],
       "intentFilters": [
         {

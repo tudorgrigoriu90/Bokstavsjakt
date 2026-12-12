@@ -28,6 +28,14 @@ export function checkAppJson(json) {
     problems.push('android.package must be a lower-case reverse-domain id (OQ-21)');
   if (!Number.isInteger(android.versionCode) || android.versionCode < 1)
     problems.push('android.versionCode must be a positive integer');
+  // BJ-456: before 1.0 every build is 0.MINOR.<versionCode>, so `recommendedVersion` in
+  // app_config can tell builds apart and show the update banner on older ones.
+  const [major, minor] = String(expo.version).split('.');
+  if (major === '0' && Number.isInteger(android.versionCode)) {
+    const want = `0.${minor}.${android.versionCode}`;
+    if (expo.version !== want)
+      problems.push(`expo.version must be ${want} (before 1.0 the patch is the versionCode)`);
+  }
   const links = (android.intentFilters ?? []).filter((/** @type {any} */ f) =>
     (f.data ?? []).some(
       (/** @type {any} */ d) => d.scheme === 'https' && String(d.pathPrefix).endsWith('/r'),

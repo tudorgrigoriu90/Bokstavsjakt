@@ -8,6 +8,12 @@ Releases are cut from `main` — there are no release branches (trunk-based, PRD
 `MAJOR.MINOR.PATCH` in `app/app.json` (`expo.version`), with a monotonically increasing Android
 `versionCode` (build number).
 
+**Before 1.0 (BJ-456):** every build is `0.MINOR.<versionCode>` (0.1.4 is versionCode 4;
+`check:android` enforces it). The version name is what the app compares with `app_config`
+`versions`, so each build can be told apart: after a build reaches testers, raise
+`recommendedVersion` to it (dismissible "new version" banner on older builds) and raise
+`minVersion` only when older builds must stop (blocking update screen).
+
 | Bump    | When                                                                                  | Example |
 | ------- | ------------------------------------------------------------------------------------- | ------- |
 | `MAJOR` | A breaking protocol change (`PROTOCOL_VERSION` bump, `app_config.min_version` raised) | 2.0.0   |
