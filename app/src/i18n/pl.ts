@@ -614,6 +614,9 @@ export const pl: Dictionary = {
     page: 'Strona {n} z {total}',
     languages:
       'Graj w Szwecji lub Rumunii – a kolejne kraje są w drodze. Kraj zmienisz flagą na ekranie głównym, a język w Ustawieniach.',
+    layout: 'Jak chcesz pisać?',
+    layoutHelp:
+      'Lista: wszystkie pola naraz. Karty: jedna kategoria naraz. Możesz to zmienić w Ustawieniach.',
     language: {
       title: 'Wybierz język',
       body: 'Możesz go zmienić w dowolnej chwili w Ustawieniach.',

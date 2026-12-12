@@ -605,6 +605,9 @@ export const sv = {
     page: 'Sida {n} av {total}',
     languages:
       'Spela i Sverige eller Rumänien – och fler länder är på väg. Byt land med flaggan på startsidan och språk i Inställningar.',
+    layout: 'Hur vill du skriva?',
+    layoutHelp:
+      'Lista: alla fält på en gång. Kort: en kategori i taget. Du kan ändra det i Inställningar.',
     language: {
       title: 'Välj språk',
       body: 'Du kan byta när du vill i Inställningar.',

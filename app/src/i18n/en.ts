@@ -602,6 +602,9 @@ export const en: Dictionary = {
     page: 'Page {n} of {total}',
     languages:
       'Play in Sweden or Romania – with more countries on the way. Switch country with the flag on Home and language in Settings.',
+    layout: 'How do you want to write?',
+    layoutHelp:
+      'List: every field at once. Cards: one category at a time. You can change it in Settings.',
     language: {
       title: 'Choose your language',
       body: 'You can change it any time in Settings.',

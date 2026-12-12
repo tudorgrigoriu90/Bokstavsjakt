@@ -612,6 +612,9 @@ export const hu: Dictionary = {
     page: '{n}. oldal / {total}',
     languages:
       'Játssz Svédországban, Romániában vagy Magyarországon – és jönnek további országok is. Az országot a kezdőképernyőn a zászlóval, a nyelvet a Beállításokban válthatod.',
+    layout: 'Hogyan szeretnél írni?',
+    layoutHelp:
+      'Lista: minden mező egyszerre. Kártyák: egyszerre egy kategória. A Beállításokban bármikor módosíthatod.',
     language: {
       title: 'Válassz nyelvet',
       body: 'Bármikor módosíthatod a Beállításokban.',

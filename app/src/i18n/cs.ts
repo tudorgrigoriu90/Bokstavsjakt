@@ -612,6 +612,9 @@ export const cs: Dictionary = {
     page: 'Strana {n} z {total}',
     languages:
       'Hraj ve Švédsku nebo v Rumunsku – a další země jsou na cestě. Zemi změníš vlajkou na úvodní obrazovce, jazyk v Nastavení.',
+    layout: 'Jak chceš psát?',
+    layoutHelp:
+      'Seznam: všechna pole najednou. Karty: jedna kategorie najednou. Můžeš to změnit v Nastavení.',
     language: {
       title: 'Vyber si jazyk',
       body: 'Kdykoli ho můžeš změnit v Nastavení.',

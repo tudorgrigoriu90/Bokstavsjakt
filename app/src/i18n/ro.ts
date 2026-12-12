@@ -610,6 +610,9 @@ export const ro: Dictionary = {
     page: 'Pagina {n} din {total}',
     languages:
       'Joacă în Suedia sau în România – și vin și alte țări. Schimbă țara cu steagul de pe ecranul principal și limba din Setări.',
+    layout: 'Cum vrei să scrii?',
+    layoutHelp:
+      'Listă: toate câmpurile deodată. Carduri: câte o categorie. Poți schimba oricând din Setări.',
     language: {
       title: 'Alege limba',
       body: 'O poți schimba oricând din Setări.',
