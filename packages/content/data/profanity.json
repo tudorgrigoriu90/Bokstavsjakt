@@ -522,6 +522,600 @@
       "term": "labagiu",
       "mode": "prefix",
       "pattern": "^l+a+b+a+g+i+u+"
+    },
+    {
+      "lang": "hu",
+      "term": "balfasz",
+      "mode": "prefix",
+      "pattern": "^b+a+l+f+a+s+z+"
+    },
+    {
+      "lang": "hu",
+      "term": "balfaszok",
+      "mode": "prefix",
+      "pattern": "^b+a+l+f+a+s+z+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "balfaszokat",
+      "mode": "prefix",
+      "pattern": "^b+a+l+f+a+s+z+o+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "balfaszt",
+      "mode": "prefix",
+      "pattern": "^b+a+l+f+a+s+z+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "barmok",
+      "mode": "prefix",
+      "pattern": "^b+a+r+m+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "barmokat",
+      "mode": "prefix",
+      "pattern": "^b+a+r+m+o+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "barmot",
+      "mode": "prefix",
+      "pattern": "^b+a+r+m+o+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "barom",
+      "mode": "word",
+      "pattern": "^b+a+r+o+m+$"
+    },
+    {
+      "lang": "hu",
+      "term": "baszik",
+      "mode": "prefix",
+      "pattern": "^b+a+s+z+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "bazmeg",
+      "mode": "prefix",
+      "pattern": "^b+a+z+m+e+g+"
+    },
+    {
+      "lang": "hu",
+      "term": "buksza",
+      "mode": "prefix",
+      "pattern": "^b+u+k+s+z+a+"
+    },
+    {
+      "lang": "hu",
+      "term": "bukszak",
+      "mode": "prefix",
+      "pattern": "^b+u+k+s+z+a+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "bukszakat",
+      "mode": "prefix",
+      "pattern": "^b+u+k+s+z+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "bukszat",
+      "mode": "prefix",
+      "pattern": "^b+u+k+s+z+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "csocs",
+      "mode": "word",
+      "pattern": "^c+s+o+c+s+$"
+    },
+    {
+      "lang": "hu",
+      "term": "csocsok",
+      "mode": "prefix",
+      "pattern": "^c+s+o+c+s+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "csocsoket",
+      "mode": "prefix",
+      "pattern": "^c+s+o+c+s+o+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "csocsot",
+      "mode": "prefix",
+      "pattern": "^c+s+o+c+s+o+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "csöcs",
+      "mode": "prefix",
+      "pattern": "^c+s+ö+c+s+"
+    },
+    {
+      "lang": "hu",
+      "term": "csöcsök",
+      "mode": "prefix",
+      "pattern": "^c+s+ö+c+s+ö+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "csöcsöket",
+      "mode": "prefix",
+      "pattern": "^c+s+ö+c+s+ö+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "csöcsöt",
+      "mode": "prefix",
+      "pattern": "^c+s+ö+c+s+ö+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "fasz",
+      "mode": "word",
+      "pattern": "^f+a+s+z+$"
+    },
+    {
+      "lang": "hu",
+      "term": "faszfej",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+f+e+j+"
+    },
+    {
+      "lang": "hu",
+      "term": "faszfejek",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+f+e+j+e+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "faszfejeket",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+f+e+j+e+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "faszfejet",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+f+e+j+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "faszok",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "faszokat",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+o+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "faszt",
+      "mode": "prefix",
+      "pattern": "^f+a+s+z+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "fing",
+      "mode": "prefix",
+      "pattern": "^f+i+n+g+"
+    },
+    {
+      "lang": "hu",
+      "term": "fingok",
+      "mode": "prefix",
+      "pattern": "^f+i+n+g+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "fingokat",
+      "mode": "prefix",
+      "pattern": "^f+i+n+g+o+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "fingot",
+      "mode": "prefix",
+      "pattern": "^f+i+n+g+o+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "franc",
+      "mode": "word",
+      "pattern": "^f+r+a+n+c+$"
+    },
+    {
+      "lang": "hu",
+      "term": "francok",
+      "mode": "prefix",
+      "pattern": "^f+r+a+n+c+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "francokat",
+      "mode": "prefix",
+      "pattern": "^f+r+a+n+c+o+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "francot",
+      "mode": "prefix",
+      "pattern": "^f+r+a+n+c+o+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "geci",
+      "mode": "prefix",
+      "pattern": "^g+e+c+i+"
+    },
+    {
+      "lang": "hu",
+      "term": "gecibb",
+      "mode": "prefix",
+      "pattern": "^g+e+c+i+b{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "gecik",
+      "mode": "prefix",
+      "pattern": "^g+e+c+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "geciket",
+      "mode": "prefix",
+      "pattern": "^g+e+c+i+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "gecit",
+      "mode": "prefix",
+      "pattern": "^g+e+c+i+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "kibaszott",
+      "mode": "prefix",
+      "pattern": "^k+i+b+a+s+z+o+t{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "kibaszottabb",
+      "mode": "prefix",
+      "pattern": "^k+i+b+a+s+z+o+t{2,}a+b{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "kur",
+      "mode": "word",
+      "pattern": "^k+u+r+$"
+    },
+    {
+      "lang": "hu",
+      "term": "kurafi",
+      "mode": "prefix",
+      "pattern": "^k+u+r+a+f+i+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurafik",
+      "mode": "prefix",
+      "pattern": "^k+u+r+a+f+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurafikat",
+      "mode": "prefix",
+      "pattern": "^k+u+r+a+f+i+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurafit",
+      "mode": "prefix",
+      "pattern": "^k+u+r+a+f+i+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurva",
+      "mode": "prefix",
+      "pattern": "^k+u+r+v+a+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurvak",
+      "mode": "prefix",
+      "pattern": "^k+u+r+v+a+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurvakat",
+      "mode": "prefix",
+      "pattern": "^k+u+r+v+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "kurvat",
+      "mode": "prefix",
+      "pattern": "^k+u+r+v+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "leggecibb",
+      "mode": "prefix",
+      "pattern": "^l+e+g{2,}e+c+i+b{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "legkibaszottabb",
+      "mode": "prefix",
+      "pattern": "^l+e+g+k+i+b+a+s+z+o+t{2,}a+b{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "legszarabb",
+      "mode": "prefix",
+      "pattern": "^l+e+g+s+z+a+r+a+b{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "marha",
+      "mode": "word",
+      "pattern": "^m+a+r+h+a+$"
+    },
+    {
+      "lang": "hu",
+      "term": "marhak",
+      "mode": "prefix",
+      "pattern": "^m+a+r+h+a+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "marhakat",
+      "mode": "prefix",
+      "pattern": "^m+a+r+h+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "marhat",
+      "mode": "prefix",
+      "pattern": "^m+a+r+h+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "megdoglik",
+      "mode": "prefix",
+      "pattern": "^m+e+g+d+o+g+l+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "megdöglik",
+      "mode": "prefix",
+      "pattern": "^m+e+g+d+ö+g+l+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "picsa",
+      "mode": "prefix",
+      "pattern": "^p+i+c+s+a+"
+    },
+    {
+      "lang": "hu",
+      "term": "picsakat",
+      "mode": "prefix",
+      "pattern": "^p+i+c+s+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "picsat",
+      "mode": "prefix",
+      "pattern": "^p+i+c+s+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pina",
+      "mode": "word",
+      "pattern": "^p+i+n+a+$"
+    },
+    {
+      "lang": "hu",
+      "term": "pinak",
+      "mode": "prefix",
+      "pattern": "^p+i+n+a+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "pinakat",
+      "mode": "prefix",
+      "pattern": "^p+i+n+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pinat",
+      "mode": "prefix",
+      "pattern": "^p+i+n+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pocs",
+      "mode": "word",
+      "pattern": "^p+o+c+s+$"
+    },
+    {
+      "lang": "hu",
+      "term": "pocsok",
+      "mode": "prefix",
+      "pattern": "^p+o+c+s+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "pocsoket",
+      "mode": "prefix",
+      "pattern": "^p+o+c+s+o+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pocsot",
+      "mode": "prefix",
+      "pattern": "^p+o+c+s+o+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pofakat",
+      "mode": "prefix",
+      "pattern": "^p+o+f+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pofat",
+      "mode": "prefix",
+      "pattern": "^p+o+f+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pöcs",
+      "mode": "prefix",
+      "pattern": "^p+ö+c+s+"
+    },
+    {
+      "lang": "hu",
+      "term": "pöcsök",
+      "mode": "prefix",
+      "pattern": "^p+ö+c+s+ö+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "pöcsöket",
+      "mode": "prefix",
+      "pattern": "^p+ö+c+s+ö+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "pöcsöt",
+      "mode": "prefix",
+      "pattern": "^p+ö+c+s+ö+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "punci",
+      "mode": "prefix",
+      "pattern": "^p+u+n+c+i+"
+    },
+    {
+      "lang": "hu",
+      "term": "puncik",
+      "mode": "prefix",
+      "pattern": "^p+u+n+c+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "segg",
+      "mode": "word",
+      "pattern": "^s+e+g{2,}$"
+    },
+    {
+      "lang": "hu",
+      "term": "seggek",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}e+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "seggeket",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}e+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "segget",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "seggfej",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}f+e+j+"
+    },
+    {
+      "lang": "hu",
+      "term": "seggfejek",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}f+e+j+e+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "seggfejeket",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}f+e+j+e+k+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "seggfejet",
+      "mode": "prefix",
+      "pattern": "^s+e+g{2,}f+e+j+e+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "szajha",
+      "mode": "word",
+      "pattern": "^s+z+a+j+h+a+$"
+    },
+    {
+      "lang": "hu",
+      "term": "szajhak",
+      "mode": "prefix",
+      "pattern": "^s+z+a+j+h+a+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "szajhakat",
+      "mode": "prefix",
+      "pattern": "^s+z+a+j+h+a+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "szajhat",
+      "mode": "prefix",
+      "pattern": "^s+z+a+j+h+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "szarabb",
+      "mode": "prefix",
+      "pattern": "^s+z+a+r+a+b{2,}"
+    },
+    {
+      "lang": "hu",
+      "term": "szarik",
+      "mode": "prefix",
+      "pattern": "^s+z+a+r+i+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "szarok",
+      "mode": "prefix",
+      "pattern": "^s+z+a+r+o+k+"
+    },
+    {
+      "lang": "hu",
+      "term": "szarokat",
+      "mode": "prefix",
+      "pattern": "^s+z+a+r+o+k+a+t+"
+    },
+    {
+      "lang": "hu",
+      "term": "szart",
+      "mode": "word",
+      "pattern": "^s+z+a+r+t+$"
     }
   ],
   "allow": [
@@ -629,6 +1223,16 @@
       "lang": "ro",
       "word": "fagilor",
       "skeleton": "fagilor"
+    },
+    {
+      "lang": "hu",
+      "word": "Pornóapáti",
+      "skeleton": "pornoapati"
+    },
+    {
+      "lang": "hu",
+      "word": "spicc",
+      "skeleton": "spicc"
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { validateBundleMeta } from '@bokstavsjakt/content';
+import { PROFANITY_LISTS, countryContent, validateBundleMeta } from '@bokstavsjakt/content';
 import { getLanguage } from '@bokstavsjakt/game-core';
 import {
   BUNDLE_LANGS,
@@ -18,7 +18,13 @@ import {
 } from './bundle';
 import { DICT_INPUTS } from './config';
 import type { DictInputs } from './country';
-import { countryMigrations, readmePath, renderReadme, type SeedListInfo } from './readme';
+import {
+  countryMigrations,
+  readmePath,
+  renderReadme,
+  serverFacts,
+  type SeedListInfo,
+} from './readme';
 import { wikidataMeta } from './wikidata';
 
 export const bundlePath = (lang: string, dict: string): string =>
@@ -169,6 +175,8 @@ export function buildAllLanguages(
         bundles: out.bundles,
         lists: out.lists,
         migrations: migrationsDir === undefined ? [] : countryMigrations(migrationsDir, lang),
+        // Every pipeline country has a content module and a profanity list (runbook story 2).
+        serverFacts: serverFacts(countryContent(lang), PROFANITY_LISTS[lang]),
       }),
     );
     bundles.push(...out.bundles);

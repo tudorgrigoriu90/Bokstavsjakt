@@ -48,6 +48,38 @@ export interface CountryWdList {
   readonly story?: string;
 }
 
+/** What the loader of an imported list may use (`imports.ts`). */
+export interface ImportContext {
+  /**
+   * The bytes behind a URL: from the source cache (`pipeline/.cache/sources/<code>/`), else
+   * downloaded once, politely and with back-off. `valid` rejects an answer that is an error page
+   * in disguise (it is retried and never cached).
+   */
+  readonly get: (url: string, valid?: (bytes: Buffer) => boolean) => Promise<Buffer>;
+  /** The entries of a seed list of the same country (for a list derived from others). */
+  readonly seed: (list: string) => readonly string[];
+}
+
+/**
+ * A seed list imported from an official file or API (a statistics office's workbook, the text of
+ * a law, ESCO, Wiktionary) by the `import` command (BJ-439). The loader is the recorded recipe:
+ * the same sources give the same list.
+ */
+export interface CountryImport {
+  /** Seed list name, `seed/<code>/<list>.txt`. */
+  readonly list: string;
+  /** What the list holds, for the header. */
+  readonly about: string;
+  /** Provenance for `<list>.meta.json`; the retrieval date is the one of the files read. */
+  readonly source: string;
+  readonly licence: LicenceId;
+  readonly url: string | null;
+  /** The backlog story that added the list. */
+  readonly story: string;
+  /** Reads the sources and returns the entries, cleaned. */
+  readonly load: (ctx: ImportContext) => Promise<readonly string[]>;
+}
+
 /** The data a country's migrations load, besides the dictionaries. */
 export const SERVER_DATA_KINDS = ['country', 'library', 'seasons', 'profanity'] as const;
 export type ServerDataKind = (typeof SERVER_DATA_KINDS)[number];
@@ -72,6 +104,11 @@ export interface PipelineCountry {
   readonly nameScript?: NameScript;
   /** Seed lists recorded from Wikidata. */
   readonly wdLists: readonly CountryWdList[];
+  /**
+   * Seed lists imported from official files and APIs, in the order they run (a list derived from
+   * others comes after them); none by default.
+   */
+  readonly imports?: readonly CountryImport[];
   /** Instance-of classes whose labels the optional `fetch-wikidata` step adds to a dictionary. */
   readonly wikidataClasses: DictInputs;
   /**

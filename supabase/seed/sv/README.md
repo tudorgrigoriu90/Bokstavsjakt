@@ -143,12 +143,12 @@ The words behind "known word". Each dictionary has one row for its bundle (what 
 Loaded by migrations, not by the seed file.
 
 <!-- prettier-ignore -->
-| Data | Source | Licence | Loaded into the database by |
-| --- | --- | --- | --- |
-| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/sv.json) | LicenseRef-Original | [`20261201120000_bj_rules.sql`](../../migrations/20261201120000_bj_rules.sql), [`20261209130000_bj_daily_per_country.sql`](../../migrations/20261209130000_bj_daily_per_country.sql) |
-| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/sv/categories.ts; pack and Club drop categories in packs.ts and club.ts) | LicenseRef-Original | [`20261202100000_bj_create_room.sql`](../../migrations/20261202100000_bj_create_room.sql), [`20261204120000_bj_packs.sql`](../../migrations/20261204120000_bj_packs.sql), [`20261204210000_bj_seasons.sql`](../../migrations/20261204210000_bj_seasons.sql), [`20261210120000_bj_club_drops.sql`](../../migrations/20261210120000_bj_club_drops.sql) |
-| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/sv/seasons.ts) | LicenseRef-Original | [`20261204210000_bj_seasons.sql`](../../migrations/20261204210000_bj_seasons.sql) |
-| Profanity list (`public.profanity_terms`, `public.profanity_allow`) | Bokstavsjakt project (compact hand-curated lists, OQ-8: packages/content/profanity/sv.json and en.json) | LicenseRef-Original | [`20261203110000_bj_profanity.sql`](../../migrations/20261203110000_bj_profanity.sql) |
+| Data | Source | Licence | URL | Retrieved | Entries | Loaded into the database by |
+| --- | --- | --- | --- | --- | --- | --- |
+| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/sv.json) | LicenseRef-Original | n/a | n/a | 1 | [`20261201120000_bj_rules.sql`](../../migrations/20261201120000_bj_rules.sql), [`20261209130000_bj_daily_per_country.sql`](../../migrations/20261209130000_bj_daily_per_country.sql) |
+| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/sv/categories.ts; pack and Club drop categories in packs.ts and club.ts) | LicenseRef-Original | n/a | 2026-12-01 | 170 categories | [`20261202100000_bj_create_room.sql`](../../migrations/20261202100000_bj_create_room.sql), [`20261204120000_bj_packs.sql`](../../migrations/20261204120000_bj_packs.sql), [`20261204210000_bj_seasons.sql`](../../migrations/20261204210000_bj_seasons.sql), [`20261210120000_bj_club_drops.sql`](../../migrations/20261210120000_bj_club_drops.sql) |
+| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/sv/seasons.ts) | LicenseRef-Original | n/a | 2026-12-01 | 3 sets, 26 categories | [`20261204210000_bj_seasons.sql`](../../migrations/20261204210000_bj_seasons.sql) |
+| Profanity list (`public.profanity_terms`, `public.profanity_allow`) | Bokstavsjakt project (compact hand-curated lists, OQ-8: packages/content/profanity/sv.json and en.json) | LicenseRef-Original | n/a | 2026-12-01 | 38 terms | [`20261203110000_bj_profanity.sql`](../../migrations/20261203110000_bj_profanity.sql) |
 
 ### Country migrations
 

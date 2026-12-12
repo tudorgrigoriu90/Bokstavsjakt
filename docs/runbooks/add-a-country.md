@@ -116,6 +116,13 @@ Goal: the bundles, the SQL seed, the profanity list and the country's data-sourc
      bundles then carry the original spelling and bots show it (OQ-204).
    - `serverData`: source, licence and migrations of the country row, library, seasons and
      profanity list (fill the migration file names as you add them in stories 1–3).
+   - `imports` (BJ-439): lists made from official files and APIs (a decree's annex, a
+     statistics office's workbook, ESCO, Wiktionary topic categories), each with its source,
+     licence, URL and a `load` function. Build them from the shared parsers
+     (`pipeline/src/sources.ts`: HTML text and tables, `.xlsx` sheets, `cleanEntries`,
+     `headWords`; `esco.ts`; `wiktionary.ts`) in a helper module `countries/<code>-sources.ts`
+     (Hungary: `hu-sources.ts`). Give every list a name no other country uses (the shared tests
+     select lists by name).
 3. `pipeline/seed/<code>/sources.json` (provenance of the hand lists: `source`, `licence`, `url`,
    `retrieved`) and the hand lists `<list>.txt` (one entry per line, `#` comments). A list from
    another source or licence gets its own `<list>.meta.json` with the same fields.
@@ -129,6 +136,12 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
    `npm run names -w @bokstavsjakt/pipeline -- <code>`. The runner retries a busy endpoint with
    back-off and falls back to the other endpoint (OQ-208); the endpoint that answered is in the
    list's header and `.meta.json`. Commit the `.txt`, `.meta.json` and `.counts.tsv` files.
+   Then the imported lists: `npm run import -w @bokstavsjakt/pipeline -- <code>` (or one list,
+   `<code>/<list>`). Every download goes through a cache in `pipeline/.cache/sources/<code>/`
+   (not committed; `index.json` records URL and date), with a generic client name, a pause
+   before each request and back-off on 429/502–504; the date in `<list>.meta.json` is the date
+   of the files read. Lists derived from other seed lists come last in `imports`, so run the
+   Wikidata lists first. The build writes this command into the country's README.
 5. The content module `packages/content/src/<code>/index.ts` exporting `content: CountryContent`
    (`packages/content/src/country.ts`). In this story a stub is enough: `categories: []`,
    `themeNames: {}`, `seasons: []`, `packs: []`, `clubDrops: []`, `schoolPacks: []`,
@@ -138,7 +151,11 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
    the app knows the country (still hidden: `enabled: false`).
 6. The profanity list `packages/content/profanity/<code>.json` (copy `ro.json`: terms in skeleton
    form, `mode` word / prefix / contains, `allow` words, `meta`). Greek: profanity skeletons keep
-   the tonos, so write a term both with and without it where players type both (OQ-203).
+   the tonos, so write a term both with and without it where players type both (OQ-203);
+   Hungarian: they keep ö, so ö words are written with o too. A list imported under CC BY
+   (Hungary's, from LDNOOBW) is credited on the licence screen by itself. A word that is also an
+   ordinary entry of one of your dictionaries is not a term (the shared test "flag every listed
+   term" fails for a term the `allow` list lets through).
 7. Build and regenerate, in this order:
    ```bash
    npm run build -w @bokstavsjakt/pipeline      # bundles, supabase/seed/<code>/dictionary_entries.sql and README.md

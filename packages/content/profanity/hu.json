@@ -1,0 +1,410 @@
+{
+  "lang": "hu",
+  "meta": {
+    "source": "LDNOOBW (List of Dirty, Naughty, Obscene, and Otherwise Bad Words), file \"hu\" (last changed 2014-06-16, commit e9ca546), LDNOOBW contributors; converted by BJ-439",
+    "licence": "CC-BY-4.0",
+    "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+    "retrieved": "2026-12-11",
+    "count": 99
+  },
+  "policy": "Converted from LDNOOBW hu (profanity/hu.ldnoobw.txt, 96 words) by the rule of BJ-439 (coordinator decision 8, OQ-247): every word is a term in skeleton form; a term is a prefix only when it starts no token of any Hungarian seed list (in either folding), otherwise a whole word; the skeleton keeps ö (Swedish rules, OQ-203), so words with ö are also written with o. Not terms, because they are ordinary entries of a Hungarian list: búr and búrok (Boer; the folded plant name bürök equals búrok), pele and pelék (dormouse), pofa (face) and szar (folded, it equals the village Szár; a mild expletive, which the Swedish policy does not block either). LDNOOBW is broader than the Swedish policy (OQ-8: slurs and sexual/genital obscenities): it also lists mild insults (barom, marha, franc). Obscenities that Wiktionary files under body parts stay blocked. Allowed: the village Pornóapáti and the dog breeds \"… spicc\", which the English list would block. Needs native review.",
+  "terms": [
+    {
+      "term": "balfasz",
+      "mode": "prefix"
+    },
+    {
+      "term": "balfaszok",
+      "mode": "prefix"
+    },
+    {
+      "term": "balfaszokat",
+      "mode": "prefix"
+    },
+    {
+      "term": "balfaszt",
+      "mode": "prefix"
+    },
+    {
+      "term": "barmok",
+      "mode": "prefix"
+    },
+    {
+      "term": "barmokat",
+      "mode": "prefix"
+    },
+    {
+      "term": "barmot",
+      "mode": "prefix"
+    },
+    {
+      "term": "barom",
+      "mode": "word"
+    },
+    {
+      "term": "baszik",
+      "mode": "prefix"
+    },
+    {
+      "term": "bazmeg",
+      "mode": "prefix"
+    },
+    {
+      "term": "buksza",
+      "mode": "prefix"
+    },
+    {
+      "term": "bukszak",
+      "mode": "prefix"
+    },
+    {
+      "term": "bukszakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "bukszat",
+      "mode": "prefix"
+    },
+    {
+      "term": "csocs",
+      "mode": "word"
+    },
+    {
+      "term": "csocsok",
+      "mode": "prefix"
+    },
+    {
+      "term": "csocsoket",
+      "mode": "prefix"
+    },
+    {
+      "term": "csocsot",
+      "mode": "prefix"
+    },
+    {
+      "term": "csöcs",
+      "mode": "prefix"
+    },
+    {
+      "term": "csöcsök",
+      "mode": "prefix"
+    },
+    {
+      "term": "csöcsöket",
+      "mode": "prefix"
+    },
+    {
+      "term": "csöcsöt",
+      "mode": "prefix"
+    },
+    {
+      "term": "fasz",
+      "mode": "word"
+    },
+    {
+      "term": "faszfej",
+      "mode": "prefix"
+    },
+    {
+      "term": "faszfejek",
+      "mode": "prefix"
+    },
+    {
+      "term": "faszfejeket",
+      "mode": "prefix"
+    },
+    {
+      "term": "faszfejet",
+      "mode": "prefix"
+    },
+    {
+      "term": "faszok",
+      "mode": "prefix"
+    },
+    {
+      "term": "faszokat",
+      "mode": "prefix"
+    },
+    {
+      "term": "faszt",
+      "mode": "prefix"
+    },
+    {
+      "term": "fing",
+      "mode": "prefix"
+    },
+    {
+      "term": "fingok",
+      "mode": "prefix"
+    },
+    {
+      "term": "fingokat",
+      "mode": "prefix"
+    },
+    {
+      "term": "fingot",
+      "mode": "prefix"
+    },
+    {
+      "term": "franc",
+      "mode": "word"
+    },
+    {
+      "term": "francok",
+      "mode": "prefix"
+    },
+    {
+      "term": "francokat",
+      "mode": "prefix"
+    },
+    {
+      "term": "francot",
+      "mode": "prefix"
+    },
+    {
+      "term": "geci",
+      "mode": "prefix"
+    },
+    {
+      "term": "gecibb",
+      "mode": "prefix"
+    },
+    {
+      "term": "gecik",
+      "mode": "prefix"
+    },
+    {
+      "term": "geciket",
+      "mode": "prefix"
+    },
+    {
+      "term": "gecit",
+      "mode": "prefix"
+    },
+    {
+      "term": "kibaszott",
+      "mode": "prefix"
+    },
+    {
+      "term": "kibaszottabb",
+      "mode": "prefix"
+    },
+    {
+      "term": "kur",
+      "mode": "word"
+    },
+    {
+      "term": "kurafi",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurafik",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurafikat",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurafit",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurva",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurvak",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurvakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "kurvat",
+      "mode": "prefix"
+    },
+    {
+      "term": "leggecibb",
+      "mode": "prefix"
+    },
+    {
+      "term": "legkibaszottabb",
+      "mode": "prefix"
+    },
+    {
+      "term": "legszarabb",
+      "mode": "prefix"
+    },
+    {
+      "term": "marha",
+      "mode": "word"
+    },
+    {
+      "term": "marhak",
+      "mode": "prefix"
+    },
+    {
+      "term": "marhakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "marhat",
+      "mode": "prefix"
+    },
+    {
+      "term": "megdoglik",
+      "mode": "prefix"
+    },
+    {
+      "term": "megdöglik",
+      "mode": "prefix"
+    },
+    {
+      "term": "picsa",
+      "mode": "prefix"
+    },
+    {
+      "term": "picsakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "picsat",
+      "mode": "prefix"
+    },
+    {
+      "term": "pina",
+      "mode": "word"
+    },
+    {
+      "term": "pinak",
+      "mode": "prefix"
+    },
+    {
+      "term": "pinakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "pinat",
+      "mode": "prefix"
+    },
+    {
+      "term": "pocs",
+      "mode": "word"
+    },
+    {
+      "term": "pocsok",
+      "mode": "prefix"
+    },
+    {
+      "term": "pocsoket",
+      "mode": "prefix"
+    },
+    {
+      "term": "pocsot",
+      "mode": "prefix"
+    },
+    {
+      "term": "pofakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "pofat",
+      "mode": "prefix"
+    },
+    {
+      "term": "pöcs",
+      "mode": "prefix"
+    },
+    {
+      "term": "pöcsök",
+      "mode": "prefix"
+    },
+    {
+      "term": "pöcsöket",
+      "mode": "prefix"
+    },
+    {
+      "term": "pöcsöt",
+      "mode": "prefix"
+    },
+    {
+      "term": "punci",
+      "mode": "prefix"
+    },
+    {
+      "term": "puncik",
+      "mode": "prefix"
+    },
+    {
+      "term": "segg",
+      "mode": "word"
+    },
+    {
+      "term": "seggek",
+      "mode": "prefix"
+    },
+    {
+      "term": "seggeket",
+      "mode": "prefix"
+    },
+    {
+      "term": "segget",
+      "mode": "prefix"
+    },
+    {
+      "term": "seggfej",
+      "mode": "prefix"
+    },
+    {
+      "term": "seggfejek",
+      "mode": "prefix"
+    },
+    {
+      "term": "seggfejeket",
+      "mode": "prefix"
+    },
+    {
+      "term": "seggfejet",
+      "mode": "prefix"
+    },
+    {
+      "term": "szajha",
+      "mode": "word"
+    },
+    {
+      "term": "szajhak",
+      "mode": "prefix"
+    },
+    {
+      "term": "szajhakat",
+      "mode": "prefix"
+    },
+    {
+      "term": "szajhat",
+      "mode": "prefix"
+    },
+    {
+      "term": "szarabb",
+      "mode": "prefix"
+    },
+    {
+      "term": "szarik",
+      "mode": "prefix"
+    },
+    {
+      "term": "szarok",
+      "mode": "prefix"
+    },
+    {
+      "term": "szarokat",
+      "mode": "prefix"
+    },
+    {
+      "term": "szart",
+      "mode": "word"
+    }
+  ],
+  "allow": ["Pornóapáti", "spicc"]
+}

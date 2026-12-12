@@ -1,0 +1,7 @@
+{
+  "source": "Wikidata labels: független államok (names and other names of today’s sovereign states) (query recorded in pipeline/seed/hu/wd-orszagok.txt, BJ-439), CC0",
+  "licence": "CC0-1.0",
+  "url": "https://www.wikidata.org",
+  "retrieved": "2026-12-12",
+  "endpoint": "https://query.wikidata.org/sparql"
+}

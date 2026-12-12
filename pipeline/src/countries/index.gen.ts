@@ -2,8 +2,9 @@
 // Do not edit: run `npm run gen:countries` (docs/runbooks/add-a-country.md).
 import { country as sv } from './sv';
 import { country as ro } from './ro';
+import { country as hu } from './hu';
 
 /** Countries the pipeline builds dictionaries for, in registry order. */
-export const BUNDLE_LANGS = ['sv', 'ro'] as const;
+export const BUNDLE_LANGS = ['sv', 'ro', 'hu'] as const;
 
-export const PIPELINE_COUNTRIES = { sv, ro };
+export const PIPELINE_COUNTRIES = { sv, ro, hu };

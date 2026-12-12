@@ -3852,7 +3852,7 @@
 ### BJ-439 · Hungarian dictionaries
 
 - **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-438
 - **Requirements:** CNT-1, CNT-2, CNT-3, FR-162
 - **Labels:** content · **Track:** CONTENT

@@ -6,12 +6,15 @@
 //   npm run fetch:wikidata -w @bokstavsjakt/pipeline         network: refresh .cache/wikidata
 //   npm run names -w @bokstavsjakt/pipeline                  first-name lists from their counts files
 //   npm run wd-lists -w @bokstavsjakt/pipeline               network: refresh the recorded Wikidata lists
-// `names` and `wd-lists` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
+//   npm run import -w @bokstavsjakt/pipeline                 network: lists from official files and APIs
+//                                                            (cached in pipeline/.cache/sources)
+// `names`, `wd-lists` and `import` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
 // both (`pl/wd-sport`). Countries are the modules in src/countries (BJ-425).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BUNDLE_LANGS } from './bundle';
 import { selectLists } from './country';
+import { IMPORT_LISTS, cachedDownloader, runImport } from './imports';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
 import { WD_LISTS, recordWdList } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
@@ -55,6 +58,27 @@ async function main(): Promise<void> {
     }
     return;
   }
+  if (args[0] === 'import') {
+    const today = new Date().toISOString().slice(0, 10);
+    // Optional countries or list names, e.g. `import hu` or `import hu/telepules` (BJ-439).
+    for (const imp of selectLists(IMPORT_LISTS, args.slice(1))) {
+      const dir = join(seedDir, imp.lang);
+      mkdirSync(dir, { recursive: true });
+      const downloader = cachedDownloader({
+        dir: join(root, 'pipeline/.cache/sources', imp.lang),
+        fetchImpl: fetch,
+        today,
+      });
+      const imported = await runImport(imp, downloader, seedDir);
+      writeFileSync(join(dir, `${imp.list}.txt`), imported.text);
+      writeFileSync(
+        join(dir, `${imp.list}.meta.json`),
+        JSON.stringify(imported.meta, null, 2) + '\n',
+      );
+      process.stdout.write(`${imp.lang}/${imp.list}: ${imported.entries} entries\n`);
+    }
+    return;
+  }
   if (args[0] === 'names') {
     for (const list of selectLists(NAME_LISTS, args.slice(1))) {
       const dir = join(seedDir, list.lang);
@@ -67,7 +91,7 @@ async function main(): Promise<void> {
   }
   if (args[0] !== 'build')
     throw new Error(
-      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names [country|list…] | wd-lists [country|list…]',
+      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names [country|list…] | wd-lists [country|list…] | import [country|list…]',
     );
   const out = buildAllLanguages({
     seedDir,

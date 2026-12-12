@@ -1,0 +1,6 @@
+{
+  "source": "Hungary has no hand-made seed lists: every list in pipeline/seed/hu has its own <list>.meta.json (official files and APIs via `npm run import`, Wikidata via `npm run wd-lists`; BJ-439)",
+  "licence": "CC0-1.0",
+  "url": null,
+  "retrieved": "2026-12-12"
+}

@@ -3,7 +3,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildBundle, type SourceMeta } from '../src/bundle';
 import type { PipelineCountry } from '../src/country';
-import { countryMigrations, mdTable, mdText, readmePath, renderReadme } from '../src/readme';
+import {
+  countryMigrations,
+  mdTable,
+  mdText,
+  readmePath,
+  renderReadme,
+  serverFacts,
+} from '../src/readme';
 
 const meta: SourceMeta = {
   source: 'Fixture *list* | hand-made',
@@ -122,6 +129,11 @@ describe('renderReadme', () => {
       '20270101030000_bj_country_el_profanity.sql',
       '20270105000000_bj_country_el_fix.sql',
     ],
+    serverFacts: {
+      country: { url: null, retrieved: null, entries: '1' },
+      library: { url: null, retrieved: '2026-12-01', entries: '64 categories' },
+      profanity: { url: 'https://example.org/words', retrieved: '2026-12-02', entries: '12 terms' },
+    },
   });
   const lines = readme.split('\n');
 
@@ -151,21 +163,42 @@ describe('renderReadme', () => {
     );
   });
 
-  it('has one row for each kind of data the migrations load', () => {
+  it('has one row for each kind of data the migrations load, with URL, date and size (BJ-439)', () => {
     const link = (file: string): string => `[\`${file}\`](../../migrations/${file})`;
-    expect(lines).toContain('| Data | Source | Licence | Loaded into the database by |');
     expect(lines).toContain(
-      `| Country row (\`public.languages\`, \`public.language_folds\`) | Kubi project (packages/game-core/src/languages/el.json) | LicenseRef-Original | ${link('20270101000000_bj_country_el_register.sql')} |`,
+      '| Data | Source | Licence | URL | Retrieved | Entries | Loaded into the database by |',
     );
     expect(lines).toContain(
-      `| Category library (\`public.category_library\`) | Kubi project | LicenseRef-Original | ${link('20270101010000_bj_country_el_library.sql')}, ${link('20270101020000_bj_other.sql')} |`,
+      `| Country row (\`public.languages\`, \`public.language_folds\`) | Kubi project (packages/game-core/src/languages/el.json) | LicenseRef-Original | n/a | n/a | 1 | ${link('20270101000000_bj_country_el_register.sql')} |`,
     );
     expect(lines).toContain(
-      '| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project | LicenseRef-Original | none yet |',
+      `| Category library (\`public.category_library\`) | Kubi project | LicenseRef-Original | n/a | 2026-12-01 | 64 categories | ${link('20270101010000_bj_country_el_library.sql')}, ${link('20270101020000_bj_other.sql')} |`,
     );
     expect(lines).toContain(
-      `| Profanity list (\`public.profanity_terms\`, \`public.profanity_allow\`) | Kubi project (hand-curated) | LicenseRef-Original | ${link('20270101030000_bj_country_el_profanity.sql')} |`,
+      '| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project | LicenseRef-Original | n/a | n/a | n/a | none yet |',
     );
+    expect(lines).toContain(
+      `| Profanity list (\`public.profanity_terms\`, \`public.profanity_allow\`) | Kubi project (hand-curated) | LicenseRef-Original | <https://example.org/words> | 2026-12-02 | 12 terms | ${link('20270101030000_bj_country_el_profanity.sql')} |`,
+    );
+  });
+
+  it('counts the server data of a country from its content and profanity list', () => {
+    const content = {
+      categories: [1, 2, 3],
+      seasons: [{ rows: [1, 2] }, { rows: [1, 2, 3] }],
+      library: { retrieved: '2026-12-03' },
+    };
+    const profanity = { meta: { url: null, retrieved: '2026-12-04', count: 7 } };
+    expect(serverFacts(content, profanity)).toEqual({
+      country: { url: null, retrieved: null, entries: '1' },
+      library: { url: null, retrieved: '2026-12-03', entries: '3 categories' },
+      seasons: { url: null, retrieved: '2026-12-03', entries: '2 sets, 5 categories' },
+      profanity: { url: null, retrieved: '2026-12-04', entries: '7 terms' },
+    });
+    const empty = serverFacts({ ...content, categories: [], seasons: [] }, undefined);
+    expect(empty.library.entries).toBe('none yet');
+    expect(empty.seasons.entries).toBe('none yet');
+    expect(empty.profanity).toEqual({ url: null, retrieved: null, entries: 'n/a' });
   });
 
   it('lists every migration named for the country', () => {
@@ -217,5 +250,39 @@ describe('renderReadme', () => {
     expect(readme).toContain('(../../../docs/runbooks/supabase-restore.md)');
     expect(readme).toContain('in file-name order');
     expect(readme).toContain('[`dictionary_entries.sql`](dictionary_entries.sql)');
+    expect(readme).toContain('The first command needs the network');
+    expect(readme).not.toContain('npm run import');
+  });
+
+  it('says how to import again for a country with imported lists, after the Wikidata lists (BJ-439)', () => {
+    const imported = renderReadme({
+      lang: 'el',
+      countryName: 'Greece',
+      country: {
+        ...greece,
+        imports: [
+          {
+            list: 'epangelma',
+            about: 'x',
+            source: 'x',
+            licence: 'CC0-1.0',
+            url: null,
+            story: 'BJ-1',
+            load: async () => [],
+          },
+        ],
+      },
+      bundles: [bundle],
+      lists: {},
+      migrations: [],
+    }).split('\n');
+    const wd = imported.indexOf('npm run wd-lists -w @bokstavsjakt/pipeline -- el');
+    const imp = imported.indexOf('npm run import -w @bokstavsjakt/pipeline -- el');
+    expect(wd).toBeGreaterThan(0);
+    expect(imp).toBeGreaterThan(wd);
+    expect(imported).toContain(
+      'From the repository root. The first two commands need the network; the others do not.',
+    );
+    expect(imported.join('\n')).toContain('pipeline/.cache/sources/el');
   });
 });

@@ -78,15 +78,28 @@ describe('pipeline countries (BJ-425)', () => {
       }
     });
 
-    it('imports only the country type, the query builders and workspace packages', () => {
-      const source = readFileSync(join(pipeline, 'src/countries', `${lang}.ts`), 'utf8');
-      const imports = [...source.matchAll(/from '([^']+)'/g)].map((m) => m[1] as string);
-      // Anything else (bundle, names, wdlists, …) imports the generated index: a cycle.
+    it('imports only the country type, the query builders, the source parsers, its own helper modules and workspace packages', () => {
+      const importsOf = (file: string): string[] =>
+        [...readFileSync(join(pipeline, 'src/countries', file), 'utf8').matchAll(/from '([^']+)'/g)]
+          .map((m) => m[1] as string)
+          .filter((from) => !from.startsWith('@'));
+      // Anything else (bundle, names, wdlists, …) imports the generated index: a cycle. The
+      // source parsers (BJ-439) import only the country type.
+      const shared = ['../country', '../queries', '../sources', '../esco', '../wiktionary'];
+      const own = (from: string): boolean => from.startsWith(`./${lang}-`);
       expect(
-        imports.filter(
-          (from) => !['../country', '../queries'].includes(from) && !from.startsWith('@'),
-        ),
+        importsOf(`${lang}.ts`).filter((from) => !shared.includes(from) && !own(from)),
       ).toEqual([]);
+      for (const helper of importsOf(`${lang}.ts`).filter(own)) {
+        expect(importsOf(`${helper.slice(2)}.ts`).filter((from) => !shared.includes(from))).toEqual(
+          [],
+        );
+      }
+      for (const parser of ['sources', 'esco', 'wiktionary']) {
+        const source = readFileSync(join(pipeline, 'src', `${parser}.ts`), 'utf8');
+        const from = [...source.matchAll(/from '([^']+)'/g)].map((m) => m[1] as string);
+        expect(from.filter((f) => f.startsWith('.') && f !== './country')).toEqual([]);
+      }
     });
   });
 

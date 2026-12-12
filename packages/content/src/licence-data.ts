@@ -2,7 +2,7 @@ import { AVATARS } from './avatars';
 import { CONTENT_LANGS, countryContent } from './countries';
 import { KUBI_POSES } from './kubi';
 import { dictionaryLicenceEntries } from './dictionaries';
-import { withLicenceTerms, type LicenceEntry } from './licences';
+import { licenceLabel, needsObligations, withLicenceTerms, type LicenceEntry } from './licences';
 import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
 import { SOUND_IDS } from './sounds';
@@ -104,6 +104,12 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
     kind: 'content',
     title: `Profanity term list (${list.lang})`,
     ...list.meta,
+    // A list under an attribution licence (Hungary's, from LDNOOBW, BJ-439) credits its source.
+    ...(needsObligations(list.meta.licence)
+      ? {
+          obligations: `Credit: ${[list.meta.source, list.meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(list.meta.licence)}. Changed: converted to skeleton terms with match modes.`,
+        }
+      : {}),
     status: 'shipped',
   })),
 ];

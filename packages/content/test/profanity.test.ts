@@ -4,6 +4,7 @@ import vectors from '../test-vectors/profanity.json';
 import {
   PROFANITY_LISTS,
   buildProfanityExport,
+  isContentLang,
   containsProfanity,
   getCategoryLibrary,
   maskProfanity,
@@ -79,9 +80,11 @@ describe('parseProfanityList', () => {
 });
 
 describe('shipped lists', () => {
-  it('are compact (OQ-8) and duplicate-free', () => {
+  it('are compact when hand-made (OQ-8) and duplicate-free', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      expect(list.terms.length).toBeLessThanOrEqual(60);
+      // An imported list (Hungary's, from LDNOOBW, BJ-439) is as long as its source.
+      if (list.meta.licence === 'LicenseRef-Original')
+        expect(list.terms.length).toBeLessThanOrEqual(60);
       const keys = list.terms.map((t) => t.term);
       expect(new Set(keys).size).toBe(keys.length);
     }
@@ -89,14 +92,16 @@ describe('shipped lists', () => {
 
   it('do not flag their own allow-list words', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      // A country's list is judged in its own rooms; the English one in Swedish rooms.
+      const market = isContentLang(list.lang) ? list.lang : 'sv';
       for (const word of list.allow) expect(containsProfanity(word, market)).toBe(false);
     }
   });
 
   it('flag every listed term', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      // A country's list is judged in its own rooms; the English one in Swedish rooms.
+      const market = isContentLang(list.lang) ? list.lang : 'sv';
       for (const t of list.terms) expect(containsProfanity(t.term, market)).toBe(true);
     }
   });

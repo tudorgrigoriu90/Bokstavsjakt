@@ -72,6 +72,34 @@ import ro_trad from '../dictionaries/ro/trad.json';
 import ro_vatten from '../dictionaries/ro/vatten.json';
 import ro_vaxt from '../dictionaries/ro/vaxt.json';
 import ro_yrke from '../dictionaries/ro/yrke.json';
+import hu_blomma from '../dictionaries/hu/blomma.json';
+import hu_djur from '../dictionaries/hu/djur.json';
+import hu_dryck from '../dictionaries/hu/dryck.json';
+import hu_fagel from '../dictionaries/hu/fagel.json';
+import hu_farg from '../dictionaries/hu/farg.json';
+import hu_fisk from '../dictionaries/hu/fisk.json';
+import hu_flicknamn from '../dictionaries/hu/flicknamn.json';
+import hu_fordon from '../dictionaries/hu/fordon.json';
+import hu_fornamn from '../dictionaries/hu/fornamn.json';
+import hu_frukt from '../dictionaries/hu/frukt.json';
+import hu_gronsak from '../dictionaries/hu/gronsak.json';
+import hu_huvudstad from '../dictionaries/hu/huvudstad.json';
+import hu_insekt from '../dictionaries/hu/insekt.json';
+import hu_instrument from '../dictionaries/hu/instrument.json';
+import hu_klader from '../dictionaries/hu/klader.json';
+import hu_kroppsdel from '../dictionaries/hu/kroppsdel.json';
+import hu_krydda from '../dictionaries/hu/krydda.json';
+import hu_land from '../dictionaries/hu/land.json';
+import hu_pojknamn from '../dictionaries/hu/pojknamn.json';
+import hu_sport from '../dictionaries/hu/sport.json';
+import hu_stad from '../dictionaries/hu/stad.json';
+import hu_svamp from '../dictionaries/hu/svamp.json';
+import hu_trad from '../dictionaries/hu/trad.json';
+import hu_ungersk_ort from '../dictionaries/hu/ungersk-ort.json';
+import hu_varmegye from '../dictionaries/hu/varmegye.json';
+import hu_vatten from '../dictionaries/hu/vatten.json';
+import hu_vaxt from '../dictionaries/hu/vaxt.json';
+import hu_yrke from '../dictionaries/hu/yrke.json';
 
 /** Every dictionary type that some country ships. */
 export const DICTIONARY_TYPES = [
@@ -123,10 +151,14 @@ export const DICTIONARY_TYPES = [
   'engelskt-kladesplagg',
   'rumansk-ort',
   'judet',
+  'flicknamn',
+  'pojknamn',
+  'ungersk-ort',
+  'varmegye',
 ] as const;
 
 /** Countries with content; one without bundles yet has an empty record. */
-export const DICTIONARY_LANGS = ['sv', 'ro'] as const;
+export const DICTIONARY_LANGS = ['sv', 'ro', 'hu'] as const;
 
 /** Raw bundle JSON per country and type; `./dictionaries.ts` validates it. */
 export const DICTIONARY_DATA: Readonly<
@@ -210,5 +242,35 @@ export const DICTIONARY_DATA: Readonly<
     vatten: ro_vatten,
     vaxt: ro_vaxt,
     yrke: ro_yrke,
+  },
+  hu: {
+    blomma: hu_blomma,
+    djur: hu_djur,
+    dryck: hu_dryck,
+    fagel: hu_fagel,
+    farg: hu_farg,
+    fisk: hu_fisk,
+    flicknamn: hu_flicknamn,
+    fordon: hu_fordon,
+    fornamn: hu_fornamn,
+    frukt: hu_frukt,
+    gronsak: hu_gronsak,
+    huvudstad: hu_huvudstad,
+    insekt: hu_insekt,
+    instrument: hu_instrument,
+    klader: hu_klader,
+    kroppsdel: hu_kroppsdel,
+    krydda: hu_krydda,
+    land: hu_land,
+    pojknamn: hu_pojknamn,
+    sport: hu_sport,
+    stad: hu_stad,
+    svamp: hu_svamp,
+    trad: hu_trad,
+    'ungersk-ort': hu_ungersk_ort,
+    varmegye: hu_varmegye,
+    vatten: hu_vatten,
+    vaxt: hu_vaxt,
+    yrke: hu_yrke,
   },
 };
