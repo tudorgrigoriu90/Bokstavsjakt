@@ -115,9 +115,15 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
   })),
 ];
 
-/** The credit a list from an outside source asks for (BJ-431: LDNOOBW cs, CC BY 4.0). */
+/**
+ * The credit a list from an outside source asks for: a hand-picked subset (BJ-431: LDNOOBW cs,
+ * CC BY 4.0) or a list built by a rule from Wiktionary (BJ-435: el, CC BY-SA 4.0).
+ */
 function profanityCredit(meta: BundleMeta): string {
-  return `Credit: ${[meta.source, meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(meta.licence)}. Changed: a subset of the terms, written in folded form.`;
+  const changed = (meta.url ?? '').includes('wiktionary.org')
+    ? 'terms selected by a rule and written in matching form'
+    : 'a subset of the terms, written in folded form';
+  return `Credit: ${[meta.source, meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(meta.licence)}. Changed: ${changed}.`;
 }
 
 /** Every licence entry the app's licence screen and `docs/LICENSES.md` show. */

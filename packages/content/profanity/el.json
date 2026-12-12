@@ -1,0 +1,2702 @@
+{
+  "lang": "el",
+  "meta": {
+    "source": "Greek Wiktionary contributors, categories \"Χυδαιολογίες\" and \"Υβριστικοί όροι\" (selected terms, packages/content/profanity/el.json); English list as for Sweden",
+    "licence": "CC-BY-SA-4.0",
+    "url": "https://el.wiktionary.org",
+    "retrieved": "2026-12-11",
+    "count": 672
+  },
+  "policy": "Built by the rule in pipeline/src/profanity.ts from the Greek Wiktionary categories Χυδαιολογίες and Υβριστικοί όροι (with their dialect sub-categories): single words only, whole-word matches; a word that is also an entry of a Greek dictionary (an animal, a place) is left out so it stays a valid answer. Each term is written with and without accents and with ς or σ at the end (profanity skeletons keep them, OQ-203). Machine-selected: to be curated by a native speaker (OQ-234). The English list applies too.",
+  "terms": [
+    {
+      "term": "αγάμητος",
+      "mode": "word"
+    },
+    {
+      "term": "αγάμητοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθομουνης",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθομουνησ",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθομούνης",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθομούνησ",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθοψωλης",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθοψωλησ",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθοψώλης",
+      "mode": "word"
+    },
+    {
+      "term": "αγαθοψώλησ",
+      "mode": "word"
+    },
+    {
+      "term": "αγαμητος",
+      "mode": "word"
+    },
+    {
+      "term": "αγαμητοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αγιογδυτης",
+      "mode": "word"
+    },
+    {
+      "term": "αγιογδυτησ",
+      "mode": "word"
+    },
+    {
+      "term": "αγιογδύτης",
+      "mode": "word"
+    },
+    {
+      "term": "αγιογδύτησ",
+      "mode": "word"
+    },
+    {
+      "term": "αδερφάρα",
+      "mode": "word"
+    },
+    {
+      "term": "αδερφαρα",
+      "mode": "word"
+    },
+    {
+      "term": "ακαβάλητος",
+      "mode": "word"
+    },
+    {
+      "term": "ακαβάλητοσ",
+      "mode": "word"
+    },
+    {
+      "term": "ακαβαλητος",
+      "mode": "word"
+    },
+    {
+      "term": "ακαβαλητοσ",
+      "mode": "word"
+    },
+    {
+      "term": "ακαλαφάτιστος",
+      "mode": "word"
+    },
+    {
+      "term": "ακαλαφάτιστοσ",
+      "mode": "word"
+    },
+    {
+      "term": "ακαλαφατιστος",
+      "mode": "word"
+    },
+    {
+      "term": "ακαλαφατιστοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αλλαξοκωλιά",
+      "mode": "word"
+    },
+    {
+      "term": "αλλαξοκωλια",
+      "mode": "word"
+    },
+    {
+      "term": "αντίχριστος",
+      "mode": "word"
+    },
+    {
+      "term": "αντίχριστοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αντιχριστος",
+      "mode": "word"
+    },
+    {
+      "term": "αντιχριστοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αξιογάμητος",
+      "mode": "word"
+    },
+    {
+      "term": "αξιογάμητοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αξιογαμητος",
+      "mode": "word"
+    },
+    {
+      "term": "αξιογαμητοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αράπακλας",
+      "mode": "word"
+    },
+    {
+      "term": "αράπακλασ",
+      "mode": "word"
+    },
+    {
+      "term": "αραπακλας",
+      "mode": "word"
+    },
+    {
+      "term": "αραπακλασ",
+      "mode": "word"
+    },
+    {
+      "term": "αρχίδι",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδάτος",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδάτοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδατος",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδατοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδι",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδιά",
+      "mode": "word"
+    },
+    {
+      "term": "αρχιδια",
+      "mode": "word"
+    },
+    {
+      "term": "αρχικουμουνι",
+      "mode": "word"
+    },
+    {
+      "term": "αρχικουμούνι",
+      "mode": "word"
+    },
+    {
+      "term": "αχρείος",
+      "mode": "word"
+    },
+    {
+      "term": "αχρείοσ",
+      "mode": "word"
+    },
+    {
+      "term": "αχρειος",
+      "mode": "word"
+    },
+    {
+      "term": "αχρειοσ",
+      "mode": "word"
+    },
+    {
+      "term": "βιάσου",
+      "mode": "word"
+    },
+    {
+      "term": "βιασου",
+      "mode": "word"
+    },
+    {
+      "term": "βλήμα",
+      "mode": "word"
+    },
+    {
+      "term": "βλημα",
+      "mode": "word"
+    },
+    {
+      "term": "βουλωνω",
+      "mode": "word"
+    },
+    {
+      "term": "βουλώνω",
+      "mode": "word"
+    },
+    {
+      "term": "βρομοθήλυκο",
+      "mode": "word"
+    },
+    {
+      "term": "βρομοθηλυκο",
+      "mode": "word"
+    },
+    {
+      "term": "βρωμοθήλυκο",
+      "mode": "word"
+    },
+    {
+      "term": "βρωμοθηλυκο",
+      "mode": "word"
+    },
+    {
+      "term": "βυζοτράβηγμα",
+      "mode": "word"
+    },
+    {
+      "term": "βυζοτραβηγμα",
+      "mode": "word"
+    },
+    {
+      "term": "γάμημα",
+      "mode": "word"
+    },
+    {
+      "term": "γαιδουρογαιδαρος",
+      "mode": "word"
+    },
+    {
+      "term": "γαιδουρογαιδαροσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαιδουρομουλαρα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμάω",
+      "mode": "word"
+    },
+    {
+      "term": "γαμίδι",
+      "mode": "word"
+    },
+    {
+      "term": "γαμίκος",
+      "mode": "word"
+    },
+    {
+      "term": "γαμίκοσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμίκουλας",
+      "mode": "word"
+    },
+    {
+      "term": "γαμίκουλασ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμαω",
+      "mode": "word"
+    },
+    {
+      "term": "γαμημένος",
+      "mode": "word"
+    },
+    {
+      "term": "γαμημένοσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμημα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμημενος",
+      "mode": "word"
+    },
+    {
+      "term": "γαμημενοσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμησιάτικα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμησιατικα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιάς",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιάσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιέμαι",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιας",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιασ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιδι",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιεμαι",
+      "mode": "word"
+    },
+    {
+      "term": "γαμικος",
+      "mode": "word"
+    },
+    {
+      "term": "γαμικοσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμικουλας",
+      "mode": "word"
+    },
+    {
+      "term": "γαμικουλασ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιολα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιολης",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιολησ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμισιάτικα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμισιατικα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιόλα",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιόλης",
+      "mode": "word"
+    },
+    {
+      "term": "γαμιόλησ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμοσταυρος",
+      "mode": "word"
+    },
+    {
+      "term": "γαμοσταυροσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμω",
+      "mode": "word"
+    },
+    {
+      "term": "γαμωτο",
+      "mode": "word"
+    },
+    {
+      "term": "γαμόσταυρος",
+      "mode": "word"
+    },
+    {
+      "term": "γαμόσταυροσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμώ",
+      "mode": "word"
+    },
+    {
+      "term": "γαμώτο",
+      "mode": "word"
+    },
+    {
+      "term": "γαϊδουρογάιδαρος",
+      "mode": "word"
+    },
+    {
+      "term": "γαϊδουρογάιδαροσ",
+      "mode": "word"
+    },
+    {
+      "term": "γαϊδουρομουλάρα",
+      "mode": "word"
+    },
+    {
+      "term": "γελάδι",
+      "mode": "word"
+    },
+    {
+      "term": "γελαδι",
+      "mode": "word"
+    },
+    {
+      "term": "γερμαναράς",
+      "mode": "word"
+    },
+    {
+      "term": "γερμαναράσ",
+      "mode": "word"
+    },
+    {
+      "term": "γερμαναρας",
+      "mode": "word"
+    },
+    {
+      "term": "γερμαναρασ",
+      "mode": "word"
+    },
+    {
+      "term": "γερομπισμπίκης",
+      "mode": "word"
+    },
+    {
+      "term": "γερομπισμπίκησ",
+      "mode": "word"
+    },
+    {
+      "term": "γερομπισμπικης",
+      "mode": "word"
+    },
+    {
+      "term": "γερομπισμπικησ",
+      "mode": "word"
+    },
+    {
+      "term": "γκαβά",
+      "mode": "word"
+    },
+    {
+      "term": "γκαβα",
+      "mode": "word"
+    },
+    {
+      "term": "γκαβομάρα",
+      "mode": "word"
+    },
+    {
+      "term": "γκαβομαρα",
+      "mode": "word"
+    },
+    {
+      "term": "γκαβωμάρα",
+      "mode": "word"
+    },
+    {
+      "term": "γκαβωμαρα",
+      "mode": "word"
+    },
+    {
+      "term": "γκογκοβια",
+      "mode": "word"
+    },
+    {
+      "term": "γκογκοφια",
+      "mode": "word"
+    },
+    {
+      "term": "γκογκόβια",
+      "mode": "word"
+    },
+    {
+      "term": "γκογκόφια",
+      "mode": "word"
+    },
+    {
+      "term": "γλειφιτζουρι",
+      "mode": "word"
+    },
+    {
+      "term": "γλειφιτζούρι",
+      "mode": "word"
+    },
+    {
+      "term": "γλειφομουνι",
+      "mode": "word"
+    },
+    {
+      "term": "γλειφομούνι",
+      "mode": "word"
+    },
+    {
+      "term": "γραικυλος",
+      "mode": "word"
+    },
+    {
+      "term": "γραικυλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "γραικύλος",
+      "mode": "word"
+    },
+    {
+      "term": "γραικύλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "ζμπουτσαμ",
+      "mode": "word"
+    },
+    {
+      "term": "ζμπούτσαμ",
+      "mode": "word"
+    },
+    {
+      "term": "θεοπελλος",
+      "mode": "word"
+    },
+    {
+      "term": "θεοπελλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "θεόπελλος",
+      "mode": "word"
+    },
+    {
+      "term": "θεόπελλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "θρασίμι",
+      "mode": "word"
+    },
+    {
+      "term": "θρασιμι",
+      "mode": "word"
+    },
+    {
+      "term": "κάθαρμα",
+      "mode": "word"
+    },
+    {
+      "term": "καθίκης",
+      "mode": "word"
+    },
+    {
+      "term": "καθίκησ",
+      "mode": "word"
+    },
+    {
+      "term": "καθαρμα",
+      "mode": "word"
+    },
+    {
+      "term": "καθικης",
+      "mode": "word"
+    },
+    {
+      "term": "καθικησ",
+      "mode": "word"
+    },
+    {
+      "term": "καθοίκι",
+      "mode": "word"
+    },
+    {
+      "term": "καθοικι",
+      "mode": "word"
+    },
+    {
+      "term": "κακογαμημένος",
+      "mode": "word"
+    },
+    {
+      "term": "κακογαμημένοσ",
+      "mode": "word"
+    },
+    {
+      "term": "κακογαμημενος",
+      "mode": "word"
+    },
+    {
+      "term": "κακογαμημενοσ",
+      "mode": "word"
+    },
+    {
+      "term": "καλαφατίζω",
+      "mode": "word"
+    },
+    {
+      "term": "καλαφατιζω",
+      "mode": "word"
+    },
+    {
+      "term": "κανάγιας",
+      "mode": "word"
+    },
+    {
+      "term": "κανάγιασ",
+      "mode": "word"
+    },
+    {
+      "term": "καναγιας",
+      "mode": "word"
+    },
+    {
+      "term": "καναγιασ",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτάνα",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτανάρα",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτανα",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουταναρα",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτανος",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτανοσ",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτσακλάρα",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτσακλαρα",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτσαριο",
+      "mode": "word"
+    },
+    {
+      "term": "καραπουτσαριό",
+      "mode": "word"
+    },
+    {
+      "term": "καραπούτανος",
+      "mode": "word"
+    },
+    {
+      "term": "καραπούτανοσ",
+      "mode": "word"
+    },
+    {
+      "term": "καριολα",
+      "mode": "word"
+    },
+    {
+      "term": "καριολης",
+      "mode": "word"
+    },
+    {
+      "term": "καριολησ",
+      "mode": "word"
+    },
+    {
+      "term": "καριόλα",
+      "mode": "word"
+    },
+    {
+      "term": "καριόλης",
+      "mode": "word"
+    },
+    {
+      "term": "καριόλησ",
+      "mode": "word"
+    },
+    {
+      "term": "καυλί",
+      "mode": "word"
+    },
+    {
+      "term": "καυλίτσα",
+      "mode": "word"
+    },
+    {
+      "term": "καυλα",
+      "mode": "word"
+    },
+    {
+      "term": "καυλαντίζω",
+      "mode": "word"
+    },
+    {
+      "term": "καυλαντιζω",
+      "mode": "word"
+    },
+    {
+      "term": "καυλι",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιάρης",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιάρησ",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιαρης",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιαρησ",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιτζέκι",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιτζεκι",
+      "mode": "word"
+    },
+    {
+      "term": "καυλιτσα",
+      "mode": "word"
+    },
+    {
+      "term": "καύλα",
+      "mode": "word"
+    },
+    {
+      "term": "κερατάς",
+      "mode": "word"
+    },
+    {
+      "term": "κερατάσ",
+      "mode": "word"
+    },
+    {
+      "term": "κερατας",
+      "mode": "word"
+    },
+    {
+      "term": "κερατασ",
+      "mode": "word"
+    },
+    {
+      "term": "κερατιάτικα",
+      "mode": "word"
+    },
+    {
+      "term": "κερατιατικα",
+      "mode": "word"
+    },
+    {
+      "term": "κλαψομουνης",
+      "mode": "word"
+    },
+    {
+      "term": "κλαψομουνησ",
+      "mode": "word"
+    },
+    {
+      "term": "κλαψομούνης",
+      "mode": "word"
+    },
+    {
+      "term": "κλαψομούνησ",
+      "mode": "word"
+    },
+    {
+      "term": "κοκοβια",
+      "mode": "word"
+    },
+    {
+      "term": "κοκοφια",
+      "mode": "word"
+    },
+    {
+      "term": "κοκόβια",
+      "mode": "word"
+    },
+    {
+      "term": "κοκόφια",
+      "mode": "word"
+    },
+    {
+      "term": "κομμουνι",
+      "mode": "word"
+    },
+    {
+      "term": "κομμούνι",
+      "mode": "word"
+    },
+    {
+      "term": "κοπρίτης",
+      "mode": "word"
+    },
+    {
+      "term": "κοπρίτησ",
+      "mode": "word"
+    },
+    {
+      "term": "κοπριτης",
+      "mode": "word"
+    },
+    {
+      "term": "κοπριτησ",
+      "mode": "word"
+    },
+    {
+      "term": "κοπριτοσκυλο",
+      "mode": "word"
+    },
+    {
+      "term": "κοπριτόσκυλο",
+      "mode": "word"
+    },
+    {
+      "term": "κοπροσκυλο",
+      "mode": "word"
+    },
+    {
+      "term": "κοπρόσκυλο",
+      "mode": "word"
+    },
+    {
+      "term": "κουλο",
+      "mode": "word"
+    },
+    {
+      "term": "κουλό",
+      "mode": "word"
+    },
+    {
+      "term": "κουράδα",
+      "mode": "word"
+    },
+    {
+      "term": "κουράδας",
+      "mode": "word"
+    },
+    {
+      "term": "κουράδασ",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδα",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδας",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδασ",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδομαγκας",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδομαγκασ",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδομηχανή",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδομηχανη",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδόμαγκας",
+      "mode": "word"
+    },
+    {
+      "term": "κουραδόμαγκασ",
+      "mode": "word"
+    },
+    {
+      "term": "κουρβα",
+      "mode": "word"
+    },
+    {
+      "term": "κουφάλα",
+      "mode": "word"
+    },
+    {
+      "term": "κουφαλα",
+      "mode": "word"
+    },
+    {
+      "term": "κούρβα",
+      "mode": "word"
+    },
+    {
+      "term": "κρεατοβεργα",
+      "mode": "word"
+    },
+    {
+      "term": "κρεατόβεργα",
+      "mode": "word"
+    },
+    {
+      "term": "κτήνος",
+      "mode": "word"
+    },
+    {
+      "term": "κτήνοσ",
+      "mode": "word"
+    },
+    {
+      "term": "κτηνος",
+      "mode": "word"
+    },
+    {
+      "term": "κτηνοσ",
+      "mode": "word"
+    },
+    {
+      "term": "κωλάδικο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλαδικο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοβάρδουλα",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοβαρδουλα",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογερος",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογλείφτης",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογλείφτησ",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογλειφτης",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογλειφτησ",
+      "mode": "word"
+    },
+    {
+      "term": "κωλογρια",
+      "mode": "word"
+    },
+    {
+      "term": "κωλομουνο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοπαιδο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοπραμα",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοσφουγγι",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοσφούγγι",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοτρυπίδα",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοτρυπιδα",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοχαρτο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλοχερο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόγερος",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόγεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόγρια",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόμουνο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόπαιδο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόπραμα",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόχαρτο",
+      "mode": "word"
+    },
+    {
+      "term": "κωλόχερο",
+      "mode": "word"
+    },
+    {
+      "term": "λακαμάς",
+      "mode": "word"
+    },
+    {
+      "term": "λακαμάσ",
+      "mode": "word"
+    },
+    {
+      "term": "λακαμας",
+      "mode": "word"
+    },
+    {
+      "term": "λακαμασ",
+      "mode": "word"
+    },
+    {
+      "term": "λουλα",
+      "mode": "word"
+    },
+    {
+      "term": "λουμπίνα",
+      "mode": "word"
+    },
+    {
+      "term": "λουμπινα",
+      "mode": "word"
+    },
+    {
+      "term": "λούλα",
+      "mode": "word"
+    },
+    {
+      "term": "μακάκας",
+      "mode": "word"
+    },
+    {
+      "term": "μακάκασ",
+      "mode": "word"
+    },
+    {
+      "term": "μακακας",
+      "mode": "word"
+    },
+    {
+      "term": "μακακασ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλάκας",
+      "mode": "word"
+    },
+    {
+      "term": "μαλάκασ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλάκω",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακας",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακασ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακισμένος",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακισμένοσ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακισμενος",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακισμενοσ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακιστήρι",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακιστηρι",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακοπίτουρας",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακοπίτουρασ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακοπιτουρας",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακοπιτουρασ",
+      "mode": "word"
+    },
+    {
+      "term": "μαλακω",
+      "mode": "word"
+    },
+    {
+      "term": "μανιά",
+      "mode": "word"
+    },
+    {
+      "term": "μανια",
+      "mode": "word"
+    },
+    {
+      "term": "μονορχις",
+      "mode": "word"
+    },
+    {
+      "term": "μονορχισ",
+      "mode": "word"
+    },
+    {
+      "term": "μουλαρίτσα",
+      "mode": "word"
+    },
+    {
+      "term": "μουλαριτσα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνάκι",
+      "mode": "word"
+    },
+    {
+      "term": "μουνάκιας",
+      "mode": "word"
+    },
+    {
+      "term": "μουνάκιασ",
+      "mode": "word"
+    },
+    {
+      "term": "μουνάρα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνής",
+      "mode": "word"
+    },
+    {
+      "term": "μουνήσ",
+      "mode": "word"
+    },
+    {
+      "term": "μουνί",
+      "mode": "word"
+    },
+    {
+      "term": "μουνίτσα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνακι",
+      "mode": "word"
+    },
+    {
+      "term": "μουνακιας",
+      "mode": "word"
+    },
+    {
+      "term": "μουνακιασ",
+      "mode": "word"
+    },
+    {
+      "term": "μουναρα",
+      "mode": "word"
+    },
+    {
+      "term": "μουναρος",
+      "mode": "word"
+    },
+    {
+      "term": "μουναροσ",
+      "mode": "word"
+    },
+    {
+      "term": "μουνης",
+      "mode": "word"
+    },
+    {
+      "term": "μουνησ",
+      "mode": "word"
+    },
+    {
+      "term": "μουνι",
+      "mode": "word"
+    },
+    {
+      "term": "μουνιτσα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοδουλος",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοδουλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοθυελλα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοθύελλα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοπανο",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοπλυμα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοσκυλο",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοτριχα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοτρυπα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοχειλο",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοχυσιμο",
+      "mode": "word"
+    },
+    {
+      "term": "μουνοχύσιμο",
+      "mode": "word"
+    },
+    {
+      "term": "μουντζα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνόδουλος",
+      "mode": "word"
+    },
+    {
+      "term": "μουνόδουλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "μουνόπανο",
+      "mode": "word"
+    },
+    {
+      "term": "μουνόπλυμα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνόσκυλο",
+      "mode": "word"
+    },
+    {
+      "term": "μουνότριχα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνότρυπα",
+      "mode": "word"
+    },
+    {
+      "term": "μουνόχειλο",
+      "mode": "word"
+    },
+    {
+      "term": "μούναρος",
+      "mode": "word"
+    },
+    {
+      "term": "μούναροσ",
+      "mode": "word"
+    },
+    {
+      "term": "μούντζα",
+      "mode": "word"
+    },
+    {
+      "term": "μπάτσος",
+      "mode": "word"
+    },
+    {
+      "term": "μπάτσοσ",
+      "mode": "word"
+    },
+    {
+      "term": "μπαγάσας",
+      "mode": "word"
+    },
+    {
+      "term": "μπαγάσασ",
+      "mode": "word"
+    },
+    {
+      "term": "μπαγασας",
+      "mode": "word"
+    },
+    {
+      "term": "μπαγασασ",
+      "mode": "word"
+    },
+    {
+      "term": "μπατσαρία",
+      "mode": "word"
+    },
+    {
+      "term": "μπατσαρια",
+      "mode": "word"
+    },
+    {
+      "term": "μπατσος",
+      "mode": "word"
+    },
+    {
+      "term": "μπατσοσ",
+      "mode": "word"
+    },
+    {
+      "term": "μπινές",
+      "mode": "word"
+    },
+    {
+      "term": "μπινέσ",
+      "mode": "word"
+    },
+    {
+      "term": "μπινες",
+      "mode": "word"
+    },
+    {
+      "term": "μπινεσ",
+      "mode": "word"
+    },
+    {
+      "term": "μπινιά",
+      "mode": "word"
+    },
+    {
+      "term": "μπινια",
+      "mode": "word"
+    },
+    {
+      "term": "μπισμπίκης",
+      "mode": "word"
+    },
+    {
+      "term": "μπισμπίκησ",
+      "mode": "word"
+    },
+    {
+      "term": "μπισμπικης",
+      "mode": "word"
+    },
+    {
+      "term": "μπισμπικησ",
+      "mode": "word"
+    },
+    {
+      "term": "μπουχέσας",
+      "mode": "word"
+    },
+    {
+      "term": "μπουχέσασ",
+      "mode": "word"
+    },
+    {
+      "term": "μπουχεσας",
+      "mode": "word"
+    },
+    {
+      "term": "μπουχεσασ",
+      "mode": "word"
+    },
+    {
+      "term": "μόνορχις",
+      "mode": "word"
+    },
+    {
+      "term": "μόνορχισ",
+      "mode": "word"
+    },
+    {
+      "term": "ξέκωλο",
+      "mode": "word"
+    },
+    {
+      "term": "ξέχεσμα",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκουμπισμα",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκούμπισμα",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλιάρα",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλιάρης",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλιάρησ",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλιαρα",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλιαρης",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλιαρησ",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλο",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλωνω",
+      "mode": "word"
+    },
+    {
+      "term": "ξεκωλώνω",
+      "mode": "word"
+    },
+    {
+      "term": "ξεστραβωνω",
+      "mode": "word"
+    },
+    {
+      "term": "ξεστραβώνω",
+      "mode": "word"
+    },
+    {
+      "term": "ξεχεσμα",
+      "mode": "word"
+    },
+    {
+      "term": "ορθοδρομία",
+      "mode": "word"
+    },
+    {
+      "term": "ορθοδρομια",
+      "mode": "word"
+    },
+    {
+      "term": "ουμπαλο",
+      "mode": "word"
+    },
+    {
+      "term": "ούμπαλο",
+      "mode": "word"
+    },
+    {
+      "term": "παλιογρια",
+      "mode": "word"
+    },
+    {
+      "term": "παλιομαλάκας",
+      "mode": "word"
+    },
+    {
+      "term": "παλιομαλάκασ",
+      "mode": "word"
+    },
+    {
+      "term": "παλιομαλακας",
+      "mode": "word"
+    },
+    {
+      "term": "παλιομαλακασ",
+      "mode": "word"
+    },
+    {
+      "term": "παλιοπουστας",
+      "mode": "word"
+    },
+    {
+      "term": "παλιοπουστασ",
+      "mode": "word"
+    },
+    {
+      "term": "παλιορουφιάνος",
+      "mode": "word"
+    },
+    {
+      "term": "παλιορουφιάνοσ",
+      "mode": "word"
+    },
+    {
+      "term": "παλιορουφιανος",
+      "mode": "word"
+    },
+    {
+      "term": "παλιορουφιανοσ",
+      "mode": "word"
+    },
+    {
+      "term": "παλιόγρια",
+      "mode": "word"
+    },
+    {
+      "term": "παλιόπουστας",
+      "mode": "word"
+    },
+    {
+      "term": "παλιόπουστασ",
+      "mode": "word"
+    },
+    {
+      "term": "παπαριά",
+      "mode": "word"
+    },
+    {
+      "term": "παπαρια",
+      "mode": "word"
+    },
+    {
+      "term": "παραχέζω",
+      "mode": "word"
+    },
+    {
+      "term": "παραχεζω",
+      "mode": "word"
+    },
+    {
+      "term": "πατοκωλα",
+      "mode": "word"
+    },
+    {
+      "term": "πατσαβουρα",
+      "mode": "word"
+    },
+    {
+      "term": "πατσαβούρα",
+      "mode": "word"
+    },
+    {
+      "term": "πατσολα",
+      "mode": "word"
+    },
+    {
+      "term": "πατσόλα",
+      "mode": "word"
+    },
+    {
+      "term": "πατόκωλα",
+      "mode": "word"
+    },
+    {
+      "term": "πηδάω",
+      "mode": "word"
+    },
+    {
+      "term": "πηδαω",
+      "mode": "word"
+    },
+    {
+      "term": "πηδιέμαι",
+      "mode": "word"
+    },
+    {
+      "term": "πηδιεμαι",
+      "mode": "word"
+    },
+    {
+      "term": "πηδιολα",
+      "mode": "word"
+    },
+    {
+      "term": "πηδιόλα",
+      "mode": "word"
+    },
+    {
+      "term": "πιπέτο",
+      "mode": "word"
+    },
+    {
+      "term": "πιπατζου",
+      "mode": "word"
+    },
+    {
+      "term": "πιπατζού",
+      "mode": "word"
+    },
+    {
+      "term": "πιπετο",
+      "mode": "word"
+    },
+    {
+      "term": "πιπωνω",
+      "mode": "word"
+    },
+    {
+      "term": "πιπώνω",
+      "mode": "word"
+    },
+    {
+      "term": "πισωγλέντης",
+      "mode": "word"
+    },
+    {
+      "term": "πισωγλέντησ",
+      "mode": "word"
+    },
+    {
+      "term": "πισωγλεντης",
+      "mode": "word"
+    },
+    {
+      "term": "πισωγλεντησ",
+      "mode": "word"
+    },
+    {
+      "term": "πλακομουνι",
+      "mode": "word"
+    },
+    {
+      "term": "πλακομούνι",
+      "mode": "word"
+    },
+    {
+      "term": "πορδοβουλωμα",
+      "mode": "word"
+    },
+    {
+      "term": "πορδοβούλωμα",
+      "mode": "word"
+    },
+    {
+      "term": "πορνογερος",
+      "mode": "word"
+    },
+    {
+      "term": "πορνογεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πορνόγερος",
+      "mode": "word"
+    },
+    {
+      "term": "πορνόγεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουλευω",
+      "mode": "word"
+    },
+    {
+      "term": "πουλεύω",
+      "mode": "word"
+    },
+    {
+      "term": "πουρος",
+      "mode": "word"
+    },
+    {
+      "term": "πουροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουρός",
+      "mode": "word"
+    },
+    {
+      "term": "πουρόσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταράς",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταράσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταρας",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταρασ",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταρδέλι",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταρδελι",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταρος",
+      "mode": "word"
+    },
+    {
+      "term": "πουσταροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουστογερος",
+      "mode": "word"
+    },
+    {
+      "term": "πουστογεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουστοκαλαμαράς",
+      "mode": "word"
+    },
+    {
+      "term": "πουστοκαλαμαράσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουστοκαλαμαρας",
+      "mode": "word"
+    },
+    {
+      "term": "πουστοκαλαμαρασ",
+      "mode": "word"
+    },
+    {
+      "term": "πουστρα",
+      "mode": "word"
+    },
+    {
+      "term": "πουστρονι",
+      "mode": "word"
+    },
+    {
+      "term": "πουστρόνι",
+      "mode": "word"
+    },
+    {
+      "term": "πουστόγερος",
+      "mode": "word"
+    },
+    {
+      "term": "πουστόγεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουταναριο",
+      "mode": "word"
+    },
+    {
+      "term": "πουταναριό",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσάρα",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσα",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσαράς",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσαράσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσαρα",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσαρας",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσαρασ",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσογλείφτης",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσογλείφτησ",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσογλειφτης",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσογλειφτησ",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσος",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσοσ",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσοτριχα",
+      "mode": "word"
+    },
+    {
+      "term": "πουτσότριχα",
+      "mode": "word"
+    },
+    {
+      "term": "πούσταρος",
+      "mode": "word"
+    },
+    {
+      "term": "πούσταροσ",
+      "mode": "word"
+    },
+    {
+      "term": "πούστρα",
+      "mode": "word"
+    },
+    {
+      "term": "πούτσα",
+      "mode": "word"
+    },
+    {
+      "term": "πούτσος",
+      "mode": "word"
+    },
+    {
+      "term": "πούτσοσ",
+      "mode": "word"
+    },
+    {
+      "term": "ριζάρχιδο",
+      "mode": "word"
+    },
+    {
+      "term": "ριζαρχιδο",
+      "mode": "word"
+    },
+    {
+      "term": "ρουφιάνος",
+      "mode": "word"
+    },
+    {
+      "term": "ρουφιάνοσ",
+      "mode": "word"
+    },
+    {
+      "term": "ρουφιανος",
+      "mode": "word"
+    },
+    {
+      "term": "ρουφιανοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σίχαμα",
+      "mode": "word"
+    },
+    {
+      "term": "σαβουρα",
+      "mode": "word"
+    },
+    {
+      "term": "σαβούρα",
+      "mode": "word"
+    },
+    {
+      "term": "σηκωμάρα",
+      "mode": "word"
+    },
+    {
+      "term": "σηκωμαρα",
+      "mode": "word"
+    },
+    {
+      "term": "σιχαμα",
+      "mode": "word"
+    },
+    {
+      "term": "σιχτίρ",
+      "mode": "word"
+    },
+    {
+      "term": "σιχτιρ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατά",
+      "mode": "word"
+    },
+    {
+      "term": "σκατάς",
+      "mode": "word"
+    },
+    {
+      "term": "σκατάσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατένιος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατένιοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατα",
+      "mode": "word"
+    },
+    {
+      "term": "σκατας",
+      "mode": "word"
+    },
+    {
+      "term": "σκατασ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατενιος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατενιοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατο",
+      "mode": "word"
+    },
+    {
+      "term": "σκατογερος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατογεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατογρια",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοκέφαλος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοκέφαλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοκεφαλος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοκεφαλοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοστομα",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοφατσα",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοψυχος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατοψυχοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατωνω",
+      "mode": "word"
+    },
+    {
+      "term": "σκατό",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόγερος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόγεροσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόγρια",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόστομα",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόφατσα",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόψυχος",
+      "mode": "word"
+    },
+    {
+      "term": "σκατόψυχοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σκατώνω",
+      "mode": "word"
+    },
+    {
+      "term": "σκροφα",
+      "mode": "word"
+    },
+    {
+      "term": "σκρόφα",
+      "mode": "word"
+    },
+    {
+      "term": "σκυλομουρα",
+      "mode": "word"
+    },
+    {
+      "term": "σκυλομουρης",
+      "mode": "word"
+    },
+    {
+      "term": "σκυλομουρησ",
+      "mode": "word"
+    },
+    {
+      "term": "σκυλομούρα",
+      "mode": "word"
+    },
+    {
+      "term": "σκυλομούρης",
+      "mode": "word"
+    },
+    {
+      "term": "σκυλομούρησ",
+      "mode": "word"
+    },
+    {
+      "term": "σουργελο",
+      "mode": "word"
+    },
+    {
+      "term": "σούργελο",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχίδας",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχίδασ",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχίδικος",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχίδικοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχίδω",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχιδας",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχιδασ",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχιδικος",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχιδικοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σπασαρχιδω",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδισμος",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδισμοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδισμός",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδισμόσ",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδιστής",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδιστήσ",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδιστης",
+      "mode": "word"
+    },
+    {
+      "term": "σταρχιδιστησ",
+      "mode": "word"
+    },
+    {
+      "term": "σταυρωτής",
+      "mode": "word"
+    },
+    {
+      "term": "σταυρωτήσ",
+      "mode": "word"
+    },
+    {
+      "term": "σταυρωτης",
+      "mode": "word"
+    },
+    {
+      "term": "σταυρωτησ",
+      "mode": "word"
+    },
+    {
+      "term": "στοματικο",
+      "mode": "word"
+    },
+    {
+      "term": "στοματικό",
+      "mode": "word"
+    },
+    {
+      "term": "στραβουλιακας",
+      "mode": "word"
+    },
+    {
+      "term": "στραβουλιακασ",
+      "mode": "word"
+    },
+    {
+      "term": "στραβούλιακας",
+      "mode": "word"
+    },
+    {
+      "term": "στραβούλιακασ",
+      "mode": "word"
+    },
+    {
+      "term": "σφογγοκωλάριος",
+      "mode": "word"
+    },
+    {
+      "term": "σφογγοκωλάριοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σφογγοκωλαριος",
+      "mode": "word"
+    },
+    {
+      "term": "σφογγοκωλαριοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σφουγγοκωλάριος",
+      "mode": "word"
+    },
+    {
+      "term": "σφουγγοκωλάριοσ",
+      "mode": "word"
+    },
+    {
+      "term": "σφουγγοκωλαριος",
+      "mode": "word"
+    },
+    {
+      "term": "σφουγγοκωλαριοσ",
+      "mode": "word"
+    },
+    {
+      "term": "τζοχανταραίος",
+      "mode": "word"
+    },
+    {
+      "term": "τζοχανταραίοσ",
+      "mode": "word"
+    },
+    {
+      "term": "τζοχανταραιος",
+      "mode": "word"
+    },
+    {
+      "term": "τζοχανταραιοσ",
+      "mode": "word"
+    },
+    {
+      "term": "τιποτένιος",
+      "mode": "word"
+    },
+    {
+      "term": "τιποτένιοσ",
+      "mode": "word"
+    },
+    {
+      "term": "τιποτενιος",
+      "mode": "word"
+    },
+    {
+      "term": "τιποτενιοσ",
+      "mode": "word"
+    },
+    {
+      "term": "τομάρι",
+      "mode": "word"
+    },
+    {
+      "term": "τομαρι",
+      "mode": "word"
+    },
+    {
+      "term": "τραβέλι",
+      "mode": "word"
+    },
+    {
+      "term": "τραβελι",
+      "mode": "word"
+    },
+    {
+      "term": "τραγογένης",
+      "mode": "word"
+    },
+    {
+      "term": "τραγογένησ",
+      "mode": "word"
+    },
+    {
+      "term": "τραγογενης",
+      "mode": "word"
+    },
+    {
+      "term": "τραγογενησ",
+      "mode": "word"
+    },
+    {
+      "term": "τραγοπαπας",
+      "mode": "word"
+    },
+    {
+      "term": "τραγοπαπασ",
+      "mode": "word"
+    },
+    {
+      "term": "τραγόπαπας",
+      "mode": "word"
+    },
+    {
+      "term": "τραγόπαπασ",
+      "mode": "word"
+    },
+    {
+      "term": "τσακίζομαι",
+      "mode": "word"
+    },
+    {
+      "term": "τσακιζομαι",
+      "mode": "word"
+    },
+    {
+      "term": "τσιμπουκοχειλο",
+      "mode": "word"
+    },
+    {
+      "term": "τσιμπουκόχειλο",
+      "mode": "word"
+    },
+    {
+      "term": "τσοκαρία",
+      "mode": "word"
+    },
+    {
+      "term": "τσοκαρια",
+      "mode": "word"
+    },
+    {
+      "term": "τσοκαρο",
+      "mode": "word"
+    },
+    {
+      "term": "τσόκαρο",
+      "mode": "word"
+    },
+    {
+      "term": "υποκείμενο",
+      "mode": "word"
+    },
+    {
+      "term": "υποκειμενο",
+      "mode": "word"
+    },
+    {
+      "term": "φακλάνα",
+      "mode": "word"
+    },
+    {
+      "term": "φακλανα",
+      "mode": "word"
+    },
+    {
+      "term": "φαρδομουνα",
+      "mode": "word"
+    },
+    {
+      "term": "φαρδομούνα",
+      "mode": "word"
+    },
+    {
+      "term": "φορμάρω",
+      "mode": "word"
+    },
+    {
+      "term": "φορμαρω",
+      "mode": "word"
+    },
+    {
+      "term": "φροκαλο",
+      "mode": "word"
+    },
+    {
+      "term": "φρόκαλο",
+      "mode": "word"
+    },
+    {
+      "term": "χάλιας",
+      "mode": "word"
+    },
+    {
+      "term": "χάλιασ",
+      "mode": "word"
+    },
+    {
+      "term": "χέζω",
+      "mode": "word"
+    },
+    {
+      "term": "χέσιμο",
+      "mode": "word"
+    },
+    {
+      "term": "χαζοπαιδο",
+      "mode": "word"
+    },
+    {
+      "term": "χαζόπαιδο",
+      "mode": "word"
+    },
+    {
+      "term": "χαιβανι",
+      "mode": "word"
+    },
+    {
+      "term": "χαλιας",
+      "mode": "word"
+    },
+    {
+      "term": "χαλιασ",
+      "mode": "word"
+    },
+    {
+      "term": "χαμουρα",
+      "mode": "word"
+    },
+    {
+      "term": "χαμούρα",
+      "mode": "word"
+    },
+    {
+      "term": "χαϊβάνι",
+      "mode": "word"
+    },
+    {
+      "term": "χεζω",
+      "mode": "word"
+    },
+    {
+      "term": "χεσιμο",
+      "mode": "word"
+    },
+    {
+      "term": "χιλιαναθεματισμένος",
+      "mode": "word"
+    },
+    {
+      "term": "χιλιαναθεματισμένοσ",
+      "mode": "word"
+    },
+    {
+      "term": "χιλιαναθεματισμενος",
+      "mode": "word"
+    },
+    {
+      "term": "χιλιαναθεματισμενοσ",
+      "mode": "word"
+    },
+    {
+      "term": "χυνω",
+      "mode": "word"
+    },
+    {
+      "term": "χυσι",
+      "mode": "word"
+    },
+    {
+      "term": "χύνω",
+      "mode": "word"
+    },
+    {
+      "term": "χύσι",
+      "mode": "word"
+    },
+    {
+      "term": "ψιλομαλάκας",
+      "mode": "word"
+    },
+    {
+      "term": "ψιλομαλάκασ",
+      "mode": "word"
+    },
+    {
+      "term": "ψιλομαλακας",
+      "mode": "word"
+    },
+    {
+      "term": "ψιλομαλακασ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλάρα",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλές",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλέσ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλή",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαράς",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαράσ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρα",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρας",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρασ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρπάχτρα",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρπάχτρας",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρπάχτρασ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρπαχτρα",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρπαχτρας",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλαρπαχτρασ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλες",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλεσ",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλη",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλου",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλοχυμα",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλού",
+      "mode": "word"
+    },
+    {
+      "term": "ψωλόχυμα",
+      "mode": "word"
+    }
+  ],
+  "allow": []
+}

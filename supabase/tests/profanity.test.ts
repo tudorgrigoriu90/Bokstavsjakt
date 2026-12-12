@@ -1,4 +1,4 @@
-import { buildProfanityExport } from '@bokstavsjakt/content';
+import { PROFANITY_LISTS, buildProfanityExport, containsProfanity } from '@bokstavsjakt/content';
 import vectors from '../../packages/content/test-vectors/profanity.json';
 import exported from '../../packages/content/data/profanity.json';
 import { openTestDb } from './helpers/testdb';
@@ -98,5 +98,37 @@ describe('profanity test vectors (shared with packages/content)', () => {
               bj.is_profane('futurist', 'ro') as futurist, bj.is_profane('Fittja', 'ro') as fittja`,
     );
     expect(r).toEqual({ ro: false, sv: true, futurist: false, fittja: false });
+  });
+
+  it('the Greek market flags Greek terms in capitals, with or without tonos, like content (BJ-435)', async () => {
+    const terms = PROFANITY_LISTS.el.terms.map((t) => t.term);
+    const sample = terms.filter((t) => /[άέήίόύώ]/u.test(t) && /ς$/u.test(t)).slice(0, 5);
+    expect(sample.length).toBeGreaterThan(0);
+    const inputs = sample.flatMap((t) => [
+      t,
+      t.toLocaleUpperCase('el-GR'),
+      `Ο ${t}!`,
+      t
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/gu, '')
+        .normalize('NFC'),
+    ]);
+    inputs.push('Καλημέρα Αθήνα', 'Βόλος', 'fuck');
+    for (const text of inputs) {
+      const [r] = await db.sql<{ el: boolean; sv: boolean }>(
+        'select bj.is_profane($1, $2) as el, bj.is_profane($1, $3) as sv',
+        [text, 'el', 'sv'],
+      );
+      expect({ text, ...r }).toEqual({
+        text,
+        el: containsProfanity(text, 'el'),
+        sv: containsProfanity(text, 'sv'),
+      });
+    }
+    const [m] = await db.sql<{ masked: string }>('select bj.mask_profanity($1, $2) as masked', [
+      `Γεια ${sample[0] as string} εσύ`,
+      'el',
+    ]);
+    expect(m?.masked).toBe('Γεια **** εσύ');
   });
 });

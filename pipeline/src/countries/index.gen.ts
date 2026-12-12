@@ -4,8 +4,9 @@ import { country as sv } from './sv';
 import { country as ro } from './ro';
 import { country as pl } from './pl';
 import { country as cs } from './cs';
+import { country as el } from './el';
 
 /** Countries the pipeline builds dictionaries for, in registry order. */
-export const BUNDLE_LANGS = ['sv', 'ro', 'pl', 'cs'] as const;
+export const BUNDLE_LANGS = ['sv', 'ro', 'pl', 'cs', 'el'] as const;
 
-export const PIPELINE_COUNTRIES = { sv, ro, pl, cs };
+export const PIPELINE_COUNTRIES = { sv, ro, pl, cs, el };

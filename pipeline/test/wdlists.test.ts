@@ -48,9 +48,14 @@ describe('recorded Wikidata lists (BJ-422)', () => {
       'Jezioro (stare) Wigry',
       'Wigry',
     ]);
-    // Each country's lists get its own words only (Romanian: "Lacul"; Czech: "Jezero").
+    // Only Romanian lists get the Romanian words; a country without words gets none. The same
+    // holds for the label script and the skipped prefixes (BJ-435).
     for (const list of WD_LISTS) {
-      expect(list.barePrefixes).toEqual(pipelineCountry(list.lang).barePrefixes ?? []);
+      const country = pipelineCountry(list.lang);
+      expect(list.barePrefixes).toEqual(country.barePrefixes ?? []);
+      if (list.lang === 'ro') expect(list.barePrefixes).toEqual(ro.barePrefixes);
+      expect(list.script).toBe(country.labelScript);
+      expect(list.skipPrefixes).toBe(country.skipPrefixes);
     }
     expect(WD_LISTS.find((l) => l.lang === 'ro')?.barePrefixes).toEqual(ro.barePrefixes);
     const [sv] = WD_LISTS as [WdList, ...WdList[]];

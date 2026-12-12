@@ -112,6 +112,32 @@ import cs_svamp from '../dictionaries/cs/svamp.json';
 import cs_vatten from '../dictionaries/cs/vatten.json';
 import cs_vaxt from '../dictionaries/cs/vaxt.json';
 import cs_yrke from '../dictionaries/cs/yrke.json';
+import el_blomma from '../dictionaries/el/blomma.json';
+import el_djur from '../dictionaries/el/djur.json';
+import el_dryck from '../dictionaries/el/dryck.json';
+import el_ellinikos_topos from '../dictionaries/el/ellinikos-topos.json';
+import el_fagel from '../dictionaries/el/fagel.json';
+import el_fagito from '../dictionaries/el/fagito.json';
+import el_farg from '../dictionaries/el/farg.json';
+import el_fisk from '../dictionaries/el/fisk.json';
+import el_fornamn from '../dictionaries/el/fornamn.json';
+import el_frukt from '../dictionaries/el/frukt.json';
+import el_gronsak from '../dictionaries/el/gronsak.json';
+import el_huvudstad from '../dictionaries/el/huvudstad.json';
+import el_insekt from '../dictionaries/el/insekt.json';
+import el_instrument from '../dictionaries/el/instrument.json';
+import el_klader from '../dictionaries/el/klader.json';
+import el_kroppsdel from '../dictionaries/el/kroppsdel.json';
+import el_krydda from '../dictionaries/el/krydda.json';
+import el_land from '../dictionaries/el/land.json';
+import el_nisi from '../dictionaries/el/nisi.json';
+import el_nomos from '../dictionaries/el/nomos.json';
+import el_sport from '../dictionaries/el/sport.json';
+import el_stad from '../dictionaries/el/stad.json';
+import el_trad from '../dictionaries/el/trad.json';
+import el_vatten from '../dictionaries/el/vatten.json';
+import el_vaxt from '../dictionaries/el/vaxt.json';
+import el_yrke from '../dictionaries/el/yrke.json';
 
 /** Every dictionary type that some country ships. */
 export const DICTIONARY_TYPES = [
@@ -163,6 +189,10 @@ export const DICTIONARY_TYPES = [
   'engelskt-kladesplagg',
   'rumansk-ort',
   'judet',
+  'ellinikos-topos',
+  'nomos',
+  'nisi',
+  'fagito',
   'ceske-hory',
   'cesky-ort',
   'kraj',
@@ -172,7 +202,7 @@ export const DICTIONARY_TYPES = [
 ] as const;
 
 /** Countries with content; one without bundles yet has an empty record. */
-export const DICTIONARY_LANGS = ['sv', 'ro', 'pl', 'cs'] as const;
+export const DICTIONARY_LANGS = ['sv', 'ro', 'pl', 'cs', 'el'] as const;
 
 /** Raw bundle JSON per country and type; `./dictionaries.ts` validates it. */
 export const DICTIONARY_DATA: Readonly<
@@ -300,5 +330,33 @@ export const DICTIONARY_DATA: Readonly<
     vatten: cs_vatten,
     vaxt: cs_vaxt,
     yrke: cs_yrke,
+  },
+  el: {
+    blomma: el_blomma,
+    djur: el_djur,
+    dryck: el_dryck,
+    'ellinikos-topos': el_ellinikos_topos,
+    fagel: el_fagel,
+    fagito: el_fagito,
+    farg: el_farg,
+    fisk: el_fisk,
+    fornamn: el_fornamn,
+    frukt: el_frukt,
+    gronsak: el_gronsak,
+    huvudstad: el_huvudstad,
+    insekt: el_insekt,
+    instrument: el_instrument,
+    klader: el_klader,
+    kroppsdel: el_kroppsdel,
+    krydda: el_krydda,
+    land: el_land,
+    nisi: el_nisi,
+    nomos: el_nomos,
+    sport: el_sport,
+    stad: el_stad,
+    trad: el_trad,
+    vatten: el_vatten,
+    vaxt: el_vaxt,
+    yrke: el_yrke,
   },
 };

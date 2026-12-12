@@ -5,10 +5,11 @@ import en from '../profanity/en.json';
 import ro from '../profanity/ro.json';
 import pl from '../profanity/pl.json';
 import cs from '../profanity/cs.json';
+import el from '../profanity/el.json';
 
 /** Languages that have a profanity list, in registry order. */
-export const PROFANITY_LIST_LANGS = ['sv', 'en', 'ro', 'pl', 'cs'] as const;
+export const PROFANITY_LIST_LANGS = ['sv', 'en', 'ro', 'pl', 'cs', 'el'] as const;
 
 /** The raw list files; `./profanity.ts` validates them. */
 export const PROFANITY_LIST_DATA: Readonly<Record<(typeof PROFANITY_LIST_LANGS)[number], unknown>> =
-  { sv, en, ro, pl, cs };
+  { sv, en, ro, pl, cs, el };
