@@ -89,24 +89,24 @@ export function retryAfterMs(value: string | null | undefined, now = Date.now())
 }
 
 /**
- * Runs a SPARQL query that selects `?label` and returns the labels. A busy endpoint (429), a
- * server error (5xx) or a network error is retried with back-off, waiting as long as
- * `Retry-After` asks; any other HTTP error (a bad query) fails at once.
+ * GETs `url` and returns its JSON. A busy server (429), a server error (5xx) or a network error is
+ * retried with back-off, waiting as long as `Retry-After` asks; any other HTTP error (a bad
+ * request) fails at once. The error names `name` (the endpoint).
  */
-export async function sparqlLabels(
-  endpoint: string,
-  query: string,
+export async function fetchJson(
+  url: string,
+  name: string,
+  headers: Record<string, string>,
   fetchImpl: FetchLike,
-  options: RetryOptions = {},
-): Promise<string[]> {
+  options: RetryOptions,
+): Promise<unknown> {
   const { attempts = 5, baseDelayMs = 2000, maxDelayMs = 120_000, sleep = wait } = options;
-  const url = `${endpoint}?format=json&query=${encodeURIComponent(query)}`;
   let failure = '';
   for (let attempt = 1; attempt <= attempts; attempt++) {
     let asked: number | null = null;
     try {
-      const res = await fetchImpl(url, { headers: SPARQL_HEADERS });
-      if (res.ok) return parseSparqlLabels(await res.json());
+      const res = await fetchImpl(url, { headers });
+      if (res.ok) return await res.json();
       failure = `HTTP ${res.status}`;
       if (res.status !== 429 && res.status < 500) break;
       asked = retryAfterMs(res.headers?.get('Retry-After'));
@@ -117,7 +117,20 @@ export async function sparqlLabels(
       await sleep(Math.min(maxDelayMs, asked ?? baseDelayMs * 2 ** (attempt - 1)));
     }
   }
-  throw new Error(`${endpoint}: ${failure}`);
+  throw new Error(`${name}: ${failure}`);
+}
+
+/**
+ * Runs a SPARQL query that selects `?label` and returns the labels, retried as `fetchJson` does.
+ */
+export async function sparqlLabels(
+  endpoint: string,
+  query: string,
+  fetchImpl: FetchLike,
+  options: RetryOptions = {},
+): Promise<string[]> {
+  const url = `${endpoint}?format=json&query=${encodeURIComponent(query)}`;
+  return parseSparqlLabels(await fetchJson(url, endpoint, SPARQL_HEADERS, fetchImpl, options));
 }
 
 export async function fetchWikidataLabels(

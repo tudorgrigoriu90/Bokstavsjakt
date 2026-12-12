@@ -46,6 +46,109 @@ export interface CountryWdList {
   readonly taxa?: boolean;
   /** The backlog story that added the list (default BJ-422). */
   readonly story?: string;
+  /**
+   * Also add the first word of multi-word labels when at least this many labels start with it and
+   * it is not a label itself: Polish species are "noun + epithet" ("Lew afrykański") and players
+   * write the noun ("Lew"). Off by default.
+   */
+  readonly headWords?: number;
+}
+
+/**
+ * How an imported file is read (`importers/`): one format per publisher file, with the choices
+ * a country makes as data. Nothing here names a country.
+ */
+export type ImportFormat =
+  /**
+   * dane.gov.pl PESEL first-name CSVs (`IMIĘ_PIERWSZE,PŁEĆ,LICZBA_WYSTĄPIEŃ`, upper case) → a counts
+   * table; names are title-cased in `locale`.
+   */
+  | {
+      readonly format: 'pesel-names';
+      readonly locale: string;
+      readonly minBearers: number;
+      readonly minLength: number;
+    }
+  /** GUS TERYT SIMC (localities) ZIP: names of the localities of the given kinds (`RM`). */
+  | { readonly format: 'teryt-simc'; readonly kinds: readonly string[] }
+  /** GUS TERYT TERC (territorial units) ZIP: names of the units of the given kind (`NAZWA_DOD`). */
+  | { readonly format: 'teryt-terc'; readonly kind: string }
+  /**
+   * An XLSX sheet (in a ZIP or alone), columns named by the header row: the names in the `names`
+   * columns (a cell may hold several, `;` or `,` separated) of the rows whose `kind` column is one
+   * of `kinds` (every row without `kind`).
+   */
+  | {
+      readonly format: 'xlsx-names';
+      readonly sheet: string;
+      readonly names: readonly string[];
+      readonly kind?: { readonly column: string; readonly kinds: readonly string[] };
+      readonly maxWords: number;
+    }
+  /** Text of the KSNG list of states (`pdftotext -layout`): state names or capitals. */
+  | { readonly format: 'ksng-text'; readonly part: 'states' | 'capitals' }
+  /** Text of a classification of occupations (`pdftotext -raw`): six-digit code + name lines. */
+  | { readonly format: 'occupation-codes-text'; readonly maxWords: number }
+  /** ESCO occupations (`esco` download): labels in one language, the BJ-420 rule. */
+  | {
+      readonly format: 'esco-occupations';
+      readonly language: string;
+      readonly maxWords: number;
+      readonly maxChars: number;
+    }
+  /**
+   * Links of one Wiktionary index page (`wiktionary` download). `words` drops links that are not
+   * members (the index's own head word, generic words); `adjectives: false` drops one-word
+   * adjectives and verbs.
+   */
+  | {
+      readonly format: 'wiktionary-index';
+      readonly page: string;
+      readonly words?: readonly string[];
+      readonly adjectives: boolean;
+      readonly maxWords: number;
+    };
+
+/** One file an import reads, from the download folder given to `import --from`. */
+export interface ImportFile {
+  /** File name in the download folder. */
+  readonly name: string;
+  /** Where the publisher offers it. */
+  readonly url: string;
+  /** What to do when a plain download is not enough (a form to submit, a converter to run). */
+  readonly how?: string;
+  /**
+   * The file is an API download that `import --fetch` makes itself: ESCO occupations of a
+   * language, or the links of Wiktionary index pages (every import that reads the file adds its
+   * page).
+   */
+  readonly api?:
+    | { readonly kind: 'esco'; readonly language: string }
+    | { readonly kind: 'wiktionary'; readonly site: string };
+}
+
+/**
+ * A seed list imported from files a publisher offers (BJ-427): the official registers and
+ * classifications of a country. `npm run import -w @bokstavsjakt/pipeline -- <code> --from <dir>`
+ * writes `seed/<code>/<list>.txt` (or `<list>.counts.tsv` for a counts table, which the `names`
+ * command turns into the list) and `<list>.meta.json`.
+ */
+export interface CountryImport {
+  readonly list: string;
+  /** What the list holds, for the header. */
+  readonly about: string;
+  /** The files it reads, in the order the format expects them. */
+  readonly files: readonly ImportFile[];
+  readonly read: ImportFormat;
+  /** Provenance written to `<list>.meta.json`: the publisher, the licence, the date of the files. */
+  readonly meta: {
+    readonly source: string;
+    readonly licence: LicenceId;
+    readonly url: string;
+    readonly retrieved: string;
+  };
+  /** The backlog story that added the list. */
+  readonly story: string;
 }
 
 /** The data a country's migrations load, besides the dictionaries. */
@@ -72,6 +175,8 @@ export interface PipelineCountry {
   readonly nameScript?: NameScript;
   /** Seed lists recorded from Wikidata. */
   readonly wdLists: readonly CountryWdList[];
+  /** Seed lists imported from publishers' files (official registers); none by default. */
+  readonly imports?: readonly CountryImport[];
   /** Instance-of classes whose labels the optional `fetch-wikidata` step adds to a dictionary. */
   readonly wikidataClasses: DictInputs;
   /**

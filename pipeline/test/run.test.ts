@@ -213,10 +213,12 @@ describe('shipped dictionaries', () => {
   });
 
   it('configures every dictionary type in some language, and what content ships', () => {
-    const all = new Set([...Object.keys(DICT_INPUTS.sv), ...Object.keys(DICT_INPUTS.ro)]);
+    // Every country with bundles (BJ-425), so a new country's types count too.
+    const all = new Set(BUNDLE_LANGS.flatMap((lang) => Object.keys(DICT_INPUTS[lang])));
     expect([...all].sort()).toEqual([...DICTIONARY_TYPES].sort());
-    expect(Object.keys(DICT_INPUTS.sv).sort()).toEqual(dictionaryTypes('sv').sort());
-    expect(Object.keys(DICT_INPUTS.ro).sort()).toEqual(dictionaryTypes('ro').sort());
+    for (const lang of BUNDLE_LANGS) {
+      expect(Object.keys(DICT_INPUTS[lang]).sort()).toEqual(dictionaryTypes(lang).sort());
+    }
   });
 
   it('builds one language from its configured inputs by default', () => {

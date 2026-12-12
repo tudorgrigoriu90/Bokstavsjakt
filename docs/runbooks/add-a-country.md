@@ -129,6 +129,14 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
    `npm run names -w @bokstavsjakt/pipeline -- <code>`. The runner retries a busy endpoint with
    back-off and falls back to the other endpoint (OQ-208); the endpoint that answered is in the
    list's header and `.meta.json`. Commit the `.txt`, `.meta.json` and `.counts.tsv` files.
+   - Lists read from a publisher's files (a register's CSV or ZIP, an XLSX sheet, a PDF as text,
+     ESCO, a Wiktionary index) are `imports` of the module: the files, their URLs, the reading
+     rule (`read`, see `ImportFormat` in `pipeline/src/country.ts`) and the `meta`. Download the
+     files into one folder outside the repo and run
+     `npm run import -w @bokstavsjakt/pipeline -- <code> --from <folder> [--fetch]` (`--fetch`
+     downloads the ESCO and Wiktionary files itself). A name list from a register is imported as
+     `<list>.counts.tsv` and then made by `npm run names`. The README lists the files (BJ-427).
+   - `pipeline/test/names.test.ts` lists every country's name lists: add yours there.
 5. The content module `packages/content/src/<code>/index.ts` exporting `content: CountryContent`
    (`packages/content/src/country.ts`). In this story a stub is enough: `categories: []`,
    `themeNames: {}`, `seasons: []`, `packs: []`, `clubDrops: []`, `schoolPacks: []`,

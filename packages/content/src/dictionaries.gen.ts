@@ -72,6 +72,28 @@ import ro_trad from '../dictionaries/ro/trad.json';
 import ro_vatten from '../dictionaries/ro/vatten.json';
 import ro_vaxt from '../dictionaries/ro/vaxt.json';
 import ro_yrke from '../dictionaries/ro/yrke.json';
+import pl_djur from '../dictionaries/pl/djur.json';
+import pl_dryck from '../dictionaries/pl/dryck.json';
+import pl_fagel from '../dictionaries/pl/fagel.json';
+import pl_farg from '../dictionaries/pl/farg.json';
+import pl_fisk from '../dictionaries/pl/fisk.json';
+import pl_fornamn from '../dictionaries/pl/fornamn.json';
+import pl_frukt from '../dictionaries/pl/frukt.json';
+import pl_gronsak from '../dictionaries/pl/gronsak.json';
+import pl_huvudstad from '../dictionaries/pl/huvudstad.json';
+import pl_insekt from '../dictionaries/pl/insekt.json';
+import pl_instrument from '../dictionaries/pl/instrument.json';
+import pl_klader from '../dictionaries/pl/klader.json';
+import pl_kroppsdel from '../dictionaries/pl/kroppsdel.json';
+import pl_land from '../dictionaries/pl/land.json';
+import pl_polsk_ort from '../dictionaries/pl/polsk-ort.json';
+import pl_rzeka from '../dictionaries/pl/rzeka.json';
+import pl_sport from '../dictionaries/pl/sport.json';
+import pl_stad from '../dictionaries/pl/stad.json';
+import pl_svamp from '../dictionaries/pl/svamp.json';
+import pl_vaxt from '../dictionaries/pl/vaxt.json';
+import pl_wojewodztwo from '../dictionaries/pl/wojewodztwo.json';
+import pl_yrke from '../dictionaries/pl/yrke.json';
 
 /** Every dictionary type that some country ships. */
 export const DICTIONARY_TYPES = [
@@ -123,10 +145,13 @@ export const DICTIONARY_TYPES = [
   'engelskt-kladesplagg',
   'rumansk-ort',
   'judet',
+  'polsk-ort',
+  'rzeka',
+  'wojewodztwo',
 ] as const;
 
 /** Countries with content; one without bundles yet has an empty record. */
-export const DICTIONARY_LANGS = ['sv', 'ro'] as const;
+export const DICTIONARY_LANGS = ['sv', 'ro', 'pl'] as const;
 
 /** Raw bundle JSON per country and type; `./dictionaries.ts` validates it. */
 export const DICTIONARY_DATA: Readonly<
@@ -210,5 +235,29 @@ export const DICTIONARY_DATA: Readonly<
     vatten: ro_vatten,
     vaxt: ro_vaxt,
     yrke: ro_yrke,
+  },
+  pl: {
+    djur: pl_djur,
+    dryck: pl_dryck,
+    fagel: pl_fagel,
+    farg: pl_farg,
+    fisk: pl_fisk,
+    fornamn: pl_fornamn,
+    frukt: pl_frukt,
+    gronsak: pl_gronsak,
+    huvudstad: pl_huvudstad,
+    insekt: pl_insekt,
+    instrument: pl_instrument,
+    klader: pl_klader,
+    kroppsdel: pl_kroppsdel,
+    land: pl_land,
+    'polsk-ort': pl_polsk_ort,
+    rzeka: pl_rzeka,
+    sport: pl_sport,
+    stad: pl_stad,
+    svamp: pl_svamp,
+    vaxt: pl_vaxt,
+    wojewodztwo: pl_wojewodztwo,
+    yrke: pl_yrke,
   },
 };
