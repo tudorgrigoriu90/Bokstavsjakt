@@ -78,6 +78,8 @@ export const pl: Dictionary = {
     skipA11y: 'Zacznij pisać',
   },
   answering: {
+    nextField: 'Następne pole',
+    nextFieldHint: 'Przechodzi do następnego pustego pola',
     round: 'Runda {number}/{total}',
     filled: 'Wypełnione: {count}/{total}',
     stop: 'STOP!',
@@ -182,6 +184,9 @@ export const pl: Dictionary = {
       'Wpisz po jednym słowie w każdej kategorii, zaczynającym się na literę rundy. Naciśnij STOP, gdy skończysz, albo poczekaj, aż minie czas. Potem sprawdzacie nawzajem swoje odpowiedzi: unikalne odpowiedzi dają 10 punktów, a taka sama odpowiedź jak u kogoś innego – 5.',
   },
   gameOver: {
+    addFriends: 'Zostańcie znajomymi?',
+    requestSent: 'Zaproszenie wysłane',
+    nowFriends: 'Jesteście znajomymi',
     title: 'Wyniki końcowe',
     winner: '{name} wygrywa!',
     winnerYou: 'Wygrywasz! Brawo!',
@@ -750,6 +755,8 @@ export const pl: Dictionary = {
     closed: 'Podsumowanie roku będzie dostępne od 1 grudnia.',
   },
   friends: {
+    requestsOne: '1 nowe zaproszenie do znajomych',
+    requestsMany: 'Nowe zaproszenia do znajomych: {count}',
     title: 'Znajomi',
     entry: 'Znajomi',
     entryHint: 'Dodaj osoby, z którymi grasz',
@@ -783,6 +790,10 @@ export const pl: Dictionary = {
     invited: 'Zaproszono',
   },
   notifications: {
+    friendTitle: 'Wieczorna runda?',
+    friendBody: 'Załóż pokój i zaproś znajomego – to zajmie minutę.',
+    seasonTitle: 'Ostatnia szansa',
+    seasonEnds: 'Ostatni dzień: {name} – zagraj w te kategorie, zanim znikną!',
     invitesChannel: 'Zaproszenia od znajomych',
     channel: 'Przypomnienia',
     title: 'Wyzwanie dnia',
@@ -1007,10 +1018,15 @@ export const pl: Dictionary = {
     chatFree: 'Swobodny czat',
     under13: 'Swobodny czat jest wyłączony dla twojego profilu.',
     invitePush: 'Zaproszenia od znajomych',
-    invitePushHelp: 'Powiadomienie, gdy znajomy zaprosi cię do pokoju.',
+    invitePushHelp:
+      'Powiadomienie, gdy znajomy zaprosi cię do pokoju lub ktoś chce zostać twoim znajomym.',
     invitePushUnavailable: 'Powiadomienia od znajomych nie działają w tej wersji aplikacji.',
     invitePushFailed: 'Nie udało się włączyć powiadomień. Spróbuj ponownie.',
     dailyReminder: 'Wyzwanie dnia',
+    dailyReminderHelp: 'Wyzwanie dnia, koniec twojej serii i ostatni dzień sezonu.',
+    friendReminder: 'Wieczorna runda ze znajomym',
+    friendReminderHelp:
+      'Przypomnienie o 19:30 w piątki i niedziele, ale nie w dni, w które już grałeś w pokoju.',
     reminderTime: 'Godzina',
     notificationsOff: 'Powiadomienia dla aplikacji są wyłączone w ustawieniach telefonu.',
     openPhoneSettings: 'Otwórz ustawienia',

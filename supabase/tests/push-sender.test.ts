@@ -32,13 +32,19 @@ describe('pushText', () => {
     );
   });
 
-  it.each(Object.entries(PUSH_TEXT))('has a complete invite text in %s', (_lang, text) => {
-    expect(text.title).not.toBe('');
-    expect(text.friend).not.toBe('');
-    const body = text.body('Alva', 'ABC234');
-    expect(body).toContain('Alva');
-    expect(body).toContain('ABC234');
-  });
+  it.each(Object.entries(PUSH_TEXT))(
+    'has a complete invite and friend request text in %s',
+    (_lang, text) => {
+      expect(text.title).not.toBe('');
+      expect(text.friend).not.toBe('');
+      const body = text.body('Alva', 'ABC234');
+      expect(body).toContain('Alva');
+      expect(body).toContain('ABC234');
+      expect(text.requestTitle).not.toBe('');
+      expect(text.player).not.toBe('');
+      expect(text.request('Alva')).toContain('Alva');
+    },
+  );
 });
 
 describe('friend request push (BJ-454)', () => {
