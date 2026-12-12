@@ -54,3 +54,26 @@ export function autoInvalidReason(
   if (normalize(answer, lang).length === 0) return 'empty';
   return startsWithLetter(answer, letter, lang) ? null : 'wrong_letter';
 }
+
+/** Scripts a room alphabet may be written in; another script gets no keyboard hint. */
+const SCRIPTS: readonly RegExp[] = [
+  /\p{Script=Latin}/u,
+  /\p{Script=Greek}/u,
+  /\p{Script=Cyrillic}/u,
+];
+
+const scriptOf = (ch: string): RegExp | undefined => SCRIPTS.find((script) => script.test(ch));
+
+/**
+ * True when the answer starts with a letter of another script than the room's alphabet: a Latin
+ * keyboard in a Greek room ("Athina", or a Latin "A" that looks like the Greek "Α"). The app then
+ * asks the player to switch the keyboard instead of saying "wrong letter" (BJ-434, OQ-230). The
+ * first letter is read the way the first-letter rule reads it (after the article).
+ */
+export function typedInOtherScript(answer: string, lang: LanguageInput): boolean {
+  const def = resolveLanguage(lang);
+  const first = [...normalize(answer, def)][0];
+  if (first === undefined) return false;
+  const typed = scriptOf(first);
+  return typed !== undefined && !typed.test(def.alphabet[0] as string);
+}

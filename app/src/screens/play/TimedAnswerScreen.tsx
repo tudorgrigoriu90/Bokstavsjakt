@@ -1,4 +1,4 @@
-import { startsWithLetter, type RoomLanguage } from '@bokstavsjakt/game-core';
+import { startsWithLetter, typedInOtherScript, type RoomLanguage } from '@bokstavsjakt/game-core';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { View, type TextInput } from 'react-native';
 
@@ -201,7 +201,13 @@ export function TimedAnswerScreen({
             value={value}
             onChangeText={(v) => setAnswer(i, v)}
             maxLength={40}
-            error={wrong ? t('solo.wrongLetter', { letter }) : null}
+            error={
+              wrong && typedInOtherScript(value, lang)
+                ? t('answering.otherScript', { letter })
+                : wrong
+                  ? t('solo.wrongLetter', { letter })
+                  : null
+            }
             returnKeyType={i === fields.length - 1 ? 'done' : 'next'}
             ref={(el) => {
               inputs.current[i] = el;
