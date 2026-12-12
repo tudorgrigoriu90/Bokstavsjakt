@@ -1,7 +1,7 @@
 {
   "code": "hu",
   "order": 6,
-  "enabled": false,
+  "enabled": true,
   "flag": "🇭🇺",
   "name": "Magyarország",
   "nameEn": "Hungary",
@@ -175,6 +175,17 @@
     "klassiker.targy",
     "klassiker.foglalkozas"
   ],
-  "store": null,
-  "web": null
+  "store": {
+    "playLocale": "hu-HU",
+    "headings": {
+      "title": "Cím",
+      "short": "Rövid leírás",
+      "full": "Teljes leírás"
+    },
+    "phrases": ["reklámok nélkül"]
+  },
+  "web": {
+    "privacy": "adatvedelem.html",
+    "terms": "feltetelek.html"
+  }
 }

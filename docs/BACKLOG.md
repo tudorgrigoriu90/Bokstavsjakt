@@ -3882,7 +3882,7 @@
 ### BJ-441 · Hungarian app text, web pages and store listing
 
 - **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-440
 - **Requirements:** FR-001, FR-161, FR-162, LEG-1
 - **Labels:** i18n, docs, legal · **Track:** APP+DOCS

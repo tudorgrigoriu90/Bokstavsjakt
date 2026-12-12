@@ -206,7 +206,10 @@ Goal: players see and pick the country.
 2. `app/src/i18n/<code>.ts`: `export const <code>: Dictionary = { … }` with exactly the keys of
    `sv.ts` and the same `{placeholders}`, and `export const <code>Meta: UiLanguageMeta` (`name`
    in the language, `locale`, `flag`, `selectable: true`, `pages: { privacy, terms }` without
-   `.html`). `npm run check:i18n` checks completeness.
+   `.html`). `npm run check:i18n` checks completeness. The other countries are named in
+   your language only when their registry rows have `names.<code>`; until then your players see
+   their English names (changing another country's JSON needs a register migration for it, so
+   leave that to a story that owns it, OQ-249).
 3. `supabase/functions/_shared/push-text/<code>.ts`: `export const text: PushText = { title,
 friend, body }` (copy `ro.ts`), and the quick phrases `packages/content/phrases/<code>.json`
    (every phrase id of `packages/content/src/phrases.ts` → its text; a language without the file
