@@ -5,7 +5,7 @@
     "licence": "CC-BY-SA-4.0",
     "url": "https://el.wiktionary.org",
     "retrieved": "2026-12-11",
-    "count": 672
+    "count": 670
   },
   "policy": "Built by the rule in pipeline/src/profanity.ts from the Greek Wiktionary categories Χυδαιολογίες and Υβριστικοί όροι (with their dialect sub-categories): single words only, whole-word matches; a word that is also an entry of a Greek dictionary (an animal, a place) is left out so it stays a valid answer. Each term is written with and without accents and with ς or σ at the end (profanity skeletons keep them, OQ-203). Machine-selected: to be curated by a native speaker (OQ-234). The English list applies too.",
   "terms": [
@@ -223,14 +223,6 @@
     },
     {
       "term": "αχρειοσ",
-      "mode": "word"
-    },
-    {
-      "term": "βιάσου",
-      "mode": "word"
-    },
-    {
-      "term": "βιασου",
       "mode": "word"
     },
     {
@@ -2698,5 +2690,5 @@
       "mode": "word"
     }
   ],
-  "allow": []
+  "allow": ["βιάσου", "βιασου"]
 }

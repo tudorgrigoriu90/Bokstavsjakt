@@ -121,6 +121,8 @@ Goal: the bundles, the SQL seed, the profanity list and the country's data-sourc
      category and its sub-categories, CC BY-SA 4.0), for everyday words where no official list
      exists; `use: 'profanity'` marks candidates for the profanity list. `profanityPolicy`:
      the policy of a profanity list built from them by `npm run profanity-list` (step 6).
+     `profanityAllow`: everyday words among the candidates that are never blocked, word → why
+     (Greek "βιάσου", hurry up, is a quick phrase); they go into the list's `allow`.
    - `regenerateNotes`: how lists that no command records were made (official files extracted
      by scripts kept in `pipeline/seed/<code>/scripts`); they go into the data-source README.
    - `serverData`: source, licence and migrations of the country row, library, seasons and
@@ -205,7 +207,10 @@ Goal: players see and pick the country.
 3. `supabase/functions/_shared/push-text/<code>.ts`: `export const text: PushText = { title,
 friend, body }` (copy `ro.ts`), and the quick phrases `packages/content/phrases/<code>.json`
    (every phrase id of `packages/content/src/phrases.ts` → its text; a language without the file
-   shows the English phrases).
+   shows the English phrases). Greece added the first file: create `packages/content/phrases/`
+   if it is missing. Check that no phrase is blocked by your own profanity list
+   (`containsProfanity(text, '<code>')`); if one is, allow the word (`profanityAllow`, story 2)
+   and add a new profanity migration that deletes and re-inserts your list.
 4. Web pages `web/<privacy>.html` and `web/<terms>.html` (copy the Romanian ones): `<html
 lang="<code>" data-language-name="<the language's own name>">`, `<nav
 data-versions="privacy|terms">`, `assets/languages.js` as a module, links to the English
@@ -218,6 +223,10 @@ data-versions="privacy|terms">`, `assets/languages.js` as a module, links to the
    (`…_bj_country_<code>_register_3.sql`, `node scripts/gen-countries.mjs --sql <code>`).
 7. `npm run gen:countries`; `node scripts/check-web.mjs`; `node scripts/check-docs.mjs`; app
    tests with `--testTimeout=30000` on a slow machine.
+8. Capitals: buttons and section headers are written in capitals. If your script's capitals
+   differ from `toLocaleUpperCase` plus `textTransform` (Greek drops the tonos, OQ-237), extend
+   `ownCapitals` and `upperCase` in `app/src/i18n/upper.ts` by script, never by language code. Fonts: the brand fonts cover Latin
+   only; another script falls back to the platform font (OQ-232).
 
 ## Enabling and disabling a country
 

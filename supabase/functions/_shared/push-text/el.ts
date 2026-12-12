@@ -1,0 +1,7 @@
+import type { PushText } from './types.ts';
+
+export const text: PushText = {
+  title: 'Πρόσκληση στο Kubi',
+  friend: 'Ένας φίλος',
+  body: (n, c) => `${n} σε προσκαλεί στο δωμάτιο ${c}`,
+};

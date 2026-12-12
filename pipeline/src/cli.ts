@@ -146,11 +146,12 @@ async function main(): Promise<void> {
         retrieved,
       },
       policy: country.profanityPolicy,
+      allow: Object.keys(country.profanityAllow ?? {}),
     });
     const out = join(root, 'packages/content/profanity', `${lang}.json`);
     writeFileSync(out, JSON.stringify(built.list, null, 2) + '\n');
     process.stdout.write(
-      `${lang}: ${candidates.length} candidates, ${built.kept.length} kept, ${built.list.terms.length} terms; left out (dictionary words): ${built.dropped.join(', ')}\n`,
+      `${lang}: ${candidates.length} candidates, ${built.kept.length} kept, ${built.list.terms.length} terms; left out (dictionary words): ${built.dropped.join(', ')}; allowed: ${built.allowed.join(', ')}\n`,
     );
     return;
   }

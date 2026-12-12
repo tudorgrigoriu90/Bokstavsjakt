@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 
+import { localeOf, useLanguage } from '../i18n';
+import { ownCapitals, upperCase } from '../i18n/upper';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import type { ColorName } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
@@ -57,6 +59,9 @@ export function Button({
 }: ButtonProps) {
   const theme = useTheme();
   const reduced = useReducedMotion();
+  // Greek capitals carry no tonos, which textTransform would keep (OQ-237).
+  const locale = localeOf(useLanguage());
+  const ownCaps = ownCapitals(label);
   const { colors, shape, size, border } = theme;
   const look = LOOKS[variant];
   const [pressed, setPressed] = useState(false);
@@ -122,12 +127,12 @@ export function Button({
             color={fg}
             center
             style={[
-              look.upper ? { textTransform: 'uppercase' } : null,
+              look.upper && !ownCaps ? { textTransform: 'uppercase' } : null,
               variant === 'link' ? { textDecorationLine: 'underline' } : null,
               loading ? { opacity: 0 } : null,
             ]}
           >
-            {label}
+            {look.upper && ownCaps ? upperCase(label, locale) : label}
           </Text>
         </View>
       </View>

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { localeOf, useLanguage } from '../i18n';
+import { ownCapitals, upperCase } from '../i18n/upper';
 import { useTheme } from '../theme/useTheme';
 import { Text } from './Text';
 
@@ -101,14 +103,18 @@ export function ListRow({
 /** Section heading inside a list ("Profil", "Spelet", …). */
 export function SectionHeader({ title }: { title: string }) {
   const { spacing } = useTheme();
+  // Greek capitals carry no tonos, which textTransform would keep (OQ-237).
+  const locale = localeOf(useLanguage());
+  const own = ownCapitals(title);
   return (
     <Text
       variant="label"
       color="textMuted"
       accessibilityRole="header"
-      style={{ marginTop: spacing.lg, textTransform: 'uppercase' }}
+      accessibilityLabel={own ? title : undefined}
+      style={{ marginTop: spacing.lg, textTransform: own ? 'none' : 'uppercase' }}
     >
-      {title}
+      {own ? upperCase(title, locale) : title}
     </Text>
   );
 }

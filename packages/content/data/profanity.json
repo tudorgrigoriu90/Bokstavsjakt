@@ -849,18 +849,6 @@
     },
     {
       "lang": "el",
-      "term": "βιάσου",
-      "mode": "word",
-      "pattern": "^β+ι+ά+σ+ο+υ+$"
-    },
-    {
-      "lang": "el",
-      "term": "βιασου",
-      "mode": "word",
-      "pattern": "^β+ι+α+σ+ο+υ+$"
-    },
-    {
-      "lang": "el",
       "term": "βλήμα",
       "mode": "word",
       "pattern": "^β+λ+ή+μ+α+$"
@@ -4661,6 +4649,16 @@
       "lang": "ro",
       "word": "fagilor",
       "skeleton": "fagilor"
+    },
+    {
+      "lang": "el",
+      "word": "βιάσου",
+      "skeleton": "βιάσου"
+    },
+    {
+      "lang": "el",
+      "word": "βιασου",
+      "skeleton": "βιασου"
     }
   ]
 }

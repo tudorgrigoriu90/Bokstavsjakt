@@ -108,6 +108,11 @@ export interface PipelineCountry {
    */
   readonly profanityPolicy?: string;
   /**
+   * Everyday words among the profanity candidates that are never blocked, word → why (Greek
+   * "βιάσου", hurry up, is a quick phrase). They go into the list's `allow`. None by default.
+   */
+  readonly profanityAllow?: Readonly<Record<string, string>>;
+  /**
    * Words that start a Wikidata label which is not a name a player writes (administrative units
    * such as "Δημοτική Κοινότητα …"); such labels are dropped. None by default.
    */

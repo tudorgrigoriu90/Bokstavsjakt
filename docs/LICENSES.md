@@ -82,7 +82,7 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Source:** Greek Wiktionary contributors, categories "Χυδαιολογίες" and "Υβριστικοί όροι" (selected terms, packages/content/profanity/el.json); English list as for Sweden
 - **URL:** https://el.wiktionary.org
 - **Retrieved:** 2026-12-11
-- **Items:** 672
+- **Items:** 670
 - **Status:** shipped
 - **Obligations:** Credit: Greek Wiktionary contributors, categories "Χυδαιολογίες" and "Υβριστικοί όροι" (selected terms, packages/content/profanity/el.json); English list as for Sweden, https://el.wiktionary.org, licensed CC BY-SA 4.0. Changed: terms selected by a rule and written in matching form.
 
