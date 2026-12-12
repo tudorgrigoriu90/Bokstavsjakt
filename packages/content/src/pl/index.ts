@@ -1,5 +1,8 @@
-import type { CountryContent } from '../country';
+import { libraryFromRows, type CountryContent } from '../country';
 import type { LicenceDefinition } from '../licences';
+import { CATEGORY_THEMES } from '../themes';
+import { PL_DICTS, PL_ROWS, PL_THEME_NAMES } from './categories';
+import { PL_SEASON_SOURCES } from './seasons';
 
 /**
  * Terms of Polish public sources that have no SPDX licence (OQ-213). Each quotes the publisher's
@@ -30,13 +33,13 @@ const PL_LICENCES: readonly LicenceDefinition[] = [
 ];
 
 /**
- * Poland's content (BJ-427): the dictionaries' licences. The library, the seasons and the
- * defaults follow in BJ-428; no paid packs, Club drops or school packs at launch (OQ-70).
+ * Poland's content (BJ-427, BJ-428): the library in the order of the MVP themes, the seasons, the
+ * dictionaries' licences, and no paid packs, Club drops or school packs at launch (OQ-70).
  */
 export const content: CountryContent = {
-  categories: [],
-  themeNames: {},
-  seasons: [],
+  categories: libraryFromRows('pl', CATEGORY_THEMES, PL_ROWS, PL_DICTS),
+  themeNames: PL_THEME_NAMES,
+  seasons: PL_SEASON_SOURCES,
   packs: [],
   clubDrops: [],
   schoolPacks: [],

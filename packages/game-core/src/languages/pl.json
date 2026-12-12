@@ -162,7 +162,16 @@
     ["ś", "s"]
   ],
   "profanityLists": ["pl", "en"],
-  "defaultCategories": [],
+  "defaultCategories": [
+    "klassiker.panstwo",
+    "klassiker.miasto",
+    "klassiker.imie",
+    "klassiker.zwierze",
+    "klassiker.roslina",
+    "klassiker.rzecz",
+    "klassiker.zawod",
+    "klassiker.rzeka"
+  ],
   "store": null,
   "web": null
 }
