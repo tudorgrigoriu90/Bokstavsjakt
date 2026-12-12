@@ -1,11 +1,11 @@
-import { activeSeasonalSets, type SeasonalSet } from '@bokstavsjakt/content';
+import { activeSeasonalSets, seasonName, type SeasonalSet } from '@bokstavsjakt/content';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { Card } from '../../components/Card';
 import { Ornament, type OrnamentKind } from '../../components/Ornament';
 import { Text } from '../../components/Text';
-import { labelText, useLanguage, useT } from '../../i18n';
+import { useLanguage, useT } from '../../i18n';
 import { useConnectivity } from '../../stores/connectivity';
 import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
@@ -43,7 +43,7 @@ export function SeasonCard({ now = new Date() }: SeasonCardProps) {
   return (
     <View testID="season-card" style={{ gap: spacing.md }}>
       {sets.map((set) => {
-        const title = t('home.season.title', { name: labelText(set.name, language) });
+        const title = t('home.season.title', { name: seasonName(set, language) });
         const body = t('home.season.body', {
           count: set.categories.length,
           to: `${set.window.to.day}/${set.window.to.month}`,

@@ -13,8 +13,9 @@ import {
   labelIn,
   localDate,
   dictionaryTypes,
+  seasonName,
 } from '../src';
-import type { SeasonalSet } from '../src';
+import type { ContentLang, SeasonalSet } from '../src';
 
 const sets = getSeasonalSets('sv');
 
@@ -288,5 +289,21 @@ describe('packs per country (BJ-357 AC2, OQ-70)', () => {
   it('Romania launches with no paid packs', () => {
     expect(getPacks('ro')).toEqual([]);
     expect(getPacks('sv').length).toBeGreaterThan(0);
+  });
+});
+
+describe('seasonName (BJ-459)', () => {
+  const set = (lang: ContentLang, id: string) =>
+    getSeasonalSets(lang).find((s) => s.id === id) as SeasonalSet;
+
+  it('is the holiday name of the set’s country in another country’s UI language', () => {
+    expect(seasonName(set('pl', 'pl_wigilia'), 'ro')).toBe('Wigilia');
+    expect(seasonName(set('cs', 'cs_vanoce'), 'sv')).toBe('Vánoce');
+    expect(seasonName(set('el', 'el_christougenna'), 'ro')).toBe('Χριστούγεννα');
+  });
+
+  it('is the UI language’s own name when the set has one, English in an English UI', () => {
+    expect(seasonName(set('ro', 'sezon_craciun'), 'ro')).toBe('Crăciun');
+    expect(seasonName(set('sv', 'sasong_jul'), 'en')).toBe('Christmas');
   });
 });

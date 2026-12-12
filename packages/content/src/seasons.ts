@@ -1,7 +1,7 @@
 import { DEFAULT_LANGUAGE, localDate, utcOffsetMinutes } from '@bokstavsjakt/game-core';
 import { perCountry, type ContentLang } from './countries';
 import type { SeasonSource } from './sv/seasons';
-import { deepFreeze, type DictionaryType, type ContentLabel } from './types';
+import { deepFreeze, labelIn, type DictionaryType, type ContentLabel } from './types';
 
 export { localDate };
 
@@ -36,6 +36,19 @@ export interface SeasonalSet {
   /** Seasonal skin hint for the app (BJ-206 AC4): Melodifestivalen has no folk ornaments. */
   readonly folkOrnaments: boolean;
   readonly categories: readonly SeasonalCategory[];
+}
+
+/**
+ * The name of a seasonal set in a UI language (BJ-459). A set is a holiday of its country, so a UI
+ * language the set has no name in shows the country's own name ("Wigilia", "Vánoce") instead of
+ * the English one; an English UI reads English.
+ */
+export function seasonName(set: Pick<SeasonalSet, 'lang' | 'name'>, uiLanguage: string): string {
+  // Every set has a name in its country's language (buildSets).
+  return labelIn(
+    set.name,
+    set.name[uiLanguage] === undefined && uiLanguage !== 'en' ? set.lang : uiLanguage,
+  );
 }
 
 function buildSets(lang: ContentLang, sources: readonly SeasonSource[]): readonly SeasonalSet[] {

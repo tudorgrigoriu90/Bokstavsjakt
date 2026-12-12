@@ -7,11 +7,13 @@ import {
   liveClubDrops,
   ownsPack,
   randomCategories,
+  seasonName,
   type ContentLabel,
   type ContentLang,
   labelIn,
   type ThemeId,
 } from '@bokstavsjakt/content';
+import { LANGUAGES } from '../../i18n/languages';
 import { getLanguage, MAX_CATEGORIES, normalize, type Category } from '@bokstavsjakt/game-core';
 
 import type { Entitlements } from '../../stores/entitlements';
@@ -107,7 +109,8 @@ export function pickerGroups(
   const seasons: PickerGroup[] = getSeasonalSets(lang).map((s) => ({
     key: `season:${s.id}`,
     kind: 'season',
-    title: s.name,
+    // A holiday keeps its country's name in another country's UI language (BJ-459).
+    title: { ...Object.fromEntries(LANGUAGES.map((l) => [l, seasonName(s, l)])), en: s.name.en },
     description: s.description,
     items: s.categories,
     locked: !seasonalOverride && !isSeasonalAvailable(s, now, entitlements),

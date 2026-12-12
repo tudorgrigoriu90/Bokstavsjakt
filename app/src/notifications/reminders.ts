@@ -1,4 +1,4 @@
-import { activeSeasonalSets, labelIn } from '@bokstavsjakt/content';
+import { activeSeasonalSets, seasonName } from '@bokstavsjakt/content';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
@@ -199,7 +199,7 @@ export function refreshReminders(now: Date = new Date()): Promise<void> {
       seasonEnds: useEntitlements.getState().pro
         ? []
         : activeSeasonalSets(s.gameLanguage, now).map((set) => ({
-            name: labelIn(set.name, s.language),
+            name: seasonName(set, s.language),
             month: set.window.to.month,
             day: set.window.to.day,
           })),

@@ -109,6 +109,7 @@ export {
   stockholmDate,
   localDate,
   stockholmOffsetMinutes,
+  seasonName,
   type MonthDay,
   type SeasonWindow,
   type SeasonalCategory,

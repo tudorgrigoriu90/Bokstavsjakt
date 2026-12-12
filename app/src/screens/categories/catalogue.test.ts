@@ -1,3 +1,4 @@
+import { labelText } from '../../i18n/label';
 import { DEFAULT_CATEGORIES, type Category } from '@bokstavsjakt/game-core';
 
 import {
@@ -95,6 +96,19 @@ describe('pickerGroups', () => {
   it('the Paket filter includes the Club drops', () => {
     const keys = filterGroups(pickerGroups(FREE, IN_DECEMBER), '', 'packs').map((g) => g.kind);
     expect(new Set(keys)).toEqual(new Set(['pack', 'club']));
+  });
+
+  it("titles a season with its country's holiday name in another country's UI language (BJ-459)", () => {
+    const title = (lang: 'pl' | 'cs' | 'sv', key: string, ui: 'ro' | 'sv' | 'en') =>
+      labelText(
+        pickerGroups(FREE, IN_DECEMBER, false, lang).find((g) => g.key === key)?.title ?? {
+          en: '',
+        },
+        ui,
+      );
+    expect(title('pl', 'season:pl_wigilia', 'ro')).toBe('Wigilia');
+    expect(title('cs', 'season:cs_vanoce', 'sv')).toBe('Vánoce');
+    expect(title('sv', 'season:sasong_jul', 'en')).toBe('Christmas');
   });
 
   it('opens a seasonal set in its window, and always for Pro', () => {
