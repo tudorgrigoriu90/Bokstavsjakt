@@ -91,12 +91,12 @@ The words behind "known word". Each dictionary has one row for its bundle (what 
 Loaded by migrations, not by the seed file.
 
 <!-- prettier-ignore -->
-| Data | Source | Licence | Loaded into the database by |
-| --- | --- | --- | --- |
-| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/pl.json) | LicenseRef-Original | [`20261213100000_bj_country_pl_register.sql`](../../migrations/20261213100000_bj_country_pl_register.sql), [`20261213100200_bj_country_pl_register_2.sql`](../../migrations/20261213100200_bj_country_pl_register_2.sql), [`20261213100400_bj_country_pl_register_3.sql`](../../migrations/20261213100400_bj_country_pl_register_3.sql) |
-| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/pl/categories.ts) | LicenseRef-Original | [`20261213100300_bj_country_pl_library.sql`](../../migrations/20261213100300_bj_country_pl_library.sql) |
-| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/pl/seasons.ts) | LicenseRef-Original | [`20261213100300_bj_country_pl_library.sql`](../../migrations/20261213100300_bj_country_pl_library.sql) |
-| Profanity list (`public.profanity_terms`, `public.profanity_allow`) | Kubi project (compact hand-curated list, BJ-427: packages/content/profanity/pl.json; English list as for Sweden) | LicenseRef-Original | [`20261203110000_bj_profanity.sql`](../../migrations/20261203110000_bj_profanity.sql), [`20261213100100_bj_country_pl_profanity.sql`](../../migrations/20261213100100_bj_country_pl_profanity.sql) |
+| Data | Source | Licence | URL | Retrieved | Entries | Loaded into the database by |
+| --- | --- | --- | --- | --- | --- | --- |
+| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/pl.json) | LicenseRef-Original | n/a | n/a | 1 | [`20261213100000_bj_country_pl_register.sql`](../../migrations/20261213100000_bj_country_pl_register.sql), [`20261213100200_bj_country_pl_register_2.sql`](../../migrations/20261213100200_bj_country_pl_register_2.sql), [`20261213100400_bj_country_pl_register_3.sql`](../../migrations/20261213100400_bj_country_pl_register_3.sql) |
+| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/pl/categories.ts) | LicenseRef-Original | n/a | 2026-12-12 | 69 categories | [`20261213100300_bj_country_pl_library.sql`](../../migrations/20261213100300_bj_country_pl_library.sql) |
+| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/pl/seasons.ts) | LicenseRef-Original | n/a | 2026-12-12 | 4 sets, 32 categories | [`20261213100300_bj_country_pl_library.sql`](../../migrations/20261213100300_bj_country_pl_library.sql) |
+| Profanity list (`public.profanity_terms`, `public.profanity_allow`) | Kubi project (compact hand-curated list, BJ-427: packages/content/profanity/pl.json; English list as for Sweden) | LicenseRef-Original | n/a | 2026-12-12 | 46 terms | [`20261203110000_bj_profanity.sql`](../../migrations/20261203110000_bj_profanity.sql), [`20261213100100_bj_country_pl_profanity.sql`](../../migrations/20261213100100_bj_country_pl_profanity.sql) |
 
 ### Country migrations
 

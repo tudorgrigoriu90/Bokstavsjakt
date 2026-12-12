@@ -1,0 +1,7 @@
+{
+  "source": "Wikidata labels: állatok, amelyek szócikkének címe zárójeles (Tigris (állat), Zebra (állat)) (query recorded in pipeline/seed/hu/wd-allatok-zarojeles.txt, BJ-439), CC0",
+  "licence": "CC0-1.0",
+  "url": "https://www.wikidata.org",
+  "retrieved": "2026-12-12",
+  "endpoint": "https://qlever.dev/api/wikidata"
+}

@@ -30,6 +30,55 @@ export interface ReadmeInput {
   readonly lists: Readonly<Record<string, readonly SeedListInfo[]>>;
   /** Files in `supabase/migrations` named for the country (`countryMigrations`). */
   readonly migrations: readonly string[];
+  /** URL, date and size of the data the migrations load (`serverFacts`); n/a where missing. */
+  readonly serverFacts?: Partial<Readonly<Record<ServerDataKind, ServerFacts>>>;
+}
+
+/** Where a kind of server data was taken from, when, and how much of it there is (BJ-439). */
+export interface ServerFacts {
+  readonly url: string | null;
+  readonly retrieved: string | null;
+  /** e.g. "64 categories"; "none yet" before the story that adds it. */
+  readonly entries: string;
+}
+
+const counted = (n: number, what: string): string => (n === 0 ? 'none yet' : `${n} ${what}`);
+
+/**
+ * The server data of a country from its content module (library, seasons) and profanity list:
+ * what the README's "Other data" table shows next to the source and licence (BJ-439).
+ */
+export function serverFacts(
+  content: {
+    readonly categories: readonly unknown[];
+    readonly seasons: readonly { readonly rows: readonly unknown[] }[];
+    readonly library: { readonly retrieved: string };
+  },
+  profanity:
+    { readonly meta: Pick<SourceMeta, 'url' | 'retrieved'> & { count: number } } | undefined,
+): Record<ServerDataKind, ServerFacts> {
+  const { retrieved } = content.library;
+  const seasonRows = content.seasons.reduce((n, s) => n + s.rows.length, 0);
+  return {
+    country: { url: null, retrieved: null, entries: '1' },
+    library: { url: null, retrieved, entries: counted(content.categories.length, 'categories') },
+    seasons: {
+      url: null,
+      retrieved,
+      entries:
+        content.seasons.length === 0
+          ? 'none yet'
+          : `${content.seasons.length} sets, ${seasonRows} categories`,
+    },
+    profanity:
+      profanity === undefined
+        ? { url: null, retrieved: null, entries: 'n/a' }
+        : {
+            url: profanity.meta.url,
+            retrieved: profanity.meta.retrieved,
+            entries: counted(profanity.meta.count, 'terms'),
+          },
+  };
 }
 
 /** Plain text as markdown: nothing in it breaks a table cell or turns into markup. */
@@ -74,7 +123,7 @@ const migrationLink = (file: string): string => `[${code(file)}](../../migration
 const url = (meta: SourceMeta): string => (meta.url === null ? 'none' : `<${meta.url}>`);
 
 export function renderReadme(input: ReadmeInput): string {
-  const { lang, countryName, country, bundles, lists, migrations } = input;
+  const { lang, countryName, country, bundles, lists, migrations, serverFacts: facts = {} } = input;
   const seed = sqlSeedPath(lang);
   const wikt = (country.wiktLists ?? []).length > 0;
   const provenance = (meta: SourceMeta, count: number): string[] => [
@@ -110,13 +159,17 @@ export function renderReadme(input: ReadmeInput): string {
     ]),
   );
   const serverData = mdTable(
-    ['Data', 'Source', 'Licence', 'Loaded into the database by'],
+    ['Data', 'Source', 'Licence', 'URL', 'Retrieved', 'Entries', 'Loaded into the database by'],
     SERVER_DATA_KINDS.map((kind) => {
       const data = country.serverData[kind];
+      const fact = facts[kind];
       return [
         SERVER_DATA_LABELS[kind],
         mdText(data.source),
         data.licence,
+        (fact?.url ?? null) === null ? 'n/a' : `<${fact?.url}>`,
+        fact?.retrieved ?? 'n/a',
+        fact?.entries ?? 'n/a',
         data.migrations.length === 0 ? 'none yet' : data.migrations.map(migrationLink).join(', '),
       ];
     }),
@@ -170,6 +223,7 @@ export function renderReadme(input: ReadmeInput): string {
             ),
           ),
         ];
+  const sourceImported = (country.sourceImports ?? []).length > 0;
   const named =
     migrations.length === 0
       ? ['No migration has such a name yet.']
@@ -204,9 +258,11 @@ export function renderReadme(input: ReadmeInput): string {
       ...imported,
       '## How to regenerate',
       '',
-      imports.length === 0
+      imports.length === 0 && !sourceImported
         ? `From the repository root. The first command${wikt ? 's need' : ' needs'} the network (Wikidata${wikt ? ', Wiktionary' : ''}); the others do not.`
-        : "From the repository root. The first two commands need the network (the publishers' APIs, Wikidata); the others do not.",
+        : imports.length === 0
+          ? 'From the repository root. The first two commands need the network; the others do not.'
+          : "From the repository root. The first two commands need the network (the publishers' APIs, Wikidata); the others do not.",
       '',
       ...(country.regenerateNotes ?? []).flatMap((note) => [note, '']),
       '```bash',
@@ -222,6 +278,12 @@ export function renderReadme(input: ReadmeInput): string {
         ? [
             '# Record the Wiktionary lists of this country again (only when the lists should change).',
             `npm run wikt-lists -w @bokstavsjakt/pipeline -- ${lang}`,
+          ]
+        : []),
+      ...(sourceImported
+        ? [
+            `# Import the lists of official files and APIs again; downloads are cached in pipeline/.cache/sources/${lang} (not committed). Lists derived from other seed lists come last.`,
+            `npm run source-import -w @bokstavsjakt/pipeline -- ${lang}`,
           ]
         : []),
       '# Rebuild the first-name lists from their counts files.',

@@ -13,7 +13,8 @@
     "wd-lists": "tsx src/cli.ts wd-lists",
     "file-lists": "tsx src/cli.ts file-lists",
     "wikt-lists": "tsx src/cli.ts wikt-lists",
-    "profanity-list": "tsx src/cli.ts profanity-list"
+    "profanity-list": "tsx src/cli.ts profanity-list",
+    "source-import": "tsx src/cli.ts source-import"
   },
   "dependencies": {
     "@bokstavsjakt/content": "0.1.0",

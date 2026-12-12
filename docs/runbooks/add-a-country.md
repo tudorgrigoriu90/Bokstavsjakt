@@ -127,6 +127,13 @@ Goal: the bundles, the SQL seed, the profanity list and the country's data-sourc
      by scripts kept in `pipeline/seed/<code>/scripts`); they go into the data-source README.
    - `serverData`: source, licence and migrations of the country row, library, seasons and
      profanity list (fill the migration file names as you add them in stories 1–3).
+   - `sourceImports` (BJ-439): lists made from official files and APIs (a decree's annex, a
+     statistics office's workbook, ESCO, Wiktionary topic categories), each with its source,
+     licence, URL and a `load` function. Build them from the shared parsers
+     (`pipeline/src/sources.ts`: HTML text and tables, `.xlsx` sheets, `cleanEntries`,
+     `headWords`; `esco.ts`; `wiktionary-en.ts`, English Wiktionary topic categories) in a helper module `countries/<code>-sources.ts`
+     (Hungary: `hu-sources.ts`). Give every list a name no other country uses (the shared tests
+     select lists by name).
 3. `pipeline/seed/<code>/sources.json` (provenance of the hand lists: `source`, `licence`, `url`,
    `retrieved`) and the hand lists `<list>.txt` (one entry per line, `#` comments). A list from
    another source or licence gets its own `<list>.meta.json` with the same fields.
@@ -160,6 +167,12 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
      each `<list>.txt` (with its rule in the header) and `<list>.meta.json`; run it after
      `wd-lists` when a derived list reads recorded lists. The README names every file and where
      it was downloaded from.
+   - Lists loaded by code from official files and APIs (`sourceImports`): `npm run source-import -w @bokstavsjakt/pipeline -- <code>` (or one list,
+     `<code>/<list>`). Every download goes through a cache in `pipeline/.cache/sources/<code>/`
+     (not committed; `index.json` records URL and date), with a generic client name, a pause
+     before each request and back-off on 429/502–504; the date in `<list>.meta.json` is the date
+     of the files read. Lists derived from other seed lists come last in `sourceImports`, so run the
+     Wikidata lists first. The build writes this command into the country's README.
 5. The content module `packages/content/src/<code>/index.ts` exporting `content: CountryContent`
    (`packages/content/src/country.ts`). In this story a stub is enough: `categories: []`,
    `themeNames: {}`, `seasons: []`, `packs: []`, `clubDrops: []`, `schoolPacks: []`,
@@ -173,6 +186,10 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
    built from Wiktionary candidates (`use: 'profanity'`) is written by
    `npm run profanity-list -w @bokstavsjakt/pipeline -- <code>` after the first build (it leaves
    out dictionary words and writes every term with and without accents, ς or σ); then build again.
+   Hungarian: skeletons keep ö, so ö words are written with o too. A list imported under CC BY
+   (Hungary's, from LDNOOBW) is credited on the licence screen by itself. A word that is also an
+   ordinary entry of one of your dictionaries is not a term (the shared test "flag every listed
+   term" fails for a term the `allow` list lets through).
 7. Build and regenerate, in this order:
    ```bash
    npm run build -w @bokstavsjakt/pipeline      # bundles, supabase/seed/<code>/dictionary_entries.sql and README.md

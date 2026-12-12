@@ -212,7 +212,7 @@ describe('licences a country defines for itself (BJ-425)', () => {
     );
     const alone = licenceRegistry([{ ...ksh, mergesLike: null }]);
     expect(renderLicensesMd([], alone)).toContain('- **Combined with other data:** never');
-    // Without country licences (Greece defines one, BJ-435) the section is left out.
+    // Without country licences (Greece and Hungary define some, BJ-435, BJ-439) the section is left out.
     expect(renderLicensesMd([base], licenceRegistry([]))).not.toContain(
       'Licences defined by a country',
     );

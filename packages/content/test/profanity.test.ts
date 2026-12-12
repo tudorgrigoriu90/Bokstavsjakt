@@ -84,7 +84,7 @@ describe('parseProfanityList', () => {
 });
 
 describe('shipped lists', () => {
-  it('are compact (OQ-8) and duplicate-free', () => {
+  it('are compact when hand-made (OQ-8) and duplicate-free', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
       // A hand-curated list stays compact; Greece's is built by a rule from Wiktionary, every
       // word in up to four spellings (BJ-435, OQ-234).

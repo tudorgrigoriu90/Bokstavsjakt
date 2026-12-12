@@ -12,7 +12,9 @@
 //   npm run file-lists -w @bokstavsjakt/pipeline -- <code> --raw <dir>   seed lists from downloaded files
 //   npm run wikt-lists -w @bokstavsjakt/pipeline             network: refresh the recorded Wiktionary lists
 //   npm run profanity-list -w @bokstavsjakt/pipeline -- <code>  profanity list from recorded candidates
-// `names`, `wd-lists` and `wikt-lists` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
+//   npm run source-import -w @bokstavsjakt/pipeline          network: lists from official files and APIs
+//                                                            (cached in pipeline/.cache/sources)
+// `names`, `wd-lists`, `wikt-lists` and `source-import` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
 // both (`pl/wd-sport`). Countries are the modules in src/countries (BJ-425).
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,6 +25,7 @@ import { buildProfanityList, singleWords } from './profanity';
 import { selectLists } from './country';
 import { IMPORTS, downloadApiFiles, runImport } from './importers';
 import { FILE_LISTS, fileListNames, renderFileList, type FileReader, type Row } from './files';
+import { SOURCE_IMPORTS, cachedDownloader, runImport as runSourceImport } from './source-imports';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
 import { WD_LISTS, recordWdList } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
@@ -213,6 +216,27 @@ async function main(): Promise<void> {
     );
     return;
   }
+  if (args[0] === 'source-import') {
+    const today = new Date().toISOString().slice(0, 10);
+    // Optional countries or list names, e.g. `source-import hu` or `source-import hu/telepules` (BJ-439).
+    for (const imp of selectLists(SOURCE_IMPORTS, args.slice(1))) {
+      const dir = join(seedDir, imp.lang);
+      mkdirSync(dir, { recursive: true });
+      const downloader = cachedDownloader({
+        dir: join(root, 'pipeline/.cache/sources', imp.lang),
+        fetchImpl: fetch,
+        today,
+      });
+      const imported = await runSourceImport(imp, downloader, seedDir);
+      writeFileSync(join(dir, `${imp.list}.txt`), imported.text);
+      writeFileSync(
+        join(dir, `${imp.list}.meta.json`),
+        JSON.stringify(imported.meta, null, 2) + '\n',
+      );
+      process.stdout.write(`${imp.lang}/${imp.list}: ${imported.entries} entries\n`);
+    }
+    return;
+  }
   if (args[0] === 'names') {
     for (const list of selectLists(NAME_LISTS, args.slice(1))) {
       const dir = join(seedDir, list.lang);
@@ -225,7 +249,7 @@ async function main(): Promise<void> {
   }
   if (args[0] !== 'build')
     throw new Error(
-      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | import [country|list…] --from <dir> [--fetch] | names [country|list…] | wd-lists [country|list…] | file-lists [country|list…] --raw <dir> | wikt-lists [country|list…] | profanity-list <code>',
+      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | import [country|list…] --from <dir> [--fetch] | names [country|list…] | wd-lists [country|list…] | file-lists [country|list…] --raw <dir> | wikt-lists [country|list…] | profanity-list <code> | source-import [country|list…]',
     );
   const out = buildAllLanguages({
     seedDir,

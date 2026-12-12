@@ -99,12 +99,12 @@ The words behind "known word". Each dictionary has one row for its bundle (what 
 Loaded by migrations, not by the seed file.
 
 <!-- prettier-ignore -->
-| Data | Source | Licence | Loaded into the database by |
-| --- | --- | --- | --- |
-| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/ro.json) | LicenseRef-Original | [`20261209100000_bj_romanian_rooms.sql`](../../migrations/20261209100000_bj_romanian_rooms.sql), [`20261209130000_bj_daily_per_country.sql`](../../migrations/20261209130000_bj_daily_per_country.sql) |
-| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/ro/categories.ts) | LicenseRef-Original | [`20261209120000_bj_romanian_library.sql`](../../migrations/20261209120000_bj_romanian_library.sql), [`20261209140000_bj_romanian_seasons.sql`](../../migrations/20261209140000_bj_romanian_seasons.sql) |
-| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/ro/seasons.ts) | LicenseRef-Original | [`20261209140000_bj_romanian_seasons.sql`](../../migrations/20261209140000_bj_romanian_seasons.sql) |
-| Profanity list (`public.profanity_terms`, `public.profanity_allow`) | Kubi project (compact hand-curated lists, BJ-355: packages/content/profanity/ro.json; English list as for Sweden) | LicenseRef-Original | [`20261203110000_bj_profanity.sql`](../../migrations/20261203110000_bj_profanity.sql), [`20261209110000_bj_romanian_profanity.sql`](../../migrations/20261209110000_bj_romanian_profanity.sql) |
+| Data | Source | Licence | URL | Retrieved | Entries | Loaded into the database by |
+| --- | --- | --- | --- | --- | --- | --- |
+| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/ro.json) | LicenseRef-Original | n/a | n/a | 1 | [`20261209100000_bj_romanian_rooms.sql`](../../migrations/20261209100000_bj_romanian_rooms.sql), [`20261209130000_bj_daily_per_country.sql`](../../migrations/20261209130000_bj_daily_per_country.sql) |
+| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/ro/categories.ts) | LicenseRef-Original | n/a | 2026-12-03 | 67 categories | [`20261209120000_bj_romanian_library.sql`](../../migrations/20261209120000_bj_romanian_library.sql), [`20261209140000_bj_romanian_seasons.sql`](../../migrations/20261209140000_bj_romanian_seasons.sql) |
+| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/ro/seasons.ts) | LicenseRef-Original | n/a | 2026-12-03 | 4 sets, 32 categories | [`20261209140000_bj_romanian_seasons.sql`](../../migrations/20261209140000_bj_romanian_seasons.sql) |
+| Profanity list (`public.profanity_terms`, `public.profanity_allow`) | Kubi project (compact hand-curated lists, BJ-355: packages/content/profanity/ro.json; English list as for Sweden) | LicenseRef-Original | n/a | 2026-12-09 | 20 terms | [`20261203110000_bj_profanity.sql`](../../migrations/20261203110000_bj_profanity.sql), [`20261209110000_bj_romanian_profanity.sql`](../../migrations/20261209110000_bj_romanian_profanity.sql) |
 
 ### Country migrations
 

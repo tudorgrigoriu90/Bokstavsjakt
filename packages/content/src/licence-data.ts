@@ -79,6 +79,14 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
 ];
 
 /** Project-authored game content bundles. */
+/** What was changed in a list from an outside source, by language (default: a hand-picked subset). */
+const PROFANITY_CHANGES: Readonly<Record<string, string>> = {
+  // BJ-435: built by a rule from Wiktionary (CC BY-SA 4.0).
+  el: 'terms selected by a rule and written in matching form',
+  // BJ-439: the LDNOOBW "hu" list (CC BY 4.0), converted by rule.
+  hu: 'converted to skeleton terms with match modes',
+};
+
 const CONTENT_ENTRIES: readonly LicenceEntry[] = [
   ...CONTENT_LANGS.map((lang): LicenceEntry => {
     const { categories, library } = countryContent(lang);
@@ -110,19 +118,20 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
     kind: 'content',
     title: `Profanity term list (${list.lang})`,
     ...list.meta,
-    ...(needsObligations(list.meta.licence) ? { obligations: profanityCredit(list.meta) } : {}),
+    ...(needsObligations(list.meta.licence)
+      ? { obligations: profanityCredit(list.lang, list.meta) }
+      : {}),
     status: 'shipped',
   })),
 ];
 
 /**
  * The credit a list from an outside source asks for: a hand-picked subset (BJ-431: LDNOOBW cs,
- * CC BY 4.0) or a list built by a rule from Wiktionary (BJ-435: el, CC BY-SA 4.0).
+ * CC BY 4.0), a list built by a rule from Wiktionary (BJ-435: el, CC BY-SA 4.0) or a converted
+ * list (BJ-439: LDNOOBW hu, CC BY 4.0).
  */
-function profanityCredit(meta: BundleMeta): string {
-  const changed = String(meta.url).includes('wiktionary.org')
-    ? 'terms selected by a rule and written in matching form'
-    : 'a subset of the terms, written in folded form';
+function profanityCredit(lang: string, meta: BundleMeta): string {
+  const changed = PROFANITY_CHANGES[lang] ?? 'a subset of the terms, written in folded form';
   return `Credit: ${[meta.source, meta.url].filter((x) => x !== null).join(', ')}, licensed ${licenceLabel(meta.licence)}. Changed: ${changed}.`;
 }
 
