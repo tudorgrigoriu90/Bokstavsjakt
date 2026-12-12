@@ -1,7 +1,7 @@
 {
   "code": "pl",
   "order": 3,
-  "enabled": false,
+  "enabled": true,
   "flag": "🇵🇱",
   "name": "Polska",
   "nameEn": "Poland",
@@ -172,6 +172,10 @@
     "klassiker.zawod",
     "klassiker.rzeka"
   ],
-  "store": null,
-  "web": null
+  "store": {
+    "playLocale": "pl-PL",
+    "headings": { "title": "Tytuł", "short": "Krótki opis", "full": "Pełny opis" },
+    "phrases": ["bez reklam"]
+  },
+  "web": { "privacy": "prywatnosc.html", "terms": "warunki.html" }
 }

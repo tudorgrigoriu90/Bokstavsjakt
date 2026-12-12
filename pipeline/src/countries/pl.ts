@@ -454,6 +454,7 @@ export const country: PipelineCountry = {
       migrations: [
         '20261213100000_bj_country_pl_register.sql',
         '20261213100200_bj_country_pl_register_2.sql',
+        '20261213100400_bj_country_pl_register_3.sql',
       ],
     },
     library: {
