@@ -48,6 +48,74 @@ export interface CountryWdList {
   readonly story?: string;
 }
 
+/**
+ * A condition on one column of a downloaded table: the cell is one of the values, or matches the
+ * regular expression (case-insensitive).
+ */
+export type RowFilter = Readonly<Record<string, readonly string[] | { readonly pattern: string }>>;
+
+/** A downloaded file a seed list is read from (`files.ts`). */
+export interface FileSource {
+  readonly kind: 'file';
+  /** Path below the download directory, e.g. `czso/cis43.csv`. */
+  readonly file: string;
+  /** Where the file is downloaded from (written into the list's header and the README). */
+  readonly download: string;
+  /** CSV with a header, a SPARQL TSV answer, a JSON array of objects, or an SQLite table. */
+  readonly format: 'csv' | 'sparql-tsv' | 'json' | 'sqlite';
+  /** The table of an SQLite file (a GeoPackage). */
+  readonly table?: string;
+  /** Columns that hold names; a JSON array cell gives each element. */
+  readonly columns: readonly string[];
+  /** Rows to keep (default every row). */
+  readonly where?: RowFilter;
+  /** A regular expression that splits a cell holding several names (`[;,]`, `/`). */
+  readonly split?: string;
+  /** `[pattern, replacement]` pairs applied to each name in turn ("Jihočeský kraj" → "Jihočeský"). */
+  readonly replace?: readonly (readonly [string, string])[];
+  /** Upper-case the first letter (ESCO labels are written in lower case). */
+  readonly capitalise?: boolean;
+}
+
+/**
+ * A list derived from other seed lists of the country: the first words that at least `min`
+ * entries of several words share ("Učitel" of "Učitel základní školy", "Kos" of "Kos černý").
+ */
+export interface DerivedSource {
+  readonly kind: 'derived';
+  /** Seed lists of the country it is derived from (recorded before it). */
+  readonly from: readonly string[];
+  readonly min: number;
+  /** Only entries of exactly this many words count (default any number above one). */
+  readonly words?: number;
+  /** Endings that mark a word as no noun (Czech adjectives end in -ý, -á, -í …). */
+  readonly notEndings?: readonly string[];
+  /** Head words left out by name, each with its reason in the country module ("Business"). */
+  readonly except?: readonly string[];
+}
+
+/** A seed list made from downloaded files by the `file-lists` command (BJ-431). */
+export interface CountryFileList {
+  /** Seed list name, `seed/<code>/<list>.txt`. */
+  readonly list: string;
+  /** What the list holds, for its header. */
+  readonly about: string;
+  readonly source: FileSource | DerivedSource;
+  /** Provenance written to `<list>.meta.json`; `retrieved` is the day the file was downloaded. */
+  readonly meta: {
+    readonly source: string;
+    readonly licence: LicenceId;
+    readonly url: string | null;
+    readonly retrieved: string;
+  };
+  /** Most words in a name (default 4). */
+  readonly maxWords?: number;
+  /** Most characters in a name (default no limit). */
+  readonly maxLength?: number;
+  /** The backlog story that added the list (default BJ-431). */
+  readonly story?: string;
+}
+
 /** The data a country's migrations load, besides the dictionaries. */
 export const SERVER_DATA_KINDS = ['country', 'library', 'seasons', 'profanity'] as const;
 export type ServerDataKind = (typeof SERVER_DATA_KINDS)[number];
@@ -72,6 +140,8 @@ export interface PipelineCountry {
   readonly nameScript?: NameScript;
   /** Seed lists recorded from Wikidata. */
   readonly wdLists: readonly CountryWdList[];
+  /** Seed lists made from downloaded files (official sources) or derived from other lists. */
+  readonly fileLists?: readonly CountryFileList[];
   /** Instance-of classes whose labels the optional `fetch-wikidata` step adds to a dictionary. */
   readonly wikidataClasses: DictInputs;
   /**

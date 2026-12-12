@@ -219,3 +219,61 @@ describe('renderReadme', () => {
     expect(readme).toContain('[`dictionary_entries.sql`](dictionary_entries.sql)');
   });
 });
+
+describe('renderReadme with lists made from downloaded files (BJ-431)', () => {
+  const withFiles: PipelineCountry = {
+    ...greece,
+    fileLists: [
+      {
+        list: 'dimoi',
+        about: 'municipalities',
+        source: {
+          kind: 'file',
+          file: 'elstat/dimoi.csv',
+          download: 'https://example.org/dimoi.csv | all rows',
+          format: 'csv',
+          columns: ['name'],
+        },
+        meta,
+      },
+      {
+        list: 'kefali',
+        about: 'head words',
+        source: { kind: 'derived', from: ['esco', 'dimoi'], min: 3 },
+        meta: esco,
+      },
+    ],
+  };
+  const readme = renderReadme({
+    lang: 'el',
+    countryName: 'Greece',
+    country: withFiles,
+    bundles: [],
+    lists: {},
+    migrations: [],
+  });
+  const lines = readme.split('\n');
+
+  it('says how to rebuild them and where each file is downloaded from', () => {
+    expect(lines).toContain('npm run file-lists -w @bokstavsjakt/pipeline -- el --raw <downloads>');
+    expect(lines).toContain('### Downloaded files');
+    expect(lines).toContain(
+      '| `dimoi` | `elstat/dimoi.csv` | https://example.org/dimoi.csv \\| all rows |',
+    );
+    expect(lines).toContain('| `kefali` | none | derived from `esco`, `dimoi` |');
+    expect(readme).not.toMatch(/\n\n\n/);
+  });
+
+  it('leaves a country without such lists as it was', () => {
+    const plain = renderReadme({
+      lang: 'el',
+      countryName: 'Greece',
+      country: greece,
+      bundles: [],
+      lists: {},
+      migrations: [],
+    });
+    expect(plain).not.toContain('file-lists');
+    expect(plain).not.toContain('### Downloaded files');
+  });
+});

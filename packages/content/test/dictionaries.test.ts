@@ -26,10 +26,14 @@ describe('bundled dictionaries', () => {
     for (const e of b.entries) expect(containsProfanity(e, lang)).toBe(false);
   });
 
-  it('records a CC0 licence for every bundle (yrke: CC BY, ESCO) and lists it in the licence data', () => {
+  it('records a CC0 licence for every Swedish and Romanian bundle (yrke: CC BY, ESCO) and lists every bundle in the licence data', () => {
     for (const [lang, dict] of SHIPPED) {
-      const expected = dict === 'yrke' ? 'CC-BY-4.0' : 'CC0-1.0'; // ESCO, BJ-414 (ro), BJ-420 (sv)
-      expect(getDictionary(lang, dict).meta.licence).toBe(expected);
+      // ESCO, BJ-414 (ro), BJ-420 (sv). Later countries ship official CC BY lists (cs: BJ-431);
+      // their licences are checked by the bundle metadata validation.
+      const expected = dict === 'yrke' ? 'CC-BY-4.0' : 'CC0-1.0';
+      if (lang === 'sv' || lang === 'ro') {
+        expect(getDictionary(lang, dict).meta.licence).toBe(expected);
+      }
       expect(LICENCE_ENTRIES.find((e) => e.id === `dict.${lang}.${dict}`)?.kind).toBe('dictionary');
     }
   });

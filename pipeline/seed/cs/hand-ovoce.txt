@@ -1,0 +1,21 @@
+# ovoce, doplněno ručně: Kubi's own gap-fill (LicenseRef-Original, see sources.json), BJ-431.
+# Why: the Wikidata fruit list (wd-ovoce) holds the fruit items, but the Czech Wikipedia files
+# common Central European fruits under the plant species ("Třešeň ptačí", "Réva vinná"), so the
+# fruit names themselves are missing. Only fruits grown or sold commonly in Czechia are added;
+# every entry awaits a native speaker's review (OQ-224).
+# Fruit of Třešeň ptačí (wd-rostliny), the fruit name is missing:
+Třešeň
+# Fruit of Višeň obecná (wd-rostliny), the fruit name is missing from wd-ovoce:
+Višeň
+# Fruit of Rybíz červený and Rybíz černý (wd-rostliny), missing from wd-ovoce:
+Rybíz
+# Fruit of Meruzalka srstka (angrešt), missing from wd-ovoce:
+Angrešt
+# Fruit of Réva vinná (wd-rostliny), missing from wd-ovoce:
+Hroznové víno
+# Fruit of Kdouloň obecná, missing from wd-ovoce:
+Kdoule
+# Fruit of Fíkovník smokvoň (wd-rostliny), missing from wd-ovoce:
+Fík
+# Fruit of Brusnice brusinka, missing from wd-ovoce:
+Brusinka

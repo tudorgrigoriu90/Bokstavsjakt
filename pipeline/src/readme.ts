@@ -5,6 +5,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { sqlSeedPath, type DictionaryBundle, type SourceMeta } from './bundle';
 import { SERVER_DATA_KINDS, type PipelineCountry, type ServerDataKind } from './country';
+import { fileListCommand } from './files';
 
 export const readmePath = (lang: string): string => `supabase/seed/${lang}/README.md`;
 
@@ -118,6 +119,33 @@ export function renderReadme(input: ReadmeInput): string {
       ];
     }),
   );
+  const fileLists = country.fileLists ?? [];
+  const regenerateFiles =
+    fileLists.length === 0
+      ? []
+      : [
+          '# Rebuild the lists made from downloaded files (after the Wikidata lists: some are derived',
+          '# from them). <downloads> is a directory with the files of "Downloaded files" below.',
+          fileListCommand(lang),
+        ];
+  const downloads =
+    fileLists.length === 0
+      ? []
+      : [
+          '',
+          '### Downloaded files',
+          '',
+          "The lists below are made from files downloaded once and kept outside the repository (the GeoPackage alone is 260 MB). Download each file to the path shown, below one directory `<downloads>`, then run the `file-lists` command above. Each list's header records the rule that made it.",
+          '',
+          mdTable(
+            ['List', 'File in `<downloads>`', 'Downloaded from'],
+            fileLists.map(({ list, source }) =>
+              source.kind === 'derived'
+                ? [code(list), 'none', `derived from ${source.from.map(code).join(', ')}`]
+                : [code(list), code(source.file), mdText(source.download)],
+            ),
+          ),
+        ];
   const named =
     migrations.length === 0
       ? ['No migration has such a name yet.']
@@ -158,12 +186,14 @@ export function renderReadme(input: ReadmeInput): string {
       `npm run wd-lists -w @bokstavsjakt/pipeline -- ${lang}`,
       '# Rebuild the first-name lists from their counts files.',
       `npm run names -w @bokstavsjakt/pipeline -- ${lang}`,
+      ...regenerateFiles,
       '# Rebuild the bundles, the SQL seed and this file, then the generated indexes.',
       'npm run build -w @bokstavsjakt/pipeline',
       'npm run gen:countries',
       '# Check that nothing is stale (the pipeline tests check the same).',
       'npm run build -w @bokstavsjakt/pipeline -- --check',
       '```',
+      ...downloads,
       '',
       '## How to apply to the live project',
       '',

@@ -129,6 +129,16 @@ attribution, mergesLike }]` (see `LicenceDefinition` in `packages/content/src/li
    `npm run names -w @bokstavsjakt/pipeline -- <code>`. The runner retries a busy endpoint with
    back-off and falls back to the other endpoint (OQ-208); the endpoint that answered is in the
    list's header and `.meta.json`. Commit the `.txt`, `.meta.json` and `.counts.tsv` files.
+   - Lists from **downloaded official files** (a statistics office's code list as CSV, a
+     GeoPackage, the ESCO JSON, a SPARQL result as TSV) are `fileLists` (`FileSource`: file,
+     download URL, format, columns, optional row filter, split, replacements) and lists
+     **derived** from other seed lists (`DerivedSource`: head words shared by at least `min`
+     entries, e.g. "Učitel" from the ESCO occupations) are `fileLists` too
+     (`pipeline/src/files.ts`, BJ-431). Download the files once into a directory outside the
+     repository, then `npm run file-lists -w @bokstavsjakt/pipeline -- <code> --raw <dir>` writes
+     each `<list>.txt` (with its rule in the header) and `<list>.meta.json`; run it after
+     `wd-lists` when a derived list reads recorded lists. The README names every file and where
+     it was downloaded from.
 5. The content module `packages/content/src/<code>/index.ts` exporting `content: CountryContent`
    (`packages/content/src/country.ts`). In this story a stub is enough: `categories: []`,
    `themeNames: {}`, `seasons: []`, `packs: []`, `clubDrops: []`, `schoolPacks: []`,

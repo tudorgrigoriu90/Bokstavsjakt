@@ -1,0 +1,110 @@
+{
+  "lang": "cs",
+  "meta": {
+    "source": "List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), file cs (commit e7ae3d4, 2015-08-19): the sexual, genital and slur terms of its 41, written in base letters; BJ-431",
+    "licence": "CC-BY-4.0",
+    "url": "https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words",
+    "retrieved": "2026-12-11",
+    "count": 24
+  },
+  "policy": "Same policy as the Swedish and Romanian lists (OQ-8): blocks slurs and sexual or genital obscenities only; mild swearing and ordinary words of the source list (čumět, žrát, držka, dršťka, píchat, debil, bordel, hajzl, hovno, prdel, sračka, srát, prcat, chcanky) are not listed. Diacritics fold, so terms are written in base letters. A term is a prefix only where no Czech dictionary entry starts with it after folding: šoustat folds to soustat (soustava, soustruh), kokot starts kokotice (a plant), piče folds to píce (fodder), so those are whole words. The phrase entries of the source (do piče, do prdele) are not listed: the filter judges one word at a time. Needs a native speaker review (OQ-225).",
+  "terms": [
+    {
+      "term": "buzna",
+      "mode": "word"
+    },
+    {
+      "term": "chuj",
+      "mode": "word"
+    },
+    {
+      "term": "curaci",
+      "mode": "word"
+    },
+    {
+      "term": "curak",
+      "mode": "prefix"
+    },
+    {
+      "term": "flundra",
+      "mode": "word"
+    },
+    {
+      "term": "jebat",
+      "mode": "word"
+    },
+    {
+      "term": "kokot",
+      "mode": "word"
+    },
+    {
+      "term": "kokotina",
+      "mode": "word"
+    },
+    {
+      "term": "konomrd",
+      "mode": "word"
+    },
+    {
+      "term": "kunda",
+      "mode": "word"
+    },
+    {
+      "term": "kurva",
+      "mode": "word"
+    },
+    {
+      "term": "mamrd",
+      "mode": "word"
+    },
+    {
+      "term": "mrdat",
+      "mode": "word"
+    },
+    {
+      "term": "mrdka",
+      "mode": "word"
+    },
+    {
+      "term": "mrdnik",
+      "mode": "word"
+    },
+    {
+      "term": "oslosoust",
+      "mode": "word"
+    },
+    {
+      "term": "pica",
+      "mode": "word"
+    },
+    {
+      "term": "picus",
+      "mode": "prefix"
+    },
+    {
+      "term": "pizd",
+      "mode": "prefix"
+    },
+    {
+      "term": "soustat",
+      "mode": "word"
+    },
+    {
+      "term": "sulin",
+      "mode": "word"
+    },
+    {
+      "term": "vypicenec",
+      "mode": "word"
+    },
+    {
+      "term": "zkurv",
+      "mode": "prefix"
+    },
+    {
+      "term": "zmrd",
+      "mode": "word"
+    }
+  ],
+  "allow": []
+}

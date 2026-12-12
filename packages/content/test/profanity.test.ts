@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vectors from '../test-vectors/profanity.json';
 import {
+  CONTENT_LANGS,
   PROFANITY_LISTS,
   buildProfanityExport,
   containsProfanity,
@@ -78,6 +79,9 @@ describe('parseProfanityList', () => {
   });
 });
 
+/** The market a list is used in: its own country, or Sweden for the shared English list. */
+const marketOf = (lang: string) => CONTENT_LANGS.find((c) => c === lang) ?? 'sv';
+
 describe('shipped lists', () => {
   it('are compact (OQ-8) and duplicate-free', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
@@ -89,14 +93,14 @@ describe('shipped lists', () => {
 
   it('do not flag their own allow-list words', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      const market = marketOf(list.lang);
       for (const word of list.allow) expect(containsProfanity(word, market)).toBe(false);
     }
   });
 
   it('flag every listed term', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {
-      const market = list.lang === 'ro' ? 'ro' : 'sv';
+      const market = marketOf(list.lang);
       for (const t of list.terms) expect(containsProfanity(t.term, market)).toBe(true);
     }
   });

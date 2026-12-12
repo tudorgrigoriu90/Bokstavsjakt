@@ -522,6 +522,150 @@
       "term": "labagiu",
       "mode": "prefix",
       "pattern": "^l+a+b+a+g+i+u+"
+    },
+    {
+      "lang": "cs",
+      "term": "buzna",
+      "mode": "word",
+      "pattern": "^b+u+z+n+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "chuj",
+      "mode": "word",
+      "pattern": "^c+h+u+j+$"
+    },
+    {
+      "lang": "cs",
+      "term": "curaci",
+      "mode": "word",
+      "pattern": "^c+u+r+a+c+i+$"
+    },
+    {
+      "lang": "cs",
+      "term": "curak",
+      "mode": "prefix",
+      "pattern": "^c+u+r+a+k+"
+    },
+    {
+      "lang": "cs",
+      "term": "flundra",
+      "mode": "word",
+      "pattern": "^f+l+u+n+d+r+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "jebat",
+      "mode": "word",
+      "pattern": "^j+e+b+a+t+$"
+    },
+    {
+      "lang": "cs",
+      "term": "kokot",
+      "mode": "word",
+      "pattern": "^k+o+k+o+t+$"
+    },
+    {
+      "lang": "cs",
+      "term": "kokotina",
+      "mode": "word",
+      "pattern": "^k+o+k+o+t+i+n+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "konomrd",
+      "mode": "word",
+      "pattern": "^k+o+n+o+m+r+d+$"
+    },
+    {
+      "lang": "cs",
+      "term": "kunda",
+      "mode": "word",
+      "pattern": "^k+u+n+d+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "kurva",
+      "mode": "word",
+      "pattern": "^k+u+r+v+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "mamrd",
+      "mode": "word",
+      "pattern": "^m+a+m+r+d+$"
+    },
+    {
+      "lang": "cs",
+      "term": "mrdat",
+      "mode": "word",
+      "pattern": "^m+r+d+a+t+$"
+    },
+    {
+      "lang": "cs",
+      "term": "mrdka",
+      "mode": "word",
+      "pattern": "^m+r+d+k+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "mrdnik",
+      "mode": "word",
+      "pattern": "^m+r+d+n+i+k+$"
+    },
+    {
+      "lang": "cs",
+      "term": "oslosoust",
+      "mode": "word",
+      "pattern": "^o+s+l+o+s+o+u+s+t+$"
+    },
+    {
+      "lang": "cs",
+      "term": "pica",
+      "mode": "word",
+      "pattern": "^p+i+c+a+$"
+    },
+    {
+      "lang": "cs",
+      "term": "picus",
+      "mode": "prefix",
+      "pattern": "^p+i+c+u+s+"
+    },
+    {
+      "lang": "cs",
+      "term": "pizd",
+      "mode": "prefix",
+      "pattern": "^p+i+z+d+"
+    },
+    {
+      "lang": "cs",
+      "term": "soustat",
+      "mode": "word",
+      "pattern": "^s+o+u+s+t+a+t+$"
+    },
+    {
+      "lang": "cs",
+      "term": "sulin",
+      "mode": "word",
+      "pattern": "^s+u+l+i+n+$"
+    },
+    {
+      "lang": "cs",
+      "term": "vypicenec",
+      "mode": "word",
+      "pattern": "^v+y+p+i+c+e+n+e+c+$"
+    },
+    {
+      "lang": "cs",
+      "term": "zkurv",
+      "mode": "prefix",
+      "pattern": "^z+k+u+r+v+"
+    },
+    {
+      "lang": "cs",
+      "term": "zmrd",
+      "mode": "word",
+      "pattern": "^z+m+r+d+$"
     }
   ],
   "allow": [

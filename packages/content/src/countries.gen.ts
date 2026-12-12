@@ -2,8 +2,9 @@
 // Do not edit: run `npm run gen:countries` (docs/runbooks/add-a-country.md).
 import { content as sv } from './sv';
 import { content as ro } from './ro';
+import { content as cs } from './cs';
 
 /** Countries that ship content, in registry order. */
-export const CONTENT_LANGS = ['sv', 'ro'] as const;
+export const CONTENT_LANGS = ['sv', 'ro', 'cs'] as const;
 
-export const COUNTRY_CONTENT = { sv, ro };
+export const COUNTRY_CONTENT = { sv, ro, cs };

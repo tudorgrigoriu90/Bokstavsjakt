@@ -65,6 +65,27 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 
 ## Game content
 
+### Czech category library
+
+- **Id:** `content.cs.categories`
+- **Licence:** Original work, owned by the Kubi project (`LicenseRef-Original`)
+- **Source:** Kubi project (authored in packages/content/src/cs/categories.ts)
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 0
+- **Status:** shipped
+
+### Profanity term list (cs)
+
+- **Id:** `content.profanity.cs`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), file cs (commit e7ae3d4, 2015-08-19): the sexual, genital and slur terms of its 41, written in base letters; BJ-431
+- **URL:** https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
+- **Retrieved:** 2026-12-11
+- **Items:** 24
+- **Status:** shipped
+- **Obligations:** Credit: List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), file cs (commit e7ae3d4, 2015-08-19): the sexual, genital and slur terms of its 41, written in base letters; BJ-431, https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words, licensed CC BY 4.0. Changed: a subset of the terms, written in folded form.
+
 ### Profanity term list (en)
 
 - **Id:** `content.profanity.en`
@@ -126,6 +147,194 @@ retrieval date and item count (LEG-5, CNT-3). Allowed licences: `CC0-1.0`, `CC-B
 - **Status:** shipped
 
 ## Dictionaries
+
+### Dictionary cs/ceske-hory (vbb8f90311795)
+
+- **Id:** `dict.cs.ceske-hory`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** ČÚZK, 2026: Geonames (INSPIRE Zeměpisná jména), mountain ranges, highlands and basins; CC BY 4.0 under the ČÚZK conditions (https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx); names filtered by type and de-duplicated; Wikidata labels: hory, kopce a pohoří v Česku (query recorded in pipeline/seed/cs/wd-hory-cz.txt, BJ-431), CC0
+- **URL:** https://openzu.cuzk.gov.cz/opendata/GN/GN.zip
+- **Retrieved:** 2026-12-12
+- **Items:** 3299
+- **Status:** shipped
+- **Obligations:** Credit: ČÚZK, 2026: Geonames (INSPIRE Zeměpisná jména), mountain ranges, highlands and basins; CC BY 4.0 under the ČÚZK conditions (https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx); names filtered by type and de-duplicated; Wikidata labels: hory, kopce a pohoří v Česku (query recorded in pipeline/seed/cs/wd-hory-cz.txt, BJ-431), CC0, https://openzu.cuzk.gov.cz/opendata/GN/GN.zip, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/cesky-ort (v7471c1d7afb4)
+
+- **Id:** `dict.cs.cesky-ort`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** Český statistický úřad (ČSÚ), číselník 43 „Obec a vojenský újezd (CISOB)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena)
+- **URL:** https://apl.czso.cz/iSMS/cisdet.jsp?kodcis=43
+- **Retrieved:** 2026-12-11
+- **Items:** 5313
+- **Status:** shipped
+- **Obligations:** Credit: Český statistický úřad (ČSÚ), číselník 43 „Obec a vojenský újezd (CISOB)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena), https://apl.czso.cz/iSMS/cisdet.jsp?kodcis=43, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/djur (vc1538c909885)
+
+- **Id:** `dict.cs.djur`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata labels: savci (query recorded in pipeline/seed/cs/wd-savci.txt, BJ-431), CC0; Wikidata labels: ptáci (query recorded in pipeline/seed/cs/wd-ptaci.txt, BJ-431), CC0; Wikidata labels: ryby (query recorded in pipeline/seed/cs/wd-ryby.txt, BJ-431), CC0; Wikidata labels: hmyz (query recorded in pipeline/seed/cs/wd-hmyz.txt, BJ-431), CC0; Wikidata labels: plazi, obojživelníci, pavoukovci, měkkýši a korýši (query recorded in pipeline/seed/cs/wd-zvirata-ostatni.txt, BJ-431), CC0; Wikidata (Czech Wikipedia titles of taxa), first word of two-word names, derived; CC0; Wikidata labels: psí plemena (query recorded in pipeline/seed/cs/wd-plemena-psu.txt, BJ-431), CC0; Wikidata labels: kočičí plemena (query recorded in pipeline/seed/cs/wd-plemena-kocek.txt, BJ-431), CC0
+- **URL:** https://www.wikidata.org
+- **Retrieved:** 2026-12-12
+- **Items:** 6575
+- **Status:** shipped
+
+### Dictionary cs/fagel (v03c5bd7cc2f2)
+
+- **Id:** `dict.cs.fagel`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata labels: ptáci (query recorded in pipeline/seed/cs/wd-ptaci.txt, BJ-431), CC0
+- **URL:** https://www.wikidata.org
+- **Retrieved:** 2026-12-12
+- **Items:** 1943
+- **Status:** shipped
+
+### Dictionary cs/farg (v40ebde7dbee3)
+
+- **Id:** `dict.cs.farg`
+- **Licence:** Original work, owned by the Kubi project (`LicenseRef-Original`)
+- **Source:** Wikidata labels: barvy (query recorded in pipeline/seed/cs/wd-barvy.txt, BJ-431), CC0; Kubi hand-made gap-fill lists for Czech (pipeline/seed/cs/hand-*.txt: everyday words missing from the Wikidata lists, each entry justified in the file, awaiting native review, OQ-224; BJ-431)
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 70
+- **Status:** shipped
+
+### Dictionary cs/fisk (va709b5d41b26)
+
+- **Id:** `dict.cs.fisk`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata labels: ryby (query recorded in pipeline/seed/cs/wd-ryby.txt, BJ-431), CC0
+- **URL:** https://www.wikidata.org
+- **Retrieved:** 2026-12-12
+- **Items:** 692
+- **Status:** shipped
+
+### Dictionary cs/fornamn (vc1315b2dfad6)
+
+- **Id:** `dict.cs.fornamn`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata given names (P735) of people with Czech or Czechoslovak citizenship with at least 2 bearers born since 1900, CC0; queries in pipeline/seed/cs/jmena-wikidata.counts.tsv; BJ-431
+- **URL:** https://query.wikidata.org
+- **Retrieved:** 2026-12-11
+- **Items:** 941
+- **Status:** shipped
+
+### Dictionary cs/frukt (v631bb0d526d2)
+
+- **Id:** `dict.cs.frukt`
+- **Licence:** Original work, owned by the Kubi project (`LicenseRef-Original`)
+- **Source:** Wikidata labels: ovoce (query recorded in pipeline/seed/cs/wd-ovoce.txt, BJ-431), CC0; Kubi hand-made gap-fill lists for Czech (pipeline/seed/cs/hand-*.txt: everyday words missing from the Wikidata lists, each entry justified in the file, awaiting native review, OQ-224; BJ-431)
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 65
+- **Status:** shipped
+
+### Dictionary cs/huvudstad (v22b66dd611aa)
+
+- **Id:** `dict.cs.huvudstad`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** EU Vocabularies, Place authority table (Publications Office of the European Union), capitals of countries, Czech labels, © European Union, CC BY 4.0; Wikidata labels: hlavní města suverénních států (query recorded in pipeline/seed/cs/wd-hlavni-mesta.txt, BJ-431), CC0
+- **URL:** https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/place
+- **Retrieved:** 2026-12-12
+- **Items:** 259
+- **Status:** shipped
+- **Obligations:** Credit: EU Vocabularies, Place authority table (Publications Office of the European Union), capitals of countries, Czech labels, © European Union, CC BY 4.0; Wikidata labels: hlavní města suverénních států (query recorded in pipeline/seed/cs/wd-hlavni-mesta.txt, BJ-431), CC0, https://op.europa.eu/en/web/eu-vocabularies/dataset/-/resource?uri=http://publications.europa.eu/resource/dataset/place, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/insekt (v511f3e606201)
+
+- **Id:** `dict.cs.insekt`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata labels: hmyz (query recorded in pipeline/seed/cs/wd-hmyz.txt, BJ-431), CC0
+- **URL:** https://www.wikidata.org
+- **Retrieved:** 2026-12-12
+- **Items:** 773
+- **Status:** shipped
+
+### Dictionary cs/kraj (v9e0f9cbdb26c)
+
+- **Id:** `dict.cs.kraj`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** Český statistický úřad (ČSÚ), číselník 100 „Kraj (NUTS 3)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena)
+- **URL:** https://apl.czso.cz/iSMS/cisdet.jsp?kodcis=100
+- **Retrieved:** 2026-12-11
+- **Items:** 28
+- **Status:** shipped
+- **Obligations:** Credit: Český statistický úřad (ČSÚ), číselník 100 „Kraj (NUTS 3)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena), https://apl.czso.cz/iSMS/cisdet.jsp?kodcis=100, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/land (vddb0a684232c)
+
+- **Id:** `dict.cs.land`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** Český statistický úřad (ČSÚ), číselník 86 „Číselník zemí (CZEM)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena); EU Vocabularies, Countries and territories authority table (Publications Office of the European Union), Czech labels, status CURRENT, © European Union; reuse under Commission Decision 2011/833/EU, credited as CC BY 4.0 as for ESCO (BJ-414); Wikidata labels: suverénní státy (query recorded in pipeline/seed/cs/wd-staty.txt, BJ-431), CC0
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 319
+- **Status:** shipped
+- **Obligations:** Credit: Český statistický úřad (ČSÚ), číselník 86 „Číselník zemí (CZEM)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena); EU Vocabularies, Countries and territories authority table (Publications Office of the European Union), Czech labels, status CURRENT, © European Union; reuse under Commission Decision 2011/833/EU, credited as CC BY 4.0 as for ESCO (BJ-414); Wikidata labels: suverénní státy (query recorded in pipeline/seed/cs/wd-staty.txt, BJ-431), CC0, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/sport (v905464ed080f)
+
+- **Id:** `dict.cs.sport`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata labels: sporty (query recorded in pipeline/seed/cs/wd-sporty.txt, BJ-431), CC0
+- **URL:** https://www.wikidata.org
+- **Retrieved:** 2026-12-12
+- **Items:** 343
+- **Status:** shipped
+
+### Dictionary cs/stad (v9a9bd9c83f1a)
+
+- **Id:** `dict.cs.stad`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** Český statistický úřad (ČSÚ), číselník 43 „Obec a vojenský újezd (CISOB)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena); ČÚZK, Index českých exonym (Jména světa, Praha 2025), settlements; CC BY 4.0 as stated on the layer; names filtered by object type and de-duplicated; EU Vocabularies, Place authority table (Publications Office of the European Union), capitals of countries, Czech labels, © European Union, CC BY 4.0; Wikidata labels: hlavní města suverénních států (query recorded in pipeline/seed/cs/wd-hlavni-mesta.txt, BJ-431), CC0; Wikidata labels: známá města světa (query recorded in pipeline/seed/cs/wd-mesta-svet.txt, BJ-431), CC0; Wikidata labels: známá velkoměsta a města světa (query recorded in pipeline/seed/cs/wd-velka-mesta-svet.txt, BJ-431), CC0
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 9944
+- **Status:** shipped
+- **Obligations:** Credit: Český statistický úřad (ČSÚ), číselník 43 „Obec a vojenský újezd (CISOB)“; CC BY 4.0 under the ČSÚ terms (https://csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu); names filtered and de-duplicated (data upravena); ČÚZK, Index českých exonym (Jména světa, Praha 2025), settlements; CC BY 4.0 as stated on the layer; names filtered by object type and de-duplicated; EU Vocabularies, Place authority table (Publications Office of the European Union), capitals of countries, Czech labels, © European Union, CC BY 4.0; Wikidata labels: hlavní města suverénních států (query recorded in pipeline/seed/cs/wd-hlavni-mesta.txt, BJ-431), CC0; Wikidata labels: známá města světa (query recorded in pipeline/seed/cs/wd-mesta-svet.txt, BJ-431), CC0; Wikidata labels: známá velkoměsta a města světa (query recorded in pipeline/seed/cs/wd-velka-mesta-svet.txt, BJ-431), CC0, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/svamp (vd59e80ff0471)
+
+- **Id:** `dict.cs.svamp`
+- **Licence:** CC0 1.0 (public domain dedication) (`CC0-1.0`)
+- **Source:** Wikidata labels: houby (query recorded in pipeline/seed/cs/wd-houby.txt, BJ-431), CC0; Wikidata (Czech Wikipedia titles of taxa), first word of two-word names, derived; CC0
+- **URL:** https://www.wikidata.org
+- **Retrieved:** 2026-12-12
+- **Items:** 620
+- **Status:** shipped
+
+### Dictionary cs/vatten (v726285fa3e1b)
+
+- **Id:** `dict.cs.vatten`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** ČÚZK, 2026: Geonames (INSPIRE Zeměpisná jména), rivers; CC BY 4.0 under the ČÚZK conditions (https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx); names filtered by type and de-duplicated; ČÚZK, 2026: Geonames (INSPIRE Zeměpisná jména), reservoirs and lakes; CC BY 4.0 under the ČÚZK conditions (https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx); names filtered by type and de-duplicated; ČÚZK, Index českých exonym (Jména světa, Praha 2025), waters; CC BY 4.0 as stated on the layer; names filtered by object type and de-duplicated; Wikidata labels: známá jezera, moře, zálivy, průlivy a oceány světa (query recorded in pipeline/seed/cs/wd-vody-svet.txt, BJ-431), CC0; Wikidata labels: okrajová, přilehlá a vnitrozemská moře světa (query recorded in pipeline/seed/cs/wd-more-svet.txt, BJ-431), CC0; Wikidata labels: známé řeky světa (query recorded in pipeline/seed/cs/wd-reky-svet.txt, BJ-431), CC0
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 2228
+- **Status:** shipped
+- **Obligations:** Credit: ČÚZK, 2026: Geonames (INSPIRE Zeměpisná jména), rivers; CC BY 4.0 under the ČÚZK conditions (https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx); names filtered by type and de-duplicated; ČÚZK, 2026: Geonames (INSPIRE Zeměpisná jména), reservoirs and lakes; CC BY 4.0 under the ČÚZK conditions (https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx); names filtered by type and de-duplicated; ČÚZK, Index českých exonym (Jména světa, Praha 2025), waters; CC BY 4.0 as stated on the layer; names filtered by object type and de-duplicated; Wikidata labels: známá jezera, moře, zálivy, průlivy a oceány světa (query recorded in pipeline/seed/cs/wd-vody-svet.txt, BJ-431), CC0; Wikidata labels: okrajová, přilehlá a vnitrozemská moře světa (query recorded in pipeline/seed/cs/wd-more-svet.txt, BJ-431), CC0; Wikidata labels: známé řeky světa (query recorded in pipeline/seed/cs/wd-reky-svet.txt, BJ-431), CC0, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
+
+### Dictionary cs/vaxt (vda78b953ee31)
+
+- **Id:** `dict.cs.vaxt`
+- **Licence:** Original work, owned by the Kubi project (`LicenseRef-Original`)
+- **Source:** Wikidata labels: rostliny (query recorded in pipeline/seed/cs/wd-rostliny.txt, BJ-431), CC0; Wikidata (Czech Wikipedia titles of taxa), first word of two-word names, derived; CC0; Wikidata labels: ovoce (query recorded in pipeline/seed/cs/wd-ovoce.txt, BJ-431), CC0; Kubi hand-made gap-fill lists for Czech (pipeline/seed/cs/hand-*.txt: everyday words missing from the Wikidata lists, each entry justified in the file, awaiting native review, OQ-224; BJ-431)
+- **URL:** n/a
+- **Retrieved:** 2026-12-12
+- **Items:** 4587
+- **Status:** shipped
+
+### Dictionary cs/yrke (vb2568bbbd684)
+
+- **Id:** `dict.cs.yrke`
+- **Licence:** CC BY 4.0 (`CC-BY-4.0`)
+- **Source:** ESCO (European Skills, Competences, Qualifications and Occupations) v1.2.0, Czech occupation labels, © European Union. This service uses the ESCO classification of the European Commission; labels filtered (modified); ESCO (European Skills, Competences, Qualifications and Occupations) v1.2.0, Czech occupation labels, © European Union. This service uses the ESCO classification of the European Commission; labels filtered (modified); head words that head at least 3 labels, derived
+- **URL:** https://esco.ec.europa.eu
+- **Retrieved:** 2026-12-11
+- **Items:** 8938
+- **Status:** shipped
+- **Obligations:** Credit: ESCO (European Skills, Competences, Qualifications and Occupations) v1.2.0, Czech occupation labels, © European Union. This service uses the ESCO classification of the European Commission; labels filtered (modified); ESCO (European Skills, Competences, Qualifications and Occupations) v1.2.0, Czech occupation labels, © European Union. This service uses the ESCO classification of the European Commission; labels filtered (modified); head words that head at least 3 labels, derived, https://esco.ec.europa.eu, licensed CC BY 4.0. Changed: entries filtered (length, profanity) and normalised for matching.
 
 ### Dictionary ro/blomma (v02056db080b0)
 

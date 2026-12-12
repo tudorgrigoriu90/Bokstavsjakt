@@ -1,0 +1,7 @@
+{
+  "source": "Wikidata labels: ptáci (query recorded in pipeline/seed/cs/wd-ptaci.txt, BJ-431), CC0",
+  "licence": "CC0-1.0",
+  "url": "https://www.wikidata.org",
+  "retrieved": "2026-12-12",
+  "endpoint": "https://qlever.dev/api/wikidata"
+}
