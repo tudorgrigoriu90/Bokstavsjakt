@@ -73,6 +73,31 @@ describe('Answering (BJ-174)', () => {
     expect(blur).toHaveBeenCalledTimes(1);
   });
 
+  it('"Nästa fält" jumps to the next empty field and is off when all are filled (BJ-451)', async () => {
+    const focused: string[] = [];
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(function (this: unknown) {
+      const { props } = this as { props: { accessibilityLabel?: string } };
+      focused.push(String(props.accessibilityLabel));
+    });
+    await show();
+    await type(1, 'Oslo');
+    await type(2, 'Olle');
+    await fireEvent(field(1), 'focus');
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa fält' }));
+    expect(focused.at(-1)).toMatch(/svar 3 av 4$/);
+    await fireEvent(field(4), 'focus');
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa fält' }));
+    expect(focused.at(-1)).toMatch(/svar 3 av 4$/);
+    await type(3, 'Oboe');
+    await type(4, 'Oreo');
+    expect(screen.getByRole('button', { name: 'Nästa fält' })).toBeDisabled();
+  });
+
+  it('"Nästa fält" is there with the time-only rule too (BJ-451)', async () => {
+    await show('time_only');
+    expect(screen.getByRole('button', { name: 'Nästa fält' })).toBeOnTheScreen();
+  });
+
   it('keeps å/ä/ö through IME composition and warns softly on a wrong first letter', async () => {
     await show();
     for (const step of ['O', 'Ö', 'Ör', 'Öre', 'Örebro']) await type(1, step);

@@ -67,6 +67,8 @@ export const sv = {
     skipA11y: 'Börja skriva',
   },
   answering: {
+    nextField: 'Nästa fält',
+    nextFieldHint: 'Går till nästa tomma fält',
     round: 'Omgång {number}/{total}',
     filled: '{count}/{total} ifyllda',
     stop: 'STOPP!',

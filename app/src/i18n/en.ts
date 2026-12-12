@@ -61,6 +61,8 @@ export const en: Dictionary = {
     skipA11y: 'Start writing',
   },
   answering: {
+    nextField: 'Next field',
+    nextFieldHint: 'Goes to the next empty field',
     round: 'Round {number}/{total}',
     filled: '{count}/{total} filled',
     stop: 'STOP!',

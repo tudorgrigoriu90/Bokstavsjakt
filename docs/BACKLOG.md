@@ -994,16 +994,16 @@
 - **Tests (write first):** Component tests of the round screen with a faked `AppState`, `Platform` and timers. Not covered here: leaving the room screen with the back button during a round, the silent `too_late` (finding APP-3), server-side updates until the grace end (audit A6), and real devices (BJ-303, BJ-335).
 - **Definition of Done:** §14.7
 
-### BJ-451 · "Nästa" button next to KLAR jumps to the next empty field
+### BJ-451 · "Nästa fält" button next to STOPP / Klar jumps to the next empty field
 
 - **Type:** Story · **Priority:** Medium · **Phase:** 1.1 · **Estimate:** 1 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-171
 - **Requirements:** FR-031
 - **Labels:** app · **Track:** APP
-- **Description:** As a player in a race, I want a button next to KLAR that takes me to the next field I have not filled in, so I lose no time scrolling (owner request 2026-12-12). Built after the feature freeze is lifted (CLAUDE.md), unless the owner says otherwise.
+- **Description:** As a player in a race, I want a button next to STOPP / Klar that takes me to the next field I have not filled in, so I lose no time scrolling (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
-  1. During a round a "Nästa" button sits next to KLAR; it focuses the next empty answer field after the current one, wrapping to the first empty one, and scrolls it into view.
+  1. During a round a "Nästa fält" button sits next to STOPP (rooms) or Klar (solo, daily); it focuses the next empty answer field after the current one, wrapping to the first empty one; focusing the field brings it into view with the keyboard.
   2. When every field is filled the button is disabled (KLAR stays the main action); it never submits or stops the round.
   3. Works in rooms, solo and timed modes; label in sv/en/ro; screen-reader label and ≥ 48 dp target (NFR-ACC).
 - **Tests (write first):** next-empty-field helper (wrap, all filled), round screen focuses and scrolls on press, disabled state.
@@ -1647,7 +1647,7 @@
 - **Depends on:** BJ-240, BJ-357
 - **Requirements:** FR-100
 - **Labels:** app · **Track:** APP
-- **Description:** As a player, I want a reminder the day before a seasonal category ends, so I can play it before it is gone (owner request 2026-12-12). Built after the feature freeze is lifted (CLAUDE.md), unless the owner says otherwise.
+- **Description:** As a player, I want a reminder the day before a seasonal category ends, so I can play it before it is gone (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
   1. Opt-in, under the same Settings reminders as BJ-240; one local notification at the reminder time on the last day of a season the player's country has, at most one per season.
   2. Season end dates come from the season data the app already has; no push token, no server (ADR-0005).
@@ -1662,7 +1662,7 @@
 - **Depends on:** BJ-240, BJ-223
 - **Requirements:** FR-100
 - **Labels:** app · **Track:** APP
-- **Description:** As a player, I want an optional evening nudge to start a game with a friend, so I come back with people I know (owner request 2026-12-12). Built after the feature freeze is lifted (CLAUDE.md), unless the owner says otherwise.
+- **Description:** As a player, I want an optional evening nudge to start a game with a friend, so I come back with people I know (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
   1. Separate opt-in switch in Settings (off by default); a local notification at 19:30 at most twice a week and never on a day the player already played a room game.
   2. Tapping it opens the create-room screen; no push token, no server (ADR-0005).
@@ -1677,7 +1677,7 @@
 - **Depends on:** BJ-223, BJ-241
 - **Requirements:** FR-101
 - **Labels:** backend, app · **Track:** DB+APP
-- **Description:** As a player, I want to be told when someone sends me a friend request, and to add the players I just played with, so friendships grow from real games (owner request 2026-12-12). Built after the feature freeze is lifted (CLAUDE.md), unless the owner says otherwise.
+- **Description:** As a player, I want to be told when someone sends me a friend request, and to add the players I just played with, so friendships grow from real games (owner request 2026-12-12). The owner asked to build it now, before the freeze ends (2026-12-12).
 - **Acceptance criteria:**
   1. After a room game the podium offers "Lägg till som vän" for each human player who is not yet a friend (no upsell, respects blocks).
   2. A received request shows an in-app badge on Friends at once; a push is sent only if the player opted in to friend notifications (BJ-241 switch), at most one per sender per day, nothing across a block.

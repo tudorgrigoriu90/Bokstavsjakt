@@ -19,6 +19,8 @@ export interface AnswerFieldProps {
   editable: boolean;
   inputRef: Ref<ComponentRef<typeof TextInput>>;
   onNext: (index: number) => void;
+  /** Tells the screen which field has the focus ("Nästa fält", BJ-451). */
+  onFocusField?: (index: number) => void;
 }
 
 /**
@@ -36,6 +38,7 @@ export const AnswerField = memo(function AnswerField({
   editable,
   inputRef,
   onNext,
+  onFocusField,
 }: AnswerFieldProps) {
   const t = useT();
   const value = useAnswers((s) => s.answers[index] ?? '');
@@ -63,6 +66,7 @@ export const AnswerField = memo(function AnswerField({
       returnKeyLabel={last ? undefined : t('answering.next')}
       submitBehavior={last ? 'blurAndSubmit' : 'submit'}
       onSubmitEditing={() => onNext(index)}
+      onFocus={() => onFocusField?.(index)}
     />
   );
 });

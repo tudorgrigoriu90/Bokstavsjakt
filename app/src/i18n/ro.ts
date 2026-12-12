@@ -66,6 +66,8 @@ export const ro: Dictionary = {
     skipA11y: 'Începe să scrii',
   },
   answering: {
+    nextField: 'Câmpul următor',
+    nextFieldHint: 'Sare la următorul câmp gol',
     round: 'Runda {number}/{total}',
     filled: '{count}/{total} completate',
     stop: 'STOP!',

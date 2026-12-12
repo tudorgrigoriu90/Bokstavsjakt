@@ -1,6 +1,6 @@
 import { startsWithLetter, type RoomLanguage } from '@bokstavsjakt/game-core';
-import { useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { View, type TextInput } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { LetterTile } from '@/components/LetterTile';
@@ -10,6 +10,8 @@ import { TextField } from '@/components/TextField';
 import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
+import { nextEmptyIndex } from '@/lib/nextEmpty';
+import { NextFieldButton } from '@/screens/round/NextFieldButton';
 import { useTheme } from '@/theme/useTheme';
 
 export interface AnswerField {
@@ -78,6 +80,11 @@ export function TimedAnswerScreen({
   const [left, setLeft] = useState(() => remainingAt(now()));
   const answersRef = useRef(answers);
   const finished = useRef(false);
+  const inputs = useRef<(ComponentRef<typeof TextInput> | null)[]>([]);
+  const focusedField = useRef<number | null>(null);
+  const focusField = (i: number | null) => {
+    if (i !== null) inputs.current[i]?.focus();
+  };
   const warned = useRef(false);
 
   const finish = () => {
@@ -137,7 +144,19 @@ export function TimedAnswerScreen({
           <Text color="textMuted" center>
             {t('solo.filled', { count: filled, total: fields.length })}
           </Text>
-          <Button label={finishLabel} onPress={finish} disabled={busy} loading={busy} />
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <NextFieldButton
+              disabled={busy || filled === fields.length}
+              onPress={() => focusField(nextEmptyIndex(answersRef.current, focusedField.current))}
+            />
+            <Button
+              label={finishLabel}
+              onPress={finish}
+              disabled={busy}
+              loading={busy}
+              style={{ flex: 1 }}
+            />
+          </View>
         </>
       }
     >
@@ -183,6 +202,13 @@ export function TimedAnswerScreen({
             maxLength={40}
             error={wrong ? t('solo.wrongLetter', { letter }) : null}
             returnKeyType={i === fields.length - 1 ? 'done' : 'next'}
+            ref={(el) => {
+              inputs.current[i] = el;
+            }}
+            onFocus={() => {
+              focusedField.current = i;
+            }}
+            onSubmitEditing={() => focusField(i + 1 < fields.length ? i + 1 : null)}
           />
         );
       })}

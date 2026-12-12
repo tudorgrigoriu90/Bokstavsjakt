@@ -1,7 +1,7 @@
 import { canPressStop } from '@bokstavsjakt/game-core';
 import type { RoomSnapshot } from '@bokstavsjakt/protocol';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import type { TextInput } from 'react-native';
+import { View, type TextInput } from 'react-native';
 
 import { ApiError } from '@/api/errors';
 import { callRpc } from '@/api/rpc';
@@ -12,11 +12,14 @@ import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
 import { errorMessage, useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
+import { nextEmptyIndex } from '@/lib/nextEmpty';
 import { filledCount, useAnswers } from '@/stores/answers';
 import { useConnectivity } from '@/stores/connectivity';
 import { useRoom } from '@/stores/room';
+import { useTheme } from '@/theme/useTheme';
 
 import { AnswerField } from './AnswerField';
+import { NextFieldButton } from './NextFieldButton';
 import { GameHeader } from './GameHeader';
 
 export interface AnsweringProps {
@@ -67,6 +70,14 @@ export function Answering({
     },
     [inputs],
   );
+  const focusedField = useRef<number | null>(null);
+  const onFocusField = useCallback((i: number) => {
+    focusedField.current = i;
+  }, []);
+  const onNextField = useCallback(() => {
+    const i = nextEmptyIndex(useAnswers.getState().answers, focusedField.current);
+    if (i !== null) inputs.current[i]?.focus();
+  }, []);
   const refs = useMemo(
     () =>
       Array.from({ length: total }, (_, i) => (el: Input | null) => {
@@ -109,6 +120,7 @@ export function Answering({
           total={total}
           disabled={!canEdit || snapshot.room.state !== 'ANSWERING'}
           onStopped={onStopped}
+          onNextField={onNextField}
         />
       }
     >
@@ -123,6 +135,7 @@ export function Answering({
           editable={canEdit}
           inputRef={refs[i] ?? null}
           onNext={onNext}
+          onFocusField={onFocusField}
         />
       ))}
     </Screen>
@@ -134,11 +147,13 @@ interface StopFooterProps {
   total: number;
   disabled: boolean;
   onStopped?: () => void;
+  onNextField: () => void;
 }
 
 /** "6/8 ifyllda" + STOPP (or the time-only note). Re-renders on the filled count only. */
-function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
+function StopFooter({ snapshot, total, disabled, onStopped, onNextField }: StopFooterProps) {
   const t = useT();
+  const { spacing } = useTheme();
   const rule = snapshot.room.settings.stopRule;
   const filled = useAnswers((s) => filledCount(s.answers));
   const [busy, setBusy] = useState(false);
@@ -174,15 +189,22 @@ function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
     }
   };
 
+  const nextField = (
+    <NextFieldButton disabled={disabled || filled === total} onPress={onNextField} />
+  );
+
   return (
     <>
       <Text color="textMuted" center testID="filled">
         {t('answering.filled', { count: filled, total })}
       </Text>
       {rule === 'time_only' ? (
-        <Text variant="caption" color="textMuted" center>
-          {t('answering.timeOnly')}
-        </Text>
+        <>
+          <Text variant="caption" color="textMuted" center>
+            {t('answering.timeOnly')}
+          </Text>
+          {nextField}
+        </>
       ) : (
         <>
           {rule === 'any_filled' ? (
@@ -195,14 +217,18 @@ function StopFooter({ snapshot, total, disabled, onStopped }: StopFooterProps) {
               {hint}
             </Text>
           )}
-          <Button
-            label={t('answering.stop')}
-            onPress={() => void press()}
-            disabled={!allowed || disabled}
-            loading={busy}
-            accessibilityHint={allowed ? undefined : hint}
-            testID="stop"
-          />
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            {nextField}
+            <Button
+              label={t('answering.stop')}
+              onPress={() => void press()}
+              disabled={!allowed || disabled}
+              loading={busy}
+              accessibilityHint={allowed ? undefined : hint}
+              testID="stop"
+              style={{ flex: 1 }}
+            />
+          </View>
         </>
       )}
     </>
