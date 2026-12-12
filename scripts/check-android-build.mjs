@@ -13,6 +13,7 @@ export const DOWNLOAD_LIMIT_BYTES = 40 * 1024 * 1024;
 
 const PACKAGE_RE = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/u;
 const SEMVER_RE = /^\d+\.\d+\.\d+$/u;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 
 /** @param {unknown} json parsed app.json */
 export function checkAppJson(json) {
@@ -36,6 +37,9 @@ export function checkAppJson(json) {
     if (expo.version !== want)
       problems.push(`expo.version must be ${want} (before 1.0 the patch is the versionCode)`);
   }
+  // BJ-457: getExpoPushTokenAsync needs the EAS project id (invite and friend pushes, OQ-84).
+  if (!UUID_RE.test(String(expo.extra?.eas?.projectId)))
+    problems.push('expo.extra.eas.projectId must be the EAS project UUID');
   const links = (android.intentFilters ?? []).filter((/** @type {any} */ f) =>
     (f.data ?? []).some(
       (/** @type {any} */ d) => d.scheme === 'https' && String(d.pathPrefix).endsWith('/r'),

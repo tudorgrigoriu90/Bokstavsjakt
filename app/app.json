@@ -77,7 +77,8 @@
     "extra": {
       "pagesDomain": "kubi.nytta-ai.se",
       "pagesBaseUrl": "https://kubi.nytta-ai.se",
-      "contactEmail": "info@nytta-ai.se"
+      "contactEmail": "info@nytta-ai.se",
+      "eas": { "projectId": "18800410-f97a-4001-999b-d0fa5b2d0283" }
     }
   }
 }

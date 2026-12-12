@@ -29,6 +29,7 @@ const GOOD = {
         },
       ],
     },
+    extra: { eas: { projectId: '18800410-f97a-4001-999b-d0fa5b2d0283' } },
   },
 };
 
@@ -41,6 +42,17 @@ test('the real app.json passes', () => {
 
 test('checkAppJson accepts a complete config', () => {
   assert.deepEqual(checkAppJson(GOOD), []);
+});
+
+test('checkAppJson needs the EAS project id for push tokens (BJ-457)', () => {
+  for (const id of [undefined, '', 'kubi', '18800410-f97a-4001-999b']) {
+    const bad = clone();
+    bad.expo.extra.eas.projectId = id;
+    assert.ok(
+      checkAppJson(bad).some((p) => /projectId/.test(p)),
+      String(id),
+    );
+  }
 });
 
 test('checkAppJson needs kubi first and keeps the old scheme for old invites (OQ-98)', () => {
