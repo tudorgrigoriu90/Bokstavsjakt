@@ -83,9 +83,6 @@ describe('parseProfanityList', () => {
   });
 });
 
-/** The market a list is used in: its own country, or Sweden for the shared English list. */
-const marketOf = (lang: string) => CONTENT_LANGS.find((c) => c === lang) ?? 'sv';
-
 describe('shipped lists', () => {
   it('are compact (OQ-8) and duplicate-free', () => {
     for (const list of Object.values(PROFANITY_LISTS)) {

@@ -77,6 +77,8 @@ export const cs: Dictionary = {
     skipA11y: 'Začít psát',
   },
   answering: {
+    nextField: 'Další pole',
+    nextFieldHint: 'Přejde na další prázdné pole',
     round: 'Kolo {number}/{total}',
     filled: 'Vyplněno {count}/{total}',
     stop: 'STOP!',
@@ -181,6 +183,9 @@ export const cs: Dictionary = {
       'Napiš ke každé kategorii jedno slovo, které začíná písmenem kola. Až máš hotovo, zmáčkni STOP, nebo počkej, než vyprší čas. Pak si navzájem zkontrolujete odpovědi: jedinečná odpověď dostane 10 bodů, stejná odpověď jako u někoho jiného 5.',
   },
   gameOver: {
+    addFriends: 'Budete přátelé?',
+    requestSent: 'Žádost odeslána',
+    nowFriends: 'Jste přátelé',
     title: 'Konečné výsledky',
     winner: '{name} vítězí!',
     winnerYou: 'Vítězíš! Paráda!',
@@ -748,6 +753,8 @@ export const cs: Dictionary = {
     closed: 'Tvůj rok v kostce se otevře 1. prosince.',
   },
   friends: {
+    requestsOne: '1 nová žádost o přátelství',
+    requestsMany: 'Nové žádosti o přátelství: {count}',
     title: 'Přátelé',
     entry: 'Přátelé',
     entryHint: 'Přidej si spoluhráče',
@@ -781,6 +788,10 @@ export const cs: Dictionary = {
     invited: 'Pozváno',
   },
   notifications: {
+    friendTitle: 'Večerní kolo?',
+    friendBody: 'Založ místnost a pozvi kamaráda – zabere to minutu.',
+    seasonTitle: 'Poslední šance',
+    seasonEnds: 'Poslední den: {name} – zahraj si jeho kategorie, než zmizí!',
     invitesChannel: 'Pozvánky od přátel',
     channel: 'Připomínky',
     title: 'Denní výzva',
@@ -1002,10 +1013,15 @@ export const cs: Dictionary = {
     chatFree: 'Volný chat',
     under13: 'Volný chat je pro tvůj profil vypnutý.',
     invitePush: 'Pozvánky od přátel',
-    invitePushHelp: 'Upozornění, když tě kamarád pozve do místnosti.',
+    invitePushHelp:
+      'Upozornění, když tě kamarád pozve do místnosti nebo se s tebou někdo chce přátelit.',
     invitePushUnavailable: 'Upozornění od přátel v této verzi aplikace nefungují.',
     invitePushFailed: 'Upozornění se nepodařilo zapnout. Zkus to znovu.',
     dailyReminder: 'Denní výzva',
+    dailyReminderHelp: 'Denní výzva, konec tvé série a poslední den sezóny.',
+    friendReminder: 'Večerní kolo s kamarádem',
+    friendReminderHelp:
+      'Připomínka v 19:30 v pátek a v neděli, ne ve dny, kdy jsi už v místnosti hrál.',
     reminderTime: 'Čas',
     notificationsOff: 'Upozornění jsou pro aplikaci vypnutá v nastavení telefonu.',
     openPhoneSettings: 'Otevřít nastavení',
