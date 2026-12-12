@@ -86,7 +86,7 @@ export const pl: Dictionary = {
     stopNeedAll: 'Wypełnij wszystkie pola, aby nacisnąć STOP.',
     stopNeedHalf: 'Wypełnij pola (min. {count}), aby nacisnąć STOP.',
     stopNeedOne: 'Wypełnij co najmniej jedno pole, aby nacisnąć STOP.',
-    firstDone: 'Pierwszy gotowy: kto pierwszy naciśnie STOP, kończy rundę dla wszystkich.',
+    firstDone: 'Kto pierwszy naciśnie STOP, kończy rundę dla wszystkich.',
     timeOnly: 'Runda kończy się, gdy minie czas.',
     wrongLetter: 'Nie zaczyna się na {letter}',
     otherScript: 'Inny alfabet: zmień klawiaturę, aby wpisać {letter}',
@@ -493,7 +493,7 @@ export const pl: Dictionary = {
       label: 'Kiedy można nacisnąć STOP?',
       all_filled: 'Wszystkie pola wypełnione',
       half_filled: 'Połowa pól',
-      any_filled: 'Pierwszy gotowy',
+      any_filled: 'Pierwszy STOP',
       time_only: 'Tylko czas',
     },
     reviewTimer: {
@@ -611,7 +611,7 @@ export const pl: Dictionary = {
       body: 'Wpisz po jednym słowie w każdej kategorii, zaczynającym się na tę literę – szybko!',
     },
     card2: {
-      title: 'Pierwszy gotowy naciska STOP',
+      title: 'Kto pierwszy skończy, naciska STOP',
       body: 'Wtedy wszyscy mają trzy sekundy na dokończenie.',
     },
     card3: {
@@ -792,7 +792,7 @@ export const pl: Dictionary = {
   },
   notifications: {
     friendTitle: 'Wieczorna runda?',
-    friendBody: 'Załóż pokój i zaproś znajomego – to zajmie minutę.',
+    friendBody: 'Załóż pokój i zaproś znajomych – to zajmie minutę.',
     seasonTitle: 'Ostatnia szansa',
     seasonEnds: 'Ostatni dzień: {name} – zagraj w te kategorie, zanim znikną!',
     invitesChannel: 'Zaproszenia od znajomych',
@@ -1019,15 +1019,13 @@ export const pl: Dictionary = {
     chatFree: 'Swobodny czat',
     under13: 'Swobodny czat jest wyłączony dla twojego profilu.',
     invitePush: 'Zaproszenia od znajomych',
-    invitePushHelp:
-      'Powiadomienie, gdy znajomy zaprosi cię do pokoju lub ktoś chce zostać twoim znajomym.',
+    invitePushHelp: 'Powiadomienia o zaproszeniach do pokoju i do znajomych.',
     invitePushUnavailable: 'Powiadomienia od znajomych nie działają w tej wersji aplikacji.',
     invitePushFailed: 'Nie udało się włączyć powiadomień. Spróbuj ponownie.',
     dailyReminder: 'Wyzwanie dnia',
     dailyReminderHelp: 'Wyzwanie dnia, koniec twojej serii i ostatni dzień sezonu.',
-    friendReminder: 'Wieczorna runda ze znajomym',
-    friendReminderHelp:
-      'Przypomnienie o 19:30 w piątki i niedziele, ale nie w dni, w które już grałeś w pokoju.',
+    friendReminder: 'Wieczorna runda ze znajomymi',
+    friendReminderHelp: 'Przypomnienie o 19:30 w piątki i niedziele, ale nie w dni z grą w pokoju.',
     reminderTime: 'Godzina',
     notificationsOff: 'Powiadomienia dla aplikacji są wyłączone w ustawieniach telefonu.',
     openPhoneSettings: 'Otwórz ustawienia',

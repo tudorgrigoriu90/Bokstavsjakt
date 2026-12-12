@@ -47,7 +47,7 @@ export const hu: Dictionary = {
       daily: 'Napi kihívás. {status}',
     },
     stepper: { increase: 'Növelés', decrease: 'Csökkentés', value: '{label}, {value}' },
-    reveal: '{number}. kör a(z) {total} közül. A betű: {letter}.',
+    reveal: '{number}/{total}. kör. A betű: {letter}.',
     timeLeft: 'Még {seconds} másodperc',
     gameOver: {
       podium: 'Dobogó: első {first}, második {second}, harmadik {third}',
@@ -66,7 +66,7 @@ export const hu: Dictionary = {
       searchA11y: '{text} keresése a Google-ben (új lapon nyílik meg)',
     },
     stop: 'STOP! {line} Még {seconds} másodperc.',
-    answering: { field: '{category}, {index}. válasz a(z) {total} közül' },
+    answering: { field: '{category}, {index}/{total}. válasz' },
   },
   reveal: {
     round: '{number}. kör / {total}',
@@ -286,7 +286,7 @@ export const hu: Dictionary = {
     retry: 'Próbáld újra',
     roomFull: {
       title: 'A szoba megtelt',
-      body: 'Mind a(z) {max} hely foglalt.',
+      body: 'Minden hely foglalt ({max}).',
       bodyUnknown: 'Minden hely foglalt.',
     },
     roomClosed: {
@@ -410,7 +410,7 @@ export const hu: Dictionary = {
     shareMessage: 'Játssz velem Kubit! Kód: {code}: {url}',
     qr: 'QR-kód',
     hideQr: 'QR-kód elrejtése',
-    qrA11y: 'QR-kód a(z) {code} szobához',
+    qrA11y: 'QR-kód, szoba: {code}',
     codeA11y: 'Szobakód: {code}',
     summary: '{rounds} kör · {categories} kat. · {seconds} mp · {chat}',
     summaryEditA11y: 'Beállítások: {summary}. Koppints duplán a módosításhoz',
@@ -535,7 +535,7 @@ export const hu: Dictionary = {
     recent: {
       title: 'Legutóbbi szobák',
       rejoin: 'Belépés',
-      rowA11y: 'Belépés a(z) {code} szobába, házigazda: {host}',
+      rowA11y: 'Belépés a szobába: {code}, házigazda: {host}',
     },
     createRoom: 'Szoba létrehozása',
     joinRoom: 'Csatlakozás kóddal',
@@ -688,7 +688,7 @@ export const hu: Dictionary = {
     timeUp: 'Lejárt az idő, mielőtt a válaszaid megérkeztek. Próbáld újra holnap.',
     share: 'Megosztás',
     shareTitle: 'Kubi · Napi kihívás, {date}',
-    shareSummary: '{letter} · {points} p · {rank}. hely a(z) {players} közül',
+    shareSummary: '{letter} · {points} p · {rank}/{players}. hely',
     shareStreak_one: '{count} nap egymás után',
     shareStreak_other: '{count} nap egymás után',
     leaderboard: 'Ranglista',
@@ -791,7 +791,7 @@ export const hu: Dictionary = {
   },
   notifications: {
     friendTitle: 'Esti kör?',
-    friendBody: 'Nyiss egy szobát, és hívj meg egy barátot – egy perc az egész.',
+    friendBody: 'Nyiss egy szobát, és hívd meg a barátaidat – egy perc az egész.',
     seasonTitle: 'Utolsó esély',
     seasonEnds: 'Utolsó nap: {name} – játszd a kategóriáit, mielőtt eltűnnek!',
     invitesChannel: 'Meghívások barátoktól',
@@ -828,7 +828,7 @@ export const hu: Dictionary = {
     onlyDictionary: 'Csak szólistával rendelkező kategóriák választhatók.',
     pickCategoriesTitle: 'Válassz kategóriákat',
     selectedCount: '{count} kiválasztva (3–15)',
-    fieldA11y: '{category}, {index}. válasz a(z) {total} közül',
+    fieldA11y: '{category}, {index}/{total}. válasz',
     timeLeftA11y: 'Még {seconds} másodperc',
     wrongLetter: 'Nem {letter} betűvel kezdődik',
     filled: '{count}/{total} kitöltve',
@@ -843,7 +843,7 @@ export const hu: Dictionary = {
     standings: 'Állás',
     you: 'Te',
     standingA11y: '{rank}. hely, {name}, {points} pont',
-    placeSummary: '{rank}. hely a(z) {count} közül · {points} p',
+    placeSummary: '{rank}/{count}. hely · {points} p',
     answerA11y: '{name}, {answer}, {points} pont',
   },
   publicRooms: {
@@ -922,7 +922,7 @@ export const hu: Dictionary = {
   },
   savedSets: {
     counter: '{count}/{max}',
-    counterA11y: '{count} mentett összeállítás a(z) {max} közül',
+    counterA11y: '{count}/{max} mentett összeállítás',
     meta: '{count} kat. · szerkesztve: {date}',
     use: 'Használat',
     useA11y: '{name} használata',
@@ -1021,13 +1021,12 @@ export const hu: Dictionary = {
     chatFree: 'Szabad csevegés',
     under13: 'A szabad csevegés a profilodon ki van kapcsolva.',
     invitePush: 'Meghívások barátoktól',
-    invitePushHelp:
-      'Értesítés, amikor egy barátod meghív egy szobába, vagy valaki a barátod szeretne lenni.',
+    invitePushHelp: 'Értesítés szobameghívásokról és barátkérésekről.',
     invitePushUnavailable: 'A baráti értesítések nem működnek az alkalmazás ezen verziójában.',
     invitePushFailed: 'Nem sikerült bekapcsolni az értesítéseket. Próbáld újra.',
     dailyReminder: 'Napi kihívás',
     dailyReminderHelp: 'A napi kihívás, a sorozatod vége és egy szezon utolsó napja.',
-    friendReminder: 'Esti kör egy baráttal',
+    friendReminder: 'Esti kör a barátokkal',
     friendReminderHelp:
       'Emlékeztető pénteken és vasárnap 19:30-kor, de nem azokon a napokon, amikor már játszottál szobában.',
     reminderTime: 'Időpont',

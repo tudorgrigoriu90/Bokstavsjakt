@@ -333,7 +333,7 @@ export const ro: Dictionary = {
     blocked: 'Nu poți intra în această cameră.',
     not_member: 'Nu mai ești în această cameră.',
     not_host: 'Doar gazda poate face asta.',
-    cannot_kick_self: 'Nu te poți scoate singur.',
+    cannot_kick_self: 'Nu te poți scoate pe tine din cameră.',
     wrong_state: 'Jocul a trecut deja mai departe.',
     not_enough_players: 'Este nevoie de cel puțin 2 jucători.',
     stop_not_allowed: 'Completează mai multe câmpuri înainte să apeși STOP.',
@@ -360,8 +360,8 @@ export const ro: Dictionary = {
   state: {
     offline: {
       title: 'Fără conexiune',
-      body: 'Verifică wifi-ul sau datele mobile. Între timp poți exersa singur.',
-      solo: 'Exersează singur',
+      body: 'Verifică wifi-ul sau datele mobile. Între timp poți exersa solo.',
+      solo: 'Exersează solo',
     },
     reconnecting: 'Se reconectează… Răspunsurile tale sunt salvate.',
     unknown: {
@@ -398,9 +398,9 @@ export const ro: Dictionary = {
     },
     banned: {
       title: 'Contul tău este suspendat',
-      body: 'Nu poți crea sau intra în camere până la {until}. Provocarea zilei și exersarea singur merg în continuare. Crezi că e o greșeală? Scrie-ne la {email}.',
+      body: 'Nu poți crea sau intra în camere până la {until}. Provocarea zilei și exersarea solo merg în continuare. Crezi că e o greșeală? Scrie-ne la {email}.',
       bodyNoDate:
-        'Nu poți crea sau intra în camere. Provocarea zilei și exersarea singur merg în continuare. Crezi că e o greșeală? Scrie-ne la {email}.',
+        'Nu poți crea sau intra în camere. Provocarea zilei și exersarea solo merg în continuare. Crezi că e o greșeală? Scrie-ne la {email}.',
       email: 'Scrie la suport',
     },
     versionTooOld: {
@@ -538,7 +538,7 @@ export const ro: Dictionary = {
     },
     createRoom: 'Creează cameră',
     joinRoom: 'Intră cu cod',
-    offline: 'Fără conexiune. Exersarea singur merge oricum.',
+    offline: 'Fără conexiune. Exersarea solo merge oricum.',
     daily: {
       title: 'Provocarea zilei',
       play: 'Joacă acum',
@@ -547,7 +547,7 @@ export const ro: Dictionary = {
       streak_one: '🔥 {count} zi',
       streak_other: '🔥 {count} zile',
     },
-    solo: { title: 'Exersează singur', subtitle: 'Contra cronometru' },
+    solo: { title: 'Exersează solo', subtitle: 'Contra cronometru' },
     store: { title: 'Magazin', subtitle: 'Pro și pachete' },
     season: {
       title: 'Sezon: {name}',
@@ -787,7 +787,7 @@ export const ro: Dictionary = {
   },
   notifications: {
     friendTitle: 'O rundă diseară?',
-    friendBody: 'Creează o cameră și invită un prieten – durează un minut.',
+    friendBody: 'Creează o cameră și invită prietenii – durează un minut.',
     seasonTitle: 'Ultima șansă',
     seasonEnds: 'Ultima zi pentru {name} – joacă aceste categorii până nu dispar!',
     invitesChannel: 'Invitații de la prieteni',
@@ -797,7 +797,7 @@ export const ro: Dictionary = {
     streak: 'Seria ta se termină diseară – o rundă?',
   },
   solo: {
-    title: 'Exersează singur',
+    title: 'Exersează solo',
     categories: 'Categorii ({count})',
     change: 'Schimbă',
     changeA11y: 'Schimbă categoriile, {count} alese',
@@ -835,7 +835,7 @@ export const ro: Dictionary = {
     levelMedium: 'Mediu',
     levelHard: 'Greu',
     botsNote:
-      'Calculatorul joacă cu cuvinte din lista de cuvinte. Recordul contează doar când exersezi singur.',
+      'Calculatorul joacă cu cuvinte din lista de cuvinte. Recordul contează doar la exersarea solo.',
     standings: 'Clasament',
     you: 'Tu',
     standingA11y: 'Locul {rank}, {name}, {points} puncte',
@@ -867,7 +867,7 @@ export const ro: Dictionary = {
     players: 'Număr de jucători',
     playerLabel: 'Jucătorul {index}',
     defaultName: 'Jucătorul {index}',
-    categoriesHint: 'Categoriile le alegi în Exersează singur.',
+    categoriesHint: 'Categoriile le alegi în Exersează solo.',
     turnOf: '{name} ({index} din {count})',
     handoverTitle: 'Dă telefonul lui {name}',
     handoverBody: 'Ceilalți: nu vă uitați! Răspunsurile anterioare sunt ascunse.',
@@ -1015,14 +1015,13 @@ export const ro: Dictionary = {
     chatFree: 'Chat liber',
     under13: 'Chatul liber este oprit pentru profilul tău.',
     invitePush: 'Invitații de la prieteni',
-    invitePushHelp:
-      'O notificare când un prieten te invită într-o cameră sau cineva vrea să-ți fie prieten.',
+    invitePushHelp: 'Notificări pentru invitații în cameră și cereri de prietenie.',
     invitePushUnavailable:
       'Notificările de la prieteni nu funcționează în această versiune a aplicației.',
     invitePushFailed: 'Notificările nu au putut fi pornite. Încearcă din nou.',
     dailyReminder: 'Provocarea zilei',
     dailyReminderHelp: 'Provocarea zilei, când se încheie seria ta și ultima zi a unui sezon.',
-    friendReminder: 'Rundă de seară cu un prieten',
+    friendReminder: 'Rundă de seară cu prietenii',
     friendReminderHelp:
       'Un memento la 19:30 vinerea și duminica, nu în zilele în care ai jucat deja într-o cameră.',
     reminderTime: 'Ora',

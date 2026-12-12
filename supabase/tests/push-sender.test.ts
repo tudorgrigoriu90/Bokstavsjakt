@@ -56,7 +56,7 @@ describe('friend request push (BJ-454)', () => {
     });
     expect(pushText('en', p).body).toBe('Alva wants to be your friend in Kubi');
     expect(pushText('ro', { ...p, fromNickname: null }).body).toBe(
-      'Un jucător vrea să fie prietenul tău în Kubi',
+      'Cineva ți-a trimis o cerere de prietenie în Kubi',
     );
     expect(toExpoMessages([msg(7, { payload: p })])).toEqual([
       {
