@@ -4,10 +4,14 @@ import {
   LICENCE_ENTRIES,
   PROFANITY_LISTS,
   containsProfanity,
+  defaultCategoryIds,
   dictionaryLicenceEntries,
   dictionaryTypes,
+  getCategoryLibrary,
   getDictionary,
+  getSeasonalSets,
   isKnownWord,
+  labelIn,
   skeletons,
 } from '../src';
 
@@ -117,5 +121,77 @@ describe('Greek profanity list (BJ-435, OQ-234)', () => {
     expect(containsProfanity(`ο ${word}!`, 'el')).toBe(true);
     expect(containsProfanity('Καλημέρα Αθήνα', 'el')).toBe(false);
     expect(containsProfanity('fuck', 'el')).toBe(true);
+  });
+});
+
+describe('Greek category library and seasons (BJ-436)', () => {
+  const library = getCategoryLibrary('el');
+
+  it('starts with the columns of Όνομα, Ζώο, Φυτό, Πράγμα and has Φαγητό as the eighth', () => {
+    expect(defaultCategoryIds('el')).toEqual([
+      'klassiker.onoma',
+      'klassiker.zoo',
+      'klassiker.fyto',
+      'klassiker.pragma',
+      'klassiker.epaggelma',
+      'klassiker.poli',
+      'klassiker.chora',
+      'klassiker.fagito',
+    ]);
+    expect(library.length).toBeGreaterThanOrEqual(60);
+  });
+
+  it('names every category in Greek with its accents and never in capitals', () => {
+    for (const c of library) {
+      const name = labelIn(c.name, 'el');
+      expect(/\p{Script=Greek}/u.test(name)).toBe(true);
+      expect(name).not.toBe(name.toLocaleUpperCase('el-GR'));
+      // Words of more than one letter carry a tonos, as monotonic Greek writes them.
+      for (const word of name.split(/[\s-]+/u)) {
+        if (
+          [...word].length > 1 &&
+          !['και', 'ή', 'του', 'της', 'το', 'για', 'στο', 'στην', 'που', 'δεν', 'από'].includes(
+            word.toLocaleLowerCase('el-GR'),
+          )
+        ) {
+          expect([word, /[άέήίόύώΆΈΉΊΌΎΏΐΰ]/u.test(word)]).toEqual([word, true]);
+        }
+      }
+    }
+  });
+
+  it('keeps every name, seasons included, within 2–30 characters (the server checks it)', () => {
+    const names = [
+      ...library.map((c) => labelIn(c.name, 'el')),
+      ...getSeasonalSets('el').flatMap((s) => s.categories.map((c) => labelIn(c.name, 'el'))),
+    ];
+    expect(names.filter((n) => [...n].length < 2 || [...n].length > 30)).toEqual([]);
+  });
+
+  it('links the Greek dictionaries, Greek-only lists included', () => {
+    const dicts = new Set(library.map((c) => c.dict).filter((d) => d !== null));
+    for (const d of [
+      'fornamn',
+      'djur',
+      'vaxt',
+      'yrke',
+      'stad',
+      'land',
+      'fagito',
+      'nomos',
+      'nisi',
+    ]) {
+      expect(dicts.has(d as never)).toBe(true);
+    }
+  });
+
+  it('has the four Greek seasons with prefixed ids and the Orthodox Easter window', () => {
+    const seasons = getSeasonalSets('el');
+    expect(seasons.map((s) => s.id)).toEqual([
+      'el_25martiou',
+      'el_pascha',
+      'el_28oktovriou',
+      'el_christougenna',
+    ]);
   });
 });

@@ -3809,7 +3809,7 @@
 ### BJ-436 · Greek rooms, daily challenge and seasons on the server
 
 - **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-435
 - **Requirements:** FR-010, FR-070, FR-071, FR-122, FR-162
 - **Labels:** backend, i18n · **Track:** DB
