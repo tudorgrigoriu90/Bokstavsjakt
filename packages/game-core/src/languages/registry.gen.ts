@@ -2,9 +2,14 @@
 // Do not edit: run `npm run gen:countries` (docs/runbooks/add-a-country.md).
 import sv from './sv.json';
 import ro from './ro.json';
+import hu from './hu.json';
 
 /** Country codes in registry order (`order` in each file). */
-export const LANGUAGE_CODES = ['sv', 'ro'] as const;
+export const LANGUAGE_CODES = ['sv', 'ro', 'hu'] as const;
 
 /** The raw registry files; `./index.ts` validates them. */
-export const LANGUAGE_DATA: Readonly<Record<(typeof LANGUAGE_CODES)[number], unknown>> = { sv, ro };
+export const LANGUAGE_DATA: Readonly<Record<(typeof LANGUAGE_CODES)[number], unknown>> = {
+  sv,
+  ro,
+  hu,
+};
