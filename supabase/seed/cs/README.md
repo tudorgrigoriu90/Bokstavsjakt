@@ -84,9 +84,9 @@ Loaded by migrations, not by the seed file.
 <!-- prettier-ignore -->
 | Data | Source | Licence | Loaded into the database by |
 | --- | --- | --- | --- |
-| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/cs.json) | LicenseRef-Original | [`20261213110000_bj_country_cs_register.sql`](../../migrations/20261213110000_bj_country_cs_register.sql) |
-| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/cs/categories.ts) | LicenseRef-Original | none yet |
-| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/cs/seasons.ts) | LicenseRef-Original | none yet |
+| Country row (`public.languages`, `public.language_folds`) | Kubi project (packages/game-core/src/languages/cs.json) | LicenseRef-Original | [`20261213110000_bj_country_cs_register.sql`](../../migrations/20261213110000_bj_country_cs_register.sql), [`20261213110300_bj_country_cs_register_2.sql`](../../migrations/20261213110300_bj_country_cs_register_2.sql) |
+| Category library (`public.category_library`) | Kubi project (authored in packages/content/src/cs/categories.ts) | LicenseRef-Original | [`20261213110200_bj_country_cs_library.sql`](../../migrations/20261213110200_bj_country_cs_library.sql) |
+| Seasonal sets (`public.seasonal_sets` and their categories) | Kubi project (authored in packages/content/src/cs/seasons.ts) | LicenseRef-Original | [`20261213110200_bj_country_cs_library.sql`](../../migrations/20261213110200_bj_country_cs_library.sql) |
 | Profanity list (`public.profanity_terms`, `public.profanity_allow`) | LDNOOBW file cs (CC BY 4.0), the sexual, genital and slur terms (packages/content/profanity/cs.json); English list as for Sweden | CC-BY-4.0 | [`20261213110100_bj_country_cs_profanity.sql`](../../migrations/20261213110100_bj_country_cs_profanity.sql) |
 
 ### Country migrations
@@ -95,6 +95,8 @@ Every file in `supabase/migrations` with `_bj_country_cs_` in its name, in the o
 
 - [`20261213110000_bj_country_cs_register.sql`](../../migrations/20261213110000_bj_country_cs_register.sql)
 - [`20261213110100_bj_country_cs_profanity.sql`](../../migrations/20261213110100_bj_country_cs_profanity.sql)
+- [`20261213110200_bj_country_cs_library.sql`](../../migrations/20261213110200_bj_country_cs_library.sql)
+- [`20261213110300_bj_country_cs_register_2.sql`](../../migrations/20261213110300_bj_country_cs_register_2.sql)
 
 ## How to regenerate
 
