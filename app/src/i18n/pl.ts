@@ -530,6 +530,12 @@ export const pl: Dictionary = {
     saveSettings: 'Zapisz ustawienia',
   },
   home: {
+    unusedApp: {
+      title: 'Nie przegap powiadomień',
+      body: 'Android wyłącza powiadomienia aplikacji nieużywanych od jakiegoś czasu. W ustawieniach aplikacji wyłącz „Manage app if unused”.',
+      open: 'Otwórz ustawienia',
+      imageA11y: 'Zrzut ekranu: przełącznik „Manage app if unused” ma być wyłączony',
+    },
     tagline: 'Państwa-miasta – ze znajomymi',
     updateBanner: 'Dostępna jest nowa wersja.',
     update: 'Aktualizuj',

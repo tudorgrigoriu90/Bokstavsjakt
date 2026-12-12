@@ -530,6 +530,12 @@ export const cs: Dictionary = {
     saveSettings: 'Uložit nastavení',
   },
   home: {
+    unusedApp: {
+      title: 'Nepřijď o upozornění',
+      body: 'Android vypíná upozornění aplikací, které nějakou dobu nepoužíváš. V nastavení aplikace vypni „Manage app if unused“.',
+      open: 'Otevřít nastavení',
+      imageA11y: 'Snímek obrazovky: přepínač „Manage app if unused“ má být vypnutý',
+    },
     tagline: 'Jméno, město, zvíře, věc – s kamarády',
     updateBanner: 'Je k dispozici nová verze.',
     update: 'Aktualizovat',

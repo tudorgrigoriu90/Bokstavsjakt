@@ -24,6 +24,7 @@ import { CountrySwitch } from '../country/CountrySwitch';
 import { FriendInvites } from '../friends/FriendInvites';
 import { RecentRooms } from './RecentRooms';
 import { SeasonCard } from './SeasonCard';
+import { UnusedAppBanner } from './UnusedAppBanner';
 
 const go = (href: Href) => () => router.push(href);
 
@@ -100,6 +101,7 @@ export function HomeScreen() {
           />
           {online ? null : <Banner text={t('home.offline')} testID="home-offline" />}
           <UpdateBanner />
+          <UnusedAppBanner />
         </>
       }
       footer={

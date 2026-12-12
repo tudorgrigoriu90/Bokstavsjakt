@@ -75,6 +75,11 @@ export interface SettingsData {
    */
   invitePush: boolean;
   /**
+   * The player closed the Android "Manage app if unused" hint on Home (BJ-462); device-local,
+   * never synced to the server copy.
+   */
+  unusedAppHintDismissed: boolean;
+  /**
    * A local change not yet uploaded to the server copy (BJ-384): it wins over the server copy at
    * the next start, so a withdrawn consent is never undone by a failed upload.
    */
@@ -110,6 +115,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   analyticsConsent: null,
   friendsLeaderboard: false,
   invitePush: false,
+  unusedAppHintDismissed: false,
   unsyncedChanges: false,
 };
 

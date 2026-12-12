@@ -527,6 +527,12 @@ export const sv = {
     saveSettings: 'Spara inställningar',
   },
   home: {
+    unusedApp: {
+      title: 'Missa inga aviseringar',
+      body: 'Android stänger av aviseringar för appar som inte öppnats på ett tag. Stäng av ”Manage app if unused” i appens inställningar.',
+      open: 'Öppna inställningar',
+      imageA11y: 'Skärmbild: reglaget ”Manage app if unused” ska vara avstängt',
+    },
     tagline: 'Stad, land, flod – med kompisarna',
     updateBanner: 'En ny version finns.',
     update: 'Uppdatera',

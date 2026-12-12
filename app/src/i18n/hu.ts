@@ -529,6 +529,12 @@ export const hu: Dictionary = {
     saveSettings: 'Beállítások mentése',
   },
   home: {
+    unusedApp: {
+      title: 'Ne maradj le az értesítésekről',
+      body: 'Az Android leállítja a régóta nem használt alkalmazások értesítéseit. Az alkalmazás beállításaiban kapcsold ki a „Manage app if unused” opciót.',
+      open: 'Beállítások megnyitása',
+      imageA11y: 'Képernyőkép: a „Manage app if unused” kapcsoló legyen kikapcsolva',
+    },
     tagline: 'A városos-országos szójáték – barátokkal',
     updateBanner: 'Új verzió érhető el.',
     update: 'Frissítés',

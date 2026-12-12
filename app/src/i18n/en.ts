@@ -522,6 +522,12 @@ export const en: Dictionary = {
     saveSettings: 'Save settings',
   },
   home: {
+    unusedApp: {
+      title: "Don't miss notifications",
+      body: 'Android stops notifications for apps you haven\'t opened in a while. Turn off "Manage app if unused" in the app settings.',
+      open: 'Open settings',
+      imageA11y: 'Screenshot: the "Manage app if unused" switch should be off',
+    },
     tagline: 'The name-a-thing word game – with friends',
     updateBanner: 'A new version is available.',
     update: 'Update',

@@ -528,6 +528,12 @@ export const ro: Dictionary = {
     saveSettings: 'Salvează setările',
   },
   home: {
+    unusedApp: {
+      title: 'Nu rata notificările',
+      body: 'Android oprește notificările aplicațiilor nefolosite o vreme. În setările aplicației, dezactivează „Manage app if unused”.',
+      open: 'Deschide setările',
+      imageA11y: 'Captură de ecran: comutatorul „Manage app if unused” trebuie să fie oprit',
+    },
     tagline: 'Țări, orașe, ape – cu prietenii',
     updateBanner: 'Există o versiune nouă.',
     update: 'Actualizează',
