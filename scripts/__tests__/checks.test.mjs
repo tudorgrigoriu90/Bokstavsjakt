@@ -1,7 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { scanText, sensitivePath } from '../check-secrets.mjs';
-import { findHardcoded } from '../check-i18n.mjs';
+import {
+  checkAppLanguages,
+  checkDictionaries,
+  dictionaryLeaves,
+  findHardcoded,
+} from '../check-i18n.mjs';
+import { tree } from './helpers/tree.mjs';
 import { blockingAdvisories } from '../audit-gate.mjs';
 import { registeredPackages, unregistered } from '../check-deps.mjs';
 import { checkBacklog, requirementIds } from '../check-backlog.mjs';
@@ -190,4 +197,92 @@ test('backlog check reports gaps, unknown keys, cycles, estimates and statuses',
     );
   }
   assert.deepEqual(checkBacklog(prd, '').errors.includes('no stories found'), true);
+});
+
+// ── App text files, every language against sv.ts (FR-162, BJ-425) ────────────────────────
+const SV_TS = `/** Swedish. */
+export const sv = {
+  common: { cancel: 'Avbryt', points: '{count} p', 'quoted-key': \`Hej {name}\` },
+  home: { title: 'Hem', players_one: '{count} spelare', players_other: '{count} spelare' },
+} as const;
+export const svMeta = { name: 'Svenska' };
+`;
+const xxTs = (body) => `import type { Dictionary } from './types';
+export const xx: Dictionary = ${body};
+`;
+const XX_GOOD = `{
+  common: { cancel: 'Ακύρωση', points: '{count} π', 'quoted-key': 'Γεια {name}' },
+  home: { title: 'Αρχική', players_one: '{count} παίκτης', players_other: '{count} παίκτες' },
+}`;
+
+test('dictionaryLeaves reads the exported object of a language file as dotted keys', () => {
+  const { leaves, problems } = dictionaryLeaves('app/src/i18n/sv.ts', SV_TS);
+  assert.deepEqual(problems, []);
+  assert.deepEqual(
+    [...leaves],
+    [
+      ['common.cancel', 'Avbryt'],
+      ['common.points', '{count} p'],
+      ['common.quoted-key', 'Hej {name}'],
+      ['home.title', 'Hem'],
+      ['home.players_one', '{count} spelare'],
+      ['home.players_other', '{count} spelare'],
+    ],
+  );
+});
+
+test('dictionaryLeaves reports what it cannot read instead of skipping it', () => {
+  const file = 'app/src/i18n/xx.ts';
+  const text = xxTs("{ a: { ...base, b: 'x', c: 1, [k]: 'y', d: 'p' + q, e: `t${u}` } }");
+  assert.deepEqual(dictionaryLeaves(file, text).problems, [
+    `${file}:2  "a": only "key: 'text'" and "key: { … }" entries can be checked`,
+    `${file}:2  "a.c" must be a plain string or an object of strings`,
+    `${file}:2  "a": only "key: 'text'" and "key: { … }" entries can be checked`,
+    `${file}:2  "a.d" must be a plain string or an object of strings`,
+    `${file}:2  "a.e" must be a plain string or an object of strings`,
+  ]);
+  assert.deepEqual(dictionaryLeaves(file, 'export const yy = {};').problems, [
+    `${file}: no "export const xx = { … }"`,
+  ]);
+});
+
+test('checkDictionaries accepts a language with the keys and placeholders of sv', () => {
+  assert.deepEqual(checkDictionaries({ sv: SV_TS, xx: xxTs(XX_GOOD) }), []);
+});
+
+test('checkDictionaries reports missing and unknown keys, changed placeholders and empty text', () => {
+  const bad = XX_GOOD.replace("cancel: 'Ακύρωση', ", '')
+    .replace("'{count} π'", "'{points} π'")
+    .replace("'Αρχική'", "'  '")
+    .replace('home: {', "home: { extra: 'x',");
+  assert.deepEqual(checkDictionaries({ sv: SV_TS, xx: xxTs(bad), en: xxTs(XX_GOOD) }), [
+    'app/src/i18n/en.ts: no "export const en = { … }"',
+    'app/src/i18n/xx.ts: missing key "common.cancel"',
+    'app/src/i18n/xx.ts: "common.points" must keep the placeholders {count} of sv.ts (has {points})',
+    'app/src/i18n/xx.ts: "home.title" is empty',
+    'app/src/i18n/xx.ts: unknown key "home.extra" (not in sv.ts)',
+  ]);
+  assert.deepEqual(checkDictionaries({ xx: xxTs(XX_GOOD) }), ['app/src/i18n/sv.ts is missing']);
+});
+
+test('checkAppLanguages checks every two-letter .ts file of the directory', (t) => {
+  const root = tree(t, {
+    'i18n/sv.ts': SV_TS,
+    'i18n/xx.ts': xxTs(XX_GOOD),
+    'i18n/yy.ts': xxTs(XX_GOOD).replace('const xx', 'const yy').replace("'Αρχική'", "''"),
+    'i18n/index.ts': 'export const nothing = 1;',
+    'i18n/xx.test.ts': 'broken',
+    'i18n/types.ts': 'export type X = 1;',
+  });
+  assert.deepEqual(checkAppLanguages(`${root}/i18n`), {
+    languages: ['sv', 'xx', 'yy'],
+    problems: ['app/src/i18n/yy.ts: "home.title" is empty'],
+  });
+});
+
+test('the app text files of this repository have the keys and placeholders of sv.ts', () => {
+  const dir = fileURLToPath(new URL('../../app/src/i18n', import.meta.url));
+  const { languages, problems } = checkAppLanguages(dir);
+  assert.deepEqual(problems, []);
+  for (const lang of ['sv', 'en', 'ro']) assert.ok(languages.includes(lang), lang);
 });

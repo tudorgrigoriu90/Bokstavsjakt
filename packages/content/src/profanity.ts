@@ -1,9 +1,7 @@
-import { normalize } from '@bokstavsjakt/game-core';
-import enList from '../profanity/en.json';
-import roList from '../profanity/ro.json';
-import svList from '../profanity/sv.json';
+import { DEFAULT_LANGUAGE, getLanguage, normalize } from '@bokstavsjakt/game-core';
+import type { ContentLang } from './countries';
 import { validateBundleMeta, type BundleMeta } from './licences';
-import type { ContentLang } from './types';
+import { PROFANITY_LIST_DATA, PROFANITY_LIST_LANGS } from './profanity-lists.gen';
 
 /**
  * Profanity filter (FR-090, CNT-5, BJ-230). Term lists are data (`profanity/{sv,en}.json`); this
@@ -13,8 +11,8 @@ import type { ContentLang } from './types';
 
 /** `word`: whole token · `prefix`: token starts with the term · `substring`: anywhere. */
 export type ProfanityMode = 'word' | 'prefix' | 'substring';
-export type ProfanityListLang = 'sv' | 'en' | 'ro';
-const LIST_LANGS: readonly ProfanityListLang[] = ['sv', 'en', 'ro'];
+/** A language with a profanity list file (`profanity/<lang>.json`); the list is generated. */
+export type ProfanityListLang = (typeof PROFANITY_LIST_LANGS)[number];
 
 export interface ProfanityTerm {
   readonly term: string;
@@ -29,11 +27,8 @@ export interface ProfanityList {
   readonly allow: readonly string[];
 }
 
-/** Which lists apply to text in a market: Swedes use English profanity too. */
-const MARKET_LISTS: Record<ContentLang, readonly ProfanityListLang[]> = {
-  sv: ['sv', 'en'],
-  ro: ['ro', 'en'],
-};
+const hasList = (lang: unknown): lang is ProfanityListLang =>
+  (PROFANITY_LIST_LANGS as readonly unknown[]).includes(lang);
 
 const MODES: readonly ProfanityMode[] = ['word', 'prefix', 'substring'];
 
@@ -45,8 +40,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 export function parseProfanityList(data: unknown): ProfanityList {
   if (!isRecord(data)) throw new Error('profanity list: expected an object');
   const { lang, meta, terms, allow } = data;
-  if (!LIST_LANGS.includes(lang as ProfanityListLang)) {
-    throw new Error('profanity list: lang must be sv, en or ro');
+  if (!hasList(lang)) {
+    throw new Error(`profanity list: lang must be one of ${PROFANITY_LIST_LANGS.join(', ')}`);
   }
   if (!Array.isArray(terms) || !Array.isArray(allow)) {
     throw new Error(`profanity list ${lang}: terms and allow must be arrays`);
@@ -90,8 +85,9 @@ const LEET: Readonly<Record<string, string>> = {
 const NON_LETTER = /\P{L}/gu;
 
 /**
- * Comparison skeletons of one token: leetspeak mapped, normalised like answers (game-core,
- * Swedish rules) and stripped of everything that is not a letter. `1` is ambiguous (i or l), so
+ * Comparison skeletons of one token: leetspeak mapped, normalised like answers (game-core, the
+ * rules of the default country, the first of the registry; the SQL `bj.profanity_skeletons` uses
+ * the same) and stripped of everything that is not a letter. `1` is ambiguous (i or l), so
  * a token containing it yields a second variant.
  */
 export function skeletons(token: string): string[] {
@@ -99,7 +95,7 @@ export function skeletons(token: string): string[] {
   return variants.map((one) => {
     let mapped = '';
     for (const ch of token) mapped += ch === '1' ? one : (LEET[ch] ?? ch);
-    return normalize(mapped, 'sv').replace(NON_LETTER, '');
+    return normalize(mapped, DEFAULT_LANGUAGE).replace(NON_LETTER, '');
   });
 }
 
@@ -133,18 +129,30 @@ function buildMatcher(lists: readonly ProfanityList[]): Matcher {
   };
 }
 
-export const PROFANITY_LISTS: Readonly<Record<ProfanityListLang, ProfanityList>> = {
-  sv: parseProfanityList(svList),
-  en: parseProfanityList(enList),
-  ro: parseProfanityList(roList),
-};
+/** Every list file, keyed by its file name (`profanity/<lang>.json`). */
+export const PROFANITY_LISTS = Object.freeze(
+  Object.fromEntries(
+    PROFANITY_LIST_LANGS.map((lang) => [lang, parseProfanityList(PROFANITY_LIST_DATA[lang])]),
+  ),
+) as Readonly<Record<ProfanityListLang, ProfanityList>>;
+
+/**
+ * Which lists apply to text in a market: the registry's `profanityLists` (Swedes use English
+ * profanity too). A list that is not written yet is skipped, so a new country starts with the
+ * lists that exist.
+ */
+function marketLists(lang: ContentLang): ProfanityList[] {
+  return getLanguage(lang)
+    .profanityLists.filter(hasList)
+    .map((l) => PROFANITY_LISTS[l]);
+}
 
 const matchers = new Map<ContentLang, Matcher>();
 
 function matcherFor(lang: ContentLang): Matcher {
   let m = matchers.get(lang);
   if (!m) {
-    m = buildMatcher(MARKET_LISTS[lang].map((l) => PROFANITY_LISTS[l]));
+    m = buildMatcher(marketLists(lang));
     matchers.set(lang, m);
   }
   return m;

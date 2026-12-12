@@ -19,7 +19,7 @@ import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 import { useFeatureFlag } from '@/version/appVersion';
 
-import { countryName } from '../country/country';
+import { useCountryName } from '../country/country';
 
 export interface DailyLeaderboardScreenProps {
   onBack: () => void;
@@ -85,6 +85,7 @@ export function Row({
  */
 export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderboardScreenProps) {
   const t = useT();
+  const countryName = useCountryName();
   const { spacing } = useTheme();
   const myId = useSession((s) => s.userId);
   const [load, setLoad] = useState<Load>({ status: 'loading' });
@@ -157,7 +158,7 @@ export function DailyLeaderboardScreen({ onBack, now = Date.now }: DailyLeaderbo
         value={tab}
         onChange={setTab}
         options={[
-          { value: 'country', label: countryName(t, lang) },
+          { value: 'country', label: countryName(lang) },
           { value: 'friends', label: t('daily.tab.friends') },
         ]}
       />

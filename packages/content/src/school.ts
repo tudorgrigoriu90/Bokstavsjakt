@@ -1,5 +1,5 @@
-import { SV_SCHOOL_PACK_SOURCES } from './sv/school';
-import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
+import { perCountry, type ContentLang } from './countries';
+import { deepFreeze, type DictionaryType, type ContentLabel } from './types';
 
 export interface SchoolCategory {
   /** `<packId>.<slug>` */
@@ -18,23 +18,22 @@ export interface SchoolPack {
   readonly categories: readonly SchoolCategory[];
 }
 
-const CATALOGUES: Record<ContentLang, readonly SchoolPack[]> = {
-  sv: deepFreeze(
-    SV_SCHOOL_PACK_SOURCES.map((src) => ({
+const CATALOGUES = perCountry((lang, content): readonly SchoolPack[] =>
+  deepFreeze(
+    content.schoolPacks.map((src) => ({
       id: src.id,
-      name: { sv: src.name[0], en: src.name[1] },
-      description: { sv: src.description[0], en: src.description[1] },
-      categories: src.rows.map(([slug, sv, en, dict]) => ({
+      name: { [lang]: src.name[0], en: src.name[1] },
+      description: { [lang]: src.description[0], en: src.description[1] },
+      categories: src.rows.map(([slug, local, en, dict]) => ({
         id: `${src.id}.${slug}`,
         pack: src.id,
-        name: { sv, en },
+        name: { [lang]: local, en },
         dict,
         familySafe: true as const,
       })),
     })),
   ),
-  ro: [],
-};
+);
 
 /** School-safe packs (FR-151): geografi, NO, SO and engelska ord. */
 export function getSchoolPacks(lang: ContentLang): readonly SchoolPack[] {
@@ -42,5 +41,5 @@ export function getSchoolPacks(lang: ContentLang): readonly SchoolPack[] {
 }
 
 export function getSchoolPack(lang: ContentLang, id: string): SchoolPack | undefined {
-  return CATALOGUES[lang].find((p) => p.id === id);
+  return getSchoolPacks(lang).find((p) => p.id === id);
 }

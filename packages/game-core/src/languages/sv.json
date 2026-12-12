@@ -1,7 +1,17 @@
 {
   "code": "sv",
+  "order": 1,
+  "enabled": true,
+  "flag": "🇸🇪",
+  "name": "Sverige",
+  "nameEn": "Sweden",
+  "names": {
+    "ro": "Suedia"
+  },
+  "uiLanguage": "sv",
   "locale": "sv-SE",
   "timeZone": "Europe/Stockholm",
+  "utcOffsetMinutes": 60,
   "alphabet": [
     "A",
     "B",
@@ -154,6 +164,7 @@
     "ž": "z"
   },
   "articles": ["en", "ett", "the"],
+  "firstLetterArticle": "either",
   "monthsShort": [
     "jan",
     "feb",
@@ -167,5 +178,31 @@
     "okt",
     "nov",
     "dec"
-  ]
+  ],
+  "dateFormat": "{day} {month}",
+  "diacriticsHint": [],
+  "profanityLists": ["sv", "en"],
+  "defaultCategories": [
+    "klassiker.stad",
+    "klassiker.land",
+    "klassiker.flod-sjo",
+    "klassiker.djur",
+    "klassiker.vaxt",
+    "klassiker.fornamn",
+    "klassiker.yrke",
+    "klassiker.sak"
+  ],
+  "store": {
+    "playLocale": "sv-SE",
+    "headings": {
+      "title": "Titel",
+      "short": "Kort beskrivning",
+      "full": "Fullständig beskrivning"
+    },
+    "phrases": ["inga reklamavbrott"]
+  },
+  "web": {
+    "privacy": "integritet.html",
+    "terms": "villkor.html"
+  }
 }

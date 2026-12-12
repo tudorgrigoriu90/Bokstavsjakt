@@ -7,7 +7,9 @@ import { useT } from '@/i18n';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { useTheme } from '@/theme/useTheme';
 
-import { COUNTRY_FLAGS, countryName, useCountryNotice } from './country';
+import type { GameLanguage } from '@/countries';
+
+import { COUNTRY_FLAGS, useCountryName, useCountryNotice } from './country';
 
 /** How long the notice stays up before it closes by itself. */
 export const COUNTRY_NOTICE_MS = 2600;
@@ -25,13 +27,14 @@ export function CountryNoticeHost() {
   return <Notice key={id} lang={shown} onDismiss={dismiss} />;
 }
 
-function Notice({ lang, onDismiss }: { lang: 'sv' | 'ro'; onDismiss: () => void }) {
+function Notice({ lang, onDismiss }: { lang: GameLanguage; onDismiss: () => void }) {
   const t = useT();
   const { colors, spacing, radius } = useTheme();
   const reduced = useReducedMotion();
   const [enter] = useState(() => new Animated.Value(0));
   const [wave] = useState(() => new Animated.Value(0));
-  const message = t('country.nowPlaying', { country: countryName(t, lang) });
+  const countryName = useCountryName();
+  const message = t('country.nowPlaying', { country: countryName(lang) });
 
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(message);

@@ -1,4 +1,13 @@
-import type { Dictionary } from './types';
+import type { Dictionary, UiLanguageMeta } from './types';
+
+/** About this app language (BJ-425): read through `./languages`, never by its code. */
+export const roMeta: UiLanguageMeta = {
+  name: 'Română',
+  locale: 'ro-RO',
+  flag: '🇷🇴',
+  selectable: true,
+  pages: { privacy: 'confidentialitate', terms: 'termeni' },
+};
 
 /**
  * Romanian copy (FR-162, BJ-290, BJ-351). Same keys and `{placeholders}` as `sv.ts` (typecheck
@@ -398,6 +407,9 @@ export const ro: Dictionary = {
       body: 'Această versiune nu mai funcționează cu jocul. Actualizează ca să joci în continuare.',
       action: 'Actualizează în Google Play',
     },
+    unknownCountry: {
+      body: 'Camera se joacă într-o țară pe care această versiune nu o are încă. Actualizează aplicația ca să joci.',
+    },
     createOwn: 'Creează-ți camera',
     readMore: 'Află mai multe',
   },
@@ -563,7 +575,6 @@ export const ro: Dictionary = {
     },
   },
   country: {
-    name: { sv: 'Suedia', ro: 'România' },
     title: 'Alege țara',
     body: 'Literele, categoriile, provocarea zilei și sezoanele urmează țara. Limba aplicației rămâne aceeași.',
     current: 'Aleasă',
@@ -575,7 +586,7 @@ export const ro: Dictionary = {
     roomA11y: 'Camera se joacă în {country}',
     otherRoom:
       'Această cameră este din {country}: literele, categoriile și răspunsurile urmează regulile de acolo.',
-    diacritics: 'Diacriticele nu sunt obligatorii: ș = s, ț = t, ă = a.',
+    diacritics: 'Diacriticele nu sunt obligatorii: {examples}.',
     joinedOther: 'Camera se joacă în {country}.',
   },
   onboarding: {
@@ -979,9 +990,6 @@ export const ro: Dictionary = {
     country: 'Joci în',
     countryHelp:
       'Țara stabilește literele, categoriile, provocarea zilei și sezoanele. Poți intra oricând în camere din alte țări.',
-    languageSv: 'Svenska',
-    languageEn: 'English',
-    languageRo: 'Română',
     title: 'Setări',
     sectionProfile: 'Profil',
     sectionData: 'Datele tale',

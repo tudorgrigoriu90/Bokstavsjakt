@@ -1,18 +1,42 @@
+import { useCallback } from 'react';
 import { create } from 'zustand';
 
-import type { Translate } from '@/i18n';
-import { GAME_LANGUAGES, useSettings, type GameLanguage } from '@/stores/settings';
+import {
+  COUNTRY_FLAGS,
+  countryName,
+  listedCountries,
+  type GameCountry,
+  type GameLanguage,
+} from '@/countries';
+import { useLanguage } from '@/i18n';
+import { listedLanguages, type Language } from '@/i18n/languages';
+import { useSettings } from '@/stores/settings';
+import { useAppVersion } from '@/version/appVersion';
 
-/** Flag per game country (shown beside the name; the name is what screen readers read). */
-export const COUNTRY_FLAGS: Record<GameLanguage, string> = { sv: '🇸🇪', ro: '🇷🇴' };
+export { COUNTRY_FLAGS };
 
 /** The country's name in the UI language ("Rumänien", "România", "Romania"). */
-export function countryName(t: Translate, lang: GameLanguage): string {
-  return t(lang === 'ro' ? 'country.name.ro' : 'country.name.sv');
+export function useCountryName(): (lang: GameLanguage) => string {
+  const ui = useLanguage();
+  return useCallback((lang: GameLanguage) => countryName(lang, ui), [ui]);
 }
 
-/** Countries in the order the switch lists them. */
-export const COUNTRIES: readonly GameLanguage[] = GAME_LANGUAGES;
+/**
+ * The countries the switch on Home and in Settings lists (BJ-425): the enabled ones (registry
+ * default, remote config `country.<code>` wins) in registry order, plus the player's own.
+ */
+export function useListedCountries(): readonly GameCountry[] {
+  const flags = useAppVersion((s) => s.flags);
+  const current = useSettings((s) => s.gameLanguage);
+  return listedCountries(flags, current);
+}
+
+/** The app languages the pickers list: those of enabled countries, plus the player's own. */
+export function useListedLanguages(): readonly Language[] {
+  const flags = useAppVersion((s) => s.flags);
+  const current = useSettings((s) => s.language);
+  return listedLanguages(flags, current);
+}
 
 interface CountryNoticeState {
   /** The country just switched to, while the notice is up (BJ-358). */

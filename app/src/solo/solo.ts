@@ -17,6 +17,7 @@ import {
 } from '@bokstavsjakt/game-core';
 
 import { isKnownWord } from '../dictionary/knownWord';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 /**
  * Öva själv (FR-074, BJ-216): offline solo practice. Everything here is bundled data and pure
@@ -40,14 +41,14 @@ function isSoloCategory(c: Category): c is SoloCategory {
 const MVP_THEMES = new Set(CATEGORY_THEMES.filter((t) => t.phase === 'mvp').map((t) => t.id));
 
 /** Dictionary-backed, family-safe MVP categories: the only ones solo practice can score. */
-export function soloCategories(lang: ContentLang = 'sv'): SoloCategory[] {
+export function soloCategories(lang: ContentLang = DEFAULT_GAME_LANGUAGE): SoloCategory[] {
   return getCategoryLibrary(lang).filter(
     (c): c is SoloCategory => isSoloCategory(c) && c.familySafe && MVP_THEMES.has(c.theme),
   );
 }
 
 /** The classic defaults that have a word list (Stad, Land, Flod eller sjö, Djur, Växt, …). */
-export function defaultSoloCategoryIds(lang: ContentLang = 'sv'): string[] {
+export function defaultSoloCategoryIds(lang: ContentLang = DEFAULT_GAME_LANGUAGE): string[] {
   const ids = new Set(soloCategories(lang).map((c) => c.id));
   return defaultCategoryIds(lang).filter((id) => ids.has(id));
 }
@@ -55,7 +56,7 @@ export function defaultSoloCategoryIds(lang: ContentLang = 'sv'): string[] {
 /** Resolves stored ids to categories, dropping unknown ones; falls back to the defaults. */
 export function resolveSoloCategories(
   ids: readonly string[],
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
 ): SoloCategory[] {
   const byId = new Map(soloCategories(lang).map((c) => [c.id, c]));
   const picked = ids.flatMap((id) => {
@@ -72,11 +73,14 @@ export function resolveSoloCategories(
 export const mathRandomInt: RandomInt = (n) => Math.floor(Math.random() * n);
 
 /** The country's default letter pool (sv: all but Q, W, X, Z; ro: A–Z minus K, Q, W, X, Y). */
-export function soloLetterPool(lang: ContentLang = 'sv'): string[] {
+export function soloLetterPool(lang: ContentLang = DEFAULT_GAME_LANGUAGE): string[] {
   return defaultPool(lang);
 }
 
-export function randomSoloLetter(rng: RandomInt = mathRandomInt, lang: ContentLang = 'sv'): string {
+export function randomSoloLetter(
+  rng: RandomInt = mathRandomInt,
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
+): string {
   return drawLetter(soloLetterPool(lang), [], rng).letter;
 }
 
@@ -91,7 +95,7 @@ export function scoreSolo(
   letter: string,
   categories: readonly SoloCategory[],
   answers: readonly string[],
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
 ): { rows: SoloRow[]; total: number } {
   const rows = categories.map((category, i) => {
     const answer = sanitizeAnswer(answers[i] ?? '');

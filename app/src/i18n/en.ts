@@ -1,4 +1,14 @@
-import type { Dictionary } from './types';
+import type { Dictionary, UiLanguageMeta } from './types';
+
+/** About this app language (BJ-425): read through `./languages`, never by its code. */
+export const enMeta: UiLanguageMeta = {
+  name: 'English',
+  locale: 'en-GB',
+  flag: '🇬🇧',
+  // The English texts exist but are not offered in the pickers (OQ-61).
+  selectable: false,
+  pages: { privacy: 'privacy', terms: 'terms' },
+};
 
 /** English copy. Must have exactly the keys of `sv.ts` (enforced by the `Dictionary` type). */
 export const en: Dictionary = {
@@ -306,6 +316,9 @@ export const en: Dictionary = {
       body: 'This version no longer works with the game. Update to keep playing.',
       action: 'Update in Google Play',
     },
+    unknownCountry: {
+      body: "This room is played in a country this version doesn't have yet. Update the app to join in.",
+    },
     createOwn: 'Create your own room',
     readMore: 'Read more',
   },
@@ -554,7 +567,6 @@ export const en: Dictionary = {
     },
   },
   country: {
-    name: { sv: 'Sweden', ro: 'Romania' },
     title: 'Choose country',
     body: 'Letters, categories, the daily challenge and seasons follow the country. The app language stays the same.',
     current: 'Selected',
@@ -566,7 +578,7 @@ export const en: Dictionary = {
     roomA11y: 'The room is played in {country}',
     otherRoom:
       "This room is from {country}: letters, categories and answers follow that country's rules.",
-    diacritics: 'Diacritics are optional: ș = s, ț = t, ă = a.',
+    diacritics: 'Diacritics are optional: {examples}.',
     joinedOther: 'This room is played in {country}.',
   },
   onboarding: {
@@ -969,9 +981,6 @@ export const en: Dictionary = {
     country: 'Playing in',
     countryHelp:
       'The country sets the letters, categories, daily challenge and seasons. You can always join rooms from other countries.',
-    languageSv: 'Svenska',
-    languageEn: 'English',
-    languageRo: 'Română',
     title: 'Settings',
     sectionProfile: 'Profile',
     sectionData: 'Your data',

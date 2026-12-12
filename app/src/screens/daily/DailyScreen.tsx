@@ -12,13 +12,14 @@ import { showToast } from '@/components/Toast';
 import { TopBar } from '@/components/TopBar';
 import { errorMessage, localeOf, useLanguage, useT } from '@/i18n';
 import { DAILY_SECONDS, isDraftFor, useDailyDraft, type DailyDraft } from '@/stores/dailyDraft';
-import { useDailyStatus } from '@/stores/dailyStatus';
+import { dailyOf, useDailyStatus } from '@/stores/dailyStatus';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
-import { COUNTRY_FLAGS, countryName } from '../country/country';
+import { COUNTRY_FLAGS, useCountryName } from '../country/country';
 import { TimedAnswerScreen } from '../play/TimedAnswerScreen';
 import { DailyResults } from './DailyResults';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 export interface DailyScreenProps {
   onBack: () => void;
@@ -43,11 +44,12 @@ type Phase =
  */
 export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: DailyScreenProps) {
   const t = useT();
+  const countryName = useCountryName();
   const language = useLanguage();
   const { spacing } = useTheme();
   // The game country of this visit (OQ-70); switching countries opens the other challenge.
   const [lang] = useState(() => useSettings.getState().gameLanguage);
-  const streak = useDailyStatus((s) => s.byLang[lang].streak);
+  const streak = useDailyStatus((s) => dailyOf(s.byLang, lang).streak);
   const [phase, setPhase] = useState<Phase>({ name: 'loading' });
 
   const showResult = useCallback(
@@ -66,7 +68,11 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
         const draft = useDailyDraft.getState().draft;
         const mine = draft !== null && isDraftFor(draft, challenge.date, lang);
         // A stale or finished draft of this country goes; another country's stays.
-        if (draft && (draft.lang ?? 'sv') === lang && (!mine || challenge.played)) {
+        if (
+          draft &&
+          (draft.lang ?? DEFAULT_GAME_LANGUAGE) === lang &&
+          (!mine || challenge.played)
+        ) {
           useDailyDraft.getState().clear();
         }
         if (challenge.played && challenge.result) {
@@ -196,7 +202,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
           <Text center>
             {t('daily.intro', {
               count: challenge.categories.length,
-              country: `${countryName(t, lang)} ${COUNTRY_FLAGS[lang]}`,
+              country: `${countryName(lang)} ${COUNTRY_FLAGS[lang]}`,
             })}
           </Text>
           <Text center>{t('daily.rarityHint')}</Text>

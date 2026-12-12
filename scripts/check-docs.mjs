@@ -2,10 +2,14 @@
 // Documentation checks (DOCS track). Pure check functions are exported for
 // scripts/check-docs.test.mjs; running the file checks the repository and exits 1 on problems.
 //   * ADRs (BJ-103, NFR-MAINT-4): template headings, Status Accepted, ≥ 1 rejected alternative.
+//   * Per country, from the registry (BJ-425): the Play listing `docs/store/listing-<code>.md`
+//     and the data-source README `supabase/seed/<code>/README.md`.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { capacityTables } from './capacity.mjs';
+import { CONTACT_EMAIL } from './check-web.mjs';
+import { readCountries } from './gen-countries.mjs';
 
 const ADR_HEADINGS = ['## Context', '## Decision', '## Consequences', '## Alternatives'];
 
@@ -233,19 +237,38 @@ export function checkQaChecklist(text) {
 }
 
 // ── Store listing (BJ-302, PRD §4, §1.1, FR-095) ─────────────────────────────────────────
-/** Play listing headings, length limits and required phrases per language (BJ-302, BJ-360). */
-const LISTINGS = {
-  sv: {
-    limits: { Titel: 30, 'Kort beskrivning': 80, 'Fullständig beskrivning': 4000 },
-    full: 'Fullständig beskrivning',
-    phrases: ['inga reklamavbrott', 'info@nytta-ai.se', '/integritet'],
-  },
-  ro: {
-    limits: { Titlu: 30, 'Descriere scurtă': 80, 'Descriere completă': 4000 },
-    full: 'Descriere completă',
-    phrases: ['fără reclame', 'info@nytta-ai.se', '/confidentialitate'],
-  },
-};
+/** Play's length limits in characters, the same for every language. */
+const PLAY_LIMITS = { title: 30, short: 80, full: 4000 };
+
+const registryFile = (code) => `packages/game-core/src/languages/${code}.json`;
+
+/**
+ * What the Play listing of a country must have (BJ-302, BJ-360, BJ-425), from its registry row:
+ * the headings and phrases of `store`, Play's limits, the contact address and the path of the
+ * country's privacy page. Null when the country has no `store`.
+ * @param {{ store?: { headings: Record<string, string>, phrases: string[] } | null,
+ *   web?: { privacy: string } | null }} definition
+ */
+function listingRules(definition) {
+  const { store, web } = definition;
+  if (!store) return null;
+  return {
+    limits: Object.entries(PLAY_LIMITS).map(([part, max]) => [store.headings[part], max]),
+    full: store.headings.full,
+    phrases: [
+      ...store.phrases,
+      CONTACT_EMAIL,
+      ...(web ? [`/${web.privacy.replace(/\.html$/, '')}`] : []),
+    ],
+  };
+}
+
+let repoCountries;
+/** The registry of this repository (read once). */
+function ownCountries() {
+  repoCountries ??= readCountries(fileURLToPath(new URL('..', import.meta.url)));
+  return repoCountries;
+}
 
 /** Text of the ```text block under each "## <heading>" of the listing file. */
 export function listingSections(text) {
@@ -256,12 +279,16 @@ export function listingSections(text) {
   return out;
 }
 
-/** @param {string} text docs/store/listing-<lang>.md @param {'sv' | 'ro'} [lang] */
-export function checkListing(text, lang = 'sv') {
+/**
+ * @param {string} text docs/store/listing-<code>.md @param {string} [lang] country code
+ * @param {{ code: string, definition: object }[]} [countries] the registry (`readCountries`)
+ */
+export function checkListing(text, lang = 'sv', countries = ownCountries()) {
   const problems = [];
-  const rules = LISTINGS[lang];
+  const rules = listingRules(countries.find((c) => c.code === lang)?.definition ?? {});
+  if (rules === null) return [`listing: the registry has no "store" for "${lang}"`];
   const sections = listingSections(text);
-  for (const [name, max] of Object.entries(rules.limits)) {
+  for (const [name, max] of rules.limits) {
     const body = sections[name];
     if (body === undefined) problems.push(`listing: missing "## ${name}" with a text block`);
     else if ([...body].length > max) {
@@ -270,9 +297,95 @@ export function checkListing(text, lang = 'sv') {
   }
   const full = sections[rules.full] ?? '';
   for (const phrase of rules.phrases) {
-    if (!full.toLowerCase().includes(phrase)) problems.push(`listing: full text lacks "${phrase}"`);
+    if (!full.toLowerCase().includes(phrase.toLowerCase())) {
+      problems.push(`listing: full text lacks "${phrase}"`);
+    }
   }
   for (const n of findCompetitorNames(text)) problems.push(`listing: mentions "${n}"`);
+  return problems;
+}
+
+/**
+ * The listings of the countries in the registry: an enabled country must have its listing, and
+ * every listing that exists must pass `checkListing`. A country without `store` needs none.
+ * @param {string} root repository root
+ */
+export function checkListings(root) {
+  const problems = [];
+  const countries = readCountries(root);
+  for (const { code, definition } of countries) {
+    const file = `docs/store/listing-${code}.md`;
+    if (!definition.store) {
+      if (definition.enabled) {
+        problems.push(`${registryFile(code)}: an enabled country needs "store" (its Play listing)`);
+      }
+    } else if (existsSync(join(root, file))) {
+      const text = readFileSync(join(root, file), 'utf8');
+      for (const p of checkListing(text, code, countries)) {
+        problems.push(p.replace(/^listing:/, `${file}:`));
+      }
+    } else if (definition.enabled) problems.push(`missing ${file}`);
+  }
+  return problems;
+}
+
+// ── Data-source README per country (BJ-425, owner requirement) ───────────────────────────
+const SEED_README_COLUMNS = [
+  'Licence',
+  'URL',
+  'Retrieved',
+  'Entries',
+  'Loaded into the database by',
+];
+const SEED_README_SECTIONS = ['## How to regenerate', '## How to apply to the live project'];
+
+/**
+ * `supabase/seed/<code>/README.md` says where the country's data comes from: a table with the
+ * licence, URL, retrieval date, entry count and loading file of each source, and how to
+ * regenerate and apply the data. Headings and columns are checked, not the wording.
+ * @param {string} file repo-relative path @param {string} text
+ */
+export function checkSeedReadme(file, text) {
+  const problems = [];
+  const lines = text.split(/\r?\n/);
+  const cells = (line) => line.split('|').map((c) => c.trim());
+  const header = lines.findIndex(
+    (l) => l.startsWith('|') && SEED_README_COLUMNS.every((c) => cells(l).includes(c)),
+  );
+  if (header === -1) {
+    problems.push(`${file}: needs a table with the columns ${SEED_README_COLUMNS.join(', ')}`);
+  } else if (!(lines[header + 2] ?? '').startsWith('|')) {
+    problems.push(`${file}: the data-source table has no rows`);
+  }
+  for (const section of SEED_README_SECTIONS) {
+    if (!lines.includes(section)) problems.push(`${file}: missing section "${section}"`);
+  }
+  return problems;
+}
+
+/**
+ * Every README in `supabase/seed/<code>/` passes `checkSeedReadme` and its links resolve; a
+ * country of the registry that has seed lists (`pipeline/seed/<code>/`) or is enabled must
+ * have one.
+ * @param {string} root repository root
+ */
+export function checkSeedReadmes(root) {
+  const problems = [];
+  const readme = (code) => `supabase/seed/${code}/README.md`;
+  const has = (p) => existsSync(join(root, p));
+  for (const code of listFiles(join(root, 'supabase/seed'), /^[a-z]{2}$/)) {
+    if (!has(readme(code))) continue;
+    const text = readFileSync(join(root, readme(code)), 'utf8');
+    problems.push(...checkSeedReadme(readme(code), text));
+    for (const target of markdownLinks(readme(code), text)) {
+      if (!has(target)) problems.push(`${readme(code)}: broken link to ${target}`);
+    }
+  }
+  for (const { code, definition } of readCountries(root)) {
+    if ((has(`pipeline/seed/${code}`) || definition.enabled) && !has(readme(code))) {
+      problems.push(`missing ${readme(code)} (the pipeline build writes it)`);
+    }
+  }
   return problems;
 }
 // ── Generated blocks embedded in docs (BJ-123 contrast table, BJ-312 capacity) ──────────
@@ -352,11 +465,8 @@ export function checkRepo(root) {
   problems.push(...checkRequiredDocs(read('README.md'), REQUIRED_DOCS, exists));
   if (exists('docs/QA-CHECKLIST.md'))
     problems.push(...checkQaChecklist(read('docs/QA-CHECKLIST.md')));
-  for (const lang of /** @type {const} */ (['sv', 'ro'])) {
-    const file = `docs/store/listing-${lang}.md`;
-    if (exists(file)) problems.push(...checkListing(read(file), lang));
-    else problems.push(`missing ${file}`);
-  }
+  problems.push(...checkListings(root));
+  problems.push(...checkSeedReadmes(root));
   for (const f of listFiles(join(root, 'web'), /\.html$/)) {
     problems.push(...checkLegalPage(`web/${f}`, read(`web/${f}`)));
   }

@@ -1,6 +1,9 @@
-import { RO_SEASON_SOURCES } from './ro/seasons';
-import { SV_SEASON_SOURCES, type SeasonSource } from './sv/seasons';
-import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
+import { DEFAULT_LANGUAGE, localDate, utcOffsetMinutes } from '@bokstavsjakt/game-core';
+import { perCountry, type ContentLang } from './countries';
+import type { SeasonSource } from './sv/seasons';
+import { deepFreeze, type DictionaryType, type ContentLabel } from './types';
+
+export { localDate };
 
 export interface MonthDay {
   /** 1–12 */
@@ -58,10 +61,7 @@ function buildSets(lang: ContentLang, sources: readonly SeasonSource[]): readonl
   );
 }
 
-const CATALOGUES: Record<ContentLang, readonly SeasonalSet[]> = {
-  sv: buildSets('sv', SV_SEASON_SOURCES),
-  ro: buildSets('ro', RO_SEASON_SOURCES),
-};
+const CATALOGUES = perCountry((lang, content) => buildSets(lang, content.seasons));
 
 export function getSeasonalSets(lang: ContentLang): readonly SeasonalSet[] {
   return CATALOGUES[lang];
@@ -71,49 +71,17 @@ export function getSeasonalSet(lang: ContentLang, id: string): SeasonalSet | und
   return CATALOGUES[lang].find((s) => s.id === id);
 }
 
-/** Day of month (UTC) of the last Sunday of `month` (1–12). */
-function lastSunday(year: number, month: number): number {
-  const last = new Date(Date.UTC(year, month, 0));
-  return last.getUTCDate() - last.getUTCDay();
-}
-
 /**
- * UTC offset of Europe/Stockholm in minutes: CET +60, CEST +120 from 01:00 UTC on the last Sunday
- * of March to 01:00 UTC on the last Sunday of October (EU rule). Computed by hand so the result is
- * the same on Hermes, Node and Postgres (`at time zone 'Europe/Stockholm'`) without ICU data.
+ * UTC offset of Europe/Stockholm in minutes: CET +60, CEST +120 (EU rule). Kept for the Swedish
+ * callers; the rule itself is `utcOffsetMinutes` in game-core, per country of the registry.
  */
 export function stockholmOffsetMinutes(date: Date): number {
-  const t = date.getTime();
-  const year = date.getUTCFullYear();
-  const start = Date.UTC(year, 2, lastSunday(year, 3), 1);
-  const end = Date.UTC(year, 9, lastSunday(year, 10), 1);
-  return t >= start && t < end ? 120 : 60;
-}
-
-/**
- * UTC offset in minutes of a country's time zone: Europe/Bucharest (EET/EEST) is always one hour
- * ahead of Europe/Stockholm, since both switch at the same EU instants.
- */
-function offsetMinutes(date: Date, lang: ContentLang): number {
-  return stockholmOffsetMinutes(date) + (lang === 'ro' ? 60 : 0);
-}
-
-/** The calendar date of an instant in the country of `lang` (sv Stockholm, ro Bucharest). */
-export function localDate(
-  date: Date,
-  lang: ContentLang,
-): { year: number; month: number; day: number } {
-  const local = new Date(date.getTime() + offsetMinutes(date, lang) * 60_000);
-  return {
-    year: local.getUTCFullYear(),
-    month: local.getUTCMonth() + 1,
-    day: local.getUTCDate(),
-  };
+  return utcOffsetMinutes(date, DEFAULT_LANGUAGE);
 }
 
 /** The Europe/Stockholm calendar date of an instant. */
 export function stockholmDate(date: Date): { year: number; month: number; day: number } {
-  return localDate(date, 'sv');
+  return localDate(date, DEFAULT_LANGUAGE);
 }
 
 const ordinal = (md: MonthDay): number => md.month * 100 + md.day;

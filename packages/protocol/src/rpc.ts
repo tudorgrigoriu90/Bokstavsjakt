@@ -11,6 +11,7 @@ import {
   ExtendedStatsSchema,
   IdSchema,
   LangSchema,
+  UiLanguageSchema,
   LeaderboardRowSchema,
   LetterSchema,
   NicknameSchema,
@@ -420,7 +421,7 @@ export const RPC = {
         .string()
         .regex(/^(Exponent|Expo)PushToken\[[A-Za-z0-9_-]{1,200}\]$/u)
         .nullable(),
-      lang: z.enum(['sv', 'en', 'ro']).optional(),
+      lang: UiLanguageSchema.optional(),
     }),
     response: OkSchema,
   },

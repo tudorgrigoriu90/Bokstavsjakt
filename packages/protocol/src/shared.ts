@@ -6,7 +6,7 @@ import {
   isValidCategoryName,
   isValidPassword,
   isValidRoomCode,
-  ROOM_LANGUAGES,
+  LANGUAGE_CODE_PATTERN,
   LATE_JOIN_SCORES,
   MAX_CATEGORIES,
   MAX_ROUNDS,
@@ -32,7 +32,13 @@ export const TimestampSchema = z.iso.datetime({ offset: true });
 export const DateSchema = z.iso.date();
 export const NonNegativeIntSchema = z.int().min(0);
 
-export const LangSchema = z.enum(ROOM_LANGUAGES);
+/**
+ * A game country (docs/API.md `Lang`). Since protocol 22 (BJ-425) the wire format is any two
+ * lower-case letters, so a new country changes neither this schema nor its snapshot hash. Whether
+ * a code is known is decided by the registry: `isLanguageCode` in game-core on the client (an
+ * unknown country is hidden), `public.languages` on the server (an unknown code is refused).
+ */
+export const LangSchema = z.string().regex(LANGUAGE_CODE_PATTERN);
 export const RoomStateSchema = z.enum(ROOM_STATES);
 export const TimePresetSchema = z.enum(TIME_PRESET_KEYS as [TimePreset, ...TimePreset[]]);
 export const StopRuleSchema = z.enum(STOP_RULES);
@@ -212,7 +218,11 @@ export const ReviewGroupSchema = z.strictObject({
 
 // ---- Profile, sets, daily, stats (docs/API.md §2, added in BJ-113) ----------------------------
 
-export const UiLanguageSchema = z.enum(['sv', 'en', 'ro']);
+/**
+ * An app language (protocol 22: the same open format as `Lang`). The server knows its list in
+ * `public.ui_languages`; a client ignores a stored language it has no text for.
+ */
+export const UiLanguageSchema = z.string().regex(LANGUAGE_CODE_PATTERN);
 
 export const ProfileSettingsSchema = z.strictObject({
   uiLanguage: UiLanguageSchema.optional(),

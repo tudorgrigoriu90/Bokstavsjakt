@@ -1,8 +1,8 @@
 name: Dictionaries (manual Wikidata refresh)
 
 # BJ-210 / OQ-4: the only place the pipeline touches the network. It fetches CC0 Wikidata labels,
-# rebuilds the bundles with them and uploads the result as an artifact for human review. Nothing
-# is committed automatically.
+# rebuilds the bundles with them (and each country's SQL seed and README, supabase/seed/<code>/)
+# and uploads the result as an artifact for human review. Nothing is committed automatically.
 on:
   workflow_dispatch:
 
@@ -27,5 +27,5 @@ jobs:
           name: dictionaries
           path: |
             packages/content/dictionaries
-            supabase/seed/dictionary_entries.sql
+            supabase/seed
             pipeline/.cache/wikidata

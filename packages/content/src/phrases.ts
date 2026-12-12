@@ -1,3 +1,4 @@
+import { PHRASE_TEXT_DATA } from './phrase-texts.gen';
 import { deepFreeze, type Label } from './types';
 
 /**
@@ -6,7 +7,10 @@ import { deepFreeze, type Label } from './types';
  */
 export interface QuickPhrase {
   readonly id: string;
-  /** Swedish, English and Romanian (BJ-351): phrases are app copy, not room-language content. */
+  /**
+   * Swedish, English and Romanian (BJ-351): phrases are app copy, not room-language content.
+   * Another app language adds `phrases/<lang>.json` (phrase id → text); read with `phraseText`.
+   */
   readonly text: Label & { readonly ro: string };
 }
 
@@ -42,9 +46,36 @@ const ROWS: readonly (readonly [string, string, string, string])[] = [
   ['kul', 'Vad kul det här var!', 'That was fun!', 'Ce distractiv a fost!'],
 ];
 
+/**
+ * The texts of one phrase in the app languages added as data (BJ-425): `data` is language →
+ * phrase id → text, from `phrases/<lang>.json`. A language must have every phrase.
+ */
+export function extraPhraseTexts(
+  id: string,
+  data: Readonly<Record<string, unknown>>,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [lang, texts] of Object.entries(data)) {
+    const text = (texts as Record<string, unknown> | null)?.[id];
+    if (typeof text !== 'string' || text === '') {
+      throw new Error(`phrases/${lang}.json: no text for "${id}"`);
+    }
+    out[lang] = text;
+  }
+  return out;
+}
+
 export const QUICK_PHRASES: readonly QuickPhrase[] = deepFreeze(
-  ROWS.map(([id, sv, en, ro]) => ({ id, text: { sv, en, ro } })),
+  ROWS.map(([id, sv, en, ro]) => ({
+    id,
+    text: { ...extraPhraseTexts(id, PHRASE_TEXT_DATA), sv, en, ro },
+  })),
 );
+
+/** The phrase in an app language, in English when that language has no phrase texts yet. */
+export function phraseText(phrase: QuickPhrase, language: string): string {
+  return phrase.text[language] ?? phrase.text.en;
+}
 
 export function getQuickPhrase(id: string): QuickPhrase | undefined {
   return QUICK_PHRASES.find((p) => p.id === id);

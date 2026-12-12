@@ -4,6 +4,7 @@ import {
   isKnownWord as contentIsKnownWord,
   type ContentLang,
 } from '@bokstavsjakt/content';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 /**
  * "✓ Känt ord" in the app (CNT-2, BJ-211): true when the answer, normalised with game-core's
@@ -19,7 +20,7 @@ import {
 export function isKnownWord(
   type: string | null,
   answer: string,
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
 ): boolean {
   if (type === null || !isDictionaryType(type) || !dictionaryTypes(lang).includes(type)) {
     return false;

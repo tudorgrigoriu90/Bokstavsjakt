@@ -6,8 +6,7 @@ import {
   type BundleMeta,
   type LicenceEntry,
 } from './licences';
-import { RO_DICTIONARIES } from './ro/dictionaries';
-import { SV_DICTIONARIES } from './sv/dictionaries';
+import { DICTIONARY_DATA } from './dictionaries.gen';
 import { DICTIONARY_TYPES, type ContentLang, type DictionaryType } from './types';
 
 /** The bundle format this code understands (pipeline `BUNDLE_FORMAT`). */
@@ -21,16 +20,21 @@ export interface DictionaryBundle {
   readonly meta: BundleMeta;
   /** Normalised entries, deduplicated and sorted by code point. */
   readonly entries: readonly string[];
+  /**
+   * Original spellings of entries whose accents the normalising folded away ("βολοσ" →
+   * "Βόλος"), for a country whose pipeline module has `displayForms` (BJ-425). Show
+   * `display[entry]` where it exists; otherwise the entry is already how it is written.
+   */
+  readonly display?: Readonly<Record<string, string>>;
 }
 
-const RAW: Readonly<Record<ContentLang, Readonly<Partial<Record<DictionaryType, unknown>>>>> = {
-  sv: SV_DICTIONARIES,
-  ro: RO_DICTIONARIES,
-};
+const raw = (lang: ContentLang): Readonly<Partial<Record<DictionaryType, unknown>>> =>
+  DICTIONARY_DATA[lang];
 
 /** The dictionary types a language ships, in `DICTIONARY_TYPES` order (BJ-355). */
 export function dictionaryTypes(lang: ContentLang): DictionaryType[] {
-  return DICTIONARY_TYPES.filter((dict) => RAW[lang][dict] !== undefined);
+  const shipped = raw(lang);
+  return DICTIONARY_TYPES.filter((dict) => shipped[dict] !== undefined);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -56,7 +60,24 @@ export function parseDictionaryBundle(
   }
   const meta = validateBundleMeta(data.meta, where);
   if (meta.count !== entries.length) throw new Error(`${where}: meta.count does not match`);
-  return { format: DICTIONARY_FORMAT, lang, dict, version: data.version, meta, entries };
+  const bundle: DictionaryBundle = {
+    format: DICTIONARY_FORMAT,
+    lang,
+    dict,
+    version: data.version,
+    meta,
+    entries,
+  };
+  if (data.display === undefined) return bundle;
+  const { display } = data;
+  const known = new Set(entries);
+  if (
+    !isRecord(display) ||
+    !Object.entries(display).every(([k, v]) => known.has(k) && typeof v === 'string' && v !== '')
+  ) {
+    throw new Error(`${where}: display must map entries to spellings`);
+  }
+  return { ...bundle, display: display as Record<string, string> };
 }
 
 const bundles = new Map<string, DictionaryBundle>();
@@ -66,7 +87,7 @@ export function getDictionary(lang: ContentLang, dict: DictionaryType): Dictiona
   const key = `${lang}/${dict}`;
   let bundle = bundles.get(key);
   if (!bundle) {
-    bundle = parseDictionaryBundle(RAW[lang][dict], lang, dict);
+    bundle = parseDictionaryBundle(raw(lang)[dict], lang, dict);
     bundles.set(key, bundle);
   }
   return bundle;

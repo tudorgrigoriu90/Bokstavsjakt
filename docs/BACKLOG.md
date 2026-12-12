@@ -3847,7 +3847,7 @@
 ### BJ-425 · Country registry for more than two countries
 
 - **Type:** Story · **Priority:** High · **Phase:** Later · **Estimate:** 5 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-358, BJ-361
 - **Requirements:** FR-161, FR-162
 - **Labels:** i18n, refactor · **Track:** CORE+DB+APP

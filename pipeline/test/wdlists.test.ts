@@ -2,9 +2,16 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseSeedList } from '../src/bundle';
 import { DICT_INPUTS } from '../src/config';
+import { selectLists } from '../src/country';
+import { country as ro } from '../src/countries/ro';
+import { CITIES, LATIN_NAME_ENDINGS, labelsOf, taxaOf } from '../src/queries';
+import { WIKIDATA_ENDPOINT, retryAfterMs, sparqlLabels, type FetchLike } from '../src/wikidata';
 import {
   type WdList,
+  QLEVER_ENDPOINT,
   WD_LISTS,
+  listEndpoints,
+  recordWdList,
   cleanLabel,
   recordedQuery,
   renderWdList,
@@ -25,11 +32,72 @@ describe('recorded Wikidata lists (BJ-422)', () => {
   });
 
   it('adds the bare name of a Romanian water with a generic word', () => {
-    expect(withBareName('Lacul Sevan')).toEqual(['Lacul Sevan', 'Sevan']);
-    expect(withBareName('Râul Los Angeles')).toEqual(['Râul Los Angeles', 'Los Angeles']);
-    expect(withBareName('Marea Neagră')).toEqual(['Marea Neagră']);
-    expect(withBareName('Lacul mic')).toEqual(['Lacul mic']);
-    expect(withBareName('Lacul Ia')).toEqual(['Lacul Ia']);
+    const words = ro.barePrefixes;
+    expect(withBareName('Lacul Sevan', words)).toEqual(['Lacul Sevan', 'Sevan']);
+    expect(withBareName('Râul Los Angeles', words)).toEqual(['Râul Los Angeles', 'Los Angeles']);
+    expect(withBareName('Marea Neagră', words)).toEqual(['Marea Neagră']);
+    expect(withBareName('Lacul mic', words)).toEqual(['Lacul mic']);
+    expect(withBareName('Lacul Ia', words)).toEqual(['Lacul Ia']);
+  });
+
+  it('takes the generic words from the country: none by default, any script (BJ-425)', () => {
+    expect(withBareName('Lacul Sevan')).toEqual(['Lacul Sevan']);
+    expect(withBareName('Lacul Sevan', [])).toEqual(['Lacul Sevan']);
+    expect(withBareName('Λίμνη Βόλβη', ['Λίμνη', 'Ποταμός'])).toEqual(['Λίμνη Βόλβη', 'Βόλβη']);
+    expect(withBareName('Jezioro (stare) Wigry', ['Jezioro (stare)'])).toEqual([
+      'Jezioro (stare) Wigry',
+      'Wigry',
+    ]);
+    // Only Romanian lists get the Romanian words.
+    for (const list of WD_LISTS) {
+      expect(list.barePrefixes).toEqual(list.lang === 'ro' ? ro.barePrefixes : []);
+    }
+    const [sv] = WD_LISTS as [WdList, ...WdList[]];
+    expect(parseSeedList(renderWdList(sv, ['Lacul Sevan'], '2026-12-11'))).toEqual(['Lacul Sevan']);
+    expect(
+      parseSeedList(
+        renderWdList({ ...sv, barePrefixes: ['Lacul'] }, ['Lacul Sevan'], '2026-12-11'),
+      ),
+    ).toEqual(['Lacul Sevan', 'Sevan']);
+  });
+
+  it('takes the endings that mark a Latin name from the country (BJ-425)', () => {
+    // Polish feminine adjectives end in "a": the default endings would drop a Polish name.
+    expect(isLatinName('Sosna zwyczajna')).toBe(true);
+    expect(isLatinName('Sosna zwyczajna', ['us', 'um', 'ii'])).toBe(false);
+    expect(isLatinName('Gallus lafayetii', ['us', 'um', 'ii'])).toBe(true);
+    expect(isLatinName('Gallus lafayetii', [])).toBe(false);
+    expect(LATIN_NAME_ENDINGS).toContain('ensis');
+    const taxa = WD_LISTS.find((l) => l.list === 'wd-pasari') as WdList;
+    expect(taxa.latinNameEndings).toBe(LATIN_NAME_ENDINGS);
+    const kept = renderWdList(
+      { ...taxa, latinNameEndings: ['us'] },
+      ['Sosna zwyczajna', 'Lupus lupus'],
+      '2026-12-11',
+    );
+    expect(parseSeedList(kept)).toEqual(['Sosna zwyczajna']);
+    // Greek names are never Latin binomials.
+    expect(isLatinName('Αγριόγατα ευρωπαϊκή')).toBe(false);
+  });
+
+  it('builds taxon queries for the Wikipedia of any language (BJ-425)', () => {
+    const el = taxaOf('el', ['Q5113', 'Q1390']);
+    expect(el).toContain('schema:isPartOf <https://el.wikipedia.org/>');
+    expect(el).toContain('VALUES ?g { wd:Q5113 wd:Q1390 }');
+    expect(taxaOf('ro', ['Q5113'])).toBe(WD_LISTS.find((l) => l.list === 'wd-pasari')?.query);
+    expect(labelsOf('el', CITIES, { minSitelinks: 40 })).toContain(
+      'LANG(?label) = "el" && ?s >= 40',
+    );
+  });
+
+  it('selects lists by country, by name or by both', () => {
+    const names = (only: string[]): string[] =>
+      selectLists(WD_LISTS, only).map((l) => `${l.lang}/${l.list}`);
+    expect(names([])).toHaveLength(WD_LISTS.length);
+    expect(names(['wd-sport'])).toEqual(['sv/wd-sport', 'ro/wd-sport']);
+    expect(names(['ro/wd-sport', 'wd-tatort'])).toEqual(['sv/wd-tatort', 'ro/wd-sport']);
+    expect(names(['ro'])).toHaveLength(ro.wdLists.length);
+    expect(names(['xx'])).toEqual([]);
   });
 
   it('recognises Latin binomials among Romanian Wikipedia titles (BJ-423)', () => {
@@ -88,6 +156,142 @@ describe('recorded Wikidata lists (BJ-422)', () => {
         );
         expect(used).toBe(true);
       },
+    );
+  });
+});
+
+/** A fetch that answers from a script: one response (or error) per call, by endpoint. */
+function scripted(
+  answers: Record<string, (number | Error | readonly string[])[]>,
+  retryAfter: string | null = null,
+): { fetch: FetchLike; calls: string[] } {
+  const calls: string[] = [];
+  const fetch: FetchLike = async (url) => {
+    const endpoint = url.slice(0, url.indexOf('?'));
+    calls.push(endpoint);
+    const next = answers[endpoint]?.shift();
+    if (next === undefined) throw new Error(`no answer left for ${endpoint}`);
+    if (next instanceof Error) throw next;
+    if (typeof next === 'number') {
+      return {
+        ok: false,
+        status: next,
+        json: async () => ({}),
+        headers: { get: (name: string) => (name === 'Retry-After' ? retryAfter : null) },
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ results: { bindings: next.map((value) => ({ label: { value } })) } }),
+    };
+  };
+  return { fetch, calls };
+}
+
+describe('the recorded-query runner (BJ-425: retry, back-off, fallback endpoint)', () => {
+  const plain = WD_LISTS.find((l) => l.list === 'wd-sport') as WdList;
+  const taxa = WD_LISTS.find((l) => l.list === 'wd-pasari') as WdList;
+
+  it('retries a busy endpoint (HTTP 429, 5xx, network) with doubling waits', async () => {
+    const waits: number[] = [];
+    const sleep = async (ms: number) => {
+      waits.push(ms);
+    };
+    const { fetch, calls } = scripted({
+      [WIKIDATA_ENDPOINT]: [429, 503, new Error('socket hang up'), ['Fotboll']],
+    });
+    await expect(
+      sparqlLabels(WIKIDATA_ENDPOINT, 'SELECT', fetch, { sleep, baseDelayMs: 10 }),
+    ).resolves.toEqual(['Fotboll']);
+    expect(calls).toHaveLength(4);
+    expect(waits).toEqual([10, 20, 40]);
+  });
+
+  it('waits as long as Retry-After asks, capped, and gives up after the last attempt', async () => {
+    const waits: number[] = [];
+    const sleep = async (ms: number) => {
+      waits.push(ms);
+    };
+    const { fetch } = scripted({ [WIKIDATA_ENDPOINT]: [429, 429, 429] }, '90');
+    await expect(
+      sparqlLabels(WIKIDATA_ENDPOINT, 'SELECT', fetch, { sleep, attempts: 3, maxDelayMs: 60_000 }),
+    ).rejects.toThrow(`${WIKIDATA_ENDPOINT}: HTTP 429`);
+    expect(waits).toEqual([60_000, 60_000]);
+  });
+
+  it('fails at once on a bad query (HTTP 400) and reports a thrown non-Error', async () => {
+    const { fetch, calls } = scripted({ [WIKIDATA_ENDPOINT]: [400] });
+    await expect(sparqlLabels(WIKIDATA_ENDPOINT, 'SELECT', fetch)).rejects.toThrow(/HTTP 400/);
+    expect(calls).toHaveLength(1);
+    const odd: FetchLike = async () => {
+      throw 'offline';
+    };
+    await expect(sparqlLabels(WIKIDATA_ENDPOINT, 'SELECT', odd, { attempts: 1 })).rejects.toThrow(
+      /offline/,
+    );
+  });
+
+  it('uses the real timer by default', async () => {
+    const { fetch } = scripted({ [WIKIDATA_ENDPOINT]: [500, ['Rugby']] });
+    await expect(
+      sparqlLabels(WIKIDATA_ENDPOINT, 'SELECT', fetch, { baseDelayMs: 1 }),
+    ).resolves.toEqual(['Rugby']);
+  });
+
+  it('reads Retry-After in seconds or as a date', () => {
+    const now = Date.parse('2026-12-12T10:00:00Z');
+    expect(retryAfterMs('5', now)).toBe(5000);
+    expect(retryAfterMs('Sat, 12 Dec 2026 10:00:30 GMT', now)).toBe(30_000);
+    expect(retryAfterMs('Sat, 12 Dec 2026 09:00:00 GMT', now)).toBe(0);
+    expect(retryAfterMs('soon', now)).toBeNull();
+    expect(retryAfterMs(' ', now)).toBeNull();
+    expect(retryAfterMs(null)).toBeNull();
+    expect(retryAfterMs(undefined)).toBeNull();
+  });
+
+  it('tries the Wikidata Query Service first and QLever (with prefixes) second', () => {
+    const [first, second] = listEndpoints(plain);
+    expect(first).toEqual({ endpoint: WIKIDATA_ENDPOINT, query: plain.query });
+    expect(second?.endpoint).toBe(QLEVER_ENDPOINT);
+    expect(second?.query.startsWith('PREFIX wd:')).toBe(true);
+    expect(second?.query.endsWith(plain.query)).toBe(true);
+    // Taxa: QLever first, the official Wikidata Query Service as the fallback.
+    expect(listEndpoints(taxa)).toEqual([
+      { endpoint: QLEVER_ENDPOINT, query: taxa.query },
+      { endpoint: WIKIDATA_ENDPOINT, query: taxa.query },
+    ]);
+  });
+
+  it('records the endpoint that answered, in the header and in the meta file', async () => {
+    const sleep = (): Promise<void> => Promise.resolve();
+    const { fetch, calls } = scripted({
+      [WIKIDATA_ENDPOINT]: [429, 429],
+      [QLEVER_ENDPOINT]: [['Fotboll', 'Handboll']],
+    });
+    const recorded = await recordWdList(plain, '2026-12-12', fetch, { sleep, attempts: 2 });
+    expect(calls).toEqual([WIKIDATA_ENDPOINT, WIKIDATA_ENDPOINT, QLEVER_ENDPOINT]);
+    expect(recorded.endpoint).toBe(QLEVER_ENDPOINT);
+    expect(recorded.labels).toBe(2);
+    expect(recorded.meta).toMatchObject({ endpoint: QLEVER_ENDPOINT, retrieved: '2026-12-12' });
+    expect(recorded.text).toContain(`on QLever (${QLEVER_ENDPOINT})`);
+    expect(recordedQuery(recorded.text)).toBe(plain.query);
+    expect(parseSeedList(recorded.text)).toEqual(['Fotboll', 'Handboll']);
+
+    const taxon = await recordWdList(
+      taxa,
+      '2026-12-12',
+      scripted({ [QLEVER_ENDPOINT]: [400], [WIKIDATA_ENDPOINT]: [['Dropie']] }).fetch,
+      { sleep },
+    );
+    expect(taxon.meta).toMatchObject({ endpoint: WIKIDATA_ENDPOINT });
+    expect(taxon.text).not.toContain('on QLever');
+  });
+
+  it('fails with the reason of every endpoint when none answers', async () => {
+    const { fetch } = scripted({ [WIKIDATA_ENDPOINT]: [404], [QLEVER_ENDPOINT]: [404] });
+    await expect(recordWdList(plain, '2026-12-12', fetch)).rejects.toThrow(
+      `${plain.lang}/${plain.list}: ${WIKIDATA_ENDPOINT}: HTTP 404; ${QLEVER_ENDPOINT}: HTTP 404`,
     );
   });
 });

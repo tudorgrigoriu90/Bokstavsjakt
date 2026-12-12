@@ -7,13 +7,12 @@ import { SegmentedControl } from '@/components/SegmentedControl';
 import { Text } from '@/components/Text';
 import { ToggleRow } from '@/components/ToggleRow';
 import { TopBar } from '@/components/TopBar';
-import { LANGUAGE_FLAGS, LANGUAGE_NAMES, useT } from '@/i18n';
+import { languageMeta, useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { disableInvitePush, enableInvitePush } from '@/notifications/invitePush';
 import { requestNotificationPermission } from '@/notifications/reminders';
 import {
-  SELECTABLE_LANGUAGES,
   useSettings,
   type ChatDefault,
   type GameLanguage,
@@ -21,7 +20,13 @@ import {
   type ThemePreference,
 } from '@/stores/settings';
 
-import { COUNTRIES, COUNTRY_FLAGS, countryName, switchCountry } from '../country/country';
+import {
+  COUNTRY_FLAGS,
+  switchCountry,
+  useCountryName,
+  useListedCountries,
+  useListedLanguages,
+} from '../country/country';
 import { ProBadgeToggle } from './ProBadgeToggle';
 import { getAppInfo } from '@/config/appInfo';
 import { openExternal } from '@/lib/openExternal';
@@ -65,6 +70,9 @@ export function SettingsScreen({
   // Store UGC policies want the support address reachable from Settings (FR-095, BJ-235).
   const contactEmail = getAppInfo().contactEmail;
   const s = useSettings();
+  const countryName = useCountryName();
+  const countries = useListedCountries();
+  const languages = useListedLanguages();
   const adult = useAgeConfirmed();
   const reducedMotion = useReducedMotion();
   const [timeOpen, setTimeOpen] = useState(false);
@@ -156,19 +164,19 @@ export function SettingsScreen({
         label={t('settings.language')}
         value={s.language}
         onChange={s.setLanguage}
-        options={SELECTABLE_LANGUAGES.map((value) => ({
+        options={languages.map((value) => ({
           value,
-          label: t(LANGUAGE_NAMES[value]),
-          icon: LANGUAGE_FLAGS[value],
+          label: languageMeta(value).name,
+          icon: languageMeta(value).flag,
         }))}
       />
       <SegmentedControl<GameLanguage>
         label={t('settings.country')}
         value={s.gameLanguage}
         onChange={switchCountry}
-        options={COUNTRIES.map((value) => ({
+        options={countries.map(({ code: value }) => ({
           value,
-          label: `${COUNTRY_FLAGS[value]} ${countryName(t, value)}`,
+          label: `${COUNTRY_FLAGS[value]} ${countryName(value)}`,
         }))}
       />
       <Text variant="caption" color="textMuted">

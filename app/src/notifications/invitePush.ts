@@ -4,7 +4,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { callRpc } from '../api/rpc';
-import { t } from '../i18n';
+import { t, type Language } from '../i18n';
 
 /**
  * Room invite pushes from friends (FR-101, BJ-241, ADR 0010). Opt-in: the OS permission is asked
@@ -32,7 +32,7 @@ async function granted(): Promise<boolean> {
 
 /** Turns invite pushes on for this device. `lang` is the app language the pushes are written in. */
 export async function enableInvitePush(
-  lang: 'sv' | 'en' | 'ro',
+  lang: Language,
   projectId: string | null = easProjectId(),
 ): Promise<EnableResult> {
   try {

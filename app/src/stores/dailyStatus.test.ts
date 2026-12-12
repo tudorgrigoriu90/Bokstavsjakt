@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { DAILY_STATUS_STORAGE_KEY, useDailyStatus } from './dailyStatus';
+import { DAILY_STATUS_STORAGE_KEY, dailyOf, useDailyStatus } from './dailyStatus';
 
 const EMPTY = { lastPlayedDate: null, streak: 0 };
 
@@ -13,6 +13,16 @@ describe('daily status per country (BJ-358)', () => {
       sv: EMPTY,
       ro: { lastPlayedDate: '2026-12-09', streak: 3 },
     });
+  });
+
+  it('reads a country the stored status does not have yet as not played (BJ-425)', async () => {
+    // Stored by a build that had fewer countries.
+    await AsyncStorage.setItem(
+      DAILY_STATUS_STORAGE_KEY,
+      JSON.stringify({ state: { byLang: { sv: EMPTY } }, version: 1 }),
+    );
+    await useDailyStatus.persist.rehydrate();
+    expect(dailyOf(useDailyStatus.getState().byLang, 'ro')).toEqual(EMPTY);
   });
 
   it('moves a status stored before BJ-358 to Sweden', async () => {

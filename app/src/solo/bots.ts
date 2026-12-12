@@ -3,6 +3,7 @@ import { startsWithLetter, type RandomInt } from '@bokstavsjakt/game-core';
 
 import { scoreLocalGame, type LocalGame, type LocalGamePlayer } from './localGame';
 import { mathRandomInt, type SoloCategory } from './solo';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 /**
  * Computer opponents for Öva själv (BJ-218, FR-076). Bots run on the device from the bundled word
@@ -54,10 +55,13 @@ export function botWords(category: SoloCategory, letter: string, lang: ContentLa
   const key = `${lang}/${category.dict}/${letter}`;
   let words = cache.get(key);
   if (!words) {
-    words = isDictionaryType(category.dict)
-      ? getDictionary(lang, category.dict)
-          .entries.filter((w) => startsWithLetter(w, letter, lang))
-          .map((w) => w.charAt(0).toLocaleUpperCase(lang) + w.slice(1))
+    const bundle = isDictionaryType(category.dict) ? getDictionary(lang, category.dict) : null;
+    // Entries are in comparison form; a country with display forms ships the original spelling
+    // of the entries whose accents were folded (BJ-425: "Βόλος", not "Βολοσ").
+    words = bundle
+      ? bundle.entries
+          .filter((w) => startsWithLetter(w, letter, lang))
+          .map((w) => bundle.display?.[w] ?? w.charAt(0).toLocaleUpperCase(lang) + w.slice(1))
           .sort((a, b) => a.length - b.length || (a < b ? -1 : 1))
       : [];
     cache.set(key, words);
@@ -71,7 +75,7 @@ export function botAnswer(
   letter: string,
   level: BotLevel,
   rng: RandomInt = mathRandomInt,
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
   words: (c: SoloCategory, l: string, lang: ContentLang) => string[] = botWords,
 ): string {
   const rule = LEVELS[level];

@@ -1,6 +1,7 @@
 import { createSeededRng } from '@bokstavsjakt/game-core';
 
 import { isKnownWord } from '../dictionary/knownWord';
+import type * as Bots from './bots';
 import { BOT_LEVELS, botAnswer, botWords, makeBots, playAgainstBots, type BotLevel } from './bots';
 import { resolveSoloCategories, soloLetterPool } from './solo';
 
@@ -60,6 +61,21 @@ describe('bots (BJ-218)', () => {
       ),
     ).toBe('');
     expect(botWords(city, 'Æ', 'sv')).toEqual([]);
+  });
+
+  it('show the original spelling where the bundle has one (BJ-425)', () => {
+    jest.isolateModules(() => {
+      jest.doMock('@bokstavsjakt/content', () => ({
+        ...jest.requireActual<object>('@bokstavsjakt/content'),
+        getDictionary: () => ({
+          entries: ['sao paulo', 'stockholm'],
+          display: { 'sao paulo': 'São Paulo' },
+        }),
+      }));
+      const fresh = jest.requireActual<typeof Bots>('./bots');
+      expect(fresh.botWords(city, 'S', 'sv')).toEqual(['Stockholm', 'São Paulo']);
+    });
+    jest.dontMock('@bokstavsjakt/content');
   });
 
   it('has no words for a category without a list and caches lookups', () => {

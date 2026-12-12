@@ -1,4 +1,4 @@
-import { getQuickPhrase, QUICK_PHRASES } from '@bokstavsjakt/content';
+import { getQuickPhrase, phraseText, QUICK_PHRASES } from '@bokstavsjakt/content';
 import { MAX_CHAT_LENGTH, type RoomSnapshot } from '@bokstavsjakt/protocol';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -50,7 +50,7 @@ function messageText(entry: ChatEntry, language: Language, t: Translate): string
   if (entry.text !== null) return entry.text;
   const phrase = entry.phraseId ? getQuickPhrase(entry.phraseId) : undefined;
   if (!phrase) return t('chat.unknownPhrase');
-  return phrase.text[language];
+  return phraseText(phrase, language);
 }
 
 export interface ChatPanelProps {
@@ -198,7 +198,7 @@ export function ChatPanel({ snapshot, maxLines = VISIBLE_LINES }: ChatPanelProps
             <Button
               key={p.id}
               variant="tertiary"
-              label={p.text[language]}
+              label={phraseText(p, language)}
               onPress={() => {
                 setPicker(false);
                 void send({ phraseId: p.id });

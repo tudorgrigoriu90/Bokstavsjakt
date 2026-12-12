@@ -1,7 +1,17 @@
 {
   "code": "ro",
+  "order": 2,
+  "enabled": true,
+  "flag": "🇷🇴",
+  "name": "România",
+  "nameEn": "Romania",
+  "names": {
+    "sv": "Rumänien"
+  },
+  "uiLanguage": "ro",
   "locale": "ro-RO",
   "timeZone": "Europe/Bucharest",
+  "utcOffsetMinutes": 120,
   "alphabet": [
     "A",
     "B",
@@ -128,6 +138,7 @@
     "ž": "z"
   },
   "articles": ["un", "o", "the"],
+  "firstLetterArticle": "either",
   "monthsShort": [
     "ian",
     "feb",
@@ -141,5 +152,35 @@
     "oct",
     "nov",
     "dec"
-  ]
+  ],
+  "dateFormat": "{day} {month}",
+  "diacriticsHint": [
+    ["ș", "s"],
+    ["ț", "t"],
+    ["ă", "a"]
+  ],
+  "profanityLists": ["ro", "en"],
+  "defaultCategories": [
+    "klassiker.oras",
+    "klassiker.tara",
+    "klassiker.rau-lac",
+    "klassiker.animal",
+    "klassiker.planta",
+    "klassiker.prenume",
+    "klassiker.meserie",
+    "klassiker.obiect"
+  ],
+  "store": {
+    "playLocale": "ro",
+    "headings": {
+      "title": "Titlu",
+      "short": "Descriere scurtă",
+      "full": "Descriere completă"
+    },
+    "phrases": ["fără reclame"]
+  },
+  "web": {
+    "privacy": "confidentialitate.html",
+    "terms": "termeni.html"
+  }
 }

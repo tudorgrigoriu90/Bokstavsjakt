@@ -13,6 +13,7 @@ import { haptic } from '@/lib/feedback';
 import { nextEmptyIndex } from '@/lib/nextEmpty';
 import { NextFieldButton } from '@/screens/round/NextFieldButton';
 import { useTheme } from '@/theme/useTheme';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 export interface AnswerField {
   key: string;
@@ -58,7 +59,7 @@ export function TimedAnswerScreen({
   title,
   finishLabel,
   letter,
-  lang = 'sv',
+  lang = DEFAULT_GAME_LANGUAGE,
   fields,
   seconds,
   deadline: givenDeadline,

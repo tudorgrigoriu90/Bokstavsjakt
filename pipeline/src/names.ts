@@ -3,22 +3,21 @@
 // reaches the list's minimum, which drops one-off foreign names (Júnior, Collins, Lee) and
 // surnames entered as given names.
 
+import { BUNDLE_LANGS, pipelineCountry, type BundleLang } from './bundle';
+import type { CountryNameList, NameScript } from './country';
+
 /** A seed list generated from a counts file by `npm run names -w @bokstavsjakt/pipeline`. */
-export interface NameList {
-  readonly lang: 'sv' | 'ro';
-  /** Seed list name: `seed/<lang>/<list>.txt` from `seed/<lang>/<list>.counts.tsv`. */
-  readonly list: string;
-  /** Fewest bearers (last count column) a name needs. */
-  readonly min: number;
-  /** Short provenance for the generated file's header. */
-  readonly source: string;
+export interface NameList extends CountryNameList {
+  readonly lang: BundleLang;
+  /** Script a name must be written in (the country's `nameScript`; default Latin). */
+  readonly script?: NameScript;
 }
 
-export const NAME_LISTS: readonly NameList[] = [
-  { lang: 'ro', list: 'prenume-wikidata', min: 2, source: 'Wikidata, CC0' },
-  { lang: 'sv', list: 'fornamn-scb', min: 100, source: 'SCB namnstatistik, CC0' },
-  { lang: 'sv', list: 'fornamn-wikidata', min: 2, source: 'Wikidata, CC0' },
-];
+/** The name lists of every country, from the country modules (`countries/<code>.ts`). */
+export const NAME_LISTS: readonly NameList[] = BUNDLE_LANGS.flatMap((lang) => {
+  const { nameLists, nameScript: script = 'Latin' } = pipelineCountry(lang);
+  return nameLists.map((list) => ({ lang, ...list, script }));
+});
 
 export interface NameCount {
   readonly name: string;
@@ -27,8 +26,12 @@ export interface NameCount {
 }
 
 const ROW = /^([^\t]+)((?:\t\d+)+)$/;
-/** Latin letters (with diacritics), spaces, hyphens and apostrophes: typeable on the keyboard. */
-const LATIN = /^\p{Script=Latin}[\p{Script=Latin}\p{M} '’-]*$/u;
+/**
+ * Letters of one script (with diacritics), spaces, hyphens and apostrophes: typeable on the
+ * country's keyboard.
+ */
+const inScript = (script: NameScript): RegExp =>
+  new RegExp(`^\\p{Script=${script}}[\\p{Script=${script}}\\p{M} '’-]*$`, 'u');
 
 /** Parses `name<TAB>count…` rows; `#` lines and the `name<TAB>…` column header are skipped. */
 export function parseNameCounts(tsv: string): NameCount[] {
@@ -46,10 +49,14 @@ export function parseNameCounts(tsv: string): NameCount[] {
   return [...byName.values()];
 }
 
-/** The names that ship: Latin script and at least `min` in the last column, in code-point order. */
-export function namesFromCounts(tsv: string, min: number): string[] {
+/**
+ * The names that ship: written in `script` and with at least `min` in the last column, in
+ * code-point order.
+ */
+export function namesFromCounts(tsv: string, min: number, script: NameScript = 'Latin'): string[] {
+  const typeable = inScript(script);
   return parseNameCounts(tsv)
-    .filter((c) => (c.counts[c.counts.length - 1] as number) >= min && LATIN.test(c.name))
+    .filter((c) => (c.counts[c.counts.length - 1] as number) >= min && typeable.test(c.name))
     .map((c) => c.name)
     .sort(); // names are unique, so UTF-16 order is a total order
 }

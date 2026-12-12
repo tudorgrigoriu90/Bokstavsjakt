@@ -1,10 +1,11 @@
-import { buildShareText, type RoomLanguage } from '@bokstavsjakt/game-core';
+import { buildShareText } from '@bokstavsjakt/game-core';
 import type { RoomSnapshot } from '@bokstavsjakt/protocol';
 import { useState } from 'react';
 import { Share } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { showToast } from '@/components/Toast';
+import { DEFAULT_GAME_LANGUAGE, roomCountry, type GameLanguage } from '@/countries';
 import { useT } from '@/i18n';
 import { useGameHistory } from '@/stores/gameHistory';
 
@@ -21,7 +22,7 @@ export function gameShareText(
   meId: string,
   endedAt: Date,
   /** The room's language: the date is written in it ("1 dec" / "1 dec."). */
-  lang: RoomLanguage = 'sv',
+  lang: GameLanguage = DEFAULT_GAME_LANGUAGE,
 ): string {
   const all =
     final && !rounds.some((r) => r.roundNumber === final.roundNumber)
@@ -60,7 +61,7 @@ export function ShareButton({ snapshot, now = () => new Date() }: ShareButtonPro
       latestResult(snapshot),
       snapshot.me.userId,
       now(),
-      snapshot.room.settings.language,
+      roomCountry(snapshot.room.settings.language),
     );
     setBusy(true);
     try {

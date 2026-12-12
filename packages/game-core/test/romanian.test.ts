@@ -43,7 +43,7 @@ describe('Romanian language data (BJ-290)', () => {
   });
 
   it('is a room language (BJ-354)', () => {
-    expect(ROOM_LANGUAGES).toEqual(['sv', 'ro']);
+    expect(ROOM_LANGUAGES).toEqual(expect.arrayContaining(['sv', 'ro']));
   });
 
   it('formats share dates with Romanian month names', () => {

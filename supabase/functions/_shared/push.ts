@@ -3,6 +3,9 @@
 // chunks of 100 and forgets tokens Expo reports as DeviceNotRegistered (drop_push_token).
 // Kept free of Deno APIs so Jest covers it; functions/push-sender/index.ts is the thin wiring.
 
+import { PUSH_TEXT } from './push-text/index.gen.ts';
+import type { PushText } from './push-text/types.ts';
+
 export const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const CHUNK = 100;
 
@@ -33,49 +36,21 @@ export interface PushDeps {
   dropToken(token: string): Promise<void>;
 }
 
-const TEXT: Record<
-  string,
-  {
-    title: string;
-    friend: string;
-    body: (n: string, c: string) => string;
-    requestTitle: string;
-    player: string;
-    request: (n: string) => string;
-  }
-> = {
-  sv: {
-    title: 'Inbjudan i Kubi',
-    friend: 'En vän',
-    body: (n, c) => `${n} bjuder in dig till rum ${c}`,
-    requestTitle: 'Ny vänförfrågan',
-    player: 'En spelare',
-    request: (n) => `${n} vill bli din vän i Kubi`,
-  },
-  en: {
-    title: 'Kubi invite',
-    friend: 'A friend',
-    body: (n, c) => `${n} invites you to room ${c}`,
-    requestTitle: 'New friend request',
-    player: 'A player',
-    request: (n) => `${n} wants to be your friend in Kubi`,
-  },
-  ro: {
-    title: 'Invitație în Kubi',
-    friend: 'Un prieten',
-    body: (n, c) => `${n} te invită în camera ${c}`,
-    requestTitle: 'Cerere de prietenie nouă',
-    player: 'Un jucător',
-    request: (n) => `${n} vrea să fie prietenul tău în Kubi`,
-  },
-};
+/**
+ * The language whose text is used when the player's app language has none: the first of the
+ * generated list, which is in registry order (the default country's language).
+ */
+const FALLBACK = Object.keys(PUSH_TEXT)[0] as string;
 
-/** The notification text in the player's app language (Swedish when unknown). */
+/**
+ * The notification text in the player's app language (Swedish when unknown). The texts are one
+ * file per language in `push-text/`; `push-text/index.gen.ts` lists them (BJ-425).
+ */
 export function pushText(
   lang: string,
   payload: OutboxMessage['payload'],
 ): { title: string; body: string } {
-  const t = TEXT[lang] ?? (TEXT.sv as (typeof TEXT)[string]);
+  const t = (Object.hasOwn(PUSH_TEXT, lang) ? PUSH_TEXT[lang] : PUSH_TEXT[FALLBACK]) as PushText;
   const nick = typeof payload.fromNickname === 'string' ? payload.fromNickname : null;
   if (payload.kind === 'friend_request') {
     return { title: t.requestTitle, body: t.request(nick ?? t.player) };

@@ -26,7 +26,7 @@ describe('switchCountry (BJ-358)', () => {
   });
 
   it('has a flag per country', () => {
-    expect(COUNTRY_FLAGS).toEqual({ sv: '🇸🇪', ro: '🇷🇴' });
+    expect(COUNTRY_FLAGS).toMatchObject({ sv: '🇸🇪', ro: '🇷🇴' });
   });
 });
 

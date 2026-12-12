@@ -17,6 +17,7 @@ import { LimitNote } from '../../pro/LimitNote';
 import { useTheme } from '../../theme/useTheme';
 import type { PickerGroup, PickerItem } from './catalogue';
 import { checkCustomName, customLimit, type CustomCheck } from './customCategory';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 export interface CustomCategoriesPanelProps {
   selected: readonly Category[];
@@ -53,7 +54,7 @@ export function CustomCategoriesPanel({
   selected,
   groups,
   pro,
-  lang = 'sv',
+  lang = DEFAULT_GAME_LANGUAGE,
   initialText = '',
   onAdd,
   onRemove,

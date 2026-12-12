@@ -3,8 +3,27 @@ export const RULES_VERSION = 1;
 
 export { ERROR_CODES, GameCoreError } from './errors';
 export type { ErrorCode } from './errors';
-export { LANGUAGE_CODES, getLanguage, parseLanguageDefinition, resolveLanguage } from './languages';
-export type { LanguageCode, LanguageDefinition, LanguageInput } from './languages';
+export {
+  COUNTRIES,
+  DEFAULT_LANGUAGE,
+  LANGUAGE_CODE_PATTERN,
+  LANGUAGE_CODES,
+  getLanguage,
+  isLanguageCode,
+  parseCountryDefinition,
+  parseLanguageDefinition,
+  resolveLanguage,
+} from './languages';
+export type {
+  CountryDefinition,
+  CountryStore,
+  CountryWeb,
+  FirstLetterArticle,
+  LanguageCode,
+  LanguageDefinition,
+  LanguageInput,
+} from './languages';
+export { isEuSummerTime, localDate, localDateString, utcOffsetMinutes } from './time';
 export { alphabet, defaultPool, validatePool } from './alphabet';
 export { normalize, normalizeKeepingArticle } from './normalize';
 export { groupDuplicates, isSameAnswer, isToleratedTypo, TYPO_TOLERANCE_MIN_LENGTH } from './match';

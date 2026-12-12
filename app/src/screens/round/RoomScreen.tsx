@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { StateScreen } from '@/components/StateScreen';
+import { toGameLanguage } from '@/countries';
 import { useT } from '@/i18n';
 import { ErrorState } from '@/screens/errors/ErrorState';
 import { useRecentRooms } from '@/stores/recentRooms';
@@ -30,6 +31,11 @@ export function RoomScreen({ roomId }: RoomScreenProps) {
   const shownId = useRoom((s) => s.data?.snapshot.room.id ?? null);
   const state = useRoom((s) => s.data?.snapshot.room.state ?? null);
   const code = useRoom((s) => s.data?.snapshot.room.code ?? null);
+  // A room of a country this build does not know (protocol 22) is not guessed at (BJ-425).
+  const unknownCountry = useRoom((s) => {
+    const language = s.data?.snapshot.room.settings.language;
+    return language !== undefined && toGameLanguage(language) === null;
+  });
   const status = useRoom((s) => s.status);
   const error = useRoom((s) => s.error);
   const closedCode = state === 'CLOSED' ? code : null;
@@ -40,6 +46,7 @@ export function RoomScreen({ roomId }: RoomScreenProps) {
   if (status === 'gone') return <ErrorState code={error ?? 'unknown'} params={{ inPlay: true }} />;
   if (shownId === null || shownId !== roomId) return <StateScreen title={t('common.connecting')} />;
   if (closedCode) return <ErrorState code="room_closed" params={{ inPlay: true }} />;
+  if (unknownCountry) return <ErrorState code="unknown_country" params={{ inPlay: true }} />;
   return <RoomBody reconnecting={status === 'reconnecting'} />;
 }
 

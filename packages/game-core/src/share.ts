@@ -45,7 +45,7 @@ export function formatShareDate(date: string | Date, lang: LanguageInput): strin
   if (name === undefined || dayOfMonth < 1 || dayOfMonth > 31) {
     throw new RangeError(`invalid date: ${String(date)}`);
   }
-  return `${dayOfMonth} ${name}`;
+  return def.dateFormat.replace('{day}', String(dayOfMonth)).replace('{month}', name);
 }
 
 export interface ShareInput {

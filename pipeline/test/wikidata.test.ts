@@ -1,3 +1,4 @@
+import { BUNDLE_LANGS, pipelineCountry } from '../src/bundle';
 import {
   WIKIDATA_CLASSES,
   WIKIDATA_ENDPOINT,
@@ -80,5 +81,12 @@ describe('fetchWikidataLabels (no network: injected fetch)', () => {
       retrieved: '2026-12-02',
     });
     expect(wikidataMeta('2026-12-09', 'ro').source).toBe('Wikidata (Romanian labels via SPARQL)');
+  });
+
+  it('takes the classes and the language name from the country modules (BJ-425)', () => {
+    for (const lang of BUNDLE_LANGS) {
+      expect(WIKIDATA_CLASSES[lang]).toBe(pipelineCountry(lang).wikidataClasses);
+      expect(wikidataMeta('2026-12-09', lang).source).toContain(pipelineCountry(lang).languageName);
+    }
   });
 });

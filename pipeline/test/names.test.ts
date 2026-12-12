@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseSeedList } from '../src/bundle';
+import { selectLists } from '../src/country';
 import { NAME_LISTS, namesFromCounts, parseNameCounts, renderNameList } from '../src/names';
 
 const TSV = [
@@ -39,6 +40,38 @@ describe('first names from bearer counts (BJ-408, BJ-419)', () => {
     expect(namesFromCounts(TSV, 3)).toEqual(['Andrei']);
   });
 
+  it('keeps names in the script of the country, Latin unless it says otherwise (BJ-425)', () => {
+    const greek = [
+      'name\tbearers',
+      'Γιώργος\t40',
+      'Άννα-Μαρία\t7',
+      'Ελένη\t1',
+      'Giorgos\t9',
+      'Алёна\t9',
+      'Γιώrgos\t9',
+    ].join('\n');
+    expect(namesFromCounts(greek, 2, 'Greek')).toEqual(['Άννα-Μαρία', 'Γιώργος']);
+    expect(namesFromCounts(greek, 2, 'Latin')).toEqual(['Giorgos']);
+    expect(namesFromCounts(greek, 2)).toEqual(['Giorgos']);
+  });
+
+  it('builds the name lists of every country from its module', () => {
+    expect(NAME_LISTS.map((l) => `${l.lang}/${l.list}`).sort()).toEqual([
+      'ro/prenume-wikidata',
+      'sv/fornamn-scb',
+      'sv/fornamn-wikidata',
+    ]);
+    expect(NAME_LISTS.find((l) => l.list === 'fornamn-scb')).toEqual({
+      lang: 'sv',
+      list: 'fornamn-scb',
+      min: 100,
+      source: 'SCB namnstatistik, CC0',
+      script: 'Latin',
+    });
+    expect(selectLists(NAME_LISTS, []).length).toBe(NAME_LISTS.length);
+    expect(selectLists(NAME_LISTS, ['ro']).map((l) => l.list)).toEqual(['prenume-wikidata']);
+  });
+
   it('renders the seed list with a header naming its source and rule', () => {
     const list = { lang: 'sv', list: 'x', min: 5, source: 'Test' } as const;
     expect(renderNameList(list, ['Ana', 'Ion'])).toBe(
@@ -58,7 +91,7 @@ describe('first names from bearer counts (BJ-408, BJ-419)', () => {
       (_, list) => {
         const counts = read(list.lang, `${list.list}.counts.tsv`);
         expect(read(list.lang, `${list.list}.txt`)).toBe(
-          renderNameList(list, namesFromCounts(counts, list.min)),
+          renderNameList(list, namesFromCounts(counts, list.min, list.script)),
         );
       },
     );

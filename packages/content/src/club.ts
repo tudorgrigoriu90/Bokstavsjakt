@@ -1,7 +1,7 @@
-import type { PackCategory } from './packs';
-import { localDate } from './seasons';
-import { SV_CLUB_DROP_SOURCES } from './sv/club';
-import { deepFreeze, type ContentLabel, type ContentLang } from './types';
+import { localDate } from '@bokstavsjakt/game-core';
+import { perCountry, type ContentLang } from './countries';
+import { packCategories, type PackCategory } from './packs';
+import { deepFreeze, type ContentLabel } from './types';
 
 /**
  * A monthly Kubi Club drop (BJ-341, ADR 0009): a themed category pack that goes live on the 1st of
@@ -18,33 +18,26 @@ export interface ClubDrop {
   readonly categories: readonly PackCategory[];
 }
 
-const CATALOGUES: Record<ContentLang, readonly ClubDrop[]> = {
-  sv: deepFreeze(
-    SV_CLUB_DROP_SOURCES.map((src) => ({
+/** A country without drops yet (Romania, OQ-78) has an empty catalogue. */
+const CATALOGUES = perCountry((lang, content): readonly ClubDrop[] =>
+  deepFreeze(
+    content.clubDrops.map((src) => ({
       id: src.id,
       month: src.month,
-      lang: 'sv' as const,
-      name: { sv: src.name[0], en: src.name[1] },
-      description: { sv: src.description[0], en: src.description[1] },
-      categories: src.rows.map(([slug, sv, en, dict, familySafe = true]) => ({
-        id: `${src.id}.${slug}`,
-        pack: src.id,
-        name: { sv, en },
-        dict,
-        familySafe,
-      })),
+      lang,
+      name: { [lang]: src.name[0], en: src.name[1] },
+      description: { [lang]: src.description[0], en: src.description[1] },
+      categories: packCategories(lang, src),
     })),
   ),
-  // Romanian drops are not written yet (OQ-78).
-  ro: [],
-};
+);
 
 export function getClubDrops(lang: ContentLang): readonly ClubDrop[] {
   return CATALOGUES[lang];
 }
 
 export function getClubDrop(lang: ContentLang, id: string): ClubDrop | undefined {
-  return CATALOGUES[lang].find((d) => d.id === id);
+  return getClubDrops(lang).find((d) => d.id === id);
 }
 
 /**
@@ -58,5 +51,5 @@ export function isClubDropLive(drop: ClubDrop, now: Date): boolean {
 
 /** The drops that are live at `now`, oldest first. */
 export function liveClubDrops(lang: ContentLang, now: Date): readonly ClubDrop[] {
-  return CATALOGUES[lang].filter((d) => isClubDropLive(d, now));
+  return getClubDrops(lang).filter((d) => isClubDropLive(d, now));
 }

@@ -8,6 +8,7 @@ import {
 } from '@bokstavsjakt/game-core';
 
 import type { PickerGroup, PickerItem } from './catalogue';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 export type CustomProblem = 'length' | 'max' | 'limit' | 'duplicate' | 'library' | 'profanity';
 
@@ -39,7 +40,7 @@ export function checkCustomName(
   groups: readonly PickerGroup[],
   pro: boolean,
   /** The room's language (OQ-69, OQ-70): name keys, library names and profanity market. */
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
 ): CustomCheck {
   const name = tidyCategoryName(raw);
   if (!isValidCategoryName(name)) return { ok: false, problem: 'length' };

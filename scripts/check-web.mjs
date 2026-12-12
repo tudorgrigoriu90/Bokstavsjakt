@@ -2,11 +2,14 @@
 // Static checks for the GitHub Pages site in web/ (BJ-120, NFR-PRIV-4, FR-011). Every page must
 // declare lang, charset, viewport, a title and a Content-Security-Policy; internal links must
 // resolve; nothing may be loaded from another origin (no third-party scripts, fonts, styles,
-// images or trackers); inline scripts must be allowed by a CSP sha256 hash. Exits 1 on problems.
+// images or trackers); inline scripts must be allowed by a CSP sha256 hash. The legal pages of
+// every country in the registry (BJ-425) must exist, declare their language, link each other
+// and give the contact address. Exits 1 on problems.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { ENGLISH_PAGES, languageName, readCountries } from './gen-countries.mjs';
 import { toPosix } from './lib/paths.mjs';
-import { dirname, join, normalize, relative } from 'node:path';
+import { join, posix, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i; // scheme (https:, mailto:, bokstavsjakt:) or //host
@@ -32,8 +35,10 @@ export function internalLinks(file, html) {
   for (const m of html.matchAll(/\b(?:href|src)="([^"]*)"/g)) {
     const url = m[1] ?? '';
     if (url === '' || url.startsWith('#') || EXTERNAL.test(url)) continue;
-    let target = normalize(join(dirname(file), url.replace(/[?#].*$/, '')));
-    if (url.replace(/[?#].*$/, '').endsWith('/')) target = join(target, 'index.html');
+    // URLs and repo-relative paths use '/', also on Windows (BJ-425), so resolve with posix.
+    const path = url.replace(/[?#].*$/, '');
+    let target = posix.normalize(posix.join(posix.dirname(toPosix(file)), path));
+    if (path.endsWith('/')) target = posix.join(target, 'index.html');
     out.push(target);
   }
   return out;
@@ -74,7 +79,7 @@ export function checkHtml(file, html, exists) {
 }
 
 function walk(dir, out = []) {
-  for (const name of readdirSync(dir)) {
+  for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
     else out.push(p);
@@ -82,28 +87,121 @@ function walk(dir, out = []) {
   return out;
 }
 
-/** Pages and files the site must have: legal pages in sv, en and ro (BJ-360). */
-export const REQUIRED_PAGES = [
+/** Pages and files the site must have whatever the countries are. */
+const FIXED_PAGES = [
   'web/index.html',
-  'web/integritet.html',
-  'web/privacy.html',
-  'web/confidentialitate.html',
-  'web/villkor.html',
-  'web/terms.html',
-  'web/termeni.html',
+  `web/${ENGLISH_PAGES.privacy}`,
+  `web/${ENGLISH_PAGES.terms}`,
   'web/r/index.html',
   'web/404.html',
   'web/.nojekyll',
   'web/.well-known/assetlinks.json',
 ];
 
+/** The address every legal page gives for questions (FR-095); also in the store listings. */
+export const CONTACT_EMAIL = 'info@nytta-ai.se';
+
+const LEGAL_KINDS = /** @type {const} */ (['privacy', 'terms']);
+
+/**
+ * The legal pages of the site by language: English, then every country of the registry that
+ * names its pages ("web" in `packages/game-core/src/languages/<code>.json`).
+ */
+function legalPages(root) {
+  const sets = [{ lang: 'en', web: ENGLISH_PAGES, english: null }];
+  const problems = [];
+  for (const { code, uiLanguage, definition } of readCountries(root)) {
+    if (definition.web)
+      sets.push({ lang: uiLanguage, web: definition.web, english: ENGLISH_PAGES });
+    else if (definition.enabled) {
+      problems.push(
+        `packages/game-core/src/languages/${code}.json: an enabled country needs "web" (privacy and terms pages)`,
+      );
+    }
+  }
+  return { sets, problems };
+}
+
+/**
+ * Pages and files the site must have: the fixed ones and the legal pages of every country that
+ * names them in the registry (BJ-360, BJ-425). A country with `web: null` needs none.
+ * @param {string} root repository root @returns {string[]} repo-relative paths
+ */
+export function requiredPages(root) {
+  const pages = new Set(FIXED_PAGES);
+  for (const { web } of legalPages(root).sets) {
+    for (const kind of LEGAL_KINDS) pages.add(`web/${web[kind]}`);
+  }
+  return [...pages];
+}
+
+/** The required pages of this repository. */
+export const REQUIRED_PAGES = requiredPages(fileURLToPath(new URL('..', import.meta.url)));
+
+/**
+ * What a legal page must have beyond `checkHtml`, the same for every language.
+ * @param {string} file repo-relative path @param {string} html
+ * @param {{ lang: string, kind: 'privacy' | 'terms', sibling: string, english: string | null }} expect
+ *   the country's app language, which page this is, the file name of its other legal page and
+ *   of the English version of this page (null on the English page itself)
+ */
+export function checkLanguagePage(file, html, expect) {
+  const problems = [];
+  const need = (ok, what) => {
+    if (!ok) problems.push(`${file}: ${what}`);
+  };
+  const links = (target) => html.includes(`href="${target}"`);
+  need(
+    new RegExp(`<html\\b[^>]*\\blang="${expect.lang}"`).test(html),
+    `<html lang> must be "${expect.lang}" (the country's uiLanguage)`,
+  );
+  need(
+    languageName(html) !== null,
+    '<html> needs data-language-name="…" (the language\'s own name)',
+  );
+  need(
+    new RegExp(`<nav\\b[^>]*\\bdata-versions="${expect.kind}"`).test(html),
+    `needs <nav data-versions="${expect.kind}"> for the language links`,
+  );
+  need(
+    /<script\b[^>]*\btype="module"[^>]*\bsrc="assets\/languages\.js"/.test(html),
+    'must load assets/languages.js as a module (fills the language links)',
+  );
+  if (expect.english !== null) {
+    need(
+      links(expect.english),
+      `must link the English version ${expect.english} (shown without scripts)`,
+    );
+  }
+  need(links(expect.sibling), `must link ${expect.sibling}`);
+  need(links(`mailto:${CONTACT_EMAIL}`), `must give the contact address mailto:${CONTACT_EMAIL}`);
+  return problems;
+}
+
 /** Checks every page in web/ plus the files Pages and App Links need. */
 export function checkSite(root) {
   const web = join(root, 'web');
   const exists = (p) => existsSync(join(root, p)) && statSync(join(root, p)).isFile();
   const problems = [];
-  for (const required of REQUIRED_PAGES) {
+  for (const required of requiredPages(root)) {
     if (!exists(required)) problems.push(`missing ${required}`);
+  }
+  const legal = legalPages(root);
+  problems.push(...legal.problems);
+  for (const { lang, web: pages, english } of legal.sets) {
+    const names = LEGAL_KINDS.map((kind) => {
+      const file = `web/${pages[kind]}`;
+      if (!exists(file)) return null; // reported above as missing
+      const html = readFileSync(join(root, file), 'utf8');
+      const sibling = pages[kind === 'privacy' ? 'terms' : 'privacy'];
+      problems.push(
+        ...checkLanguagePage(file, html, { lang, kind, sibling, english: english?.[kind] ?? null }),
+      );
+      return languageName(html);
+    });
+    if (names[0] !== null && names[1] !== null && names[0] !== names[1]) {
+      problems.push(`web/${pages.terms}: data-language-name differs from web/${pages.privacy}`);
+    }
   }
   if (!existsSync(web)) return problems;
   for (const abs of walk(web)) {

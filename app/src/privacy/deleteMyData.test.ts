@@ -107,7 +107,7 @@ describe('deleteMyDataEverywhere', () => {
     });
     fillDevice();
     await expect(deleteMyDataEverywhere()).rejects.toBeInstanceOf(ApiError);
-    expect(useDailyStatus.getState().byLang.sv.streak).toBe(3);
+    expect(useDailyStatus.getState().byLang.sv?.streak).toBe(3);
     expect(useSession.getState().userId).toBe('u1');
   });
 

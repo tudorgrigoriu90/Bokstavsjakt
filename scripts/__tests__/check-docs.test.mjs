@@ -15,7 +15,12 @@ import {
   checkQaChecklist,
   checkListing,
   checkEmbedded,
+  checkListings,
+  checkSeedReadme,
+  checkSeedReadmes,
 } from '../check-docs.mjs';
+import { fileURLToPath } from 'node:url';
+import { countryJson, registryPath, tree } from './helpers/tree.mjs';
 
 test('checkEmbedded reports a stale generated block and names the command to regenerate it', () => {
   const block = '| a | b |\n| - | - |\n| 1 | 2 |';
@@ -255,4 +260,106 @@ test('checkLegalPage flags launch placeholders and personal identity numbers (BJ
   assert.match(p, /placeholder/);
   assert.match(p, /TODO-DIRECTOR/);
   assert.match(p, /personal identity number/);
+});
+
+// ── Store listings and data-source READMEs per country, from the registry (BJ-425) ───────
+const XX_STORE = {
+  playLocale: 'xx-XX',
+  headings: { title: 'Titulo', short: 'Kurz', full: 'Voll' },
+  phrases: ['ΧΩΡΊΣ διαφημίσεις'],
+};
+const XX_WEB = { privacy: 'xx-privacy.html', terms: 'xx-terms.html' };
+const listingXx = (title, short, full) =>
+  `# L\n\n## Titulo\n\n\`\`\`text\n${title}\n\`\`\`\n\n## Kurz\n\n\`\`\`text\n${short}\n\`\`\`\n\n## Voll\n\n\`\`\`text\n${full}\n\`\`\`\n`;
+const XX_FULL = 'Χωρίς διαφημίσεις. https://x/xx-privacy info@nytta-ai.se';
+
+test("checkListing takes headings and phrases from the registry, the limits are Play's", () => {
+  const countries = [{ code: 'xx', definition: { store: XX_STORE, web: XX_WEB } }];
+  assert.deepEqual(checkListing(listingXx('T', 'S', XX_FULL), 'xx', countries), []);
+  const problems = checkListing(listingXx('Ω'.repeat(31), 'S', 'Nothing'), 'xx', countries);
+  assert.deepEqual(problems, [
+    'listing: "Titulo" is 31 characters (max 30)',
+    'listing: full text lacks "ΧΩΡΊΣ διαφημίσεις"',
+    'listing: full text lacks "info@nytta-ai.se"',
+    'listing: full text lacks "/xx-privacy"',
+  ]);
+  // Without pages there is no policy link to ask for; without "store" there are no rules.
+  const noWeb = [{ code: 'xx', definition: { store: XX_STORE, web: null } }];
+  assert.deepEqual(
+    checkListing(listingXx('T', 'S', 'χωρίς διαφημίσεις info@nytta-ai.se'), 'xx', noWeb),
+    [],
+  );
+  assert.deepEqual(checkListing('x', 'yy', countries), [
+    'listing: the registry has no "store" for "yy"',
+  ]);
+});
+
+test('checkListings needs the listing of every enabled country and checks the ones that exist', (t) => {
+  const root = tree(t, {
+    [registryPath('aa')]: countryJson('aa', 1, { enabled: true, store: XX_STORE, web: XX_WEB }),
+    [registryPath('bb')]: countryJson('bb', 2, { enabled: true, store: XX_STORE, web: XX_WEB }),
+    [registryPath('cc')]: countryJson('cc', 3, { store: XX_STORE }),
+    [registryPath('dd')]: countryJson('dd', 4, { store: XX_STORE }),
+    [registryPath('ee')]: countryJson('ee', 5),
+    [registryPath('ff')]: countryJson('ff', 6, { enabled: true }),
+    'docs/store/listing-aa.md': listingXx('T', 'S', XX_FULL),
+    'docs/store/listing-dd.md': listingXx('T', 'S'.repeat(81), XX_FULL.replace('/xx-privacy', '')),
+  });
+  assert.deepEqual(checkListings(root), [
+    'missing docs/store/listing-bb.md',
+    'docs/store/listing-dd.md: "Kurz" is 81 characters (max 80)',
+    'packages/game-core/src/languages/ff.json: an enabled country needs "store" (its Play listing)',
+  ]);
+});
+
+const SEED_README = `# Xx (\`xx\`): data sources
+
+| Dictionary | File | Source | Licence | URL | Retrieved | Entries | Loaded into the database by |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| \`stad\` | \`pipeline/seed/xx/stad.txt\` | Own list | CC0-1.0 | none | 2026-12-11 | 12 | [\`dictionary_entries.sql\`](dictionary_entries.sql) |
+
+## How to regenerate
+
+Run the build.
+
+## How to apply to the live project
+
+Run the SQL.
+`;
+
+test('checkSeedReadme needs the data-source table and the two how-to sections', () => {
+  const file = 'supabase/seed/xx/README.md';
+  assert.deepEqual(checkSeedReadme(file, SEED_README), []);
+  assert.deepEqual(checkSeedReadme(file, SEED_README.replaceAll('\n', '\r\n')), []);
+  const bad = SEED_README.replace('| Retrieved ', '').replace('## How to apply', '## Apply');
+  assert.deepEqual(checkSeedReadme(file, bad), [
+    `${file}: needs a table with the columns Licence, URL, Retrieved, Entries, Loaded into the database by`,
+    `${file}: missing section "## How to apply to the live project"`,
+  ]);
+  const noRows = SEED_README.replace(/^\| `stad.*\n/m, '');
+  assert.deepEqual(checkSeedReadme(file, noRows), [`${file}: the data-source table has no rows`]);
+});
+
+test('checkSeedReadmes needs a README for every country with seed lists or enabled, with working links', (t) => {
+  const root = tree(t, {
+    [registryPath('aa')]: countryJson('aa', 1, { enabled: true }),
+    [registryPath('bb')]: countryJson('bb', 2),
+    [registryPath('cc')]: countryJson('cc', 3),
+    [registryPath('dd')]: countryJson('dd', 4, { enabled: true }),
+    'pipeline/seed/bb/stad.txt': 'x',
+    'supabase/seed/dd/README.md': SEED_README,
+    'supabase/seed/dd/dictionary_entries.sql': '',
+    'supabase/seed/ee/README.md': SEED_README,
+  });
+  assert.deepEqual(checkSeedReadmes(root), [
+    'supabase/seed/ee/README.md: broken link to supabase/seed/ee/dictionary_entries.sql',
+    'missing supabase/seed/aa/README.md (the pipeline build writes it)',
+    'missing supabase/seed/bb/README.md (the pipeline build writes it)',
+  ]);
+});
+
+test('the data-source READMEs and store listings of this repository pass', () => {
+  const repo = fileURLToPath(new URL('../../', import.meta.url));
+  assert.deepEqual(checkSeedReadmes(repo), []);
+  assert.deepEqual(checkListings(repo), []);
 });

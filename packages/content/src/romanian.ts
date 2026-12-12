@@ -1,8 +1,10 @@
-import { CATEGORY_THEMES, type ThemeId } from './categories';
-import { RO_DEFAULT_CATEGORY_IDS, RO_DICTS, RO_ROWS, RO_THEME_NAMES } from './ro/categories';
+import { getLanguage } from '@bokstavsjakt/game-core';
+import { RO_DICTS, RO_ROWS, RO_THEME_NAMES } from './ro/categories';
+import { CATEGORY_THEMES, type ThemeId } from './themes';
 import { deepFreeze, type DictionaryType } from './types';
 
-export { RO_DEFAULT_CATEGORY_IDS };
+/** The 8 classic categories a new Romanian room starts with: the registry's list. */
+export const RO_DEFAULT_CATEGORY_IDS: readonly string[] = getLanguage('ro').defaultCategories;
 
 /** Romanian and English label. */
 export interface RoLabel {

@@ -1,6 +1,6 @@
 import { validatePool } from './alphabet';
 import type { LanguageCode } from './languages';
-import { getLanguage } from './languages';
+import { DEFAULT_LANGUAGE, getLanguage, isLanguageCode, LANGUAGE_CODES } from './languages';
 import type { StopRule } from './stateMachine';
 import { STOP_RULES } from './stateMachine';
 
@@ -38,11 +38,12 @@ export type LateJoinScore = (typeof LATE_JOIN_SCORES)[number];
 // ---- Model (docs/API.md §2) ------------------------------------------------------------------
 
 /**
- * Languages a room can be played in (docs/API.md `Lang`; Romanian since protocol 6, BJ-354). Data can exist
- * (LANGUAGE_CODES) before it is playable; adding it here is a protocol change.
+ * Countries a room can be played in (docs/API.md `Lang`): the registry's list since protocol 22
+ * (BJ-425). On the wire a code is any two lower-case letters, so a new country is no protocol
+ * change; whether a code is known is decided here and by `public.languages` on the server.
  */
-export const ROOM_LANGUAGES = ['sv', 'ro'] as const;
-export type RoomLanguage = (typeof ROOM_LANGUAGES)[number];
+export const ROOM_LANGUAGES = LANGUAGE_CODES;
+export type RoomLanguage = LanguageCode;
 
 export interface Category {
   /** Library id ("klassiker.stad") or pack category id; null for a custom category. */
@@ -83,7 +84,7 @@ export const DEFAULT_CATEGORIES: readonly Category[] = Object.freeze([
 ]);
 
 /** A fresh copy of the default room settings (FR-020, OQ-13). */
-export function defaultSettings(language: RoomLanguage = 'sv'): RoomSettings {
+export function defaultSettings(language: RoomLanguage = DEFAULT_LANGUAGE): RoomSettings {
   return {
     language,
     maxPlayers: FREE_MAX_PLAYERS,
@@ -100,8 +101,8 @@ export function defaultSettings(language: RoomLanguage = 'sv'): RoomSettings {
   };
 }
 
-/** Default settings for Swedish rooms. Treat as read-only; use `defaultSettings()` for a copy. */
-export const DEFAULT_SETTINGS: Readonly<RoomSettings> = Object.freeze(defaultSettings('sv'));
+/** Default settings of the default country. Treat as read-only; use `defaultSettings()` for a copy. */
+export const DEFAULT_SETTINGS: Readonly<RoomSettings> = Object.freeze(defaultSettings());
 
 // ---- Validation ------------------------------------------------------------------------------
 
@@ -127,7 +128,7 @@ const isIntIn = (n: unknown, min: number, max: number): boolean =>
   Number.isInteger(n) && (n as number) >= min && (n as number) <= max;
 
 /** Comparison key for "unique case-insensitively": NFC, collapsed whitespace, locale lower-case. */
-export function categoryNameKey(name: string, language: LanguageCode = 'sv'): string {
+export function categoryNameKey(name: string, language: LanguageCode = DEFAULT_LANGUAGE): string {
   return name
     .normalize('NFC')
     .replace(/\s+/gu, ' ')
@@ -205,7 +206,7 @@ export function validateSettings(s: RoomSettings, ctx: SettingsContext): Setting
     code,
     path,
   });
-  if (!ROOM_LANGUAGES.includes(s.language)) return fail('invalid_settings', 'language');
+  if (!isLanguageCode(s.language)) return fail('invalid_settings', 'language');
   if (!isIntIn(s.maxPlayers, MIN_PLAYERS, PRO_MAX_PLAYERS)) {
     return fail('invalid_settings', 'maxPlayers');
   }

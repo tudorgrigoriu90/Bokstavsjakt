@@ -1,4 +1,3 @@
-import type { RoomLanguage } from '@bokstavsjakt/game-core';
 import { getAvatar } from '@bokstavsjakt/content';
 import type { PlayerView, RoomSnapshot } from '@bokstavsjakt/protocol';
 import { memo, useMemo, useState, type ReactNode } from 'react';
@@ -13,6 +12,7 @@ import { Screen } from '@/components/Screen';
 import { Sheet } from '@/components/Sheet';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
+import { roomCountry, type GameLanguage } from '@/countries';
 import { isKnownWord } from '@/dictionary/knownWord';
 import { errorMessage, useT } from '@/i18n';
 import { remainingMs } from '@/realtime/clock';
@@ -129,7 +129,7 @@ export function RoundResults({
         <DetailSheet
           result={result}
           dicts={snapshot.room.settings.categories.map((c) => c.dict)}
-          lang={snapshot.room.settings.language}
+          lang={roomCountry(snapshot.room.settings.language)}
           userId={detail}
           name={playerName(t, players, detail)}
           onClose={() => setDetail(null)}
@@ -260,7 +260,7 @@ function DetailSheet({
   /** Word list type per room category index (`settings.categories[i].dict`). */
   dicts: readonly (string | null)[];
   /** The room's language: its word lists decide "✓ Känt ord". */
-  lang: RoomLanguage;
+  lang: GameLanguage;
   userId: string;
   name: string;
   onClose: () => void;

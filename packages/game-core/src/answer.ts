@@ -32,10 +32,12 @@ export function isAnswerLengthValid(text: string): boolean {
  */
 export function startsWithLetter(answer: string, letter: string, lang: LanguageInput): boolean {
   const def = resolveLanguage(lang);
+  // The letter is lower-cased, never the answer upper-cased: upper-casing loses accents in some
+  // locales (Greek drops the tonos), and both sides are compared in folded lower-case form.
   const wanted = letter.normalize('NFC').toLocaleLowerCase(def.locale);
   return (
     [...normalize(answer, def)][0] === wanted ||
-    [...normalizeKeepingArticle(answer, def)][0] === wanted
+    (def.firstLetterArticle === 'either' && [...normalizeKeepingArticle(answer, def)][0] === wanted)
   );
 }
 

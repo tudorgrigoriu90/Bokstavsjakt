@@ -12,9 +12,10 @@ import {
   labelIn,
   type ThemeId,
 } from '@bokstavsjakt/content';
-import { MAX_CATEGORIES, normalize, type Category } from '@bokstavsjakt/game-core';
+import { getLanguage, MAX_CATEGORIES, normalize, type Category } from '@bokstavsjakt/game-core';
 
 import type { Entitlements } from '../../stores/entitlements';
+import { COUNTRY_THEME, countryLabel, DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 /** A category the picker can offer: a library, pack or seasonal category. */
 export interface PickerItem {
@@ -48,14 +49,9 @@ export const RANDOM_THEMES: readonly ThemeId[] = ['klassiker', 'sverige'];
 /** Size of a fresh random selection (FR-060). */
 export const DEFAULT_RANDOM_SIZE = 8;
 
-/** The "country" theme is about the room's country: Sverige for sv, România for ro. */
-const COUNTRY_THEME_TITLES: Record<ContentLang, ContentLabel> = {
-  sv: { en: 'Sweden', sv: 'Sverige', ro: 'Suedia' },
-  ro: { en: 'Romania', sv: 'Rumänien', ro: 'România' },
-};
-
+/** The "country" theme is about the room's country, titled with its registry name (BJ-425). */
 function themeTitle(id: ThemeId, name: ContentLabel, lang: ContentLang): ContentLabel {
-  return id === 'sverige' ? COUNTRY_THEME_TITLES[lang] : name;
+  return id === COUNTRY_THEME ? countryLabel(getLanguage(lang)) : name;
 }
 
 const dm = (md: { month: number; day: number }) => `${md.day}/${md.month}`;
@@ -72,7 +68,7 @@ export function pickerGroups(
   /** `flags.seasonalOverride` (BJ-331): every season is open, as on the server. */
   seasonalOverride = false,
   /** The room's language: each country has its own library, packs and seasons (OQ-70). */
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
   /** `flags.schoolPacks` (BJ-371): the Skola theme is hidden at launch (OQ-86). */
   schoolPacks = false,
 ): PickerGroup[] {
@@ -145,7 +141,7 @@ export function filterGroups(
   groups: readonly PickerGroup[],
   query: string,
   filter: GroupFilter,
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
 ): PickerGroup[] {
   const q = normalize(query, lang);
   const matches = (label: ContentLabel) =>
@@ -166,7 +162,10 @@ export function filterGroups(
 }
 
 /** The room category for a library/pack/seasonal item (rooms store the room-language name). */
-export function toRoomCategory(item: PickerItem, lang: ContentLang = 'sv'): Category {
+export function toRoomCategory(
+  item: PickerItem,
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
+): Category {
   return { id: item.id, name: labelIn(item.name, lang), custom: false, dict: item.dict };
 }
 
@@ -188,7 +187,7 @@ export function lockedIds(groups: readonly PickerGroup[]): ReadonlySet<string> {
 export function shuffleSelection(
   selected: readonly Category[],
   rng: () => number,
-  lang: ContentLang = 'sv',
+  lang: ContentLang = DEFAULT_GAME_LANGUAGE,
 ): Category[] {
   const custom = selected.filter((c) => c.custom);
   const size = selected.length >= 3 ? selected.length : DEFAULT_RANDOM_SIZE;
