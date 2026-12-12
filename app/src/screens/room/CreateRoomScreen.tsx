@@ -18,6 +18,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { roomCountry } from '@/countries';
 import { toApiError, type ApiErrorCode } from '../../api/errors';
 import { callRpc } from '../../api/rpc';
 import { Button } from '../../components/Button';
@@ -40,7 +41,7 @@ import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
 import { DownloadAppLink } from '../../pro/DownloadApp';
 import { purchasesAvailable } from '../../pro/upsell';
-import { COUNTRY_FLAGS, countryName } from '../country/country';
+import { COUNTRY_FLAGS, useCountryName } from '../country/country';
 import { ErrorState } from '../errors/ErrorState';
 import { LetterSheet } from './LetterSheet';
 
@@ -108,6 +109,7 @@ export interface CreateRoomScreenProps {
 
 export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const t = useT();
+  const countryName = useCountryName();
   const room = useRoom((s) =>
     editRoomId && s.data?.snapshot.room.id === editRoomId ? s.data.snapshot : null,
   );
@@ -131,6 +133,8 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
   const { spacing } = useTheme();
   const draft = useRoomDraft();
   const { settings } = draft;
+  // The draft is always in a country of this build; the narrowing only keeps the types total.
+  const roomLang = roomCountry(settings.language);
   const ent = useEntitlements();
   const adult = useAgeConfirmed();
   // Free text can be switched off for everyone without a release (BJ-331); the server agrees.
@@ -255,8 +259,8 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
           <ListRow
             testID="room-country"
             label={t('createRoom.country')}
-            value={`${COUNTRY_FLAGS[settings.language]} ${countryName(t, settings.language)}`}
-            accessibilityLabel={`${t('createRoom.country')}: ${countryName(t, settings.language)}`}
+            value={`${COUNTRY_FLAGS[roomLang]} ${countryName(roomLang)}`}
+            accessibilityLabel={`${t('createRoom.country')}: ${countryName(roomLang)}`}
           />
           <ListRow
             label={t('createRoom.categories', { count: settings.categories.length })}

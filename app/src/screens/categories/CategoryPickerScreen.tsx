@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, SectionList, View } from 'react-native';
 
+import { roomCountry } from '@/countries';
 import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
@@ -82,7 +83,7 @@ export function CategoryPickerScreen({
   const allPacks = useEntitlements((s) => s.allPacks);
   const entitlementsLoaded = useEntitlements((s) => s.loaded);
   // The room's language decides the library, packs and seasons on offer (OQ-70).
-  const lang = useRoomDraft((s) => s.settings.language);
+  const lang = roomCountry(useRoomDraft((s) => s.settings.language));
   const [selected, setSelected] = useState<Category[]>(
     () => useRoomDraft.getState().settings.categories,
   );

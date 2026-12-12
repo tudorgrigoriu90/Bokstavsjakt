@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import { t } from '../i18n';
 import { gameDate, parseTime } from '../lib/time';
-import { useDailyStatus } from '../stores/dailyStatus';
+import { dailyOf, useDailyStatus } from '../stores/dailyStatus';
 import { useSettings } from '../stores/settings';
 
 /**
@@ -107,7 +107,7 @@ export async function applyReminders(plan: readonly PlannedReminder[]): Promise<
 export function refreshReminders(now: Date = new Date()): Promise<void> {
   const s = useSettings.getState();
   // The reminder is about the game country's challenge (OQ-70).
-  const daily = useDailyStatus.getState().byLang[s.gameLanguage];
+  const daily = dailyOf(useDailyStatus.getState().byLang, s.gameLanguage);
   return applyReminders(
     planReminders({
       now,
@@ -124,7 +124,7 @@ export function startReminderSync(): () => void {
   let last = '';
   const run = () => {
     const s = useSettings.getState();
-    const d = useDailyStatus.getState().byLang[s.gameLanguage];
+    const d = dailyOf(useDailyStatus.getState().byLang, s.gameLanguage);
     // Language changes the text and the country the day, so both are part of the key.
     const key = [
       s.reminderEnabled,

@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { randomId } from './analyticsId';
 import type { GameLanguage } from './settings';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 /** The daily challenge's answering time (OQ-11). */
 export const DAILY_SECONDS = 90;
@@ -30,7 +31,7 @@ export interface DailyDraftState {
 
 /** Whether a draft belongs to a country's challenge of a day. */
 export function isDraftFor(draft: DailyDraft, date: string, lang: GameLanguage): boolean {
-  return draft.date === date && (draft.lang ?? 'sv') === lang;
+  return draft.date === date && (draft.lang ?? DEFAULT_GAME_LANGUAGE) === lang;
 }
 
 export const DAILY_DRAFT_STORAGE_KEY = 'bj.dailyDraft.v1';
@@ -43,7 +44,7 @@ export const useDailyDraft = create<DailyDraftState>()(
   persist(
     (set, get) => ({
       draft: null,
-      start: (date, fields, now, lang = 'sv') => {
+      start: (date, fields, now, lang = DEFAULT_GAME_LANGUAGE) => {
         const existing = get().draft;
         if (existing && isDraftFor(existing, date, lang)) return existing;
         const draft: DailyDraft = {

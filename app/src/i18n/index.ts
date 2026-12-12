@@ -1,15 +1,11 @@
 import { useMemo } from 'react';
 
 import type { ApiErrorCode } from '../api/errors';
-import { useSettings, type Language } from '../stores/settings';
-import { en } from './en';
-import { ro } from './ro';
-import { sv } from './sv';
+import { useSettings } from '../stores/settings';
+import { DEFAULT_UI_LANGUAGE, dictionaries, type Language } from './languages';
 import type { Dictionary, Params, PluralKey, TKey } from './types';
 
 export type { PluralKey, TKey } from './types';
-
-export const dictionaries: Record<Language, Dictionary> = { sv, en, ro };
 
 export interface Translate {
   (key: TKey, params?: Params): string;
@@ -33,13 +29,16 @@ export function interpolate(text: string, params?: Params): string {
   );
 }
 
-/** sv/en use one/other; ro has one/few/other but its `_other` texts read well for both. */
+/**
+ * Every dictionary has the two forms one/other. A language with more plural forms writes its
+ * `_other` text so that it reads well for all of them (Romanian: 2–19 and 20+).
+ */
 export function pluralForm(count: number): 'one' | 'other' {
   return Math.abs(count) === 1 ? 'one' : 'other';
 }
 
 function resolve(language: Language, key: string): unknown {
-  return lookup(dictionaries[language], key) ?? lookup(dictionaries.sv, key);
+  return lookup(dictionaries[language], key) ?? lookup(dictionaries[DEFAULT_UI_LANGUAGE], key);
 }
 
 export function translate(language: Language, key: TKey | PluralKey, params?: Params): string {
@@ -82,13 +81,4 @@ export function useLanguage(): Language {
 }
 
 export { labelText, localeOf } from './label';
-
-/** Each language is named in itself (an autonym), so it reads the same in every UI language. */
-export const LANGUAGE_NAMES: Record<Language, TKey> = {
-  sv: 'settings.languageSv',
-  en: 'settings.languageEn',
-  ro: 'settings.languageRo',
-};
-
-/** A flag beside each language, so a player who reads neither finds theirs (BJ-362). */
-export const LANGUAGE_FLAGS: Record<Language, string> = { sv: '🇸🇪', en: '🇬🇧', ro: '🇷🇴' };
+export { dictionaries, languageMeta, type Language } from './languages';

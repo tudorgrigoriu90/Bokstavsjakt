@@ -8,7 +8,7 @@ import { useT } from '@/i18n';
 import { useGameLanguage } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
-import { COUNTRIES, COUNTRY_FLAGS, countryName, switchCountry } from './country';
+import { COUNTRY_FLAGS, switchCountry, useCountryName, useListedCountries } from './country';
 
 /**
  * The flag button in Home's top bar (BJ-358, OQ-70): shows the game country and opens a sheet to
@@ -20,7 +20,9 @@ export function CountrySwitch() {
   const { size } = useTheme();
   const lang = useGameLanguage();
   const [open, setOpen] = useState(false);
-  const name = countryName(t, lang);
+  const countryName = useCountryName();
+  const listed = useListedCountries();
+  const name = countryName(lang);
   return (
     <>
       <Pressable
@@ -46,12 +48,12 @@ export function CountrySwitch() {
         onDismiss={() => setOpen(false)}
         dismissLabel={t('common.close')}
       >
-        {COUNTRIES.map((c) => (
+        {listed.map(({ code: c }) => (
           <ListRow
             key={c}
             testID={`country-${c}`}
-            label={`${COUNTRY_FLAGS[c]}  ${countryName(t, c)}`}
-            accessibilityLabel={countryName(t, c)}
+            label={`${COUNTRY_FLAGS[c]}  ${countryName(c)}`}
+            accessibilityLabel={countryName(c)}
             value={c === lang ? t('country.current') : undefined}
             onPress={() => {
               setOpen(false);

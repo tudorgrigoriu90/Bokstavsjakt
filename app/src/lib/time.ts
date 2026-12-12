@@ -1,3 +1,5 @@
+import { DEFAULT_GAME_LANGUAGE, countryOf, type GameLanguage } from '../countries';
+
 /** "HH:MM" helpers for the reminder time (local wall-clock time, 24 h). */
 
 const MINUTES_PER_DAY = 24 * 60;
@@ -22,21 +24,18 @@ export function shiftTime(value: string, delta: number, fallback = '18:00'): str
   return formatTime((parseTime(value) ?? (parseTime(fallback) as number)) + delta);
 }
 
-/** Each game country's time zone (`public.languages.time_zone` on the server, OQ-70). */
-const TIME_ZONES = { sv: 'Europe/Stockholm', ro: 'Europe/Bucharest' } as const;
-
-/** The game country's time zone, for times shown to the player. */
-export function timeZoneOf(lang: keyof typeof TIME_ZONES): string {
-  return TIME_ZONES[lang];
+/** The game country's time zone (the registry's `timeZone`, OQ-70), for times shown to the player. */
+export function timeZoneOf(lang: GameLanguage): string {
+  return countryOf(lang).timeZone;
 }
 
 /** A country's daily-challenge day (YYYY-MM-DD) for an instant (docs/API.md). */
-export function gameDate(now: Date, lang: keyof typeof TIME_ZONES): string {
-  // sv-SE formats dates as YYYY-MM-DD.
-  return now.toLocaleDateString('sv-SE', { timeZone: TIME_ZONES[lang] });
+export function gameDate(now: Date, lang: GameLanguage): string {
+  // The sv-SE locale formats dates as YYYY-MM-DD; it is a format here, not a country.
+  return now.toLocaleDateString('sv-SE', { timeZone: timeZoneOf(lang) });
 }
 
-/** The Swedish daily-challenge day (YYYY-MM-DD) in Europe/Stockholm. */
+/** The default country's daily-challenge day (YYYY-MM-DD), e.g. for file names. */
 export function stockholmDate(now: Date): string {
-  return gameDate(now, 'sv');
+  return gameDate(now, DEFAULT_GAME_LANGUAGE);
 }

@@ -61,7 +61,7 @@ the store and are **restored by RevenueCat** ("Återställ köp" + the webhook r
    EU).
 2. Enable anonymous sign-ins (Authentication → Providers) and the `pg_cron` extension.
 3. Apply all migrations in `supabase/migrations` in file-name order (SQL editor or management
-   API, ADR-0004) to the new project, then `supabase/seed/dictionary_entries.sql`.
+   API, ADR-0004) to the new project, then every `supabase/seed/<code>/dictionary_entries.sql`.
 4. Set Edge Function secrets (RevenueCat webhook secret) and deploy the functions; update the
    RevenueCat webhook URL.
 5. Update CI secrets and the app config (URL + publishable key), build and release an app update

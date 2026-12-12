@@ -1,79 +1,38 @@
-import { RO_DEFAULT_CATEGORY_IDS, RO_DICTS, RO_ROWS } from './ro/categories';
-import { SV_CATEGORIES } from './sv/categories';
-import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
+import { DEFAULT_LANGUAGE, getLanguage } from '@bokstavsjakt/game-core';
+import { countryContent, type ContentLang } from './countries';
+import { CONTENT_LANGS } from './countries.gen';
+import type { Category } from './country';
+import { CATEGORY_THEMES, type CategoryTheme, type ThemeId } from './themes';
+import type { ContentLabel } from './types';
 
-/** Category themes from PRD §10.2. */
-export type ThemeId =
-  'klassiker' | 'sverige' | 'mat' | 'kultur' | 'sport' | 'vardag' | 'natur' | 'kluriga' | 'skola';
+export { CATEGORY_THEMES };
+export type { Category, CategoryTheme, ThemeId };
 
-export interface CategoryTheme {
-  readonly id: ThemeId;
-  readonly name: ContentLabel;
-  /** `v2` themes are hidden from the MVP picker (Skola, PRD §10.2). */
-  readonly phase: 'mvp' | 'v2';
-}
+/** The categories a new room of the default country starts with (PRD §6.2): the registry's list. */
+export const DEFAULT_CATEGORY_IDS: readonly string[] =
+  getLanguage(DEFAULT_LANGUAGE).defaultCategories;
 
-/** A built-in library category. The `id` is stable and is what rooms store (docs/API.md). */
-export interface Category {
-  readonly id: string;
-  readonly theme: ThemeId;
-  readonly name: ContentLabel;
-  /** Dictionary used for "✓ Känt ord", or null when answers are too open for a word list. */
-  readonly dict: DictionaryType | null;
-  /** False for categories unsuitable for children (e.g. alcohol); hidden in school mode. */
-  readonly familySafe: boolean;
-}
-
-export const CATEGORY_THEMES: readonly CategoryTheme[] = Object.freeze(
-  (
-    [
-      ['klassiker', 'Klassiker', 'Classics', 'mvp'],
-      ['sverige', 'Sverige', 'Sweden', 'mvp'],
-      ['mat', 'Mat & dryck', 'Food & drink', 'mvp'],
-      ['kultur', 'Kultur', 'Culture', 'mvp'],
-      ['sport', 'Sport', 'Sport', 'mvp'],
-      ['vardag', 'Vardag', 'Everyday life', 'mvp'],
-      ['natur', 'Natur', 'Nature', 'mvp'],
-      ['kluriga', 'Kul & kluriga', 'Fun & tricky', 'mvp'],
-      ['skola', 'Skola', 'School', 'v2'],
-    ] as const
-  ).map(([id, sv, en, phase]) => Object.freeze({ id, name: Object.freeze({ sv, en }), phase })),
-);
-
-/** The 8 classic categories a new Swedish room starts with (PRD §6.2). */
-export const DEFAULT_CATEGORY_IDS: readonly string[] = Object.freeze([
-  'klassiker.stad',
-  'klassiker.land',
-  'klassiker.flod-sjo',
-  'klassiker.djur',
-  'klassiker.vaxt',
-  'klassiker.fornamn',
-  'klassiker.yrke',
-  'klassiker.sak',
-]);
-
-/** The Romanian library (BJ-290, BJ-355) in the order of the Swedish MVP themes. */
-const RO_CATEGORIES: readonly Category[] = deepFreeze(
-  (Object.keys(RO_ROWS) as (keyof typeof RO_ROWS)[]).flatMap((theme) =>
-    RO_ROWS[theme].map(([slug, ro, en, familySafe = true]) => {
-      const id = `${theme}.${slug}`;
-      return { id, theme, name: { ro, en }, dict: RO_DICTS[id] ?? null, familySafe };
-    }),
-  ),
-);
-
-/** The default categories of a new room in `lang` (FR-162). */
+/** The default categories of a new room in `lang` (FR-162): the registry's list. */
 export function defaultCategoryIds(lang: ContentLang): readonly string[] {
-  return lang === 'ro' ? RO_DEFAULT_CATEGORY_IDS : DEFAULT_CATEGORY_IDS;
+  return getLanguage(lang).defaultCategories;
 }
-
-const LIBRARIES: Record<ContentLang, readonly Category[]> = {
-  sv: SV_CATEGORIES,
-  ro: RO_CATEGORIES,
-};
 
 export function getCategoryLibrary(lang: ContentLang): readonly Category[] {
-  return LIBRARIES[lang];
+  return countryContent(lang).categories;
+}
+
+/**
+ * The themes with their names in the country's language and English (a theme the country has
+ * not named reads in English). `phase` is the theme's, not the country's.
+ */
+export function countryThemes(lang: ContentLang): readonly CategoryTheme[] {
+  const names = countryContent(lang).themeNames;
+  return CATEGORY_THEMES.map((t) => {
+    const local = names[t.id];
+    const name: ContentLabel =
+      local === undefined ? { en: t.name.en } : { en: t.name.en, [lang]: local };
+    return { ...t, name };
+  });
 }
 
 const indexes = new Map<ContentLang, ReadonlyMap<string, Category>>();
@@ -81,7 +40,7 @@ const indexes = new Map<ContentLang, ReadonlyMap<string, Category>>();
 export function getCategory(lang: ContentLang, id: string): Category | undefined {
   let index = indexes.get(lang);
   if (!index) {
-    index = new Map(LIBRARIES[lang].map((c) => [c.id, c]));
+    index = new Map(getCategoryLibrary(lang).map((c) => [c.id, c]));
     indexes.set(lang, index);
   }
   return index.get(id);
@@ -105,9 +64,10 @@ export function randomCategories(
   rng: () => number,
   options: RandomCategoryOptions = {},
 ): Category[] {
-  const { lang = 'sv', themes, familySafeOnly = false, includeV2 = false } = options;
+  // The default country always has content (it is the first of CONTENT_LANGS).
+  const { lang = CONTENT_LANGS[0], themes, familySafeOnly = false, includeV2 = false } = options;
   const v2 = new Set(CATEGORY_THEMES.filter((t) => t.phase === 'v2').map((t) => t.id));
-  const pool = LIBRARIES[lang].filter(
+  const pool = getCategoryLibrary(lang).filter(
     (c) =>
       (includeV2 || !v2.has(c.theme)) &&
       (!themes || themes.includes(c.theme)) &&

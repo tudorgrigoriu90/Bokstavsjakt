@@ -24,6 +24,7 @@
     "hooks:install": "git config core.hooksPath scripts/git-hooks",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:unused": "knip --no-progress",
+    "gen:countries": "node scripts/gen-countries.mjs",
     "audit:gate": "node scripts/audit-gate.mjs",
     "verify": "bash scripts/verify.sh",
     "test:scripts": "node --test 'scripts/__tests__/*.test.mjs'",

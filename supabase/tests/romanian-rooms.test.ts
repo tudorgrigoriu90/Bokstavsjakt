@@ -1,5 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { defaultCategoryIds, getCategoryLibrary, labelIn } from '@bokstavsjakt/content';
+import {
+  CONTENT_LANGS,
+  defaultCategoryIds,
+  getCategoryLibrary,
+  labelIn,
+} from '@bokstavsjakt/content';
 import ro from '../../packages/game-core/src/languages/ro.json';
 import { openTestDb } from './helpers/testdb';
 import type { TestDb } from './helpers/testdb';
@@ -44,20 +49,18 @@ const createError = (uid: string, settings: Record<string, unknown>) =>
   db.rpcError(uid, 'create_room', { settings });
 
 describe('Romanian category library (BJ-356 AC1)', () => {
-  it.each(['sv', 'ro'] as const)(
-    'category_library equals packages/content for %s',
-    async (lang) => {
-      const rows = await db.sql<{ id: string; name: string; dict: string | null }>(
-        `select id, name, dict from category_library
+  // Every country with content (BJ-425): a new country's library migration is checked here too.
+  it.each(CONTENT_LANGS)('category_library equals packages/content for %s', async (lang) => {
+    const rows = await db.sql<{ id: string; name: string; dict: string | null }>(
+      `select id, name, dict from category_library
         where lang = $1 and pack_id is null and season_id is null order by id collate "C"`,
-        [lang],
-      );
-      const expected = getCategoryLibrary(lang)
-        .map((c) => ({ id: c.id, name: labelIn(c.name, lang), dict: c.dict }))
-        .sort((a, b) => (a.id < b.id ? -1 : 1));
-      expect(rows).toEqual(expected);
-    },
-  );
+      [lang],
+    );
+    const expected = getCategoryLibrary(lang)
+      .map((c) => ({ id: c.id, name: labelIn(c.name, lang), dict: c.dict }))
+      .sort((a, b) => (a.id < b.id ? -1 : 1));
+    expect(rows).toEqual(expected);
+  });
 });
 
 describe('create_room in Romanian (BJ-356 AC1)', () => {

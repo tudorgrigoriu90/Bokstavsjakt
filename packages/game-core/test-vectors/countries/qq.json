@@ -1,0 +1,472 @@
+{
+  "description": "A test-only third country (BJ-425): Greek letters, tonos, dialytika and final sigma folded by table, a fold to two letters, a default pool without Ξ and Ψ, a UI language that does not exist, and disabled by default. It is not in the registry: the TypeScript tests parse \"definition\" and the SQL tests register it with bj.register_language. Real countries add test-vectors/countries/<code>.json without \"definition\"; both test suites pick the file up by itself.",
+  "language": "qq",
+  "definition": {
+    "code": "qq",
+    "order": 99,
+    "enabled": false,
+    "flag": "🏴",
+    "name": "Τεστλάνδη",
+    "nameEn": "Testland",
+    "names": {
+      "sv": "Testlandet"
+    },
+    "uiLanguage": "qq",
+    "locale": "el-GR",
+    "timeZone": "Europe/Athens",
+    "utcOffsetMinutes": 120,
+    "alphabet": [
+      "Α",
+      "Β",
+      "Γ",
+      "Δ",
+      "Ε",
+      "Ζ",
+      "Η",
+      "Θ",
+      "Ι",
+      "Κ",
+      "Λ",
+      "Μ",
+      "Ν",
+      "Ξ",
+      "Ο",
+      "Π",
+      "Ρ",
+      "Σ",
+      "Τ",
+      "Υ",
+      "Φ",
+      "Χ",
+      "Ψ",
+      "Ω"
+    ],
+    "defaultPool": [
+      "Α",
+      "Β",
+      "Γ",
+      "Δ",
+      "Ε",
+      "Ζ",
+      "Η",
+      "Θ",
+      "Ι",
+      "Κ",
+      "Λ",
+      "Μ",
+      "Ν",
+      "Ο",
+      "Π",
+      "Ρ",
+      "Σ",
+      "Τ",
+      "Υ",
+      "Φ",
+      "Χ",
+      "Ω"
+    ],
+    "neverFold": [],
+    "folding": {
+      "ά": "α",
+      "έ": "ε",
+      "ή": "η",
+      "ί": "ι",
+      "ό": "ο",
+      "ύ": "υ",
+      "ώ": "ω",
+      "ϊ": "ι",
+      "ϋ": "υ",
+      "ΐ": "ι",
+      "ΰ": "υ",
+      "ς": "σ",
+      "ß": "ss",
+      "é": "e"
+    },
+    "articles": ["ο", "η", "το"],
+    "firstLetterArticle": "next",
+    "monthsShort": [
+      "Ιαν",
+      "Φεβ",
+      "Μαρ",
+      "Απρ",
+      "Μαΐ",
+      "Ιουν",
+      "Ιουλ",
+      "Αυγ",
+      "Σεπ",
+      "Οκτ",
+      "Νοε",
+      "Δεκ"
+    ],
+    "dateFormat": "{day}. {month}",
+    "diacriticsHint": [
+      ["ά", "α"],
+      ["ς", "σ"]
+    ],
+    "profanityLists": ["en"],
+    "defaultCategories": [],
+    "store": null,
+    "web": null
+  },
+  "alphabet": [
+    "Α",
+    "Β",
+    "Γ",
+    "Δ",
+    "Ε",
+    "Ζ",
+    "Η",
+    "Θ",
+    "Ι",
+    "Κ",
+    "Λ",
+    "Μ",
+    "Ν",
+    "Ξ",
+    "Ο",
+    "Π",
+    "Ρ",
+    "Σ",
+    "Τ",
+    "Υ",
+    "Φ",
+    "Χ",
+    "Ψ",
+    "Ω"
+  ],
+  "defaultPool": [
+    "Α",
+    "Β",
+    "Γ",
+    "Δ",
+    "Ε",
+    "Ζ",
+    "Η",
+    "Θ",
+    "Ι",
+    "Κ",
+    "Λ",
+    "Μ",
+    "Ν",
+    "Ο",
+    "Π",
+    "Ρ",
+    "Σ",
+    "Τ",
+    "Υ",
+    "Φ",
+    "Χ",
+    "Ω"
+  ],
+  "cases": [
+    {
+      "name": "tonos folds to the base vowel",
+      "input": {
+        "op": "normalize",
+        "text": "Αθήνα"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "upper case: the final sigma folds to σ",
+      "input": {
+        "op": "normalize",
+        "text": "ΟΔΟΣ"
+      },
+      "expected": "οδοσ"
+    },
+    {
+      "name": "lower case: final ς equals σ",
+      "input": {
+        "op": "normalize",
+        "text": "Σίφνος"
+      },
+      "expected": "σιφνοσ"
+    },
+    {
+      "name": "dialytika with tonos folds (ΐ)",
+      "input": {
+        "op": "normalize",
+        "text": "ταΐζω"
+      },
+      "expected": "ταιζω"
+    },
+    {
+      "name": "dialytika folds (ϋ)",
+      "input": {
+        "op": "normalize",
+        "text": "προϋπόθεση"
+      },
+      "expected": "προυποθεση"
+    },
+    {
+      "name": "a decomposed accent is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Αθήνα"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "the leading article is removed",
+      "input": {
+        "op": "normalize",
+        "text": "η Αθήνα"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "a neuter article is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Το Άργος"
+      },
+      "expected": "αργοσ"
+    },
+    {
+      "name": "an article alone stays",
+      "input": {
+        "op": "normalize",
+        "text": "το"
+      },
+      "expected": "το"
+    },
+    {
+      "name": "one letter folds to two (ß → ss)",
+      "input": {
+        "op": "normalize",
+        "text": "Straße"
+      },
+      "expected": "strasse"
+    },
+    {
+      "name": "punctuation at both ends is stripped",
+      "input": {
+        "op": "normalize",
+        "text": "«Πάτρα»!"
+      },
+      "expected": "πατρα"
+    },
+    {
+      "name": "Latin letters pass through",
+      "input": {
+        "op": "normalize",
+        "text": "Paris"
+      },
+      "expected": "paris"
+    },
+    {
+      "name": "whitespace collapses",
+      "input": {
+        "op": "normalize",
+        "text": "  Νέα   Σμύρνη "
+      },
+      "expected": "νεα σμυρνη"
+    },
+    {
+      "name": "a word with tonos starts with its base letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Άρτα",
+        "letter": "Α"
+      },
+      "expected": true
+    },
+    {
+      "name": "omega",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ωρωπός",
+        "letter": "Ω"
+      },
+      "expected": true
+    },
+    {
+      "name": "sigma, letter in upper case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Σάμος",
+        "letter": "Σ"
+      },
+      "expected": true
+    },
+    {
+      "name": "sigma, letter in lower case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "σάμος",
+        "letter": "σ"
+      },
+      "expected": true
+    },
+    {
+      "name": "a letter outside the default pool is still a letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ξάνθη",
+        "letter": "Ξ"
+      },
+      "expected": true
+    },
+    {
+      "name": "Latin A is not Greek Α",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Αθήνα",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "the article does not count",
+      "input": {
+        "op": "firstLetter",
+        "answer": "η Αθήνα",
+        "letter": "Α"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article's letter does not count (firstLetterArticle \"next\")",
+      "input": {
+        "op": "firstLetter",
+        "answer": "η Αθήνα",
+        "letter": "Η"
+      },
+      "expected": false
+    },
+    {
+      "name": "another letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Αθήνα",
+        "letter": "Β"
+      },
+      "expected": false
+    },
+    {
+      "name": "case and tonos do not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "ΑΘΗΝΑ",
+        "b": "Αθήνα"
+      },
+      "expected": true
+    },
+    {
+      "name": "final sigma does not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Βόλος",
+        "b": "βολοσ"
+      },
+      "expected": true
+    },
+    {
+      "name": "one swapped pair in a long word is a typo",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Θεσσαλονίκη",
+        "b": "Θεσσαλονκίη"
+      },
+      "expected": true
+    },
+    {
+      "name": "different places",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Κως",
+        "b": "Κάσος"
+      },
+      "expected": false
+    },
+    {
+      "name": "winter: 23:59:59 local is still the same day",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T21:59:59Z"
+      },
+      "expected": "2026-01-15"
+    },
+    {
+      "name": "winter: midnight local is UTC 22:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T22:00:00Z"
+      },
+      "expected": "2026-01-16"
+    },
+    {
+      "name": "summer: 23:59:59 local is UTC 20:59:59",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T20:59:59Z"
+      },
+      "expected": "2026-06-30"
+    },
+    {
+      "name": "summer: midnight local is UTC 21:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T21:00:00Z"
+      },
+      "expected": "2026-07-01"
+    },
+    {
+      "name": "the night before summer time starts",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-28T21:59:59Z"
+      },
+      "expected": "2026-03-28"
+    },
+    {
+      "name": "the first midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-29T21:00:00Z"
+      },
+      "expected": "2026-03-30"
+    },
+    {
+      "name": "the last midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-24T21:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the first evening back on winter time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-25T21:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "letters outside the default pool may be added",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Ξ", "Ψ", "Α"]
+      },
+      "expected": true
+    },
+    {
+      "name": "Latin letters are not in the alphabet",
+      "input": {
+        "op": "validatePool",
+        "pool": ["A"]
+      },
+      "expected": false
+    },
+    {
+      "name": "lower case is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["α"]
+      },
+      "expected": false
+    }
+  ]
+}

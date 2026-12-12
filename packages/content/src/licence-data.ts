@@ -1,12 +1,11 @@
 import { AVATARS } from './avatars';
+import { CONTENT_LANGS, countryContent } from './countries';
 import { KUBI_POSES } from './kubi';
 import { dictionaryLicenceEntries } from './dictionaries';
-import type { LicenceEntry } from './licences';
+import { withLicenceTerms, type LicenceEntry } from './licences';
 import { QUICK_PHRASES } from './phrases';
 import { PROFANITY_LISTS } from './profanity';
-import { getRomanianCategoryLibrary } from './romanian';
 import { SOUND_IDS } from './sounds';
-import { SV_CATEGORIES } from './sv/categories';
 
 /** Hand-maintained entries for assets that are not generated content bundles. */
 const MANUAL_ENTRIES: readonly LicenceEntry[] = [
@@ -75,28 +74,20 @@ const MANUAL_ENTRIES: readonly LicenceEntry[] = [
 
 /** Project-authored game content bundles. */
 const CONTENT_ENTRIES: readonly LicenceEntry[] = [
-  {
-    id: 'content.sv.categories',
-    kind: 'content',
-    title: 'Swedish category library',
-    source: 'Kubi project (authored in packages/content/src/sv/categories.ts)',
-    licence: 'LicenseRef-Original',
-    url: null,
-    retrieved: '2026-12-01',
-    count: SV_CATEGORIES.length,
-    status: 'shipped',
-  },
-  {
-    id: 'content.ro.categories',
-    kind: 'content',
-    title: 'Romanian category library',
-    source: 'Kubi project (authored in packages/content/src/ro/categories.ts)',
-    licence: 'LicenseRef-Original',
-    url: null,
-    retrieved: '2026-12-03',
-    count: getRomanianCategoryLibrary().length,
-    status: 'shipped',
-  },
+  ...CONTENT_LANGS.map((lang): LicenceEntry => {
+    const { categories, library } = countryContent(lang);
+    return {
+      id: `content.${lang}.categories`,
+      kind: 'content',
+      title: library.title,
+      source: `Kubi project (authored in packages/content/src/${lang}/categories.ts)`,
+      licence: 'LicenseRef-Original',
+      url: null,
+      retrieved: library.retrieved,
+      count: categories.length,
+      status: 'shipped',
+    };
+  }),
   {
     id: 'content.quick-phrases',
     kind: 'content',
@@ -121,6 +112,5 @@ const CONTENT_ENTRIES: readonly LicenceEntry[] = [
 export const LICENCE_ENTRIES: readonly LicenceEntry[] = [
   ...MANUAL_ENTRIES,
   ...CONTENT_ENTRIES,
-  ...dictionaryLicenceEntries('sv'),
-  ...dictionaryLicenceEntries('ro'),
-];
+  ...CONTENT_LANGS.flatMap((lang) => dictionaryLicenceEntries(lang)),
+].map((entry) => withLicenceTerms(entry));

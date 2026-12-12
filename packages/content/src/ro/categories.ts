@@ -136,15 +136,3 @@ export const RO_THEME_NAMES: Readonly<Record<Exclude<ThemeId, 'skola'>, string>>
   natur: 'Natură',
   kluriga: 'Amuzante și dificile',
 };
-
-/** The 8 classic categories a new Romanian room starts with (mirrors PRD §6.2). */
-export const RO_DEFAULT_CATEGORY_IDS: readonly string[] = Object.freeze([
-  'klassiker.oras',
-  'klassiker.tara',
-  'klassiker.rau-lac',
-  'klassiker.animal',
-  'klassiker.planta',
-  'klassiker.prenume',
-  'klassiker.meserie',
-  'klassiker.obiect',
-]);

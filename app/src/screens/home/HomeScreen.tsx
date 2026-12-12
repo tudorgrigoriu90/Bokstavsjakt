@@ -19,7 +19,7 @@ import { useGameLanguage } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
 import { UpdateBanner } from '../../version/UpdateBanner';
-import { COUNTRY_FLAGS, countryName } from '../country/country';
+import { COUNTRY_FLAGS, useCountryName } from '../country/country';
 import { CountrySwitch } from '../country/CountrySwitch';
 import { FriendInvites } from '../friends/FriendInvites';
 import { RecentRooms } from './RecentRooms';
@@ -34,6 +34,7 @@ const go = (href: Href) => () => router.push(href);
  */
 export function HomeScreen() {
   const t = useT();
+  const countryName = useCountryName();
   const { spacing, size } = useTheme();
   const online = useConnectivity((s) => s.online);
   const profile = useSession((s) => s.profile);
@@ -46,7 +47,7 @@ export function HomeScreen() {
   const publicRooms = useFeatureFlag('publicRooms') && adult;
   const streak = daily.streak;
   const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
-  const country = countryName(t, lang);
+  const country = countryName(lang);
 
   const iconButton = {
     minWidth: size.tap,

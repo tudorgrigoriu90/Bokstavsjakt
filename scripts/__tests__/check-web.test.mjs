@@ -4,12 +4,17 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
   checkHtml,
+  checkLanguagePage,
   checkSite,
   internalLinks,
   inlineScriptHashes,
+  requiredPages,
   REQUIRED_PAGES,
 } from '../check-web.mjs';
 import { fileURLToPath } from 'node:url';
+import { countryJson, legalPage, registryPath, tree } from './helpers/tree.mjs';
+import { otherVersions } from '../../web/assets/languages.js';
+import { LANGUAGES } from '../../web/assets/languages.gen.js';
 import {
   codeFromLocation,
   isMobileUserAgent,
@@ -137,4 +142,136 @@ test('the site has the legal pages in Swedish, English and Romanian, and they pa
   }
   const root = fileURLToPath(new URL('../..', import.meta.url));
   assert.deepEqual(checkSite(root), []);
+});
+
+// ── Legal pages per country, from the registry (BJ-425) ──────────────────────────────────
+test('internalLinks gives forward-slash paths for a page path with Windows separators', () => {
+  assert.deepEqual(internalLinks('web\\r\\index.html', '<a href="../play/">x</a>'), [
+    'web/play/index.html',
+  ]);
+});
+
+/** A site with English and a country `xx`; `files` overrides or adds files. */
+const site = (t, files = {}) =>
+  tree(t, {
+    [registryPath('xx')]: countryJson('xx', 1, {
+      enabled: true,
+      web: { privacy: 'xx-privacy.html', terms: 'xx-terms.html' },
+    }),
+    'web/index.html': page(''),
+    'web/r/index.html': page(''),
+    'web/404.html': page(''),
+    'web/.nojekyll': '',
+    'web/.well-known/assetlinks.json': '[]',
+    'web/assets/languages.js': '',
+    'web/privacy.html': legalPage({
+      lang: 'en',
+      name: 'English',
+      sibling: 'terms.html',
+      english: null,
+    }),
+    'web/terms.html': legalPage({
+      lang: 'en',
+      name: 'English',
+      kind: 'terms',
+      sibling: 'privacy.html',
+      english: null,
+    }),
+    'web/xx-privacy.html': legalPage(),
+    'web/xx-terms.html': legalPage({ kind: 'terms', sibling: 'xx-privacy.html' }),
+    ...files,
+  });
+
+test('requiredPages lists the legal pages of every country that has "web" in the registry', (t) => {
+  const root = site(t, { [registryPath('yy')]: countryJson('yy', 2) });
+  const pages = requiredPages(root);
+  for (const p of [
+    'web/xx-privacy.html',
+    'web/xx-terms.html',
+    'web/privacy.html',
+    'web/terms.html',
+  ])
+    assert.ok(pages.includes(p), p);
+  assert.equal(pages.filter((p) => /yy/.test(p)).length, 0);
+  // A country that is not ready (not enabled, no pages) is fine.
+  assert.deepEqual(checkSite(root), []);
+});
+
+test('checkSite reports a registered page that is missing and an enabled country without pages', (t) => {
+  const root = site(t, {
+    [registryPath('yy')]: countryJson('yy', 2, { enabled: true }),
+    [registryPath('zz')]: countryJson('zz', 3, {
+      web: { privacy: 'zz-privacy.html', terms: 'zz-terms.html' },
+    }),
+    'web/zz-privacy.html': legalPage({ lang: 'zz', sibling: 'zz-terms.html' }),
+  });
+  assert.deepEqual(checkSite(root), [
+    'missing web/zz-terms.html',
+    'packages/game-core/src/languages/yy.json: an enabled country needs "web" (privacy and terms pages)',
+    'web/zz-privacy.html: broken link to web/zz-terms.html',
+  ]);
+});
+
+test('checkLanguagePage checks language, name, the language links, the other page and the contact', () => {
+  const expect = { lang: 'xx', kind: 'privacy', sibling: 'xx-terms.html', english: 'privacy.html' };
+  assert.deepEqual(checkLanguagePage('web/xx-privacy.html', legalPage(), expect), []);
+  const bad = legalPage({ lang: 'sv', kind: 'terms', sibling: 'other.html', english: null })
+    .replace(' data-language-name="Xxish"', '')
+    .replace('<script type="module" src="assets/languages.js"></script>', '')
+    .replace(/mailto:/g, '');
+  assert.deepEqual(checkLanguagePage('web/xx-privacy.html', bad, expect), [
+    'web/xx-privacy.html: <html lang> must be "xx" (the country\'s uiLanguage)',
+    'web/xx-privacy.html: <html> needs data-language-name="…" (the language\'s own name)',
+    'web/xx-privacy.html: needs <nav data-versions="privacy"> for the language links',
+    'web/xx-privacy.html: must load assets/languages.js as a module (fills the language links)',
+    'web/xx-privacy.html: must link the English version privacy.html (shown without scripts)',
+    'web/xx-privacy.html: must link xx-terms.html',
+    'web/xx-privacy.html: must give the contact address mailto:info@nytta-ai.se',
+  ]);
+});
+
+test('checkSite needs the two pages of a country to agree on the name of the language', (t) => {
+  const root = site(t, {
+    'web/xx-terms.html': legalPage({ name: 'Other', kind: 'terms', sibling: 'xx-privacy.html' }),
+  });
+  assert.deepEqual(checkSite(root), [
+    'web/xx-terms.html: data-language-name differs from web/xx-privacy.html',
+  ]);
+});
+
+test('otherVersions lists the same page in every other language, in the order of the list', () => {
+  const languages = [
+    { lang: 'sv', name: 'Svenska', privacy: 'integritet.html', terms: 'villkor.html' },
+    { lang: 'en', name: 'English', privacy: 'privacy.html', terms: 'terms.html' },
+    { lang: 'el', name: 'Ελληνικά', privacy: 'aporrito.html', terms: 'oroi.html' },
+  ];
+  assert.deepEqual(otherVersions(languages, 'privacy', 'sv'), [
+    { lang: 'en', name: 'English', href: 'privacy.html' },
+    { lang: 'el', name: 'Ελληνικά', href: 'aporrito.html' },
+  ]);
+  assert.deepEqual(
+    otherVersions(languages, 'terms', 'el').map((v) => v.href),
+    ['villkor.html', 'terms.html'],
+  );
+  // A page in a language the list does not have (yet) links every version; an unknown kind none.
+  assert.equal(otherVersions(languages, 'privacy', 'hu').length, 3);
+  assert.deepEqual(otherVersions(languages, 'imprint', 'sv'), []);
+});
+
+test('the generated language list gives the Swedish, English and Romanian pages the links they had', () => {
+  // Later countries add links after these; the three first languages keep theirs.
+  const first = LANGUAGES.filter((l) => ['sv', 'en', 'ro'].includes(l.lang));
+  const links = (kind, own) => otherVersions(first, kind, own).map((v) => [v.name, v.href]);
+  assert.deepEqual(links('privacy', 'sv'), [
+    ['English', 'privacy.html'],
+    ['Română', 'confidentialitate.html'],
+  ]);
+  assert.deepEqual(links('terms', 'en'), [
+    ['Svenska', 'villkor.html'],
+    ['Română', 'termeni.html'],
+  ]);
+  assert.deepEqual(links('privacy', 'ro'), [
+    ['Svenska', 'integritet.html'],
+    ['English', 'privacy.html'],
+  ]);
 });

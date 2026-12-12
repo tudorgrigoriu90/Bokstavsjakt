@@ -7,6 +7,17 @@
  * - Interpolation: `{name}` placeholders, filled by `t(key, { name })`.
  * - Plurals: `name_one` / `name_other`, read as `t('…name', { count })`.
  */
+import type { UiLanguageMeta } from './types';
+
+/** About this app language (BJ-425): read through `./languages`, never by its code. */
+export const svMeta: UiLanguageMeta = {
+  name: 'Svenska',
+  locale: 'sv-SE',
+  flag: '🇸🇪',
+  selectable: true,
+  pages: { privacy: 'integritet', terms: 'villkor' },
+};
+
 export const sv = {
   common: {
     cancel: 'Avbryt',
@@ -304,6 +315,9 @@ export const sv = {
       body: 'Den här versionen fungerar inte längre med spelet. Uppdatera för att spela vidare.',
       action: 'Uppdatera i Google Play',
     },
+    unknownCountry: {
+      body: 'Rummet spelas i ett land som den här versionen inte har än. Uppdatera appen för att vara med.',
+    },
     createOwn: 'Skapa eget rum',
     readMore: 'Läs mer',
   },
@@ -552,7 +566,6 @@ export const sv = {
     },
   },
   country: {
-    name: { sv: 'Sverige', ro: 'Rumänien' },
     title: 'Välj land',
     body: 'Bokstäver, kategorier, dagens utmaning och säsonger följer landet. Appens språk ändras inte.',
     current: 'Valt',
@@ -563,7 +576,7 @@ export const sv = {
     room: '{flag} Spelas i {country}',
     roomA11y: 'Rummet spelas i {country}',
     otherRoom: 'Det här rummet är från {country}: bokstäver, kategorier och svar gäller där.',
-    diacritics: 'Diakritiska tecken behövs inte: ș = s, ț = t, ă = a.',
+    diacritics: 'Diakritiska tecken behövs inte: {examples}.',
     joinedOther: 'Rummet spelas i {country}.',
   },
   onboarding: {
@@ -957,9 +970,6 @@ export const sv = {
     country: 'Spelar i',
     countryHelp:
       'Landet styr bokstäver, kategorier, dagens utmaning och säsonger. Rum från andra länder kan du alltid gå med i.',
-    languageSv: 'Svenska',
-    languageEn: 'English',
-    languageRo: 'Română',
     title: 'Inställningar',
     sectionProfile: 'Profil',
     sectionData: 'Din data',

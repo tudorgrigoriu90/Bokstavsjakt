@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONTENT_LANGS, dictionaryTypes, getDictionary, isKnownWord } from '@bokstavsjakt/content';
 import type { DictionaryType } from '@bokstavsjakt/content';
@@ -11,7 +11,12 @@ import type { TestDb } from './helpers/testdb';
  * on the server (`bj.normalize` + `public.dictionary_entries`, as get_review and the daily
  * challenge use it). The cases are the shared vectors generated from the content bundles.
  */
-const SEED = readFileSync(join(__dirname, '..', 'seed', 'dictionary_entries.sql'), 'utf8');
+// Every country has its own seed, `seed/<code>/dictionary_entries.sql` (BJ-425).
+const SEED_DIR = join(__dirname, '..', 'seed');
+const SEEDS = readdirSync(SEED_DIR)
+  .map((code) => join(SEED_DIR, code, 'dictionary_entries.sql'))
+  .filter((file) => existsSync(file))
+  .map((file) => readFileSync(file, 'utf8'));
 
 interface Case {
   dict: DictionaryType;
@@ -22,8 +27,10 @@ interface Case {
 let db: TestDb;
 beforeAll(async () => {
   db = await openTestDb();
-  // The seed is one transaction of its own; the harness already wraps every call in one.
-  await db.admin((q) => q(SEED.replace(/^begin;$/m, '').replace(/^commit;$/m, '')));
+  // A seed is one transaction of its own; the harness already wraps every call in one.
+  for (const seed of SEEDS) {
+    await db.admin((q) => q(seed.replace(/^begin;$/m, '').replace(/^commit;$/m, '')));
+  }
 });
 afterAll(async () => {
   await db.close();

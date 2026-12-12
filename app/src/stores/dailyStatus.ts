@@ -17,7 +17,8 @@ export interface CountryDailyStatus {
  * and the local reminders to skip played days.
  */
 export interface DailyStatusState {
-  byLang: Record<GameLanguage, CountryDailyStatus>;
+  /** A country this device has not played yet, or that an older build did not know, is absent. */
+  byLang: Partial<Record<GameLanguage, CountryDailyStatus>>;
   setStatus: (lang: GameLanguage, status: CountryDailyStatus) => void;
 }
 
@@ -47,13 +48,21 @@ export const useDailyStatus = create<DailyStatusState>()(
             },
           };
         }
-        return persisted as { byLang: Record<GameLanguage, CountryDailyStatus> };
+        return persisted as { byLang: Partial<Record<GameLanguage, CountryDailyStatus>> };
       },
     },
   ),
 );
 
+/** One country's status; a country without one has not been played (BJ-425). */
+export function dailyOf(
+  byLang: DailyStatusState['byLang'],
+  lang: GameLanguage,
+): CountryDailyStatus {
+  return byLang[lang] ?? EMPTY;
+}
+
 /** One country's status, for components. */
 export function useCountryDaily(lang: GameLanguage): CountryDailyStatus {
-  return useDailyStatus((s) => s.byLang[lang]);
+  return useDailyStatus((s) => dailyOf(s.byLang, lang));
 }

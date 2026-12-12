@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 21` (21: the "first done" stop rule `any_filled`)
+`PROTOCOL_VERSION = 22` (22: `Lang` and the app language are open two-letter codes, known from the country registry)
 
 Version history:
 
@@ -60,6 +60,16 @@ Version history:
 - 21 (BJ-416): `StopRule` gains `any_filled` ("first done"): a player with at least one answer
   may press STOPP, and the first STOPP ends the round for everyone (3 s grace). An older client
   cannot parse a room that uses it, so `app_config.min_version` follows the release.
+- 22 (BJ-425): the country registry. `Lang`, `ProfileSettings.uiLanguage` and the `lang` of
+  `set_push_token` are any two lower-case letters (`^[a-z]{2}$`) instead of a fixed list, so a
+  new country is data and never a protocol change again. Which codes exist is decided by the
+  registry: `packages/game-core/src/languages/<code>.json` on the client, `public.languages`
+  (countries) and `public.ui_languages` (app languages) on the server. The server answers
+  `invalid_payload` / `invalid_settings` for a code it does not have, as before. A client hides
+  a room, a country or a stored setting of a code it does not know (`isLanguageCode`). A country
+  is listed in the app when its registry row says `enabled`; `flags["country.<code>"]` in
+  `get_app_config` overrides that per country. A build older than protocol 22 cannot parse a
+  room of a country it does not list; rooms of Sweden and Romania are unchanged for it.
 
 ## 1. Conventions
 
@@ -84,7 +94,7 @@ Version history:
 ## 2. Shared shapes
 
 ```ts
-type Lang = 'sv' | 'ro'; // 'ro' since protocol 6 (BJ-354, OQ-69)
+type Lang = string; // a country code of the registry, ^[a-z]{2}$: 'sv', 'ro', … (protocol 22)
 type RoomState =
   | 'LOBBY'
   | 'LETTER_REVEAL'
@@ -209,7 +219,7 @@ interface ReviewGroup {
 // Added in BJ-113 (packages/protocol is the executable form of these shapes).
 interface ProfileSettings {
   // every key optional; unknown keys rejected
-  uiLanguage?: 'sv' | 'en' | 'ro';
+  uiLanguage?: string; // an app language, ^[a-z]{2}$: 'sv', 'en', 'ro', … (protocol 22)
   gameLanguage?: Lang; // protocol 6: the game country (OQ-70)
   friendsLeaderboard?: boolean; // protocol 6: daily friends leaderboard opt-in (BJ-349)
   sound?: boolean;

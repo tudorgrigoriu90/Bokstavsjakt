@@ -49,7 +49,7 @@ describe('DeleteDataDialog', () => {
     await screen.findByRole('button', { name: 'Radera allt' });
     expect(useToasts.getState().current).toMatchObject({ tone: 'error' });
     expect(onDeleted).not.toHaveBeenCalled();
-    expect(useDailyStatus.getState().byLang.sv.streak).toBe(3);
+    expect(useDailyStatus.getState().byLang.sv?.streak).toBe(3);
   });
 
   it('can be cancelled', async () => {

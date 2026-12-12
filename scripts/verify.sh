@@ -8,6 +8,7 @@ step() { printf '\n\033[1;34m▶ %s\033[0m\n' "$1"; }
 step "Formatting (prettier)";      npx prettier --check . --log-level warn
 step "Lint (eslint, 0 warnings)";  npx eslint . --max-warnings 0
 step "Typecheck";                  npm run typecheck --silent
+step "Country indexes (generated)"; node scripts/gen-countries.mjs --check
 step "Secret scan";                node scripts/check-secrets.mjs
 step "i18n hard-coded strings";    node scripts/check-i18n.mjs
 step "Backlog traceability";      node scripts/check-backlog.mjs

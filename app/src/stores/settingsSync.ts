@@ -1,6 +1,8 @@
 import { ProfileSettingsSchema, type RpcRequest } from '@bokstavsjakt/protocol';
 
 import { updateProfile } from '../api/profile';
+import { toGameLanguage } from '../countries';
+import { toLanguage } from '../i18n/languages';
 import { useSession } from './session';
 import { useSettings, type SettingsData } from './settings';
 
@@ -48,8 +50,11 @@ export function settingsFromServer(raw: Record<string, unknown>): Partial<Settin
   }
   const v = valid as ServerSettings;
   const out: Partial<SettingsData> = {};
-  if (v.uiLanguage) out.language = v.uiLanguage;
-  if (v.gameLanguage) out.gameLanguage = v.gameLanguage;
+  // A language or country added after this build is ignored (protocol 22, BJ-425).
+  const language = toLanguage(v.uiLanguage);
+  if (language) out.language = language;
+  const gameLanguage = toGameLanguage(v.gameLanguage);
+  if (gameLanguage) out.gameLanguage = gameLanguage;
   if (v.sound !== undefined) out.sound = v.sound;
   if (v.music !== undefined) out.music = v.music;
   if (v.haptics !== undefined) out.haptics = v.haptics;

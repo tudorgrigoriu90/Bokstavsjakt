@@ -10,7 +10,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { sv } from '@/i18n/sv';
+import { sv, svMeta } from '@/i18n/sv';
 
 const ROOT = join(__dirname, '..', '..');
 const E2E = join(ROOT, 'e2e');
@@ -23,10 +23,11 @@ function strings(node: unknown): string[] {
 }
 
 /**
- * Each sv.ts string as a full-match pattern; `{placeholder}` stands for any text. Strings that
- * are only placeholders (e.g. '{name}') would match anything, so they are left out.
+ * Each sv.ts string (and the language's own name, `svMeta.name`, BJ-425) as a full-match
+ * pattern; `{placeholder}` stands for any text. Strings that are only placeholders (e.g.
+ * '{name}') would match anything, so they are left out.
  */
-const TEMPLATES = strings(sv)
+const TEMPLATES = [...strings(sv), svMeta.name]
   .filter((s) => /\p{L}/u.test(s.replace(/\{[a-zA-Z]+\}/gu, '')))
   .map(
     (s) =>

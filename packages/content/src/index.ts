@@ -1,28 +1,35 @@
 export {
   ALLOWED_LICENCES,
+  LICENCES,
   LicenceError,
+  licenceLabel,
+  licenceRegistry,
   renderLicensesMd,
   validateBundleMeta,
   validateLicenceEntry,
+  withLicenceTerms,
   type BundleMeta,
+  type LicenceDefinition,
   type LicenceEntry,
   type LicenceId,
   type LicenceKind,
+  type LicenceRegistry,
 } from './licences';
 export { LICENCE_ENTRIES } from './licence-data';
+export { CONTENT_LANGS, countryContent, isContentLang, type ContentLang } from './countries';
+export { libraryFromRows, type CountryContent, type LibraryRow } from './country';
 export {
-  CONTENT_LANGS,
   DICTIONARY_TYPES,
   isDictionaryType,
   labelIn,
   type ContentLabel,
-  type ContentLang,
   type DictionaryType,
   type Label,
 } from './types';
 export {
   CATEGORY_THEMES,
   DEFAULT_CATEGORY_IDS,
+  countryThemes,
   defaultCategoryIds,
   getCategory,
   getCategoryLibrary,
@@ -64,10 +71,12 @@ export {
   type KubiSvgOptions,
 } from './kubi';
 export {
+  extraPhraseTexts,
   QUICK_PHRASES,
   REACTION_EMOJI,
   getQuickPhrase,
   isReactionEmoji,
+  phraseText,
   type QuickPhrase,
   type ReactionEmoji,
 } from './phrases';

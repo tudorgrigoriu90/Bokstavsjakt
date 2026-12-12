@@ -207,6 +207,12 @@ describe('parseDictionaryBundle', () => {
 
   it('accepts a valid bundle', () => {
     expect(parseDictionaryBundle(valid, 'sv', 'land').entries).toEqual(['sverige']);
+    expect(parseDictionaryBundle(valid, 'sv', 'land')).not.toHaveProperty('display');
+  });
+
+  it('keeps the original spellings of a bundle that has them (BJ-425)', () => {
+    const shown = { ...valid, display: { sverige: 'Sverigé' } };
+    expect(parseDictionaryBundle(shown, 'sv', 'land').display).toEqual({ sverige: 'Sverigé' });
   });
 
   it.each([
@@ -220,6 +226,10 @@ describe('parseDictionaryBundle', () => {
     ['non-string entry', { ...valid, entries: [1] }, /entries/],
     ['count mismatch', { ...valid, entries: ['a', 'b'] }, /count/],
     ['bad licence', { ...valid, meta: { ...valid.meta, licence: 'GPL-3.0' } }, /allow-list/],
+    ['display not an object', { ...valid, display: ['Sverige'] }, /display/],
+    ['display of an unknown entry', { ...valid, display: { norge: 'Norge' } }, /display/],
+    ['an empty display form', { ...valid, display: { sverige: '' } }, /display/],
+    ['a display form that is not text', { ...valid, display: { sverige: 1 } }, /display/],
   ])('rejects %s', (_name, data, message) => {
     expect(() => parseDictionaryBundle(data, 'sv', 'land')).toThrow(message);
   });

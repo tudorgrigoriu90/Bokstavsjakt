@@ -10,6 +10,7 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
+import { countryOf, diacriticsExamples, roomCountry } from '@/countries';
 import { errorMessage, useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { filledCount, useAnswers } from '@/stores/answers';
@@ -57,6 +58,8 @@ export function Answering({
   const sentOnLeave = useAnswers((s) => s.status === 'sent') && snapshot.room.state === 'ANSWERING';
   const canEdit = editable && idle;
   const t = useT();
+  const lang = roomCountry(snapshot.room.settings.language);
+  const diacritics = diacriticsExamples(countryOf(lang));
   const online = useConnectivity((s) => s.online);
   const inputs = useRef<(Input | null)[]>([]);
   const onNext = useCallback(
@@ -96,9 +99,9 @@ export function Answering({
           />
           {online ? null : <Banner text={t('answering.offline')} testID="offline" />}
           {sentOnLeave ? <Banner text={t('answering.sentOnLeave')} testID="sent-on-leave" /> : null}
-          {snapshot.room.settings.language === 'ro' ? (
+          {diacritics !== null ? (
             <Text variant="caption" color="textMuted" center testID="diacritics-hint">
-              {t('country.diacritics')}
+              {t('country.diacritics', { examples: diacritics })}
             </Text>
           ) : null}
         </>
@@ -119,7 +122,7 @@ export function Answering({
           total={total}
           category={category.name}
           letter={round?.letter ?? ''}
-          lang={snapshot.room.settings.language}
+          lang={lang}
           editable={canEdit}
           inputRef={refs[i] ?? null}
           onNext={onNext}

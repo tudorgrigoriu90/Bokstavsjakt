@@ -1,87 +1,35 @@
-/** Content languages. A new market is a data addition: a folder `src/<lang>/` (FR-161). */
-export type ContentLang = 'sv' | 'ro';
+import type { ContentLang } from './countries';
+import { DICTIONARY_TYPES } from './dictionaries.gen';
 
-/** Every content language, in market order. */
-export const CONTENT_LANGS: readonly ContentLang[] = Object.freeze(['sv', 'ro']);
+export type { ContentLang };
 
-/** A user-visible label in the UI languages (sv default, en second, ro optional; FR-160). */
-export interface Label {
-  readonly sv: string;
-  readonly en: string;
-  readonly ro?: string;
-}
+/**
+ * A user-visible label in the app languages: Swedish and English always (FR-160), any other app
+ * language by its code when the text exists.
+ */
+export type Label = { readonly sv: string; readonly en: string } & Readonly<
+  Record<string, string | undefined>
+>;
 
 /**
  * The name of a market's content (categories, packs, seasons): English always, plus the
  * content's own language (Swedish content has `sv`, Romanian content `ro`; BJ-355). Read it with
  * `labelIn`.
  */
-export interface ContentLabel {
-  readonly en: string;
-  readonly sv?: string;
-  readonly ro?: string;
-}
+export type ContentLabel = { readonly en: string } & Readonly<Record<string, string | undefined>>;
 
 /** The label in `lang`, else in English (e.g. a Swedish UI reading Romanian content). */
-export function labelIn(label: ContentLabel, lang: ContentLang | 'en'): string {
+export function labelIn(label: ContentLabel, lang: string): string {
   return label[lang] ?? label.en;
 }
 
 /**
  * Dictionary types backing the "✓ Känt ord" badge, the daily challenge and solo practice
- * (PRD §10.1). Each has a bundle `dictionaries/<lang>/<type>.json` built by `pipeline/`.
+ * (PRD §10.1): every type some country has a bundle for (`dictionaries/<lang>/<type>.json`, built
+ * by `pipeline/`). The list is generated from the bundles; the type ids are shared between
+ * countries where the meaning is the same.
  */
-export const DICTIONARY_TYPES = [
-  'stad',
-  'svensk-ort',
-  'land',
-  'huvudstad',
-  'vatten',
-  'landskap',
-  'lan',
-  'kommun',
-  'djur',
-  'hundras',
-  'fagel',
-  'fisk',
-  'insekt',
-  'vaxt',
-  'trad',
-  'blomma',
-  'svamp',
-  'frukt',
-  'gronsak',
-  'bar',
-  'krydda',
-  'matratt',
-  'bakverk',
-  'dryck',
-  'fornamn',
-  'yrke',
-  'sport',
-  'klader',
-  'farg',
-  'instrument',
-  'fordon',
-  'kroppsdel',
-  'sprak',
-  'grundamne',
-  'svensk-artist',
-  'svenskt-lag',
-  'religion',
-  'svensk-monark',
-  'valuta',
-  'varldsdel-hav',
-  'engelskt-djur',
-  'engelsk-farg',
-  'engelsk-mat',
-  'engelsk-kroppsdel',
-  'engelskt-yrke',
-  'engelskt-kladesplagg',
-  // Romanian-only (BJ-355): towns of Romania and counties.
-  'rumansk-ort',
-  'judet',
-] as const;
+export { DICTIONARY_TYPES };
 
 export type DictionaryType = (typeof DICTIONARY_TYPES)[number];
 

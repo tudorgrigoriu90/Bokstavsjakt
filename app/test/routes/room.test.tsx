@@ -46,6 +46,21 @@ describe('room route (/room/[id])', () => {
     expect(await screen.findByText('Rummet är stängt')).toBeOnTheScreen();
   });
 
+  it('asks for an update instead of guessing a country this build does not know (BJ-425)', async () => {
+    const base = stateSnapshot('LOBBY', { round: null, room: { stateVersion: 3 } });
+    const lobby = stateSnapshot('LOBBY', {
+      round: null,
+      room: { stateVersion: 3, settings: { ...base.room.settings, language: 'zz' } },
+    });
+    await open({ get_room_snapshot: () => lobby });
+    expect(await screen.findByRole('header', { name: 'Dags att uppdatera' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Rummet spelas i ett land som den här versionen inte har än. Uppdatera appen för att vara med.',
+      ),
+    ).toBeOnTheScreen();
+  });
+
   it('shows the kicked state', async () => {
     const lobby = stateSnapshot('LOBBY', { round: null, room: { stateVersion: 3 } });
     const { channel } = await open({ get_room_snapshot: () => lobby });

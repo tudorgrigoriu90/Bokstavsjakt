@@ -1,60 +1,53 @@
 import {
-  CATEGORY_THEMES,
-  RO_CATEGORY_THEMES,
+  CONTENT_LANGS,
+  countryThemes,
   getCategoryLibrary,
-  getRomanianCategoryLibrary,
-  labelIn,
   type ContentLabel,
 } from '@bokstavsjakt/content';
+import { getLanguage } from '@bokstavsjakt/game-core';
 
-import type { Language } from '../stores/settings';
+import { COUNTRY_THEME } from '../countries';
+import { languageMeta, type Language } from './languages';
 
 const key = (text: string) => text.trim().toLowerCase();
 
 /**
- * English name → Romanian name, from the Romanian category library (BJ-290) and its themes. The
- * `sverige` theme is left out: in Romanian content it holds "România", not Sweden.
+ * Per app language: English name → the name in that language, from the library and the themes
+ * of every country that writes its content in it (BJ-290, BJ-358, BJ-425), so "City" reads
+ * "Stad" in a Swedish UI and "Oraș" in a Romanian one whichever country's room it is in. The
+ * country theme is left out: there the same English name means another country's things.
  */
-const RO_BY_EN: ReadonlyMap<string, string> = new Map([
-  ...RO_CATEGORY_THEMES.filter((t) => t.id !== 'sverige').map(
-    (t) => [key(t.name.en), t.name.ro] as const,
-  ),
-  ...getRomanianCategoryLibrary()
-    .filter((c) => c.theme !== 'sverige')
-    .map((c) => [key(c.name.en), c.name.ro] as const),
-]);
-
-/**
- * English name → Swedish name, from the Swedish library and its themes, so Romanian content reads
- * naturally in a Swedish UI (BJ-358): "City" is "Stad" whichever country's room it is in.
- */
-const SV_BY_EN: ReadonlyMap<string, string> = new Map([
-  ...CATEGORY_THEMES.filter((t) => t.id !== 'sverige').map(
-    (t) => [key(t.name.en), labelIn(t.name, 'sv')] as const,
-  ),
-  ...getCategoryLibrary('sv')
-    .filter((c) => c.theme !== 'sverige')
-    .map((c) => [key(c.name.en), labelIn(c.name, 'sv')] as const),
-]);
-
-const BY_EN: Partial<Record<Language, ReadonlyMap<string, string>>> = {
-  sv: SV_BY_EN,
-  ro: RO_BY_EN,
-};
+const BY_EN: ReadonlyMap<string, ReadonlyMap<string, string>> = (() => {
+  const maps = new Map<string, Map<string, string>>();
+  for (const lang of CONTENT_LANGS) {
+    const { uiLanguage } = getLanguage(lang);
+    const names = maps.get(uiLanguage) ?? new Map<string, string>();
+    maps.set(uiLanguage, names);
+    const labels = [
+      ...countryThemes(lang).filter((t) => t.id !== COUNTRY_THEME),
+      ...getCategoryLibrary(lang).filter((c) => c.theme !== COUNTRY_THEME),
+    ].map((entry) => entry.name);
+    for (const label of labels) {
+      const local = label[lang];
+      if (local !== undefined) names.set(key(label.en), local);
+    }
+  }
+  return maps;
+})();
 
 /**
  * The text of a content label (categories, avatars, seasons, packs) in the UI language. A label
- * without that language first tries the other library's name with the same English name
- * (BJ-351, BJ-358), so Swedish content reads naturally in Romanian and Romanian content in
- * Swedish; otherwise it falls back to English.
+ * without that language first tries another country's name with the same English name
+ * (BJ-351, BJ-358), so one country's content reads naturally in another country's language;
+ * otherwise it falls back to English.
  */
 export function labelText(label: ContentLabel, language: Language): string {
   const own = label[language];
   if (own !== undefined) return own;
-  return BY_EN[language]?.get(key(label.en)) ?? label.en;
+  return BY_EN.get(language)?.get(key(label.en)) ?? label.en;
 }
 
 /** BCP 47 locale for dates and numbers in the UI language. */
 export function localeOf(language: Language): string {
-  return language === 'sv' ? 'sv-SE' : language === 'ro' ? 'ro-RO' : 'en-GB';
+  return languageMeta(language).locale;
 }

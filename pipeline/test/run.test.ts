@@ -1,16 +1,13 @@
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { DICTIONARY_TYPES, dictionaryTypes } from '@bokstavsjakt/content';
+import { getLanguage } from '@bokstavsjakt/game-core';
+import { BUNDLE_LANGS, parseSeedList, pipelineCountry, sqlSeedPath } from '../src/bundle';
 import { DICT_INPUTS } from '../src/config';
-import {
-  SQL_SEED_PATH,
-  buildAll,
-  buildAllLanguages,
-  bundlePath,
-  staleFiles,
-  writeOutputs,
-} from '../src/run';
+import { readmePath } from '../src/readme';
+import { buildAll, buildAllLanguages, bundlePath, staleFiles, writeOutputs } from '../src/run';
 
 let dir: string;
 
@@ -39,10 +36,19 @@ describe('buildAll', () => {
     expect([...out.files.keys()]).toEqual([
       bundlePath('sv', 'stad'),
       bundlePath('sv', 'svensk-ort'),
-      SQL_SEED_PATH,
+      sqlSeedPath('sv'),
     ]);
     expect(out.compressedBytes).toBeGreaterThan(0);
     expect(out.removed).toEqual({ stad: [], 'svensk-ort': [] });
+  });
+
+  it('keeps original spellings only for a country with displayForms (BJ-425)', () => {
+    writeFileSync(join(dir, 'seed/sv/stad.txt'), 'Zürich\nLund\n');
+    const plain = buildAll({ seedDir: join(dir, 'seed'), lang: 'sv', inputs });
+    expect(plain.bundles[0]?.display).toBeUndefined();
+    const shown = buildAll({ seedDir: join(dir, 'seed'), lang: 'sv', inputs, displayForms: true });
+    expect(shown.bundles[0]?.display).toEqual({ zurich: 'Zürich' });
+    expect(shown.bundles[0]?.version).not.toBe(plain.bundles[0]?.version);
   });
 
   it('produces byte-identical output for the same input', () => {
@@ -91,8 +97,8 @@ describe('buildAll', () => {
     expect(staleFiles(root, out.files)).toHaveLength(3);
     writeOutputs(root, out.files);
     expect(staleFiles(root, out.files)).toEqual([]);
-    writeFileSync(join(root, SQL_SEED_PATH), 'changed');
-    expect(staleFiles(root, out.files)).toEqual([SQL_SEED_PATH]);
+    writeFileSync(join(root, sqlSeedPath('sv')), 'changed');
+    expect(staleFiles(root, out.files)).toEqual([sqlSeedPath('sv')]);
     expect(readFileSync(join(root, bundlePath('sv', 'stad')), 'utf8')).toBe(
       out.files.get(bundlePath('sv', 'stad')),
     );
@@ -110,7 +116,7 @@ describe('buildAllLanguages', () => {
   });
   const byLang = { sv: inputs, ro: { stad: ['oras'] } } as const;
 
-  it('builds every language and one SQL seed that replaces each of them', () => {
+  it('builds every language with its own SQL seed and README (BJ-425)', () => {
     const out = buildAllLanguages({ seedDir: join(dir, 'seed') }, byLang);
     expect(out.bundles.map((b) => `${b.lang}/${b.dict}`)).toEqual([
       'sv/stad',
@@ -122,27 +128,89 @@ describe('buildAllLanguages', () => {
       bundlePath('sv', 'stad'),
       bundlePath('sv', 'svensk-ort'),
       bundlePath('ro', 'stad'),
-      SQL_SEED_PATH,
+      sqlSeedPath('sv'),
+      readmePath('sv'),
+      sqlSeedPath('ro'),
+      readmePath('ro'),
     ]);
-    const sql = out.files.get(SQL_SEED_PATH) ?? '';
+    const sql = out.files.get(sqlSeedPath('ro')) ?? '';
     expect(sql).toContain("delete from public.dictionary_entries where lang = 'ro';");
     expect(sql).toContain("  ('ro', 'stad', 'brasov'),");
+    // A country's seed replaces and holds only its own rows.
+    expect(sql).not.toContain("'sv'");
+    expect(sql.match(/^begin;$|^commit;$/gm)).toEqual(['begin;', 'commit;']);
+    const sv = out.files.get(sqlSeedPath('sv')) ?? '';
+    expect(sv).toContain("delete from public.dictionary_entries where lang = 'sv';");
+    expect(sv).not.toContain("'ro'");
+    expect(sv).toContain("  ('sv', 'svensk-ort', 'lund'),");
+    const readme = out.files.get(readmePath('ro')) ?? '';
+    expect(readme).toContain('# Romania (`ro`): data sources');
+    expect(readme).toContain(
+      '| `stad` | `pipeline/seed/ro/oras.txt` | Fixture | CC0-1.0 | none | 2026-12-09 | 2 | `supabase/seed/ro/dictionary_entries.sql` |',
+    );
+    expect(readme).not.toContain('pipeline/seed/sv/');
     expect(out.removed).toEqual({ 'sv/stad': [], 'sv/svensk-ort': [], 'ro/stad': [] });
   });
 
   it('skips a language without inputs and checks one budget over all of them', () => {
-    expect(
-      buildAllLanguages({ seedDir: join(dir, 'seed') }, { ro: byLang.ro }).bundles,
-    ).toHaveLength(1);
+    const onlyRo = buildAllLanguages({ seedDir: join(dir, 'seed') }, { ro: byLang.ro });
+    expect(onlyRo.bundles).toHaveLength(1);
+    expect([...onlyRo.files.keys()]).toEqual([
+      bundlePath('ro', 'stad'),
+      sqlSeedPath('ro'),
+      readmePath('ro'),
+    ]);
     expect(() =>
       buildAllLanguages({ seedDir: join(dir, 'seed'), budgetBytes: 10 }, byLang),
     ).toThrow(/budget/);
+  });
+
+  it('lists the country migrations of a migrations directory in the README', () => {
+    const migrations = join(dir, 'migrations');
+    mkdirSync(migrations);
+    for (const name of [
+      '20270102000000_bj_country_ro_seasons.sql',
+      '20270101000000_bj_country_ro_library.sql',
+      '20270101000000_bj_country_sv_library.sql',
+      '20270103000000_bj_other.sql',
+    ]) {
+      writeFileSync(join(migrations, name), '');
+    }
+    const out = buildAllLanguages(
+      { seedDir: join(dir, 'seed'), migrationsDir: migrations },
+      byLang,
+    );
+    const readme = out.files.get(readmePath('ro')) ?? '';
+    expect(readme.match(/\d+_bj_country_[a-z]{2}_[a-z]+\.sql(?=`\])/g)).toEqual([
+      '20270101000000_bj_country_ro_library.sql',
+      '20270102000000_bj_country_ro_seasons.sql',
+    ]);
+    const without = buildAllLanguages({ seedDir: join(dir, 'seed') }, byLang);
+    expect(without.files.get(readmePath('ro'))).not.toMatch(/\d_bj_country_ro_/);
+    expect(without.files.get(readmePath('ro'))).toContain('No migration has such a name yet.');
+  });
+
+  it('names the Wikidata cache as a source when it is merged', () => {
+    const wd = join(dir, 'wikidata/ro');
+    mkdirSync(wd, { recursive: true });
+    writeFileSync(join(wd, 'stad.txt'), 'Cluj-Napoca\n');
+    writeFileSync(join(wd, 'retrieved.txt'), '2026-12-10\n');
+    const out = buildAllLanguages(
+      { seedDir: join(dir, 'seed'), wikidataDir: join(dir, 'wikidata') },
+      byLang,
+    );
+    expect(out.files.get(readmePath('ro'))).toContain(
+      '| `stad` | `pipeline/.cache/wikidata/ro/stad.txt` | Wikidata (Romanian labels via SPARQL) | CC0-1.0 | <https://www.wikidata.org> | 2026-12-10 | 1 |',
+    );
   });
 });
 
 describe('shipped dictionaries', () => {
   const repo = join(__dirname, '../..');
-  const out = buildAllLanguages({ seedDir: join(repo, 'pipeline/seed') });
+  const out = buildAllLanguages({
+    seedDir: join(repo, 'pipeline/seed'),
+    migrationsDir: join(repo, 'supabase/migrations'),
+  });
 
   it('configures every dictionary type in some language, and what content ships', () => {
     const all = new Set([...Object.keys(DICT_INPUTS.sv), ...Object.keys(DICT_INPUTS.ro)]);
@@ -157,13 +225,91 @@ describe('shipped dictionaries', () => {
   });
 
   it('replaces both languages in the SQL seed', () => {
-    const sql = out.files.get(SQL_SEED_PATH) ?? '';
+    const sql = (out.files.get(sqlSeedPath('ro')) ?? '') + (out.files.get(sqlSeedPath('sv')) ?? '');
     expect(sql).toContain("delete from public.dictionary_entries where lang = 'ro';");
     expect(sql).toContain("delete from public.dictionary_entries where lang = 'sv';");
   });
 
   it('committed bundles and SQL seed are up to date (run `npm run build -w @bokstavsjakt/pipeline`)', () => {
     expect(staleFiles(repo, out.files)).toEqual([]);
+  });
+
+  it('writes one SQL seed and one README per country, and nothing shared (BJ-425)', () => {
+    const seeds = [...out.files.keys()].filter((path) => path.startsWith('supabase/seed/'));
+    expect(seeds).toEqual(BUNDLE_LANGS.flatMap((lang) => [sqlSeedPath(lang), readmePath(lang)]));
+    expect(sqlSeedPath('sv')).toBe('supabase/seed/sv/dictionary_entries.sql');
+    expect(readmePath('sv')).toBe('supabase/seed/sv/README.md');
+    expect(existsSync(join(repo, 'supabase/seed/dictionary_entries.sql'))).toBe(false);
+    for (const lang of BUNDLE_LANGS) {
+      const rows = (out.files.get(sqlSeedPath(lang)) ?? '').match(/^ {2}\('[a-z]{2}', /gm) ?? [];
+      expect(new Set(rows)).toEqual(new Set([`  ('${lang}', `]));
+      expect(rows.length).toBe(
+        out.bundles.filter((b) => b.lang === lang).reduce((n, b) => n + b.entries.length, 0),
+      );
+    }
+  });
+
+  describe.each(BUNDLE_LANGS)('the data-source README of %s', (lang) => {
+    const readme = out.files.get(readmePath(lang)) ?? '';
+    const loadedBy = `\`${sqlSeedPath(lang)}\``;
+
+    it('names the country and has a row per bundle and per seed list that feeds it', () => {
+      expect(readme).toContain(`# ${getLanguage(lang).nameEn} (\`${lang}\`): data sources`);
+      for (const bundle of out.bundles.filter((b) => b.lang === lang)) {
+        const { meta } = bundle;
+        expect(readme).toContain(
+          `| \`${bundle.dict}\` | bundle \`${bundlePath(lang, bundle.dict)}\` | `,
+        );
+        expect(readme).toContain(
+          ` | ${meta.licence} | ${meta.url === null ? 'none' : `<${meta.url}>`} | ${meta.retrieved} | ${meta.count} | ${loadedBy} |`,
+        );
+        for (const list of DICT_INPUTS[lang][bundle.dict] ?? []) {
+          const file = `pipeline/seed/${lang}/${list}.txt`;
+          const count = parseSeedList(readFileSync(join(repo, file), 'utf8')).length;
+          const row = readme
+            .split('\n')
+            .find((line) => line.startsWith(`| \`${bundle.dict}\` | \`${file}\` | `));
+          expect(row).toBeDefined();
+          expect(row).toContain(` | ${count} | ${loadedBy} |`);
+        }
+      }
+    });
+
+    it('says which migration loads the library, seasons, profanity list and country row', () => {
+      const { serverData } = pipelineCountry(lang);
+      for (const what of ['Country row', 'Category library', 'Seasonal sets', 'Profanity list']) {
+        expect(readme).toMatch(new RegExp(`^\\| ${what} `, 'm'));
+      }
+      for (const data of Object.values(serverData)) {
+        for (const file of data.migrations) {
+          expect(readme).toContain(`[\`${file}\`](../../migrations/${file})`);
+        }
+      }
+    });
+
+    it('says how to regenerate and how to apply it, with links that resolve', () => {
+      expect(readme).toContain('## How to regenerate');
+      expect(readme).toContain('npm run build -w @bokstavsjakt/pipeline');
+      expect(readme).toContain('## How to apply to the live project');
+      const links = [...readme.matchAll(/\]\(([^)#]+)\)/g)].map((m) => m[1] as string);
+      expect(links).toContain('../../../docs/adr/0004-environments.md');
+      expect(links).toContain('../../../docs/runbooks/supabase-restore.md');
+      const broken = links.filter(
+        (link) => !existsSync(join(repo, dirname(readmePath(lang)), link)),
+      );
+      expect(broken).toEqual([]);
+    });
+  });
+
+  it('the READMEs are formatted as prettier wants them', () => {
+    // The committed files equal the generated ones (the stale check above).
+    const prettier = join(repo, 'node_modules/prettier/bin/prettier.cjs');
+    expect(() =>
+      execFileSync(process.execPath, [prettier, '--check', ...BUNDLE_LANGS.map(readmePath)], {
+        cwd: repo,
+        stdio: 'pipe',
+      }),
+    ).not.toThrow();
   });
 
   it('fit the 6 MB compressed budget', () => {

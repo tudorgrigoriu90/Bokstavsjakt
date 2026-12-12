@@ -1,12 +1,8 @@
 import { defaultCategoryIds, getCategoryLibrary, labelIn } from '@bokstavsjakt/content';
-import {
-  defaultSettings,
-  type Category,
-  type RoomLanguage,
-  type RoomSettings,
-} from '@bokstavsjakt/game-core';
+import { defaultSettings, type Category, type RoomSettings } from '@bokstavsjakt/game-core';
 import { create } from 'zustand';
 
+import type { GameLanguage } from '@/countries';
 import { useSettings } from './settings';
 
 /**
@@ -26,7 +22,7 @@ export interface RoomDraftState {
  * The country's default categories with their room-language names, as the server's
  * `bj.default_settings` has them (Swedish: the 8 classics; Romanian: Oraș, Țară, …).
  */
-export function defaultRoomSettings(lang: RoomLanguage): RoomSettings {
+export function defaultRoomSettings(lang: GameLanguage): RoomSettings {
   const library = new Map(getCategoryLibrary(lang).map((c) => [c.id, c]));
   const categories = defaultCategoryIds(lang).flatMap((id): Category[] => {
     const c = library.get(id);

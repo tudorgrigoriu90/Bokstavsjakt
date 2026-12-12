@@ -9,7 +9,9 @@ import {
   serializeBundle,
   type SourceMeta,
 } from '../src/bundle';
+import { licenceRegistry } from '@bokstavsjakt/content';
 
+const retrieved = '2026-12-01';
 const meta: SourceMeta = {
   source: 'Fixture list',
   licence: 'CC0-1.0',
@@ -96,13 +98,95 @@ describe('buildBundle', () => {
     expect(bundle.meta.source).toContain('ESCO');
   });
 
-  it('refuses mixed licences, no inputs, empty output and bad metadata', () => {
+  it('display forms: the first spelling of an entry whose accents were folded (BJ-425)', () => {
+    const sources = [
+      { meta, entries: ['Zürich', 'zurich', 'Lund', '  São   Paulo ', 'ZÜRICH'] },
+      { meta, entries: ['Sao Paulo'] },
+    ];
+    const { bundle } = buildBundle('sv', 'stad', sources, undefined, { displayForms: true });
+    expect(bundle.entries).toEqual(['lund', 'sao paulo', 'zurich']);
+    // "Lund" lower-cases to its entry, so it needs no display form.
+    expect(bundle.display).toEqual({ 'sao paulo': 'São Paulo', zurich: 'Zürich' });
+    expect(buildBundle('sv', 'stad', sources).bundle.display).toBeUndefined();
+    expect(Object.keys(buildBundle('sv', 'stad', sources).bundle)).not.toContain('display');
+  });
+
+  it('merges CC BY into CC BY-SA and credits every source with its licence (BJ-425)', () => {
+    const { bundle } = buildBundle('sv', 'land', [
+      { meta: { ...meta, source: 'Open list' }, entries: ['a'] },
+      {
+        meta: { source: 'Atlas', licence: 'CC-BY-4.0', url: 'https://atlas.example', retrieved },
+        entries: ['b'],
+      },
+      {
+        meta: { source: 'Wiki', licence: 'CC-BY-SA-4.0', url: 'https://wiki.example', retrieved },
+        entries: ['c'],
+      },
+    ]);
+    expect(bundle.meta.licence).toBe('CC-BY-SA-4.0');
+    expect(bundle.meta.source).toBe(
+      'Open list; Atlas (CC BY 4.0, https://atlas.example); Wiki (CC BY-SA 4.0, https://wiki.example)',
+    );
+    // Two links to credit: each is in the source text, the bundle has none of its own.
+    expect(bundle.meta.url).toBeNull();
+  });
+
+  it("ranks a country's own licence like the licence it merges like", () => {
+    const registry = licenceRegistry([
+      {
+        id: 'LicenseRef-Stats',
+        name: 'Statistics office terms',
+        url: 'https://stats.example/terms',
+        attribution: 'Source: Statistics office.',
+        mergesLike: 'CC-BY-4.0',
+      },
+      { id: 'LicenseRef-Law', name: 'Legislation', url: null, attribution: null, mergesLike: null },
+      {
+        id: 'LicenseRef-SA',
+        name: 'Share-alike terms',
+        url: null,
+        attribution: null,
+        mergesLike: 'CC-BY-SA-4.0',
+      },
+    ]);
+    const stats = { source: 'Stats', licence: 'LicenseRef-Stats', url: null, retrieved };
+    const sa = { source: 'Wiki', licence: 'CC-BY-SA-4.0', url: null, retrieved };
+    const merged = buildBundle(
+      'sv',
+      'land',
+      [
+        { meta: stats, entries: ['a'] },
+        { meta: sa, entries: ['b'] },
+      ],
+      registry,
+    );
+    expect(merged.bundle.meta.licence).toBe('CC-BY-SA-4.0');
+    expect(merged.bundle.meta.source).toBe('Stats (Statistics office terms); Wiki (CC BY-SA 4.0)');
+    // A licence that merges with nothing, and two different share-alike licences, stay apart.
+    const law = { source: 'Law', licence: 'LicenseRef-Law', url: null, retrieved };
+    const otherSa = { source: 'SA', licence: 'LicenseRef-SA', url: null, retrieved };
+    for (const pair of [
+      [law, stats],
+      [sa, otherSa],
+    ]) {
+      expect(() =>
+        buildBundle(
+          'sv',
+          'land',
+          pair.map((m) => ({ meta: m, entries: ['a'] })),
+          registry,
+        ),
+      ).toThrow(/cannot be merged into one licence/);
+    }
+  });
+
+  it('refuses unmergeable licences, no inputs, empty output and bad metadata', () => {
     expect(() =>
       buildBundle('sv', 'land', [
-        { meta: { ...meta, licence: 'CC-BY-SA-4.0' }, entries: ['a'] },
+        { meta: { ...meta, licence: 'OFL-1.1' }, entries: ['a'] },
         { meta: { ...meta, licence: 'CC-BY-4.0' }, entries: ['b'] },
       ]),
-    ).toThrow(/one licence/);
+    ).toThrow(/cannot be merged into one licence, got OFL-1.1, CC-BY-4.0/);
     expect(() => buildBundle('sv', 'land', [])).toThrow(/no input/);
     expect(() => buildBundle('sv', 'land', [{ meta, entries: ['', '  '] }])).toThrow(/empty/);
     expect(() =>

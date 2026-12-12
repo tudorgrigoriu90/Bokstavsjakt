@@ -1,4 +1,5 @@
 import {
+  CONTENT_LANGS,
   DEFAULT_CATEGORY_IDS,
   defaultCategoryIds,
   getSeasonalSets,
@@ -33,7 +34,8 @@ const base = DEFAULT_CATEGORY_IDS.slice(0, 3).map(lib);
 const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 describe('seed parity with packages/content', () => {
-  it.each(['sv', 'ro'] as const)('seasonal categories (%s)', async (lang) => {
+  // Every country with content (BJ-425): a new country's seasons migration is checked here too.
+  it.each(CONTENT_LANGS)('seasonal categories (%s)', async (lang) => {
     const rows = await db.sql(
       `select id, name, dict, season_id from category_library
         where lang = $1 and season_id is not null order by id collate "C"`,
@@ -58,7 +60,7 @@ describe('seed parity with packages/content', () => {
         order by id collate "C"`,
     );
     expect(rows).toEqual(
-      [...getSeasonalSets('sv'), ...getSeasonalSets('ro')]
+      CONTENT_LANGS.flatMap((lang) => getSeasonalSets(lang))
         .map((s) => ({
           id: s.id,
           lang: s.lang,

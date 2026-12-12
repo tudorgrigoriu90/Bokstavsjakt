@@ -5,15 +5,12 @@ import { Button } from '../../components/Button';
 import { Kubi } from '../../components/Kubi';
 import { Screen } from '../../components/Screen';
 import { Text } from '../../components/Text';
-import { LANGUAGE_FLAGS, LANGUAGE_NAMES, useLanguage, useT } from '../../i18n';
+import { languageMeta, useLanguage, useT } from '../../i18n';
 import { deviceLanguage } from '../../lib/deviceLanguage';
-import {
-  defaultGameLanguage,
-  SELECTABLE_LANGUAGES,
-  useSettings,
-  type Language,
-} from '../../stores/settings';
+import { defaultGameLanguage, useSettings, type Language } from '../../stores/settings';
+import { useListedLanguages } from '../country/country';
 import { useTheme } from '../../theme/useTheme';
+import { useAppVersion } from '../../version/appVersion';
 
 export interface LanguageScreenProps {
   onDone: () => void;
@@ -30,12 +27,15 @@ export interface LanguageScreenProps {
 function pick(language: Language): void {
   const settings = useSettings.getState();
   settings.setLanguage(language);
-  settings.setGameLanguage(defaultGameLanguage(useSettings.getState().language));
+  settings.setGameLanguage(
+    defaultGameLanguage(useSettings.getState().language, useAppVersion.getState().flags),
+  );
 }
 
 export function LanguageScreen({ onDone, suggested = deviceLanguage() }: LanguageScreenProps) {
   const t = useT();
   const language = useLanguage();
+  const languages = useListedLanguages();
   const { colors, spacing, radius, shape } = useTheme();
 
   useEffect(() => {
@@ -56,14 +56,14 @@ export function LanguageScreen({ onDone, suggested = deviceLanguage() }: Languag
           accessibilityLabel={t('settings.language')}
           style={{ gap: spacing.sm }}
         >
-          {SELECTABLE_LANGUAGES.map((option) => {
+          {languages.map((option) => {
             const selected = option === language;
             return (
               <Pressable
                 key={option}
                 testID={`language-${option}`}
                 accessibilityRole="radio"
-                accessibilityLabel={t(LANGUAGE_NAMES[option])}
+                accessibilityLabel={languageMeta(option).name}
                 accessibilityState={{ checked: selected, selected }}
                 onPress={() => pick(option)}
                 style={{
@@ -79,9 +79,9 @@ export function LanguageScreen({ onDone, suggested = deviceLanguage() }: Languag
                 }}
               >
                 <Text variant="h2" importantForAccessibility="no" accessibilityElementsHidden>
-                  {LANGUAGE_FLAGS[option]}
+                  {languageMeta(option).flag}
                 </Text>
-                <Text variant="h3">{t(LANGUAGE_NAMES[option])}</Text>
+                <Text variant="h3">{languageMeta(option).name}</Text>
               </Pressable>
             );
           })}

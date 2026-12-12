@@ -2,30 +2,43 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import {
+  DEFAULT_GAME_LANGUAGE,
+  defaultCountryFor,
+  toGameLanguage,
+  type CountryFlags,
+  type GameLanguage,
+} from '../countries';
+import {
+  DEFAULT_UI_LANGUAGE,
+  SELECTABLE_LANGUAGES,
+  toLanguage,
+  type Language,
+} from '../i18n/languages';
+
 export type ThemePreference = 'system' | 'light' | 'dark';
-export type Language = 'sv' | 'en' | 'ro';
+export type { GameLanguage, Language };
 
 /**
- * Languages players can pick on the first screen and in Settings (BJ-351): Svenska and Română.
- * English UI texts exist but stay hidden (OQ-61); add 'en' here to show them again. The game
- * country is a separate setting (`gameLanguage`, OQ-70).
+ * Languages players can pick on the first screen and in Settings (BJ-351, BJ-425): the app
+ * languages with finished texts and a country (`i18n/languages.ts`). English UI texts exist but
+ * stay hidden (OQ-61). The game country is a separate setting (`gameLanguage`, OQ-70).
  */
-export const SELECTABLE_LANGUAGES: readonly Language[] = ['sv', 'ro'];
+export { SELECTABLE_LANGUAGES };
 
-function selectable(language: Language): Language {
-  return SELECTABLE_LANGUAGES.includes(language) ? language : 'sv';
-}
-/** The country whose game is played (OQ-70): letters, categories, daily challenge, seasons. */
-export type GameLanguage = 'sv' | 'ro';
-export const GAME_LANGUAGES: readonly GameLanguage[] = ['sv', 'ro'];
-
-/** The country a new player starts in: Romania for a Romanian UI, otherwise Sweden. */
-export function defaultGameLanguage(language: Language): GameLanguage {
-  return language === 'ro' ? 'ro' : 'sv';
+/** A language from storage or the server as a selectable one, else the default. */
+function selectable(language: string | undefined): Language {
+  const known = toLanguage(language);
+  return known !== null && SELECTABLE_LANGUAGES.includes(known) ? known : DEFAULT_UI_LANGUAGE;
 }
 
-function gameLanguageOf(value: unknown, fallback: GameLanguage): GameLanguage {
-  return GAME_LANGUAGES.includes(value as GameLanguage) ? (value as GameLanguage) : fallback;
+/** The country a new player starts in: the country of the app language, else the default. */
+export function defaultGameLanguage(language: Language, flags: CountryFlags = {}): GameLanguage {
+  return defaultCountryFor(language, flags);
+}
+
+function gameLanguageOf(value: string | undefined, fallback: GameLanguage): GameLanguage {
+  return toGameLanguage(value) ?? fallback;
 }
 
 /** Default chat mode for rooms this player creates (docs/API.md `ChatMode`). */
@@ -79,8 +92,8 @@ export const SETTINGS_STORAGE_KEY = 'bj.settings.v1';
 
 export const DEFAULT_SETTINGS: SettingsData = {
   theme: 'system',
-  language: 'sv',
-  gameLanguage: 'sv',
+  language: DEFAULT_UI_LANGUAGE,
+  gameLanguage: DEFAULT_GAME_LANGUAGE,
   sound: true,
   music: false,
   haptics: true,

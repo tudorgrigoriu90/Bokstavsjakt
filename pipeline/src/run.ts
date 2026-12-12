@@ -1,22 +1,26 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { validateBundleMeta, type DictionaryType } from '@bokstavsjakt/content';
+import { validateBundleMeta } from '@bokstavsjakt/content';
+import { getLanguage } from '@bokstavsjakt/game-core';
 import {
   BUNDLE_LANGS,
   buildBundle,
   checkSizeBudget,
   parseSeedList,
+  pipelineCountry,
   renderSql,
   serializeBundle,
+  sqlSeedPath,
   type BundleLang,
   type DictionaryBundle,
   type SourceList,
   type SourceMeta,
 } from './bundle';
 import { DICT_INPUTS } from './config';
+import type { DictInputs } from './country';
+import { countryMigrations, readmePath, renderReadme, type SeedListInfo } from './readme';
 import { wikidataMeta } from './wikidata';
 
-export const SQL_SEED_PATH = 'supabase/seed/dictionary_entries.sql';
 export const bundlePath = (lang: string, dict: string): string =>
   `packages/content/dictionaries/${lang}/${dict}.json`;
 
@@ -25,10 +29,12 @@ export interface BuildOptions {
   readonly seedDir: string;
   readonly lang: BundleLang;
   /** Dictionary → seed lists (defaults to the shipped configuration). */
-  readonly inputs?: Readonly<Partial<Record<DictionaryType, readonly string[]>>>;
+  readonly inputs?: DictInputs;
   /** Directory with `<lang>/<dict>.txt` and `<lang>/retrieved.txt` from `fetch-wikidata`. */
   readonly wikidataDir?: string;
   readonly budgetBytes?: number;
+  /** Ship original spellings (defaults to the country module's `displayForms`). */
+  readonly displayForms?: boolean;
 }
 
 export interface BuildOutput {
@@ -38,6 +44,12 @@ export interface BuildOutput {
   /** Entries removed by the profanity filter, per dictionary. */
   readonly removed: Readonly<Record<string, readonly string[]>>;
   readonly compressedBytes: number;
+}
+
+/** One country's build, with the provenance of every input list (for its README). */
+export interface CountryBuildOutput extends BuildOutput {
+  /** Dictionary → the lists that fed its bundle, in input order. */
+  readonly lists: Readonly<Record<string, readonly SeedListInfo[]>>;
 }
 
 function readMeta(seedDir: string, lang: string, file: string): SourceMeta {
@@ -59,13 +71,24 @@ function listMeta(seedDir: string, lang: string, name: string, fallback: SourceM
     : fallback;
 }
 
-/** Builds every bundle and the SQL seed in memory. Throws on bad data or a blown size budget. */
-export function buildAll(options: BuildOptions): BuildOutput {
-  const { seedDir, lang, inputs = DICT_INPUTS[lang], wikidataDir, budgetBytes } = options;
+/**
+ * Builds every bundle of one country and its SQL seed in memory. Throws on bad data or a blown
+ * size budget.
+ */
+export function buildAll(options: BuildOptions): CountryBuildOutput {
+  const {
+    seedDir,
+    lang,
+    inputs = DICT_INPUTS[lang],
+    wikidataDir,
+    budgetBytes,
+    displayForms = pipelineCountry(lang).displayForms === true,
+  } = options;
   const seedMeta = readSeedMeta(seedDir, lang);
   const files = new Map<string, string>();
   const bundles: DictionaryBundle[] = [];
   const removed: Record<string, readonly string[]> = {};
+  const lists: Record<string, SeedListInfo[]> = {};
   const cache = new Map<string, string[]>();
   const seed = (name: string): string[] => {
     let list = cache.get(name);
@@ -76,12 +99,14 @@ export function buildAll(options: BuildOptions): BuildOutput {
     return list;
   };
 
-  const dicts = (Object.keys(inputs) as DictionaryType[]).sort();
+  const dicts = (Object.keys(inputs) as (keyof DictInputs)[]).sort();
   for (const dict of dicts) {
-    const sources: SourceList[] = (inputs[dict] as readonly string[]).map((name) => ({
+    const names = inputs[dict] as readonly string[];
+    const sources: SourceList[] = names.map((name) => ({
       meta: listMeta(seedDir, lang, name, seedMeta),
       entries: seed(name),
     }));
+    const paths = names.map((name) => `pipeline/seed/${lang}/${name}.txt`);
     const wikiFile = wikidataDir ? join(wikidataDir, lang, `${dict}.txt`) : null;
     if (wikiFile && existsSync(wikiFile)) {
       const retrieved = readFileSync(join(dirname(wikiFile), 'retrieved.txt'), 'utf8').trim();
@@ -89,40 +114,69 @@ export function buildAll(options: BuildOptions): BuildOutput {
         meta: wikidataMeta(retrieved, lang),
         entries: parseSeedList(readFileSync(wikiFile, 'utf8')),
       });
+      paths.push(`pipeline/.cache/wikidata/${lang}/${dict}.txt`);
     }
-    const result = buildBundle(lang, dict, sources);
+    lists[dict] = sources.map((source, i) => ({
+      file: paths[i] as string,
+      meta: source.meta,
+      count: source.entries.length,
+    }));
+    const result = buildBundle(lang, dict, sources, undefined, { displayForms });
     bundles.push(result.bundle);
     removed[dict] = result.removed;
     files.set(bundlePath(lang, dict), serializeBundle(result.bundle));
   }
   const compressedBytes = checkSizeBudget([...files.values()], budgetBytes);
-  files.set(SQL_SEED_PATH, renderSql(bundles));
-  return { files, bundles, removed, compressedBytes };
+  files.set(sqlSeedPath(lang), renderSql(bundles));
+  return { files, bundles, removed, compressedBytes, lists };
+}
+
+export interface BuildAllOptions extends Omit<BuildOptions, 'lang' | 'inputs'> {
+  /**
+   * `supabase/migrations`: its files named `*_bj_country_<code>_*` are listed in the country's
+   * README. Without it only the migrations the country module names are.
+   */
+  readonly migrationsDir?: string;
 }
 
 /**
- * Every shipped language (BJ-355): the bundles of each, one size budget over all of them and one
- * SQL seed that replaces each language's rows.
+ * Every shipped country (BJ-355, BJ-425): the bundles of each, one size budget over all of them,
+ * and per country its own SQL seed (replacing only that country's rows) and data-source README.
+ * Nothing a country writes is shared with another country.
  */
 export function buildAllLanguages(
-  options: Omit<BuildOptions, 'lang' | 'inputs'>,
-  inputsByLang: Readonly<
-    Partial<Record<BundleLang, Readonly<Partial<Record<DictionaryType, readonly string[]>>>>>
-  > = DICT_INPUTS,
+  options: BuildAllOptions,
+  inputsByLang: Readonly<Partial<Record<BundleLang, DictInputs>>> = DICT_INPUTS,
 ): BuildOutput {
+  const { migrationsDir, ...buildOptions } = options;
   const files = new Map<string, string>();
+  const perCountry = new Map<string, string>();
   const bundles: DictionaryBundle[] = [];
   const removed: Record<string, readonly string[]> = {};
   for (const lang of BUNDLE_LANGS) {
     const inputs = inputsByLang[lang];
     if (!inputs) continue;
-    const out = buildAll({ ...options, lang, inputs, budgetBytes: Number.MAX_SAFE_INTEGER });
-    for (const [path, content] of out.files) if (path !== SQL_SEED_PATH) files.set(path, content);
+    const out = buildAll({ ...buildOptions, lang, inputs, budgetBytes: Number.MAX_SAFE_INTEGER });
+    const seed = sqlSeedPath(lang);
+    for (const [path, content] of out.files)
+      (path === seed ? perCountry : files).set(path, content);
+    perCountry.set(
+      readmePath(lang),
+      renderReadme({
+        lang,
+        countryName: getLanguage(lang).nameEn,
+        country: pipelineCountry(lang),
+        bundles: out.bundles,
+        lists: out.lists,
+        migrations: migrationsDir === undefined ? [] : countryMigrations(migrationsDir, lang),
+      }),
+    );
     bundles.push(...out.bundles);
     for (const [dict, words] of Object.entries(out.removed)) removed[`${lang}/${dict}`] = words;
   }
+  // The budget is for what ships in the app: the bundles.
   const compressedBytes = checkSizeBudget([...files.values()], options.budgetBytes);
-  files.set(SQL_SEED_PATH, renderSql(bundles));
+  for (const [path, content] of perCountry) files.set(path, content);
   return { files, bundles, removed, compressedBytes };
 }
 

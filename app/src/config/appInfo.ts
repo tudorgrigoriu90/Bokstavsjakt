@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 
-import type { Language } from '../stores/settings';
+import { languageMeta, type Language } from '../i18n/languages';
 
 /**
  * App facts shown in "Om appen" (FR-113, BJ-253): version/build, the GitHub Pages policy links
@@ -50,20 +50,13 @@ export function readAppInfo(config: ExpoConfigLike | null | undefined): AppInfo 
     version: str(config?.version) ?? '0.0.0',
     build,
     contactEmail: email?.includes('@') ? email : DEFAULT_CONTACT_EMAIL,
-    privacyUrl: (language) => `${pagesBase}/${PAGES[language].privacy}`,
-    termsUrl: (language) => `${pagesBase}/${PAGES[language].terms}`,
+    privacyUrl: (language) => `${pagesBase}/${languageMeta(language).pages.privacy}`,
+    termsUrl: (language) => `${pagesBase}/${languageMeta(language).pages.terms}`,
     inviteUrl: (code) => `${pagesBase}/r/${code}`,
     // pagesBase always starts with https:// (checked above); `new URL().host` is not in RN.
     pagesHost: pagesBase.slice('https://'.length).split('/')[0] as string,
   };
 }
-
-/** The legal pages in each UI language (web/, BJ-360). */
-const PAGES: Record<Language, { privacy: string; terms: string }> = {
-  sv: { privacy: 'integritet', terms: 'villkor' },
-  en: { privacy: 'privacy', terms: 'terms' },
-  ro: { privacy: 'confidentialitate', terms: 'termeni' },
-};
 
 /** The running app's info (reads the bundled Expo config). */
 export function getAppInfo(): AppInfo {

@@ -1,23 +1,21 @@
 // Dictionary pipeline CLI (BJ-210).
-//   npm run build -w @bokstavsjakt/pipeline                  rebuild bundles + SQL seed from seeds
+//   npm run build -w @bokstavsjakt/pipeline                  rebuild the bundles and, per country,
+//                                                            its SQL seed and README from the seeds
 //   npm run build -w @bokstavsjakt/pipeline -- --check       fail if committed outputs are stale
 //   npm run build -w @bokstavsjakt/pipeline -- --with-wikidata   also merge .cache/wikidata
 //   npm run fetch:wikidata -w @bokstavsjakt/pipeline         network: refresh .cache/wikidata
 //   npm run names -w @bokstavsjakt/pipeline                  first-name lists from their counts files
 //   npm run wd-lists -w @bokstavsjakt/pipeline               network: refresh the recorded Wikidata lists
+// `names` and `wd-lists` take optional names after `--`: a country (`pl`), a list (`wd-sport`) or
+// both (`pl/wd-sport`). Countries are the modules in src/countries (BJ-425).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { DictionaryType } from '@bokstavsjakt/content';
 import { BUNDLE_LANGS } from './bundle';
+import { selectLists } from './country';
 import { NAME_LISTS, namesFromCounts, renderNameList } from './names';
-import { QLEVER_ENDPOINT, WD_LISTS, renderWdList, wdListMeta } from './wdlists';
+import { WD_LISTS, recordWdList } from './wdlists';
 import { buildAllLanguages, staleFiles, writeOutputs } from './run';
-import {
-  WIKIDATA_CLASSES,
-  WIKIDATA_ENDPOINT,
-  fetchWikidataLabels,
-  parseSparqlLabels,
-} from './wikidata';
+import { WIKIDATA_CLASSES, fetchWikidataLabels } from './wikidata';
 
 const root = join(__dirname, '../..');
 const seedDir = join(root, 'pipeline/seed');
@@ -29,7 +27,7 @@ async function main(): Promise<void> {
     for (const lang of BUNDLE_LANGS) {
       const dir = join(wikidataDir, lang);
       mkdirSync(dir, { recursive: true });
-      for (const dict of Object.keys(WIKIDATA_CLASSES[lang]) as DictionaryType[]) {
+      for (const dict of Object.keys(WIKIDATA_CLASSES[lang])) {
         const labels = await fetchWikidataLabels(dict, fetch, lang);
         writeFileSync(join(dir, `${dict}.txt`), labels.join('\n') + '\n');
         process.stdout.write(`wikidata ${lang}/${dict}: ${labels.length} labels\n`);
@@ -40,43 +38,28 @@ async function main(): Promise<void> {
   }
   if (args[0] === 'wd-lists') {
     const retrieved = new Date().toISOString().slice(0, 10);
-    const only = args.slice(1); // optional list names, e.g. `wd-lists wd-sport`
-    for (const list of WD_LISTS) {
+    // Optional countries or list names, e.g. `wd-lists pl` or `wd-lists ro/wd-sport`.
+    for (const list of selectLists(WD_LISTS, args.slice(1))) {
       const dir = join(seedDir, list.lang);
-      if (only.length > 0 && !only.includes(list.list)) continue;
-      let labels: string[] | null = null;
-      for (let attempt = 1; labels === null; attempt++) {
-        try {
-          const res = await fetch(
-            `${list.taxa === true ? QLEVER_ENDPOINT : WIKIDATA_ENDPOINT}?format=json&query=${encodeURIComponent(list.query)}`,
-            {
-              headers: {
-                Accept: 'application/sparql-results+json',
-                'User-Agent': 'Bokstavsjakt-content-pipeline/0.1 (dictionary build)',
-              },
-            },
-          );
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          labels = parseSparqlLabels(await res.json());
-        } catch (err) {
-          if (attempt >= 3)
-            throw new Error(`${list.lang}/${list.list}: ${String(err)}`, { cause: err });
-        }
-      }
-      writeFileSync(join(dir, `${list.list}.txt`), renderWdList(list, labels, retrieved));
+      mkdirSync(dir, { recursive: true }); // a new country's first list
+      // Busy endpoints (HTTP 429) are retried with back-off; see recordWdList.
+      const recorded = await recordWdList(list, retrieved, fetch);
+      writeFileSync(join(dir, `${list.list}.txt`), recorded.text);
       writeFileSync(
         join(dir, `${list.list}.meta.json`),
-        JSON.stringify(wdListMeta(list, retrieved), null, 2) + '\n',
+        JSON.stringify(recorded.meta, null, 2) + '\n',
       );
-      process.stdout.write(`${list.lang}/${list.list}: ${labels.length} labels\n`);
+      process.stdout.write(
+        `${list.lang}/${list.list}: ${recorded.labels} labels from ${recorded.endpoint}\n`,
+      );
     }
     return;
   }
   if (args[0] === 'names') {
-    for (const list of NAME_LISTS) {
+    for (const list of selectLists(NAME_LISTS, args.slice(1))) {
       const dir = join(seedDir, list.lang);
       const counts = readFileSync(join(dir, `${list.list}.counts.tsv`), 'utf8');
-      const names = namesFromCounts(counts, list.min);
+      const names = namesFromCounts(counts, list.min, list.script);
       writeFileSync(join(dir, `${list.list}.txt`), renderNameList(list, names));
       process.stdout.write(`${list.lang}/${list.list}: ${names.length} names\n`);
     }
@@ -84,10 +67,11 @@ async function main(): Promise<void> {
   }
   if (args[0] !== 'build')
     throw new Error(
-      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names | wd-lists',
+      'usage: cli.ts build [--check] [--with-wikidata] | fetch-wikidata | names [country|list…] | wd-lists [country|list…]',
     );
   const out = buildAllLanguages({
     seedDir,
+    migrationsDir: join(root, 'supabase/migrations'),
     ...(args.includes('--with-wikidata') ? { wikidataDir } : {}),
   });
   for (const [dict, words] of Object.entries(out.removed)) {

@@ -3,6 +3,9 @@
 // chunks of 100 and forgets tokens Expo reports as DeviceNotRegistered (drop_push_token).
 // Kept free of Deno APIs so Jest covers it; functions/push-sender/index.ts is the thin wiring.
 
+import { PUSH_TEXT } from './push-text/index.gen.ts';
+import type { PushText } from './push-text/types.ts';
+
 export const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 const CHUNK = 100;
 
@@ -33,29 +36,21 @@ export interface PushDeps {
   dropToken(token: string): Promise<void>;
 }
 
-const TEXT: Record<
-  string,
-  { title: string; friend: string; body: (n: string, c: string) => string }
-> = {
-  sv: {
-    title: 'Inbjudan i Kubi',
-    friend: 'En vän',
-    body: (n, c) => `${n} bjuder in dig till rum ${c}`,
-  },
-  en: { title: 'Kubi invite', friend: 'A friend', body: (n, c) => `${n} invites you to room ${c}` },
-  ro: {
-    title: 'Invitație în Kubi',
-    friend: 'Un prieten',
-    body: (n, c) => `${n} te invită în camera ${c}`,
-  },
-};
+/**
+ * The language whose text is used when the player's app language has none: the first of the
+ * generated list, which is in registry order (the default country's language).
+ */
+const FALLBACK = Object.keys(PUSH_TEXT)[0] as string;
 
-/** The notification text in the player's app language (Swedish when unknown). */
+/**
+ * The notification text in the player's app language (Swedish when unknown). The texts are one
+ * file per language in `push-text/`; `push-text/index.gen.ts` lists them (BJ-425).
+ */
 export function pushText(
   lang: string,
   payload: OutboxMessage['payload'],
 ): { title: string; body: string } {
-  const t = TEXT[lang] ?? (TEXT.sv as (typeof TEXT)[string]);
+  const t = (Object.hasOwn(PUSH_TEXT, lang) ? PUSH_TEXT[lang] : PUSH_TEXT[FALLBACK]) as PushText;
   const name = typeof payload.fromNickname === 'string' ? payload.fromNickname : t.friend;
   return { title: t.title, body: t.body(name, String(payload.code)) };
 }

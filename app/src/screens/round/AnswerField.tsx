@@ -5,6 +5,7 @@ import type { TextInput } from 'react-native';
 import { TextField } from '@/components/TextField';
 import { useT } from '@/i18n';
 import { useAnswers } from '@/stores/answers';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 /** The counter appears from this many characters (docs/design/08). */
 export const COUNTER_FROM = 35;
@@ -32,7 +33,7 @@ export const AnswerField = memo(function AnswerField({
   total,
   category,
   letter,
-  lang = 'sv',
+  lang = DEFAULT_GAME_LANGUAGE,
   editable,
   inputRef,
   onNext,

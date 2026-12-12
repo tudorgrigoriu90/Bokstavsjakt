@@ -981,7 +981,7 @@
       },
       {
         "settings": {
-          "language": "en",
+          "language": "eng",
           "maxPlayers": 10,
           "rounds": 5,
           "timePreset": "normal",
@@ -1184,7 +1184,7 @@
       },
       {
         "settings": {
-          "language": "en",
+          "language": "eng",
           "maxPlayers": 10,
           "rounds": 5,
           "timePreset": "normal",

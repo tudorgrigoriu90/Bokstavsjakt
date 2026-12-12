@@ -40,6 +40,7 @@ describe('stateKindFor (BJ-332)', () => {
     ['blocked', 'blocked'],
     ['banned', 'banned'],
     ['update_required', 'versionTooOld'],
+    ['unknown_country', 'unknownCountry'],
     ['rate_limited', 'unknown'],
     ['something_new', 'unknown'],
   ])('%s → %s', (code, kind) => {
@@ -154,5 +155,17 @@ describe('ErrorState (BJ-332)', () => {
     expect(open).toHaveBeenCalledWith(
       'https://play.google.com/store/apps/details?id=se.bokstavsjakt.app',
     );
+  });
+
+  it('a room of a country this build does not know offers the update and home (BJ-425)', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await show({ code: 'unknown_country', params: { inPlay: true } });
+    expect(screen.getByRole('header', { name: 'Dags att uppdatera' })).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Uppdatera i Google Play' }));
+    expect(open).toHaveBeenCalledWith(
+      'https://play.google.com/store/apps/details?id=se.bokstavsjakt.app',
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Till startsidan' }));
+    expect(screen.getByText('home')).toBeOnTheScreen();
   });
 });

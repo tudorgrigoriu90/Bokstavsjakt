@@ -1,5 +1,6 @@
-import { SV_PACK_SOURCES } from './sv/packs';
-import { deepFreeze, type ContentLang, type DictionaryType, type ContentLabel } from './types';
+import { perCountry, type ContentLang } from './countries';
+import type { PackSource } from './sv/packs';
+import { deepFreeze, type DictionaryType, type ContentLabel } from './types';
 
 /** Store product ids (RevenueCat / Play Billing, PRD §8.3). Pro alone never unlocks packs (§8.2). */
 export const PRO_PRODUCT_ID = 'pro';
@@ -29,32 +30,36 @@ export function packProductId(packId: string): string {
   return `pack_${packId}`;
 }
 
-const CATALOGUES: Record<ContentLang, readonly CategoryPack[]> = {
-  sv: deepFreeze(
-    SV_PACK_SOURCES.map((src) => ({
+/** Pack categories from source rows: ids `<packId>.<slug>`, names in `lang` and English. */
+export function packCategories(lang: string, src: PackSource): PackCategory[] {
+  return src.rows.map(([slug, local, en, dict, familySafe = true]) => ({
+    id: `${src.id}.${slug}`,
+    pack: src.id,
+    name: { [lang]: local, en },
+    dict,
+    familySafe,
+  }));
+}
+
+/** A country without packs has an empty catalogue; Pro works in every country (OQ-70). */
+const CATALOGUES = perCountry((lang, content): readonly CategoryPack[] =>
+  deepFreeze(
+    content.packs.map((src) => ({
       id: src.id,
       productId: packProductId(src.id),
-      name: { sv: src.name[0], en: src.name[1] },
-      description: { sv: src.description[0], en: src.description[1] },
-      categories: src.rows.map(([slug, sv, en, dict, familySafe = true]) => ({
-        id: `${src.id}.${slug}`,
-        pack: src.id,
-        name: { sv, en },
-        dict,
-        familySafe,
-      })),
+      name: { [lang]: src.name[0], en: src.name[1] },
+      description: { [lang]: src.description[0], en: src.description[1] },
+      categories: packCategories(lang, src),
     })),
   ),
-  // No Romanian packs at launch; Pro works in every country (OQ-70).
-  ro: [],
-};
+);
 
 export function getPacks(lang: ContentLang): readonly CategoryPack[] {
   return CATALOGUES[lang];
 }
 
 export function getPack(lang: ContentLang, id: string): CategoryPack | undefined {
-  return CATALOGUES[lang].find((p) => p.id === id);
+  return getPacks(lang).find((p) => p.id === id);
 }
 
 /** The pack a category id belongs to, or undefined for library/custom categories. */

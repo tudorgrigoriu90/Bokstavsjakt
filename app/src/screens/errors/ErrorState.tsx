@@ -22,6 +22,7 @@ export type StateKind =
   | 'blocked'
   | 'banned'
   | 'versionTooOld'
+  | 'unknownCountry'
   | 'unknown';
 
 const KIND_BY_CODE: Readonly<Record<string, StateKind>> = {
@@ -34,6 +35,8 @@ const KIND_BY_CODE: Readonly<Record<string, StateKind>> = {
   blocked: 'blocked',
   banned: 'banned',
   update_required: 'versionTooOld',
+  // Client code: a room of a country added after this build (protocol 22, BJ-425).
+  unknown_country: 'unknownCountry',
 };
 
 /** Maps an API error code (docs/API.md §5 + client codes) to its state; unmapped → `unknown`. */
@@ -171,6 +174,15 @@ export function ErrorState({ code, params = {}, onRetry, testID }: ErrorStatePro
         label: t('state.versionTooOld.action'),
         onPress: () => void openExternal(PLAY_STORE_URL),
       };
+      break;
+    case 'unknownCountry':
+      title = t('state.versionTooOld.title');
+      body = t('state.unknownCountry.body');
+      primary = {
+        label: t('state.versionTooOld.action'),
+        onPress: () => void openExternal(PLAY_STORE_URL),
+      };
+      secondary = home;
       break;
     case 'unknown':
       title = t('state.unknown.title');

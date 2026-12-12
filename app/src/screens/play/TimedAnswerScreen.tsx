@@ -11,6 +11,7 @@ import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { useTheme } from '@/theme/useTheme';
+import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
 export interface AnswerField {
   key: string;
@@ -56,7 +57,7 @@ export function TimedAnswerScreen({
   title,
   finishLabel,
   letter,
-  lang = 'sv',
+  lang = DEFAULT_GAME_LANGUAGE,
   fields,
   seconds,
   deadline: givenDeadline,
