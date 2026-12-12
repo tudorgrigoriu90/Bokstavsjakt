@@ -75,6 +75,8 @@ export const hu: Dictionary = {
     skipA11y: 'Kezdj el írni',
   },
   answering: {
+    nextField: 'Következő mező',
+    nextFieldHint: 'A következő üres mezőre ugrik',
     round: 'Kör: {number}/{total}',
     filled: '{count}/{total} kitöltve',
     stop: 'STOP!',
@@ -85,6 +87,7 @@ export const hu: Dictionary = {
       'Aki először végez: aki elsőként nyomja meg a STOP-ot, mindenkinek leállítja a kört.',
     timeOnly: 'A kör akkor ér véget, amikor lejár az idő.',
     wrongLetter: 'Nem {letter} betűvel kezdődik',
+    otherScript: 'Más ábécé: válts billentyűzetet, hogy {letter} betűt írj',
     next: 'Tovább',
     offline: 'Nincs kapcsolat – a válaszaid a telefonodon vannak elmentve.',
     sentOnLeave: 'Kiléptél az alkalmazásból, ezért a válaszaidat beküldtük.',
@@ -180,6 +183,9 @@ export const hu: Dictionary = {
       'Minden kategóriába írj egy szót, amely a kör betűjével kezdődik. Nyomd meg a STOP-ot, ha kész vagy, vagy várd meg, amíg lejár az idő. Ezután átnézitek egymás válaszait: az egyedi válasz 10 pontot ér, ha más is ugyanazt írta, 5-öt.',
   },
   gameOver: {
+    addFriends: 'Legyetek barátok?',
+    requestSent: 'Kérés elküldve',
+    nowFriends: 'Barátok vagytok',
     title: 'Végeredmény',
     winner: '{name} nyert!',
     winnerYou: 'Nyertél! Szép volt!',
@@ -749,6 +755,8 @@ export const hu: Dictionary = {
     closed: 'Az éves összefoglalód december 1-jén nyílik meg.',
   },
   friends: {
+    requestsOne: '1 új barátkérés',
+    requestsMany: 'Új barátkérések: {count}',
     title: 'Barátok',
     entry: 'Barátok',
     entryHint: 'Add hozzá azokat, akikkel játszottál',
@@ -782,6 +790,10 @@ export const hu: Dictionary = {
     invited: 'Meghívva',
   },
   notifications: {
+    friendTitle: 'Esti kör?',
+    friendBody: 'Nyiss egy szobát, és hívj meg egy barátot – egy perc az egész.',
+    seasonTitle: 'Utolsó esély',
+    seasonEnds: 'Utolsó nap: {name} – játszd a kategóriáit, mielőtt eltűnnek!',
     invitesChannel: 'Meghívások barátoktól',
     channel: 'Emlékeztetők',
     title: 'Napi kihívás',
@@ -1009,10 +1021,15 @@ export const hu: Dictionary = {
     chatFree: 'Szabad csevegés',
     under13: 'A szabad csevegés a profilodon ki van kapcsolva.',
     invitePush: 'Meghívások barátoktól',
-    invitePushHelp: 'Értesítés, amikor egy barátod meghív egy szobába.',
+    invitePushHelp:
+      'Értesítés, amikor egy barátod meghív egy szobába, vagy valaki a barátod szeretne lenni.',
     invitePushUnavailable: 'A baráti értesítések nem működnek az alkalmazás ezen verziójában.',
     invitePushFailed: 'Nem sikerült bekapcsolni az értesítéseket. Próbáld újra.',
     dailyReminder: 'Napi kihívás',
+    dailyReminderHelp: 'A napi kihívás, a sorozatod vége és egy szezon utolsó napja.',
+    friendReminder: 'Esti kör egy baráttal',
+    friendReminderHelp:
+      'Emlékeztető pénteken és vasárnap 19:30-kor, de nem azokon a napokon, amikor már játszottál szobában.',
     reminderTime: 'Időpont',
     notificationsOff: 'A telefonod beállításaiban az alkalmazás értesítései ki vannak kapcsolva.',
     openPhoneSettings: 'Beállítások megnyitása',
