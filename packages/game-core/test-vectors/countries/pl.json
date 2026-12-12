@@ -1,0 +1,474 @@
+{
+  "description": "Poland (BJ-426): the 26 base letters, a default pool of 22 without Q, V, X and Y, the nine Polish letters ą ć ę ł ń ó ś ź ż folded to their base letter (OQ-95, decision OQ-210), no Polish articles, Europe/Warsaw.",
+  "language": "pl",
+  "alphabet": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ],
+  "defaultPool": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "R",
+    "S",
+    "T",
+    "U",
+    "W",
+    "Z"
+  ],
+  "cases": [
+    {
+      "name": "all nine Polish letters fold, lower case (OQ-95)",
+      "input": {
+        "op": "normalize",
+        "text": "zażółć gęślą jaźń"
+      },
+      "expected": "zazolc gesla jazn"
+    },
+    {
+      "name": "all nine Polish letters fold, upper case",
+      "input": {
+        "op": "normalize",
+        "text": "ZAŻÓŁĆ GĘŚLĄ JAŹŃ"
+      },
+      "expected": "zazolc gesla jazn"
+    },
+    {
+      "name": "ż folds to z",
+      "input": {
+        "op": "normalize",
+        "text": "Żaba"
+      },
+      "expected": "zaba"
+    },
+    {
+      "name": "ź folds to z",
+      "input": {
+        "op": "normalize",
+        "text": "Źrebię"
+      },
+      "expected": "zrebie"
+    },
+    {
+      "name": "ł folds to l (it has no decomposition, the table folds it)",
+      "input": {
+        "op": "normalize",
+        "text": "Łódź"
+      },
+      "expected": "lodz"
+    },
+    {
+      "name": "ś folds to s",
+      "input": {
+        "op": "normalize",
+        "text": "Ślimak"
+      },
+      "expected": "slimak"
+    },
+    {
+      "name": "ć folds to c",
+      "input": {
+        "op": "normalize",
+        "text": "Ćma"
+      },
+      "expected": "cma"
+    },
+    {
+      "name": "ń folds to n",
+      "input": {
+        "op": "normalize",
+        "text": "Koń"
+      },
+      "expected": "kon"
+    },
+    {
+      "name": "ą and ę fold to a and e",
+      "input": {
+        "op": "normalize",
+        "text": "Mąka ręczna"
+      },
+      "expected": "maka reczna"
+    },
+    {
+      "name": "ó folds to o",
+      "input": {
+        "op": "normalize",
+        "text": "KRAKÓW"
+      },
+      "expected": "krakow"
+    },
+    {
+      "name": "a decomposed accent is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Żabno"
+      },
+      "expected": "zabno"
+    },
+    {
+      "name": "a decomposed acute is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Świebodzin"
+      },
+      "expected": "swiebodzin"
+    },
+    {
+      "name": "Polish has no articles: a Polish word stays",
+      "input": {
+        "op": "normalize",
+        "text": "Ta Rzeka"
+      },
+      "expected": "ta rzeka"
+    },
+    {
+      "name": "the English article is removed, as in Sweden and Romania",
+      "input": {
+        "op": "normalize",
+        "text": "The Beatles"
+      },
+      "expected": "beatles"
+    },
+    {
+      "name": "an article alone stays",
+      "input": {
+        "op": "normalize",
+        "text": "the"
+      },
+      "expected": "the"
+    },
+    {
+      "name": "punctuation at both ends is stripped",
+      "input": {
+        "op": "normalize",
+        "text": "„Łódź”!"
+      },
+      "expected": "lodz"
+    },
+    {
+      "name": "whitespace collapses",
+      "input": {
+        "op": "normalize",
+        "text": "  Zielona   Góra "
+      },
+      "expected": "zielona gora"
+    },
+    {
+      "name": "a hyphen stays",
+      "input": {
+        "op": "normalize",
+        "text": "Bielsko-Biała"
+      },
+      "expected": "bielsko-biala"
+    },
+    {
+      "name": "Ż counts for Z",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Żaba",
+        "letter": "Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ź counts for Z",
+      "input": {
+        "op": "firstLetter",
+        "answer": "źrebię",
+        "letter": "Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ł counts for L",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Łódź",
+        "letter": "L"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ś counts for S",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Śnieżka",
+        "letter": "S"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ć counts for C",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ćmielów",
+        "letter": "C"
+      },
+      "expected": true
+    },
+    {
+      "name": "the letter in lower case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "łódź",
+        "letter": "l"
+      },
+      "expected": true
+    },
+    {
+      "name": "a plain Z word",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Zabrze",
+        "letter": "Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "Z is not S",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Żaba",
+        "letter": "S"
+      },
+      "expected": false
+    },
+    {
+      "name": "a letter outside the default pool is still a letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Vaduz",
+        "letter": "V"
+      },
+      "expected": true
+    },
+    {
+      "name": "either word after an article counts (firstLetterArticle \"either\")",
+      "input": {
+        "op": "firstLetter",
+        "answer": "The Beatles",
+        "letter": "B"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article's letter counts too",
+      "input": {
+        "op": "firstLetter",
+        "answer": "The Beatles",
+        "letter": "T"
+      },
+      "expected": true
+    },
+    {
+      "name": "another letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Gdańsk",
+        "letter": "D"
+      },
+      "expected": false
+    },
+    {
+      "name": "case and diacritics do not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "ŁÓDŹ",
+        "b": "lodz"
+      },
+      "expected": true
+    },
+    {
+      "name": "Kraków without the accent",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Kraków",
+        "b": "Krakow"
+      },
+      "expected": true
+    },
+    {
+      "name": "ż and z are the same",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Żory",
+        "b": "zory"
+      },
+      "expected": true
+    },
+    {
+      "name": "one swapped pair in a long word is a typo",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Szczecinek",
+        "b": "Szczecniek"
+      },
+      "expected": true
+    },
+    {
+      "name": "different towns",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Żary",
+        "b": "Zabrze"
+      },
+      "expected": false
+    },
+    {
+      "name": "winter: 23:59:59 local is still the same day",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T22:59:59Z"
+      },
+      "expected": "2026-01-15"
+    },
+    {
+      "name": "winter: midnight local is UTC 23:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T23:00:00Z"
+      },
+      "expected": "2026-01-16"
+    },
+    {
+      "name": "summer: 23:59:59 local is UTC 21:59:59",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T21:59:59Z"
+      },
+      "expected": "2026-06-30"
+    },
+    {
+      "name": "summer: midnight local is UTC 22:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T22:00:00Z"
+      },
+      "expected": "2026-07-01"
+    },
+    {
+      "name": "the night before summer time starts",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-28T22:59:59Z"
+      },
+      "expected": "2026-03-28"
+    },
+    {
+      "name": "the first midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-29T22:00:00Z"
+      },
+      "expected": "2026-03-30"
+    },
+    {
+      "name": "the last midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-24T22:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the first evening back on winter time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-25T22:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the default pool",
+      "input": {
+        "op": "validatePool",
+        "pool": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "R",
+          "S",
+          "T",
+          "U",
+          "W",
+          "Z"
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "letters outside the default pool may be added",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Q", "V", "X", "Y", "A"]
+      },
+      "expected": true
+    },
+    {
+      "name": "Polish letters are not pool letters (they fold, OQ-95)",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Ż"]
+      },
+      "expected": false
+    },
+    {
+      "name": "lower case is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["a"]
+      },
+      "expected": false
+    }
+  ]
+}
