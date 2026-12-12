@@ -11,7 +11,9 @@ import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { nextEmptyIndex } from '@/lib/nextEmpty';
+import { CategoryDeck } from '@/screens/round/CategoryDeck';
 import { NextFieldButton } from '@/screens/round/NextFieldButton';
+import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 import { DEFAULT_GAME_LANGUAGE } from '@/countries';
 
@@ -83,8 +85,16 @@ export function TimedAnswerScreen({
   const finished = useRef(false);
   const inputs = useRef<(ComponentRef<typeof TextInput> | null)[]>([]);
   const focusedField = useRef<number | null>(null);
+  const cards = useSettings((st) => st.answerLayout === 'cards');
+  const [current, setCurrent] = useState(0);
   const focusField = (i: number | null) => {
-    if (i !== null) inputs.current[i]?.focus();
+    if (i === null) return;
+    if (cards) {
+      // One input stays mounted (BJ-463): rebinding it keeps the keyboard open.
+      focusedField.current = i;
+      setCurrent(i);
+      inputs.current[0]?.focus();
+    } else inputs.current[i]?.focus();
   };
   const warned = useRef(false);
 
@@ -122,8 +132,56 @@ export function TimedAnswerScreen({
   const low = left <= LOW_SECONDS;
   const fraction = seconds > 0 ? Math.min(1, left / seconds) : 0;
 
+  const renderField = (i: number, card: boolean) => {
+    const field = fields[i];
+    if (!field) return null;
+    const value = answers[i] ?? '';
+    const wrong = value.trim() !== '' && !startsWithLetter(value, letter, lang);
+    const last = i === fields.length - 1 && !card;
+    return (
+      <TextField
+        // In cards the one input keeps its identity while it moves between categories.
+        key={card ? 'card' : field.key}
+        label={card ? t('answering.deck.startsWith', { letter }) : field.label}
+        autoFocus={card}
+        accessibilityLabel={t('solo.fieldA11y', {
+          category: field.label,
+          index: i + 1,
+          total: fields.length,
+        })}
+        value={value}
+        onChangeText={(v) => setAnswer(i, v)}
+        maxLength={40}
+        error={
+          wrong && typedInOtherScript(value, lang)
+            ? t('answering.otherScript', { letter })
+            : wrong
+              ? t('solo.wrongLetter', { letter })
+              : null
+        }
+        returnKeyType={last ? 'done' : 'next'}
+        submitBehavior={card ? 'submit' : undefined}
+        ref={(el) => {
+          inputs.current[card ? 0 : i] = el;
+        }}
+        onFocus={() => {
+          focusedField.current = i;
+        }}
+        onSubmitEditing={() => {
+          if (!card) focusField(i + 1 < fields.length ? i + 1 : null);
+          else {
+            const next = nextEmptyIndex(answersRef.current, i);
+            if (next === null) inputs.current[0]?.blur();
+            else focusField(next);
+          }
+        }}
+      />
+    );
+  };
+
   return (
     <Screen
+      scroll={!cards}
       header={
         <TopBar
           title={title}
@@ -186,39 +244,18 @@ export function TimedAnswerScreen({
           />
         </View>
       </View>
-      {fields.map((field, i) => {
-        const value = answers[i] ?? '';
-        const wrong = value.trim() !== '' && !startsWithLetter(value, letter, lang);
-        return (
-          <TextField
-            key={field.key}
-            label={field.label}
-            accessibilityLabel={t('solo.fieldA11y', {
-              category: field.label,
-              index: i + 1,
-              total: fields.length,
-            })}
-            value={value}
-            onChangeText={(v) => setAnswer(i, v)}
-            maxLength={40}
-            error={
-              wrong && typedInOtherScript(value, lang)
-                ? t('answering.otherScript', { letter })
-                : wrong
-                  ? t('solo.wrongLetter', { letter })
-                  : null
-            }
-            returnKeyType={i === fields.length - 1 ? 'done' : 'next'}
-            ref={(el) => {
-              inputs.current[i] = el;
-            }}
-            onFocus={() => {
-              focusedField.current = i;
-            }}
-            onSubmitEditing={() => focusField(i + 1 < fields.length ? i + 1 : null)}
-          />
-        );
-      })}
+      {cards ? (
+        <CategoryDeck
+          labels={fields.map((f) => f.label)}
+          filled={answers.map((a) => a.trim() !== '')}
+          current={current}
+          onSelect={focusField}
+        >
+          {renderField(current, true)}
+        </CategoryDeck>
+      ) : (
+        fields.map((_, i) => renderField(i, false))
+      )}
     </Screen>
   );
 }

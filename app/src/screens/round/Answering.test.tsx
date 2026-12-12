@@ -7,6 +7,7 @@ import { useToasts } from '@/components/Toast';
 import { useAnswers } from '@/stores/answers';
 import { useConnectivity } from '@/stores/connectivity';
 import { useRoom } from '@/stores/room';
+import { useSettings } from '@/stores/settings';
 import { lightColors } from '@/theme/tokens';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -272,5 +273,55 @@ describe('useAnswers', () => {
     expect(screen.getByTestId('diacritics-hint')).toBeOnTheScreen();
     await show();
     expect(screen.queryByTestId('diacritics-hint')).toBeNull();
+  });
+});
+
+describe('Answering in the cards layout (BJ-463)', () => {
+  beforeEach(() => useSettings.setState({ answerLayout: 'cards' }));
+
+  const input = () => screen.getByLabelText(/, svar \d av 4$/);
+
+  it('shows one category at a time with one focused input and the side menu', async () => {
+    await show();
+    expect(screen.getAllByLabelText(/, svar \d av 4$/)).toHaveLength(1);
+    expect(input().props.accessibilityLabel).toBe('Stad, svar 1 av 4');
+    expect(input().props.autoFocus).toBe(true);
+    expect(input().props.returnKeyType).toBe('next');
+    expect(screen.getByTestId('deck-current')).toHaveTextContent('Stad');
+    expect(screen.getByText('Börjar på Ö', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByTestId('deck-item-3')).toHaveTextContent('○ Glass');
+  });
+
+  it('typing ticks the category; "Nästa" goes to the next empty one, then closes the keyboard', async () => {
+    const focus = jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    const blur = jest.spyOn(TextInput.prototype, 'blur').mockImplementation(() => undefined);
+    blur.mockClear();
+    await show();
+    await fireEvent.press(screen.getByTestId('deck-item-1'));
+    expect(input().props.accessibilityLabel).toBe('Land, svar 2 av 4');
+    await fireEvent.changeText(input(), 'Oman');
+    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('✓ Land');
+    await fireEvent(input(), 'submitEditing');
+    expect(input().props.accessibilityLabel).toBe('Djur, svar 3 av 4');
+    expect(focus).toHaveBeenCalled();
+    for (const word of ['Orm', 'Oreo', 'Oslo']) {
+      await fireEvent.changeText(input(), word);
+      await fireEvent(input(), 'submitEditing');
+    }
+    expect(useAnswers.getState().answers).toEqual(['Oslo', 'Oman', 'Orm', 'Oreo']);
+    expect(blur).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('4/4 ifyllda')).toBeOnTheScreen();
+  });
+
+  it('a swipe up moves to the next category and "Nästa fält" to the next empty one', async () => {
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    await show();
+    const card = screen.getByTestId('deck-card');
+    await fireEvent(card, 'touchStart', { nativeEvent: { pageX: 0, pageY: 400 } });
+    await fireEvent(card, 'touchEnd', { nativeEvent: { pageX: 0, pageY: 300 } });
+    expect(input().props.accessibilityLabel).toBe('Land, svar 2 av 4');
+    await fireEvent.changeText(input(), 'Oman');
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa fält' }));
+    expect(input().props.accessibilityLabel).toBe('Djur, svar 3 av 4');
   });
 });

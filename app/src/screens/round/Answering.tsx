@@ -1,6 +1,14 @@
 import { canPressStop } from '@bokstavsjakt/game-core';
 import type { RoomSnapshot } from '@bokstavsjakt/protocol';
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef,
+  type ReactNode,
+} from 'react';
 import { View, type TextInput } from 'react-native';
 
 import { ApiError } from '@/api/errors';
@@ -17,9 +25,11 @@ import { nextEmptyIndex } from '@/lib/nextEmpty';
 import { filledCount, useAnswers } from '@/stores/answers';
 import { useConnectivity } from '@/stores/connectivity';
 import { useRoom } from '@/stores/room';
+import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
 import { AnswerField } from './AnswerField';
+import { CategoryDeck } from './CategoryDeck';
 import { NextFieldButton } from './NextFieldButton';
 import { GameHeader } from './GameHeader';
 
@@ -77,10 +87,37 @@ export function Answering({
   const onFocusField = useCallback((i: number) => {
     focusedField.current = i;
   }, []);
+  const cards = useSettings((s) => s.answerLayout === 'cards');
+  // The card in view, per round: a new round starts at its first category.
+  const [card, setCard] = useState({ roundId, index: 0 });
+  const current = card.roundId === roundId ? card.index : 0;
+  const cardInput = useRef<Input | null>(null);
+  const setCardInput = useCallback((el: Input | null) => {
+    cardInput.current = el;
+  }, []);
+  const selectCard = useCallback(
+    (i: number) => {
+      focusedField.current = i;
+      setCard({ roundId, index: i });
+      cardInput.current?.focus();
+    },
+    [roundId],
+  );
+  // Cards (BJ-463): "Nästa" goes to the next empty category; when all are filled, the keyboard closes.
+  const onCardNext = useCallback(
+    (i: number) => {
+      const next = nextEmptyIndex(useAnswers.getState().answers, i);
+      if (next === null) cardInput.current?.blur();
+      else selectCard(next);
+    },
+    [selectCard],
+  );
   const onNextField = useCallback(() => {
     const i = nextEmptyIndex(useAnswers.getState().answers, focusedField.current);
-    if (i !== null) inputs.current[i]?.focus();
-  }, []);
+    if (i === null) return;
+    if (cards) selectCard(i);
+    else inputs.current[i]?.focus();
+  }, [cards, selectCard]);
   const refs = useMemo(
     () =>
       Array.from({ length: total }, (_, i) => (el: Input | null) => {
@@ -94,6 +131,7 @@ export function Answering({
 
   return (
     <Screen
+      scroll={!cards}
       header={
         <>
           <GameHeader
@@ -127,21 +165,58 @@ export function Answering({
         />
       }
     >
-      {categories.map((category, i) => (
-        <AnswerField
-          key={`${roundId}-${i}`}
-          index={i}
-          total={total}
-          category={category.name}
-          letter={round?.letter ?? ''}
-          lang={lang}
-          editable={canEdit}
-          inputRef={refs[i] ?? null}
-          onNext={onNext}
-          onFocusField={onFocusField}
-        />
-      ))}
+      {cards ? (
+        <RoomDeck labels={categories.map((c) => c.name)} current={current} onSelect={selectCard}>
+          {total > 0 ? (
+            <AnswerField
+              card
+              index={current}
+              total={total}
+              category={categories[current]?.name ?? ''}
+              letter={round?.letter ?? ''}
+              lang={lang}
+              editable={canEdit}
+              inputRef={setCardInput}
+              onNext={onCardNext}
+              onFocusField={onFocusField}
+            />
+          ) : null}
+        </RoomDeck>
+      ) : (
+        categories.map((category, i) => (
+          <AnswerField
+            key={`${roundId}-${i}`}
+            index={i}
+            total={total}
+            category={category.name}
+            letter={round?.letter ?? ''}
+            lang={lang}
+            editable={canEdit}
+            inputRef={refs[i] ?? null}
+            onNext={onNext}
+            onFocusField={onFocusField}
+          />
+        ))
+      )}
     </Screen>
+  );
+}
+
+interface RoomDeckProps {
+  labels: string[];
+  current: number;
+  onSelect: (index: number) => void;
+  children: ReactNode;
+}
+
+/** The deck with ticks from the answer store; re-renders when a field turns filled or empty. */
+function RoomDeck({ labels, current, onSelect, children }: RoomDeckProps) {
+  const flags = useAnswers((s) => s.answers.map((a) => (a.trim() === '' ? '0' : '1')).join(''));
+  const filled = labels.map((_, i) => flags[i] === '1');
+  return (
+    <CategoryDeck labels={labels} filled={filled} current={current} onSelect={onSelect}>
+      {children}
+    </CategoryDeck>
   );
 }
 

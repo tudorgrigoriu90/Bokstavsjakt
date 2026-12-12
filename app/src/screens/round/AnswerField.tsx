@@ -27,6 +27,11 @@ export interface AnswerFieldProps {
   onNext: (index: number) => void;
   /** Tells the screen which field has the focus ("Nästa fält", BJ-451). */
   onFocusField?: (index: number) => void;
+  /**
+   * The cards layout (BJ-463): the category is shown above the card, so the field's visible label
+   * names the letter; the keyboard stays open on "Nästa" and the field takes the focus at once.
+   */
+  card?: boolean;
 }
 
 /**
@@ -47,17 +52,19 @@ export const AnswerField = memo(function AnswerField({
   inputRef,
   onNext,
   onFocusField,
+  card = false,
 }: AnswerFieldProps) {
   const t = useT();
   const value = useAnswers((s) => s.answers[index] ?? '');
   const setAnswer = useAnswers((s) => s.setAnswer);
   const wrong = value.trim() !== '' && !startsWithLetter(value, letter, lang);
-  const last = index === total - 1;
+  const last = index === total - 1 && !card;
   return (
     <TextField
       ref={inputRef}
       testID={`answer-${index}`}
-      label={category}
+      label={card ? t('answering.deck.startsWith', { letter }) : category}
+      autoFocus={card}
       accessibilityLabel={t('a11y.answering.field', { category, index: index + 1, total })}
       value={value}
       onChangeText={(v) => setAnswer(index, v)}

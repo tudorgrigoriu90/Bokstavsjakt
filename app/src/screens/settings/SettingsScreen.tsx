@@ -14,6 +14,7 @@ import { disableInvitePush, enableInvitePush } from '@/notifications/invitePush'
 import { requestNotificationPermission } from '@/notifications/reminders';
 import {
   useSettings,
+  type AnswerLayout,
   type ChatDefault,
   type GameLanguage,
   type Language,
@@ -217,6 +218,18 @@ export function SettingsScreen({
           { value: 'dark', label: t('settings.themeDark') },
         ]}
       />
+      <SegmentedControl<AnswerLayout>
+        label={t('settings.answerLayout')}
+        value={s.answerLayout}
+        onChange={(answerLayout) => s.update({ answerLayout })}
+        options={[
+          { value: 'list', label: t('settings.answerLayoutList') },
+          { value: 'cards', label: t('settings.answerLayoutCards') },
+        ]}
+      />
+      <Text variant="caption" color="textMuted">
+        {t('settings.answerLayoutHelp')}
+      </Text>
       <SegmentedControl<ChatDefault>
         label={t('settings.chatDefault')}
         value={chatValue}

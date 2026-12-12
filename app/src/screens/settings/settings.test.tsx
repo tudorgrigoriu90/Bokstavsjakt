@@ -83,6 +83,14 @@ describe('SettingsScreen', () => {
     expect(useSettings.getState().theme).toBe('system');
   });
 
+  it('chooses the answer layout, list by default (BJ-463)', async () => {
+    await renderSettings().done;
+    expect(screen.getByRole('radio', { name: 'Lista' })).toBeChecked();
+    expect(screen.getByText('Kort: en kategori i taget – svep upp eller ned.')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Kort' }));
+    expect(useSettings.getState().answerLayout).toBe('cards');
+  });
+
   it('shows the support address with a mailto link (BJ-235)', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await renderSettings().done;

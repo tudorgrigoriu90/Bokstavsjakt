@@ -44,6 +44,9 @@ function gameLanguageOf(value: string | undefined, fallback: GameLanguage): Game
 /** Default chat mode for rooms this player creates (docs/API.md `ChatMode`). */
 export type ChatDefault = 'off' | 'phrases' | 'free';
 
+/** How a round's answers are laid out (BJ-463): every field in a list, or one category per card. */
+export type AnswerLayout = 'list' | 'cards';
+
 /** The player's preferences (FR-110). Synced to `profiles.settings` (see `settingsSync.ts`). */
 export interface SettingsData {
   theme: ThemePreference;
@@ -79,6 +82,8 @@ export interface SettingsData {
    * never synced to the server copy.
    */
   unusedAppHintDismissed: boolean;
+  /** The answer layout (BJ-463); device-local, never synced to the server copy. */
+  answerLayout: AnswerLayout;
   /**
    * A local change not yet uploaded to the server copy (BJ-384): it wins over the server copy at
    * the next start, so a withdrawn consent is never undone by a failed upload.
@@ -116,6 +121,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   friendsLeaderboard: false,
   invitePush: false,
   unusedAppHintDismissed: false,
+  answerLayout: 'list',
   unsyncedChanges: false,
 };
 

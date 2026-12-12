@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { TextInput } from 'react-native';
 
+import { useSettings } from '@/stores/settings';
+
 import { resetStores } from '../../../test/utils';
 import { TimedAnswerScreen } from './TimedAnswerScreen';
 
@@ -51,5 +53,45 @@ describe('TimedAnswerScreen "Nästa fält" (BJ-451)', () => {
     await fireEvent.changeText(screen.getByLabelText(/^Stad/u), 'Sala');
     await fireEvent.changeText(screen.getByLabelText(/^Land/u), 'Spanien');
     expect(next()).toBeDisabled();
+  });
+});
+
+describe('TimedAnswerScreen in the cards layout (BJ-463)', () => {
+  it('shows one category at a time; "Nästa" walks the empty ones and Klar sends everything', async () => {
+    useSettings.setState({ answerLayout: 'cards' });
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    const blur = jest.spyOn(TextInput.prototype, 'blur').mockImplementation(() => undefined);
+    blur.mockClear();
+    const onFinish = jest.fn();
+    await render(
+      <TimedAnswerScreen
+        title="Solo"
+        finishLabel="Klar"
+        letter="S"
+        fields={fields}
+        seconds={60}
+        initialAnswers={['', 'Säl', '']}
+        onFinish={onFinish}
+        onQuit={jest.fn()}
+        now={() => 0}
+      />,
+    );
+    const input = () => screen.getByLabelText(/, svar \d av 3$/u);
+    expect(screen.getAllByLabelText(/, svar \d av 3$/u)).toHaveLength(1);
+    expect(input().props.accessibilityLabel).toMatch(/^Stad/u);
+    expect(input().props.autoFocus).toBe(true);
+    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('✓ Djur');
+    await fireEvent.changeText(input(), 'Sala');
+    await fireEvent(input(), 'submitEditing');
+    expect(input().props.accessibilityLabel).toMatch(/^Land/u);
+    await fireEvent.press(screen.getByTestId('deck-item-0'));
+    expect(input().props.value).toBe('Sala');
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa fält' }));
+    expect(input().props.accessibilityLabel).toMatch(/^Land/u);
+    await fireEvent.changeText(input(), 'Spanien');
+    await fireEvent(input(), 'submitEditing');
+    expect(blur).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+    expect(onFinish).toHaveBeenCalledWith(['Sala', 'Säl', 'Spanien']);
   });
 });
