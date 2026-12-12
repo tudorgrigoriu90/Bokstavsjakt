@@ -3778,7 +3778,7 @@
 ### BJ-434 · Greek rooms in the core rules
 
 - **Type:** Story · **Priority:** Medium · **Phase:** Later · **Estimate:** 3 SP
-- **Status:** TODO
+- **Status:** DONE
 - **Depends on:** BJ-425
 - **Requirements:** FR-161, FR-162
 - **Labels:** i18n, protocol · **Track:** CORE+DB

@@ -7,6 +7,7 @@ import {
   MAX_ANSWER_LENGTH,
   sanitizeAnswer,
   startsWithLetter,
+  typedInOtherScript,
 } from '../src';
 
 describe('first-letter vectors', () => {
@@ -58,5 +59,32 @@ describe('answer length', () => {
 
   it('a sanitised answer always has a valid length', () => {
     expect(isAnswerLengthValid(sanitizeAnswer('x'.repeat(100)))).toBe(true);
+  });
+});
+
+describe('typedInOtherScript (BJ-434: the keyboard hint)', () => {
+  it('is true when a Greek room gets an answer typed on a Latin keyboard', () => {
+    expect(typedInOtherScript('Athina', 'el')).toBe(true);
+    // A Latin capital A looks like the Greek Α; the rest of the word is Greek.
+    expect(typedInOtherScript('Aθήνα', 'el')).toBe(true);
+    expect(typedInOtherScript('Η Athina', 'el')).toBe(true);
+  });
+
+  it('is true when a Latin room gets Greek letters', () => {
+    expect(typedInOtherScript('Αθήνα', 'sv')).toBe(true);
+  });
+
+  it('is false for an answer in the alphabet of the room, empty or starting with a digit', () => {
+    expect(typedInOtherScript('Αθήνα', 'el')).toBe(false);
+    expect(typedInOtherScript('Άρτα', 'el')).toBe(false);
+    expect(typedInOtherScript('Ålidhem', 'sv')).toBe(false);
+    expect(typedInOtherScript('Ștefan', 'ro')).toBe(false);
+    expect(typedInOtherScript('  ', 'el')).toBe(false);
+    expect(typedInOtherScript('7 Up', 'el')).toBe(false);
+  });
+
+  it('is false for a script it does not know (no hint rather than a wrong one)', () => {
+    expect(typedInOtherScript('東京', 'el')).toBe(false);
+    expect(typedInOtherScript('Москва', 'sv')).toBe(true);
   });
 });

@@ -34,6 +34,7 @@ export {
   MAX_ANSWER_LENGTH,
   sanitizeAnswer,
   startsWithLetter,
+  typedInOtherScript,
 } from './answer';
 export type { AutoInvalidReason } from './answer';
 export { createCryptoRng, createSeededRng, drawLetter } from './letterDraw';

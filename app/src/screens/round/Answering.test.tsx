@@ -86,6 +86,15 @@ describe('Answering (BJ-174)', () => {
     expect(screen.getByText('2/4 ifyllda')).toBeOnTheScreen();
   });
 
+  it('asks for another keyboard when the answer is in another alphabet (BJ-434)', async () => {
+    await show();
+    await type(1, 'Όρεμπρο');
+    expect(
+      screen.getByText(/Ett annat alfabet: byt tangentbord för att skriva Ö/),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText(/Börjar inte på/)).toBeNull();
+  });
+
   it('shows the counter from 35 characters', async () => {
     await show();
     await type(1, 'Ö'.repeat(35));

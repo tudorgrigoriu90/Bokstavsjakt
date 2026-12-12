@@ -80,6 +80,7 @@ export const en: Dictionary = {
     firstDone: 'First done: whoever presses STOP first stops the round for everyone.',
     timeOnly: 'The round ends when time runs out.',
     wrongLetter: "Doesn't start with {letter}",
+    otherScript: 'Another alphabet: switch your keyboard to type {letter}',
     next: 'Next',
     offline: 'No connection – your answers are saved on your phone.',
     sentOnLeave: 'You left the app, so your answers were sent in.',

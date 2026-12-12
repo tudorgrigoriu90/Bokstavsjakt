@@ -87,6 +87,7 @@ export const sv = {
     firstDone: 'Först klar: den som trycker STOPP först stoppar rundan för alla.',
     timeOnly: 'Omgången slutar när tiden är ute.',
     wrongLetter: 'Börjar inte på {letter}',
+    otherScript: 'Ett annat alfabet: byt tangentbord för att skriva {letter}',
     next: 'Nästa',
     offline: 'Ingen anslutning – dina svar sparas på telefonen.',
     sentOnLeave: 'Du lämnade appen, så dina svar skickades in.',

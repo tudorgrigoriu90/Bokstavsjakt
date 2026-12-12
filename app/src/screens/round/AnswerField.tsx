@@ -1,4 +1,9 @@
-import { MAX_ANSWER_LENGTH, startsWithLetter, type RoomLanguage } from '@bokstavsjakt/game-core';
+import {
+  MAX_ANSWER_LENGTH,
+  startsWithLetter,
+  typedInOtherScript,
+  type RoomLanguage,
+} from '@bokstavsjakt/game-core';
 import { memo, type ComponentRef, type Ref } from 'react';
 import type { TextInput } from 'react-native';
 
@@ -26,7 +31,9 @@ export interface AnswerFieldProps {
  * One answer input. Subscribes to its own answer only, so typing re-renders this field and not
  * the other 14 (NFR-PERF-3). The value is stored exactly as typed: no trimming, case changes or
  * autocorrect, so IME composition and å/ä/ö are never interrupted (NFR-COMP-3). A wrong first
- * letter is a soft warning only (FR-031); the server decides.
+ * letter is a soft warning only (FR-031); the server decides. An answer typed in another alphabet
+ * (a Latin keyboard in a Greek room, where Latin A and Greek Α look alike) asks for the other
+ * keyboard instead (BJ-434, OQ-230).
  */
 export const AnswerField = memo(function AnswerField({
   index,
@@ -53,7 +60,13 @@ export const AnswerField = memo(function AnswerField({
       onChangeText={(v) => setAnswer(index, v)}
       maxLength={MAX_ANSWER_LENGTH}
       showCounter={value.length >= COUNTER_FROM}
-      error={wrong ? t('answering.wrongLetter', { letter }) : null}
+      error={
+        wrong && typedInOtherScript(value, lang)
+          ? t('answering.otherScript', { letter })
+          : wrong
+            ? t('answering.wrongLetter', { letter })
+            : null
+      }
       editable={editable}
       autoCorrect={false}
       spellCheck={false}

@@ -1,0 +1,677 @@
+{
+  "description": "Greece (BJ-434): the 24 letters of the modern Greek alphabet, a default pool without Ξ, Ψ, Ω and Υ (research dossier, coordinator decision 3), tonos, dialytika, polytonic marks and final sigma folded by table, articles skipped for the first letter (firstLetterArticle \"next\"), Europe/Athens. Runs against game-core (test/countries.test.ts) and SQL (supabase/tests/countries.test.ts).",
+  "language": "el",
+  "alphabet": [
+    "Α",
+    "Β",
+    "Γ",
+    "Δ",
+    "Ε",
+    "Ζ",
+    "Η",
+    "Θ",
+    "Ι",
+    "Κ",
+    "Λ",
+    "Μ",
+    "Ν",
+    "Ξ",
+    "Ο",
+    "Π",
+    "Ρ",
+    "Σ",
+    "Τ",
+    "Υ",
+    "Φ",
+    "Χ",
+    "Ψ",
+    "Ω"
+  ],
+  "defaultPool": [
+    "Α",
+    "Β",
+    "Γ",
+    "Δ",
+    "Ε",
+    "Ζ",
+    "Η",
+    "Θ",
+    "Ι",
+    "Κ",
+    "Λ",
+    "Μ",
+    "Ν",
+    "Ο",
+    "Π",
+    "Ρ",
+    "Σ",
+    "Τ",
+    "Φ",
+    "Χ"
+  ],
+  "cases": [
+    {
+      "name": "tonos folds to the base vowel (ή)",
+      "input": {
+        "op": "normalize",
+        "text": "Αθήνα"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "upper case without tonos gives the same form",
+      "input": {
+        "op": "normalize",
+        "text": "ΑΘΗΝΑ"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "ά at the start",
+      "input": {
+        "op": "normalize",
+        "text": "Άρτα"
+      },
+      "expected": "αρτα"
+    },
+    {
+      "name": "έ",
+      "input": {
+        "op": "normalize",
+        "text": "Έβρος"
+      },
+      "expected": "εβροσ"
+    },
+    {
+      "name": "ί",
+      "input": {
+        "op": "normalize",
+        "text": "Ίος"
+      },
+      "expected": "ιοσ"
+    },
+    {
+      "name": "ό",
+      "input": {
+        "op": "normalize",
+        "text": "Όλυμπος"
+      },
+      "expected": "ολυμποσ"
+    },
+    {
+      "name": "ύ",
+      "input": {
+        "op": "normalize",
+        "text": "Ύδρα"
+      },
+      "expected": "υδρα"
+    },
+    {
+      "name": "ώ",
+      "input": {
+        "op": "normalize",
+        "text": "Ώρα"
+      },
+      "expected": "ωρα"
+    },
+    {
+      "name": "ή at the start",
+      "input": {
+        "op": "normalize",
+        "text": "Ήπειρος"
+      },
+      "expected": "ηπειροσ"
+    },
+    {
+      "name": "upper case: the final sigma (JavaScript and ICU write ς) folds to σ",
+      "input": {
+        "op": "normalize",
+        "text": "ΟΔΟΣ"
+      },
+      "expected": "οδοσ"
+    },
+    {
+      "name": "lower case: final ς equals σ",
+      "input": {
+        "op": "normalize",
+        "text": "Οδός"
+      },
+      "expected": "οδοσ"
+    },
+    {
+      "name": "a player who types σ at the end gets the same form",
+      "input": {
+        "op": "normalize",
+        "text": "οδοσ"
+      },
+      "expected": "οδοσ"
+    },
+    {
+      "name": "dialytika (ϊ) in upper case",
+      "input": {
+        "op": "normalize",
+        "text": "ΡΟΛΟΪ"
+      },
+      "expected": "ρολοι"
+    },
+    {
+      "name": "dialytika (ϊ) in lower case",
+      "input": {
+        "op": "normalize",
+        "text": "ρολόι"
+      },
+      "expected": "ρολοι"
+    },
+    {
+      "name": "dialytika in an upper-case word (Μάιος)",
+      "input": {
+        "op": "normalize",
+        "text": "ΜΑΪΟΣ"
+      },
+      "expected": "μαιοσ"
+    },
+    {
+      "name": "dialytika with tonos (ΐ)",
+      "input": {
+        "op": "normalize",
+        "text": "ταΐζω"
+      },
+      "expected": "ταιζω"
+    },
+    {
+      "name": "dialytika (ϋ)",
+      "input": {
+        "op": "normalize",
+        "text": "προϋπόθεση"
+      },
+      "expected": "προυποθεση"
+    },
+    {
+      "name": "dialytika with tonos (ΰ)",
+      "input": {
+        "op": "normalize",
+        "text": "ΰλη"
+      },
+      "expected": "υλη"
+    },
+    {
+      "name": "upper-case dialytika (Ϋ)",
+      "input": {
+        "op": "normalize",
+        "text": "ΑΫΠΝΙΑ"
+      },
+      "expected": "αυπνια"
+    },
+    {
+      "name": "a decomposed tonos is composed first (NFC), then folded",
+      "input": {
+        "op": "normalize",
+        "text": "Αθήνα"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "a decomposed dialytika and tonos are composed first",
+      "input": {
+        "op": "normalize",
+        "text": "ταΐζω"
+      },
+      "expected": "ταιζω"
+    },
+    {
+      "name": "polytonic letters fold to the base letter",
+      "input": {
+        "op": "normalize",
+        "text": "Ἀθῆναι"
+      },
+      "expected": "αθηναι"
+    },
+    {
+      "name": "polytonic capital with iota subscript",
+      "input": {
+        "op": "normalize",
+        "text": "ᾼδης"
+      },
+      "expected": "αδησ"
+    },
+    {
+      "name": "the micro sign from pasted official text is μ",
+      "input": {
+        "op": "normalize",
+        "text": "µέλι"
+      },
+      "expected": "μελι"
+    },
+    {
+      "name": "the lunate sigma is σ",
+      "input": {
+        "op": "normalize",
+        "text": "ϲοφία"
+      },
+      "expected": "σοφια"
+    },
+    {
+      "name": "the definite article (η) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Η Αθήνα"
+      },
+      "expected": "αθηνα"
+    },
+    {
+      "name": "the definite article (ο) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Ο Πειραιάς"
+      },
+      "expected": "πειραιασ"
+    },
+    {
+      "name": "the neuter article (το) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "το ψάρι"
+      },
+      "expected": "ψαρι"
+    },
+    {
+      "name": "the plural article (οι) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Οι Παξοί"
+      },
+      "expected": "παξοι"
+    },
+    {
+      "name": "the neuter plural article (τα) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Τα Χανιά"
+      },
+      "expected": "χανια"
+    },
+    {
+      "name": "the indefinite article (ένας) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Ένας σκύλος"
+      },
+      "expected": "σκυλοσ"
+    },
+    {
+      "name": "the indefinite article (μία) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "Μία γάτα"
+      },
+      "expected": "γατα"
+    },
+    {
+      "name": "the indefinite article (ένα) is removed",
+      "input": {
+        "op": "normalize",
+        "text": "ένα μήλο"
+      },
+      "expected": "μηλο"
+    },
+    {
+      "name": "an article alone stays",
+      "input": {
+        "op": "normalize",
+        "text": "Η"
+      },
+      "expected": "η"
+    },
+    {
+      "name": "a name that starts like an article is no article",
+      "input": {
+        "op": "normalize",
+        "text": "Ηλίας"
+      },
+      "expected": "ηλιασ"
+    },
+    {
+      "name": "an oblique form is no article",
+      "input": {
+        "op": "normalize",
+        "text": "Της Αγάπης"
+      },
+      "expected": "τησ αγαπησ"
+    },
+    {
+      "name": "punctuation at both ends is stripped",
+      "input": {
+        "op": "normalize",
+        "text": "«Πάτρα»!"
+      },
+      "expected": "πατρα"
+    },
+    {
+      "name": "whitespace collapses",
+      "input": {
+        "op": "normalize",
+        "text": "  Νέα   Σμύρνη "
+      },
+      "expected": "νεα σμυρνη"
+    },
+    {
+      "name": "Latin letters pass through unchanged (no repair, OQ-230)",
+      "input": {
+        "op": "normalize",
+        "text": "Paris"
+      },
+      "expected": "paris"
+    },
+    {
+      "name": "a Latin A typed before Greek letters stays Latin (OQ-230)",
+      "input": {
+        "op": "normalize",
+        "text": "Aθήνα"
+      },
+      "expected": "aθηνα"
+    },
+    {
+      "name": "a word with tonos starts with its base letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Άρτα",
+        "letter": "Α"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ω is a letter outside the default pool",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ωρωπός",
+        "letter": "Ω"
+      },
+      "expected": true
+    },
+    {
+      "name": "Υ with tonos",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ύδρα",
+        "letter": "Υ"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ξ is still a letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ξάνθη",
+        "letter": "Ξ"
+      },
+      "expected": true
+    },
+    {
+      "name": "Ψ is still a letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ψαρά",
+        "letter": "Ψ"
+      },
+      "expected": true
+    },
+    {
+      "name": "sigma, letter in upper case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Σάμος",
+        "letter": "Σ"
+      },
+      "expected": true
+    },
+    {
+      "name": "sigma, letter in lower case",
+      "input": {
+        "op": "firstLetter",
+        "answer": "σάμος",
+        "letter": "σ"
+      },
+      "expected": true
+    },
+    {
+      "name": "Η starts a name",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ηλίας",
+        "letter": "Η"
+      },
+      "expected": true
+    },
+    {
+      "name": "the word after the article counts (η Αθήνα for Α)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Η Αθήνα",
+        "letter": "Α"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article's letter does not count (η Αθήνα is not Η)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Η Αθήνα",
+        "letter": "Η"
+      },
+      "expected": false
+    },
+    {
+      "name": "the word after ο counts",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ο Πειραιάς",
+        "letter": "Π"
+      },
+      "expected": true
+    },
+    {
+      "name": "ο does not count",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ο Πειραιάς",
+        "letter": "Ο"
+      },
+      "expected": false
+    },
+    {
+      "name": "the word after ένας counts",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ένας σκύλος",
+        "letter": "Σ"
+      },
+      "expected": true
+    },
+    {
+      "name": "ένας does not count",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Ένας σκύλος",
+        "letter": "Ε"
+      },
+      "expected": false
+    },
+    {
+      "name": "Latin A is not Greek Α (keyboard hint instead, OQ-230)",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Aθήνα",
+        "letter": "Α"
+      },
+      "expected": false
+    },
+    {
+      "name": "Greek Α is not Latin A",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Αθήνα",
+        "letter": "A"
+      },
+      "expected": false
+    },
+    {
+      "name": "another letter",
+      "input": {
+        "op": "firstLetter",
+        "answer": "Αθήνα",
+        "letter": "Β"
+      },
+      "expected": false
+    },
+    {
+      "name": "case and tonos do not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "ΑΘΗΝΑ",
+        "b": "Αθήνα"
+      },
+      "expected": true
+    },
+    {
+      "name": "final sigma does not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Βόλος",
+        "b": "βολοσ"
+      },
+      "expected": true
+    },
+    {
+      "name": "polytonic and monotonic spelling are the same answer",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Ἀθῆναι",
+        "b": "Αθήναι"
+      },
+      "expected": true
+    },
+    {
+      "name": "the article does not matter",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Η Κρήτη",
+        "b": "Κρήτη"
+      },
+      "expected": true
+    },
+    {
+      "name": "one swapped pair in a long word is a typo",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Θεσσαλονίκη",
+        "b": "Θεσσαλονκίη"
+      },
+      "expected": true
+    },
+    {
+      "name": "different places",
+      "input": {
+        "op": "sameAnswer",
+        "a": "Κως",
+        "b": "Κάσος"
+      },
+      "expected": false
+    },
+    {
+      "name": "winter: 23:59:59 local is still the same day",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T21:59:59Z"
+      },
+      "expected": "2026-01-15"
+    },
+    {
+      "name": "winter: midnight local is UTC 22:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-01-15T22:00:00Z"
+      },
+      "expected": "2026-01-16"
+    },
+    {
+      "name": "summer: 23:59:59 local is UTC 20:59:59",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T20:59:59Z"
+      },
+      "expected": "2026-06-30"
+    },
+    {
+      "name": "summer: midnight local is UTC 21:00",
+      "input": {
+        "op": "localDate",
+        "at": "2026-06-30T21:00:00Z"
+      },
+      "expected": "2026-07-01"
+    },
+    {
+      "name": "the night before summer time starts",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-28T21:59:59Z"
+      },
+      "expected": "2026-03-28"
+    },
+    {
+      "name": "the first midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-03-29T21:00:00Z"
+      },
+      "expected": "2026-03-30"
+    },
+    {
+      "name": "the last midnight on summer time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-24T21:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the first evening back on winter time",
+      "input": {
+        "op": "localDate",
+        "at": "2026-10-25T21:30:00Z"
+      },
+      "expected": "2026-10-25"
+    },
+    {
+      "name": "the four letters left out of the default pool may be added",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Ξ", "Ψ", "Ω", "Υ"]
+      },
+      "expected": true
+    },
+    {
+      "name": "Latin letters are not in the alphabet",
+      "input": {
+        "op": "validatePool",
+        "pool": ["A"]
+      },
+      "expected": false
+    },
+    {
+      "name": "lower case is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["α"]
+      },
+      "expected": false
+    },
+    {
+      "name": "a letter with tonos is not a pool letter",
+      "input": {
+        "op": "validatePool",
+        "pool": ["Ά"]
+      },
+      "expected": false
+    }
+  ]
+}

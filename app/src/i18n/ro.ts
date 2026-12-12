@@ -84,6 +84,7 @@ export const ro: Dictionary = {
     firstDone: 'Primul gata: cine apasă STOP primul oprește runda pentru toți.',
     timeOnly: 'Runda se termină când expiră timpul.',
     wrongLetter: 'Nu începe cu {letter}',
+    otherScript: 'Alt alfabet: schimbă tastatura ca să scrii {letter}',
     next: 'Mai departe',
     offline: 'Fără conexiune – răspunsurile tale sunt salvate pe telefon.',
     sentOnLeave: 'Ai ieșit din aplicație, așa că răspunsurile tale au fost trimise.',

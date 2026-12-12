@@ -73,6 +73,10 @@ describe('Öva själv', () => {
     await fireEvent.changeText(screen.getByLabelText('Stad, svar 1 av 3'), 'Kiruna');
     await fireEvent.changeText(screen.getByLabelText('Djur, svar 2 av 3'), 'Sork');
     expect(screen.getByText(/Börjar inte på K/)).toBeOnTheScreen();
+    await fireEvent.changeText(screen.getByLabelText('Djur, svar 2 av 3'), 'Κάστορας');
+    expect(
+      screen.getByText(/Ett annat alfabet: byt tangentbord för att skriva K/),
+    ).toBeOnTheScreen();
     await fireEvent.changeText(screen.getByLabelText('Djur, svar 2 av 3'), 'Kxqzv');
     expect(screen.getByText('2/3 ifyllda')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
