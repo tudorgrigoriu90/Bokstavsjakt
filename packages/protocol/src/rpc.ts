@@ -247,6 +247,10 @@ export const RPC = {
       categories: CategoryListSchema,
       played: z.boolean(),
       result: DailyResultSchema.optional(),
+      /** When today's attempt started, while it is not played (BJ-472). */
+      startedAt: TimestampSchema.optional(),
+      /** Seconds of that attempt left by the server's clock; 0 once its time ran out (BJ-472). */
+      secondsLeft: z.number().int().min(0).optional(),
     }),
   },
   submit_daily: {

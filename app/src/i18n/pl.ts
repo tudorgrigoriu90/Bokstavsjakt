@@ -706,6 +706,7 @@ export const pl: Dictionary = {
     intermediateSummary: '{letter} · {points} pkt · na razie miejsce {rank}',
     pendingSummary: '{letter} · poprawne: {valid} z {count}',
     timeUp: 'Czas minął, zanim dotarły twoje odpowiedzi. Spróbuj ponownie jutro.',
+    expired: 'Dzisiejsze wyzwanie zostało już rozpoczęte i czas minął. Wróć jutro po nową literę.',
     share: 'Udostępnij',
     shareTitle: 'Kubi · Wyzwanie dnia {date}',
     shareSummary: '{letter} · {points} pkt · miejsce {rank} z {players}',

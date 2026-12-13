@@ -696,6 +696,8 @@ export const sv = {
     intermediateSummary: '{letter} · {points} p · plats {rank} just nu',
     pendingSummary: '{letter} · {valid} av {count} giltiga',
     timeUp: 'Tiden tog slut innan svaren kom fram. Försök igen i morgon.',
+    expired:
+      'Du har redan börjat dagens utmaning och tiden tog slut. Kom tillbaka i morgon för en ny bokstav.',
     share: 'Dela',
     shareTitle: 'Kubi · Dagens utmaning {date}',
     shareSummary: '{letter} · {points} p · plats {rank} av {players}',

@@ -704,6 +704,7 @@ export const cs: Dictionary = {
     intermediateSummary: '{letter} · {points} b. · zatím {rank}. místo',
     pendingSummary: '{letter} · platné {valid} z {count}',
     timeUp: 'Čas vypršel dřív, než tvoje odpovědi dorazily. Zkus to zase zítra.',
+    expired: 'Dnešní výzvu už jsi začal(a) a čas vypršel. Vrať se zítra pro nové písmeno.',
     share: 'Sdílet',
     shareTitle: 'Kubi · Denní výzva {date}',
     shareSummary: '{letter} · {points} b. · {rank}. místo z {players}',

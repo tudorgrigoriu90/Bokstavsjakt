@@ -71,6 +71,36 @@ describe('daily challenge fairness (BJ-405)', () => {
     expect(frozen?.r).toMatchObject({ total: 4, rank: 1, final: true });
   });
 
+  it("tells the app when today's attempt started, so it resumes or says it is used (BJ-472)", async () => {
+    db.clock.set('2026-11-20T10:00:00Z');
+    const uid = await db.createUser();
+    const before = await db.rpc<{ startedAt?: string }>(uid, 'get_daily', {});
+    expect(before.startedAt).toBeUndefined();
+    const first = await db.rpc<{ startedAt?: string }>(uid, 'get_daily', { start: true });
+    expect(Date.parse(first.startedAt ?? '')).toBe(Date.parse('2026-11-20T10:00:00Z'));
+    db.clock.set('2026-11-20T10:00:30Z');
+    const running = await db.rpc<{ secondsLeft?: number }>(uid, 'get_daily', {});
+    expect(running.secondsLeft).toBe(60);
+    // A later Start keeps the first time: one attempt a day.
+    db.clock.set('2026-11-20T13:00:00Z');
+    const again = await db.rpc<{ startedAt?: string; secondsLeft?: number }>(uid, 'get_daily', {
+      start: true,
+    });
+    expect(Date.parse(again.startedAt ?? '')).toBe(Date.parse('2026-11-20T10:00:00Z'));
+    expect(again.secondsLeft).toBe(0);
+    const plain = await db.rpc<{ startedAt?: string }>(uid, 'get_daily', {});
+    expect(plain.startedAt).toBe(again.startedAt);
+    // Once played, the result is what counts.
+    db.clock.set('2026-11-21T10:00:00Z');
+    const other = await db.createUser();
+    const { date } = await start(other);
+    await submit(other, date);
+    const done = await db.rpc<{ startedAt?: string; played: boolean }>(other, 'get_daily', {});
+    expect(done.played).toBe(true);
+    expect(done.startedAt).toBeUndefined();
+    expect(done).not.toHaveProperty('secondsLeft');
+  });
+
   it('records the start only when asked, and only once', async () => {
     db.clock.set('2026-11-14T10:00:00Z');
     const uid = await db.createUser();

@@ -193,6 +193,60 @@ describe('DailyScreen', () => {
     expect(screen.getByText('0:30')).toBeOnTheScreen();
   });
 
+  it('an attempt started earlier and run out says so instead of offering Start (BJ-472)', async () => {
+    serve({
+      get_daily: () => ({ ...CHALLENGE, startedAt: '2026-12-01T08:00:00Z', secondsLeft: 0 }),
+    });
+    await renderDaily().done;
+    expect(
+      await screen.findByText(
+        'Du har redan börjat dagens utmaning och tiden tog slut. Kom tillbaka i morgon för en ny bokstav.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Starta' })).toBeNull();
+    expect(screen.getByLabelText('Bokstaven R')).toBeOnTheScreen();
+  });
+
+  it('an attempt started on another phone resumes with the time the server has left (BJ-472)', async () => {
+    serve({
+      get_daily: () => ({ ...CHALLENGE, startedAt: '2026-12-01T09:59:40Z', secondsLeft: 50 }),
+    });
+    await renderDaily().done;
+    expect(await screen.findByText('0:50')).toBeOnTheScreen();
+    expect(useDailyDraft.getState().draft).toMatchObject({ date: TODAY, deadline: NOW + 50_000 });
+  });
+
+  it('Start takes the time the server has left (BJ-472)', async () => {
+    serve({
+      get_daily: (p) => {
+        started.push(p);
+        return (p as { start?: boolean }).start
+          ? { ...CHALLENGE, startedAt: '2026-12-01T09:59:58Z', secondsLeft: 88 }
+          : CHALLENGE;
+      },
+    });
+    await renderDaily().done;
+    await fireEvent.press(await screen.findByRole('button', { name: 'Starta' }));
+    expect(await screen.findByText('1:28')).toBeOnTheScreen();
+  });
+
+  it('Start on a day already run out says so (BJ-472)', async () => {
+    serve({
+      get_daily: (p) =>
+        (p as { start?: boolean }).start
+          ? { ...CHALLENGE, startedAt: '2026-12-01T08:00:00Z', secondsLeft: 0 }
+          : CHALLENGE,
+    });
+    await renderDaily().done;
+    await fireEvent.press(await screen.findByRole('button', { name: 'Starta' }));
+    expect(
+      await screen.findByText(
+        'Du har redan börjat dagens utmaning och tiden tog slut. Kom tillbaka i morgon för en ny bokstav.',
+      ),
+    ).toBeOnTheScreen();
+    expect(useDailyDraft.getState().draft).toBeNull();
+  });
+
   it('a draft from another day is dropped', async () => {
     useDailyDraft.setState({
       draft: { date: '2026-11-30', answers: ['x'], idempotencyKey: 'k', deadline: NOW },

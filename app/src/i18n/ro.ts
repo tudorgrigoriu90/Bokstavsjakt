@@ -701,6 +701,8 @@ export const ro: Dictionary = {
     intermediateSummary: '{letter} · {points} p · locul {rank} deocamdată',
     pendingSummary: '{letter} · {valid} din {count} valide',
     timeUp: 'Timpul s-a terminat înainte să ajungă răspunsurile. Încearcă din nou mâine.',
+    expired:
+      'Ai început deja provocarea de azi și timpul s-a terminat. Revino mâine pentru o literă nouă.',
     share: 'Distribuie',
     shareTitle: 'Kubi · Provocarea zilei {date}',
     shareSummary: '{letter} · {points} p · locul {rank} din {players}',

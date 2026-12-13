@@ -705,6 +705,7 @@ export const hu: Dictionary = {
     intermediateSummary: '{letter} · {points} p · egyelőre {rank}. hely',
     pendingSummary: '{letter} · {count} válaszból {valid} érvényes',
     timeUp: 'Lejárt az idő, mielőtt a válaszaid megérkeztek. Próbáld újra holnap.',
+    expired: 'A mai kihívást már elkezdted, és lejárt az idő. Gyere vissza holnap egy új betűért.',
     share: 'Megosztás',
     shareTitle: 'Kubi · Napi kihívás, {date}',
     shareSummary: '{letter} · {points} p · {rank}/{players}. hely',

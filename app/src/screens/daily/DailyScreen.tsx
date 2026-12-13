@@ -33,6 +33,7 @@ type Phase =
   | { name: 'loading' }
   | { name: 'error'; code: ApiErrorCode }
   | { name: 'intro'; challenge: DailyChallenge }
+  | { name: 'expired'; challenge: DailyChallenge }
   | { name: 'play'; challenge: DailyChallenge; draft: DailyDraft; submitting: boolean }
   | { name: 'unsent'; challenge: DailyChallenge }
   | { name: 'results'; challenge: DailyChallenge; result: DailyResult; alreadyPlayed: boolean };
@@ -62,6 +63,29 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
     [lang],
   );
 
+  /**
+   * Plays an attempt the server has started, with the seconds it has left by its own clock, so a
+   * phone clock that is off does not matter; none left means today's attempt is used (BJ-472).
+   */
+  const playOn = useCallback(
+    (challenge: DailyChallenge, secondsLeft: number) => {
+      if (secondsLeft <= 0) {
+        setPhase({ name: 'expired', challenge });
+        return;
+      }
+      const draft = useDailyDraft
+        .getState()
+        .start(
+          challenge.date,
+          challenge.categories.length,
+          now() - (DAILY_SECONDS - secondsLeft) * 1000,
+          lang,
+        );
+      setPhase({ name: 'play', challenge, draft, submitting: false });
+    },
+    [lang, now],
+  );
+
   const load = useCallback(() => {
     getDaily(lang).then(
       (challenge) => {
@@ -81,13 +105,16 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
         }
         if (draft && mine) {
           setPhase({ name: 'play', challenge, draft, submitting: false });
+        } else if (challenge.secondsLeft !== undefined) {
+          // Started before, here or on another phone (BJ-472): resume it or say it is used.
+          playOn(challenge, challenge.secondsLeft);
         } else {
           setPhase({ name: 'intro', challenge });
         }
       },
       (err: unknown) => setPhase({ name: 'error', code: toApiError(err).code }),
     );
-  }, [showResult, lang]);
+  }, [showResult, playOn, lang]);
   useEffect(load, [load]);
 
   const reload = () => {
@@ -97,17 +124,15 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
 
   /** Start: the server records when the 90 s began (BJ-405), then the local clock runs. */
   const begin = async (challenge: DailyChallenge) => {
+    let started: DailyChallenge;
     try {
-      await getDaily(lang, true);
+      started = await getDaily(lang, true);
     } catch (err) {
       showToast(errorMessage(t, toApiError(err).code), 'error');
       return;
     }
-    const draft = useDailyDraft
-      .getState()
-      .start(challenge.date, challenge.categories.length, now(), lang);
     track('daily_started', {});
-    setPhase({ name: 'play', challenge, draft, submitting: false });
+    playOn(challenge, started.secondsLeft ?? DAILY_SECONDS);
   };
 
   const submit = async (challenge: DailyChallenge, answers?: string[]) => {
@@ -181,8 +206,9 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
 
   const header = <TopBar title={t('daily.title')} onBack={onBack} backLabel={t('a11y.back')} />;
 
-  if (phase.name === 'intro') {
+  if (phase.name === 'intro' || phase.name === 'expired') {
     const { challenge } = phase;
+    const expired = phase.name === 'expired';
     const dateLabel = new Date(`${challenge.date}T12:00:00Z`).toLocaleDateString(
       localeOf(language),
       { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' },
@@ -190,7 +216,11 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
     return (
       <Screen
         header={header}
-        footer={<Button label={t('daily.start')} onPress={() => void begin(challenge)} />}
+        footer={
+          expired ? undefined : (
+            <Button label={t('daily.start')} onPress={() => void begin(challenge)} />
+          )
+        }
       >
         <View style={{ alignItems: 'center', gap: spacing.md }}>
           <Text color="textMuted">{dateLabel}</Text>
@@ -199,6 +229,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
             size="xl"
             accessibilityLabel={t('a11y.letterTile', { letter: challenge.letter })}
           />
+          {expired ? <Text center>{t('daily.expired')}</Text> : null}
           <Text center>
             {t('daily.intro', {
               count: challenge.categories.length,

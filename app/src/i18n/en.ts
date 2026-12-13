@@ -694,6 +694,8 @@ export const en: Dictionary = {
     intermediateSummary: '{letter} · {points} pts · rank {rank} for now',
     pendingSummary: '{letter} · {valid} of {count} valid',
     timeUp: 'Time ran out before your answers arrived. Try again tomorrow.',
+    expired:
+      "You already started today's challenge and the time ran out. Come back tomorrow for a new letter.",
     share: 'Share',
     shareTitle: 'Kubi · Daily challenge {date}',
     shareSummary: '{letter} · {points} pts · rank {rank} of {players}',

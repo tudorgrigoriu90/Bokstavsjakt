@@ -705,6 +705,8 @@ export const el: Dictionary = {
     intermediateSummary: '{letter} · {points} π. · θέση {rank} προς το παρόν',
     pendingSummary: '{letter} · {valid} από {count} έγκυρες',
     timeUp: 'Ο χρόνος τελείωσε πριν φτάσουν οι απαντήσεις σου. Δοκίμασε ξανά αύριο.',
+    expired:
+      'Έχεις ήδη ξεκινήσει τη σημερινή πρόκληση και ο χρόνος τελείωσε. Έλα ξανά αύριο για νέο γράμμα.',
     share: 'Κοινοποίηση',
     shareTitle: 'Kubi · Πρόκληση της ημέρας {date}',
     shareSummary: '{letter} · {points} π. · θέση {rank} από {players}',
