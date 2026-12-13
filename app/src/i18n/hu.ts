@@ -590,6 +590,7 @@ export const hu: Dictionary = {
       alreadyLinked:
         'Ez a Google-fiók már egy másik játékosé. Válaszd a „Bejelentkezés Google-lel” lehetőséget.',
       failed: 'Nem sikerült kapcsolódni a Google-höz. Próbáld újra.',
+      failedCode: 'Nem sikerült kapcsolódni a Google-höz ({code}). Próbáld újra.',
     },
   },
   country: {

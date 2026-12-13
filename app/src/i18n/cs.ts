@@ -590,6 +590,7 @@ export const cs: Dictionary = {
       cancelled: 'Zrušeno.',
       alreadyLinked: 'Tento účet Google už patří jinému hráči. Zvol „Přihlásit se přes Google“.',
       failed: 'Ke Googlu se nepodařilo připojit. Zkus to znovu.',
+      failedCode: 'Připojení ke Googlu se nezdařilo ({code}). Zkus to znovu.',
     },
   },
   country: {

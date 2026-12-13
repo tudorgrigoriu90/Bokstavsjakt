@@ -248,7 +248,7 @@ describe('native Google sign-in on Android (BJ-450)', () => {
     expect(await screen.findByText('Kopplat till Google ✓')).toBeOnTheScreen();
   });
 
-  it('a native failure is shown as an error toast', async () => {
+  it('a native failure is shown as an error toast with its reason (BJ-471)', async () => {
     fakeSupabase({}, { session: true });
     const idToken = jest.fn(async () => {
       throw new Error('PLAY_SERVICES_NOT_AVAILABLE');
@@ -257,7 +257,23 @@ describe('native Google sign-in on Android (BJ-450)', () => {
     await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
     await waitFor(() =>
       expect(useToasts.getState().current?.text).toBe(
-        'Det gick inte att ansluta till Google. Försök igen.',
+        'Det gick inte att ansluta till Google (PLAY_SERVICES_NOT_AVAILABLE). Försök igen.',
+      ),
+    );
+  });
+
+  it('names the Google error code, e.g. a wrong app signature (BJ-471)', async () => {
+    fakeSupabase({}, { session: true });
+    const idToken = jest.fn(async () => {
+      throw Object.assign(new Error('A non-recoverable sign in failure occurred'), {
+        code: 'DEVELOPER_ERROR',
+      });
+    });
+    await render(<GoogleAccountSection idToken={idToken} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
+    await waitFor(() =>
+      expect(useToasts.getState().current?.text).toBe(
+        'Det gick inte att ansluta till Google (DEVELOPER_ERROR). Försök igen.',
       ),
     );
   });

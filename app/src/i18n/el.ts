@@ -590,6 +590,7 @@ export const el: Dictionary = {
       alreadyLinked:
         'Αυτός ο λογαριασμός Google ανήκει ήδη σε άλλον παίκτη. Επίλεξε «Είσοδος με Google».',
       failed: 'Δεν ήταν δυνατή η σύνδεση με Google. Δοκίμασε ξανά.',
+      failedCode: 'Δεν ήταν δυνατή η σύνδεση με Google ({code}). Δοκίμασε ξανά.',
     },
   },
   country: {

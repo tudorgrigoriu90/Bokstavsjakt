@@ -588,6 +588,7 @@ export const ro: Dictionary = {
       cancelled: 'Anulat.',
       alreadyLinked: 'Contul Google aparține deja altui jucător. Alege „Intră cu Google”.',
       failed: 'Nu s-a putut conecta la Google. Încearcă din nou.',
+      failedCode: 'Nu s-a putut conecta la Google ({code}). Încearcă din nou.',
     },
   },
   country: {

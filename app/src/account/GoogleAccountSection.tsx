@@ -62,8 +62,18 @@ export function GoogleAccountSection({
         await start(openUrl);
         return;
       }
-      const result = await nativeGoogleAuth(mode, idToken).catch((): GoogleAuthResult => 'failed');
-      showToast(t(`account.result.${result}`), RESULT_TONE[result]);
+      let reason: string | null = null;
+      const result = await nativeGoogleAuth(mode, idToken).catch(
+        (err: unknown): GoogleAuthResult => {
+          reason = googleErrorReason(err);
+          return 'failed';
+        },
+      );
+      // BJ-471: name Google's reason (e.g. DEVELOPER_ERROR) so a setup problem can be found.
+      showToast(
+        reason ? t('account.result.failedCode', { code: reason }) : t(`account.result.${result}`),
+        RESULT_TONE[result],
+      );
       if (result === 'linked') setLinked(true);
     } catch (err) {
       showToast(errorMessage(t, toApiError(err).code), 'error');
@@ -124,4 +134,12 @@ export function GoogleAccountSection({
       />
     </>
   );
+}
+
+/** A short reason from a native Google sign-in error: its code, else its message (BJ-471). */
+export function googleErrorReason(err: unknown): string | null {
+  const e = err as { code?: unknown; message?: unknown } | null;
+  if (typeof e?.code === 'string' || typeof e?.code === 'number') return String(e.code);
+  if (typeof e?.message === 'string' && e.message) return e.message.slice(0, 60);
+  return null;
 }

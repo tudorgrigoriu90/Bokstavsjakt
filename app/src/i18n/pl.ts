@@ -592,6 +592,7 @@ export const pl: Dictionary = {
       alreadyLinked:
         'To konto Google należy już do innego gracza. Wybierz „Zaloguj się przez Google”.',
       failed: 'Nie udało się połączyć z Google. Spróbuj ponownie.',
+      failedCode: 'Nie udało się połączyć z Google ({code}). Spróbuj ponownie.',
     },
   },
   country: {

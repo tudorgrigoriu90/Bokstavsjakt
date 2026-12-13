@@ -584,6 +584,7 @@ export const sv = {
       alreadyLinked:
         'Det Google-kontot hör redan till en annan spelare. Välj "Logga in med Google".',
       failed: 'Det gick inte att ansluta till Google. Försök igen.',
+      failedCode: 'Det gick inte att ansluta till Google ({code}). Försök igen.',
     },
   },
   country: {

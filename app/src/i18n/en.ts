@@ -580,6 +580,7 @@ export const en: Dictionary = {
       alreadyLinked:
         'That Google account already belongs to another player. Choose "Sign in with Google".',
       failed: 'Could not connect to Google. Try again.',
+      failedCode: 'Could not connect to Google ({code}). Try again.',
     },
   },
   country: {
