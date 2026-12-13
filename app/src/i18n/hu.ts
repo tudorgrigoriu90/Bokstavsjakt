@@ -347,6 +347,8 @@ export const hu: Dictionary = {
     extendedStats: 'Pro-val kategóriánkénti statisztikát kapsz.',
     maxPlayers: 'Pro-val: akár 50 fő.',
     readMore: 'Bővebben',
+    passPlayersFact: 'Pro nélkül: {max} játékos egy telefonon.',
+    passPlayers: 'Pro-val: legfeljebb 8.',
   },
   categories: {
     title: 'Kategóriák',

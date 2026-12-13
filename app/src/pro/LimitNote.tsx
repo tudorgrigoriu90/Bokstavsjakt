@@ -11,7 +11,7 @@ import { useTheme } from '@/theme/useTheme';
 import { DownloadAppLink } from './DownloadApp';
 import { canShowUpsell, purchasesAvailable, type UpsellWhere } from './upsell';
 
-export type LimitKind = 'players' | 'custom_categories' | 'saved_sets' | 'pack';
+export type LimitKind = 'players' | 'custom_categories' | 'saved_sets' | 'pack' | 'pass_players';
 
 export interface LimitNoteProps {
   limit: LimitKind;
@@ -28,6 +28,7 @@ const COPY: Record<LimitKind, { fact: TKey | null; pitch: TKey }> = {
   custom_categories: { fact: 'upsell.customCategoriesFact', pitch: 'upsell.customCategories' },
   saved_sets: { fact: null, pitch: 'upsell.savedSets' },
   pack: { fact: null, pitch: 'upsell.pack' },
+  pass_players: { fact: 'upsell.passPlayersFact', pitch: 'upsell.passPlayers' },
 };
 
 const openStore = () => router.push({ pathname: '/store', params: { from: 'limit' } });

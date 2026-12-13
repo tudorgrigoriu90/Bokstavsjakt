@@ -349,6 +349,8 @@ export const pl: Dictionary = {
     extendedStats: 'Z Pro masz statystyki dla każdej kategorii.',
     maxPlayers: 'Z Pro: do 50.',
     readMore: 'Dowiedz się więcej',
+    passPlayersFact: 'Bez Pro: {max} graczy na jednym telefonie.',
+    passPlayers: 'Z Pro: do 8.',
   },
   categories: {
     title: 'Kategorie',

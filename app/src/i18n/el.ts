@@ -347,6 +347,8 @@ export const el: Dictionary = {
     extendedStats: 'Με Pro έχεις στατιστικά ανά κατηγορία.',
     maxPlayers: 'Με Pro: έως 50.',
     readMore: 'Διάβασε περισσότερα',
+    passPlayersFact: 'Χωρίς Pro: {max} παίκτες σε ένα κινητό.',
+    passPlayers: 'Με Pro: έως 8.',
   },
   categories: {
     title: 'Κατηγορίες',

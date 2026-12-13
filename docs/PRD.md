@@ -329,7 +329,7 @@ stateDiagram-v2
 | FR-074 | **Öva själv** (solo practice): pick categories and time, play offline against the clock; scored by dictionary only. | Should | MVP |
 | FR-075 | **Share card:** after a game or a daily challenge, generate an image or emoji text ("Bokstavsjakt 1 dec · Ö · 62 p 🟩🟩🟨⬜…") without revealing answers, shareable through the system share sheet. | Must | MVP |
 | FR-076 | **Bots** (computer opponents) for solo play using dictionary answers, with difficulty levels. | Could | v2 |
-| FR-077 | **Pass-and-play** on one device (built, BJ-219; on Home since BJ-418). | Could | MVP |
+| FR-077 | **Pass-and-play** on one device (built, BJ-219; on Home since BJ-418): 2 players free, 3–8 with Pro (BJ-468). | Could | MVP |
 
 ### 7.9 Social: chat and reactions (E09)
 | ID | Requirement | Priority | Phase |
@@ -368,7 +368,7 @@ stateDiagram-v2
 | ID | Requirement | Priority | Phase |
 |---|---|---|---|
 | FR-120 | A store screen with **Pro** (one-time) and category packs, and from phase 2 the **Kubi Club** subscription (monthly / yearly, ADR 0009) with its renewal price, period and how to cancel shown before purchase; prices loaded from the store (localised, VAT included). | Must | MVP |
-| FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players (free 6), unlimited custom categories (free 1), saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
+| FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players (free 6), unlimited custom categories (free 1), pass-and-play with 3–8 players (free 2), saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
 | FR-122 | "Återställ köp" (restore purchases). | Must | MVP |
 | FR-123 | Entitlements are verified **server-side** (store receipt → webhook → `entitlements` table). The server enforces Pro-only room sizes and limits. The client UI only reflects them. | Must | MVP |
 | FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, and as a gentle note when a free limit is hit ("Rummet är fullt (6). Med Pro: upp till 50."). | Must | MVP |
@@ -423,9 +423,10 @@ stateDiagram-v2
 | Solo practice | ✅ | ✅ |
 | Seasonal sets | During the season | Permanently |
 | Extended statistics | – | ✅ |
+| Pass-and-play on one phone | 2 players | 3–8 players |
 | Pro badge | – | ✅ (optional) |
 
-Free limits were lowered on 2026-12-13 (owner decision, BJ-467): 6 players (was 10) and 1 custom category (was 3), "just a taste". Rooms that already exist keep their size and unchanged categories.
+Free limits were lowered on 2026-12-13 (owner decision, BJ-467): 6 players (was 10) and 1 custom category (was 3), "just a taste". Rooms that already exist keep their size and unchanged categories. Pass-and-play is 2 players free, 3–8 with Pro (BJ-468).
 
 **Kubi Club (built, ADR 0009; extended statistics come with Pro or Club).** An optional subscription for returning daily players, separate from Pro (neither unlocks the other): a monthly themed category pack, daily-challenge leagues per season (Bronze → Diamond), private friend and office leagues, two streak shields a month, extended statistics and a yearly "Wrapped". Club never changes scoring or validation and never raises room limits; free players keep the full game, the daily challenge and its leaderboard.
 

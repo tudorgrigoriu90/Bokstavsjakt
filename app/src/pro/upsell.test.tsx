@@ -33,7 +33,16 @@ describe('canShowUpsell (FR-124, OQ-25)', () => {
 
   it('allows exactly the listed screens', () => {
     expect([...UPSELL_SCREENS].sort()).toEqual(
-      ['categoryPicker', 'createRoom', 'home', 'joinError', 'profile', 'settings', 'store'].sort(),
+      [
+        'categoryPicker',
+        'createRoom',
+        'home',
+        'joinError',
+        'passPlay',
+        'profile',
+        'settings',
+        'store',
+      ].sort(),
     );
   });
 });

@@ -346,6 +346,8 @@ export const sv = {
     extendedStats: 'Med Pro får du statistik per kategori.',
     maxPlayers: 'Med Pro: upp till 50.',
     readMore: 'Läs mer',
+    passPlayersFact: 'Utan Pro: {max} spelare på samma telefon.',
+    passPlayers: 'Med Pro: upp till 8.',
   },
   categories: {
     title: 'Kategorier',

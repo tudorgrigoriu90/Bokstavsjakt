@@ -13,6 +13,7 @@ export const UPSELL_SCREENS = [
   'categoryPicker',
   'profile',
   'joinError',
+  'passPlay',
 ] as const;
 export type UpsellScreen = (typeof UPSELL_SCREENS)[number];
 

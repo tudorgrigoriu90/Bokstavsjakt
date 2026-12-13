@@ -1,4 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
+
+import * as analytics from '@/analytics';
+import { useEntitlements } from '@/stores/entitlements';
 
 import { soloLetterPool } from '@/solo/solo';
 import { useSettings } from '@/stores/settings';
@@ -29,6 +33,8 @@ beforeEach(() => {
     ...SOLO_DEFAULTS,
     categoryIds: ['klassiker.stad', 'klassiker.djur', 'klassiker.land'],
   });
+  // 3–8 players on one phone is Pro (BJ-468); most tests play as Pro.
+  useEntitlements.setState({ pro: true, packs: [], allPacks: false, loaded: true });
 });
 afterEach(() => {
   expect(network.rpc).not.toHaveBeenCalled();
@@ -109,6 +115,28 @@ describe('Skicka runt (BJ-219)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Jag är Spelare 2 – börja' }));
     await play({});
     expect(screen.getByText('Spelare 1 vinner!')).toBeOnTheScreen();
+  });
+
+  it('free: 2 players, with a calm Pro note instead of a 3rd (BJ-468)', async () => {
+    useEntitlements.setState({ pro: false });
+    const track = jest.spyOn(analytics, 'track');
+    const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+    await render(<PassPlayScreen onExit={jest.fn()} now={now} />);
+    expect(screen.getByTestId('pass-players-inc')).toBeDisabled();
+    expect(screen.getByLabelText('Antal spelare, 2')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Utan Pro: 2 spelare på samma telefon. Med Pro: upp till 8.'),
+    ).toBeOnTheScreen();
+    expect(track).toHaveBeenCalledWith('limit_hit', { limit: 'pass_players' });
+    await fireEvent.press(screen.getByRole('link', { name: 'Läs mer' }));
+    expect(push).toHaveBeenCalledWith({ pathname: '/store', params: { from: 'limit' } });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('Pro: no note', async () => {
+    await render(<PassPlayScreen onExit={jest.fn()} now={now} />);
+    expect(screen.queryByText(/Med Pro/)).toBeNull();
+    expect(screen.getByTestId('pass-players-inc')).toBeEnabled();
   });
 
   it('keeps 2–8 players and works in Romanian', async () => {

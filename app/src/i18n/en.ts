@@ -342,6 +342,8 @@ export const en: Dictionary = {
     extendedStats: 'With Pro you get stats per category.',
     maxPlayers: 'With Pro: up to 50.',
     readMore: 'Read more',
+    passPlayersFact: 'Without Pro: {max} players on one phone.',
+    passPlayers: 'With Pro: up to 8.',
   },
   categories: {
     title: 'Categories',

@@ -10,6 +10,7 @@ import { Text } from '@/components/Text';
 import { TextField } from '@/components/TextField';
 import { TopBar } from '@/components/TopBar';
 import { labelText, useLanguage, useT } from '@/i18n';
+import { LimitNote } from '@/pro/LimitNote';
 import { scoreLocalGame, type LocalGame } from '@/solo/localGame';
 import {
   randomSoloLetter,
@@ -17,6 +18,7 @@ import {
   SOLO_TIMES,
   type SoloCategory,
 } from '@/solo/solo';
+import { useEntitlements } from '@/stores/entitlements';
 import { useGameLanguage } from '@/stores/settings';
 import { useSolo } from '@/stores/solo';
 import { useTheme } from '@/theme/useTheme';
@@ -26,6 +28,8 @@ import { SoloPlayScreen } from './SoloPlayScreen';
 
 export const PASS_MIN_PLAYERS = 2;
 export const PASS_MAX_PLAYERS = 8;
+/** Free players share one phone with one friend; 3–8 is Pro (owner decision 2026-12-13, BJ-468). */
+export const PASS_FREE_MAX_PLAYERS = 2;
 const NAME_MAX = 16;
 
 interface Turn {
@@ -51,7 +55,7 @@ export interface PassPlayScreenProps {
 }
 
 /**
- * Pass-and-play (BJ-219, FR-077): 2–8 players take turns on one device with the same letter,
+ * Pass-and-play (BJ-219, FR-077): 2 players free, 3–8 with Pro (BJ-468), take turns on one device with the same letter,
  * categories and time. A hand-over screen sits between turns so nobody sees earlier answers.
  * Scoring is the on-device game-core scoring; nothing is sent to the server.
  */
@@ -183,7 +187,11 @@ function PassSetup({
   const { spacing } = useTheme();
   const { categoryIds, seconds, setSeconds } = useSolo();
   const categories = resolveSoloCategories(categoryIds, lang);
-  const finalNames = names.map((n, i) => n.trim() || t('pass.defaultName', { index: i + 1 }));
+  const pro = useEntitlements((s) => s.pro);
+  const maxPlayers = pro ? PASS_MAX_PLAYERS : PASS_FREE_MAX_PLAYERS;
+  // Names kept from a Pro game are cut to the free size if Pro is gone.
+  const shown = names.slice(0, maxPlayers);
+  const finalNames = shown.map((n, i) => n.trim() || t('pass.defaultName', { index: i + 1 }));
   return (
     <Screen
       header={<TopBar title={t('pass.title')} onBack={onBack} backLabel={t('a11y.back')} />}
@@ -192,14 +200,21 @@ function PassSetup({
       <Text color="textMuted">{t('pass.intro')}</Text>
       <Stepper
         label={t('pass.players')}
-        value={names.length}
+        value={shown.length}
         min={PASS_MIN_PLAYERS}
-        max={PASS_MAX_PLAYERS}
+        max={maxPlayers}
         testID="pass-players"
         onChange={(count) => onNames(Array.from({ length: count }, (_, i) => names[i] ?? ''))}
       />
+      {!pro && shown.length >= PASS_FREE_MAX_PLAYERS ? (
+        <LimitNote
+          limit="pass_players"
+          where={{ screen: 'passPlay' }}
+          max={PASS_FREE_MAX_PLAYERS}
+        />
+      ) : null}
       <View style={{ gap: spacing.sm }}>
-        {names.map((name, i) => (
+        {shown.map((name, i) => (
           <TextField
             key={i}
             label={t('pass.playerLabel', { index: i + 1 })}
@@ -207,7 +222,7 @@ function PassSetup({
             value={name}
             maxLength={NAME_MAX}
             autoCapitalize="words"
-            onChangeText={(text) => onNames(names.map((n, j) => (j === i ? text : n)))}
+            onChangeText={(text) => onNames(shown.map((n, j) => (j === i ? text : n)))}
           />
         ))}
       </View>

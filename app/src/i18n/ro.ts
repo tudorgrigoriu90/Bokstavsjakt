@@ -433,6 +433,8 @@ export const ro: Dictionary = {
     extendedStats: 'Cu Pro ai statistici pe categorii.',
     maxPlayers: 'Cu Pro: până la 50.',
     readMore: 'Află mai multe',
+    passPlayersFact: 'Fără Pro: {max} jucători pe același telefon.',
+    passPlayers: 'Cu Pro: până la 8.',
   },
   categories: {
     title: 'Categorii',

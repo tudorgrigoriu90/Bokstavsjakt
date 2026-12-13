@@ -348,6 +348,8 @@ export const cs: Dictionary = {
     extendedStats: 'S Pro máš statistiky podle kategorií.',
     maxPlayers: 'S Pro: až 50.',
     readMore: 'Více informací',
+    passPlayersFact: 'Bez Pro: {max} hráči na jednom telefonu.',
+    passPlayers: 'S Pro: až 8.',
   },
   categories: {
     title: 'Kategorie',
