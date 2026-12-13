@@ -1071,4 +1071,34 @@ export const sv = {
     deleteDone: 'Din data är raderad.',
     about: 'Om appen',
   },
+  promo: {
+    title: 'Kubi Pro',
+    subtitle: 'Ett köp, för alltid. Ingen reklam, ingen prenumeration.',
+    notNow: 'Inte nu',
+    cta: 'Ta Pro – {price}',
+    ctaNoPrice: 'Ta Pro',
+    page: 'Fördel {n} av {total}',
+    rooms: {
+      title: 'Rum för upp till 50',
+      body: 'Utan Pro: 6 spelare. Med Pro: hela klassen eller festen i samma rum.',
+    },
+    pass: {
+      title: 'Skicka runt med hela gänget',
+      body: 'Utan Pro: 2 på samma telefon. Med Pro: 3–8.',
+    },
+    custom: { title: 'Obegränsat med egna kategorier', body: 'Utan Pro: 1 egen kategori per rum.' },
+    sets: {
+      title: 'Spara egna listor',
+      body: 'Spara dina kategorilistor och välj dem med ett tryck.',
+    },
+    stats: {
+      title: 'Statistik per kategori',
+      body: 'Se var du är stark och var du kan bli bättre.',
+    },
+    seasons: {
+      title: 'Säsonger för alltid',
+      body: 'Säsongens kategorier finns kvar även när säsongen är slut.',
+    },
+    badge: { title: 'Pro-märke', body: 'Visa att du stödjer Kubi – eller dölj märket.' },
+  },
 } as const;

@@ -1087,4 +1087,40 @@ export const hu: Dictionary = {
     deleteDone: 'Az adataid törölve.',
     about: 'Névjegy',
   },
+  promo: {
+    title: 'Kubi Pro',
+    subtitle: 'Egyszeri vásárlás, örökre. Nincs reklám, nincs előfizetés.',
+    notNow: 'Most nem',
+    cta: 'Pro – {price}',
+    ctaNoPrice: 'Pro megvétele',
+    page: '{n}. előny a(z) {total}-ből',
+    rooms: {
+      title: 'Szobák akár 50 főre',
+      body: 'Pro nélkül: 6 játékos. Pro-val: az egész osztály vagy buli egy szobában.',
+    },
+    pass: {
+      title: 'Körbeadás az egész bandának',
+      body: 'Pro nélkül: 2 egy telefonon. Pro-val: 3–8.',
+    },
+    custom: {
+      title: 'Korlátlan saját kategória',
+      body: 'Pro nélkül: szobánként 1 saját kategória.',
+    },
+    sets: {
+      title: 'Saját listák mentése',
+      body: 'Mentsd el a kategórialistáidat, és válaszd ki egy koppintással.',
+    },
+    stats: {
+      title: 'Statisztika kategóriánként',
+      body: 'Nézd meg, miben vagy erős, és hol fejlődhetsz.',
+    },
+    seasons: {
+      title: 'Évszakok örökre',
+      body: 'Az évszak kategóriái az évszak vége után is megmaradnak.',
+    },
+    badge: {
+      title: 'Pro jelvény',
+      body: 'Mutasd meg, hogy támogatod a Kubit – vagy rejtsd el a jelvényt.',
+    },
+  },
 };

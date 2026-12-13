@@ -1084,4 +1084,34 @@ export const pl: Dictionary = {
     deleteDone: 'Twoje dane zostały usunięte.',
     about: 'O aplikacji',
   },
+  promo: {
+    title: 'Kubi Pro',
+    subtitle: 'Jeden zakup na zawsze. Bez reklam, bez subskrypcji.',
+    notNow: 'Nie teraz',
+    cta: 'Kup Pro – {price}',
+    ctaNoPrice: 'Kup Pro',
+    page: 'Korzyść {n} z {total}',
+    rooms: {
+      title: 'Pokoje do 50 osób',
+      body: 'Bez Pro: 6 graczy. Z Pro: cała klasa albo impreza w jednym pokoju.',
+    },
+    pass: {
+      title: 'Podawaj telefon całej paczce',
+      body: 'Bez Pro: 2 na jednym telefonie. Z Pro: 3–8.',
+    },
+    custom: {
+      title: 'Nielimitowane własne kategorie',
+      body: 'Bez Pro: 1 własna kategoria na pokój.',
+    },
+    sets: {
+      title: 'Zapisuj własne listy',
+      body: 'Zapisz listy kategorii i wybieraj je jednym dotknięciem.',
+    },
+    stats: {
+      title: 'Statystyki według kategorii',
+      body: 'Zobacz, w czym jesteś mocny, a co możesz poprawić.',
+    },
+    seasons: { title: 'Sezony na zawsze', body: 'Kategorie sezonowe zostają po końcu sezonu.' },
+    badge: { title: 'Odznaka Pro', body: 'Pokaż, że wspierasz Kubi – albo ukryj odznakę.' },
+  },
 };

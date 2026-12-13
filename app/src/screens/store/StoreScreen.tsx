@@ -19,7 +19,7 @@ import { useEntitlements, waitForEntitlement } from '@/stores/entitlements';
 import { useGameLanguage } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
-export type StoreSource = 'home' | 'settings' | 'limit' | 'profile';
+export type StoreSource = 'home' | 'settings' | 'limit' | 'profile' | 'promo';
 
 export interface StoreScreenProps {
   onBack: () => void;

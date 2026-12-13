@@ -84,6 +84,8 @@ export interface SettingsData {
   unusedAppHintDismissed: boolean;
   /** The answer layout (BJ-463); device-local, never synced to the server copy. */
   answerLayout: AnswerLayout;
+  /** When the Pro benefits carousel was last shown (BJ-470, ms); device-local, never synced. */
+  proPromoShownAt: number | null;
   /**
    * A local change not yet uploaded to the server copy (BJ-384): it wins over the server copy at
    * the next start, so a withdrawn consent is never undone by a failed upload.
@@ -122,6 +124,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   invitePush: false,
   unusedAppHintDismissed: false,
   answerLayout: 'list',
+  proPromoShownAt: null,
   unsyncedChanges: false,
 };
 

@@ -1,5 +1,6 @@
 import { getAvatar } from '@bokstavsjakt/content';
 import { router, type Href } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Avatar } from '../../components/Avatar';
@@ -12,10 +13,14 @@ import { TopBar } from '../../components/TopBar';
 import { APP_NAME } from '../../config/brand';
 import { useT } from '../../i18n';
 import { gameDate } from '../../lib/time';
+import { ProPromo } from '../../pro/ProPromo';
+import { promoDue, shouldShowPromoThisLaunch } from '../../pro/proPromo';
+import { purchasesAvailable } from '../../pro/upsell';
 import { useConnectivity } from '../../stores/connectivity';
 import { useCountryDaily } from '../../stores/dailyStatus';
 import { useAgeConfirmed, useSession } from '../../stores/session';
-import { useGameLanguage } from '../../stores/settings';
+import { useEntitlements } from '../../stores/entitlements';
+import { useGameLanguage, useSettings } from '../../stores/settings';
 import { useTheme } from '../../theme/useTheme';
 import { useFeatureFlag } from '../../version/appVersion';
 import { UpdateBanner } from '../../version/UpdateBanner';
@@ -41,6 +46,7 @@ export function HomeScreen() {
   const online = useConnectivity((s) => s.online);
   const profile = useSession((s) => s.profile);
   const adult = useAgeConfirmed();
+  const promo = useLaunchPromo(adult);
   // Home follows the game country (OQ-70): its daily challenge, streak and seasons.
   const lang = useGameLanguage();
   const daily = useCountryDaily(lang);
@@ -66,126 +72,156 @@ export function HomeScreen() {
   ].join('. ');
 
   return (
-    <Screen
-      header={
-        <>
-          <TopBar
-            title={APP_NAME}
-            right={
-              <View style={{ flexDirection: 'row' }}>
-                <CountrySwitch />
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('a11y.home.profile')}
-                  onPress={go('/profile')}
-                  style={iconButton}
-                >
-                  <Avatar
-                    svg={profile?.avatar ? getAvatar(profile.avatar)?.svg : null}
-                    name={name}
+    <>
+      <ProPromo visible={promo.visible} onClose={promo.close} />
+      <Screen
+        header={
+          <>
+            <TopBar
+              title={APP_NAME}
+              right={
+                <View style={{ flexDirection: 'row' }}>
+                  <CountrySwitch />
+                  <Pressable
+                    accessibilityRole="button"
                     accessibilityLabel={t('a11y.home.profile')}
-                    size={32}
-                  />
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('a11y.home.settings')}
-                  onPress={go('/settings')}
-                  style={iconButton}
-                >
-                  <Text variant="h2" color="onSecondary" importantForAccessibility="no">
-                    {'⚙' /* i18n-ignore: gear glyph */}
-                  </Text>
-                </Pressable>
-              </View>
-            }
-          />
-          {online ? null : <Banner text={t('home.offline')} testID="home-offline" />}
-          <UpdateBanner />
-          <UnusedAppBanner />
-        </>
-      }
-      footer={
-        <View testID="home-actions" style={{ gap: spacing.md }}>
-          <Button label={t('home.createRoom')} onPress={go('/room/create')} disabled={!online} />
-          <Button
-            variant="secondary"
-            label={t('home.joinRoom')}
-            onPress={go('/join')}
-            disabled={!online}
-          />
-        </View>
-      }
-    >
-      <View style={{ gap: spacing.lg }}>
-        <Card
-          raised
-          onPress={online ? go('/daily') : undefined}
-          accessibilityLabel={online ? dailyLabel : undefined}
-          testID="home-daily"
-        >
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
-            <Text variant="h3">
-              {t('home.daily.title')} {COUNTRY_FLAGS[lang]}
-            </Text>
-            {streak > 0 ? (
-              <Text variant="bodyBold" importantForAccessibility="no-hide-descendants">
-                {t('home.daily.streak', { count: streak })}
-              </Text>
-            ) : null}
+                    onPress={go('/profile')}
+                    style={iconButton}
+                  >
+                    <Avatar
+                      svg={profile?.avatar ? getAvatar(profile.avatar)?.svg : null}
+                      name={name}
+                      accessibilityLabel={t('a11y.home.profile')}
+                      size={32}
+                    />
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('a11y.home.settings')}
+                    onPress={go('/settings')}
+                    style={iconButton}
+                  >
+                    <Text variant="h2" color="onSecondary" importantForAccessibility="no">
+                      {'⚙' /* i18n-ignore: gear glyph */}
+                    </Text>
+                  </Pressable>
+                </View>
+              }
+            />
+            {online ? null : <Banner text={t('home.offline')} testID="home-offline" />}
+            <UpdateBanner />
+            <UnusedAppBanner />
+          </>
+        }
+        footer={
+          <View testID="home-actions" style={{ gap: spacing.md }}>
+            <Button label={t('home.createRoom')} onPress={go('/room/create')} disabled={!online} />
+            <Button
+              variant="secondary"
+              label={t('home.joinRoom')}
+              onPress={go('/join')}
+              disabled={!online}
+            />
           </View>
-          <Text color={online ? 'link' : 'textMuted'}>
-            {online ? `${dailyStatus} ›` : t('home.daily.offline')}
-          </Text>
-        </Card>
-        <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          <Tile
-            title={t('home.solo.title')}
-            subtitle={t('home.solo.subtitle')}
-            onPress={go('/solo')}
-          />
-          <StoreTile
-            title={t('home.store.title')}
-            subtitle={t('home.store.subtitle')}
-            onPress={online ? go('/store') : undefined}
-          />
-        </View>
-        {/* BJ-418: pass-and-play (BJ-219) straight from Home; it works offline, no server. */}
-        <Card
-          raised
-          onPress={go('/pass')}
-          accessibilityLabel={t('pass.entryA11y')}
-          testID="home-pass"
-        >
-          <Text variant="h3">{t('pass.entry')}</Text>
-          <Text color="link">{`${t('pass.entryHint')} ›`}</Text>
-        </Card>
-        {publicRooms ? (
+        }
+      >
+        <View style={{ gap: spacing.lg }}>
           <Card
             raised
-            onPress={online ? go('/public') : undefined}
-            accessibilityLabel={`${t('publicRooms.entry')}. ${t('publicRooms.entryHint')}`}
-            testID="home-public"
+            onPress={online ? go('/daily') : undefined}
+            accessibilityLabel={online ? dailyLabel : undefined}
+            testID="home-daily"
           >
-            <Text variant="h3">{t('publicRooms.entry')}</Text>
-            <Text color={online ? 'link' : 'textMuted'}>{`${t('publicRooms.entryHint')} ›`}</Text>
+            <View
+              style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}
+            >
+              <Text variant="h3">
+                {t('home.daily.title')} {COUNTRY_FLAGS[lang]}
+              </Text>
+              {streak > 0 ? (
+                <Text variant="bodyBold" importantForAccessibility="no-hide-descendants">
+                  {t('home.daily.streak', { count: streak })}
+                </Text>
+              ) : null}
+            </View>
+            <Text color={online ? 'link' : 'textMuted'}>
+              {online ? `${dailyStatus} ›` : t('home.daily.offline')}
+            </Text>
           </Card>
-        ) : null}
-        <FriendInvites />
-        <Card
-          raised
-          onPress={online ? go('/friends') : undefined}
-          accessibilityLabel={`${t('friends.entry')}. ${t('friends.entryHint')}`}
-          testID="home-friends"
-        >
-          <Text variant="h3">{t('friends.entry')}</Text>
-          <Text color={online ? 'link' : 'textMuted'}>{`${t('friends.entryHint')} ›`}</Text>
-        </Card>
-        <SeasonCard />
-        <RecentRooms />
-      </View>
-    </Screen>
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            <Tile
+              title={t('home.solo.title')}
+              subtitle={t('home.solo.subtitle')}
+              onPress={go('/solo')}
+            />
+            <StoreTile
+              title={t('home.store.title')}
+              subtitle={t('home.store.subtitle')}
+              onPress={online ? go('/store') : undefined}
+            />
+          </View>
+          {/* BJ-418: pass-and-play (BJ-219) straight from Home; it works offline, no server. */}
+          <Card
+            raised
+            onPress={go('/pass')}
+            accessibilityLabel={t('pass.entryA11y')}
+            testID="home-pass"
+          >
+            <Text variant="h3">{t('pass.entry')}</Text>
+            <Text color="link">{`${t('pass.entryHint')} ›`}</Text>
+          </Card>
+          {publicRooms ? (
+            <Card
+              raised
+              onPress={online ? go('/public') : undefined}
+              accessibilityLabel={`${t('publicRooms.entry')}. ${t('publicRooms.entryHint')}`}
+              testID="home-public"
+            >
+              <Text variant="h3">{t('publicRooms.entry')}</Text>
+              <Text color={online ? 'link' : 'textMuted'}>{`${t('publicRooms.entryHint')} ›`}</Text>
+            </Card>
+          ) : null}
+          <FriendInvites />
+          <Card
+            raised
+            onPress={online ? go('/friends') : undefined}
+            accessibilityLabel={`${t('friends.entry')}. ${t('friends.entryHint')}`}
+            testID="home-friends"
+          >
+            <Text variant="h3">{t('friends.entry')}</Text>
+            <Text color={online ? 'link' : 'textMuted'}>{`${t('friends.entryHint')} ›`}</Text>
+          </Card>
+          <SeasonCard />
+          <RecentRooms />
+        </View>
+      </Screen>
+    </>
   );
+}
+
+/**
+ * BJ-470: the Pro benefits carousel once per launch for a 13+ player without Pro, when the app
+ * opened on Home (not from a link, a notification or onboarding) and the cooldown has passed.
+ * The browser game sells nothing, so it never shows there.
+ */
+function useLaunchPromo(adult: boolean): { visible: boolean; close: () => void } {
+  const pro = useEntitlements((s) => s.pro);
+  const loaded = useEntitlements((s) => s.loaded);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!loaded || pro || !adult || !purchasesAvailable()) return undefined;
+    if (!promoDue(useSettings.getState().proPromoShownAt, Date.now())) return undefined;
+    let alive = true;
+    void shouldShowPromoThisLaunch().then((show) => {
+      if (!show || !alive) return;
+      useSettings.getState().update({ proPromoShownAt: Date.now() });
+      setVisible(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [loaded, pro, adult]);
+  return { visible, close: () => setVisible(false) };
 }
 
 function Tile({

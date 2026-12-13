@@ -1081,4 +1081,37 @@ export const ro: Dictionary = {
     deleteDone: 'Datele tale au fost șterse.',
     about: 'Despre aplicație',
   },
+  promo: {
+    title: 'Kubi Pro',
+    subtitle: 'O singură plată, pentru totdeauna. Fără reclame, fără abonament.',
+    notNow: 'Nu acum',
+    cta: 'Ia Pro – {price}',
+    ctaNoPrice: 'Ia Pro',
+    page: 'Beneficiul {n} din {total}',
+    rooms: {
+      title: 'Camere de până la 50',
+      body: 'Fără Pro: 6 jucători. Cu Pro: toată clasa sau toată petrecerea în aceeași cameră.',
+    },
+    pass: {
+      title: 'Dă telefonul la toată gașca',
+      body: 'Fără Pro: 2 pe același telefon. Cu Pro: 3–8.',
+    },
+    custom: {
+      title: 'Categorii proprii nelimitate',
+      body: 'Fără Pro: 1 categorie proprie pe cameră.',
+    },
+    sets: {
+      title: 'Salvează-ți listele',
+      body: 'Salvează listele de categorii și alege-le dintr-o atingere.',
+    },
+    stats: {
+      title: 'Statistici pe categorii',
+      body: 'Vezi unde ești puternic și unde poți crește.',
+    },
+    seasons: {
+      title: 'Sezoane pentru totdeauna',
+      body: 'Categoriile sezonului rămân și după ce sezonul se termină.',
+    },
+    badge: { title: 'Insigna Pro', body: 'Arată că susții Kubi – sau ascunde insigna.' },
+  },
 };

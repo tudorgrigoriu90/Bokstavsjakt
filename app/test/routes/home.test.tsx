@@ -1,5 +1,5 @@
 import { Animated, Text } from 'react-native';
-import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import Home from '../../app/index';
 import { useConnectivity } from '../../src/stores/connectivity';
@@ -9,6 +9,9 @@ import { gameDate, stockholmDate } from '../../src/lib/time';
 import { useSettings } from '../../src/stores/settings';
 import { useAppVersion } from '../../src/version/appVersion';
 import { useSession } from '../../src/stores/session';
+import { noteLaunchRoute, resetProPromoForTests } from '../../src/pro/proPromo';
+import { setPurchasesForTests } from '../../src/purchases';
+import { createFakePurchases } from '../../src/purchases/fake';
 import { completeOnboarding, resetStores, testProfile } from '../utils';
 
 const stub = (name: string) =>
@@ -32,6 +35,7 @@ const routes = {
 beforeEach(completeOnboarding);
 afterEach(() => {
   resetStores();
+  resetProPromoForTests();
   useDailyStatus.setState({
     byLang: { sv: { lastPlayedDate: null, streak: 0 }, ro: { lastPlayedDate: null, streak: 0 } },
   });
@@ -83,6 +87,35 @@ describe('Home (BJ-140)', () => {
     expect(screen.queryByTestId('store-aura', { includeHiddenElements: true })).toBeNull();
     expect(screen.getByText('Butik')).toBeOnTheScreen();
     expect(screen.queryByText('✦ Butik')).toBeNull();
+  });
+
+  describe('Pro benefits on app open (BJ-470)', () => {
+    beforeEach(() => {
+      setPurchasesForTests(createFakePurchases());
+      useEntitlements.setState({ pro: false, loaded: true });
+      useSession.setState({ profile: testProfile({ ageConfirmed: true }) });
+      noteLaunchRoute('/');
+    });
+    afterEach(() => setPurchasesForTests(null));
+
+    it('shows the carousel to a 13+ player without Pro, once per launch', async () => {
+      await renderHome();
+      expect(await screen.findByRole('header', { name: 'Kubi Pro' })).toBeOnTheScreen();
+      expect(useSettings.getState().proPromoShownAt).not.toBeNull();
+      await fireEvent.press(screen.getByRole('link', { name: 'Inte nu' }));
+      expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
+    });
+
+    it.each([
+      ['a Pro player', () => useEntitlements.setState({ pro: true })],
+      ['entitlements not known yet', () => useEntitlements.setState({ loaded: false })],
+      ['a player not confirmed 13+', () => useSession.setState({ profile: testProfile() })],
+    ])('never for %s', async (_label, setup) => {
+      setup();
+      await renderHome();
+      await act(async () => undefined);
+      expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
+    });
   });
 
   it('keeps the primary actions in the bottom zone, Skapa rum first', async () => {

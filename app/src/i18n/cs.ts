@@ -1078,4 +1078,34 @@ export const cs: Dictionary = {
     deleteDone: 'Tvoje data jsou smazaná.',
     about: 'O aplikaci',
   },
+  promo: {
+    title: 'Kubi Pro',
+    subtitle: 'Jeden nákup navždy. Bez reklam, bez předplatného.',
+    notNow: 'Teď ne',
+    cta: 'Získat Pro – {price}',
+    ctaNoPrice: 'Získat Pro',
+    page: 'Výhoda {n} z {total}',
+    rooms: {
+      title: 'Místnosti až pro 50',
+      body: 'Bez Pro: 6 hráčů. S Pro: celá třída nebo párty v jedné místnosti.',
+    },
+    pass: {
+      title: 'Posílejte telefon celé partě',
+      body: 'Bez Pro: 2 na jednom telefonu. S Pro: 3–8.',
+    },
+    custom: {
+      title: 'Neomezeně vlastních kategorií',
+      body: 'Bez Pro: 1 vlastní kategorie na místnost.',
+    },
+    sets: {
+      title: 'Ukládej vlastní seznamy',
+      body: 'Ulož si seznamy kategorií a vyber je jedním klepnutím.',
+    },
+    stats: {
+      title: 'Statistiky podle kategorií',
+      body: 'Podívej se, v čem jsi silný a kde se můžeš zlepšit.',
+    },
+    seasons: { title: 'Sezóny navždy', body: 'Sezónní kategorie zůstanou i po konci sezóny.' },
+    badge: { title: 'Odznak Pro', body: 'Ukaž, že podporuješ Kubi – nebo odznak skryj.' },
+  },
 };

@@ -1072,4 +1072,34 @@ export const en: Dictionary = {
     deleteDone: 'Your data has been deleted.',
     about: 'About',
   },
+  promo: {
+    title: 'Kubi Pro',
+    subtitle: 'One purchase, forever. No ads, no subscription.',
+    notNow: 'Not now',
+    cta: 'Get Pro – {price}',
+    ctaNoPrice: 'Get Pro',
+    page: 'Benefit {n} of {total}',
+    rooms: {
+      title: 'Rooms for up to 50',
+      body: 'Without Pro: 6 players. With Pro: the whole class or party in one room.',
+    },
+    pass: {
+      title: 'Pass the phone with the whole gang',
+      body: 'Without Pro: 2 on one phone. With Pro: 3–8.',
+    },
+    custom: {
+      title: 'Unlimited custom categories',
+      body: 'Without Pro: 1 custom category per room.',
+    },
+    sets: {
+      title: 'Save your own lists',
+      body: 'Save your category lists and pick them with one tap.',
+    },
+    stats: {
+      title: 'Statistics per category',
+      body: 'See where you are strong and where you can improve.',
+    },
+    seasons: { title: 'Seasons forever', body: 'Seasonal categories stay after the season ends.' },
+    badge: { title: 'Pro badge', body: 'Show that you support Kubi – or hide the badge.' },
+  },
 };

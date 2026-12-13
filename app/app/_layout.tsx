@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { router, Stack } from 'expo-router';
+import { router, Stack, usePathname } from 'expo-router';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
@@ -21,6 +21,7 @@ import { startSettingsSync } from '@/stores/settingsSync';
 import { fontAssets } from '@/theme/fonts';
 import { useTheme } from '@/theme/useTheme';
 import { startAppVersionCheck } from '@/version/appVersion';
+import { noteLaunchRoute } from '@/pro/proPromo';
 import { VersionGate } from '@/version/VersionGate';
 
 export default function RootLayout() {
@@ -62,6 +63,9 @@ export default function RootLayout() {
   useEffect(() => startAppVersionCheck(), []);
   // Consent-gated analytics: app_open + periodic flush once signed in (BJ-136).
   useAnalyticsLifecycle(useSession((s) => s.status === 'ready'));
+  // BJ-470: the Pro carousel may only show on a launch that opened on Home.
+  const pathname = usePathname();
+  useEffect(() => noteLaunchRoute(pathname), [pathname]);
   // Keep the native splash until the bundled fonts are ready; fall back to system fonts on error.
   if (!fontsLoaded && !fontError) return null;
   return (

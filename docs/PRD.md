@@ -371,7 +371,7 @@ stateDiagram-v2
 | FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players (free 6), unlimited custom categories (free 1), pass-and-play with 3–8 players (free 2), saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
 | FR-122 | "Återställ köp" (restore purchases). | Must | MVP |
 | FR-123 | Entitlements are verified **server-side** (store receipt → webhook → `entitlements` table). The server enforces Pro-only room sizes and limits. The client UI only reflects them. | Must | MVP |
-| FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, and as a gentle note when a free limit is hit ("Rummet är fullt (6). Med Pro: upp till 50."). | Must | MVP |
+| FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, as a gentle note when a free limit is hit ("Rummet är fullt (6). Med Pro: upp till 50."), and as the Pro benefits carousel on Home when a 13+ player without Pro opens the app (BJ-470: never from a link or notification, never before onboarding, "Inte nu" always one tap away). | Must | MVP |
 
 ### 7.14 Statistics and profile (E14)
 | ID | Requirement | Priority | Phase |
@@ -900,4 +900,4 @@ Rules for the backlog:
 | 1.0 | 2026-12-01 | First complete draft for backlog creation |
 | 1.1 | 2026-12-01 | Visual direction decided: "Folkkonst" (§9.2 design tokens, fonts, component style, ornaments, seasonal skins; D7 closed) |
 | 1.2 | 2026-12-11 | As built (BJ-407): §1.2 added (Kubi, Romania, web, Club, public rooms, owner decisions of 2026-12-10 and 2026-12-11); G4, §2.2, §6.3 (*Först klar*, server-counted STOPP), §6.6 (reports saved per tap, connected reviewers, search link), FR-041, FR-077, FR-162, §8.2–8.3, §15 and D1/D8 updated |
-| 1.3 | 2026-12-13 | Smaller free rooms (BJ-467): §6 categories, FR-020, FR-121, FR-124 and §8.2 – free hosts get 6 players and 1 custom category; existing rooms keep theirs |
+| 1.3 | 2026-12-13 | Smaller free rooms (BJ-467): §6 categories, FR-020, FR-121, FR-124 and §8.2 – free hosts get 6 players and 1 custom category; existing rooms keep theirs. BJ-468: pass-and-play 3–8 is Pro. BJ-470: FR-124 allows the Pro carousel on app open |
