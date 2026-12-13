@@ -13,6 +13,8 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'placehol
   hint?: string | null;
   /** Shows a "3/16" counter when set together with `maxLength`. */
   showCounter?: boolean;
+  /** The flashcard input (BJ-466): big centred text on an underline instead of a box. */
+  large?: boolean;
   ref?: Ref<ComponentRef<typeof TextInput>>;
 }
 
@@ -25,6 +27,7 @@ export function TextField({
   error,
   hint,
   showCounter = false,
+  large = false,
   onFocus,
   onBlur,
   editable = true,
@@ -38,7 +41,12 @@ export function TextField({
   const counter = showCounter && rest.maxLength ? `${length}/${rest.maxLength}` : null;
   return (
     <View style={{ gap: spacing.xs }}>
-      <Text variant="label" color="textMuted" importantForAccessibility="no-hide-descendants">
+      <Text
+        variant="label"
+        color="textMuted"
+        center={large}
+        importantForAccessibility="no-hide-descendants"
+      >
         {label}
       </Text>
       <View style={{ justifyContent: 'center' }}>
@@ -71,6 +79,18 @@ export function TextField({
             fontFamily: fonts.body,
             fontSize: fontSize.body,
             opacity: editable ? 1 : 0.6,
+            ...(large
+              ? {
+                  minHeight: size.button + spacing.lg,
+                  borderWidth: 0,
+                  borderBottomWidth: border.thick,
+                  borderRadius: 0,
+                  backgroundColor: 'transparent',
+                  fontFamily: fonts.heading,
+                  fontSize: fontSize.h1,
+                  textAlign: 'center' as const,
+                }
+              : null),
           }}
           {...rest}
         />

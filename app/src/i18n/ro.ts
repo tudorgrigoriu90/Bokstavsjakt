@@ -80,7 +80,7 @@ export const ro: Dictionary = {
     deck: {
       filled: '{category}, completat',
       empty: '{category}, gol',
-      swipe: 'Glisează în sus sau în jos ca să schimbi categoria',
+      swipe: 'Glisează',
       menu: 'Categorii',
       startsWith: 'Începe cu {letter}',
     },

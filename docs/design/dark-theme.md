@@ -96,3 +96,19 @@ The APP track's token contrast test (BJ-118) reads the same `contrastPairs` from
 | Focus ring (non-text) | `focus` on `background` | 3 | 7.35 | 9.37 | ✓ |
 | Valid ✓ icon (non-text) | `success` on `surface` | 3 | 4.87 | 6.21 | ✓ |
 | Timer fill in the last 10 s (non-text) | `timerLow` on `surfaceAlt` | 3 | 5.23 | 4.61 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck1` | 4.5 | 11.93 | 8.80 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck1` | 4.5 | 4.97 | 5.47 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck2` | 4.5 | 13.15 | 8.29 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck2` | 4.5 | 5.48 | 5.16 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck3` | 4.5 | 12.37 | 7.91 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck3` | 4.5 | 5.15 | 4.92 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck4` | 4.5 | 12.29 | 8.09 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck4` | 4.5 | 5.12 | 5.04 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck5` | 4.5 | 12.32 | 8.27 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck5` | 4.5 | 5.13 | 5.14 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck6` | 4.5 | 11.74 | 9.04 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck6` | 4.5 | 4.89 | 5.62 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck7` | 4.5 | 12.59 | 7.51 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck7` | 4.5 | 5.24 | 4.67 | ✓ |
+| Text on a pastel answer card (BJ-466) | `text` on `deck8` | 4.5 | 12.47 | 8.46 | ✓ |
+| Hints on a pastel answer card (BJ-466) | `textMuted` on `deck8` | 4.5 | 5.19 | 5.27 | ✓ |

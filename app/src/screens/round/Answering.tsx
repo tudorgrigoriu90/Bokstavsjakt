@@ -29,7 +29,7 @@ import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
 import { AnswerField } from './AnswerField';
-import { CategoryDeck } from './CategoryDeck';
+import { CategoryDeck, DeckSwipeArea } from './CategoryDeck';
 import { NextFieldButton } from './NextFieldButton';
 import { GameHeader } from './GameHeader';
 
@@ -114,10 +114,8 @@ export function Answering({
   );
   const onNextField = useCallback(() => {
     const i = nextEmptyIndex(useAnswers.getState().answers, focusedField.current);
-    if (i === null) return;
-    if (cards) selectCard(i);
-    else inputs.current[i]?.focus();
-  }, [cards, selectCard]);
+    if (i !== null) inputs.current[i]?.focus();
+  }, []);
   const refs = useMemo(
     () =>
       Array.from({ length: total }, (_, i) => (el: Input | null) => {
@@ -130,75 +128,80 @@ export function Answering({
   const totalMs = Number.isNaN(started) || Number.isNaN(deadline) ? 0 : deadline - started;
 
   return (
-    <Screen
-      scroll={!cards}
-      header={
-        <>
-          <GameHeader
-            title={t('answering.round', {
-              number: round?.number ?? snapshot.room.currentRound,
-              total: snapshot.room.totalRounds,
-            })}
-            letter={round?.letter ?? ''}
-            deadlineAt={round?.deadlineAt}
-            totalMs={totalMs}
-            clockOffsetMs={clockOffsetMs}
-            reconnecting={reconnecting}
-            onLow={() => void haptic('warning')}
+    <DeckSwipeArea enabled={cards} current={current} total={total} onSelect={selectCard}>
+      <Screen
+        scroll={!cards}
+        header={
+          <>
+            <GameHeader
+              title={t('answering.round', {
+                number: round?.number ?? snapshot.room.currentRound,
+                total: snapshot.room.totalRounds,
+              })}
+              letter={round?.letter ?? ''}
+              deadlineAt={round?.deadlineAt}
+              totalMs={totalMs}
+              clockOffsetMs={clockOffsetMs}
+              reconnecting={reconnecting}
+              onLow={() => void haptic('warning')}
+            />
+            {online ? null : <Banner text={t('answering.offline')} testID="offline" />}
+            {sentOnLeave ? (
+              <Banner text={t('answering.sentOnLeave')} testID="sent-on-leave" />
+            ) : null}
+            {diacritics !== null ? (
+              <Text variant="caption" color="textMuted" center testID="diacritics-hint">
+                {t('country.diacritics', { examples: diacritics })}
+              </Text>
+            ) : null}
+          </>
+        }
+        footer={
+          <StopFooter
+            snapshot={snapshot}
+            total={total}
+            disabled={!canEdit || snapshot.room.state !== 'ANSWERING'}
+            onStopped={onStopped}
+            // The cards move with "Nästa", swipes and the side menu (BJ-466).
+            onNextField={cards ? undefined : onNextField}
           />
-          {online ? null : <Banner text={t('answering.offline')} testID="offline" />}
-          {sentOnLeave ? <Banner text={t('answering.sentOnLeave')} testID="sent-on-leave" /> : null}
-          {diacritics !== null ? (
-            <Text variant="caption" color="textMuted" center testID="diacritics-hint">
-              {t('country.diacritics', { examples: diacritics })}
-            </Text>
-          ) : null}
-        </>
-      }
-      footer={
-        <StopFooter
-          snapshot={snapshot}
-          total={total}
-          disabled={!canEdit || snapshot.room.state !== 'ANSWERING'}
-          onStopped={onStopped}
-          onNextField={onNextField}
-        />
-      }
-    >
-      {cards ? (
-        <RoomDeck labels={categories.map((c) => c.name)} current={current} onSelect={selectCard}>
-          {total > 0 ? (
+        }
+      >
+        {cards ? (
+          <RoomDeck labels={categories.map((c) => c.name)} current={current} onSelect={selectCard}>
+            {total > 0 ? (
+              <AnswerField
+                card
+                index={current}
+                total={total}
+                category={categories[current]?.name ?? ''}
+                letter={round?.letter ?? ''}
+                lang={lang}
+                editable={canEdit}
+                inputRef={setCardInput}
+                onNext={onCardNext}
+                onFocusField={onFocusField}
+              />
+            ) : null}
+          </RoomDeck>
+        ) : (
+          categories.map((category, i) => (
             <AnswerField
-              card
-              index={current}
+              key={`${roundId}-${i}`}
+              index={i}
               total={total}
-              category={categories[current]?.name ?? ''}
+              category={category.name}
               letter={round?.letter ?? ''}
               lang={lang}
               editable={canEdit}
-              inputRef={setCardInput}
-              onNext={onCardNext}
+              inputRef={refs[i] ?? null}
+              onNext={onNext}
               onFocusField={onFocusField}
             />
-          ) : null}
-        </RoomDeck>
-      ) : (
-        categories.map((category, i) => (
-          <AnswerField
-            key={`${roundId}-${i}`}
-            index={i}
-            total={total}
-            category={category.name}
-            letter={round?.letter ?? ''}
-            lang={lang}
-            editable={canEdit}
-            inputRef={refs[i] ?? null}
-            onNext={onNext}
-            onFocusField={onFocusField}
-          />
-        ))
-      )}
-    </Screen>
+          ))
+        )}
+      </Screen>
+    </DeckSwipeArea>
   );
 }
 
@@ -225,7 +228,8 @@ interface StopFooterProps {
   total: number;
   disabled: boolean;
   onStopped?: () => void;
-  onNextField: () => void;
+  /** "Nästa fält" (BJ-451); absent in the cards layout. */
+  onNextField?: () => void;
 }
 
 /** "6/8 ifyllda" + STOPP (or the time-only note). Re-renders on the filled count only. */
@@ -267,9 +271,9 @@ function StopFooter({ snapshot, total, disabled, onStopped, onNextField }: StopF
     }
   };
 
-  const nextField = (
+  const nextField = onNextField ? (
     <NextFieldButton disabled={disabled || filled === total} onPress={onNextField} />
-  );
+  ) : null;
 
   return (
     <>

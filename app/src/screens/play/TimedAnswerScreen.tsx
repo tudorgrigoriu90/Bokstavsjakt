@@ -11,7 +11,7 @@ import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { nextEmptyIndex } from '@/lib/nextEmpty';
-import { CategoryDeck } from '@/screens/round/CategoryDeck';
+import { CategoryDeck, DeckSwipeArea } from '@/screens/round/CategoryDeck';
 import { NextFieldButton } from '@/screens/round/NextFieldButton';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
@@ -144,6 +144,7 @@ export function TimedAnswerScreen({
         key={card ? 'card' : field.key}
         label={card ? t('answering.deck.startsWith', { letter }) : field.label}
         autoFocus={card}
+        large={card}
         accessibilityLabel={t('solo.fieldA11y', {
           category: field.label,
           index: i + 1,
@@ -180,82 +181,89 @@ export function TimedAnswerScreen({
   };
 
   return (
-    <Screen
-      scroll={!cards}
-      header={
-        <TopBar
-          title={title}
-          onBack={onQuit}
-          backLabel={t('a11y.back')}
-          right={
-            <Text
-              variant="h2"
-              color="onSecondary"
-              accessibilityLabel={t('solo.timeLeftA11y', { seconds: left })}
-            >
-              {formatClock(left)}
+    <DeckSwipeArea enabled={cards} current={current} total={fields.length} onSelect={focusField}>
+      <Screen
+        scroll={!cards}
+        header={
+          <TopBar
+            title={title}
+            onBack={onQuit}
+            backLabel={t('a11y.back')}
+            right={
+              <Text
+                variant="h2"
+                color="onSecondary"
+                accessibilityLabel={t('solo.timeLeftA11y', { seconds: left })}
+              >
+                {formatClock(left)}
+              </Text>
+            }
+          />
+        }
+        footer={
+          <>
+            <Text color="textMuted" center>
+              {t('solo.filled', { count: filled, total: fields.length })}
             </Text>
-          }
-        />
-      }
-      footer={
-        <>
-          <Text color="textMuted" center>
-            {t('solo.filled', { count: filled, total: fields.length })}
-          </Text>
-          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-            <NextFieldButton
-              disabled={busy || filled === fields.length}
-              onPress={() => focusField(nextEmptyIndex(answersRef.current, focusedField.current))}
-            />
-            <Button
-              label={finishLabel}
-              onPress={finish}
-              disabled={busy}
-              loading={busy}
-              style={{ flex: 1 }}
+            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+              {cards ? null : (
+                // The cards move with "Nästa", swipes and the side menu (BJ-466).
+                <NextFieldButton
+                  disabled={busy || filled === fields.length}
+                  onPress={() =>
+                    focusField(nextEmptyIndex(answersRef.current, focusedField.current))
+                  }
+                />
+              )}
+              <Button
+                label={finishLabel}
+                onPress={finish}
+                disabled={busy}
+                loading={busy}
+                style={{ flex: 1 }}
+              />
+            </View>
+          </>
+        }
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+          <LetterTile letter={letter} accessibilityLabel={t('a11y.letterTile', { letter })} />
+          <View
+            testID={timerTestID}
+            importantForAccessibility="no-hide-descendants"
+            style={{
+              flex: 1,
+              height: 12,
+              borderRadius: radius.pill,
+              borderWidth: 1,
+              borderColor: colors.outline,
+              backgroundColor: colors.surfaceAlt,
+              overflow: 'hidden',
+            }}
+          >
+            <View
+              testID={`${timerTestID}-fill`}
+              style={{
+                width: `${Math.round(fraction * 100)}%`,
+                height: '100%',
+                backgroundColor: low ? colors.timerLow : colors.accent,
+              }}
             />
           </View>
-        </>
-      }
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <LetterTile letter={letter} accessibilityLabel={t('a11y.letterTile', { letter })} />
-        <View
-          testID={timerTestID}
-          importantForAccessibility="no-hide-descendants"
-          style={{
-            flex: 1,
-            height: 12,
-            borderRadius: radius.pill,
-            borderWidth: 1,
-            borderColor: colors.outline,
-            backgroundColor: colors.surfaceAlt,
-            overflow: 'hidden',
-          }}
-        >
-          <View
-            testID={`${timerTestID}-fill`}
-            style={{
-              width: `${Math.round(fraction * 100)}%`,
-              height: '100%',
-              backgroundColor: low ? colors.timerLow : colors.accent,
-            }}
-          />
         </View>
-      </View>
-      {cards ? (
-        <CategoryDeck
-          labels={fields.map((f) => f.label)}
-          filled={answers.map((a) => a.trim() !== '')}
-          current={current}
-          onSelect={focusField}
-        >
-          {renderField(current, true)}
-        </CategoryDeck>
-      ) : (
-        fields.map((_, i) => renderField(i, false))
-      )}
-    </Screen>
+        {cards ? (
+          <CategoryDeck
+            labels={fields.map((f) => f.label)}
+            filled={answers.map((a) => a.trim() !== '')}
+            current={current}
+            onSelect={focusField}
+          >
+            {renderField(current, true)}
+          </CategoryDeck>
+        ) : (
+          fields.map((_, i) => renderField(i, false))
+        )}
+      </Screen>
+    </DeckSwipeArea>
   );
 }

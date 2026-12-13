@@ -83,7 +83,7 @@ export const sv = {
     deck: {
       filled: '{category}, ifylld',
       empty: '{category}, tom',
-      swipe: 'Svep upp eller ned för att byta kategori',
+      swipe: 'Svep',
       menu: 'Kategorier',
       startsWith: 'Börjar på {letter}',
     },

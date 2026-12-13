@@ -83,7 +83,7 @@ export const pl: Dictionary = {
     deck: {
       filled: '{category}, wypełnione',
       empty: '{category}, puste',
-      swipe: 'Przesuń w górę lub w dół, aby zmienić kategorię',
+      swipe: 'Przesuń',
       menu: 'Kategorie',
       startsWith: 'Zaczyna się na {letter}',
     },

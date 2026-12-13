@@ -289,7 +289,7 @@ describe('Answering in the cards layout (BJ-463)', () => {
     expect(input().props.returnKeyType).toBe('next');
     expect(screen.getByTestId('deck-current')).toHaveTextContent('Stad');
     expect(screen.getByText('Börjar på Ö', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.getByTestId('deck-item-3')).toHaveTextContent('○ Glass');
+    expect(screen.getByTestId('deck-item-3')).toHaveTextContent('Glass');
   });
 
   it('typing ticks the category; "Nästa" goes to the next empty one, then closes the keyboard', async () => {
@@ -300,7 +300,7 @@ describe('Answering in the cards layout (BJ-463)', () => {
     await fireEvent.press(screen.getByTestId('deck-item-1'));
     expect(input().props.accessibilityLabel).toBe('Land, svar 2 av 4');
     await fireEvent.changeText(input(), 'Oman');
-    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('✓ Land');
+    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('Land✓');
     await fireEvent(input(), 'submitEditing');
     expect(input().props.accessibilityLabel).toBe('Djur, svar 3 av 4');
     expect(focus).toHaveBeenCalled();
@@ -313,15 +313,14 @@ describe('Answering in the cards layout (BJ-463)', () => {
     expect(screen.getByText('4/4 ifyllda')).toBeOnTheScreen();
   });
 
-  it('a swipe up moves to the next category and "Nästa fält" to the next empty one', async () => {
+  it('a swipe up anywhere moves to the next category; no "Nästa fält" button (BJ-466)', async () => {
     jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
     await show();
-    const card = screen.getByTestId('deck-card');
-    await fireEvent(card, 'touchStart', { nativeEvent: { pageX: 0, pageY: 400 } });
-    await fireEvent(card, 'touchEnd', { nativeEvent: { pageX: 0, pageY: 300 } });
+    const area = screen.getByTestId('deck-swipe');
+    await fireEvent(area, 'touchStart', { nativeEvent: { pageX: 0, pageY: 400 } });
+    await fireEvent(area, 'touchEnd', { nativeEvent: { pageX: 0, pageY: 300 } });
     expect(input().props.accessibilityLabel).toBe('Land, svar 2 av 4');
-    await fireEvent.changeText(input(), 'Oman');
-    await fireEvent.press(screen.getByRole('button', { name: 'Nästa fält' }));
-    expect(input().props.accessibilityLabel).toBe('Djur, svar 3 av 4');
+    expect(screen.queryByRole('button', { name: 'Nästa fält' })).toBeNull();
+    expect(screen.getByTestId('stop')).toBeOnTheScreen();
   });
 });

@@ -76,7 +76,7 @@ export const en: Dictionary = {
     deck: {
       filled: '{category}, filled',
       empty: '{category}, empty',
-      swipe: 'Swipe up or down to change category',
+      swipe: 'Swipe',
       menu: 'Categories',
       startsWith: 'Starts with {letter}',
     },

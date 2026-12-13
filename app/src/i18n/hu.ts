@@ -80,7 +80,7 @@ export const hu: Dictionary = {
     deck: {
       filled: '{category}, kitöltve',
       empty: '{category}, üres',
-      swipe: 'Húzd felfelé vagy lefelé a kategóriaváltáshoz',
+      swipe: 'Húzd',
       menu: 'Kategóriák',
       startsWith: 'Kezdőbetű: {letter}',
     },

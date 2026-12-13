@@ -82,7 +82,7 @@ export const cs: Dictionary = {
     deck: {
       filled: '{category}, vyplněno',
       empty: '{category}, prázdné',
-      swipe: 'Přejeď nahoru nebo dolů pro změnu kategorie',
+      swipe: 'Přejeď',
       menu: 'Kategorie',
       startsWith: 'Začíná na {letter}',
     },

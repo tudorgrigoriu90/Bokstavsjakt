@@ -65,6 +65,7 @@ export const AnswerField = memo(function AnswerField({
       testID={`answer-${index}`}
       label={card ? t('answering.deck.startsWith', { letter }) : category}
       autoFocus={card}
+      large={card}
       accessibilityLabel={t('a11y.answering.field', { category, index: index + 1, total })}
       value={value}
       onChangeText={(v) => setAnswer(index, v)}

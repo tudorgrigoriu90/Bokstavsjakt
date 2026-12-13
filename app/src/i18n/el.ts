@@ -81,7 +81,7 @@ export const el: Dictionary = {
     deck: {
       filled: '{category}, συμπληρωμένο',
       empty: '{category}, κενό',
-      swipe: 'Σύρε πάνω ή κάτω για να αλλάξεις κατηγορία',
+      swipe: 'Σύρε',
       menu: 'Κατηγορίες',
       startsWith: 'Ξεκινά από {letter}',
     },
