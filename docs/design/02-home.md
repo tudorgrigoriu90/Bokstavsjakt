@@ -57,6 +57,8 @@
 | `a11y.home.settings`      | Inställningar                    | Settings                         |
 | `a11y.home.streak`        | Svit: {count} dagar i rad        | Streak: {count} days in a row    |
 
+**Store tile aura (BJ-469, owner's variant A, 2026-12-13).** For players without Pro the store tile sits in a golden aura (`accent` border and glow) that breathes once every 3 s, and its title reads "✦ Butik" (the ✦ is decoration; the button's name stays "Butik. Pro och paket"). With reduced motion the aura is still. Pro players see the plain tile. Home only, never in play, validation or on the podium (FR-124).
+
 ## States
 
 - **Loading daily:** the daily card shows a skeleton (two grey lines, no letter) for ≤ 1 s;

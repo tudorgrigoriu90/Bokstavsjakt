@@ -1,8 +1,9 @@
-import { Text } from 'react-native';
+import { Animated, Text } from 'react-native';
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
 import Home from '../../app/index';
 import { useConnectivity } from '../../src/stores/connectivity';
+import { useEntitlements } from '../../src/stores/entitlements';
 import { useDailyStatus } from '../../src/stores/dailyStatus';
 import { gameDate, stockholmDate } from '../../src/lib/time';
 import { useSettings } from '../../src/stores/settings';
@@ -54,6 +55,34 @@ describe('Home (BJ-140)', () => {
     await renderHome();
     await fireEvent.press(screen.getByRole('button', { name: label }));
     expect(screen).toHavePathname(path);
+  });
+
+  it('gives the store tile a golden aura with ✦ for players without Pro (BJ-469)', async () => {
+    const loop = jest.spyOn(Animated, 'loop');
+    await renderHome();
+    expect(screen.getByTestId('store-aura', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText('✦ Butik')).toBeOnTheScreen();
+    // The ✦ is decoration: the button keeps its plain name.
+    expect(screen.getByRole('button', { name: 'Butik. Pro och paket' })).toBeOnTheScreen();
+    expect(loop).toHaveBeenCalled();
+    loop.mockRestore();
+  });
+
+  it('keeps the aura still with reduced motion (BJ-469)', async () => {
+    useSettings.setState({ reduceMotion: true });
+    const loop = jest.spyOn(Animated, 'loop');
+    await renderHome();
+    expect(screen.getByTestId('store-aura', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(loop).not.toHaveBeenCalled();
+    loop.mockRestore();
+  });
+
+  it('shows a plain store tile to Pro players (BJ-469)', async () => {
+    useEntitlements.setState({ pro: true });
+    await renderHome();
+    expect(screen.queryByTestId('store-aura', { includeHiddenElements: true })).toBeNull();
+    expect(screen.getByText('Butik')).toBeOnTheScreen();
+    expect(screen.queryByText('✦ Butik')).toBeNull();
   });
 
   it('keeps the primary actions in the bottom zone, Skapa rum first', async () => {

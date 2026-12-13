@@ -24,6 +24,7 @@ import { CountrySwitch } from '../country/CountrySwitch';
 import { FriendInvites } from '../friends/FriendInvites';
 import { RecentRooms } from './RecentRooms';
 import { SeasonCard } from './SeasonCard';
+import { StoreTile } from './StoreTile';
 import { UnusedAppBanner } from './UnusedAppBanner';
 
 const go = (href: Href) => () => router.push(href);
@@ -143,7 +144,7 @@ export function HomeScreen() {
             subtitle={t('home.solo.subtitle')}
             onPress={go('/solo')}
           />
-          <Tile
+          <StoreTile
             title={t('home.store.title')}
             subtitle={t('home.store.subtitle')}
             onPress={online ? go('/store') : undefined}
