@@ -32,7 +32,7 @@ Rules:
 
 ```text
 Välkommen till Kubi – det svenska Stad, land, flod-spelet!
-• Spela med upp till 10 vänner – eller 50 med Pro.
+• Spela med upp till 6 vänner – eller 50 med Pro.
 • Å, Ä och Ö är riktiga bokstäver. Örebro räknas på Ö!
 • Dagens utmaning: samma bokstav för hela Sverige varje dag.
 • Gör egna kategorier och granska varandras svar.

@@ -11,7 +11,7 @@ import { resetStores } from '../../../test/utils';
 import { CategoryPickerScreen } from './CategoryPickerScreen';
 
 const custom = (name: string): Category => ({ id: null, name, custom: true, dict: null });
-const NOTE = 'Du har 3 egna kategorier. Med Pro: obegränsat antal egna kategorier.';
+const NOTE = 'Egna kategorier utan Pro: 1 per rum. Med Pro: obegränsat antal egna kategorier.';
 
 let onDone: jest.Mock;
 
@@ -50,11 +50,11 @@ afterEach(() => {
 describe('Custom categories in the picker (BJ-202)', () => {
   it('adds a custom category for a free host and saves it with Klar', async () => {
     await openCustomTab();
-    expect(screen.getByText('0 av 3 egna kategorier')).toBeOnTheScreen();
+    expect(screen.getByText('0 av 1 egen kategori')).toBeOnTheScreen();
     expect(screen.getByText(/Inga egna kategorier än/)).toBeOnTheScreen();
     expect(addButton()).toBeDisabled();
     await addCustom('  Saker i en   ryggsäck ');
-    expect(screen.getByText('1 av 3 egna kategorier')).toBeOnTheScreen();
+    expect(screen.getByText('1 av 1 egen kategori')).toBeOnTheScreen();
     expect(field().props.value).toBe('');
     expect(chipNames().at(-1)).toBe('Saker i en ryggsäck');
     expect(screen.getByRole('link', { name: 'Ta bort Saker i en ryggsäck' })).toBeOnTheScreen();
@@ -72,15 +72,13 @@ describe('Custom categories in the picker (BJ-202)', () => {
     expect(chipNames().at(-1)).toBe('Något i skogen');
   });
 
-  it('locks the field at 3 with the gentle note, the store link and limit_hit', async () => {
+  it('locks the field at 1 with the gentle note, the store link and limit_hit (BJ-467)', async () => {
     const track = jest.spyOn(analytics, 'track');
     const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
     await openCustomTab();
-    await addCustom('Ett ord');
-    await addCustom('Två ord');
     expect(screen.queryByText(NOTE)).toBeNull();
-    await addCustom('Tre ord');
-    expect(screen.getByText('3 av 3 egna kategorier')).toBeOnTheScreen();
+    await addCustom('Ett ord');
+    expect(screen.getByText('1 av 1 egen kategori')).toBeOnTheScreen();
     expect(screen.getByText(NOTE)).toBeOnTheScreen();
     expect(field().props.editable).toBe(false);
     expect(addButton()).toBeDisabled();
@@ -92,11 +90,11 @@ describe('Custom categories in the picker (BJ-202)', () => {
 
   it('frees a slot when a custom category is removed', async () => {
     await openCustomTab({
-      categories: [...DEFAULT_CATEGORIES, custom('A1'), custom('B2'), custom('C3')],
+      categories: [...DEFAULT_CATEGORIES, custom('B2')],
     });
     expect(field().props.editable).toBe(false);
     await fireEvent.press(screen.getByRole('link', { name: 'Ta bort B2' }));
-    expect(screen.getByText('2 av 3 egna kategorier')).toBeOnTheScreen();
+    expect(screen.getByText('0 av 1 egen kategori')).toBeOnTheScreen();
     expect(field().props.editable).toBe(true);
     expect(chipNames()).not.toContain('B2');
   });
@@ -153,7 +151,7 @@ describe('Custom categories in the picker (BJ-202)', () => {
       screen.getByRole('link', { name: 'Välj ”Sak man säger till en katt” från biblioteket' }),
     );
     expect(chipNames().at(-1)).toBe('Sak man säger till en katt');
-    expect(screen.getByText('0 av 3 egna kategorier')).toBeOnTheScreen();
+    expect(screen.getByText('0 av 1 egen kategori')).toBeOnTheScreen();
     expect(screen.queryByTestId('custom-error')).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Klar (9)' }));
     expect(useRoomDraft.getState().settings.categories.at(-1)).toMatchObject({
@@ -162,19 +160,13 @@ describe('Custom categories in the picker (BJ-202)', () => {
     });
   });
 
-  it('notes when a free host has more than 3 (e.g. after a refund)', async () => {
+  it('notes when a free host has more than 1 (e.g. after a refund)', async () => {
     await openCustomTab({
-      categories: [
-        ...DEFAULT_CATEGORIES.slice(0, 3),
-        custom('A1'),
-        custom('B2'),
-        custom('C3'),
-        custom('D4'),
-      ],
+      categories: [...DEFAULT_CATEGORIES.slice(0, 3), custom('A1'), custom('B2')],
     });
-    expect(screen.getByText('4 av 3 egna kategorier')).toBeOnTheScreen();
+    expect(screen.getByText('2 av 1 egen kategori')).toBeOnTheScreen();
     expect(
-      screen.getByText('Utan Pro får rummet ha 3 egna kategorier. Ta bort 1 innan du sparar.'),
+      screen.getByText('Utan Pro får rummet ha 1 egen kategori. Ta bort 1 innan du sparar.'),
     ).toBeOnTheScreen();
   });
 

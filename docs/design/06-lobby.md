@@ -95,7 +95,7 @@ QR expanded (tap [QR]):
   promoted; Starta disabled with `lobby.needTwo`.
 - **Big room (≥ 20):** compact rows 48 dp with 32 dp avatars, sticky count header; chat preview
   collapses to 1 line.
-- **Room full (free host at 10):** host sees an inline note "Rummet är fullt (10). Med Pro: upp
+- **Room full (free host at 6):** host sees an inline note "Rummet är fullt (6). Med Pro: upp
   till 50." (`upsell.roomFull`) with "Läs mer" → 15. Lobby is not an in-game screen.
 - **Reconnecting:** a banner "Ansluter…" under the TopBar; list stays visible (NFR-REL-2).
 - **Host migrated:** snackbar `lobby.hostChanged`; buttons switch instantly.

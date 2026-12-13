@@ -1,3 +1,4 @@
+import { FREE_MAX_PLAYERS } from '@bokstavsjakt/game-core';
 import { router } from 'expo-router';
 
 import { Ornament } from '../../components/Ornament';
@@ -43,9 +44,6 @@ const KIND_BY_CODE: Readonly<Record<string, StateKind>> = {
 export function stateKindFor(code: string): StateKind {
   return KIND_BY_CODE[code] ?? 'unknown';
 }
-
-/** The free room size; the Pro note only makes sense for a room full at this limit (FR-124). */
-const FREE_MAX_PLAYERS = 10;
 
 export interface ErrorStateParams {
   /** room_full: the room's capacity. */
@@ -116,7 +114,9 @@ export function ErrorState({ code, params = {}, onRetry, testID }: ErrorStatePro
           ? t('state.roomFull.bodyUnknown')
           : t('state.roomFull.body', { max: params.max });
       const upsell =
-        params.hostIsPro === false && params.max === FREE_MAX_PLAYERS && !params.inPlay;
+        params.hostIsPro === false &&
+        params.max === FREE_MAX_PLAYERS /* FR-124: only a room full at the free limit */ &&
+        !params.inPlay;
       if (upsell && purchasesAvailable()) {
         note = t('upsell.roomFull');
         secondary = { label: t('state.readMore'), onPress: () => router.push('/store') };

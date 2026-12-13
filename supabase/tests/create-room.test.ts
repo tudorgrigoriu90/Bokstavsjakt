@@ -66,7 +66,7 @@ describe('create_room', () => {
     });
     expect(s.room.settings).toEqual({
       language: 'sv',
-      maxPlayers: 10,
+      maxPlayers: 6,
       rounds: 5,
       timePreset: 'normal',
       stopRule: 'all_filled',
@@ -150,8 +150,8 @@ describe('create_room', () => {
   it('Gherkin: a free host cannot open a 50-player room (pro_required); Pro can, > 50 never', async () => {
     const free = await db.createUser();
     expect((await createError(free, { maxPlayers: 50 })).code).toBe('pro_required');
-    expect((await createError(free, { maxPlayers: 11 })).code).toBe('pro_required');
-    expect((await create(free, { maxPlayers: 10 })).room.settings.maxPlayers).toBe(10);
+    expect((await createError(free, { maxPlayers: 7 })).code).toBe('pro_required');
+    expect((await create(free, { maxPlayers: 6 })).room.settings.maxPlayers).toBe(6);
     const pro = await db.createUser();
     await db.grant(pro);
     const s = await create(pro, { maxPlayers: 50 });
@@ -278,15 +278,18 @@ describe('create_room', () => {
     expect((await create(uid, {}, { password: null })).room.hasPassword).toBe(false);
   });
 
-  it('custom categories: > 3 without Pro → custom_category_limit; Pro unlimited', async () => {
+  it('custom categories: > 1 without Pro → custom_category_limit; Pro unlimited', async () => {
     const free = await db.createUser();
     const four = [custom('Band'), custom('Bil'), custom('Glass'), custom('Gottepåse')];
-    expect(await createError(free, { categories: four })).toMatchObject({
+    expect(
+      await createError(free, { categories: [...classics(2), ...four.slice(0, 2)] }),
+    ).toMatchObject({
       code: 'custom_category_limit',
-      detail: '{"field": "categories", "limit": 3}',
+      detail: '{"field": "categories", "limit": 1}',
     });
     expect(
-      (await create(free, { categories: four.slice(0, 3) })).room.settings.categories,
+      (await create(free, { categories: [...classics(2), ...four.slice(0, 1)] })).room.settings
+        .categories,
     ).toHaveLength(3);
     const pro = await db.createUser();
     await db.grant(pro);

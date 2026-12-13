@@ -49,10 +49,10 @@ describe('LimitNote', () => {
     resetStores();
   });
 
-  it('room full: "Rummet är fullt (10). Med Pro: upp till 50." with Läs mer → store', async () => {
+  it('room full: "Rummet är fullt (6). Med Pro: upp till 50." with Läs mer → store', async () => {
     const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
-    await render(<LimitNote limit="players" max={10} where={{ room: 'LOBBY' }} />);
-    expect(screen.getByText('Rummet är fullt (10). Med Pro: upp till 50.')).toBeOnTheScreen();
+    await render(<LimitNote limit="players" max={6} where={{ room: 'LOBBY' }} />);
+    expect(screen.getByText('Rummet är fullt (6). Med Pro: upp till 50.')).toBeOnTheScreen();
     expect(trackSpy).toHaveBeenCalledWith('limit_hit', { limit: 'players' });
     await fireEvent.press(screen.getByRole('link', { name: 'Läs mer' }));
     expect(push).toHaveBeenCalledWith({ pathname: '/store', params: { from: 'limit' } });
@@ -63,13 +63,15 @@ describe('LimitNote', () => {
     await render(
       <LimitNote
         limit="custom_categories"
-        max={3}
+        max={1}
         where={{ screen: 'categoryPicker' }}
         onReadMore={onReadMore}
       />,
     );
     expect(
-      screen.getByText('Du har 3 egna kategorier. Med Pro: obegränsat antal egna kategorier.'),
+      screen.getByText(
+        'Egna kategorier utan Pro: 1 per rum. Med Pro: obegränsat antal egna kategorier.',
+      ),
     ).toBeOnTheScreen();
     expect(trackSpy).toHaveBeenCalledWith('limit_hit', { limit: 'custom_categories' });
     await fireEvent.press(screen.getByRole('link', { name: 'Läs mer' }));
@@ -86,16 +88,16 @@ describe('LimitNote', () => {
 
   it('is never a modal and tracks limit_hit only once per mount', async () => {
     const { rerender } = await render(
-      <LimitNote limit="players" max={10} where={{ room: 'LOBBY' }} />,
+      <LimitNote limit="players" max={6} where={{ room: 'LOBBY' }} />,
     );
-    await rerender(<LimitNote limit="players" max={10} where={{ room: 'LOBBY' }} />);
+    await rerender(<LimitNote limit="players" max={6} where={{ room: 'LOBBY' }} />);
     expect(trackSpy.mock.calls.filter(([e]) => e === 'limit_hit')).toHaveLength(1);
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('in play it states only the fact: no Pro mention, no link', async () => {
-    await render(<LimitNote limit="players" max={10} where={{ room: 'ANSWERING' }} />);
-    expect(screen.getByText('Rummet är fullt (10).')).toBeOnTheScreen();
+    await render(<LimitNote limit="players" max={6} where={{ room: 'ANSWERING' }} />);
+    expect(screen.getByText('Rummet är fullt (6).')).toBeOnTheScreen();
     expect(screen.queryByText(/Pro/)).toBeNull();
     expect(screen.queryByRole('link')).toBeNull();
   });

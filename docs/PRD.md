@@ -168,7 +168,7 @@ This section is the **single source of truth** for game logic. All rules are imp
 - A letter-reveal animation lasts ≤ 2 s and is skippable.
 
 ### 6.2 Categories
-- A room has **3–15 categories** (default 8). Free rooms can use up to 3 custom categories; Pro hosts have unlimited custom categories and saved category sets (§9).
+- A room has **3–15 categories** (default 8). Free rooms can use 1 custom category (a taste, BJ-467); Pro hosts have unlimited custom categories and saved category sets (§9).
 - A category name is 2–30 characters, passes the profanity filter, and is unique within the room (case-insensitive).
 - The built-in Swedish category library contains at least 120 categories in themes (§10.2).
 
@@ -274,7 +274,7 @@ stateDiagram-v2
 ### 7.3 Rooms and lobby (E03)
 | ID | Requirement | Priority | Phase |
 |---|---|---|---|
-| FR-020 | **Create room** with settings: max players (2–10 free; up to **50** with Pro), rounds (1–20), time preset, STOPP rule, letter pool, categories, review timer, host override on/off, chat mode (§7.9), optional **password** (4–12 chars). | Must | MVP |
+| FR-020 | **Create room** with settings: max players (2–6 free; up to **50** with Pro; a room keeps a larger size it already has, BJ-467), rounds (1–20), time preset, STOPP rule, letter pool, categories, review timer, host override on/off, chat mode (§7.9), optional **password** (4–12 chars). | Must | MVP |
 | FR-021 | A room gets a 6-character join code from an unambiguous alphabet (no 0/O/1/I/L). Codes are unique among open rooms. | Must | MVP |
 | FR-022 | **Join** by code, link or QR code (the app shows the QR code in the lobby). Password-protected rooms ask for the password. | Must | MVP |
 | FR-023 | The lobby shows players (avatar, nickname, host crown, Pro badge if any), settings summary, an invite/share button, and a "Starta" button (host only, ≥ 2 players). | Must | MVP |
@@ -368,10 +368,10 @@ stateDiagram-v2
 | ID | Requirement | Priority | Phase |
 |---|---|---|---|
 | FR-120 | A store screen with **Pro** (one-time) and category packs, and from phase 2 the **Kubi Club** subscription (monthly / yearly, ADR 0009) with its renewal price, period and how to cancel shown before purchase; prices loaded from the store (localised, VAT included). | Must | MVP |
-| FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players, unlimited custom categories, saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
+| FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players (free 6), unlimited custom categories (free 1), saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
 | FR-122 | "Återställ köp" (restore purchases). | Must | MVP |
 | FR-123 | Entitlements are verified **server-side** (store receipt → webhook → `entitlements` table). The server enforces Pro-only room sizes and limits. The client UI only reflects them. | Must | MVP |
-| FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, and as a gentle note when a free limit is hit ("Rummet är fullt (10). Med Pro: upp till 50."). | Must | MVP |
+| FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, and as a gentle note when a free limit is hit ("Rummet är fullt (6). Med Pro: upp till 50."). | Must | MVP |
 
 ### 7.14 Statistics and profile (E14)
 | ID | Requirement | Priority | Phase |
@@ -414,16 +414,18 @@ stateDiagram-v2
 ### 8.2 Free vs Pro
 | Feature | Free | Pro |
 |---|---|---|
-| Create and join rooms | ✅ (max 10 players) | ✅ up to **50 players** |
+| Create and join rooms | ✅ (max 6 players) | ✅ up to **50 players** |
 | Join rooms hosted by Pro users | ✅ (up to 50) | ✅ |
 | Built-in category library | ✅ | ✅ |
-| Custom categories per room | 3 | Unlimited |
+| Custom categories per room | 1 | Unlimited |
 | Saved category sets | – | ✅ (50) |
 | Daily challenge and streak | ✅ | ✅ |
 | Solo practice | ✅ | ✅ |
 | Seasonal sets | During the season | Permanently |
 | Extended statistics | – | ✅ |
 | Pro badge | – | ✅ (optional) |
+
+Free limits were lowered on 2026-12-13 (owner decision, BJ-467): 6 players (was 10) and 1 custom category (was 3), "just a taste". Rooms that already exist keep their size and unchanged categories.
 
 **Kubi Club (built, ADR 0009; extended statistics come with Pro or Club).** An optional subscription for returning daily players, separate from Pro (neither unlocks the other): a monthly themed category pack, daily-challenge leagues per season (Bronze → Diamond), private friend and office leagues, two streak shields a month, extended statistics and a yearly "Wrapped". Club never changes scoring or validation and never raises room limits; free players keep the full game, the daily challenge and its leaderboard.
 
@@ -747,7 +749,7 @@ Requirements:
 | Phase | Scope | Exit criteria |
 |---|---|---|
 | **0: Foundations** | Repo, CI, Expo app shell, Supabase project, migrations framework, `game-core` with test vectors, i18n, design tokens, privacy/terms pages, licence tracking | CI green, `verify` passes, empty app runs on device |
-| **1: MVP (Android, SE)** | E01–E15 items marked MVP: rooms up to 10/50, custom categories, password, validation, scoring, results, rematch, chat modes, moderation, daily challenge, solo practice, share card, Pro and restore, settings, delete/export, analytics consent | All MVP FRs DONE, NFRs verified (load test, a11y, security checklist), closed test passed, store listing ready |
+| **1: MVP (Android, SE)** | E01–E15 items marked MVP: rooms up to 10/50 (free 6 since BJ-467), custom categories, password, validation, scoring, results, rematch, chat modes, moderation, daily challenge, solo practice, share card, Pro and restore, settings, delete/export, analytics consent | All MVP FRs DONE, NFRs verified (load test, a11y, security checklist), closed test passed, store listing ready |
 | **1.1** | Category packs, seasonal events, account linking, extended stats, host override, iOS (if approved) | Pack purchase flow tested; iOS review passed |
 | **2** | School mode, iOS. (Public rooms and quick play, web, bots, pass-and-play, friends and invites, Romanian and Club were built before launch, §1.2; public rooms stay behind their flag until the owner turns them on.) | Owner decision |
 
@@ -897,3 +899,4 @@ Rules for the backlog:
 | 1.0 | 2026-12-01 | First complete draft for backlog creation |
 | 1.1 | 2026-12-01 | Visual direction decided: "Folkkonst" (§9.2 design tokens, fonts, component style, ornaments, seasonal skins; D7 closed) |
 | 1.2 | 2026-12-11 | As built (BJ-407): §1.2 added (Kubi, Romania, web, Club, public rooms, owner decisions of 2026-12-10 and 2026-12-11); G4, §2.2, §6.3 (*Först klar*, server-counted STOPP), §6.6 (reports saved per tap, connected reviewers, search link), FR-041, FR-077, FR-162, §8.2–8.3, §15 and D1/D8 updated |
+| 1.3 | 2026-12-13 | Smaller free rooms (BJ-467): §6 categories, FR-020, FR-121, FR-124 and §8.2 – free hosts get 6 players and 1 custom category; existing rooms keep theirs |

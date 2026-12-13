@@ -84,14 +84,14 @@ with the system language set to English.
 The nightly Maestro run (`app/e2e`, BJ-318) cannot buy: Play Billing needs a signed build from a
 test track and a licence tester account. This section is the purchase end-to-end check (PRD §13).
 
-| #   | Check                                                                            | Pass/Fail | Date | Notes |
-| --- | -------------------------------------------------------------------------------- | --------- | ---- | ----- |
-| 6.1 | Store shows localised prices incl. VAT from Google Play (no hard-coded price)    |           |      |       |
-| 6.2 | Buy Pro → "Tack! Pro är upplåst." → create a 50-player room succeeds             |           |      |       |
-| 6.3 | Cancel a purchase → friendly message, nothing unlocked                           |           |      |       |
-| 6.4 | Uninstall/reinstall (new anonymous user) → "Återställ köp" restores Pro          |           |      |       |
-| 6.5 | Refund/revoke in Play Console → Pro removed server-side after the webhook        |           |      |       |
-| 6.6 | Free host at 10 players sees the calm "Med Pro: upp till 50." note, nothing more |           |      |       |
+| #   | Check                                                                           | Pass/Fail | Date | Notes |
+| --- | ------------------------------------------------------------------------------- | --------- | ---- | ----- |
+| 6.1 | Store shows localised prices incl. VAT from Google Play (no hard-coded price)   |           |      |       |
+| 6.2 | Buy Pro → "Tack! Pro är upplåst." → create a 50-player room succeeds            |           |      |       |
+| 6.3 | Cancel a purchase → friendly message, nothing unlocked                          |           |      |       |
+| 6.4 | Uninstall/reinstall (new anonymous user) → "Återställ köp" restores Pro         |           |      |       |
+| 6.5 | Refund/revoke in Play Console → Pro removed server-side after the webhook       |           |      |       |
+| 6.6 | Free host at 6 players sees the calm "Med Pro: upp till 50." note, nothing more |           |      |       |
 
 ## 7. Settings, privacy, data
 

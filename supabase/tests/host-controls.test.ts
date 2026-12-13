@@ -85,6 +85,24 @@ describe('update_room_settings', () => {
     ).toBe('custom_category_limit');
   });
 
+  it('BJ-467: a free room opened under the old limit (10) keeps it; raising it needs Pro', async () => {
+    const { host, roomId } = await lobby(0);
+    await db.sql(
+      `update rooms set max_players = 10,
+              settings = jsonb_set(settings, '{maxPlayers}', '10') where id = $1`,
+      [roomId],
+    );
+    const s = await db.rpc<Snap>(host, 'update_room_settings', {
+      roomId,
+      settings: { maxPlayers: 10, rounds: 3 },
+    });
+    expect(s.room.settings.maxPlayers).toBe(10);
+    expect(
+      (await db.rpcError(host, 'update_room_settings', { roomId, settings: { maxPlayers: 11 } }))
+        .code,
+    ).toBe('pro_required');
+  });
+
   it('maxPlayers cannot drop below the players present', async () => {
     const { host, roomId } = await lobby(2);
     expect(

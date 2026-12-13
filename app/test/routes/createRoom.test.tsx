@@ -50,7 +50,7 @@ describe('Create room (BJ-156)', () => {
   it('shows the defaults with screen-reader labels', async () => {
     await open();
     expect(screen.getByRole('adjustable', { name: 'Antal omgångar, 5' })).toBeOnTheScreen();
-    expect(screen.getByRole('adjustable', { name: 'Max spelare, 10' })).toBeOnTheScreen();
+    expect(screen.getByRole('adjustable', { name: 'Max spelare, 6' })).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'Normal 90 s' })).toBeChecked();
     expect(screen.getByRole('radio', { name: 'Alla fält ifyllda' })).toBeChecked();
     expect(screen.getByRole('radio', { name: '20 s' })).toBeChecked();
@@ -61,19 +61,19 @@ describe('Create room (BJ-156)', () => {
     expect(createButton().props.accessibilityLabel).toBe('Skapa rum');
   });
 
-  it('caps a free host at 10 with the gentle Pro note', async () => {
+  it('caps a free host at 6 with the gentle Pro note', async () => {
     await open();
     expect(screen.getByText('Med Pro: upp till 50.')).toBeOnTheScreen();
     expect(screen.getByTestId('maxPlayers-inc')).toBeDisabled();
     await fireEvent.press(screen.getByTestId('maxPlayers-dec'));
-    expect(screen.getByRole('adjustable', { name: 'Max spelare, 9' })).toBeOnTheScreen();
+    expect(screen.getByRole('adjustable', { name: 'Max spelare, 5' })).toBeOnTheScreen();
     expect(screen.queryByText('Med Pro: upp till 50.')).toBeNull();
     await fireEvent.press(screen.getByTestId('maxPlayers-inc'));
     await fireEvent.press(screen.getByRole('link', { name: 'Läs mer' }));
     expect(screen).toHavePathname('/store');
   });
 
-  it('in the browser game the 10-player cap links to the app, not to Pro (BJ-282)', async () => {
+  it('in the browser game the 6-player cap links to the app, not to Pro (BJ-282)', async () => {
     jest.replaceProperty(Platform, 'OS', 'web');
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await open();
@@ -87,10 +87,10 @@ describe('Create room (BJ-156)', () => {
   it('lets a Pro host go up to 50 without any note', async () => {
     await open({ pro: true });
     expect(screen.queryByText('Med Pro: upp till 50.')).toBeNull();
-    const stepper = screen.getByRole('adjustable', { name: 'Max spelare, 10' });
+    const stepper = screen.getByRole('adjustable', { name: 'Max spelare, 6' });
     await fireEvent(stepper, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-    expect(screen.getByRole('adjustable', { name: 'Max spelare, 11' })).toBeOnTheScreen();
-    for (let i = 0; i < 45; i++) await fireEvent.press(screen.getByTestId('maxPlayers-inc'));
+    expect(screen.getByRole('adjustable', { name: 'Max spelare, 7' })).toBeOnTheScreen();
+    for (let i = 0; i < 43; i++) await fireEvent.press(screen.getByTestId('maxPlayers-inc'));
     expect(screen.getByRole('adjustable', { name: 'Max spelare, 50' })).toBeOnTheScreen();
     expect(screen.getByTestId('maxPlayers-inc')).toBeDisabled();
   });
@@ -217,7 +217,7 @@ describe('Create room (BJ-156)', () => {
 
   it.each([
     ['pro_required', 'maxPlayers-error', 'Det här kräver Pro.'],
-    ['custom_category_limit', 'categories-error', 'Du kan ha 3 egna kategorier per rum.'],
+    ['custom_category_limit', 'categories-error', 'Utan Pro kan rummet ha 1 egen kategori.'],
     ['pack_required', 'categories-error', 'Den här kategorin ingår i ett paket.'],
     ['profanity', 'categories-error', 'Det ordet går inte att använda. Välj ett annat.'],
     [
@@ -269,9 +269,9 @@ describe('Create room (BJ-156)', () => {
     ],
     [
       'custom_category_limit',
-      '{"field":"categories","limit":3}',
+      '{"field":"categories","limit":1}',
       'categories-error',
-      'Du kan ha 3 egna kategorier per rum.',
+      'Utan Pro kan rummet ha 1 egen kategori.',
     ],
     ['pro_required', 'not json', 'maxPlayers-error', 'Det här kräver Pro.'],
   ])('routes %s with detail %s to the named control', async (code, detail, testID, text) => {
@@ -352,7 +352,7 @@ describe('Create room (BJ-156)', () => {
     await renderRouter(routes, { initialUrl: '/room/create' });
     await screen.findByRole('header', { name: 'Skapa rum' });
     expect(fake.rpc).toHaveBeenCalledWith('get_entitlements', { p: {} });
-    expect(await screen.findByRole('adjustable', { name: 'Max spelare, 10' })).toBeOnTheScreen();
+    expect(await screen.findByRole('adjustable', { name: 'Max spelare, 6' })).toBeOnTheScreen();
     expect(screen.queryByText('Med Pro: upp till 50.')).toBeNull();
   });
 

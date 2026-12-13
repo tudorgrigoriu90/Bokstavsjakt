@@ -144,7 +144,7 @@ describe('shared constants come from game-core', () => {
     expect(shape.timePreset.options).toEqual(TIME_PRESET_KEYS);
     expect(shape.stopRule.options).toEqual([...STOP_RULES]);
     expect([...shape.reviewTimer.values].sort()).toEqual([...REVIEW_TIMERS].sort());
-    expect(FREE_MAX_PLAYERS).toBe(10);
+    expect(FREE_MAX_PLAYERS).toBe(6);
   });
 
   it('room states', () => {

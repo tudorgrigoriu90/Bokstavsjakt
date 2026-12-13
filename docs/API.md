@@ -118,7 +118,7 @@ interface Category {
 
 interface RoomSettings {
   language: Lang; // 'sv'
-  maxPlayers: number; // 2–10 free, 2–50 Pro host
+  maxPlayers: number; // 2–6 free (a room keeps a larger size it already has), 2–50 Pro host
   rounds: number; // 1–20, default 5
   timePreset: TimePreset; // default 'normal'
   stopRule: StopRule; // default 'all_filled'
@@ -501,8 +501,8 @@ The client (`app/src/realtime/roomReducer.ts`) applies these rules:
   count is `invalid_payload`; the room's `stopRule` decides (`stop_not_allowed`). Success sets the
   round deadline to now, `graceUntil` = now + 3 s, and sends `state_changed` then `stop_pressed`.
   The claimed `filledCount` is stored for the check in `submit_answers` (OQ-42).
-- **Custom categories (BJ-202).** Free hosts may use 3 custom categories per room; the 4th is
-  `custom_category_limit` with `{"field": "categories", "limit": 3}`. Pro (server-side entitlement
+- **Custom categories (BJ-202).** Free hosts may use 1 custom category per room (BJ-467, was 3);
+  the 2nd is `custom_category_limit` with `{"field": "categories", "limit": 1}`. Pro (server-side entitlement
   at call time) is unlimited within 3–15 categories. A custom name may not equal any library
   category name of the room language (case-insensitive, `invalid_settings`, OQ-43). After the host
   role moves to a player without Pro or the pack (OQ-19), the room keeps its categories: updates that

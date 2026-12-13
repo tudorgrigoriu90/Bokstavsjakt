@@ -37,14 +37,14 @@ const create = (uid: string, categories: Cat[]) =>
 const createFails = (uid: string, categories: unknown) =>
   failure(db, uid, 'create_room', { settings: { categories } });
 
-describe('custom categories: free hosts ≤ 3 per room (BJ-202)', () => {
-  it('3 custom categories are fine, the 4th → custom_category_limit { limit: 3 }', async () => {
+describe('custom categories: free hosts ≤ 1 per room (BJ-202, BJ-467)', () => {
+  it('1 custom category is fine, the 2nd → custom_category_limit { limit: 1 }', async () => {
     const free = await db.createUser();
-    const s = await create(free, [...classics(2), ...customs(3)]);
-    expect(s.room.settings.categories.filter((c) => c.custom)).toHaveLength(3);
-    expect(await createFails(free, [...classics(2), ...customs(4)])).toEqual({
+    const s = await create(free, [...classics(2), ...customs(1)]);
+    expect(s.room.settings.categories.filter((c) => c.custom)).toHaveLength(1);
+    expect(await createFails(free, [...classics(2), ...customs(2)])).toEqual({
       code: 'custom_category_limit',
-      detail: { field: 'categories', limit: 3 },
+      detail: { field: 'categories', limit: 1 },
     });
   });
 
@@ -54,9 +54,9 @@ describe('custom categories: free hosts ≤ 3 per room (BJ-202)', () => {
     expect(
       await failure(db, free, 'update_room_settings', {
         roomId: s.room.id,
-        settings: { categories: [...classics(3), ...customs(4)] },
+        settings: { categories: [...classics(3), ...customs(2)] },
       }),
-    ).toEqual({ code: 'custom_category_limit', detail: { field: 'categories', limit: 3 } });
+    ).toEqual({ code: 'custom_category_limit', detail: { field: 'categories', limit: 1 } });
   });
 
   it('a forged client claim has no effect: unknown keys and fake library entries are refused', async () => {
@@ -68,13 +68,17 @@ describe('custom categories: free hosts ≤ 3 per room (BJ-202)', () => {
     expect(
       await createFails(free, [
         { id: 'mina.egna', name: 'Godis', custom: false, dict: null },
-        ...customs(3),
+        ...customs(1),
+        ...classics(1),
       ]),
     ).toEqual({ code: 'invalid_settings', detail: { field: 'categories.0.id' } });
     // … and then the library's own name and dictionary are used, not the client's.
     const s = await create(free, [
       { id: 'klassiker.stad', name: 'Godis', custom: false, dict: 'sak' },
-      ...customs(3),
+      ...classics(4)
+        .filter((c) => c.id !== 'klassiker.stad')
+        .slice(0, 1),
+      ...customs(1),
     ]);
     expect(s.room.settings.categories[0]).toEqual({
       id: 'klassiker.stad',
@@ -128,8 +132,11 @@ describe('custom category names (BJ-202 AC1)', () => {
         detail: { field },
       });
     }
-    const s = await create(uid, [...classics(2), custom('Ab'), custom('y'.repeat(30))]);
-    expect(s.room.settings.categories.map((c) => c.name).slice(2)).toEqual(['Ab', 'y'.repeat(30)]);
+    for (const name of ['Ab', 'y'.repeat(30)]) {
+      const s = await create(uid, [...classics(2), custom(name)]);
+      expect(s.room.settings.categories[2]?.name).toBe(name);
+      await db.rpc(uid, 'leave_room', { roomId: s.room.id });
+    }
   });
 
   it('unique in the room case-insensitively', async () => {
@@ -206,10 +213,10 @@ describe('host transfer to a free player (OQ-19)', () => {
         roomId,
         settings: { categories: customs(4) },
       }),
-    ).toEqual({ code: 'custom_category_limit', detail: { field: 'categories', limit: 3 } });
+    ).toEqual({ code: 'custom_category_limit', detail: { field: 'categories', limit: 1 } });
     const s = await db.rpc<Snap>(free, 'update_room_settings', {
       roomId,
-      settings: { categories: [...classics(1), ...customs(3)] },
+      settings: { categories: [...classics(3), ...customs(1)] },
     });
     expect(s.room.settings.categories).toHaveLength(4);
   });

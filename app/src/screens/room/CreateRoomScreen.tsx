@@ -155,14 +155,18 @@ export function CreateRoomScreen({ editRoomId }: CreateRoomScreenProps = {}) {
     draft.update(patch);
     setErrors({});
   };
-  const maxPlayersLimit = ent.pro ? PRO_MAX_PLAYERS : FREE_MAX_PLAYERS;
-  const showUpsell = !ent.pro && settings.maxPlayers >= FREE_MAX_PLAYERS;
+  // A room keeps the size it already has (BJ-467: opened under the old free limit of 10, or handed
+  // over by a Pro host); only raising it past the free limit needs Pro. The server agrees.
+  const freeMaxPlayers = Math.max(FREE_MAX_PLAYERS, loadedFrom?.room.settings.maxPlayers ?? 0);
+  const maxPlayersLimit = ent.pro ? PRO_MAX_PLAYERS : freeMaxPlayers;
+  const showUpsell = !ent.pro && settings.maxPlayers >= freeMaxPlayers;
 
   async function submit() {
     const check = validateSettings(settings, {
       isPro: ent.pro,
       ownedPacks: ent.packs,
       allPacks: ent.allPacks,
+      freeMaxPlayers,
     });
     if (!check.ok) {
       const field = fieldForPath(check.path);

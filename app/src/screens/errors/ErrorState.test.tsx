@@ -60,9 +60,9 @@ describe('ErrorState (BJ-332)', () => {
   });
 
   it('room full: the Pro note and Läs mer only at the free limit, outside play', async () => {
-    await show({ code: 'room_full', params: { max: 10, hostIsPro: false } });
+    await show({ code: 'room_full', params: { max: 6, hostIsPro: false } });
     expect(screen.getByRole('header', { name: 'Rummet är fullt' })).toBeOnTheScreen();
-    expect(screen.getByText('Alla 10 platser är upptagna.')).toBeOnTheScreen();
+    expect(screen.getByText('Alla 6 platser är upptagna.')).toBeOnTheScreen();
     expect(screen.getByText('Med Pro: upp till 50.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Läs mer' }));
     expect(screen).toHavePathname('/store');
@@ -70,8 +70,8 @@ describe('ErrorState (BJ-332)', () => {
 
   it.each([
     ['a Pro host', { max: 50, hostIsPro: true }],
-    ['during play', { max: 10, hostIsPro: false, inPlay: true }],
-    ['an unknown host', { max: 10 }],
+    ['during play', { max: 6, hostIsPro: false, inPlay: true }],
+    ['an unknown host', { max: 6 }],
   ])('room full: no upsell for %s', async (_label, params) => {
     await show({ code: 'room_full', params });
     expect(screen.queryByText('Med Pro: upp till 50.')).toBeNull();

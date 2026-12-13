@@ -98,7 +98,7 @@ Letter sheet (from "Bokstäver"):
 
 ## States
 
-- **Defaults:** 8 classic categories, 5 rounds, 10 players, Normal, Alla fält ifyllda, 20 s,
+- **Defaults:** 8 classic categories, 5 rounds, 6 players, Normal, Alla fält ifyllda, 20 s,
   all letters but Q W X Z, Snabbfraser, toggles off (docs/API.md `RoomSettings`).
 - **Pro host:** max-players stepper goes to 50; the upsell note is never shown.
 - **Free host at 10:** "+" is disabled and `upsell.maxPlayers` + "Läs mer" (→ 15) appear. This is

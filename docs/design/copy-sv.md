@@ -14,7 +14,7 @@ PRD §9.1 ("Swedish warmth") and §9.4. The Director reviews all copy before rel
 - **Celebrate, don't nag (§9.1):** praise is specific ("Ensam om Örebro! +10"), failure is gentle
   ("Ojdå, det räknas inte").
 - **No pressure tactics:** no countdown-to-buy, no "bara idag", no guilt ("Vill du verkligen
-  missa…?"). Upsell is a calm fact: "Rummet är fullt (10). Med Pro: upp till 50."
+  missa…?"). Upsell is a calm fact: "Rummet är fullt (6). Med Pro: upp till 50."
 - **No competitor names, no borrowed slogans** (§1.1).
 - **Errors** say what happened and what to do, in that order: "Fel lösenord. Försök igen."
   Never show raw error codes; codes map to `error.<code>` keys.
@@ -74,7 +74,7 @@ PRD §9.1 ("Swedish warmth") and §9.4. The Director reviews all copy before rel
 | `error.profanity`             | Det ordet går inte att använda. Välj ett annat.            | That word can't be used. Pick another one.        |
 | `error.pro_required`          | Det här kräver Pro.                                        | This needs Pro.                                   |
 | `error.pack_required`         | Den här kategorin ingår i ett paket.                       | This category is part of a pack.                  |
-| `error.custom_category_limit` | Du kan ha 3 egna kategorier per rum.                       | You can have 3 custom categories per room.        |
+| `error.custom_category_limit` | Utan Pro kan rummet ha 1 egen kategori.                    | Without Pro a room can have 1 custom category.    |
 | `error.set_limit`             | Du har redan 50 sparade listor.                            | You already have 50 saved sets.                   |
 | `error.room_not_found`        | Vi hittar inget rum med den koden.                         | We can't find a room with that code.              |
 | `error.room_closed`           | Rummet är stängt.                                          | The room is closed.                               |

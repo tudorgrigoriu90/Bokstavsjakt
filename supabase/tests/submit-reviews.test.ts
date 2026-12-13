@@ -40,7 +40,7 @@ async function validating(n: number, answers: string[] = [], settings: object = 
   const players = [host];
   for (let i = 1; i < n; i++) {
     const g = await db.createUser();
-    if (i < 8) {
+    if (i < 6) {
       await db.rpc(g, 'join_room', { code });
     } else {
       await db.sql(
@@ -51,7 +51,7 @@ async function validating(n: number, answers: string[] = [], settings: object = 
     }
     players.push(g);
   }
-  if (n > 8) await db.sql('update rooms set max_players = $2 where id = $1', [roomId, n]);
+  if (n > 6) await db.sql('update rooms set max_players = $2 where id = $1', [roomId, n]);
   await db.rpc(host, 'start_game', { roomId });
   await db.sql('update rounds set letter = $2 where room_id = $1', [roomId, 'B']);
   await tick(3, host, roomId);

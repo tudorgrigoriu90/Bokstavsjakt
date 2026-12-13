@@ -180,8 +180,8 @@ describe('Lobby (BJ-158)', () => {
   });
 
   it('tells a free host the room is full with the calm Pro note', async () => {
-    await open(lobby({ players: manyPlayers(10) }));
-    expect(screen.getByText('Rummet är fullt (10). Med Pro: upp till 50.')).toBeOnTheScreen();
+    await open(lobby({ players: manyPlayers(6), maxPlayers: 6 }));
+    expect(screen.getByText('Rummet är fullt (6). Med Pro: upp till 50.')).toBeOnTheScreen();
   });
 
   it('shares the https invite link and toggles the QR code', async () => {

@@ -29,20 +29,20 @@ describe('custom category rules (BJ-202)', () => {
     expect(check('Ö'.repeat(30)).ok).toBe(true);
   });
 
-  it('limits free hosts to 3 custom categories, Pro only to 15 in total', () => {
-    const three = [...DEFAULT_CATEGORIES.slice(0, 3), custom('Ett'), custom('Två'), custom('Tre')];
+  it('limits free hosts to 1 custom category, Pro only to 15 in total', () => {
+    const three = [...DEFAULT_CATEGORIES.slice(0, 3), custom('Ett')];
     expect(check('Fyra', three)).toEqual({ ok: false, problem: 'limit' });
     expect(check('Fyra', three, true).ok).toBe(true);
     const fifteen = Array.from({ length: 15 }, (_, i) => custom(`Egen ${i}`));
     expect(check('Sexton', fifteen, true)).toEqual({ ok: false, problem: 'max' });
-    expect(customLimit(false)).toBe(3);
+    expect(customLimit(false)).toBe(1);
     expect(customLimit(true)).toBeNull();
   });
 
   it('rejects names already in the room, case-insensitively', () => {
     expect(check('STAD')).toEqual({ ok: false, problem: 'duplicate' });
     expect(
-      check('saker i en ryggsäck', [...DEFAULT_CATEGORIES, custom('Saker i en Ryggsäck')]),
+      check('saker i en ryggsäck', [...DEFAULT_CATEGORIES, custom('Saker i en Ryggsäck')], true),
     ).toEqual({ ok: false, problem: 'duplicate' });
   });
 

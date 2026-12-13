@@ -73,7 +73,7 @@ describe('defaults and limits', () => {
   it('match FR-020 and PRD §6', () => {
     expect(DEFAULT_SETTINGS).toMatchObject({
       language: 'sv',
-      maxPlayers: 10,
+      maxPlayers: 6,
       rounds: 5,
       timePreset: 'normal',
       stopRule: 'all_filled',
@@ -92,9 +92,9 @@ describe('defaults and limits', () => {
     expect(CHAT_MODES).toEqual(['off', 'phrases', 'free']);
     expect(ROOM_LANGUAGES).toEqual(expect.arrayContaining(['sv', 'ro']));
     expect(LATE_JOIN_SCORES).toEqual(['zero', 'lowest']);
-    expect([MIN_PLAYERS, FREE_MAX_PLAYERS, PRO_MAX_PLAYERS]).toEqual([2, 10, 50]);
+    expect([MIN_PLAYERS, FREE_MAX_PLAYERS, PRO_MAX_PLAYERS]).toEqual([2, 6, 50]);
     expect([MIN_ROUNDS, MAX_ROUNDS, MIN_CATEGORIES, MAX_CATEGORIES]).toEqual([1, 20, 3, 15]);
-    expect([FREE_CUSTOM_CATEGORY_LIMIT, MAX_SAVED_SETS]).toEqual([3, 50]);
+    expect([FREE_CUSTOM_CATEGORY_LIMIT, MAX_SAVED_SETS]).toEqual([1, 50]);
     expect([CATEGORY_NAME_MIN_LENGTH, CATEGORY_NAME_MAX_LENGTH]).toEqual([2, 30]);
     expect([PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH]).toEqual([4, 12]);
   });

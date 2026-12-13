@@ -49,9 +49,9 @@ describe('web: no purchases, "Ladda ner appen" instead (BJ-282)', () => {
   });
 
   it('LimitNote keeps the fact and links to the app instead of the Pro pitch', async () => {
-    await render(<LimitNote limit="players" max={10} where={{ room: 'LOBBY' }} />);
+    await render(<LimitNote limit="players" max={6} where={{ room: 'LOBBY' }} />);
     expect(
-      screen.getByText('Rummet är fullt (10). Pro och kategoripaket finns i appen.'),
+      screen.getByText('Rummet är fullt (6). Pro och kategoripaket finns i appen.'),
     ).toBeOnTheScreen();
     expect(screen.queryByText(/Med Pro/)).toBeNull();
     expect(screen.queryByRole('link', { name: 'Läs mer' })).toBeNull();
@@ -60,7 +60,7 @@ describe('web: no purchases, "Ladda ner appen" instead (BJ-282)', () => {
   });
 
   it('LimitNote still says nothing during play', async () => {
-    await render(<LimitNote limit="players" max={10} where={{ room: 'ANSWERING' }} />);
+    await render(<LimitNote limit="players" max={6} where={{ room: 'ANSWERING' }} />);
     expect(screen.queryByRole('link', { name: 'Ladda ner appen' })).toBeNull();
   });
 
@@ -81,7 +81,7 @@ describe('web: no purchases, "Ladda ner appen" instead (BJ-282)', () => {
   });
 
   it('a full room explains the app instead of "Med Pro"', async () => {
-    await render(<ErrorState code="room_full" params={{ max: 10, hostIsPro: false }} />);
+    await render(<ErrorState code="room_full" params={{ max: 6, hostIsPro: false }} />);
     expect(screen.queryByText('Med Pro: upp till 50.')).toBeNull();
     expect(screen.getByText('Pro och kategoripaket finns i appen.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Ladda ner appen' }));

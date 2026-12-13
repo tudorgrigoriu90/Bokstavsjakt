@@ -7,13 +7,13 @@ import { STOP_RULES } from './stateMachine';
 // ---- Limits (PRD §6, §8.2, FR-020, FR-061, FR-062) -------------------------------------------
 
 export const MIN_PLAYERS = 2;
-export const FREE_MAX_PLAYERS = 10;
+export const FREE_MAX_PLAYERS = 6;
 export const PRO_MAX_PLAYERS = 50;
 export const MIN_ROUNDS = 1;
 export const MAX_ROUNDS = 20;
 export const MIN_CATEGORIES = 3;
 export const MAX_CATEGORIES = 15;
-export const FREE_CUSTOM_CATEGORY_LIMIT = 3;
+export const FREE_CUSTOM_CATEGORY_LIMIT = 1;
 export const CATEGORY_NAME_MIN_LENGTH = 2;
 export const CATEGORY_NAME_MAX_LENGTH = 30;
 export const MAX_SAVED_SETS = 50;
@@ -121,6 +121,11 @@ export interface SettingsContext {
   allPacks?: boolean;
   /** Category id → pack id for every pack category; library categories are absent. */
   categoryPacks?: Readonly<Record<string, string>>;
+  /**
+   * The largest room a free host may keep (default FREE_MAX_PLAYERS). Editing a room passes its
+   * current size, so a room opened under an older, larger free limit keeps it (BJ-467).
+   */
+  freeMaxPlayers?: number;
 }
 
 const codePoints = (s: string): number => [...s].length;
@@ -210,7 +215,9 @@ export function validateSettings(s: RoomSettings, ctx: SettingsContext): Setting
   if (!isIntIn(s.maxPlayers, MIN_PLAYERS, PRO_MAX_PLAYERS)) {
     return fail('invalid_settings', 'maxPlayers');
   }
-  if (s.maxPlayers > FREE_MAX_PLAYERS && !ctx.isPro) return fail('pro_required', 'maxPlayers');
+  if (s.maxPlayers > (ctx.freeMaxPlayers ?? FREE_MAX_PLAYERS) && !ctx.isPro) {
+    return fail('pro_required', 'maxPlayers');
+  }
   if (!isIntIn(s.rounds, MIN_ROUNDS, MAX_ROUNDS)) return fail('invalid_settings', 'rounds');
   if (!TIME_PRESET_KEYS.includes(s.timePreset)) return fail('invalid_settings', 'timePreset');
   if (!STOP_RULES.includes(s.stopRule)) return fail('invalid_settings', 'stopRule');

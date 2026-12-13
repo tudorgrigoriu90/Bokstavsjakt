@@ -40,7 +40,7 @@
 |  +----------------------------+ +---+  |
 |  | Saker man säger till en…   | | + |  |  <- TextField 2–30 + add button
 |  +----------------------------+ +---+  |
-|  2 av 3 egna kategorier                |  <- free hosts; hidden for Pro
+|  1 av 1 egen kategori                  |  <- free hosts; hidden for Pro
 |  Med Pro: obegränsat. Läs mer ›        |  <- upsell note, only at the limit
 +----------------------------------------+
 ```
@@ -75,7 +75,7 @@
 | `categories.duplicate`         | Den kategorin finns redan.                | That category is already there.     |
 | `categories.custom.label`      | Egen kategori                             | Custom category                     |
 | `categories.custom.add`        | Lägg till                                 | Add                                 |
-| `categories.custom.count`      | {count} av 3 egna kategorier              | {count} of 3 custom categories      |
+| `categories.custom.count`      | {count} av 1 egen kategori                | {count} of 1 custom category        |
 | `upsell.customCategories`      | Med Pro: obegränsat.                      | With Pro: unlimited.                |
 | `categories.pack.locked`       | Paket                                     | Pack                                |
 | `categories.saved.use`         | Använd                                    | Use                                 |

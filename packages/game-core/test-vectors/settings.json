@@ -1,5 +1,5 @@
 {
-  "description": "validateSettings(settings, context) (FR-020, FR-028, FR-061, §8.2, BJ-112). context = { isPro, ownedPacks, allPacks?, categoryPacks? (category id → pack id) }. Returns { ok: true } or the first problem in field order (language, maxPlayers, rounds, timePreset, stopRule, letters, categories (count; per category: name, duplicate name, custom, id, dict; then custom limit; then packs), reviewTimer, hostOverride, chatMode, soleSurvivorBonus, lateJoinScore) as { ok: false, code, path }. Category names: 2–30 code points, no surrounding whitespace, unique by NFC + collapsed whitespace + locale lower-case (Å ≠ A). The first case's settings are DEFAULT_SETTINGS.",
+  "description": "validateSettings(settings, context) (FR-020, FR-028, FR-061, §8.2, BJ-112). context = { isPro, ownedPacks, allPacks?, categoryPacks? (category id → pack id), freeMaxPlayers? (the free room size, default FREE_MAX_PLAYERS; a room being edited keeps its own size) }. Returns { ok: true } or the first problem in field order (language, maxPlayers, rounds, timePreset, stopRule, letters, categories (count; per category: name, duplicate name, custom, id, dict; then custom limit; then packs), reviewTimer, hostOverride, chatMode, soleSurvivorBonus, lateJoinScore) as { ok: false, code, path }. Category names: 2–30 code points, no surrounding whitespace, unique by NFC + collapsed whitespace + locale lower-case (Å ≠ A). The first case's settings are DEFAULT_SETTINGS.",
   "language": "sv",
   "cases": [
     {
@@ -7,7 +7,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -108,7 +108,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -409,7 +409,212 @@
       }
     },
     {
-      "name": "11 players without Pro",
+      "name": "7 players without Pro",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 7,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod-sjo",
+              "name": "Flod eller sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": []
+        }
+      },
+      "expected": {
+        "ok": false,
+        "code": "pro_required",
+        "path": "maxPlayers"
+      }
+    },
+    {
+      "name": "a room kept at its size: 10 players with freeMaxPlayers 10 (BJ-467)",
+      "input": {
+        "settings": {
+          "language": "sv",
+          "maxPlayers": 10,
+          "rounds": 5,
+          "timePreset": "normal",
+          "stopRule": "all_filled",
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "Y",
+            "Å",
+            "Ä",
+            "Ö"
+          ],
+          "categories": [
+            {
+              "id": "klassiker.stad",
+              "name": "Stad",
+              "custom": false,
+              "dict": "stad"
+            },
+            {
+              "id": "klassiker.land",
+              "name": "Land",
+              "custom": false,
+              "dict": "land"
+            },
+            {
+              "id": "klassiker.flod-sjo",
+              "name": "Flod eller sjö",
+              "custom": false,
+              "dict": "vatten"
+            },
+            {
+              "id": "klassiker.djur",
+              "name": "Djur",
+              "custom": false,
+              "dict": "djur"
+            },
+            {
+              "id": "klassiker.vaxt",
+              "name": "Växt",
+              "custom": false,
+              "dict": "vaxt"
+            },
+            {
+              "id": "klassiker.fornamn",
+              "name": "Förnamn",
+              "custom": false,
+              "dict": "fornamn"
+            },
+            {
+              "id": "klassiker.yrke",
+              "name": "Yrke",
+              "custom": false,
+              "dict": "yrke"
+            },
+            {
+              "id": "klassiker.sak",
+              "name": "Sak",
+              "custom": false,
+              "dict": null
+            }
+          ],
+          "reviewTimer": 20,
+          "hostOverride": false,
+          "chatMode": "phrases",
+          "soleSurvivorBonus": false,
+          "lateJoinScore": "zero"
+        },
+        "context": {
+          "isPro": false,
+          "ownedPacks": [],
+          "freeMaxPlayers": 10
+        }
+      },
+      "expected": {
+        "ok": true
+      }
+    },
+    {
+      "name": "raising a kept room past its size needs Pro (BJ-467)",
       "input": {
         "settings": {
           "language": "sv",
@@ -502,7 +707,8 @@
         },
         "context": {
           "isPro": false,
-          "ownedPacks": []
+          "ownedPacks": [],
+          "freeMaxPlayers": 10
         }
       },
       "expected": {
@@ -926,7 +1132,7 @@
       "input": {
         "settings": {
           "language": "xx",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1029,7 +1235,7 @@
       "input": {
         "settings": {
           "language": "ro",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1132,7 +1338,7 @@
       "input": {
         "settings": {
           "language": "ro",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1229,7 +1435,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 1,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1330,7 +1536,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 20,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1431,7 +1637,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 0,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1534,7 +1740,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 21,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -1637,7 +1843,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "snabb",
           "stopRule": "all_filled",
@@ -1738,7 +1944,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "lugn",
           "stopRule": "all_filled",
@@ -1839,7 +2045,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "mycket_lugn",
           "stopRule": "all_filled",
@@ -1940,7 +2146,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "turbo",
           "stopRule": "all_filled",
@@ -2043,7 +2249,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "half_filled",
@@ -2144,7 +2350,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "time_only",
@@ -2245,7 +2451,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "never",
@@ -2348,7 +2554,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -2423,7 +2629,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -2500,7 +2706,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -2577,7 +2783,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -2648,7 +2854,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -2715,7 +2921,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -2858,7 +3064,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3005,11 +3211,11 @@
       }
     },
     {
-      "name": "3 custom categories for a free host",
+      "name": "1 custom category for a free host",
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3062,18 +3268,6 @@
             {
               "id": null,
               "name": "Glass",
-              "custom": true,
-              "dict": null
-            },
-            {
-              "id": null,
-              "name": "Bil",
-              "custom": true,
-              "dict": null
-            },
-            {
-              "id": null,
-              "name": "Spel",
               "custom": true,
               "dict": null
             }
@@ -3094,11 +3288,11 @@
       }
     },
     {
-      "name": "4 custom categories for a free host",
+      "name": "2 custom categories for a free host",
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3157,18 +3351,6 @@
             {
               "id": null,
               "name": "Bil",
-              "custom": true,
-              "dict": null
-            },
-            {
-              "id": null,
-              "name": "Spel",
-              "custom": true,
-              "dict": null
-            },
-            {
-              "id": null,
-              "name": "Hund",
               "custom": true,
               "dict": null
             }
@@ -3191,11 +3373,11 @@
       }
     },
     {
-      "name": "4 custom categories for a Pro host",
+      "name": "2 custom categories for a Pro host",
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3254,18 +3436,6 @@
             {
               "id": null,
               "name": "Bil",
-              "custom": true,
-              "dict": null
-            },
-            {
-              "id": null,
-              "name": "Spel",
-              "custom": true,
-              "dict": null
-            },
-            {
-              "id": null,
-              "name": "Hund",
               "custom": true,
               "dict": null
             }
@@ -3290,7 +3460,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3369,7 +3539,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3446,7 +3616,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3523,7 +3693,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3602,7 +3772,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3681,7 +3851,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3760,7 +3930,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3841,11 +4011,11 @@
       }
     },
     {
-      "name": "Å and A names are different",
+      "name": "Å and A names are different (Pro host: two custom names)",
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -3915,7 +4085,7 @@
           "lateJoinScore": "zero"
         },
         "context": {
-          "isPro": false,
+          "isPro": true,
           "ownedPacks": []
         }
       },
@@ -3928,7 +4098,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4007,7 +4177,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4086,7 +4256,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4165,7 +4335,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4244,7 +4414,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4326,7 +4496,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4406,7 +4576,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4487,7 +4657,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4588,7 +4758,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4689,7 +4859,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4790,7 +4960,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4893,7 +5063,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -4994,7 +5164,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5097,7 +5267,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5198,7 +5368,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5299,7 +5469,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5402,7 +5572,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5503,7 +5673,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5606,7 +5776,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
@@ -5707,7 +5877,7 @@
       "input": {
         "settings": {
           "language": "sv",
-          "maxPlayers": 10,
+          "maxPlayers": 6,
           "rounds": 5,
           "timePreset": "normal",
           "stopRule": "all_filled",
