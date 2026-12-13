@@ -1,5 +1,5 @@
 {
-  "protocolVersion": 22,
+  "protocolVersion": 23,
   "hashes": {
     "1": "d912a5ab62039771ac7c6f3ca82576f9af5c2c9288faa957896348efd6a4423c",
     "2": "2a5f00f4aa4a178ec5566aa13df2b6b5e3f044cf09fd4e8c46ba197fb9340deb",
@@ -22,6 +22,7 @@
     "19": "dfd24ae24016731fd82612255528bf92c6ed077dceef7c034c07bfaa16d81463",
     "20": "0f49234ce5eaffd71a31e6fbddef52c278f13dc5dc963ec2a9ceeb287b2a6e62",
     "21": "d56b3bef81301e7bb07ff09fee18d0b9560877a0ea3b644ca40a9ac6b0738877",
-    "22": "e99be6ff49acc7b8d3177d5a4733763fba6448385b5d47c1d519735068cc0daa"
+    "22": "e99be6ff49acc7b8d3177d5a4733763fba6448385b5d47c1d519735068cc0daa",
+    "23": "fb80a3ade9a05b3b6a16ceb0864803eb1b46f617aa51069e49627ab748b6b3ab"
   }
 }

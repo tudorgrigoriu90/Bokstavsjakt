@@ -4,7 +4,7 @@ This is the shared contract between `supabase/` (implements it), `packages/proto
 for it) and `app/` (calls it). Change it in the same push as the code, and bump
 `PROTOCOL_VERSION` (and `app_config.min_version`) for breaking changes (NFR-REL-6).
 
-`PROTOCOL_VERSION = 22` (22: `Lang` and the app language are open two-letter codes, known from the country registry)
+`PROTOCOL_VERSION = 23` (23: `get_daily` says when today's attempt started and how many seconds are left)
 
 Version history:
 
@@ -56,9 +56,7 @@ Version history:
   Start; `submit_daily` answers `wrong_state` without a start and `too_late` more than 90 + 10 s
   after it. BJ-415 (owner decision 2026-12-11, no version bump): before midnight the total, rank
   and the leaderboard are intermediate (`final: false`); only the points per answer stay 0 until
-  the day is final. BJ-472 (no version bump): while today's attempt is started and not played,
-  `get_daily` also returns `startedAt` and `secondsLeft` (server clock), so the app resumes it or
-  says it is used.
+  the day is final.
 - 21 (BJ-416): `StopRule` gains `any_filled` ("first done"): a player with at least one answer
   may press STOPP, and the first STOPP ends the round for everyone (3 s grace). An older client
   cannot parse a room that uses it, so `app_config.min_version` follows the release.
@@ -72,6 +70,9 @@ Version history:
   is listed in the app when its registry row says `enabled`; `flags["country.<code>"]` in
   `get_app_config` overrides that per country. A build older than protocol 22 cannot parse a
   room of a country it does not list; rooms of Sweden and Romania are unchanged for it.
+- 23 (BJ-472): `get_daily` also returns `startedAt` and `secondsLeft` (server clock) while
+  today's attempt is started and not played, so the app resumes it or says it is used. Additive:
+  older apps ignore both.
 
 ## 1. Conventions
 
