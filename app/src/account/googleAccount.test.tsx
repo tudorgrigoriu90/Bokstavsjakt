@@ -262,19 +262,49 @@ describe('native Google sign-in on Android (BJ-450)', () => {
     );
   });
 
-  it('names the Google error code, e.g. a wrong app signature (BJ-471)', async () => {
+  it('names any other Google error code (BJ-471)', async () => {
     fakeSupabase({}, { session: true });
     const idToken = jest.fn(async () => {
-      throw Object.assign(new Error('A non-recoverable sign in failure occurred'), {
-        code: 'DEVELOPER_ERROR',
-      });
+      throw Object.assign(new Error('Network'), { code: 7 });
     });
     await render(<GoogleAccountSection idToken={idToken} />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
     await waitFor(() =>
       expect(useToasts.getState().current?.text).toBe(
-        'Det gick inte att ansluta till Google (DEVELOPER_ERROR). Försök igen.',
+        'Det gick inte att ansluta till Google (7). Försök igen.',
       ),
     );
+  });
+
+  it.each([['DEVELOPER_ERROR'], ['10'], [10]])(
+    'a picker refused for the app signature (%s) falls back to the browser (BJ-477)',
+    async (code) => {
+      useToasts.setState({ current: null });
+      const fake = fakeSupabase({}, { session: true });
+      const openUrl = jest.fn(async () => undefined);
+      const idToken = jest.fn(async () => {
+        throw Object.assign(new Error('A non-recoverable sign in failure occurred'), { code });
+      });
+      await render(<GoogleAccountSection idToken={idToken} openUrl={openUrl} />);
+      await fireEvent.press(await screen.findByRole('button', { name: 'Koppla Google-konto' }));
+      await waitFor(() => expect(openUrl).toHaveBeenCalled());
+      expect(fake.auth.linkIdentity).toHaveBeenCalledWith(
+        expect.objectContaining({ provider: 'google' }),
+      );
+      expect(useToasts.getState().current).toBeNull();
+    },
+  );
+
+  it('the browser fallback also signs in on a new phone (BJ-477)', async () => {
+    const fake = fakeSupabase({}, { session: true });
+    const openUrl = jest.fn(async () => undefined);
+    const idToken = jest.fn(async () => {
+      throw Object.assign(new Error('x'), { code: 'DEVELOPER_ERROR' });
+    });
+    await render(<GoogleAccountSection idToken={idToken} openUrl={openUrl} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Logga in med Google' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Logga in' }));
+    await waitFor(() => expect(openUrl).toHaveBeenCalled());
+    expect(fake.auth.signInWithOAuth).toHaveBeenCalled();
   });
 });

@@ -69,6 +69,12 @@ export function GoogleAccountSection({
           return 'failed';
         },
       );
+      // BJ-477: Google refuses the picker when the app's signature is not set up for this
+      // Google project (DEVELOPER_ERROR, 10); the browser round trip needs no signature.
+      if (reason !== null && SIGNATURE_ERRORS.has(reason)) {
+        await start(openUrl);
+        return;
+      }
       // BJ-471: name Google's reason (e.g. DEVELOPER_ERROR) so a setup problem can be found.
       showToast(
         reason ? t('account.result.failedCode', { code: reason }) : t(`account.result.${result}`),
@@ -135,6 +141,9 @@ export function GoogleAccountSection({
     </>
   );
 }
+
+/** Google's codes for an app signature it does not know (DEVELOPER_ERROR). */
+const SIGNATURE_ERRORS = new Set(['DEVELOPER_ERROR', '10']);
 
 /** A short reason from a native Google sign-in error: its code, else its message (BJ-471). */
 export function googleErrorReason(err: unknown): string | null {
