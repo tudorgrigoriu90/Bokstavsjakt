@@ -13,6 +13,7 @@ import { lightColors } from '@/theme/tokens';
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
 import { ROOM_ID, stateSnapshot } from '../../../test/room';
 import { Answering } from './Answering';
+import { RAIL_PITCH } from './CategoryDeck';
 
 jest.mock('expo-haptics', () => ({
   selectionAsync: jest.fn(async () => undefined),
@@ -276,6 +277,8 @@ describe('useAnswers', () => {
   });
 });
 
+const railAt = (slot: number) => ({ nativeEvent: { locationY: slot * RAIL_PITCH + 4 } });
+
 describe('Answering in the cards layout (BJ-463)', () => {
   beforeEach(() => useSettings.setState({ answerLayout: 'cards' }));
 
@@ -289,7 +292,10 @@ describe('Answering in the cards layout (BJ-463)', () => {
     expect(input().props.returnKeyType).toBe('next');
     expect(screen.getByTestId('deck-current')).toHaveTextContent('Stad');
     expect(screen.getByText('Börjar på Ö', { includeHiddenElements: true })).toBeOnTheScreen();
-    expect(screen.getByTestId('deck-item-3')).toHaveTextContent('Glass');
+    expect(screen.getByLabelText('Glass, tom')).toBeOnTheScreen();
+    expect(screen.getByTestId('deck-ghost', { includeHiddenElements: true })).toHaveTextContent(
+      'Ö',
+    );
   });
 
   it('typing ticks the category; "Nästa" goes to the next empty one, then closes the keyboard', async () => {
@@ -297,20 +303,39 @@ describe('Answering in the cards layout (BJ-463)', () => {
     const blur = jest.spyOn(TextInput.prototype, 'blur').mockImplementation(() => undefined);
     blur.mockClear();
     await show();
-    await fireEvent.press(screen.getByTestId('deck-item-1'));
+    await fireEvent(screen.getByTestId('deck-rail'), 'responderGrant', railAt(1));
+    await fireEvent(screen.getByTestId('deck-rail'), 'responderRelease', railAt(1));
     expect(input().props.accessibilityLabel).toBe('Land, svar 2 av 4');
-    await fireEvent.changeText(input(), 'Oman');
-    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('Land✓');
+    await fireEvent.changeText(input(), 'Österrike');
+    expect(screen.getByLabelText('Land, ifylld')).toBeOnTheScreen();
     await fireEvent(input(), 'submitEditing');
     expect(input().props.accessibilityLabel).toBe('Djur, svar 3 av 4');
     expect(focus).toHaveBeenCalled();
-    for (const word of ['Orm', 'Oreo', 'Oslo']) {
+    for (const word of ['Örn', 'Ögonglass', 'Örebro']) {
       await fireEvent.changeText(input(), word);
       await fireEvent(input(), 'submitEditing');
     }
-    expect(useAnswers.getState().answers).toEqual(['Oslo', 'Oman', 'Orm', 'Oreo']);
+    expect(useAnswers.getState().answers).toEqual(['Örebro', 'Österrike', 'Örn', 'Ögonglass']);
     expect(blur).toHaveBeenCalledTimes(1);
     expect(screen.getByText('4/4 ifyllda')).toBeOnTheScreen();
+    // All filled: the review list (BJ-475); a room has no send button, STOPP stays.
+    expect(screen.getByRole('header', { name: 'Dina svar' })).toBeOnTheScreen();
+    expect(screen.getByText('Ögonglass')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Klar, skicka' })).toBeNull();
+    expect(screen.getByTestId('stop')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ändra Djur' }));
+    expect(input().props.accessibilityLabel).toBe('Djur, svar 3 av 4');
+    expect(screen.queryByRole('header', { name: 'Dina svar' })).toBeNull();
+  });
+
+  it('a wrong first letter shakes once; the next "Nästa" moves on (BJ-475)', async () => {
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    await show();
+    await fireEvent.changeText(input(), 'Malmö');
+    await fireEvent(input(), 'submitEditing');
+    expect(input().props.accessibilityLabel).toBe('Stad, svar 1 av 4');
+    await fireEvent(input(), 'submitEditing');
+    expect(input().props.accessibilityLabel).toBe('Land, svar 2 av 4');
   });
 
   it('a swipe up anywhere moves to the next category; no "Nästa fält" button (BJ-466)', async () => {

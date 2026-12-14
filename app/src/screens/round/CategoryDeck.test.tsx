@@ -1,24 +1,49 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, Text, TextInput } from 'react-native';
 
 import { lightColors } from '@/theme/tokens';
 
 import { resetStores } from '../../../test/utils';
-import { CategoryDeck, DeckSwipeArea, deckColor, swipeStep, SWIPE_MIN } from './CategoryDeck';
+import {
+  CategoryDeck,
+  DeckSwipeArea,
+  deckColor,
+  RAIL_HOLD_MS,
+  RAIL_PITCH,
+  swipeStep,
+  SWIPE_MIN,
+  type CategoryDeckProps,
+} from './CategoryDeck';
 
 const LABELS = ['Djur', 'Land', 'Mat', 'Yrke'];
 
-async function show(current: number, filled = [true, false, true, false]) {
+const ANSWERS = ['Råtta', '', 'Rån', ''];
+
+async function show(current: number, more: Partial<CategoryDeckProps> = {}) {
   const onSelect = jest.fn();
+  const onReview = jest.fn();
   await render(
     <DeckSwipeArea enabled current={current} total={LABELS.length} onSelect={onSelect}>
-      <CategoryDeck labels={LABELS} filled={filled} current={current} onSelect={onSelect}>
+      <CategoryDeck
+        labels={LABELS}
+        filled={[true, false, true, false]}
+        answers={ANSWERS}
+        current={current}
+        onSelect={onSelect}
+        letter="R"
+        review={false}
+        onReview={onReview}
+        {...more}
+      >
         <TextInput testID="input" />
       </CategoryDeck>
     </DeckSwipeArea>,
   );
-  return onSelect;
+  return { onSelect, onReview };
 }
+
+const rail = () => screen.getByTestId('deck-rail');
+const at = (slot: number) => ({ nativeEvent: { locationY: slot * RAIL_PITCH + 4 } });
 
 async function swipe(dy: number, dx = 0) {
   const area = screen.getByTestId('deck-swipe');
@@ -51,44 +76,119 @@ describe('deckColor (BJ-466)', () => {
   });
 });
 
-describe('CategoryDeck (BJ-466)', () => {
-  it('shows the current card with its neighbours peeking above and below', async () => {
+describe('CategoryDeck (BJ-466, BJ-475)', () => {
+  it('shows one category with its position, the letter behind it and the input', async () => {
     await show(1);
     expect(screen.getByTestId('deck-current')).toHaveTextContent('Land');
-    expect(screen.getByTestId('deck-prev')).toHaveTextContent('Djur ✓');
-    expect(screen.getByTestId('deck-next')).toHaveTextContent('Mat ✓');
-    expect(screen.getByTestId('deck-position')).toHaveTextContent('2 / 4');
-    expect(screen.getByText('↑ Svep ↓')).toBeOnTheScreen();
+    expect(screen.getByTestId('deck-position')).toHaveTextContent('2 av 4');
+    expect(screen.getByTestId('deck-ghost', { includeHiddenElements: true })).toHaveTextContent(
+      'R',
+    );
     expect(screen.getByTestId('input')).toBeOnTheScreen();
   });
 
-  it('marks a filled current card; no neighbour past either end', async () => {
-    await show(0);
-    expect(screen.getByTestId('deck-current')).toHaveTextContent('Djur ✓');
-    expect(screen.queryByTestId('deck-prev')).toBeNull();
-    await show(3);
-    expect(screen.queryByTestId('deck-next')).toBeNull();
+  it('the dot rail marks this category and the answered ones', async () => {
+    await show(1);
+    expect(screen.getByTestId('deck-dot-0')).toHaveTextContent('✓');
+    expect(screen.getByTestId('deck-dot-1')).not.toHaveTextContent('✓');
+    expect(screen.getByLabelText('Land, tom')).toHaveProp('accessibilityState', { selected: true });
+    expect(screen.getByLabelText('Mat, ifylld')).toBeOnTheScreen();
   });
 
-  it('a tap on a peeking neighbour selects it', async () => {
-    const onSelect = await show(1);
-    await fireEvent.press(screen.getByTestId('deck-next'));
-    await fireEvent.press(screen.getByTestId('deck-prev'));
-    expect(onSelect.mock.calls).toEqual([[2], [0]]);
-  });
-
-  it('the side menu lists every category with its state and jumps on a tap', async () => {
-    const onSelect = await show(0);
-    expect(screen.getByTestId('deck-item-0')).toHaveTextContent('Djur✓');
-    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('Land', { exact: true });
-    expect(screen.getByLabelText('Yrke, tom')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByTestId('deck-item-3'));
-    await fireEvent.press(screen.getByTestId('deck-item-0'));
+  it('a tap on a dot jumps there; a tap on this one does nothing', async () => {
+    const { onSelect } = await show(1);
+    await fireEvent(rail(), 'responderGrant', at(3));
+    await fireEvent(rail(), 'responderRelease', at(3));
+    await fireEvent(rail(), 'responderGrant', at(1));
+    await fireEvent(rail(), 'responderRelease', at(1));
     expect(onSelect.mock.calls).toEqual([[3]]);
   });
 
+  it('sliding along the rail shows the category under the finger; letting go jumps', async () => {
+    const { onSelect } = await show(0);
+    await fireEvent(rail(), 'responderGrant', at(0));
+    await fireEvent(rail(), 'responderMove', at(0));
+    expect(screen.queryByTestId('deck-tip')).toBeNull();
+    await fireEvent(rail(), 'responderMove', at(2));
+    expect(screen.getByTestId('deck-tip')).toHaveTextContent('Mat · klar ✓');
+    await fireEvent(rail(), 'responderMove', { nativeEvent: { locationY: 999 } });
+    expect(screen.getByTestId('deck-tip')).toHaveTextContent('Yrke · tom');
+    await fireEvent(rail(), 'responderRelease', at(3));
+    expect(screen.queryByTestId('deck-tip')).toBeNull();
+    expect(onSelect.mock.calls).toEqual([[3]]);
+  });
+
+  it('holding a dot peeks without moving; a cancelled touch jumps nowhere', async () => {
+    jest.useFakeTimers();
+    const { onSelect } = await show(0);
+    await fireEvent(rail(), 'responderGrant', at(1));
+    await act(() => jest.advanceTimersByTime(RAIL_HOLD_MS));
+    expect(screen.getByTestId('deck-tip')).toHaveTextContent('Land · tom');
+    await fireEvent(rail(), 'responderTerminate', at(1));
+    expect(screen.queryByTestId('deck-tip')).toBeNull();
+    expect(onSelect).not.toHaveBeenCalled();
+    await fireEvent(rail(), 'responderGrant', { nativeEvent: { locationY: -20 } });
+    await fireEvent(rail(), 'responderRelease', at(0));
+    expect(onSelect).not.toHaveBeenCalled();
+    jest.useRealTimers();
+  });
+
+  it('screen readers activate a dot', async () => {
+    const { onSelect } = await show(0);
+    const act2 = (i: number, actionName: string) =>
+      fireEvent(screen.getByTestId(`deck-dot-${i}`), 'accessibilityAction', {
+        nativeEvent: { actionName },
+      });
+    await act2(2, 'activate');
+    await act2(0, 'activate');
+    await act2(3, 'magicTap');
+    expect(onSelect.mock.calls).toEqual([[2]]);
+  });
+
+  it('"⌄" goes to the next category and stops at the last', async () => {
+    const { onSelect } = await show(2);
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa kategori' }));
+    expect(onSelect.mock.calls).toEqual([[3]]);
+    await show(3);
+    expect(screen.getByRole('button', { name: 'Nästa kategori' })).toBeDisabled();
+  });
+
+  it('"Dina svar" asks for the review list', async () => {
+    const { onReview } = await show(0);
+    await fireEvent.press(screen.getByRole('button', { name: 'Dina svar' }));
+    expect(onReview).toHaveBeenCalledWith(true);
+  });
+
+  it('the review list shows every answer; ✎ goes back to it; a room has no send button', async () => {
+    const { onSelect, onReview } = await show(0, { review: true });
+    expect(screen.getByRole('header', { name: 'Dina svar' })).toBeOnTheScreen();
+    expect(screen.getByText('Råtta')).toBeOnTheScreen();
+    expect(screen.getAllByText('tomt')).toHaveLength(2);
+    await fireEvent.press(screen.getByRole('button', { name: 'Ändra Yrke' }));
+    expect(onReview).toHaveBeenCalledWith(false);
+    expect(onSelect).toHaveBeenCalledWith(3);
+    await fireEvent.press(screen.getByRole('link', { name: 'Tillbaka till kategorierna' }));
+    expect(onReview).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole('button', { name: 'Klar, skicka' })).toBeNull();
+  });
+
+  it('solo and daily send from the review list', async () => {
+    const onFinish = jest.fn();
+    await show(0, { review: true, onFinish });
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar, skicka' }));
+    expect(onFinish).toHaveBeenCalled();
+  });
+
+  it('a shake and a new category animate; only fades with reduced motion', async () => {
+    await show(1, { shake: 1 });
+    expect(screen.getByTestId('deck-card')).toBeOnTheScreen();
+    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
+    await show(2, { shake: 2 });
+    expect(screen.getByTestId('deck-card')).toBeOnTheScreen();
+  });
+
   it('swipes anywhere move up and down within bounds', async () => {
-    const onSelect = await show(1);
+    const { onSelect } = await show(1);
     await swipe(-80);
     await swipe(80);
     await swipe(10);
@@ -97,16 +197,14 @@ describe('CategoryDeck (BJ-466)', () => {
   });
 
   it('a swipe past either end is ignored', async () => {
-    const onSelect = await show(0);
+    const { onSelect } = await show(0);
     await swipe(80);
     expect(onSelect).not.toHaveBeenCalled();
   });
 
-  it('a touch that starts in the side menu scrolls it instead of swiping', async () => {
-    const onSelect = await show(1);
-    await fireEvent(screen.getByTestId('deck-menu'), 'touchStart', {
-      nativeEvent: { pageX: 0, pageY: 300 },
-    });
+  it('a touch that starts on the dot rail is not a swipe', async () => {
+    const { onSelect } = await show(1);
+    await fireEvent(rail(), 'touchStart', { nativeEvent: { pageX: 0, pageY: 300 } });
     await fireEvent(screen.getByTestId('deck-swipe'), 'touchEnd', {
       nativeEvent: { pageX: 0, pageY: 100 },
     });
@@ -115,17 +213,11 @@ describe('CategoryDeck (BJ-466)', () => {
   });
 
   it('a touch end without a start is ignored', async () => {
-    const onSelect = await show(1);
+    const { onSelect } = await show(1);
     await fireEvent(screen.getByTestId('deck-swipe'), 'touchEnd', {
       nativeEvent: { pageX: 0, pageY: 0 },
     });
     expect(onSelect).not.toHaveBeenCalled();
-  });
-
-  it('only fades with reduced motion', async () => {
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(true);
-    await show(2);
-    expect(screen.getByTestId('deck-card')).toBeOnTheScreen();
   });
 });
 

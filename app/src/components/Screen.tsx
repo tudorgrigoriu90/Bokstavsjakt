@@ -14,11 +14,20 @@ export interface ScreenProps {
   footer?: ReactNode;
   /** Scrolls the content (default). Use false when the body is a FlatList. */
   scroll?: boolean;
+  /** Paints the screen in another color, e.g. the pastel of the category in view (BJ-475). */
+  background?: string;
   testID?: string;
 }
 
 /** Screen container: themed background, safe areas, keyboard avoidance, bottom action area. */
-export function Screen({ children, header, footer, scroll = true, testID }: ScreenProps) {
+export function Screen({
+  children,
+  header,
+  footer,
+  scroll = true,
+  background,
+  testID,
+}: ScreenProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeAreaInsets();
   const pad = {
@@ -29,7 +38,7 @@ export function Screen({ children, header, footer, scroll = true, testID }: Scre
     <KeyboardAvoidingView
       testID={testID}
       behavior="padding"
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{ flex: 1, backgroundColor: background ?? colors.background }}
     >
       {header}
       {scroll ? (

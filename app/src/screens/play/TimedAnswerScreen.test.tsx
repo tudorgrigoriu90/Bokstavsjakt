@@ -4,6 +4,8 @@ import { TextInput } from 'react-native';
 import { useSettings } from '@/stores/settings';
 
 import { resetStores } from '../../../test/utils';
+import { RAIL_PITCH } from '@/screens/round/CategoryDeck';
+
 import { TimedAnswerScreen } from './TimedAnswerScreen';
 
 jest.mock('expo-haptics', () => ({
@@ -56,6 +58,8 @@ describe('TimedAnswerScreen "Nästa fält" (BJ-451)', () => {
   });
 });
 
+const railAt = (slot: number) => ({ nativeEvent: { locationY: slot * RAIL_PITCH + 4 } });
+
 describe('TimedAnswerScreen in the cards layout (BJ-463)', () => {
   it('shows one category at a time; "Nästa" walks the empty ones and Klar sends everything', async () => {
     useSettings.setState({ answerLayout: 'cards' });
@@ -80,11 +84,12 @@ describe('TimedAnswerScreen in the cards layout (BJ-463)', () => {
     expect(screen.getAllByLabelText(/, svar \d av 3$/u)).toHaveLength(1);
     expect(input().props.accessibilityLabel).toMatch(/^Stad/u);
     expect(input().props.autoFocus).toBe(true);
-    expect(screen.getByTestId('deck-item-1')).toHaveTextContent('Djur✓');
+    expect(screen.getByTestId('deck-dot-1')).toHaveTextContent('✓');
     await fireEvent.changeText(input(), 'Sala');
     await fireEvent(input(), 'submitEditing');
     expect(input().props.accessibilityLabel).toMatch(/^Land/u);
-    await fireEvent.press(screen.getByTestId('deck-item-0'));
+    await fireEvent(screen.getByTestId('deck-rail'), 'responderGrant', railAt(0));
+    await fireEvent(screen.getByTestId('deck-rail'), 'responderRelease', railAt(0));
     expect(input().props.value).toBe('Sala');
     expect(screen.queryByRole('button', { name: 'Nästa fält' })).toBeNull();
     const area = screen.getByTestId('deck-swipe');
@@ -95,8 +100,38 @@ describe('TimedAnswerScreen in the cards layout (BJ-463)', () => {
     expect(input().props.accessibilityLabel).toMatch(/^Land/u);
     await fireEvent.changeText(input(), 'Spanien');
     await fireEvent(input(), 'submitEditing');
+    // All filled: the keyboard closes and the review list opens (BJ-475).
     expect(blur).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Spanien')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('link', { name: 'Tillbaka till kategorierna' }));
+    expect(onFinish).not.toHaveBeenCalled();
+    // Klar shows the list first; the list sends.
     await fireEvent.press(screen.getByRole('button', { name: 'Klar' }));
+    expect(onFinish).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByRole('button', { name: 'Klar, skicka' }));
     expect(onFinish).toHaveBeenCalledWith(['Sala', 'Säl', 'Spanien']);
+  });
+
+  it('a wrong first letter shakes once on "Nästa"; the next "Nästa" moves on (BJ-475)', async () => {
+    useSettings.setState({ answerLayout: 'cards' });
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    await render(
+      <TimedAnswerScreen
+        title="Solo"
+        finishLabel="Klar"
+        letter="S"
+        fields={fields}
+        seconds={60}
+        onFinish={jest.fn()}
+        onQuit={jest.fn()}
+        now={() => 0}
+      />,
+    );
+    const input = () => screen.getByLabelText(/, svar \d av 3$/u);
+    await fireEvent.changeText(input(), 'Malmö');
+    await fireEvent(input(), 'submitEditing');
+    expect(input().props.accessibilityLabel).toMatch(/^Stad/u);
+    await fireEvent(input(), 'submitEditing');
+    expect(input().props.accessibilityLabel).toMatch(/^Djur/u);
   });
 });

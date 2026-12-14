@@ -11,7 +11,7 @@ import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { nextEmptyIndex } from '@/lib/nextEmpty';
-import { CategoryDeck, DeckSwipeArea } from '@/screens/round/CategoryDeck';
+import { CategoryDeck, DeckSwipeArea, deckColor } from '@/screens/round/CategoryDeck';
 import { NextFieldButton } from '@/screens/round/NextFieldButton';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
@@ -87,6 +87,10 @@ export function TimedAnswerScreen({
   const focusedField = useRef<number | null>(null);
   const cards = useSettings((st) => st.answerLayout === 'cards');
   const [current, setCurrent] = useState(0);
+  const [review, setReview] = useState(false);
+  const [shake, setShake] = useState(0);
+  // The wrong-letter answer that already shook once: "Nästa" again moves on (FR-031 stays soft).
+  const shaken = useRef<string | null>(null);
   const focusField = (i: number | null) => {
     if (i === null) return;
     if (cards) {
@@ -97,6 +101,24 @@ export function TimedAnswerScreen({
     } else inputs.current[i]?.focus();
   };
   const warned = useRef(false);
+  const openReview = (open: boolean) => {
+    if (open) inputs.current[0]?.blur();
+    setReview(open);
+  };
+  /** Cards (BJ-475): a wrong first letter shakes once; then the next empty one, or the review. */
+  const cardNext = (i: number) => {
+    const value = answersRef.current[i] ?? '';
+    const key = `${i}:${value}`;
+    if (value.trim() !== '' && !startsWithLetter(value, letter, lang) && shaken.current !== key) {
+      shaken.current = key;
+      setShake((n) => n + 1);
+      void haptic('warning');
+      return;
+    }
+    const next = nextEmptyIndex(answersRef.current, i);
+    if (next === null) openReview(true);
+    else focusField(next);
+  };
 
   const finish = () => {
     if (finished.current) return;
@@ -170,11 +192,7 @@ export function TimedAnswerScreen({
         }}
         onSubmitEditing={() => {
           if (!card) focusField(i + 1 < fields.length ? i + 1 : null);
-          else {
-            const next = nextEmptyIndex(answersRef.current, i);
-            if (next === null) inputs.current[0]?.blur();
-            else focusField(next);
-          }
+          else cardNext(i);
         }}
       />
     );
@@ -184,6 +202,7 @@ export function TimedAnswerScreen({
     <DeckSwipeArea enabled={cards} current={current} total={fields.length} onSelect={focusField}>
       <Screen
         scroll={!cards}
+        background={cards ? deckColor(colors, current) : undefined}
         header={
           <TopBar
             title={title}
@@ -217,7 +236,8 @@ export function TimedAnswerScreen({
               )}
               <Button
                 label={finishLabel}
-                onPress={finish}
+                // Cards: Klar shows every answer first; the list sends them (BJ-475).
+                onPress={cards ? () => openReview(true) : finish}
                 disabled={busy}
                 loading={busy}
                 style={{ flex: 1 }}
@@ -255,8 +275,15 @@ export function TimedAnswerScreen({
           <CategoryDeck
             labels={fields.map((f) => f.label)}
             filled={answers.map((a) => a.trim() !== '')}
+            answers={answers}
             current={current}
             onSelect={focusField}
+            letter={letter}
+            shake={shake}
+            review={review}
+            onReview={openReview}
+            onFinish={finish}
+            busy={busy}
           >
             {renderField(current, true)}
           </CategoryDeck>

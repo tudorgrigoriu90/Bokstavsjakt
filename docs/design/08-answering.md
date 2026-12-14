@@ -89,3 +89,20 @@
 Compact `TopBar` with `LetterTile md`, `ProgressBar/Timer`, `TextField` list in a
 `KeyboardAvoidingView`, `Button primary` (STOPP) sticky above the keyboard, `color.dangerText`
 warnings with ⚠ icon.
+
+## Cards layout (BJ-463, BJ-466, BJ-475)
+
+Settings → Answers → Cards shows one category at a time (owner mock-up 2026-12-14):
+
+- The whole screen takes the category's pastel (`deck1`–`deck8`, see the contrast table in
+  `dark-theme.md`); the round's letter is drawn large and faint behind it (`display`, 16 %).
+- Category name in capitals (`h2`), "3 av 8" under it, one large answer field with the hard shadow.
+- A dot rail on the right: gold and long = here, green with ✓ = answered, faint = empty. A tap
+  jumps; hold or slide along it to see "Land · klar ✓" under the finger, let go to jump there.
+  Screen readers activate each dot as a button ("Land, ifylld").
+- Swipe up/down anywhere, or "⌄", for the next/previous category. "Nästa" on the keyboard goes
+  to the next empty one; an answer with a wrong first letter shakes once (and a warning haptic),
+  a second "Nästa" moves on: the warning stays soft (FR-031), the server decides.
+- "Dina svar" (and "Nästa" when all are filled) opens the review list: every answer with its
+  pastel, "tomt" for a blank one, ✎ back to the category. Solo and the daily challenge send from
+  it ("Klar, skicka"; their Klar button opens it first); a room still ends with STOPP or the clock.
