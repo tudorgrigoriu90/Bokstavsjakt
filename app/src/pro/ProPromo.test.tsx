@@ -29,19 +29,20 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-async function next() {
-  await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
+/** Lays the cards out 300 wide and swipes to a card (0-based). */
+async function swipeTo(card: number) {
+  const list = screen.getByTestId('promo-cards');
+  await fireEvent(list, 'layout', { nativeEvent: { layout: { width: 300, height: 400 } } });
+  const step = Number(list.props.snapToInterval);
+  await fireEvent.scroll(list, { nativeEvent: { contentOffset: { x: card * step, y: 0 } } });
 }
 
-describe('ProPromo carousel (BJ-470)', () => {
-  it('walks through the Pro benefits, one card each, and ends on "Ta Pro – price"', async () => {
-    const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+describe('ProPromo flash cards (BJ-470, BJ-474)', () => {
+  it('shows every Pro benefit as a card to swipe through, with no Next button', async () => {
     await render(<ProPromo visible onClose={close} />);
     expect(screen.getByRole('header', { name: 'Kubi Pro' })).toBeOnTheScreen();
-    expect(screen.getByText('Rum för upp till 50')).toBeOnTheScreen();
-    expect(screen.getByText(/Utan Pro: 6 spelare/)).toBeOnTheScreen();
-    expect(screen.getByLabelText('Fördel 1 av 7')).toBeOnTheScreen();
     for (const title of [
+      'Rum för upp till 50',
       'Skicka runt med hela gänget',
       'Obegränsat med egna kategorier',
       'Spara egna listor',
@@ -49,28 +50,51 @@ describe('ProPromo carousel (BJ-470)', () => {
       'Säsonger för alltid',
       'Pro-märke',
     ]) {
-      await next();
       expect(screen.getByText(title)).toBeOnTheScreen();
     }
+    expect(screen.getByText(/Utan Pro: 6 spelare/)).toBeOnTheScreen();
+    expect(screen.getByText('Svep för att se mer')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Fördel 1 av 7')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Nästa' })).toBeNull();
-    await fireEvent.press(await screen.findByRole('button', { name: 'Ta Pro – 49,00 kr' }));
-    expect(close).toHaveBeenCalled();
-    expect(push).toHaveBeenCalledWith({ pathname: '/store', params: { from: 'promo' } });
+    expect(screen.queryByRole('button', { name: 'Stäng' })).toBeNull();
   });
 
-  it('closes with "Inte nu" and with ✕', async () => {
+  it('a swipe moves the dots; the screen-reader control steps the cards too', async () => {
+    await render(<ProPromo visible onClose={close} />);
+    await swipeTo(2);
+    expect(screen.getByLabelText('Fördel 3 av 7')).toBeOnTheScreen();
+    const dots = screen.getByLabelText('Fördel 3 av 7');
+    await fireEvent(dots, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    expect(screen.getByLabelText('Fördel 4 av 7')).toBeOnTheScreen();
+    await fireEvent(screen.getByLabelText('Fördel 4 av 7'), 'accessibilityAction', {
+      nativeEvent: { actionName: 'decrement' },
+    });
+    expect(screen.getByLabelText('Fördel 3 av 7')).toBeOnTheScreen();
+    await swipeTo(99);
+    expect(screen.getByLabelText('Fördel 7 av 7')).toBeOnTheScreen();
+  });
+
+  it('"Jag vill ha Pro – price" is the one button, on every card, and opens the store', async () => {
+    const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+    await render(<ProPromo visible onClose={close} />);
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Jag vill ha Pro – 49,00 kr' }),
+    );
+    expect(close).toHaveBeenCalled();
+    expect(push).toHaveBeenCalledWith({ pathname: '/store', params: { from: 'promo' } });
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+  });
+
+  it('closes with "Inte nu"', async () => {
     await render(<ProPromo visible onClose={close} />);
     await fireEvent.press(screen.getByRole('link', { name: 'Inte nu' }));
     expect(close).toHaveBeenCalledTimes(1);
-    await fireEvent.press(screen.getByRole('button', { name: 'Stäng' }));
-    expect(close).toHaveBeenCalledTimes(2);
   });
 
-  it('says "Ta Pro" without a price when the store has none', async () => {
+  it('says "Jag vill ha Pro" without a price when the store has none', async () => {
     setPurchasesForTests(createFakePurchases({ unavailable: true }));
     await render(<ProPromo visible onClose={close} />);
-    for (let i = 0; i < 6; i += 1) await next();
-    expect(await screen.findByRole('button', { name: 'Ta Pro' })).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: 'Jag vill ha Pro' })).toBeOnTheScreen();
   });
 
   it('renders nothing when hidden', async () => {

@@ -1079,8 +1079,9 @@ export const en: Dictionary = {
     title: 'Kubi Pro',
     subtitle: 'One purchase, forever. No ads, no subscription.',
     notNow: 'Not now',
-    cta: 'Get Pro – {price}',
-    ctaNoPrice: 'Get Pro',
+    cta: 'I want Pro – {price}',
+    ctaNoPrice: 'I want Pro',
+    swipe: 'Swipe to see more',
     page: 'Benefit {n} of {total}',
     rooms: {
       title: 'Rooms for up to 50',

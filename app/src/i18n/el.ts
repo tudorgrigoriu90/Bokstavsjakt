@@ -1098,8 +1098,9 @@ export const el: Dictionary = {
     title: 'Kubi Pro',
     subtitle: 'Μία αγορά, για πάντα. Χωρίς διαφημίσεις, χωρίς συνδρομή.',
     notNow: 'Όχι τώρα',
-    cta: 'Πάρε το Pro – {price}',
-    ctaNoPrice: 'Πάρε το Pro',
+    cta: 'Θέλω το Pro – {price}',
+    ctaNoPrice: 'Θέλω το Pro',
+    swipe: 'Σύρε για να δεις περισσότερα',
     page: 'Πλεονέκτημα {n} από {total}',
     rooms: {
       title: 'Δωμάτια έως 50',

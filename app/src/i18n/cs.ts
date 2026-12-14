@@ -1084,8 +1084,9 @@ export const cs: Dictionary = {
     title: 'Kubi Pro',
     subtitle: 'Jeden nákup navždy. Bez reklam, bez předplatného.',
     notNow: 'Teď ne',
-    cta: 'Získat Pro – {price}',
-    ctaNoPrice: 'Získat Pro',
+    cta: 'Chci Pro – {price}',
+    ctaNoPrice: 'Chci Pro',
+    swipe: 'Přejeď prstem pro další',
     page: 'Výhoda {n} z {total}',
     rooms: {
       title: 'Místnosti až pro 50',

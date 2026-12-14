@@ -1093,8 +1093,9 @@ export const hu: Dictionary = {
     title: 'Kubi Pro',
     subtitle: 'Egyszeri vásárlás, örökre. Nincs reklám, nincs előfizetés.',
     notNow: 'Most nem',
-    cta: 'Pro – {price}',
-    ctaNoPrice: 'Pro megvétele',
+    cta: 'Kérem a Prót – {price}',
+    ctaNoPrice: 'Kérem a Prót',
+    swipe: 'Lapozz a továbbiakért',
     page: '{n}. előny a(z) {total}-ből',
     rooms: {
       title: 'Szobák akár 50 főre',

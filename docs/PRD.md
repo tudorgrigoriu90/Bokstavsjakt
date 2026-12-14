@@ -371,7 +371,7 @@ stateDiagram-v2
 | FR-121 | The **Pro** entitlement unlocks: rooms up to 50 players (free 6), unlimited custom categories (free 1), pass-and-play with 3–8 players (free 2), saved sets, extended stats, all seasonal sets permanently, and a Pro badge (opt-out). | Must | MVP |
 | FR-122 | "Återställ köp" (restore purchases). | Must | MVP |
 | FR-123 | Entitlements are verified **server-side** (store receipt → webhook → `entitlements` table). The server enforces Pro-only room sizes and limits. The client UI only reflects them. | Must | MVP |
-| FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, as a gentle note when a free limit is hit ("Rummet är fullt (6). Med Pro: upp till 50."), and as the Pro benefits carousel on Home when a 13+ player without Pro opens the app (BJ-470: never from a link or notification, never before onboarding, "Inte nu" always one tap away). | Must | MVP |
+| FR-124 | No purchase prompts during a round, during validation, or on the podium. Upsell appears only in the store screen, as a gentle note when a free limit is hit ("Rummet är fullt (6). Med Pro: upp till 50."), and as the Pro benefits flash cards (swiped, one "I want Pro" button, BJ-474) on Home when a 13+ player without Pro opens the app (BJ-470: never from a link or notification, never before onboarding, "Inte nu" always one tap away). | Must | MVP |
 
 ### 7.14 Statistics and profile (E14)
 | ID | Requirement | Priority | Phase |

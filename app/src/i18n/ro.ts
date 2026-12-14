@@ -1088,8 +1088,9 @@ export const ro: Dictionary = {
     title: 'Kubi Pro',
     subtitle: 'O singură plată, pentru totdeauna. Fără reclame, fără abonament.',
     notNow: 'Nu acum',
-    cta: 'Ia Pro – {price}',
-    ctaNoPrice: 'Ia Pro',
+    cta: 'Vreau Pro – {price}',
+    ctaNoPrice: 'Vreau Pro',
+    swipe: 'Glisează pentru a vedea mai mult',
     page: 'Beneficiul {n} din {total}',
     rooms: {
       title: 'Camere de până la 50',

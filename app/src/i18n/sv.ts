@@ -1078,8 +1078,9 @@ export const sv = {
     title: 'Kubi Pro',
     subtitle: 'Ett köp, för alltid. Ingen reklam, ingen prenumeration.',
     notNow: 'Inte nu',
-    cta: 'Ta Pro – {price}',
-    ctaNoPrice: 'Ta Pro',
+    cta: 'Jag vill ha Pro – {price}',
+    ctaNoPrice: 'Jag vill ha Pro',
+    swipe: 'Svep för att se mer',
     page: 'Fördel {n} av {total}',
     rooms: {
       title: 'Rum för upp till 50',
