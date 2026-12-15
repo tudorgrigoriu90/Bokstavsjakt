@@ -632,9 +632,6 @@ export const cs: Dictionary = {
     page: 'Strana {n} z {total}',
     languages:
       'Hraj ve Švédsku nebo v Rumunsku – a další země jsou na cestě. Zemi změníš vlajkou na úvodní obrazovce, jazyk v Nastavení.',
-    layout: 'Jak chceš psát?',
-    layoutHelp:
-      'Seznam: všechna pole najednou. Karty: jedna kategorie najednou. Můžeš to změnit v Nastavení.',
     language: {
       title: 'Vyber si jazyk',
       body: 'Kdykoli ho můžeš změnit v Nastavení.',
@@ -1106,6 +1103,16 @@ export const cs: Dictionary = {
     deleteConfirm: 'Smazat všechno',
     deleteDone: 'Tvoje data jsou smazaná.',
     about: 'O aplikaci',
+  },
+  layoutTip: {
+    title: 'Věděl jsi? Psát můžeš dvěma způsoby',
+    current: 'Teď: {layout}.',
+    listBody: 'Všechny kategorie na jedné obrazovce. Vidíš vše a volně skáčeš mezi poli.',
+    cardsBody:
+      'Jedna kategorie najednou, velká a přehledná. Přejeď nahoru nebo klepni na ⌄ pro další.',
+    try: 'Vyzkoušet: {layout}',
+    keep: 'Ponechat: {layout}',
+    page: 'Karta {n} z {total}',
   },
   promo: {
     title: 'Kubi Pro',

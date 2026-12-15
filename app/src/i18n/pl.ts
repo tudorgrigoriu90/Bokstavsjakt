@@ -634,9 +634,6 @@ export const pl: Dictionary = {
     page: 'Strona {n} z {total}',
     languages:
       'Graj w Szwecji lub Rumunii – a kolejne kraje są w drodze. Kraj zmienisz flagą na ekranie głównym, a język w Ustawieniach.',
-    layout: 'Jak chcesz pisać?',
-    layoutHelp:
-      'Lista: wszystkie pola naraz. Karty: jedna kategoria naraz. Możesz to zmienić w Ustawieniach.',
     language: {
       title: 'Wybierz język',
       body: 'Możesz go zmienić w dowolnej chwili w Ustawieniach.',
@@ -1112,6 +1109,17 @@ export const pl: Dictionary = {
     deleteConfirm: 'Usuń wszystko',
     deleteDone: 'Twoje dane zostały usunięte.',
     about: 'O aplikacji',
+  },
+  layoutTip: {
+    title: 'Wiesz, że możesz pisać na dwa sposoby?',
+    current: 'Teraz: {layout}.',
+    listBody:
+      'Wszystkie kategorie na jednym ekranie. Widzisz wszystko i swobodnie przechodzisz między polami.',
+    cardsBody:
+      'Jedna kategoria naraz, duża i wyraźna. Przesuń w górę albo stuknij ⌄, by przejść dalej.',
+    try: 'Wypróbuj: {layout}',
+    keep: 'Zostaw: {layout}',
+    page: 'Karta {n} z {total}',
   },
   promo: {
     title: 'Kubi Pro',

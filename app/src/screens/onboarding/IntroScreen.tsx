@@ -6,11 +6,9 @@ import { Kubi } from '../../components/Kubi';
 import { LetterTile } from '../../components/LetterTile';
 import { Ornament } from '../../components/Ornament';
 import { Screen } from '../../components/Screen';
-import { SegmentedControl } from '../../components/SegmentedControl';
 import { Text } from '../../components/Text';
 import { useT, type TKey } from '../../i18n';
 import { useReducedMotion } from '../../lib/useReducedMotion';
-import { useSettings, type AnswerLayout } from '../../stores/settings';
 import { motion } from '../../theme/tokens';
 import { useTheme } from '../../theme/useTheme';
 
@@ -51,8 +49,6 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
   const { colors, spacing, radius } = useTheme();
   const [index, setIndex] = useState<0 | 1 | 2>(0);
   const [anim] = useState(() => new Animated.Value(1));
-  const layout = useSettings((s) => s.answerLayout);
-  const update = useSettings((s) => s.update);
 
   useEffect(() => {
     // Slide + fade normally; cross-fade only with reduced motion (NFR-ACC-4).
@@ -148,23 +144,6 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
           <Text center variant="caption" color="textMuted">
             {t('onboarding.languages')}
           </Text>
-        ) : null}
-        {index === 0 ? (
-          // The answer layout (BJ-464): list or one category per card; also in Settings.
-          <View style={{ alignSelf: 'stretch' }}>
-            <SegmentedControl<AnswerLayout>
-              label={t('onboarding.layout')}
-              value={layout}
-              onChange={(answerLayout) => update({ answerLayout })}
-              options={[
-                { value: 'list', label: t('settings.answerLayoutList') },
-                { value: 'cards', label: t('settings.answerLayoutCards') },
-              ]}
-            />
-            <Text variant="caption" color="textMuted" center>
-              {t('onboarding.layoutHelp')}
-            </Text>
-          </View>
         ) : null}
       </Animated.View>
       <View

@@ -630,9 +630,6 @@ export const ro: Dictionary = {
     page: 'Pagina {n} din {total}',
     languages:
       'Joacă în Suedia sau în România – și vin și alte țări. Schimbă țara cu steagul de pe ecranul principal și limba din Setări.',
-    layout: 'Cum vrei să scrii?',
-    layoutHelp:
-      'Listă: toate câmpurile deodată. Carduri: câte o categorie. Poți schimba oricând din Setări.',
     language: {
       title: 'Alege limba',
       body: 'O poți schimba oricând din Setări.',
@@ -1110,6 +1107,16 @@ export const ro: Dictionary = {
     deleteConfirm: 'Șterge tot',
     deleteDone: 'Datele tale au fost șterse.',
     about: 'Despre aplicație',
+  },
+  layoutTip: {
+    title: 'Știai? Poți scrie în două feluri',
+    current: 'Acum: {layout}.',
+    listBody: 'Toate categoriile pe un ecran. Vezi tot și sari liber între câmpuri.',
+    cardsBody:
+      'O categorie pe ecran, mare și clară. Glisează în sus sau apasă ⌄ pentru următoarea.',
+    try: 'Încearcă {layout}',
+    keep: 'Rămân la {layout}',
+    page: 'Cardul {n} din {total}',
   },
   promo: {
     title: 'Kubi Pro',

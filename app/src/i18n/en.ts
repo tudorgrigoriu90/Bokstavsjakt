@@ -622,9 +622,6 @@ export const en: Dictionary = {
     page: 'Page {n} of {total}',
     languages:
       'Play in Sweden or Romania – with more countries on the way. Switch country with the flag on Home and language in Settings.',
-    layout: 'How do you want to write?',
-    layoutHelp:
-      'List: every field at once. Cards: one category at a time. You can change it in Settings.',
     language: {
       title: 'Choose your language',
       body: 'You can change it any time in Settings.',
@@ -1101,6 +1098,15 @@ export const en: Dictionary = {
     deleteConfirm: 'Delete everything',
     deleteDone: 'Your data has been deleted.',
     about: 'About',
+  },
+  layoutTip: {
+    title: 'Did you know? You can write in two ways',
+    current: 'Right now: {layout}.',
+    listBody: 'Every category on one screen. You see it all and jump freely between fields.',
+    cardsBody: 'One category at a time, big and clear. Swipe up or tap ⌄ for the next.',
+    try: 'Try {layout}',
+    keep: 'Keep {layout}',
+    page: 'Card {n} of {total}',
   },
   promo: {
     title: 'Kubi Pro',

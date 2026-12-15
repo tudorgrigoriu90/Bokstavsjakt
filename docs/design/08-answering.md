@@ -92,6 +92,12 @@ warnings with ⚠ icon.
 
 ## Cards layout (BJ-463, BJ-466, BJ-475)
 
+**How players find it (BJ-483):** the intro no longer asks (a new player could not know what it
+meant). List is the default; after the first finished game Home shows once two flash cards, List
+and Cards, each with a small picture, the same pastel carousel as the Pro benefits
+(`components/FlashCards`). "Testa {other}" switches, "Behåll {current}" keeps; the Pro cards wait
+for another launch while the tip is due.
+
 Settings → Answers → Cards shows one category at a time (owner mock-up 2026-12-14):
 
 - The whole screen takes the category's pastel (`deck1`–`deck8`, see the contrast table in

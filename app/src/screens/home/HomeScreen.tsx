@@ -18,7 +18,7 @@ import { promoDue, shouldShowPromoThisLaunch } from '../../pro/proPromo';
 import { purchasesAvailable } from '../../pro/upsell';
 import { useConnectivity } from '../../stores/connectivity';
 import { useCountryDaily } from '../../stores/dailyStatus';
-import { useIsNewPlayer } from '../../stores/progress';
+import { useIsNewPlayer, useProgress } from '../../stores/progress';
 import { useAgeConfirmed, useSession } from '../../stores/session';
 import { useEntitlements } from '../../stores/entitlements';
 import { useGameLanguage, useSettings } from '../../stores/settings';
@@ -28,6 +28,7 @@ import { UpdateBanner } from '../../version/UpdateBanner';
 import { COUNTRY_FLAGS, useCountryName } from '../country/country';
 import { CountrySwitch } from '../country/CountrySwitch';
 import { FriendInvites } from '../friends/FriendInvites';
+import { LayoutTip } from './LayoutTip';
 import { RecentRooms } from './RecentRooms';
 import { SeasonCard } from './SeasonCard';
 import { StoreTile } from './StoreTile';
@@ -76,6 +77,7 @@ export function HomeScreen() {
   return (
     <>
       <ProPromo visible={promo.visible} onClose={promo.close} />
+      <LayoutTip blocked={promo.visible} />
       <Screen
         header={
           <>
@@ -226,6 +228,9 @@ function useLaunchPromo(adult: boolean): { visible: boolean; close: () => void }
   useEffect(() => {
     if (!loaded || pro || !adult || !purchasesAvailable()) return undefined;
     if (!promoDue(useSettings.getState().proPromoShownAt, Date.now())) return undefined;
+    // BJ-483: the one-time layout tip goes first; the Pro cards wait for another launch.
+    const tip = useProgress.getState();
+    if (tip.gamesFinished > 0 && !tip.layoutTipShown) return undefined;
     let alive = true;
     void shouldShowPromoThisLaunch().then((show) => {
       if (!show || !alive) return;

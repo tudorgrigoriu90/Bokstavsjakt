@@ -134,6 +134,17 @@ describe('Home (BJ-140)', () => {
       expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
     });
 
+    it('lets the one-time layout tip go first after the first game (BJ-483)', async () => {
+      useProgress.getState().finishGame();
+      await renderHome();
+      await act(async () => undefined);
+      expect(
+        screen.getByRole('header', { name: 'Visste du? Du kan skriva på två sätt' }),
+      ).toBeOnTheScreen();
+      expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
+      expect(useSettings.getState().proPromoShownAt).toBeNull();
+    });
+
     it.each([
       ['a Pro player', () => useEntitlements.setState({ pro: true })],
       ['entitlements not known yet', () => useEntitlements.setState({ loaded: false })],

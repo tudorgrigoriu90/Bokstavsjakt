@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 
-import { useSettings } from '../../stores/settings';
 import { resetStores } from '../../../test/utils';
 import { IntroScreen } from './IntroScreen';
 
@@ -35,15 +34,9 @@ describe('IntroScreen (BJ-133)', () => {
     expect(onDone).toHaveBeenCalledTimes(1);
   });
 
-  it('lets the player pick the answer layout on the first card (BJ-464)', async () => {
+  it('no longer asks for the answer layout before the player has played (BJ-483)', async () => {
     await render(<IntroScreen onDone={jest.fn()} />);
-    expect(screen.getByText('Hur vill du skriva?')).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'Lista' })).toBeChecked();
-    await fireEvent.press(screen.getByRole('radio', { name: 'Kort' }));
-    expect(useSettings.getState().answerLayout).toBe('cards');
-    expect(screen.getByRole('radio', { name: 'Kort' })).toBeChecked();
-    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
-    expect(screen.queryByText('Hur vill du skriva?')).toBeNull();
+    expect(screen.queryByRole('radio', { name: 'Kort' })).toBeNull();
   });
 
   it('explains the game with a worked example and the ways to play (BJ-482)', async () => {

@@ -632,9 +632,6 @@ export const hu: Dictionary = {
     page: '{n}. oldal / {total}',
     languages:
       'Játssz Svédországban, Romániában vagy Magyarországon – és jönnek további országok is. Az országot a kezdőképernyőn a zászlóval, a nyelvet a Beállításokban válthatod.',
-    layout: 'Hogyan szeretnél írni?',
-    layoutHelp:
-      'Lista: minden mező egyszerre. Kártyák: egyszerre egy kategória. A Beállításokban bármikor módosíthatod.',
     language: {
       title: 'Válassz nyelvet',
       body: 'Bármikor módosíthatod a Beállításokban.',
@@ -1115,6 +1112,17 @@ export const hu: Dictionary = {
     deleteConfirm: 'Minden törlése',
     deleteDone: 'Az adataid törölve.',
     about: 'Névjegy',
+  },
+  layoutTip: {
+    title: 'Tudtad? Kétféleképpen írhatsz',
+    current: 'Most: {layout}.',
+    listBody:
+      'Minden kategória egy képernyőn. Mindent látsz, és szabadon ugrálhatsz a mezők között.',
+    cardsBody:
+      'Egyszerre egy kategória, nagyban és jól láthatóan. Húzd felfelé, vagy koppints a ⌄ gombra a következőhöz.',
+    try: 'Kipróbálom: {layout}',
+    keep: 'Marad: {layout}',
+    page: '{n}. kártya / {total}',
   },
   promo: {
     title: 'Kubi Pro',

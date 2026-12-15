@@ -625,9 +625,6 @@ export const sv = {
     page: 'Sida {n} av {total}',
     languages:
       'Spela i Sverige eller Rumänien – och fler länder är på väg. Byt land med flaggan på startsidan och språk i Inställningar.',
-    layout: 'Hur vill du skriva?',
-    layoutHelp:
-      'Lista: alla fält på en gång. Kort: en kategori i taget. Du kan ändra det i Inställningar.',
     language: {
       title: 'Välj språk',
       body: 'Du kan byta när du vill i Inställningar.',
@@ -1100,6 +1097,15 @@ export const sv = {
     deleteConfirm: 'Radera allt',
     deleteDone: 'Din data är raderad.',
     about: 'Om appen',
+  },
+  layoutTip: {
+    title: 'Visste du? Du kan skriva på två sätt',
+    current: 'Just nu: {layout}.',
+    listBody: 'Alla kategorier på en skärm. Du ser allt och hoppar fritt mellan fälten.',
+    cardsBody: 'En kategori i taget, stort och tydligt. Svep uppåt eller tryck ⌄ för nästa.',
+    try: 'Testa {layout}',
+    keep: 'Behåll {layout}',
+    page: 'Kort {n} av {total}',
   },
   promo: {
     title: 'Kubi Pro',
