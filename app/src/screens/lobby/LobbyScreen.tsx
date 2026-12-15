@@ -209,6 +209,15 @@ export function LobbyScreen({ data, reconnecting = false }: LobbyScreenProps) {
         <View style={{ alignItems: 'center', gap: spacing.xs, paddingVertical: spacing.sm }}>
           <Kubi pose="wink" size={72} />
           <Text variant="bodyBold">{t('lobby.alone')}</Text>
+          {/* BJ-480: a new player alone in a room had nothing to do; practice keeps the room. */}
+          <Text color="textMuted" center>
+            {t('lobby.aloneSolo')}
+          </Text>
+          <Button
+            variant="secondary"
+            label={t('lobby.practice')}
+            onPress={() => router.push('/solo')}
+          />
         </View>
       ) : null}
     </View>

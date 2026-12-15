@@ -444,6 +444,8 @@ export const hu: Dictionary = {
     rowProA11y: ', Pro',
     rowYouA11y: ', te',
     alone: 'Hívd meg a barátaidat!',
+    aloneSolo: 'Amíg a többiek megérkeznek, gyakorolhatsz egyedül. A szoba nyitva marad.',
+    practice: 'Gyakorolj egyedül, amíg vársz',
     start: 'Indítás',
     needTwo: 'Az indításhoz legalább 2 játékos kell.',
     waitingForHost: 'Várakozás, hogy {name} elindítsa…',

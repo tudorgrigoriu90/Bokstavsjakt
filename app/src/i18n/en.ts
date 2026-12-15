@@ -438,6 +438,8 @@ export const en: Dictionary = {
     rowProA11y: ', Pro',
     rowYouA11y: ', you',
     alone: 'Invite your friends!',
+    aloneSolo: 'While you wait, you can practise solo. The room stays open.',
+    practice: 'Practise solo while you wait',
     start: 'Start',
     needTwo: 'You need at least 2 players to start.',
     waitingForHost: 'Waiting for {name} to start…',

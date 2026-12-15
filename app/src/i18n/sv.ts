@@ -442,6 +442,8 @@ export const sv = {
     rowProA11y: ', Pro',
     rowYouA11y: ', du',
     alone: 'Bjud in dina vänner!',
+    aloneSolo: 'Medan du väntar kan du öva solo. Rummet står kvar.',
+    practice: 'Öva solo medan du väntar',
     start: 'Starta',
     needTwo: 'Ni behöver vara minst 2 för att starta.',
     waitingForHost: 'Väntar på att {name} startar…',

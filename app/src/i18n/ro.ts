@@ -267,6 +267,8 @@ export const ro: Dictionary = {
     rowProA11y: ', Pro',
     rowYouA11y: ', tu',
     alone: 'Invită-ți prietenii!',
+    aloneSolo: 'Până vin ceilalți, poți exersa singur. Camera rămâne deschisă.',
+    practice: 'Exersează singur cât aștepți',
     start: 'Începe',
     needTwo: 'Trebuie să fiți cel puțin 2 ca să începeți.',
     waitingForHost: 'Așteptăm ca {name} să înceapă…',

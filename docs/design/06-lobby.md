@@ -92,7 +92,8 @@ QR expanded (tap [QR]):
 
 - **Loading:** skeleton card + 3 skeleton rows while the snapshot loads.
 - **Alone:** "Bjud in dina vänner!" (`lobby.alone`) with an ornament leaf and the share button
-  promoted; Starta disabled with `lobby.needTwo`.
+  promoted; Starta disabled with `lobby.needTwo`. Below it (BJ-480) `lobby.aloneSolo` and a
+  secondary button `lobby.practice` that opens solo practice; the room stays open behind it.
 - **Big room (≥ 20):** compact rows 48 dp with 32 dp avatars, sticky count header; chat preview
   collapses to 1 line.
 - **Room full (free host at 6):** host sees an inline note "Rummet är fullt (6). Med Pro: upp

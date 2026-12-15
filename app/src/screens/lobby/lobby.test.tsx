@@ -139,6 +139,20 @@ describe('Lobby (BJ-158)', () => {
     expect(startButton.props.accessibilityHint).toBe('Ni behöver vara minst 2 för att starta.');
   });
 
+  it('offers solo practice while the host waits alone (BJ-480)', async () => {
+    await open(lobby({ players: lobby().players.slice(0, 1) }));
+    expect(
+      screen.getByText('Medan du väntar kan du öva solo. Rummet står kvar.'),
+    ).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Öva solo medan du väntar' }));
+    expect(push).toHaveBeenCalledWith('/solo');
+  });
+
+  it('hides solo practice once a second player is in', async () => {
+    await open(lobby());
+    expect(screen.queryByRole('button', { name: 'Öva solo medan du väntar' })).toBeNull();
+  });
+
   it('shows a guest the waiting text instead of Starta, and no host controls', async () => {
     await open(lobby({ hostId: OTHER }));
     expect(screen.queryByRole('button', { name: 'Starta' })).toBeNull();

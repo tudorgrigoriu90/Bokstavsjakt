@@ -445,6 +445,8 @@ export const cs: Dictionary = {
     rowProA11y: ', Pro',
     rowYouA11y: ', ty',
     alone: 'Pozvi kamarády!',
+    aloneSolo: 'Než ostatní přijdou, můžeš trénovat sám. Místnost zůstane otevřená.',
+    practice: 'Trénuj sám, než ostatní přijdou',
     start: 'Začít',
     needTwo: 'Ke startu potřebujete aspoň 2 hráče.',
     waitingForHost: 'Čekáme, až {name} hru spustí…',

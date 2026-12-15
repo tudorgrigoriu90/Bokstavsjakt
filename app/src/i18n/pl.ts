@@ -445,6 +445,8 @@ export const pl: Dictionary = {
     rowProA11y: ', Pro',
     rowYouA11y: ', ty',
     alone: 'Zaproś znajomych!',
+    aloneSolo: 'Zanim inni dołączą, możesz poćwiczyć sam. Pokój zostaje otwarty.',
+    practice: 'Ćwicz sam, czekając na innych',
     start: 'Start',
     needTwo: 'Do rozpoczęcia potrzeba co najmniej 2 graczy.',
     waitingForHost: 'Czekamy, aż {name} zacznie…',
