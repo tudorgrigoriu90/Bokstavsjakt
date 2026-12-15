@@ -651,6 +651,16 @@ export const el: Dictionary = {
     card3: {
       title: 'Ελέγχετε ο ένας τον άλλον',
       body: 'Μοναδική απάντηση 10 π., κοινή 5 π. Έχεις αμφιβολίες; Κάνε αναφορά.',
+      ways: 'Παίξε μόνος, με τον υπολογιστή ή με φίλους σε δωμάτιο (από 2 παίκτες).',
+    },
+    example: {
+      title: 'Παράδειγμα με το γράμμα {letter}',
+      row: '{category}: {answer}',
+      letter: 'Β',
+      r1: { category: 'Χώρα', answer: 'Βέλγιο' },
+      r2: { category: 'Πόλη', answer: 'Βόλος' },
+      r3: { category: 'Ζώο', answer: 'Βάτραχος' },
+      r4: { category: 'Φρούτο', answer: 'Βερίκοκο' },
     },
     profile: {
       title: 'Πώς σε λένε;',

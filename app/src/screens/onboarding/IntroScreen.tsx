@@ -17,13 +17,26 @@ import { useTheme } from '../../theme/useTheme';
 interface Card {
   title: TKey;
   body: TKey;
-  letter?: string;
+  /** The start card shows a worked example (BJ-482). */
+  example?: boolean;
+  extra?: TKey;
 }
 
+const EXAMPLE_ROWS = [
+  'onboarding.example.r1',
+  'onboarding.example.r2',
+  'onboarding.example.r3',
+  'onboarding.example.r4',
+] as const;
+
 const CARDS: readonly [Card, Card, Card] = [
-  { title: 'onboarding.card1.title', body: 'onboarding.card1.body', letter: 'Ö' },
+  { title: 'onboarding.card1.title', body: 'onboarding.card1.body', example: true },
   { title: 'onboarding.card2.title', body: 'onboarding.card2.body' },
-  { title: 'onboarding.card3.title', body: 'onboarding.card3.body' },
+  {
+    title: 'onboarding.card3.title',
+    body: 'onboarding.card3.body',
+    extra: 'onboarding.card3.ways',
+  },
 ];
 
 export interface IntroScreenProps {
@@ -52,6 +65,7 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
   }, [index, reduced, anim]);
 
   const card = CARDS[index];
+  const letter = t('onboarding.example.letter');
   const last = index === CARDS.length - 1;
   const translateX = reduced ? 0 : anim.interpolate({ inputRange: [0, 1], outputRange: [24, 0] });
 
@@ -83,14 +97,11 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
           transform: [{ translateX }],
         }}
       >
-        {card.letter ? (
-          // The start card: Kubi greets next to the letter (BJ-339).
+        {card.example ? (
+          // The start card: Kubi greets next to the example letter (BJ-339, BJ-482).
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-            <Kubi pose="wink" size={112} accessibilityLabel={t('a11y.kubi')} />
-            <LetterTile
-              letter={card.letter}
-              accessibilityLabel={t('a11y.letterTile', { letter: card.letter })}
-            />
+            <Kubi pose="wink" size={96} accessibilityLabel={t('a11y.kubi')} />
+            <LetterTile letter={letter} accessibilityLabel={t('a11y.letterTile', { letter })} />
           </View>
         ) : (
           <Ornament kind={index === 1 ? 'leaf' : 'flower'} />
@@ -99,6 +110,39 @@ export function IntroScreen({ onDone }: IntroScreenProps) {
           {t(card.title)}
         </Text>
         <Text center>{t(card.body)}</Text>
+        {card.example ? (
+          // BJ-482: a worked example says more than the rule alone.
+          <View
+            testID="intro-example"
+            style={{
+              alignSelf: 'stretch',
+              gap: spacing.xs,
+              padding: spacing.md,
+              borderRadius: radius.md,
+              borderWidth: 2,
+              borderColor: colors.outline,
+              backgroundColor: colors.surface,
+            }}
+          >
+            <Text variant="bodyBold">{t('onboarding.example.title', { letter })}</Text>
+            {EXAMPLE_ROWS.map((row) => {
+              const category = t(`${row}.category`);
+              const answer = t(`${row}.answer`);
+              return (
+                <View
+                  key={row}
+                  accessible
+                  accessibilityLabel={t('onboarding.example.row', { category, answer })}
+                  style={{ flexDirection: 'row', justifyContent: 'space-between' }}
+                >
+                  <Text color="textMuted">{category}</Text>
+                  <Text variant="bodyBold">{answer}</Text>
+                </View>
+              );
+            })}
+          </View>
+        ) : null}
+        {card.extra ? <Text center>{t(card.extra)}</Text> : null}
         {index === 0 ? (
           // More languages are available (BJ-351); the choice was made on the screen before.
           <Text center variant="caption" color="textMuted">

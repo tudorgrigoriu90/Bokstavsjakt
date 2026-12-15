@@ -644,6 +644,16 @@ export const sv = {
     card3: {
       title: 'Ni granskar varandra',
       body: 'Unikt svar ger 10 p, delat svar 5 p. Tveksamt? Rapportera det.',
+      ways: 'Spela själv, mot datorn eller med vänner i ett rum (från 2 spelare).',
+    },
+    example: {
+      title: 'Exempel med bokstaven {letter}',
+      row: '{category}: {answer}',
+      letter: 'B',
+      r1: { category: 'Land', answer: 'Belgien' },
+      r2: { category: 'Stad', answer: 'Borås' },
+      r3: { category: 'Djur', answer: 'Björn' },
+      r4: { category: 'Frukt', answer: 'Banan' },
     },
     profile: {
       title: 'Vem är du?',

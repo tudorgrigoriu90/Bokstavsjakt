@@ -651,6 +651,16 @@ export const hu: Dictionary = {
     card3: {
       title: 'Átnézitek egymás válaszait',
       body: 'Egyedi válasz 10 p, közös 5 p. Kétes? Jelentsd.',
+      ways: 'Játssz egyedül, a gép ellen vagy a barátaiddal egy szobában (2 játékostól).',
+    },
+    example: {
+      title: 'Példa a(z) {letter} betűvel',
+      row: '{category}: {answer}',
+      letter: 'B',
+      r1: { category: 'Ország', answer: 'Belgium' },
+      r2: { category: 'Város', answer: 'Budapest' },
+      r3: { category: 'Állat', answer: 'Bagoly' },
+      r4: { category: 'Gyümölcs', answer: 'Banán' },
     },
     profile: {
       title: 'Ki vagy?',

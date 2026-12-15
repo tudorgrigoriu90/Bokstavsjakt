@@ -649,6 +649,16 @@ export const ro: Dictionary = {
     card3: {
       title: 'Vă verificați unii pe alții',
       body: 'Răspuns unic 10 p, comun 5 p. Ai dubii? Raportează.',
+      ways: 'Joci singur, cu calculatorul sau cu prietenii într-o cameră (de la 2 jucători).',
+    },
+    example: {
+      title: 'Exemplu cu litera {letter}',
+      row: '{category}: {answer}',
+      letter: 'B',
+      r1: { category: 'Țară', answer: 'Belgia' },
+      r2: { category: 'Oraș', answer: 'Brașov' },
+      r3: { category: 'Animal', answer: 'Bursuc' },
+      r4: { category: 'Fruct', answer: 'Banană' },
     },
     profile: {
       title: 'Cine ești?',

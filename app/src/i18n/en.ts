@@ -641,6 +641,16 @@ export const en: Dictionary = {
     card3: {
       title: 'You review each other',
       body: 'Unique answer 10 pts, shared 5 pts. Doubtful? Report it.',
+      ways: 'Play on your own, against the computer, or with friends in a room (2 players or more).',
+    },
+    example: {
+      title: 'Example with the letter {letter}',
+      row: '{category}: {answer}',
+      letter: 'B',
+      r1: { category: 'Country', answer: 'Belgium' },
+      r2: { category: 'City', answer: 'Berlin' },
+      r3: { category: 'Animal', answer: 'Bear' },
+      r4: { category: 'Fruit', answer: 'Banana' },
     },
     profile: {
       title: 'Who are you?',

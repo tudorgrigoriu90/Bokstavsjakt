@@ -16,19 +16,28 @@ Step A — intro card (1 of 3):
 |        (painted flower ornament)       |
 |                                        |
 |              +--------+                |
-|              |   Ö    |                |  <- LetterTile md
+|              |   B    |                |  <- LetterTile md (the example letter)
 |              +--------+                |
 |                                        |
 |      En bokstav. Åtta kategorier.      |  <- h1
 |   Skriv ett ord per kategori som       |
 |   börjar på bokstaven – snabbt!        |  <- body
-|                                        |
+|  +----------------------------------+  |
+|  | Exempel med bokstaven B          |  |  <- worked example (BJ-482)
+|  | Land                     Belgien |  |
+|  | Stad                       Borås |  |
+|  | Djur                       Björn |  |
+|  | Frukt                      Banan |  |
+|  +----------------------------------+  |
 |                o  •  o                 |  <- page dots (1/3)
 |  +----------------------------------+  |
 |  |              NÄSTA               |  |  <- Button primary
 |  +----------------------------------+  |
 +----------------------------------------+
 ```
+
+Card 3 also says how you can play: alone, against the computer, or with friends in a room from
+two players (`onboarding.card3.ways`, BJ-482). The example words are per UI language.
 
 Step B — nickname and avatar:
 

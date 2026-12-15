@@ -653,6 +653,16 @@ export const pl: Dictionary = {
     card3: {
       title: 'Sprawdzacie się nawzajem',
       body: 'Unikalna odpowiedź 10 pkt, wspólna 5 pkt. Masz wątpliwości? Zgłoś ją.',
+      ways: 'Graj sam, z komputerem albo ze znajomymi w pokoju (od 2 graczy).',
+    },
+    example: {
+      title: 'Przykład z literą {letter}',
+      row: '{category}: {answer}',
+      letter: 'B',
+      r1: { category: 'Kraj', answer: 'Belgia' },
+      r2: { category: 'Miasto', answer: 'Bydgoszcz' },
+      r3: { category: 'Zwierzę', answer: 'Bóbr' },
+      r4: { category: 'Owoc', answer: 'Banan' },
     },
     profile: {
       title: 'Kim jesteś?',

@@ -651,6 +651,16 @@ export const cs: Dictionary = {
     card3: {
       title: 'Kontrolujete se navzájem',
       body: 'Jedinečná odpověď 10 b., stejná 5 b. Pochybuješ? Klepni na Nahlásit.',
+      ways: 'Hraj sám, proti počítači nebo s kamarády v místnosti (od 2 hráčů).',
+    },
+    example: {
+      title: 'Příklad s písmenem {letter}',
+      row: '{category}: {answer}',
+      letter: 'B',
+      r1: { category: 'Země', answer: 'Belgie' },
+      r2: { category: 'Město', answer: 'Brno' },
+      r3: { category: 'Zvíře', answer: 'Bobr' },
+      r4: { category: 'Ovoce', answer: 'Banán' },
     },
     profile: {
       title: 'Kdo jsi?',

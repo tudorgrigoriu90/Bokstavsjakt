@@ -15,7 +15,7 @@ describe('IntroScreen (BJ-133)', () => {
     const onDone = jest.fn();
     await render(<IntroScreen onDone={onDone} />);
     expect(screen.getByRole('header', { name: 'En bokstav. Åtta kategorier.' })).toBeOnTheScreen();
-    expect(screen.getByLabelText('Bokstaven Ö')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Bokstaven B')).toBeOnTheScreen();
     // Kubi greets on the start card (BJ-339).
     expect(screen.getByRole('image', { name: 'Kubi, bokstavskuben' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Sida 1 av 3')).toBeOnTheScreen();
@@ -44,6 +44,20 @@ describe('IntroScreen (BJ-133)', () => {
     expect(screen.getByRole('radio', { name: 'Kort' })).toBeChecked();
     await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
     expect(screen.queryByText('Hur vill du skriva?')).toBeNull();
+  });
+
+  it('explains the game with a worked example and the ways to play (BJ-482)', async () => {
+    await render(<IntroScreen onDone={jest.fn()} />);
+    expect(screen.getByText('Exempel med bokstaven B')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Land: Belgien')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Stad: Borås')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Djur: Björn')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Frukt: Banan')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Nästa' }));
+    expect(
+      screen.getByText('Spela själv, mot datorn eller med vänner i ett rum (från 2 spelare).'),
+    ).toBeOnTheScreen();
   });
 
   it('can be skipped from the first card', async () => {
