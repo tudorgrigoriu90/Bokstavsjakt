@@ -4,6 +4,7 @@ import { StyleSheet, type ViewStyle } from 'react-native';
 
 import { soloCategories } from '@/solo/solo';
 import { useSolo, SOLO_DEFAULTS } from '@/stores/solo';
+import { PROGRESS_DEFAULTS, useProgress } from '@/stores/progress';
 import { useSettings } from '@/stores/settings';
 import { darkColors, lightColors } from '@/theme/tokens';
 
@@ -26,6 +27,7 @@ let clock = 0;
 const now = () => clock;
 
 beforeEach(() => {
+  useProgress.setState(PROGRESS_DEFAULTS);
   jest.useFakeTimers();
   clock = 1_000_000;
   // Network disabled: any RPC or fetch would be a bug (FR-074 works offline).
@@ -88,6 +90,7 @@ describe('Öva själv', () => {
     expect(screen.getByLabelText('Djur, Kxqzv, inte i ordlistan, 0 poäng')).toBeOnTheScreen();
     expect(screen.getByLabelText('Land, (tomt), inte i ordlistan, 0 poäng')).toBeOnTheScreen();
     expect(useSolo.getState().best).toBe(10);
+    expect(useProgress.getState().gamesFinished).toBe(1);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Igen' }));
     expect(screen.getByText('Rekord: 10 p')).toBeOnTheScreen();

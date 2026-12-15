@@ -19,6 +19,7 @@ import {
   type SoloCategory,
 } from '@/solo/solo';
 import { useEntitlements } from '@/stores/entitlements';
+import { useProgress } from '@/stores/progress';
 import { useGameLanguage } from '@/stores/settings';
 import { useSolo } from '@/stores/solo';
 import { useTheme } from '@/theme/useTheme';
@@ -126,6 +127,7 @@ export function PassPlayScreen({ onExit, now, rng }: PassPlayScreenProps) {
               answers: sheet,
             })),
           });
+          useProgress.getState().finishGame();
           setPhase({ name: 'result', game });
         }}
       />

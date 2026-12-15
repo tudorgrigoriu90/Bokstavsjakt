@@ -7,6 +7,7 @@ import { useEntitlements } from '@/stores/entitlements';
 import { soloLetterPool } from '@/solo/solo';
 import { useSettings } from '@/stores/settings';
 import { SOLO_DEFAULTS, useSolo } from '@/stores/solo';
+import { PROGRESS_DEFAULTS, useProgress } from '@/stores/progress';
 
 import { fakeSupabase, resetStores } from '../../../test/utils';
 import { PassPlayScreen } from './PassPlayScreen';
@@ -26,6 +27,7 @@ const now = () => 1_000_000;
 const letterK = () => soloLetterPool().indexOf('K');
 
 beforeEach(() => {
+  useProgress.setState(PROGRESS_DEFAULTS);
   // Offline by design (AC3): any RPC or fetch would be a bug.
   network = fakeSupabase({});
   fetchSpy = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('offline'));
@@ -91,6 +93,7 @@ describe('Skicka runt (BJ-219)', () => {
     expect(screen.getByLabelText('Anna, Kxqzv, 0 poäng')).toBeOnTheScreen();
     // Nothing from pass-and-play touches the personal best.
     expect(useSolo.getState().best).toBe(0);
+    expect(useProgress.getState().gamesFinished).toBe(1);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Igen' }));
     expect(screen.getByDisplayValue(' Anna ')).toBeOnTheScreen();

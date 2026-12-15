@@ -576,6 +576,11 @@ export const hu: Dictionary = {
       streak_other: '🔥 {count} nap',
     },
     solo: { title: 'Gyakorlás egyedül', subtitle: 'Az idő ellen' },
+    firstTime: {
+      title: 'Először vagy itt?',
+      body: 'Próbálj ki egy kört egyedül – csak pár perc. Utána hívd meg a barátaidat.',
+      cta: 'Kipróbálom egyedül',
+    },
     store: { title: 'Bolt', subtitle: 'Pro és csomagok' },
     season: {
       title: 'Szezon: {name}',

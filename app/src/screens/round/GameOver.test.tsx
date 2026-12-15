@@ -4,6 +4,7 @@ import { AccessibilityInfo } from 'react-native';
 
 import { useToasts } from '@/components/Toast';
 import { useGameHistory } from '@/stores/gameHistory';
+import { PROGRESS_DEFAULTS, useProgress } from '@/stores/progress';
 import { useRoom } from '@/stores/room';
 
 import { fakeSupabase, resetStores, rpcFailure } from '../../../test/utils';
@@ -48,7 +49,10 @@ afterEach(() => {
 describe('GameOver (BJ-191)', () => {
   it('shows the podium, the winner and the full leaderboard', async () => {
     const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    useProgress.setState(PROGRESS_DEFAULTS);
     await render(<GameOver snapshot={final(FOUR)} />);
+    // BJ-481: a finished room game counts once.
+    expect(useProgress.getState().gamesFinished).toBe(1);
     expect(screen.getByRole('header', { name: 'Slutresultat' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Saga#2 vann!' })).toBeOnTheScreen();
     expect(announce).toHaveBeenCalledWith('Saga#2 vann!');

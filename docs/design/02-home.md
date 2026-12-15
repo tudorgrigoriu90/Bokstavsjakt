@@ -72,6 +72,10 @@
 - **Banned:** creating/joining shows the 19 `banned` state; daily and solo still work.
 - **Store card** is the only upsell surface on Home; no badges, no "rea".
 
+- **New player** (BJ-481): until the first finished game (solo, daily, pass-and-play or a room)
+  a card "Första gången här?" (`home.firstTime.*`) sits above the daily card and opens solo
+  practice. Players from older builds with a solo best, a daily result or a recent room skip it.
+
 ## Accessibility
 
 - Order: profile, settings, daily card, solo, store, recent rooms, Skapa rum, Gå med.

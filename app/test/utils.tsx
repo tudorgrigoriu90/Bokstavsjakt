@@ -15,6 +15,8 @@ import { useAnalyticsId } from '../src/stores/analyticsId';
 import { useConnectivity } from '../src/stores/connectivity';
 import { ONBOARDING_STEPS, useOnboarding } from '../src/stores/onboarding';
 import { usePendingInvite } from '../src/stores/pendingInvite';
+import { PROGRESS_DEFAULTS, useProgress } from '../src/stores/progress';
+import { SOLO_DEFAULTS, useSolo } from '../src/stores/solo';
 import { resetSessionForTests } from '../src/stores/session';
 import { DEFAULT_SETTINGS, useSettings, type ThemePreference } from '../src/stores/settings';
 import { resetAppVersionForTests } from '../src/version/appVersion';
@@ -29,6 +31,8 @@ export function resetStores(): void {
   useAnalyticsId.setState({ id: null });
   useConnectivity.setState({ online: true });
   usePendingInvite.setState({ code: null });
+  useProgress.setState(PROGRESS_DEFAULTS);
+  useSolo.setState(SOLO_DEFAULTS);
   useCountryNotice.setState({ shown: null, id: 0 });
   resetSessionForTests();
   resetAppVersionForTests();

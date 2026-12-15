@@ -17,6 +17,7 @@ import { TopBar } from '@/components/TopBar';
 import { errorMessage, useT } from '@/i18n';
 import { playSound } from '@/lib/feedback';
 import { useGameHistory } from '@/stores/gameHistory';
+import { useProgress } from '@/stores/progress';
 import { useRoom } from '@/stores/room';
 import type { ColorName } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
@@ -75,6 +76,7 @@ export function GameOver({ snapshot, share }: GameOverProps) {
   useEffect(() => {
     if (headline) AccessibilityInfo.announceForAccessibility(headline);
     void playSound('podium');
+    useProgress.getState().finishGame();
     // Once when the podium appears.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

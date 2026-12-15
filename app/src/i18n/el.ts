@@ -576,6 +576,11 @@ export const el: Dictionary = {
       streak_other: '🔥 {count} μέρες',
     },
     solo: { title: 'Σόλο εξάσκηση', subtitle: 'Κόντρα στο ρολόι' },
+    firstTime: {
+      title: 'Πρώτη φορά εδώ;',
+      body: 'Δοκίμασε έναν γύρο μόνος – κρατάει λίγα λεπτά. Μετά κάλεσε τους φίλους σου.',
+      cta: 'Δοκίμασε μόνος',
+    },
     store: { title: 'Κατάστημα', subtitle: 'Pro και πακέτα' },
     season: {
       title: 'Σεζόν: {name}',

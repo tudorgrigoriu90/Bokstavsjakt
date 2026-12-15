@@ -18,6 +18,7 @@ import { promoDue, shouldShowPromoThisLaunch } from '../../pro/proPromo';
 import { purchasesAvailable } from '../../pro/upsell';
 import { useConnectivity } from '../../stores/connectivity';
 import { useCountryDaily } from '../../stores/dailyStatus';
+import { useIsNewPlayer } from '../../stores/progress';
 import { useAgeConfirmed, useSession } from '../../stores/session';
 import { useEntitlements } from '../../stores/entitlements';
 import { useGameLanguage, useSettings } from '../../stores/settings';
@@ -54,6 +55,7 @@ export function HomeScreen() {
   // BJ-410: and only for 13+ profiles, so nobody is led to a dead end.
   const publicRooms = useFeatureFlag('publicRooms') && adult;
   const streak = daily.streak;
+  const newPlayer = useIsNewPlayer();
   const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
   const country = countryName(lang);
 
@@ -126,6 +128,19 @@ export function HomeScreen() {
         }
       >
         <View style={{ gap: spacing.lg }}>
+          {/* BJ-481: a new player does not know where to start; solo works alone and offline. */}
+          {newPlayer ? (
+            <Card
+              raised
+              onPress={go('/solo')}
+              accessibilityLabel={`${t('home.firstTime.title')}. ${t('home.firstTime.body')}`}
+              testID="home-first-time"
+            >
+              <Text variant="h3">{t('home.firstTime.title')}</Text>
+              <Text>{t('home.firstTime.body')}</Text>
+              <Text color="link">{`${t('home.firstTime.cta')} ›`}</Text>
+            </Card>
+          ) : null}
           <Card
             raised
             onPress={online ? go('/daily') : undefined}

@@ -1,15 +1,28 @@
 import { useEffect, useState } from 'react';
 
 import { useAnalyticsId } from './analyticsId';
+import { useDailyStatus } from './dailyStatus';
 import { useOnboarding } from './onboarding';
+import { useProgress } from './progress';
+import { useRecentRooms } from './recentRooms';
 import { useSettings } from './settings';
+import { useSolo } from './solo';
 
 interface Persisted {
   persist: { hasHydrated: () => boolean; onFinishHydration: (fn: () => void) => () => void };
 }
 
 /** Every persisted store; add new ones here so the app waits for them on start. */
-const PERSISTED: Persisted[] = [useSettings, useOnboarding, useAnalyticsId];
+// Progress, solo, daily and recent rooms decide Home's first-time card (BJ-481).
+const PERSISTED: Persisted[] = [
+  useSettings,
+  useOnboarding,
+  useAnalyticsId,
+  useProgress,
+  useSolo,
+  useDailyStatus,
+  useRecentRooms,
+];
 
 function allHydrated(): boolean {
   return PERSISTED.every((s) => s.persist.hasHydrated());

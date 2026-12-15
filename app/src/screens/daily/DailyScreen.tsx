@@ -13,6 +13,7 @@ import { TopBar } from '@/components/TopBar';
 import { errorMessage, localeOf, useLanguage, useT } from '@/i18n';
 import { DAILY_SECONDS, isDraftFor, useDailyDraft, type DailyDraft } from '@/stores/dailyDraft';
 import { dailyOf, useDailyStatus } from '@/stores/dailyStatus';
+import { useProgress } from '@/stores/progress';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/useTheme';
 
@@ -58,6 +59,7 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
       useDailyStatus
         .getState()
         .setStatus(lang, { lastPlayedDate: result.date, streak: result.streak });
+      if (!alreadyPlayed) useProgress.getState().finishGame();
       setPhase({ name: 'results', challenge, result, alreadyPlayed });
     },
     [lang],

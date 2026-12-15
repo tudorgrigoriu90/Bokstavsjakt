@@ -6,6 +6,7 @@ import type { DailyChallenge, DailyResult } from '@/api/daily';
 import { useToasts } from '@/components/Toast';
 import { useDailyDraft } from '@/stores/dailyDraft';
 import { useDailyStatus } from '@/stores/dailyStatus';
+import { PROGRESS_DEFAULTS, useProgress } from '@/stores/progress';
 import { makeT } from '@/i18n';
 import { useSettings } from '@/stores/settings';
 
@@ -68,6 +69,7 @@ function serve(overrides: Record<string, (p: unknown) => unknown> = {}) {
 }
 
 beforeEach(() => {
+  useProgress.setState(PROGRESS_DEFAULTS);
   clock = NOW;
   submitted = [];
   started = [];
@@ -148,6 +150,7 @@ describe('DailyScreen', () => {
     expect(useDailyDraft.getState().draft).toBeNull();
     expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
     expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 14 });
+    expect(useProgress.getState().gamesFinished).toBe(1);
   });
 
   it('submits automatically when the 90 s run out', async () => {
@@ -171,6 +174,8 @@ describe('DailyScreen', () => {
     expect(screen.getByText('R · 14 p · plats 12')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Starta' })).toBeNull();
     expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
+    // Seeing an earlier result is not a new game.
+    expect(useProgress.getState().gamesFinished).toBe(0);
   });
 
   it('a result from an earlier day is final and shows no rank when unranked', async () => {

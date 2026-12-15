@@ -7,6 +7,8 @@ import { useEntitlements } from '../../src/stores/entitlements';
 import { useDailyStatus } from '../../src/stores/dailyStatus';
 import { gameDate, stockholmDate } from '../../src/lib/time';
 import { useSettings } from '../../src/stores/settings';
+import { useProgress } from '../../src/stores/progress';
+import { useSolo } from '../../src/stores/solo';
 import { useAppVersion } from '../../src/version/appVersion';
 import { useSession } from '../../src/stores/session';
 import { noteLaunchRoute, resetProPromoForTests } from '../../src/pro/proPromo';
@@ -45,6 +47,32 @@ async function renderHome() {
   await renderRouter(routes, { initialUrl: '/' });
   await screen.findByRole('header', { name: 'Kubi' });
 }
+
+describe('first-time card (BJ-481)', () => {
+  it('invites a new player to try a solo round first', async () => {
+    await renderHome();
+    const card = screen.getByTestId('home-first-time');
+    expect(within(card).getByText('Första gången här?')).toBeOnTheScreen();
+    await fireEvent.press(
+      screen.getByRole('button', {
+        name: 'Första gången här?. Testa en omgång själv – det tar ett par minuter. Bjud sedan in dina vänner.',
+      }),
+    );
+    expect(screen).toHavePathname('/solo');
+  });
+
+  it('is gone after the first finished game', async () => {
+    useProgress.getState().finishGame();
+    await renderHome();
+    expect(screen.queryByTestId('home-first-time')).toBeNull();
+  });
+
+  it('is gone for a player from an older build who already played solo', async () => {
+    useSolo.setState({ best: 40 });
+    await renderHome();
+    expect(screen.queryByTestId('home-first-time')).toBeNull();
+  });
+});
 
 describe('Home (BJ-140)', () => {
   it.each([

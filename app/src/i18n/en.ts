@@ -565,6 +565,11 @@ export const en: Dictionary = {
       streak_other: '🔥 {count} days',
     },
     solo: { title: 'Practise solo', subtitle: 'Against the clock' },
+    firstTime: {
+      title: 'First time here?',
+      body: 'Try a round on your own – it takes a couple of minutes. Then invite your friends.',
+      cta: 'Try it on your own',
+    },
     store: { title: 'Shop', subtitle: 'Pro and packs' },
     season: {
       title: 'Season: {name}',

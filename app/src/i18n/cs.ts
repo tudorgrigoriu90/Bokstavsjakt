@@ -577,6 +577,11 @@ export const cs: Dictionary = {
       streak_other: '🔥 {count}. den',
     },
     solo: { title: 'Sólo trénink', subtitle: 'Proti hodinám' },
+    firstTime: {
+      title: 'Jsi tu poprvé?',
+      body: 'Zkus si jedno kolo sám – trvá pár minut. Pak pozvi kamarády.',
+      cta: 'Zkusit sám',
+    },
     store: { title: 'Obchod', subtitle: 'Pro a balíčky' },
     season: {
       title: 'Sezóna: {name}',

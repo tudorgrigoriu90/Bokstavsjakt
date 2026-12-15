@@ -570,6 +570,11 @@ export const sv = {
       streak_other: '🔥 {count} dagar',
     },
     solo: { title: 'Öva själv', subtitle: 'Mot klockan' },
+    firstTime: {
+      title: 'Första gången här?',
+      body: 'Testa en omgång själv – det tar ett par minuter. Bjud sedan in dina vänner.',
+      cta: 'Testa själv',
+    },
     store: { title: 'Butik', subtitle: 'Pro och paket' },
     season: {
       title: 'Säsong: {name}',

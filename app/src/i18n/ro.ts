@@ -575,6 +575,11 @@ export const ro: Dictionary = {
       streak_other: '🔥 {count} zile',
     },
     solo: { title: 'Exersează solo', subtitle: 'Contra cronometru' },
+    firstTime: {
+      title: 'Prima dată aici?',
+      body: 'Încearcă o rundă singur – durează câteva minute. Apoi invită-ți prietenii.',
+      cta: 'Încearcă singur',
+    },
     store: { title: 'Magazin', subtitle: 'Pro și pachete' },
     season: {
       title: 'Sezon: {name}',

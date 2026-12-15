@@ -5,6 +5,7 @@ import { useT } from '@/i18n';
 import { makeBots, playAgainstBots, type BotGame } from '@/solo/bots';
 import { resolveSoloCategories, scoreSolo, type SoloCategory, type SoloRow } from '@/solo/solo';
 import { useGameLanguage } from '@/stores/settings';
+import { useProgress } from '@/stores/progress';
 import { useSolo } from '@/stores/solo';
 
 import { LocalGameResultScreen } from './LocalGameResultScreen';
@@ -44,6 +45,7 @@ export function SoloScreen({ onExit, onPassAndPlay, now, rng }: SoloScreenProps)
         now={now}
         onQuit={() => setPhase({ name: 'setup' })}
         onFinish={(answers) => {
+          useProgress.getState().finishGame();
           const { botCount, botLevel } = useSolo.getState();
           if (botCount > 0) {
             // Against bots the round is a game, not practice: the personal best is untouched (OQ-74).
