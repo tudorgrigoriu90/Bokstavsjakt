@@ -8,6 +8,7 @@ import { Dialog } from '@/components/Dialog';
 import { SectionHeader } from '@/components/ListRow';
 import { Text } from '@/components/Text';
 import { showToast } from '@/components/Toast';
+import { NATIVE_GOOGLE_SIGN_IN } from '@/config/brand';
 import { errorMessage, useT } from '@/i18n';
 import { useSession } from '@/stores/session';
 import { useTheme } from '@/theme/useTheme';
@@ -33,8 +34,7 @@ export interface GoogleAccountSectionProps {
 /** Settings → Konto (BJ-137): link Google, or sign in with a linked Google account. */
 export function GoogleAccountSection({
   openUrl,
-  /* istanbul ignore next -- the platform default; tests pass the picker explicitly */
-  idToken = Platform.OS === 'android' ? googleIdToken : null,
+  idToken = defaultIdToken(Platform.OS, NATIVE_GOOGLE_SIGN_IN),
 }: GoogleAccountSectionProps) {
   const t = useT();
   const { spacing } = useTheme();
@@ -140,6 +140,11 @@ export function GoogleAccountSection({
       />
     </>
   );
+}
+
+/** The picker on Android when it is switched on (BJ-479), else the browser round trip. */
+export function defaultIdToken(os: string, nativeOn: boolean): GetIdToken | null {
+  return nativeOn && os === 'android' ? googleIdToken : null;
 }
 
 /** Google's codes for an app signature it does not know (DEVELOPER_ERROR). */

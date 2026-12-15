@@ -12,3 +12,10 @@ export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${A
  */
 export const GOOGLE_WEB_CLIENT_ID =
   '129885836291-n9mte4bfs003gd1b7nhes5ncjnt4nikq.apps.googleusercontent.com';
+
+/**
+ * Android's own Google account picker (BJ-450) stays off (BJ-479): on the owner's phone Google
+ * refuses it with code 10 although both Android OAuth clients, Firebase and the consent screen
+ * sit in one project. The browser round trip works, so it is the only path until that is solved.
+ */
+export const NATIVE_GOOGLE_SIGN_IN = false;

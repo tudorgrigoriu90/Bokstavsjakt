@@ -14,7 +14,8 @@ import {
   startGoogleLink,
   startGoogleSignIn,
 } from './googleAccount';
-import { GoogleAccountSection } from './GoogleAccountSection';
+import { defaultIdToken, GoogleAccountSection } from './GoogleAccountSection';
+import { googleIdToken } from './nativeGoogle';
 
 afterEach(resetStores);
 
@@ -306,5 +307,17 @@ describe('native Google sign-in on Android (BJ-450)', () => {
     await fireEvent.press(await screen.findByRole('button', { name: 'Logga in' }));
     await waitFor(() => expect(openUrl).toHaveBeenCalled());
     expect(fake.auth.signInWithOAuth).toHaveBeenCalled();
+  });
+});
+
+describe('default Google sign-in path (BJ-479)', () => {
+  it('uses the browser on every platform while the native picker is switched off', () => {
+    expect(defaultIdToken('android', false)).toBeNull();
+    expect(defaultIdToken('ios', false)).toBeNull();
+    expect(defaultIdToken('web', true)).toBeNull();
+  });
+
+  it('uses the Android picker only when it is switched on', () => {
+    expect(defaultIdToken('android', true)).toBe(googleIdToken);
   });
 });
