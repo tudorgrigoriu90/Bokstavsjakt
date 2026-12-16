@@ -1,6 +1,8 @@
+import type { ContentLang } from '@bokstavsjakt/content';
 import { View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { ExampleWords } from '@/components/ExampleWords';
 import { SectionHeader } from '@/components/ListRow';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
@@ -13,6 +15,8 @@ export interface LocalGameResultScreenProps {
   game: LocalGame;
   /** The headline, e.g. "Plats 2 av 4 · 25 p" or "Anna vinner!". */
   summary: string;
+  /** The game country: example words for missed categories come from its lists (BJ-485). */
+  lang: ContentLang;
   onAgain: () => void;
   onDone: () => void;
 }
@@ -24,6 +28,7 @@ export interface LocalGameResultScreenProps {
 export function LocalGameResultScreen({
   game,
   summary,
+  lang,
   onAgain,
   onDone,
 }: LocalGameResultScreenProps) {
@@ -106,6 +111,10 @@ export function LocalGameResultScreen({
               </View>
             );
           })}
+          {/* BJ-485: someone missed this category: a few words to look up. */}
+          {game.players.some((p) => !p.valid[ci]) ? (
+            <ExampleWords dict={category.dict} letter={game.letter} lang={lang} />
+          ) : null}
         </View>
       ))}
       <Text variant="caption" color="textMuted">

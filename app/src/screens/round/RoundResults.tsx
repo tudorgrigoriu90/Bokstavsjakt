@@ -8,6 +8,7 @@ import { callRpc } from '@/api/rpc';
 import { Avatar } from '@/components/Avatar';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
+import { ExampleWords } from '@/components/ExampleWords';
 import { Screen } from '@/components/Screen';
 import { Sheet } from '@/components/Sheet';
 import { Text } from '@/components/Text';
@@ -131,6 +132,7 @@ export function RoundResults({
           dicts={snapshot.room.settings.categories.map((c) => c.dict)}
           lang={roomCountry(snapshot.room.settings.language)}
           userId={detail}
+          mine={detail === snapshot.me.userId}
           name={playerName(t, players, detail)}
           onClose={() => setDetail(null)}
           onReport={
@@ -252,6 +254,7 @@ function DetailSheet({
   dicts,
   lang,
   userId,
+  mine,
   name,
   onClose,
   onReport,
@@ -262,6 +265,8 @@ function DetailSheet({
   /** The room's language: its word lists decide "✓ Känt ord". */
   lang: GameLanguage;
   userId: string;
+  /** My own detail: missed categories get example words (BJ-485). */
+  mine: boolean;
   name: string;
   onClose: () => void;
   /** Report this player (BJ-231); absent for yourself and for players who left. */
@@ -277,7 +282,7 @@ function DetailSheet({
       answer !== null &&
       !NOT_CHECKED.has(answer.reason ?? '') &&
       isKnownWord(dicts[c.index] ?? null, answer.text, lang);
-    return { name: c.name, answer, known };
+    return { name: c.name, answer, known, dict: dicts[c.index] ?? null };
   });
   const submitted = rows.some((r) => r.answer !== null);
   return (
@@ -289,7 +294,7 @@ function DetailSheet({
       testID="result-detail"
     >
       {submitted ? (
-        rows.map(({ name: category, answer, known }) => {
+        rows.map(({ name: category, answer, known, dict }) => {
           const ok = answer?.valid === true;
           const text = answer?.text ? answer.text : '–';
           const why = answer ? answerReason(t, answer, reviewers) : t('results.reason.empty');
@@ -299,18 +304,20 @@ function DetailSheet({
             reason: why,
           });
           return (
-            <View
-              key={category}
-              accessible
-              accessibilityLabel={`${category}, ${text}, ${line}${known ? t('a11y.review.known') : ''}`}
-              style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}
-            >
-              <Text variant="label" style={{ width: 88 }}>
-                {category}
-              </Text>
-              <Text style={{ flex: 1 }}>{text}</Text>
-              {known ? <Badge variant="known" label={t('review.knownWord')} /> : null}
-              <Text color={ok ? 'successText' : 'dangerText'}>{line}</Text>
+            <View key={category}>
+              <View
+                accessible
+                accessibilityLabel={`${category}, ${text}, ${line}${known ? t('a11y.review.known') : ''}`}
+                style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}
+              >
+                <Text variant="label" style={{ width: 88 }}>
+                  {category}
+                </Text>
+                <Text style={{ flex: 1 }}>{text}</Text>
+                {known ? <Badge variant="known" label={t('review.knownWord')} /> : null}
+                <Text color={ok ? 'successText' : 'dangerText'}>{line}</Text>
+              </View>
+              {mine && !ok ? <ExampleWords dict={dict} letter={result.letter} lang={lang} /> : null}
             </View>
           );
         })

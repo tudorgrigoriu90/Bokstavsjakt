@@ -138,6 +138,7 @@ export function PassPlayScreen({ onExit, now, rng }: PassPlayScreenProps) {
     const winners = phase.game.players.filter((p) => p.rank === 1).map((p) => p.name ?? '');
     return (
       <LocalGameResultScreen
+        lang={lang}
         game={phase.game}
         summary={
           winners.length === 1

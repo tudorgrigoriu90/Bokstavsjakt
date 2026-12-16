@@ -91,6 +91,8 @@ describe('Skicka runt (BJ-219)', () => {
     expect(screen.getByLabelText('Plats 1, Bo, 5 poäng')).toBeOnTheScreen();
     expect(screen.getByLabelText('Plats 3, Spelare 3, 0 poäng')).toBeOnTheScreen();
     expect(screen.getByLabelText('Anna, Kxqzv, 0 poäng')).toBeOnTheScreen();
+    // BJ-485: a category someone missed shows words to look up.
+    expect(screen.getAllByTestId('example-words').length).toBeGreaterThan(0);
     // Nothing from pass-and-play touches the personal best.
     expect(useSolo.getState().best).toBe(0);
     expect(useProgress.getState().gamesFinished).toBe(1);

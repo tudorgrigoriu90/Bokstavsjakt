@@ -1,7 +1,9 @@
+import type { ContentLang } from '@bokstavsjakt/content';
 import { Share, View } from 'react-native';
 
 import type { DailyResult } from '@/api/daily';
 import { Button } from '@/components/Button';
+import { ExampleWords } from '@/components/ExampleWords';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
@@ -12,6 +14,12 @@ export interface DailyResultsProps {
   result: DailyResult;
   /** Category names in play order. */
   categories: readonly string[];
+  /**
+   * Word list per category and the game country (BJ-485): a missed category shows a few words to
+   * look up. Without them no examples are shown.
+   */
+  dicts?: readonly (string | null)[];
+  lang?: ContentLang;
   /** Opened again on a day already played (BJ-213 AC3). */
   alreadyPlayed: boolean;
   onBack: () => void;
@@ -52,6 +60,8 @@ export function summaryText(t: Translate, r: DailyResult, withPlayers = false): 
 export function DailyResults({
   result,
   categories,
+  dicts = [],
+  lang,
   alreadyPlayed,
   onBack,
   onOpenLeaderboard,
@@ -110,35 +120,39 @@ export function DailyResults({
           ...(note ? [note] : []),
         ].join(', ');
         return (
-          <View
-            key={`${i}-${category}`}
-            accessible
-            accessibilityLabel={label}
-            style={{
-              minHeight: 48,
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: spacing.sm,
-              borderBottomWidth: 1,
-              borderBottomColor: colors.outline,
-            }}
-          >
-            <Text color="textMuted" style={{ width: 72 }}>
-              {category}
-            </Text>
-            <Text variant="bodyBold" style={{ flex: 1 }}>
-              {answer}
-            </Text>
-            <Text color={a.valid ? 'success' : 'dangerText'}>
-              {a.valid ? '✓' : '✕' /* i18n-ignore: validity glyph */}
-            </Text>
-            {result.final ? (
-              <Text style={{ minWidth: 40 }}>{t('common.points', { count: a.points })}</Text>
-            ) : null}
-            {note ? (
-              <Text variant="caption" color="textMuted">
-                {note}
+          <View key={`${i}-${category}`}>
+            <View
+              accessible
+              accessibilityLabel={label}
+              style={{
+                minHeight: 48,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: spacing.sm,
+                borderBottomWidth: 1,
+                borderBottomColor: colors.outline,
+              }}
+            >
+              <Text color="textMuted" style={{ width: 72 }}>
+                {category}
               </Text>
+              <Text variant="bodyBold" style={{ flex: 1 }}>
+                {answer}
+              </Text>
+              <Text color={a.valid ? 'success' : 'dangerText'}>
+                {a.valid ? '✓' : '✕' /* i18n-ignore: validity glyph */}
+              </Text>
+              {result.final ? (
+                <Text style={{ minWidth: 40 }}>{t('common.points', { count: a.points })}</Text>
+              ) : null}
+              {note ? (
+                <Text variant="caption" color="textMuted">
+                  {note}
+                </Text>
+              ) : null}
+            </View>
+            {!a.valid && lang ? (
+              <ExampleWords dict={dicts[i] ?? null} letter={result.letter} lang={lang} />
             ) : null}
           </View>
         );

@@ -151,6 +151,9 @@ describe('DailyScreen', () => {
     expect(useDailyStatus.getState().byLang.sv).toMatchObject({ lastPlayedDate: TODAY, streak: 5 });
     expect(trackSpy).toHaveBeenCalledWith('daily_completed', { points: 14 });
     expect(useProgress.getState().gamesFinished).toBe(1);
+    // BJ-485: the missed animal gets words to look up; the two right answers do not.
+    expect(screen.getAllByTestId('example-words')).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: /^Sök R.* på Google/ }).length).toBeGreaterThan(0);
   });
 
   it('submits automatically when the 90 s run out', async () => {

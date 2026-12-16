@@ -1,7 +1,10 @@
 import { View } from 'react-native';
 
+import type { ContentLang } from '@bokstavsjakt/content';
+
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
+import { ExampleWords } from '@/components/ExampleWords';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
@@ -15,6 +18,8 @@ export interface SoloResultScreenProps {
   total: number;
   best: number;
   newBest: boolean;
+  /** The game country: example words for missed categories come from its lists (BJ-485). */
+  lang: ContentLang;
   onAgain: () => void;
   onDone: () => void;
 }
@@ -26,6 +31,7 @@ export function SoloResultScreen({
   total,
   best,
   newBest,
+  lang,
   onAgain,
   onDone,
 }: SoloResultScreenProps) {
@@ -61,38 +67,44 @@ export function SoloResultScreen({
         return (
           <View
             key={row.category.id}
-            accessible
-            accessibilityLabel={
-              row.known
-                ? t('solo.rowKnownA11y', { category, answer, points: row.points })
-                : t('solo.rowUnknownA11y', { category, answer })
-            }
-            style={{
-              minHeight: 56,
-              flexDirection: 'row',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: spacing.sm,
-              borderBottomWidth: 1,
-              borderBottomColor: colors.outline,
-              paddingVertical: spacing.xs,
-            }}
+            style={{ borderBottomWidth: 1, borderBottomColor: colors.outline }}
           >
-            <Text variant="label" color="textMuted" style={{ minWidth: 72 }}>
-              {category}
-            </Text>
-            <Text variant="bodyBold" style={{ flex: 1 }}>
-              {answer}
-            </Text>
-            {row.known ? (
-              <Badge variant="known" label={t('solo.known')} />
-            ) : (
-              <Text variant="caption" color="textMuted">
-                {'– ' /* i18n-ignore: neutral dash, never red (§14 states) */}
-                {t('solo.notInList')}
+            <View
+              accessible
+              accessibilityLabel={
+                row.known
+                  ? t('solo.rowKnownA11y', { category, answer, points: row.points })
+                  : t('solo.rowUnknownA11y', { category, answer })
+              }
+              style={{
+                minHeight: 56,
+                flexDirection: 'row',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: spacing.sm,
+                paddingVertical: spacing.xs,
+              }}
+            >
+              <Text variant="label" color="textMuted" style={{ minWidth: 72 }}>
+                {category}
               </Text>
+              <Text variant="bodyBold" style={{ flex: 1 }}>
+                {answer}
+              </Text>
+              {row.known ? (
+                <Badge variant="known" label={t('solo.known')} />
+              ) : (
+                <Text variant="caption" color="textMuted">
+                  {'– ' /* i18n-ignore: neutral dash, never red (§14 states) */}
+                  {t('solo.notInList')}
+                </Text>
+              )}
+              <Text variant="bodyBold">{t('solo.points', { points: row.points })}</Text>
+            </View>
+            {/* Outside the row's single a11y element, so each link can be reached (BJ-485). */}
+            {row.known ? null : (
+              <ExampleWords dict={row.category.dict} letter={letter} lang={lang} />
             )}
-            <Text variant="bodyBold">{t('solo.points', { points: row.points })}</Text>
           </View>
         );
       })}

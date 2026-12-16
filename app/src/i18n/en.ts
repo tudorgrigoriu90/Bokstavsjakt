@@ -1144,6 +1144,10 @@ export const en: Dictionary = {
     },
     more: 'All rules and words',
   },
+  examples: {
+    label: 'You could have written:',
+    searchA11y: 'Search {word} on Google, opens in the browser',
+  },
   layoutTip: {
     title: 'Did you know? You can write in two ways',
     current: 'Right now: {layout}.',

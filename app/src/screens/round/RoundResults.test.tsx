@@ -127,6 +127,8 @@ describe('RoundResults (BJ-190)', () => {
     expect(sheet.getByLabelText('Djur, Oxe, ✕ 0 p fel bokstav')).toBeOnTheScreen();
     expect(sheet.getByLabelText('Glass, ****, ✕ 0 p dolt ord')).toBeOnTheScreen();
     expect(sheet.getByLabelText('Yrke, –, ✕ 0 p tomt')).toBeOnTheScreen();
+    // BJ-485: my own missed categories with a word list get words to look up.
+    expect(sheet.getAllByTestId('example-words').length).toBeGreaterThan(0);
     await fireEvent.press(sheet.getByRole('button', { name: 'Stäng' }));
     expect(screen.queryByTestId('result-detail')).toBeNull();
 
@@ -134,6 +136,8 @@ describe('RoundResults (BJ-190)', () => {
     const other = within(screen.getByTestId('result-detail'));
     expect(other.getByLabelText('Stad, Östersund, ✓ 15 p ensam kvar, känt ord')).toBeOnTheScreen();
     expect(other.getByLabelText('Land, –, ✕ 0 p tomt')).toBeOnTheScreen();
+    // Not in another player's detail.
+    expect(other.queryByTestId('example-words')).toBeNull();
     expect(other.getByLabelText('Djur, Ölstad, ✕ 0 p rapporterad 2/3')).toBeOnTheScreen();
     expect(other.getByLabelText('Glass, Ö, ✕ 0 p Värden underkände')).toBeOnTheScreen();
     expect(other.getByLabelText('Yrke, Örtagårdsmästare, ✓ 5 p Värden godkände')).toBeOnTheScreen();

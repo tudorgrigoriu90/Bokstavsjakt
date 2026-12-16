@@ -66,6 +66,15 @@ Result:
 | `solo.again`          | Igen                                                                     | Again                                                                  |
 | `solo.onlyDictionary` | Här finns bara kategorier med ordlista.                                  | Only categories with a word list are available.                        |
 
+## Example words for a miss (BJ-485)
+
+Under every category the player left empty or got wrong (solo, against bots, pass-and-play, the
+daily challenge and my own detail in a room's round results): "Du kunde ha skrivit:" and up to
+three words from the country's word list that start with the letter (the shortest of three letters
+or more). Each word is a link to a Google search for the word plus the country's language
+("Zarzăr română"), SafeSearch on, opened in the system browser (OQ-252). The links sit outside the
+row's single screen-reader element so each one can be reached.
+
 ## States
 
 - **Offline:** everything works (bundled dictionaries, CNT-2); no network calls.

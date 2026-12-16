@@ -1,3 +1,4 @@
+import { getCategory } from '@bokstavsjakt/content';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
@@ -199,6 +200,10 @@ export function DailyScreen({ onBack, onOpenLeaderboard, now = Date.now }: Daily
       <DailyResults
         result={phase.result}
         categories={phase.challenge.categories.map((c) => c.name)}
+        dicts={phase.challenge.categories.map(
+          (c) => c.dict ?? (c.id ? getCategory(lang, c.id)?.dict : null) ?? null,
+        )}
+        lang={lang}
         alreadyPlayed={phase.alreadyPlayed}
         onBack={onBack}
         onOpenLeaderboard={onOpenLeaderboard}

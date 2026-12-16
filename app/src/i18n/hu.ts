@@ -1152,6 +1152,10 @@ export const hu: Dictionary = {
     },
     more: 'Minden szabály és kifejezés',
   },
+  examples: {
+    label: 'Ezt is írhattad volna:',
+    searchA11y: '{word} keresése a Google-ben, a böngészőben nyílik meg',
+  },
   layoutTip: {
     title: 'Tudtad? Kétféleképpen írhatsz',
     current: 'Most: {layout}.',

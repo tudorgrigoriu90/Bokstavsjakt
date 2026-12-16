@@ -1,6 +1,7 @@
-import { getDictionary, isDictionaryType, type ContentLang } from '@bokstavsjakt/content';
-import { startsWithLetter, type RandomInt } from '@bokstavsjakt/game-core';
+import type { ContentLang } from '@bokstavsjakt/content';
+import type { RandomInt } from '@bokstavsjakt/game-core';
 
+import { dictWords } from './examples';
 import { scoreLocalGame, type LocalGame, type LocalGamePlayer } from './localGame';
 import { mathRandomInt, type SoloCategory } from './solo';
 import { DEFAULT_GAME_LANGUAGE } from '@/countries';
@@ -48,25 +49,9 @@ export function makeBots(count: number, level: BotLevel): Bot[] {
   }));
 }
 
-const cache = new Map<string, string[]>();
-
 /** The list's words for a letter, shortest first, written as a player would (capital first). */
 export function botWords(category: SoloCategory, letter: string, lang: ContentLang): string[] {
-  const key = `${lang}/${category.dict}/${letter}`;
-  let words = cache.get(key);
-  if (!words) {
-    const bundle = isDictionaryType(category.dict) ? getDictionary(lang, category.dict) : null;
-    // Entries are in comparison form; a country with display forms ships the original spelling
-    // of the entries whose accents were folded (BJ-425: "Βόλος", not "Βολοσ").
-    words = bundle
-      ? bundle.entries
-          .filter((w) => startsWithLetter(w, letter, lang))
-          .map((w) => bundle.display?.[w] ?? w.charAt(0).toLocaleUpperCase(lang) + w.slice(1))
-          .sort((a, b) => a.length - b.length || (a < b ? -1 : 1))
-      : [];
-    cache.set(key, words);
-  }
-  return words;
+  return dictWords(category.dict, letter, lang);
 }
 
 /** One bot's answer for one category, or '' when it gives up. */

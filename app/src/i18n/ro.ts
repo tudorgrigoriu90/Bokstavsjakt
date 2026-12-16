@@ -1144,6 +1144,10 @@ export const ro: Dictionary = {
     },
     more: 'Toate regulile și cuvintele',
   },
+  examples: {
+    label: 'Ai fi putut scrie:',
+    searchA11y: 'Caută {word} pe Google, se deschide în browser',
+  },
   layoutTip: {
     title: 'Știai? Poți scrie în două feluri',
     current: 'Acum: {layout}.',

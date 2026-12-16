@@ -1137,6 +1137,10 @@ export const sv = {
     },
     more: 'Alla regler och ord',
   },
+  examples: {
+    label: 'Du kunde ha skrivit:',
+    searchA11y: 'Sök {word} på Google, öppnas i webbläsaren',
+  },
   layoutTip: {
     title: 'Visste du? Du kan skriva på två sätt',
     current: 'Just nu: {layout}.',

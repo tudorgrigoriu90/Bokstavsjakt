@@ -1135,6 +1135,10 @@ export const cs: Dictionary = {
     },
     more: 'Všechna pravidla a slova',
   },
+  examples: {
+    label: 'Mohl jsi napsat:',
+    searchA11y: 'Vyhledat {word} na Googlu, otevře se v prohlížeči',
+  },
   layoutTip: {
     title: 'Věděl jsi? Psát můžeš dvěma způsoby',
     current: 'Teď: {layout}.',

@@ -70,6 +70,7 @@ export function SoloScreen({ onExit, onPassAndPlay, now, rng }: SoloScreenProps)
   if (phase.name === 'botResult') {
     return (
       <LocalGameResultScreen
+        lang={lang}
         game={phase.game}
         summary={t('solo.placeSummary', {
           rank: phase.game.me.rank,
@@ -84,6 +85,7 @@ export function SoloScreen({ onExit, onPassAndPlay, now, rng }: SoloScreenProps)
   if (phase.name === 'result') {
     return (
       <SoloResultScreen
+        lang={lang}
         letter={phase.letter}
         rows={phase.rows}
         total={phase.total}

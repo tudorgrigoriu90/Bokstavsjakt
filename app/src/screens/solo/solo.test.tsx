@@ -1,6 +1,6 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import * as Haptics from 'expo-haptics';
-import { StyleSheet, type ViewStyle } from 'react-native';
+import { Linking, StyleSheet, type ViewStyle } from 'react-native';
 
 import { soloCategories } from '@/solo/solo';
 import { useSolo, SOLO_DEFAULTS } from '@/stores/solo';
@@ -90,6 +90,18 @@ describe('Öva själv', () => {
     expect(screen.getByLabelText('Djur, Kxqzv, inte i ordlistan, 0 poäng')).toBeOnTheScreen();
     expect(screen.getByLabelText('Land, (tomt), inte i ordlistan, 0 poäng')).toBeOnTheScreen();
     expect(useSolo.getState().best).toBe(10);
+    // BJ-485: the missed categories show words to look up; the known one does not.
+    const examples = screen.getAllByTestId('example-words');
+    expect(examples).toHaveLength(2);
+    const [firstExamples] = examples;
+    if (!firstExamples) throw new Error('no examples');
+    const [link] = within(firstExamples).getAllByRole('link');
+    if (!link) throw new Error('no link');
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await fireEvent.press(link);
+    expect(open).toHaveBeenCalledWith(
+      expect.stringMatching(/^https:\/\/www\.google\.com\/search\?q=K.*%20svenska&safe=active$/),
+    );
     expect(useProgress.getState().gamesFinished).toBe(1);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Igen' }));

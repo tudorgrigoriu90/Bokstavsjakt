@@ -1149,6 +1149,10 @@ export const pl: Dictionary = {
     },
     more: 'Wszystkie zasady i słowa',
   },
+  examples: {
+    label: 'Mogłeś napisać:',
+    searchA11y: 'Szukaj {word} w Google, otwiera się w przeglądarce',
+  },
   layoutTip: {
     title: 'Wiesz, że możesz pisać na dwa sposoby?',
     current: 'Teraz: {layout}.',

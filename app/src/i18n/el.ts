@@ -1158,6 +1158,10 @@ export const el: Dictionary = {
     },
     more: 'Όλοι οι κανόνες και οι λέξεις',
   },
+  examples: {
+    label: 'Θα μπορούσες να γράψεις:',
+    searchA11y: 'Αναζήτηση {word} στο Google, ανοίγει στο πρόγραμμα περιήγησης',
+  },
   layoutTip: {
     title: 'Το ήξερες; Μπορείς να γράφεις με δύο τρόπους',
     current: 'Τώρα: {layout}.',
