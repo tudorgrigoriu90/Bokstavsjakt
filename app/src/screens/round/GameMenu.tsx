@@ -80,7 +80,20 @@ export function GameMenuProvider({ roomId, children }: { roomId: string; childre
         body={t('game.rulesBody')}
         onDismiss={close}
         dismissLabel={t('common.close')}
-        actions={<Button label={t('common.close')} onPress={close} />}
+        actions={
+          <>
+            {/* BJ-484: the whole explanation, with the game's words, one tap away. */}
+            <Button
+              variant="secondary"
+              label={t('howTo.more')}
+              onPress={() => {
+                close();
+                router.push('/settings/how-to-play');
+              }}
+            />
+            <Button label={t('common.close')} onPress={close} />
+          </>
+        }
       />
       <Dialog
         visible={open === 'leave'}

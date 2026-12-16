@@ -1110,6 +1110,45 @@ export const pl: Dictionary = {
     deleteDone: 'Twoje dane zostały usunięte.',
     about: 'O aplikacji',
   },
+  howTo: {
+    title: 'Jak grać',
+    goalTitle: 'Gra',
+    goal: 'Wszyscy dostają tę samą literę i te same kategorie (na przykład Kraj, Miasto, Zwierzę). Wpisz do każdej kategorii jedno słowo na tę literę. Kto pierwszy skończy, naciska STOP – pozostali mają wtedy jeszcze trzy sekundy.',
+    pointsTitle: 'Punkty',
+    points:
+      'Unikalna odpowiedź: 10 pkt. Ta sama odpowiedź co u kogoś innego: 5 pkt. Pusta lub błędna: 0 pkt. W pokojach sprawdzacie nawzajem swoje odpowiedzi i możecie zakwestionować wątpliwą.',
+    waysTitle: 'Jak możesz grać',
+    solo: 'sam na czas albo z komputerem.',
+    daily: 'ta sama litera dla wszystkich w kraju, jedna próba dziennie.',
+    room: 'utwórz pokój i wyślij kod znajomym (od 2 graczy).',
+    pass: 'kilku graczy na zmianę na jednym telefonie.',
+    glossaryTitle: 'Słowa w grze',
+    terms: {
+      round: { term: 'Runda', def: 'Jedna litera i jedna tura odpowiedzi. Gra ma kilka rund.' },
+      category: { term: 'Kategoria', def: 'Jakiego słowa szukasz, na przykład Kraj albo Zwierzę.' },
+      stop: {
+        term: 'STOP',
+        def: 'Przycisk, który kończy rundę wcześniej. Pokój może wymagać, żebyś najpierw wypełnił kilka pól.',
+      },
+      review: {
+        term: 'Sprawdzanie',
+        def: 'Po rundzie wszyscy widzą odpowiedzi i mogą je zakwestionować.',
+      },
+      streak: { term: 'Seria', def: 'Ile dni z rzędu grasz w wyzwanie dnia.' },
+      host: {
+        term: 'Gospodarz',
+        def: 'Osoba, która utworzyła pokój: wybiera ustawienia i zaczyna grę.',
+      },
+      code: {
+        term: 'Kod pokoju',
+        def: 'Sześć znaków, które dajesz znajomym, żeby mogli dołączyć.',
+      },
+      layout: {
+        def: 'Jak wpisujesz odpowiedzi: wszystkie naraz albo po jednej. Zmienisz to w Ustawieniach.',
+      },
+    },
+    more: 'Wszystkie zasady i słowa',
+  },
   layoutTip: {
     title: 'Wiesz, że możesz pisać na dwa sposoby?',
     current: 'Teraz: {layout}.',

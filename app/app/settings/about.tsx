@@ -7,7 +7,7 @@ export default function AboutRoute() {
     <AboutScreen
       onBack={() => router.back()}
       onOpenLicenses={() => router.push('/settings/licenses')}
-      onHowToPlay={() => router.push('/onboarding')}
+      onHowToPlay={() => router.push('/settings/how-to-play')}
     />
   );
 }

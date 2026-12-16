@@ -34,6 +34,13 @@ function renderSettings(overrides: Partial<SettingsScreenProps> = {}) {
 }
 
 describe('SettingsScreen', () => {
+  it('opens "Så spelar du" first in Settings (BJ-484)', async () => {
+    const onOpenHowToPlay = jest.fn();
+    await renderSettings({ onOpenHowToPlay }).done;
+    await fireEvent.press(screen.getByRole('button', { name: 'Så spelar du' }));
+    expect(onOpenHowToPlay).toHaveBeenCalled();
+  });
+
   it('shows every section with a Swedish title', async () => {
     await renderSettings().done;
     expect(screen.getByRole('header', { name: 'Inställningar' })).toBeOnTheScreen();

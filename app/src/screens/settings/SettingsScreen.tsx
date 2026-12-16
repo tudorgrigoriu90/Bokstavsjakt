@@ -41,6 +41,8 @@ export interface SettingsScreenProps {
   onBack: () => void;
   onOpenBlocked: () => void;
   onOpenAbout: () => void;
+  /** "Så spelar du" (BJ-484): the rules and the game's words, first in Settings. */
+  onOpenHowToPlay?: () => void;
   /** Profile editing (nickname + avatar); the row is disabled until a handler is given. */
   onEditProfile?: () => void;
   /** "Exportera mina data" (FR-112). */
@@ -60,6 +62,7 @@ export function SettingsScreen({
   onBack,
   onOpenBlocked,
   onOpenAbout,
+  onOpenHowToPlay,
   onEditProfile,
   onExport,
   onDelete,
@@ -136,6 +139,7 @@ export function SettingsScreen({
     <Screen
       header={<TopBar title={t('settings.title')} onBack={onBack} backLabel={t('a11y.back')} />}
     >
+      {onOpenHowToPlay ? <ListRow label={t('about.howToPlay')} onPress={onOpenHowToPlay} /> : null}
       <SectionHeader title={t('settings.sectionProfile')} />
       <ListRow
         label={t('settings.profile')}

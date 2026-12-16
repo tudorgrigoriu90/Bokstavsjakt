@@ -67,7 +67,8 @@ Om appen:
 +----------------------------------------+
 ```
 
-**Built order (BJ-250):** Profil (Namn och figur, Språk) → **Din data** (Exportera, Radera) →
+**Built order (BJ-250, BJ-484):** "Så spelar du" first (rules, points, ways to play and the game's
+words, also from Om appen and the in-game rules) → Profil (Namn och figur, Språk) → **Din data** (Exportera, Radera) →
 Spelet → Påminnelser → Integritet (Anonym statistik, Blockerade spelare, Om appen). Export and
 delete moved up so they are visible without scrolling on a 5" phone (BJ-250 AC2). Keys that
 would be both a leaf and a group (`settings.theme` + `settings.theme.auto`) use camelCase

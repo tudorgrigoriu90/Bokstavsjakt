@@ -1098,6 +1098,45 @@ export const sv = {
     deleteDone: 'Din data är raderad.',
     about: 'Om appen',
   },
+  howTo: {
+    title: 'Så spelar du',
+    goalTitle: 'Spelet',
+    goal: 'Alla får samma bokstav och samma kategorier (till exempel Land, Stad, Djur). Skriv ett ord per kategori som börjar på bokstaven. Den som blir klar först trycker STOPP – då har de andra tre sekunder kvar.',
+    pointsTitle: 'Poäng',
+    points:
+      'Unikt svar: 10 p. Samma svar som någon annan: 5 p. Tomt eller fel: 0 p. I rum granskar ni varandras svar och kan ifrågasätta ett tveksamt.',
+    waysTitle: 'Sätt att spela',
+    solo: 'själv mot klockan, eller mot datorn.',
+    daily: 'samma bokstav för alla i landet, ett försök per dag.',
+    room: 'skapa ett rum och skicka koden till vänner (från 2 spelare).',
+    pass: 'flera spelare turas om på en telefon.',
+    glossaryTitle: 'Ord i spelet',
+    terms: {
+      round: { term: 'Omgång', def: 'En bokstav och en vända svar. Ett spel har flera omgångar.' },
+      category: {
+        term: 'Kategori',
+        def: 'Vilken sorts ord som efterfrågas, till exempel Land eller Djur.',
+      },
+      stop: {
+        term: 'STOPP',
+        def: 'Knappen som avslutar omgången tidigare. Rummet kan kräva att du fyllt i några fält först.',
+      },
+      review: {
+        term: 'Granskning',
+        def: 'Efter omgången ser alla svaren och kan ifrågasätta dem.',
+      },
+      streak: { term: 'Svit', def: 'Hur många dagar i rad du har spelat dagens utmaning.' },
+      host: {
+        term: 'Värd',
+        def: 'Den som skapade rummet: väljer inställningar och startar spelet.',
+      },
+      code: { term: 'Rumskod', def: 'De sex tecknen du ger vänner så att de kan gå med.' },
+      layout: {
+        def: 'Hur du skriver svaren: alla på en gång eller en i taget. Ändras i Inställningar.',
+      },
+    },
+    more: 'Alla regler och ord',
+  },
   layoutTip: {
     title: 'Visste du? Du kan skriva på två sätt',
     current: 'Just nu: {layout}.',

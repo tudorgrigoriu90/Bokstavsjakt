@@ -9,7 +9,7 @@ import { ROOM_ID } from '../../../test/room';
 import { GameHeader } from './GameHeader';
 import { GameMenuProvider } from './GameMenu';
 
-jest.mock('expo-router', () => ({ router: { replace: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { replace: jest.fn(), push: jest.fn() } }));
 
 const ROUND = 'c2d3e4f5-a6b7-4c8d-9e0f-1a2b3c4d5e6f';
 const ACK = { accepted: true, receivedAt: '2026-12-01T18:01:31.000Z' };
@@ -59,6 +59,8 @@ describe('in-game menu (BJ-377)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Spelmeny' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Regler' }));
     expect(screen.getByText(/Skriv ett ord per kategori/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Alla regler och ord' }));
+    expect(router.push).toHaveBeenCalledWith('/settings/how-to-play');
   });
 
   it('Android back asks first; cancelling keeps the game', async () => {

@@ -1113,6 +1113,45 @@ export const hu: Dictionary = {
     deleteDone: 'Az adataid törölve.',
     about: 'Névjegy',
   },
+  howTo: {
+    title: 'Hogyan kell játszani',
+    goalTitle: 'A játék',
+    goal: 'Mindenki ugyanazt a betűt és ugyanazokat a kategóriákat kapja (például Ország, Város, Állat). Írj minden kategóriához egy szót, amely a betűvel kezdődik. Aki először végez, megnyomja a STOP gombot – a többieknek ekkor még három másodpercük van.',
+    pointsTitle: 'Pontok',
+    points:
+      'Egyedi válasz: 10 p. Ugyanaz a válasz, mint valaki másé: 5 p. Üres vagy hibás: 0 p. A szobákban egymás válaszait ellenőrzitek, és megkérdőjelezhettek egy kétes választ.',
+    waysTitle: 'Így játszhatsz',
+    solo: 'egyedül az idő ellen vagy a gép ellen.',
+    daily: 'ugyanaz a betű mindenkinek az országban, naponta egy próbálkozás.',
+    room: 'hozz létre egy szobát, és küldd el a kódot a barátaidnak (2 játékostól).',
+    pass: 'több játékos felváltva egy telefonon.',
+    glossaryTitle: 'Szavak a játékban',
+    terms: {
+      round: { term: 'Kör', def: 'Egy betű és egy válaszadási kör. Egy játék több körből áll.' },
+      category: { term: 'Kategória', def: 'Milyen szót kell írni, például Ország vagy Állat.' },
+      stop: {
+        term: 'STOP',
+        def: 'A gomb, amellyel korábban lezárod a kört. A szoba kérheti, hogy előbb tölts ki néhány mezőt.',
+      },
+      review: {
+        term: 'Ellenőrzés',
+        def: 'A kör után mindenki látja a válaszokat, és megkérdőjelezheti őket.',
+      },
+      streak: { term: 'Sorozat', def: 'Hány napig játszottad egymás után a napi kihívást.' },
+      host: {
+        term: 'Házigazda',
+        def: 'Aki a szobát létrehozta: ő választja a beállításokat és indítja a játékot.',
+      },
+      code: {
+        term: 'Szobakód',
+        def: 'A hat karakter, amelyet a barátaidnak adsz, hogy csatlakozhassanak.',
+      },
+      layout: {
+        def: 'Hogyan írod a válaszokat: egyszerre vagy egyenként. A Beállításokban módosíthatod.',
+      },
+    },
+    more: 'Minden szabály és kifejezés',
+  },
   layoutTip: {
     title: 'Tudtad? Kétféleképpen írhatsz',
     current: 'Most: {layout}.',

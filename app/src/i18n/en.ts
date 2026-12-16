@@ -1099,6 +1099,51 @@ export const en: Dictionary = {
     deleteDone: 'Your data has been deleted.',
     about: 'About',
   },
+  howTo: {
+    title: 'How to play',
+    goalTitle: 'The game',
+    goal: 'Everyone gets the same letter and the same categories (for example Country, City, Animal). Write one word per category that starts with the letter. Whoever finishes first presses STOP – the others then have three seconds left.',
+    pointsTitle: 'Points',
+    points:
+      "Unique answer: 10 pts. Same answer as someone else: 5 pts. Empty or wrong: 0 pts. In rooms you review each other's answers and can challenge a doubtful one.",
+    waysTitle: 'Ways to play',
+    solo: 'on your own against the clock, or against the computer.',
+    daily: 'the same letter for everyone in the country, one try a day.',
+    room: 'create a room and send the code to friends (2 players or more).',
+    pass: 'several players take turns on one phone.',
+    glossaryTitle: 'Words in the game',
+    terms: {
+      round: {
+        term: 'Round',
+        def: 'One letter and one go at answering. A game has several rounds.',
+      },
+      category: {
+        term: 'Category',
+        def: 'The kind of word asked for, for example Country or Animal.',
+      },
+      stop: {
+        term: 'STOP',
+        def: 'The button that ends the round early. A room can ask you to fill in some fields first.',
+      },
+      review: {
+        term: 'Review',
+        def: 'After the round everyone sees the answers and can challenge them.',
+      },
+      streak: {
+        term: 'Streak',
+        def: 'How many days in a row you have played the daily challenge.',
+      },
+      host: {
+        term: 'Host',
+        def: 'Whoever created the room: picks the settings and starts the game.',
+      },
+      code: { term: 'Room code', def: 'The six characters you give friends so they can join.' },
+      layout: {
+        def: 'How you write your answers: all at once or one at a time. Change it in Settings.',
+      },
+    },
+    more: 'All rules and words',
+  },
   layoutTip: {
     title: 'Did you know? You can write in two ways',
     current: 'Right now: {layout}.',

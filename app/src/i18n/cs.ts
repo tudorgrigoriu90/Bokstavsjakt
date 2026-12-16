@@ -1104,6 +1104,37 @@ export const cs: Dictionary = {
     deleteDone: 'Tvoje data jsou smazaná.',
     about: 'O aplikaci',
   },
+  howTo: {
+    title: 'Jak se hraje',
+    goalTitle: 'Hra',
+    goal: 'Všichni dostanou stejné písmeno a stejné kategorie (třeba Země, Město, Zvíře). Napiš ke každé kategorii jedno slovo na to písmeno. Kdo je hotový první, zmáčkne STOP – ostatní pak mají ještě tři sekundy.',
+    pointsTitle: 'Body',
+    points:
+      'Jedinečná odpověď: 10 b. Stejná odpověď jako někdo jiný: 5 b. Prázdná nebo špatná: 0 b. V místnosti si odpovědi kontrolujete navzájem a pochybnou můžete napadnout.',
+    waysTitle: 'Jak můžeš hrát',
+    solo: 'sám proti času, nebo proti počítači.',
+    daily: 'stejné písmeno pro všechny v zemi, jeden pokus denně.',
+    room: 'založ místnost a pošli kód kamarádům (od 2 hráčů).',
+    pass: 'víc hráčů se střídá na jednom telefonu.',
+    glossaryTitle: 'Slova ve hře',
+    terms: {
+      round: { term: 'Kolo', def: 'Jedno písmeno a jedno kolo odpovědí. Hra má několik kol.' },
+      category: { term: 'Kategorie', def: 'Jaký druh slova se hledá, třeba Země nebo Zvíře.' },
+      stop: {
+        term: 'STOP',
+        def: 'Tlačítko, které kolo ukončí dřív. Místnost může chtít, abys nejdřív vyplnil pár polí.',
+      },
+      review: { term: 'Kontrola', def: 'Po kole všichni vidí odpovědi a mohou je napadnout.' },
+      streak: { term: 'Série', def: 'Kolik dní po sobě jsi hrál výzvu dne.' },
+      host: { term: 'Hostitel', def: 'Kdo místnost založil: volí nastavení a spouští hru.' },
+      code: {
+        term: 'Kód místnosti',
+        def: 'Šest znaků, které dáš kamarádům, aby se mohli připojit.',
+      },
+      layout: { def: 'Jak píšeš odpovědi: všechny naráz, nebo po jedné. Změníš v Nastavení.' },
+    },
+    more: 'Všechna pravidla a slova',
+  },
   layoutTip: {
     title: 'Věděl jsi? Psát můžeš dvěma způsoby',
     current: 'Teď: {layout}.',

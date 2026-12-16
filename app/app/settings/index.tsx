@@ -21,6 +21,7 @@ export default function SettingsRoute() {
         onBack={() => router.back()}
         onOpenBlocked={() => router.push('/settings/blocked')}
         onOpenAbout={() => router.push('/settings/about')}
+        onOpenHowToPlay={() => router.push('/settings/how-to-play')}
         onEditProfile={() => router.push('/profile/edit')}
         onExport={() => {
           if (exporting) return;

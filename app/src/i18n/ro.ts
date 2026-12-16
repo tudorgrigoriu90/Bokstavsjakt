@@ -182,7 +182,7 @@ export const ro: Dictionary = {
     leaveConfirm: 'Ieși',
     rules: 'Reguli',
     rulesBody:
-      'Scrie câte un cuvânt pe categorie care începe cu litera rundei. Apasă STOPP când ai terminat sau așteaptă să expire timpul. Apoi verificați răspunsurile celorlalți: răspunsurile unice primesc 10 puncte, același răspuns ca altcineva 5.',
+      'Scrie câte un cuvânt pe categorie care începe cu litera rundei. Apasă STOP când ai terminat sau așteaptă să expire timpul. Apoi verificați răspunsurile celorlalți: răspunsurile unice primesc 10 puncte, același răspuns ca altcineva 5.',
   },
   gameOver: {
     addFriends: 'Deveniți prieteni?',
@@ -1107,6 +1107,42 @@ export const ro: Dictionary = {
     deleteConfirm: 'Șterge tot',
     deleteDone: 'Datele tale au fost șterse.',
     about: 'Despre aplicație',
+  },
+  howTo: {
+    title: 'Cum se joacă',
+    goalTitle: 'Jocul',
+    goal: 'Toți primesc aceeași literă și aceleași categorii (de exemplu Țară, Oraș, Animal). Scrie câte un cuvânt pe categorie care începe cu litera. Cine termină primul apasă STOP – ceilalți mai au trei secunde.',
+    pointsTitle: 'Puncte',
+    points:
+      'Răspuns unic: 10 p. Același răspuns ca altcineva: 5 p. Gol sau greșit: 0 p. În camere vă verificați răspunsurile unii altora și puteți contesta unul îndoielnic.',
+    waysTitle: 'Cum poți juca',
+    solo: 'singur contra cronometrului sau contra calculatorului.',
+    daily: 'aceeași literă pentru toți din țară, o încercare pe zi.',
+    room: 'creezi o cameră și trimiți codul prietenilor (de la 2 jucători).',
+    pass: 'mai mulți jucători, pe rând, pe un singur telefon.',
+    glossaryTitle: 'Cuvinte din joc',
+    terms: {
+      round: {
+        term: 'Rundă',
+        def: 'O literă și o tură de răspunsuri. Un joc are mai multe runde.',
+      },
+      category: { term: 'Categorie', def: 'Ce fel de cuvânt se cere, de exemplu Țară sau Animal.' },
+      stop: {
+        term: 'STOP',
+        def: 'Butonul care încheie runda mai devreme. Camera poate cere să completezi întâi câteva câmpuri.',
+      },
+      review: { term: 'Verificare', def: 'După rundă toți văd răspunsurile și le pot contesta.' },
+      streak: { term: 'Serie', def: 'Câte zile la rând ai jucat provocarea zilei.' },
+      host: { term: 'Gazdă', def: 'Cel care a creat camera: alege setările și pornește jocul.' },
+      code: {
+        term: 'Codul camerei',
+        def: 'Cele șase caractere pe care le dai prietenilor ca să intre.',
+      },
+      layout: {
+        def: 'Cum scrii răspunsurile: toate deodată sau câte unul. Se schimbă din Setări.',
+      },
+    },
+    more: 'Toate regulile și cuvintele',
   },
   layoutTip: {
     title: 'Știai? Poți scrie în două feluri',
