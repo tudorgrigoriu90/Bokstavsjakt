@@ -112,3 +112,7 @@ Settings → Answers → Cards shows one category at a time (owner mock-up 2026-
 - "Dina svar" (and "Nästa" when all are filled) opens the review list: every answer with its
   pastel, "tomt" for a blank one, ✎ back to the category. Solo and the daily challenge send from
   it ("Klar, skicka"; their Klar button opens it first); a room still ends with STOPP or the clock.
+- With the keyboard open (BJ-487) the room left is small: the card starts at the top and scrolls
+  instead of spilling over the letter and the buttons, the category name keeps to one line, and
+  "⌄", "Dina svar" and the solo "2/7 ifyllda" step aside (the keyboard's "Nästa", Klar and the
+  dot rail do the same jobs). They come back when the keyboard closes.

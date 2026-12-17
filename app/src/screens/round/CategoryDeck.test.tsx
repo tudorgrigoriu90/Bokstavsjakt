@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { AccessibilityInfo, Text, TextInput } from 'react-native';
+import { AccessibilityInfo, Keyboard, Text, TextInput } from 'react-native';
 
 import { lightColors } from '@/theme/tokens';
 
@@ -177,6 +177,24 @@ describe('CategoryDeck (BJ-466, BJ-475)', () => {
     await show(0, { review: true, onFinish });
     await fireEvent.press(screen.getByRole('button', { name: 'Klar, skicka' }));
     expect(onFinish).toHaveBeenCalled();
+  });
+
+  it('packs tighter while the keyboard is open: the card scrolls, the buttons step aside (BJ-487)', async () => {
+    const handlers: Record<string, () => void> = {};
+    jest.spyOn(Keyboard, 'addListener').mockImplementation(((event: string, h: () => void) => {
+      handlers[event] = h;
+      return { remove: jest.fn() };
+    }) as unknown as typeof Keyboard.addListener);
+    await show(1);
+    expect(screen.getByTestId('deck-scroll')).toBeOnTheScreen();
+    expect(screen.getByTestId('deck-review')).toBeOnTheScreen();
+    await act(() => handlers.keyboardDidShow?.());
+    expect(screen.queryByTestId('deck-review')).toBeNull();
+    expect(screen.queryByTestId('deck-down')).toBeNull();
+    expect(screen.getByTestId('deck-current')).toHaveTextContent('Land');
+    expect(screen.getByTestId('input')).toBeOnTheScreen();
+    await act(() => handlers.keyboardDidHide?.());
+    expect(screen.getByTestId('deck-review')).toBeOnTheScreen();
   });
 
   it('a shake and a new category animate; only fades with reduced motion', async () => {

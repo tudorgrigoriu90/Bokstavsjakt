@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import {
   Animated,
   Pressable,
+  ScrollView,
   View,
   type AccessibilityActionEvent,
   type GestureResponderEvent,
@@ -11,6 +12,7 @@ import { Button } from '@/components/Button';
 
 import { Text } from '@/components/Text';
 import { useT } from '@/i18n';
+import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import type { ColorTokens } from '@/theme/tokens';
 import { motion } from '@/theme/tokens';
@@ -144,6 +146,10 @@ export function CategoryDeck({
   const t = useT();
   const { colors, spacing } = useTheme();
   const reduced = useReducedMotion();
+  // With the keyboard open there is little room left (BJ-487): the card starts at the top and
+  // scrolls instead of spilling over the letter and the buttons, and "⌄"/review step aside
+  // (the keyboard's "Nästa" and the screen's Klar do the same).
+  const keyboard = useKeyboardVisible();
   const total = labels.length;
   const [anim] = useState(() => new Animated.Value(1));
   const [shakeX] = useState(() => new Animated.Value(0));
@@ -190,58 +196,69 @@ export function CategoryDeck({
       >
         {letter}
       </Text>
-      <Animated.View
-        testID="deck-card"
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-          paddingRight: RAIL_WIDTH + spacing.md,
-          gap: spacing.xs,
-          opacity: anim,
-          transform: [{ translateY }],
+      <ScrollView
+        testID="deck-scroll"
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: keyboard ? 'flex-start' : 'center',
         }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
       >
-        <Text
-          testID="deck-current"
-          variant="h2"
-          numberOfLines={2}
-          accessibilityRole="header"
-          style={{ textTransform: 'uppercase', letterSpacing: 1.5 }}
+        <Animated.View
+          testID="deck-card"
+          style={{
+            paddingRight: RAIL_WIDTH + spacing.md,
+            gap: spacing.xs,
+            opacity: anim,
+            transform: [{ translateY }],
+          }}
         >
-          {labels[current]}
-        </Text>
-        <Text testID="deck-position" variant="label" color="textMuted">
-          {position}
-        </Text>
-        <Animated.View style={{ marginTop: spacing.sm, transform: [{ translateX: shakeX }] }}>
-          {children}
+          <Text
+            testID="deck-current"
+            variant="h2"
+            numberOfLines={keyboard ? 1 : 2}
+            accessibilityRole="header"
+            style={{ textTransform: 'uppercase', letterSpacing: 1.5 }}
+          >
+            {labels[current]}
+          </Text>
+          <Text testID="deck-position" variant="label" color="textMuted">
+            {position}
+          </Text>
+          <Animated.View style={{ marginTop: spacing.sm, transform: [{ translateX: shakeX }] }}>
+            {children}
+          </Animated.View>
         </Animated.View>
-      </Animated.View>
+      </ScrollView>
       <DotRail labels={labels} filled={filled} current={current} onSelect={onSelect} />
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'center',
-          gap: spacing.sm,
-          paddingVertical: spacing.sm,
-        }}
-      >
-        <Button
-          testID="deck-down"
-          variant="secondary"
-          label={'⌄' /* i18n-ignore: glyph; the accessibility label names it */}
-          accessibilityLabel={t('answering.deck.next')}
-          disabled={current >= total - 1}
-          onPress={() => onSelect(current + 1)}
-          style={{ minWidth: 56 }}
-        />
-        <Button
-          testID="deck-review"
-          variant="secondary"
-          label={t('answering.deck.review')}
-          onPress={() => onReview(true)}
-        />
-      </View>
+      {keyboard ? null : (
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'center',
+            gap: spacing.sm,
+            paddingVertical: spacing.sm,
+          }}
+        >
+          <Button
+            testID="deck-down"
+            variant="secondary"
+            label={'⌄' /* i18n-ignore: glyph; the accessibility label names it */}
+            accessibilityLabel={t('answering.deck.next')}
+            disabled={current >= total - 1}
+            onPress={() => onSelect(current + 1)}
+            style={{ minWidth: 56 }}
+          />
+          <Button
+            testID="deck-review"
+            variant="secondary"
+            label={t('answering.deck.review')}
+            onPress={() => onReview(true)}
+          />
+        </View>
+      )}
       {review ? (
         <ReviewList
           labels={labels}

@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { TextInput } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Keyboard, TextInput } from 'react-native';
 
 import { useSettings } from '@/stores/settings';
 
@@ -110,6 +110,32 @@ describe('TimedAnswerScreen in the cards layout (BJ-463)', () => {
     expect(onFinish).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('button', { name: 'Klar, skicka' }));
     expect(onFinish).toHaveBeenCalledWith(['Sala', 'Säl', 'Spanien']);
+  });
+
+  it('the count of filled answers steps aside while the keyboard is open (BJ-487)', async () => {
+    useSettings.setState({ answerLayout: 'cards' });
+    jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    const handlers: Record<string, () => void> = {};
+    jest.spyOn(Keyboard, 'addListener').mockImplementation(((event: string, h: () => void) => {
+      handlers[event] = h;
+      return { remove: jest.fn() };
+    }) as unknown as typeof Keyboard.addListener);
+    await render(
+      <TimedAnswerScreen
+        title="Solo"
+        finishLabel="Klar"
+        letter="S"
+        fields={fields}
+        seconds={60}
+        onFinish={jest.fn()}
+        onQuit={jest.fn()}
+        now={() => 0}
+      />,
+    );
+    expect(screen.getByTestId('solo-filled')).toBeOnTheScreen();
+    await act(() => handlers.keyboardDidShow?.());
+    expect(screen.queryByTestId('solo-filled')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Klar' })).toBeOnTheScreen();
   });
 
   it('a wrong first letter shakes once on "Nästa"; the next "Nästa" moves on (BJ-475)', async () => {

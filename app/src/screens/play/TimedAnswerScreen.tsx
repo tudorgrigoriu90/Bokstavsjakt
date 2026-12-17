@@ -11,6 +11,7 @@ import { TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { haptic } from '@/lib/feedback';
 import { nextEmptyIndex } from '@/lib/nextEmpty';
+import { useKeyboardVisible } from '@/lib/useKeyboardVisible';
 import { CategoryDeck, DeckSwipeArea, deckColor } from '@/screens/round/CategoryDeck';
 import { NextFieldButton } from '@/screens/round/NextFieldButton';
 import { useSettings } from '@/stores/settings';
@@ -86,6 +87,8 @@ export function TimedAnswerScreen({
   const inputs = useRef<(ComponentRef<typeof TextInput> | null)[]>([]);
   const focusedField = useRef<number | null>(null);
   const cards = useSettings((st) => st.answerLayout === 'cards');
+  // The cards have little room with the keyboard open (BJ-487); the dot rail shows the count.
+  const compact = useKeyboardVisible() && cards;
   const [current, setCurrent] = useState(0);
   const [review, setReview] = useState(false);
   const [shake, setShake] = useState(0);
@@ -221,9 +224,11 @@ export function TimedAnswerScreen({
         }
         footer={
           <>
-            <Text color="textMuted" center>
-              {t('solo.filled', { count: filled, total: fields.length })}
-            </Text>
+            {compact ? null : (
+              <Text testID="solo-filled" color="textMuted" center>
+                {t('solo.filled', { count: filled, total: fields.length })}
+              </Text>
+            )}
             <View style={{ flexDirection: 'row', gap: spacing.sm }}>
               {cards ? null : (
                 // The cards move with "Nästa", swipes and the side menu (BJ-466).
