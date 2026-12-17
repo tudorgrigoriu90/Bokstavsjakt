@@ -2,7 +2,8 @@ import { activeSeasonalSets, seasonName } from '@bokstavsjakt/content';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import { t } from '../i18n';
+import { t, type Language } from '../i18n';
+import { easProjectId, enableInvitePush } from './invitePush';
 import { gameDate, parseTime } from '../lib/time';
 import { dailyOf, useDailyStatus } from '../stores/dailyStatus';
 import { useEntitlements } from '../stores/entitlements';
@@ -130,16 +131,30 @@ export async function requestNotificationPermission(): Promise<boolean> {
 }
 
 /**
- * The one-time permission ask for the reminders that are on by default (BJ-488): the evening
- * friend reminder. Called from Home after the first finished game, when the player knows what the
- * game is. A "no" turns the reminder off so Settings shows the truth. Returns whether it asked.
+ * The one-time permission ask (BJ-488, BJ-489): every notification is on by default (owner
+ * decision 2026-12-17), so the OS is asked once, from Home after the first finished game, when the
+ * player knows what the game is. A "no" turns them all off so Settings shows the truth; a "yes"
+ * also registers this device for invite pushes (off again if that cannot work). Returns whether
+ * it asked.
  */
-export async function askNotificationsOnce(): Promise<boolean> {
+export async function askNotificationsOnce(
+  lang: Language,
+  projectId: string | null = easProjectId(),
+): Promise<boolean> {
   const s = useSettings.getState();
-  if (s.notificationsAsked || !s.friendReminder) return false;
+  if (s.notificationsAsked || !(s.reminderEnabled || s.friendReminder || s.invitePush)) {
+    return false;
+  }
   s.update({ notificationsAsked: true });
-  const granted = await requestNotificationPermission();
-  if (!granted) useSettings.getState().update({ friendReminder: false });
+  if (!(await requestNotificationPermission())) {
+    useSettings
+      .getState()
+      .update({ reminderEnabled: false, friendReminder: false, invitePush: false });
+    return true;
+  }
+  if (useSettings.getState().invitePush && (await enableInvitePush(lang, projectId)) !== 'ok') {
+    useSettings.getState().update({ invitePush: false });
+  }
   return true;
 }
 

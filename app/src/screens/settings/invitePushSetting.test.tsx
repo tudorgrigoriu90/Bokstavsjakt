@@ -25,6 +25,11 @@ const renderSettings = () =>
 const toggle = (on: boolean) =>
   fireEvent(screen.getByRole('switch', { name: 'Inbjudningar från vänner' }), 'valueChange', on);
 
+// These tests start from notifications off (on by default since BJ-489) to drive the toggles.
+const notificationsOff = () =>
+  useSettings.setState({ reminderEnabled: false, friendReminder: false, invitePush: false });
+beforeEach(notificationsOff);
+
 afterEach(() => {
   resetStores();
   jest.clearAllMocks();

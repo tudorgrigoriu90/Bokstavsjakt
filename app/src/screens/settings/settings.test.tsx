@@ -12,7 +12,11 @@ import { fakeSupabase, resetStores, rpcFailure, testProfile } from '../../../tes
 import { BlockedScreen } from './BlockedScreen';
 import { SettingsScreen, type SettingsScreenProps } from './SettingsScreen';
 
+// These tests start from notifications off (on by default since BJ-489) to drive the toggles.
+const notificationsOff = () =>
+  useSettings.setState({ reminderEnabled: false, friendReminder: false, invitePush: false });
 beforeEach(() => {
+  notificationsOff();
   jest.clearAllMocks();
   jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
 });

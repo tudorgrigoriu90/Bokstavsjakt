@@ -17,7 +17,7 @@ const CHANNEL_ID = 'invites';
 export type EnableResult = 'ok' | 'denied' | 'unavailable' | 'failed';
 
 /** The EAS project id the Expo push service needs; null in builds without one. */
-function easProjectId(): string | null {
+export function easProjectId(): string | null {
   const extra = Constants.expoConfig?.extra as { eas?: { projectId?: unknown } } | undefined;
   const id = extra?.eas?.projectId;
   return typeof id === 'string' && id !== '' ? id : null;

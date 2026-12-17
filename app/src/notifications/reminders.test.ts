@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import { resetStores } from '../../test/utils';
+import { fakeSupabase, resetStores } from '../../test/utils';
 import { useDailyStatus } from '../stores/dailyStatus';
 import { useEntitlements } from '../stores/entitlements';
 import { useSettings } from '../stores/settings';
@@ -22,6 +22,11 @@ const N = jest.mocked(Notifications);
 // Local time on the test machine; the planner only uses local wall-clock times.
 const local = (y: number, mo: number, d: number, h: number, mi = 0) =>
   new Date(y, mo - 1, d, h, mi);
+
+// These tests start from notifications off (on by default since BJ-489) to drive the toggles.
+const notificationsOff = () =>
+  useSettings.setState({ reminderEnabled: false, friendReminder: false, invitePush: false });
+beforeEach(notificationsOff);
 
 afterEach(() => {
   resetStores();
@@ -222,35 +227,54 @@ describe('requestNotificationPermission', () => {
   });
 });
 
-describe('askNotificationsOnce (BJ-488)', () => {
-  it('the evening friend reminder is on by default', () => {
-    expect(useSettings.getState().friendReminder).toBe(true);
-    expect(useSettings.getState().notificationsAsked).toBe(false);
+describe('askNotificationsOnce (BJ-488, BJ-489)', () => {
+  beforeEach(() => {
+    useSettings.setState({ reminderEnabled: true, friendReminder: true, invitePush: true });
+    fakeSupabase({ set_push_token: () => ({ ok: true }) });
   });
 
-  it('asks the OS once; a yes keeps the friend reminder on', async () => {
-    await expect(askNotificationsOnce()).resolves.toBe(true);
+  it('asks the OS once; a yes keeps every notification on and registers invite pushes', async () => {
+    N.getPermissionsAsync
+      .mockResolvedValueOnce({ granted: false, canAskAgain: true } as never)
+      .mockResolvedValueOnce({ granted: true, canAskAgain: true } as never);
+    await expect(askNotificationsOnce('sv', 'proj')).resolves.toBe(true);
     expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(N.getExpoPushTokenAsync).toHaveBeenCalledTimes(1);
     expect(useSettings.getState()).toMatchObject({
+      reminderEnabled: true,
       friendReminder: true,
+      invitePush: true,
       notificationsAsked: true,
     });
-    await expect(askNotificationsOnce()).resolves.toBe(false);
+    await expect(askNotificationsOnce('sv', 'proj')).resolves.toBe(false);
     expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
   });
 
-  it('a no turns the friend reminder off, so Settings tells the truth', async () => {
+  it('a no turns every notification off, so Settings tells the truth', async () => {
     N.requestPermissionsAsync.mockResolvedValueOnce({ granted: false } as never);
-    await askNotificationsOnce();
+    await askNotificationsOnce('sv', 'proj');
     expect(useSettings.getState()).toMatchObject({
+      reminderEnabled: false,
       friendReminder: false,
+      invitePush: false,
       notificationsAsked: true,
+    });
+  });
+
+  it('invite pushes that cannot register turn off; the reminders stay on', async () => {
+    await askNotificationsOnce('sv', null);
+    expect(useSettings.getState()).toMatchObject({
+      reminderEnabled: true,
+      friendReminder: true,
+      invitePush: false,
     });
   });
 
   it('does not ask when the player turned every notification off', async () => {
-    useSettings.getState().update({ friendReminder: false });
-    await expect(askNotificationsOnce()).resolves.toBe(false);
+    useSettings
+      .getState()
+      .update({ reminderEnabled: false, friendReminder: false, invitePush: false });
+    await expect(askNotificationsOnce('sv', 'proj')).resolves.toBe(false);
     expect(N.getPermissionsAsync).not.toHaveBeenCalled();
   });
 });

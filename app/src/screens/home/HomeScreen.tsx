@@ -60,8 +60,8 @@ export function HomeScreen() {
   const newPlayer = useIsNewPlayer();
   const gamesFinished = useProgress((p) => p.gamesFinished);
   useEffect(() => {
-    // BJ-488: the evening friend reminder is on by default; the OS asks once, after a first game.
-    if (gamesFinished > 0) void askNotificationsOnce();
+    // BJ-488/489: notifications are on by default; the OS asks once, after a first game.
+    if (gamesFinished > 0) void askNotificationsOnce(useSettings.getState().language);
   }, [gamesFinished]);
   const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
   const country = countryName(lang);

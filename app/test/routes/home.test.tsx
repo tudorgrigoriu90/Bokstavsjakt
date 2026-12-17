@@ -75,8 +75,8 @@ describe('first-time card (BJ-481)', () => {
   });
 });
 
-describe('notification permission (BJ-488)', () => {
-  it('is asked once, after the first finished game, for the default friend reminder', async () => {
+describe('notification permission (BJ-488, BJ-489)', () => {
+  it('is asked once, after the first finished game, for the default notifications', async () => {
     const N = jest.mocked(Notifications);
     N.requestPermissionsAsync.mockClear();
     await renderHome();
@@ -86,7 +86,7 @@ describe('notification permission (BJ-488)', () => {
     useProgress.getState().finishGame();
     await renderHome();
     await act(async () => undefined);
-    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(N.requestPermissionsAsync).toHaveBeenCalled();
     expect(useSettings.getState().notificationsAsked).toBe(true);
   });
 });

@@ -30,9 +30,9 @@ describe('settings store', () => {
     });
   });
 
-  it('has privacy-safe defaults: reminders and analytics off until the player opts in', () => {
+  it('has privacy-safe defaults: analytics off until the player opts in, reminders on (BJ-489)', () => {
     const s = useSettings.getState();
-    expect(s.reminderEnabled).toBe(false);
+    expect(s.reminderEnabled).toBe(true);
     expect(s.reminderTime).toBe('18:00');
     expect(s.analyticsConsent).toBeNull();
     expect(s.reduceMotion).toBeNull();
@@ -89,5 +89,38 @@ describe('settings store', () => {
     expect(useSettings.getState().gameLanguage).toBe('ro');
     act(() => useSettings.getState().setGameLanguage('sv'));
     expect(useSettings.getState().gameLanguage).toBe('sv');
+  });
+
+  it('turns every notification on for an install from before BJ-489, once', async () => {
+    expect(DEFAULT_SETTINGS).toMatchObject({
+      reminderEnabled: true,
+      friendReminder: true,
+      invitePush: true,
+      notificationsAsked: false,
+    });
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({
+        state: { language: 'ro', reminderEnabled: false, friendReminder: false, invitePush: false },
+        version: 0,
+      }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState()).toMatchObject({
+      reminderEnabled: true,
+      friendReminder: true,
+      invitePush: true,
+    });
+    // Once asked, the player's own choice stays.
+    await AsyncStorage.setItem(
+      SETTINGS_STORAGE_KEY,
+      JSON.stringify({
+        state: { reminderEnabled: false, friendReminder: true, notificationsAsked: true },
+        version: 0,
+      }),
+    );
+    await useSettings.persist.rehydrate();
+    expect(useSettings.getState()).toMatchObject({ reminderEnabled: false, friendReminder: true });
+    useSettings.setState(DEFAULT_SETTINGS);
   });
 });

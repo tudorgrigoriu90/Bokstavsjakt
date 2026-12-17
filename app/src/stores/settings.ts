@@ -59,14 +59,16 @@ export interface SettingsData {
   /** `null` follows the OS "reduce motion" setting (NFR-ACC-4). */
   reduceMotion: boolean | null;
   chatDefault: ChatDefault;
-  /** Daily reminder (FR-100): opt-in, so off by default. */
+  /**
+   * Daily reminder (FR-100): on by default since BJ-489 (owner decision 2026-12-17); the OS
+   * permission is asked once after the first finished game (`askNotificationsOnce`).
+   */
   reminderEnabled: boolean;
   /** "HH:MM", local time; default 18:00. */
   reminderTime: string;
   /**
    * Evening "play with a friend" reminder (BJ-453): on by default since BJ-488 (owner decision
-   * 2026-12-17); the OS permission is asked once after the first finished game and a "no" turns
-   * it off. Device-local like the OS permission, never synced to the server copy.
+   * 2026-12-17). Device-local like the OS permission, never synced to the server copy.
    */
   friendReminder: boolean;
   /** The one-time notification permission ask (BJ-488) has happened on this device. */
@@ -76,8 +78,9 @@ export interface SettingsData {
   /** Friends list on the daily leaderboard (FR-072, BJ-349): opt-in, so off by default. */
   friendsLeaderboard: boolean;
   /**
-   * Room invite pushes from friends (FR-101, BJ-241): opt-in, device-local (the token belongs to
-   * this device), never synced to the server copy.
+   * Room invite pushes from friends (FR-101, BJ-241): on by default since BJ-489; the token is
+   * registered after the one-time permission ask. Device-local (the token belongs to this
+   * device), never synced to the server copy.
    */
   invitePush: boolean;
   /**
@@ -119,13 +122,13 @@ export const DEFAULT_SETTINGS: SettingsData = {
   haptics: true,
   reduceMotion: null,
   chatDefault: 'phrases',
-  reminderEnabled: false,
+  reminderEnabled: true,
   reminderTime: '18:00',
   friendReminder: true,
   notificationsAsked: false,
   analyticsConsent: null,
   friendsLeaderboard: false,
-  invitePush: false,
+  invitePush: true,
   unusedAppHintDismissed: false,
   answerLayout: 'list',
   proPromoShownAt: null,
@@ -160,9 +163,15 @@ export const useSettings = create<SettingsState>()(
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<SettingsData>;
         const language = selectable(stored.language ?? current.language);
+        // BJ-489: an install from before the one-time ask gets every notification on, once.
+        const notifications =
+          stored.notificationsAsked === true
+            ? {}
+            : { reminderEnabled: true, friendReminder: true, invitePush: true };
         return {
           ...current,
           ...stored,
+          ...notifications,
           language,
           gameLanguage: gameLanguageOf(stored.gameLanguage, defaultGameLanguage(language)),
         };

@@ -67,7 +67,7 @@ describe('settingsFromServer', () => {
       music: false,
       haptics: true,
       chatDefault: 'phrases',
-      reminderTime: null,
+      reminderTime: '18:00',
     });
     expect(
       toServerSettings({ ...DEFAULT_SETTINGS, reminderEnabled: true, analyticsConsent: false }),

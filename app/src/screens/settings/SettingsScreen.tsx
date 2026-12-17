@@ -91,7 +91,7 @@ export function SettingsScreen({
     }
     const granted = await requestNotificationPermission();
     setPermissionDenied(!granted);
-    if (granted) s.update({ reminderEnabled: true });
+    if (granted) s.update({ reminderEnabled: true, notificationsAsked: true });
   };
 
   const toggleFriendReminder = async (on: boolean) => {
@@ -101,7 +101,7 @@ export function SettingsScreen({
     }
     const granted = await requestNotificationPermission();
     setPermissionDenied(!granted);
-    if (granted) s.update({ friendReminder: true });
+    if (granted) s.update({ friendReminder: true, notificationsAsked: true });
   };
 
   // Opt-in (FR-101, BJ-241): the push token reaches the server only after the player turns it on.
@@ -114,7 +114,7 @@ export function SettingsScreen({
     }
     const result = await enableInvitePush(s.language);
     if (result === 'ok') {
-      s.update({ invitePush: true });
+      s.update({ invitePush: true, notificationsAsked: true });
       return;
     }
     setPushNote(
