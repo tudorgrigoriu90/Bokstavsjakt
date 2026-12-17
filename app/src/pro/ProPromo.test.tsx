@@ -10,7 +10,7 @@ import { resetStores } from '../../test/utils';
 import { ProPromo } from './ProPromo';
 import {
   noteLaunchRoute,
-  PRO_PROMO_COOLDOWN_HOURS,
+  PRO_PROMO_GAPS_DAYS,
   promoDue,
   resetProPromoForTests,
   shouldShowPromoThisLaunch,
@@ -104,12 +104,19 @@ describe('ProPromo flash cards (BJ-470, BJ-474)', () => {
 });
 
 describe('when the promo may show (BJ-470)', () => {
-  it('is due on every open by default; a cooldown is one constant (OQ-251)', () => {
-    expect(PRO_PROMO_COOLDOWN_HOURS).toBe(0);
-    expect(promoDue(null, 1000)).toBe(true);
-    expect(promoDue(1000, 1000)).toBe(true);
-    expect(promoDue(1000, 1000, 24)).toBe(false);
-    expect(promoDue(0, 24 * 3_600_000, 24)).toBe(true);
+  it('waits longer after each showing: 3, 7, 14, then 30 days (BJ-491)', () => {
+    const day = 86_400_000;
+    expect(PRO_PROMO_GAPS_DAYS).toEqual([3, 7, 14, 30]);
+    expect(promoDue(null, 0, 1000)).toBe(true);
+    expect(promoDue(0, 1, 3 * day - 1)).toBe(false);
+    expect(promoDue(0, 1, 3 * day)).toBe(true);
+    expect(promoDue(0, 2, 6 * day)).toBe(false);
+    expect(promoDue(0, 2, 7 * day)).toBe(true);
+    expect(promoDue(0, 3, 14 * day)).toBe(true);
+    expect(promoDue(0, 9, 29 * day)).toBe(false);
+    expect(promoDue(0, 9, 30 * day)).toBe(true);
+    // A device from before BJ-491 has a time but no count: the first gap applies.
+    expect(promoDue(0, 0, 2 * day)).toBe(false);
   });
 
   it('only for a launch that opened on Home, once per launch', async () => {

@@ -144,10 +144,27 @@ describe('Home (BJ-140)', () => {
     afterEach(() => setPurchasesForTests(null));
 
     it('shows the carousel to a 13+ player without Pro, once per launch', async () => {
+      useProgress.setState({ gamesFinished: 1, layoutTipShown: true });
       await renderHome();
       expect(await screen.findByRole('header', { name: 'Kubi Pro' })).toBeOnTheScreen();
       expect(useSettings.getState().proPromoShownAt).not.toBeNull();
+      expect(useSettings.getState().proPromoShownCount).toBe(1);
       await fireEvent.press(screen.getByRole('link', { name: 'Inte nu' }));
+      expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
+    });
+
+    it('never before the first finished game (BJ-491)', async () => {
+      await renderHome();
+      await act(async () => undefined);
+      expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
+      expect(useSettings.getState().proPromoShownAt).toBeNull();
+    });
+
+    it('not again before its gap has passed (BJ-491)', async () => {
+      useProgress.setState({ gamesFinished: 3, layoutTipShown: true });
+      useSettings.setState({ proPromoShownAt: Date.now() - 86_400_000, proPromoShownCount: 1 });
+      await renderHome();
+      await act(async () => undefined);
       expect(screen.queryByRole('header', { name: 'Kubi Pro' })).toBeNull();
     });
 

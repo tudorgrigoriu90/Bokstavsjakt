@@ -2,13 +2,13 @@ import * as Notifications from 'expo-notifications';
 import { Linking } from 'react-native';
 
 /**
- * Hours between two showings of the Pro benefits carousel (BJ-470). The owner asked for "every
- * time a player without Pro opens the app"; 0 does that. Raising it (e.g. to 24) is the one
- * change needed if it proves too much (OQ-251).
+ * Days between two showings of the Pro benefits carousel (BJ-491, owner 2026-12-17: every open
+ * was too much). Each showing waits longer than the last: 3, 7, 14, then every 30 days. It never
+ * shows before the first finished game.
  */
-export const PRO_PROMO_COOLDOWN_HOURS = 0;
+export const PRO_PROMO_GAPS_DAYS: readonly number[] = [3, 7, 14, 30];
 
-const HOUR_MS = 3_600_000;
+const DAY_MS = 86_400_000;
 
 /** The route this launch of the app opened on, and whether the promo was already considered. */
 let launchRoute: string | null = null;
@@ -24,13 +24,12 @@ export function resetProPromoForTests(): void {
   considered = false;
 }
 
-/** True when the cooldown since the last showing has passed. */
-export function promoDue(
-  lastShownAt: number | null,
-  now: number,
-  cooldownHours: number = PRO_PROMO_COOLDOWN_HOURS,
-): boolean {
-  return lastShownAt === null || now - lastShownAt >= cooldownHours * HOUR_MS;
+/** True when the gap after the `shownCount`-th showing (last at `lastShownAt`) has passed. */
+export function promoDue(lastShownAt: number | null, shownCount: number, now: number): boolean {
+  if (lastShownAt === null) return true;
+  const gaps = PRO_PROMO_GAPS_DAYS;
+  const days = gaps[Math.min(Math.max(shownCount, 1), gaps.length) - 1] ?? 30;
+  return now - lastShownAt >= days * DAY_MS;
 }
 
 /** A link (invite, deep link) or a tapped notification opened the app. */

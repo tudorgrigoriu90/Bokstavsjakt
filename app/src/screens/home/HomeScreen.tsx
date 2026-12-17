@@ -224,7 +224,7 @@ export function HomeScreen() {
 
 /**
  * BJ-470: the Pro benefits carousel once per launch for a 13+ player without Pro, when the app
- * opened on Home (not from a link, a notification or onboarding) and the cooldown has passed.
+ * opened on Home (not from a link, a notification or onboarding) after the first finished game, and the growing gap (BJ-491) has passed.
  * The browser game sells nothing, so it never shows there.
  */
 function useLaunchPromo(adult: boolean): { visible: boolean; close: () => void } {
@@ -233,14 +233,19 @@ function useLaunchPromo(adult: boolean): { visible: boolean; close: () => void }
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     if (!loaded || pro || !adult || !purchasesAvailable()) return undefined;
-    if (!promoDue(useSettings.getState().proPromoShownAt, Date.now())) return undefined;
-    // BJ-483: the one-time layout tip goes first; the Pro cards wait for another launch.
+    const settings = useSettings.getState();
+    if (!promoDue(settings.proPromoShownAt, settings.proPromoShownCount, Date.now())) {
+      return undefined;
+    }
+    // BJ-491: never before the first finished game. BJ-483: the one-time layout tip goes first;
+    // the Pro cards wait for another launch.
     const tip = useProgress.getState();
-    if (tip.gamesFinished > 0 && !tip.layoutTipShown) return undefined;
+    if (tip.gamesFinished === 0 || !tip.layoutTipShown) return undefined;
     let alive = true;
     void shouldShowPromoThisLaunch().then((show) => {
       if (!show || !alive) return;
-      useSettings.getState().update({ proPromoShownAt: Date.now() });
+      const count = useSettings.getState().proPromoShownCount;
+      useSettings.getState().update({ proPromoShownAt: Date.now(), proPromoShownCount: count + 1 });
       setVisible(true);
     });
     return () => {

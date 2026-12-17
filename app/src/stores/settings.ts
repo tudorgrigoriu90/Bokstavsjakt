@@ -92,6 +92,8 @@ export interface SettingsData {
   answerLayout: AnswerLayout;
   /** When the Pro benefits carousel was last shown (BJ-470, ms); device-local, never synced. */
   proPromoShownAt: number | null;
+  /** How many times the Pro carousel was shown (BJ-491), for the growing gaps; device-local. */
+  proPromoShownCount: number;
   /**
    * A local change not yet uploaded to the server copy (BJ-384): it wins over the server copy at
    * the next start, so a withdrawn consent is never undone by a failed upload.
@@ -132,6 +134,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   unusedAppHintDismissed: false,
   answerLayout: 'list',
   proPromoShownAt: null,
+  proPromoShownCount: 0,
   unsyncedChanges: false,
 };
 
