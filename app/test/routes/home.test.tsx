@@ -1,3 +1,4 @@
+import * as Notifications from 'expo-notifications';
 import { Animated, Text } from 'react-native';
 import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 
@@ -76,9 +77,7 @@ describe('first-time card (BJ-481)', () => {
 
 describe('notification permission (BJ-488)', () => {
   it('is asked once, after the first finished game, for the default friend reminder', async () => {
-    const N = jest.mocked(
-      jest.requireMock<typeof import('expo-notifications')>('expo-notifications'),
-    );
+    const N = jest.mocked(Notifications);
     N.requestPermissionsAsync.mockClear();
     await renderHome();
     expect(N.requestPermissionsAsync).not.toHaveBeenCalled();
