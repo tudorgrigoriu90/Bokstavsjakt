@@ -129,6 +129,20 @@ export async function requestNotificationPermission(): Promise<boolean> {
   }
 }
 
+/**
+ * The one-time permission ask for the reminders that are on by default (BJ-488): the evening
+ * friend reminder. Called from Home after the first finished game, when the player knows what the
+ * game is. A "no" turns the reminder off so Settings shows the truth. Returns whether it asked.
+ */
+export async function askNotificationsOnce(): Promise<boolean> {
+  const s = useSettings.getState();
+  if (s.notificationsAsked || !s.friendReminder) return false;
+  s.update({ notificationsAsked: true });
+  const granted = await requestNotificationPermission();
+  if (!granted) useSettings.getState().update({ friendReminder: false });
+  return true;
+}
+
 function content(item: PlannedReminder): {
   title: string;
   body: string;

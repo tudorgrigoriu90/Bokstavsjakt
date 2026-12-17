@@ -74,6 +74,24 @@ describe('first-time card (BJ-481)', () => {
   });
 });
 
+describe('notification permission (BJ-488)', () => {
+  it('is asked once, after the first finished game, for the default friend reminder', async () => {
+    const N = jest.mocked(
+      jest.requireMock<typeof import('expo-notifications')>('expo-notifications'),
+    );
+    N.requestPermissionsAsync.mockClear();
+    await renderHome();
+    expect(N.requestPermissionsAsync).not.toHaveBeenCalled();
+    resetStores();
+    completeOnboarding();
+    useProgress.getState().finishGame();
+    await renderHome();
+    await act(async () => undefined);
+    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(useSettings.getState().notificationsAsked).toBe(true);
+  });
+});
+
 describe('Home (BJ-140)', () => {
   it.each([
     ['Skapa rum', '/room/create'],

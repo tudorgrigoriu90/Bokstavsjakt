@@ -16,8 +16,9 @@ const SCREENSHOT = require('../../../assets/images/unused-app-settings.png') as 
 export function UnusedAppBanner() {
   const t = useT();
   const { colors, spacing, radius } = useTheme();
+  // The friend reminder is on by default (BJ-488); it counts once the OS permission was asked.
   const wantsNotifications = useSettings(
-    (s) => s.reminderEnabled || s.invitePush || s.friendReminder,
+    (s) => s.reminderEnabled || s.invitePush || (s.friendReminder && s.notificationsAsked),
   );
   const dismissed = useSettings((s) => s.unusedAppHintDismissed);
   const update = useSettings((s) => s.update);

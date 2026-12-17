@@ -64,10 +64,13 @@ export interface SettingsData {
   /** "HH:MM", local time; default 18:00. */
   reminderTime: string;
   /**
-   * Evening "play with a friend" reminder (BJ-453): opt-in, device-local like the OS permission,
-   * never synced to the server copy.
+   * Evening "play with a friend" reminder (BJ-453): on by default since BJ-488 (owner decision
+   * 2026-12-17); the OS permission is asked once after the first finished game and a "no" turns
+   * it off. Device-local like the OS permission, never synced to the server copy.
    */
   friendReminder: boolean;
+  /** The one-time notification permission ask (BJ-488) has happened on this device. */
+  notificationsAsked: boolean;
   /** Analytics / crash-reporting consent (ADR-0008): `null` = not asked yet, treated as no. */
   analyticsConsent: boolean | null;
   /** Friends list on the daily leaderboard (FR-072, BJ-349): opt-in, so off by default. */
@@ -118,7 +121,8 @@ export const DEFAULT_SETTINGS: SettingsData = {
   chatDefault: 'phrases',
   reminderEnabled: false,
   reminderTime: '18:00',
-  friendReminder: false,
+  friendReminder: true,
+  notificationsAsked: false,
   analyticsConsent: null,
   friendsLeaderboard: false,
   invitePush: false,

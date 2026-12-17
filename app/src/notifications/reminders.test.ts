@@ -7,6 +7,7 @@ import { useEntitlements } from '../stores/entitlements';
 import { useSettings } from '../stores/settings';
 import {
   applyReminders,
+  askNotificationsOnce,
   DAYS_AHEAD,
   planReminders,
   refreshReminders,
@@ -186,6 +187,7 @@ describe('evening reminder to play with a friend (BJ-453)', () => {
   });
 
   it('follows the setting and the last room game', async () => {
+    useSettings.setState({ friendReminder: false });
     const stop = startReminderSync();
     await new Promise((r) => setTimeout(r, 0));
     expect(N.scheduleNotificationAsync).not.toHaveBeenCalled();
@@ -217,6 +219,39 @@ describe('requestNotificationPermission', () => {
   it('treats errors as not granted', async () => {
     N.getPermissionsAsync.mockRejectedValueOnce(new Error('boom'));
     await expect(requestNotificationPermission()).resolves.toBe(false);
+  });
+});
+
+describe('askNotificationsOnce (BJ-488)', () => {
+  it('the evening friend reminder is on by default', () => {
+    expect(useSettings.getState().friendReminder).toBe(true);
+    expect(useSettings.getState().notificationsAsked).toBe(false);
+  });
+
+  it('asks the OS once; a yes keeps the friend reminder on', async () => {
+    await expect(askNotificationsOnce()).resolves.toBe(true);
+    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+    expect(useSettings.getState()).toMatchObject({
+      friendReminder: true,
+      notificationsAsked: true,
+    });
+    await expect(askNotificationsOnce()).resolves.toBe(false);
+    expect(N.requestPermissionsAsync).toHaveBeenCalledTimes(1);
+  });
+
+  it('a no turns the friend reminder off, so Settings tells the truth', async () => {
+    N.requestPermissionsAsync.mockResolvedValueOnce({ granted: false } as never);
+    await askNotificationsOnce();
+    expect(useSettings.getState()).toMatchObject({
+      friendReminder: false,
+      notificationsAsked: true,
+    });
+  });
+
+  it('does not ask when the player turned every notification off', async () => {
+    useSettings.getState().update({ friendReminder: false });
+    await expect(askNotificationsOnce()).resolves.toBe(false);
+    expect(N.getPermissionsAsync).not.toHaveBeenCalled();
   });
 });
 
@@ -265,7 +300,7 @@ describe('applyReminders', () => {
 describe('refreshReminders / startReminderSync', () => {
   it('uses the Stockholm day to know whether today is played', async () => {
     const now = new Date('2026-12-03T08:00:00Z');
-    useSettings.setState({ reminderEnabled: true, reminderTime: '23:59' });
+    useSettings.setState({ reminderEnabled: true, reminderTime: '23:59', friendReminder: false });
     useDailyStatus.setState({
       byLang: {
         sv: { lastPlayedDate: '2026-12-03', streak: 2 },
@@ -279,7 +314,12 @@ describe('refreshReminders / startReminderSync', () => {
   it("uses the game country's day and status (BJ-358)", async () => {
     // 22:30 UTC is already 3 December in Bucharest, still 2 December in Stockholm.
     const now = new Date('2026-12-02T22:30:00Z');
-    useSettings.setState({ reminderEnabled: true, reminderTime: '23:59', gameLanguage: 'ro' });
+    useSettings.setState({
+      reminderEnabled: true,
+      reminderTime: '23:59',
+      gameLanguage: 'ro',
+      friendReminder: false,
+    });
     useDailyStatus.setState({
       byLang: {
         sv: { lastPlayedDate: null, streak: 0 },
@@ -291,6 +331,7 @@ describe('refreshReminders / startReminderSync', () => {
   });
 
   it('re-plans when the setting or the daily status changes, and turning off cancels all', async () => {
+    useSettings.setState({ friendReminder: false });
     const stop = startReminderSync();
     await Promise.resolve();
     expect(N.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);

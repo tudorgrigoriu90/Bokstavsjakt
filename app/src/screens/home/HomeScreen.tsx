@@ -12,6 +12,7 @@ import { Text } from '../../components/Text';
 import { TopBar } from '../../components/TopBar';
 import { APP_NAME } from '../../config/brand';
 import { useT } from '../../i18n';
+import { askNotificationsOnce } from '../../notifications/reminders';
 import { gameDate } from '../../lib/time';
 import { ProPromo } from '../../pro/ProPromo';
 import { promoDue, shouldShowPromoThisLaunch } from '../../pro/proPromo';
@@ -57,6 +58,11 @@ export function HomeScreen() {
   const publicRooms = useFeatureFlag('publicRooms') && adult;
   const streak = daily.streak;
   const newPlayer = useIsNewPlayer();
+  const gamesFinished = useProgress((p) => p.gamesFinished);
+  useEffect(() => {
+    // BJ-488: the evening friend reminder is on by default; the OS asks once, after a first game.
+    if (gamesFinished > 0) void askNotificationsOnce();
+  }, [gamesFinished]);
   const playedToday = daily.lastPlayedDate === gameDate(new Date(), lang);
   const country = countryName(lang);
 

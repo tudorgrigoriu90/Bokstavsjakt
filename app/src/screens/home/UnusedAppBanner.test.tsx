@@ -24,6 +24,12 @@ describe('UnusedAppBanner (BJ-462)', () => {
     expect(screen.queryByTestId('unused-app-banner')).toBeNull();
   });
 
+  it('the default friend reminder counts once the permission was asked (BJ-488)', async () => {
+    useSettings.getState().update({ notificationsAsked: true });
+    await render(<UnusedAppBanner />);
+    expect(screen.getByTestId('unused-app-banner')).toBeTruthy();
+  });
+
   it('asks to turn the setting off and opens the app settings', async () => {
     const open = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
     useSettings.getState().update({ invitePush: true });
